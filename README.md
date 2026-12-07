@@ -1,5 +1,7 @@
 # MedBench Audit
 
+**[Live Observatory](https://medbenchaudit.org/observatory/)** · **[Landing & Rubric](https://medbenchaudit.org/)** · **[Static JSON API](https://medbenchaudit.org/api/)** · **[v1.0.0 Release](https://github.com/MedBenchAudit/medbench-audit/releases/tag/v1.0.0)**
+
 **MedBench Audit** is a standalone, zero-backend, open-science web observatory that audits the methodological integrity, leak resistance, clinical realism, and grading validity of medical & clinical AI benchmarks.
 
 > **Disambiguation:** MedBench Audit is an independent open-science meta-evaluation observatory auditing clinical AI benchmarks worldwide. It is not affiliated with Shanghai AI Lab's MedBench benchmark suite, Microsoft's healthcare-ai-model-evaluator, or any AI model developer.
