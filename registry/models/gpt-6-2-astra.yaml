@@ -1,0 +1,18 @@
+# MedBench Audit — Verified 2026 frontier model (GPT-6.2 Astra)
+id: gpt-6-2-astra
+name: GPT-6.2 Astra
+developer: OpenAI
+open_weight: false
+license: Proprietary API
+params_b: null
+min_vram_gb: null
+vram_basis: null
+input_modalities:
+- text
+- image
+release_date: '2026-11'
+homepage_url: https://developers.openai.com/api/docs/models/gpt-6.2-astra
+cohort: 2026-frontier
+verification_status: verified
+source_url: https://deploymentsafety.openai.com/gpt-6-2-astra-sol
+notes: OpenAI frontier reasoning model verified via official OpenAI API documentation and Deployment Safety Hub System Card.

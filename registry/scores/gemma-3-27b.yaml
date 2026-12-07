@@ -1,0 +1,70 @@
+# MedBench Audit — Verified evaluation score records for gemma-3-27b
+model_id: gemma-3-27b
+records:
+- benchmark_slug: agentclinic
+  score: 50.7
+  ci_low: null
+  ci_high: null
+  metric: Score (%)
+  run_type: vendor_self_report
+  harness: vendor_reported
+  date: '2025-07-08'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://arxiv.org/html/2507.05201v3
+  notes: AgentClinic-MedQA accuracy (50.7%; MIMIC OOD 35.2%) reported in MedGemma Technical Report Table
+    11.
+- benchmark_slug: medmcqa
+  score: 62.6
+  ci_low: null
+  ci_high: null
+  metric: Score (%)
+  run_type: vendor_self_report
+  harness: vendor_reported
+  date: '2025-07-08'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2507.05201
+  notes: Gemma 3 27B baseline accuracy (62.6%) on MedMCQA (4,183 items) in MedGemma Technical Report.
+- benchmark_slug: medqa-usmle
+  score: 74.9
+  ci_low: null
+  ci_high: null
+  metric: Score (%)
+  run_type: vendor_self_report
+  harness: vendor_reported
+  date: '2025-07-08'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2507.05201
+  notes: Gemma 3 27B baseline zero-shot accuracy (74.9%) on 4-option MedQA (1,273 items) in MedGemma Technical
+    Report.
+- benchmark_slug: mmlu-professional-medicine
+  score: 85.7
+  ci_low: null
+  ci_high: null
+  metric: Score (%)
+  run_type: vendor_self_report
+  harness: vendor_reported
+  date: '2025-07-08'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2507.05201
+  notes: Gemma 3 27B baseline accuracy (85.7%) on MMLU Professional Medicine in MedGemma Technical Report.
+- benchmark_slug: pubmedqa
+  score: 73.4
+  ci_low: null
+  ci_high: null
+  metric: Score (%)
+  run_type: vendor_self_report
+  harness: vendor_reported
+  date: '2025-07-08'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2507.05201
+  notes: Gemma 3 27B baseline accuracy (73.4%) on PubMedQA (500 test items) in MedGemma Technical Report.

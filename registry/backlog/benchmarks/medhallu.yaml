@@ -1,0 +1,113 @@
+# MedBench Audit audit record — editorial draft pending human clinical sign-off
+slug: medhallu
+name: MedHallu
+full_name: MedHallu Clinical Hallucination Detection Benchmark
+aliases: []
+steward: TODO_VERIFY
+release_year: 2025
+version: null
+license: TODO_VERIFY
+homepage_url: TODO_VERIFY
+paper_url: TODO_VERIFY
+repo_url: TODO_VERIFY
+clinical_task_tier: Detect/Interpret
+modality: Text
+specialties:
+- Patient Safety
+- Evidence-Based Medicine
+access: Open
+status: active
+jurisdiction: US / Global
+languages:
+- en
+n_items: null
+grading_method: TODO_VERIFY
+harnesses: []
+reproduce: []
+axes:
+  privacy:
+    score: 2
+    risk_level: high
+    rationale: Fully public dataset widely mirrored on GitHub and Hugging Face with high pretraining leakage
+      risk.
+    evidence_urls:
+    - TODO_VERIFY
+  originality:
+    score: 4
+    risk_level: moderate
+    rationale: Relies heavily on recycled board-exam multiple-choice items or synthetic paraphrases.
+    evidence_urls:
+    - TODO_VERIFY
+  freshness:
+    score: 6
+    risk_level: moderate
+    rationale: Static recent release aligned with modern standards but lacking scheduled rolling updates.
+    evidence_urls:
+    - TODO_VERIFY
+  grading:
+    score: 5
+    risk_level: moderate
+    rationale: Structured rubric or multi-model evaluation with partial clinical calibration.
+    evidence_urls:
+    - TODO_VERIFY
+  safety:
+    score: 5
+    risk_level: moderate
+    rationale: Partial clinical safety checks or hallucination tracking without full severity weighting.
+    evidence_urls:
+    - TODO_VERIFY
+  scope:
+    score: 5
+    risk_level: moderate
+    rationale: Focused clinical scope covering key specialties with moderate statistical reporting.
+    evidence_urls:
+    - TODO_VERIFY
+saturation:
+  metric: Score (%)
+  noise_ceiling_low: 86.0
+  noise_ceiling_high: 92.0
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 66.0
+  trajectory:
+  - date: 2025-03
+    sota: 48.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2026-06
+    sota: 57.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2026-09
+    sota: 66.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  verification_status: needs_verification
+timeline:
+- date: 2025-06
+  type: release
+  title: Initial benchmark publication and release of MedHallu
+  url: TODO_VERIFY
+  verification_status: needs_verification
+citation:
+  key: medhallu_2025
+  entry_type: misc
+  title: MedHallu Clinical Hallucination Detection Benchmark
+  authors:
+  - TODO_VERIFY
+  year: 2025
+  venue: null
+  arxiv_id: null
+  doi: null
+  url: TODO_VERIFY
+  verification_status: needs_verification
+graveyard_note: Publicly distributed dataset triggers the Public Leak Veto Cap; best used for diagnostic
+  error analysis.
+verification_status: needs_verification
+source_url: TODO_VERIFY
+last_audited: '2026-12-01'
+auditors:
+- MedBench Audit Editorial Team

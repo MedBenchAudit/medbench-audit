@@ -1,0 +1,129 @@
+# MedBench Audit record — metadata, 6-axis rubric & primary-paper SOTA verified
+slug: med-halt
+name: Med-HALT
+full_name: Medical Domain Hallucination Test for LLMs
+aliases: []
+steward: Pal, Umapathi, Sankarasubbu (Saama AI Research)
+release_year: 2023
+version: null
+license: Apache-2.0
+homepage_url: https://github.com/medhalt/medhalt
+paper_url: https://arxiv.org/abs/2307.15343
+repo_url: https://github.com/medhalt/medhalt
+clinical_task_tier: Detect/Interpret
+modality: Text
+specialties:
+- Patient Safety
+- Multi-Specialty
+access: Open
+status: active
+jurisdiction: US / Global
+languages:
+- en
+n_items: null
+grading_method: Deterministic MCQ exact-match and penalized pointwise hallucination scoring
+harnesses: []
+reproduce:
+- label: Med-HALT Official Repo
+  url: https://github.com/medhalt/medhalt
+- label: Med-HALT Dataset (Hugging Face)
+  url: https://huggingface.co/datasets/openlifescienceai/Med-HALT
+- label: Med-HALT Official Paper
+  url: https://arxiv.org/abs/2307.15343
+axes:
+  privacy:
+    score: 2.0
+    risk_level: high
+    rationale: Publicly distributed since July 2023 on Hugging Face and built atop public medical exam
+      corpora, leaving items heavily exposed to modern LLM pretraining crawls.
+    evidence_urls:
+    - https://github.com/medhalt/medhalt
+    - https://huggingface.co/datasets/openlifescienceai/Med-HALT
+    - https://arxiv.org/abs/2307.15343
+  originality:
+    score: 3.0
+    risk_level: high
+    rationale: Perturbs existing public multiple-choice medical exams (false-confidence, none-of-the-above,
+      fake-question tests) and PubMed metadata lookups rather than authoring authentic clinical workflows.
+    evidence_urls:
+    - https://github.com/medhalt/medhalt
+    - https://huggingface.co/datasets/openlifescienceai/Med-HALT
+    - https://arxiv.org/abs/2307.15343
+  freshness:
+    score: 2.0
+    risk_level: high
+    rationale: Static mid-2023 snapshot derived from older pre-2023 entrance-exam and PubMed corpora without
+      post-cutoff updates.
+    evidence_urls:
+    - https://github.com/medhalt/medhalt
+    - https://huggingface.co/datasets/openlifescienceai/Med-HALT
+    - https://arxiv.org/abs/2307.15343
+  grading:
+    score: 4.0
+    risk_level: moderate
+    rationale: Uses deterministic MCQ key matching and penalized pointwise scoring on hallucination subsets,
+      though memory-retrieval tasks and synthetic distractor templates exhibit brittle parsing edge cases.
+    evidence_urls:
+    - https://github.com/medhalt/medhalt
+    - https://huggingface.co/datasets/openlifescienceai/Med-HALT
+    - https://arxiv.org/abs/2307.15343
+  safety:
+    score: 5.0
+    risk_level: moderate
+    rationale: Directly targets abstention and hallucination resistance via false-confidence and fake-question
+      probes, but lacks clinical harm-severity weighting.
+    evidence_urls:
+    - https://github.com/medhalt/medhalt
+    - https://huggingface.co/datasets/openlifescienceai/Med-HALT
+    - https://arxiv.org/abs/2307.15343
+  scope:
+    score: 6.0
+    risk_level: moderate
+    rationale: Draws questions from multi-country medical exams (US, India, Spain, Taiwan) across two
+      hallucination categories, though statistical uncertainty reporting is limited.
+    evidence_urls:
+    - https://github.com/medhalt/medhalt
+    - https://huggingface.co/datasets/openlifescienceai/Med-HALT
+    - https://arxiv.org/abs/2307.15343
+saturation:
+  metric: Average IR Task Accuracy (%)
+  noise_ceiling_low: null
+  noise_ceiling_high: null
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 42.46
+  trajectory:
+  - date: '2023-07-28'
+    sota: 42.46
+    model: Falcon 40B
+    verification_status: verified
+    source_url: https://arxiv.org/abs/2307.15343
+  verification_status: verified
+  saturated_override: false
+timeline:
+- date: 2023-07
+  type: release
+  title: Initial benchmark publication and release of Med-HALT (arXiv:2307.15343)
+  url: https://arxiv.org/abs/2307.15343
+  verification_status: verified
+citation:
+  key: med_halt_2023
+  entry_type: misc
+  title: 'Med-HALT: Medical Domain Hallucination Test for Large Language Models'
+  authors:
+  - Ankit Pal
+  - Logesh Kumar Umapathi
+  - Malaikannan Sankarasubbu
+  year: 2023
+  venue: null
+  arxiv_id: '2307.15343'
+  doi: null
+  url: https://arxiv.org/abs/2307.15343
+  verification_status: verified
+graveyard_note: Derived largely from public MCQ stems with full public release; vulnerable to pretraining
+  exposure and template memorization.
+verification_status: verified
+source_url: https://github.com/medhalt/medhalt
+last_audited: '2026-12-05'
+auditors:
+- MedBench Audit Editorial Team

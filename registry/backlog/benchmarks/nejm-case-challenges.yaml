@@ -1,0 +1,119 @@
+# MedBench Audit audit record — editorial draft pending human clinical sign-off
+slug: nejm-case-challenges
+name: NEJM Case Challenges
+full_name: NEJM Clinical Case Challenges Diagnostic Benchmark
+aliases: []
+steward: NEJM Group (source)
+release_year: 2023
+version: null
+license: TODO_VERIFY
+homepage_url: https://www.nejm.org/
+paper_url: TODO_VERIFY
+repo_url: TODO_VERIFY
+clinical_task_tier: Detect/Interpret
+modality: Text
+specialties:
+- Internal Medicine
+- Rare Diseases
+- Diagnostics
+access: Open
+status: active
+jurisdiction: US / Global
+languages:
+- en
+n_items: null
+grading_method: TODO_VERIFY
+harnesses: []
+reproduce: []
+axes:
+  privacy:
+    score: 3
+    risk_level: high
+    rationale: Publicly released benchmark items face moderate-to-high risk of web crawl ingestion.
+    evidence_urls:
+    - https://www.nejm.org/
+  originality:
+    score: 8
+    risk_level: low
+    rationale: Newly authored tasks grounded in realistic clinical workflows rather than recycled exam
+      items.
+    evidence_urls:
+    - https://www.nejm.org/
+  freshness:
+    score: 6
+    risk_level: moderate
+    rationale: Static recent release aligned with modern standards but lacking scheduled rolling updates.
+    evidence_urls:
+    - https://www.nejm.org/
+  grading:
+    score: 3
+    risk_level: high
+    rationale: Uncalibrated single-judge scoring or brittle exact-match grading limits clinical validity.
+    evidence_urls:
+    - https://www.nejm.org/
+  safety:
+    score: 3
+    risk_level: high
+    rationale: Flat accuracy scoring treats lethal clinical errors identically to benign factual omissions.
+    evidence_urls:
+    - https://www.nejm.org/
+  scope:
+    score: 6
+    risk_level: moderate
+    rationale: Focused clinical scope covering key specialties with moderate statistical reporting.
+    evidence_urls:
+    - https://www.nejm.org/
+saturation:
+  metric: Score (%)
+  noise_ceiling_low: 85.0
+  noise_ceiling_high: 92.0
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 68.0
+  trajectory:
+  - date: 2023-03
+    sota: 50.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2024-06
+    sota: 56.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2025-09
+    sota: 62.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2026-11
+    sota: 68.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  verification_status: needs_verification
+timeline:
+- date: 2023-06
+  type: release
+  title: Initial benchmark publication and release of NEJM Case Challenges
+  url: https://www.nejm.org/
+  verification_status: needs_verification
+citation:
+  key: nejm_case_challenges_2023
+  entry_type: misc
+  title: NEJM Clinical Case Challenges Diagnostic Benchmark
+  authors:
+  - NEJM Group (source)
+  year: 2023
+  venue: null
+  arxiv_id: null
+  doi: null
+  url: https://www.nejm.org/
+  verification_status: needs_verification
+graveyard_note: Publicly archived case records carry pretraining exposure risk and rely on uncalibrated
+  free-text diagnosis matching.
+verification_status: needs_verification
+source_url: https://www.nejm.org/
+last_audited: '2026-12-01'
+auditors:
+- MedBench Audit Editorial Team

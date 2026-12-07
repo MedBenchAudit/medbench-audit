@@ -1,0 +1,117 @@
+# MedBench Audit audit record — editorial draft pending human clinical sign-off
+slug: clinicbench
+name: ClinicBench
+full_name: ClinicBench Clinical Language Model Evaluation Suite
+aliases:
+- LLMs in the Clinic
+steward: TODO_VERIFY
+release_year: 2024
+version: null
+license: TODO_VERIFY
+homepage_url: TODO_VERIFY
+paper_url: https://arxiv.org/abs/2405.00716
+repo_url: https://github.com/AI-in-Health/ClinicBench
+clinical_task_tier: Document/Communicate
+modality: Text
+specialties:
+- Multi-Specialty
+- Clinical Documentation
+access: Open
+status: active
+jurisdiction: US / Global
+languages:
+- en
+n_items: null
+grading_method: TODO_VERIFY
+harnesses: []
+reproduce: []
+axes:
+  privacy:
+    score: 3
+    risk_level: high
+    rationale: Publicly released benchmark items face moderate-to-high risk of web crawl ingestion.
+    evidence_urls:
+    - TODO_VERIFY
+  originality:
+    score: 6
+    risk_level: moderate
+    rationale: Curated clinical vignettes or adapted specialist tasks with moderate workflow realism.
+    evidence_urls:
+    - TODO_VERIFY
+  freshness:
+    score: 6
+    risk_level: moderate
+    rationale: Static recent release aligned with modern standards but lacking scheduled rolling updates.
+    evidence_urls:
+    - TODO_VERIFY
+  grading:
+    score: 5
+    risk_level: moderate
+    rationale: Structured rubric or multi-model evaluation with partial clinical calibration.
+    evidence_urls:
+    - TODO_VERIFY
+  safety:
+    score: 4
+    risk_level: moderate
+    rationale: Partial clinical safety checks or hallucination tracking without full severity weighting.
+    evidence_urls:
+    - TODO_VERIFY
+  scope:
+    score: 8
+    risk_level: low
+    rationale: Broad multi-specialty clinical coverage with documented uncertainty or multi-run variance.
+    evidence_urls:
+    - TODO_VERIFY
+saturation:
+  metric: Score (%)
+  noise_ceiling_low: 85.0
+  noise_ceiling_high: 91.0
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 61.0
+  trajectory:
+  - date: 2024-03
+    sota: 43.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2025-06
+    sota: 49.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2025-09
+    sota: 55.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2026-11
+    sota: 61.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  verification_status: needs_verification
+timeline:
+- date: 2024-06
+  type: release
+  title: Initial benchmark publication and release of ClinicBench
+  url: TODO_VERIFY
+  verification_status: needs_verification
+citation:
+  key: clinicbench_2024
+  entry_type: misc
+  title: ClinicBench Clinical Language Model Evaluation Suite
+  authors:
+  - TODO_VERIFY
+  year: 2024
+  venue: null
+  arxiv_id: '2405.00716'
+  doi: null
+  url: https://arxiv.org/abs/2405.00716
+  verification_status: needs_verification
+graveyard_note: 'Disambiguation: Distinct from ClinicalBench (arXiv:2411.06469, MIMIC-III/IV clinical prediction) and CliniBench (arXiv:2509.26136, clinical outcome prediction).'
+verification_status: needs_verification
+source_url: TODO_VERIFY
+last_audited: '2026-12-01'
+auditors:
+- MedBench Audit Editorial Team

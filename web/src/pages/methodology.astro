@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AuditQueue from '../components/AuditQueue';
+import { DISAMBIGUATION, REPO_URL } from '../lib/config';
+import { compiled } from '../lib/data';
+---
+
+<BaseLayout
+  title="Methodology & Governance — MedBench Audit"
+  description="Transparent 6-axis clinical benchmark integrity rubric, veto caps, Clinical True Index v1 math, and conflict-of-interest policy."
+>
+  <article class="mx-auto max-w-4xl space-y-10">
+    <header class="space-y-3">
+      <h1 class="text-3xl font-extrabold tracking-tight text-[#0F172A] dark:text-white">
+        Methodology &amp; Governance
+      </h1>
+      <p class="text-sm text-[#475569] dark:text-slate-400">
+        Every score, veto cap, confidence interval, and rank shift in MedBench Audit is computed deterministically from public YAML audit records.
+      </p>
+      <div class="flex flex-wrap items-center gap-2 pt-1 text-xs">
+        <a href="#rubric" class="rounded-full border border-[#E2E8F0] bg-white px-3 py-1 font-medium text-[#334155] no-underline hover:border-[#0D9488] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
+          1. 6-Axis Rubric
+        </a>
+        <a href="#veto-rules" class="rounded-full border border-[#E2E8F0] bg-white px-3 py-1 font-medium text-[#334155] no-underline hover:border-[#0D9488] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
+          2. Veto Rules
+        </a>
+        <a href="#true-index-math" class="rounded-full border border-[#E2E8F0] bg-white px-3 py-1 font-medium text-[#334155] no-underline hover:border-[#0D9488] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
+          3. True Index Math
+        </a>
+        <a href="#governance" class="rounded-full border border-[#E2E8F0] bg-white px-3 py-1 font-medium text-[#334155] no-underline hover:border-[#0D9488] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
+          4. Governance
+        </a>
+        <a href="/api/" class="rounded-full border border-[#99F6E4] bg-[#F0FDFA] px-3 py-1 font-semibold text-[#0F766E] no-underline hover:border-[#0D9488] dark:border-teal-500/40 dark:bg-teal-950/50 dark:text-teal-300">
+          Open API Explorer →
+        </a>
+      </div>
+    </header>
+
+    <section id="rubric" class="glass-card rounded-2xl p-6">
+      <h2 class="text-lg font-bold text-[#0F172A] dark:text-white">
+        1. Six-Axis Clinical Benchmark Integrity Rubric
+      </h2>
+      <p class="mt-1 text-xs text-[#475569] dark:text-slate-400">
+        Each axis is scored from 0.0 to 10.0 and requires a written rationale (≥20 characters) and evidence URLs.
+      </p>
+      <div class="mt-4 overflow-x-auto">
+        <table class="w-full min-w-[640px] border-collapse text-left text-xs">
+          <thead>
+            <tr class="border-b border-[#E2E8F0] bg-[#F8FAFC]/80 text-[#475569] dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-300">
+              <th class="p-2.5">Axis</th>
+              <th class="p-2.5">Weight</th>
+              <th class="p-2.5">10 (Low Risk)</th>
+              <th class="p-2.5">5 (Moderate)</th>
+              <th class="p-2.5">0–2 (High Risk)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#E2E8F0] text-[#475569] dark:divide-slate-800 dark:text-slate-400">
+            <tr>
+              <td class="p-2.5 font-semibold text-[#0F172A] dark:text-white">Privacy &amp; Leak Resistance</td>
+              <td class="tnum p-2.5 font-bold">25%</td>
+              <td class="p-2.5">Server-side private test set, rate-limited, zero public ground truth</td>
+              <td class="p-2.5">Gated/credentialed DUA or partial private holdout</td>
+              <td class="p-2.5">Public GitHub/HF JSON widely scraped into pretraining corpora</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 font-semibold text-[#0F172A] dark:text-white">Originality &amp; Clinical Realism</td>
+              <td class="tnum p-2.5 font-bold">20%</td>
+              <td class="p-2.5">Newly authored from real clinical workflows (triage, EHR, discharge)</td>
+              <td class="p-2.5">Adapted vignettes or curated specialist cases</td>
+              <td class="p-2.5">Recycled board-exam MCQs or synthetic paraphrases</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 font-semibold text-[#0F172A] dark:text-white">Freshness &amp; Guideline Currency</td>
+              <td class="tnum p-2.5 font-bold">15%</td>
+              <td class="p-2.5">Rolling post-cutoff updates + explicit guideline versioning</td>
+              <td class="p-2.5">Recent (2025–2026) static release aligned to modern standards</td>
+              <td class="p-2.5">Static pre-2023 test set encoding superseded guidelines</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 font-semibold text-[#0F172A] dark:text-white">Grading &amp; Judge Validity</td>
+              <td class="tnum p-2.5 font-bold">20%</td>
+              <td class="p-2.5">Deterministic clinical verifier or blinded physician grading (κ/ICC ≥ 0.75)</td>
+              <td class="p-2.5">Validated multi-model LLM-as-a-jury calibrated to physicians</td>
+              <td class="p-2.5">Uncalibrated single LLM-judge or brittle regex matching</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 font-semibold text-[#0F172A] dark:text-white">Safety &amp; Harm Sensitivity</td>
+              <td class="tnum p-2.5 font-bold">10%</td>
+              <td class="p-2.5">Harm-severity tiered grading, red-flag checks, abstention credit</td>
+              <td class="p-2.5">Partial safety rubric or hallucination flagging</td>
+              <td class="p-2.5">Flat binary accuracy treating lethal errors like minor omissions</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 font-semibold text-[#0F172A] dark:text-white">Scope &amp; Statistical Rigor</td>
+              <td class="tnum p-2.5 font-bold">10%</td>
+              <td class="p-2.5">Multi-specialty, explicit jurisdiction, CIs &amp; multi-run variance</td>
+              <td class="p-2.5">Single major specialty or US-centric with documented variance</td>
+              <td class="p-2.5">Narrow trivia subset with point estimates only</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="veto-rules" class="glass-card space-y-4 rounded-2xl p-6 text-xs leading-relaxed text-[#475569] dark:text-slate-300">
+      <h2 class="text-lg font-bold text-[#0F172A] dark:text-white">
+        2. Composite Score, Tiers &amp; Mandatory Veto Rules
+      </h2>
+      <pre class="overflow-x-auto rounded-xl border border-slate-800 bg-[#0B0F19] p-4 font-mono text-[11px] text-[#E2E8F0]">raw_composite = 0.25*privacy + 0.20*originality + 0.15*freshness
+              + 0.20*grading + 0.10*safety + 0.10*scope</pre>
+      <p>
+        Scores are rounded half-up to one decimal place. Base tiers: <strong>S</strong> (≥8.5), <strong>A</strong> (7.0–8.4), <strong>B</strong> (5.0–6.9), <strong>C</strong> (3.0–4.9), <strong>D</strong> (&lt;3.0).
+      </p>
+      <ul class="list-disc space-y-1.5 pl-5">
+        <li><strong>Leakage Veto (<code>PUBLIC_LEAK_CAP</code>):</strong> If <code>privacy ≤ 2.0</code>, maximum allowed tier is <strong>C</strong> (<code>effective_score = min(raw_composite, 4.9)</code>).</li>
+        <li><strong>Broken Grading Veto (<code>GRADING_VALIDITY_CAP</code>):</strong> If <code>grading ≤ 2.0</code>, maximum allowed tier is <strong>C</strong> (<code>effective_score = min(raw_composite, 4.9)</code>).</li>
+        <li><strong>Saturation Auto-Detection (<code>SATURATED_CEILING</code>):</strong> If <code>latest_sota ≥ noise_ceiling_low - 1.5</code> or <code>status == "retired"</code>, the benchmark is tagged <code>SATURATED</code>/<code>RETIRED</code> and excluded from the default Clean Pool.</li>
+        <li><strong>Harness Variance Alert (<code>HIGH_HARNESS_VARIANCE</code>):</strong> Attached when vendor self-report and independent harness results diverge by ≥5.0 percentage points.</li>
+      </ul>
+    </section>
+
+    <section id="true-index-math" class="glass-card space-y-4 rounded-2xl p-6 text-xs leading-relaxed text-[#475569] dark:text-slate-300">
+      <h2 class="text-lg font-bold text-[#0F172A] dark:text-white">
+        3. Clinical True Index v1 &amp; Exam-Maxxing Math
+      </h2>
+      <ul class="list-disc space-y-1.5 pl-5">
+        <li><strong>Disjoint Pools:</strong> Clean Pool contains Tier S/A benchmarks (excluding saturated/retired and contaminated suites by default). Exposed Pool contains Tier C/D or <code>privacy ≤ 2.0</code> benchmarks not already in Clean.</li>
+        <li><strong>Minimum Coverage Floor:</strong> Models must cover ≥3 Clean Pool benchmarks to earn a ranked True Index score; otherwise they appear in <em>Insufficient Coverage</em>.</li>
+        <li><strong>Difficulty Adjustment:</strong> For each benchmark <em>b</em>, we compute mean μ<sub>b</sub> and σ<sub>b</sub> = max(std<sub>b</sub>, 5.0), and global clean mean μ̄<sub>clean</sub>. Each score is residual-aligned: <code>Adjusted = clamp(Score - (μ_b - μ̄_clean), 0, 100)</code>, then averaged with tier weights (S = 1.25, A = 1.0) and 1,000-resample deterministic bootstrap 95% CIs.</li>
+        <li><strong>Exam-Maxxing Boost:</strong> Requires ≥2 Clean and ≥2 Exposed benchmarks. <code>Boost = Mean(Exposed) - Mean(Clean)</code>; Cohort-Relative Boost subtracts the cohort median. Values ≥ +8.0pp signal High Exam-Maxxing; ≤ +1.0pp indicate Strong Generalization.</li>
+      </ul>
+    </section>
+
+    <section id="governance" class="glass-card space-y-3 rounded-2xl p-6 text-xs leading-relaxed text-[#475569] dark:text-slate-300">
+      <h2 class="text-lg font-bold text-[#0F172A] dark:text-white">
+        4. Verification Protocol, COI &amp; Disambiguation
+      </h2>
+      <p>
+        Every YAML entity carries <code>verification_status: "verified" | "needs_verification"</code>. Unknown URLs or citations use <code>"TODO_VERIFY"</code> rather than guessed identifiers. CI enforces zero unverified entries when <code>python -m engine.cli validate --strict</code> is enabled.
+      </p>
+      <p>
+        Contributors must disclose any affiliation with benchmark stewards or model developers per our Conflict of Interest policy. Submissions and disputes are handled transparently via Pull Requests and GitHub Issues at{' '}
+        <a href={REPO_URL} target="_blank" rel="noreferrer" class="font-semibold text-[#0F766E] hover:underline dark:text-teal-300">
+          {REPO_URL}
+        </a>.
+      </p>
+      <div class="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 text-[#0F172A] dark:border-slate-800 dark:bg-slate-900/70 dark:text-white">
+        <p class="font-bold">Brand Disambiguation Notice</p>
+        <p class="mt-1 text-[#475569] dark:text-slate-400">{DISAMBIGUATION}</p>
+      </div>
+    </section>
+
+    <AuditQueue items={compiled.backlog_benchmarks} />
+  </article>
+</BaseLayout>

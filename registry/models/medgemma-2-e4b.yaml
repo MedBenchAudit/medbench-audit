@@ -1,0 +1,18 @@
+# MedBench Audit — Verified 2026 frontier model (MedGemma 2 E4B)
+id: medgemma-2-e4b
+name: MedGemma 2 E4B
+developer: Google Research
+open_weight: true
+license: Google Health AI Developer Foundations Terms (Gated)
+params_b: 4.0
+min_vram_gb: 4
+vram_basis: Compact ~8.0B total safetensors / E4B effective weights fit edge 4 GB VRAM deployment
+input_modalities:
+- text
+- image
+release_date: '2026-12-01'
+homepage_url: https://huggingface.co/google/medgemma-2-E4B-it
+cohort: 2026-frontier
+verification_status: verified
+source_url: https://huggingface.co/collections/google/medgemma-2
+notes: Google Research compact multimodal MedGemma 2 E4B verified via Hugging Face repository and official Google MedGemma 2 collection.

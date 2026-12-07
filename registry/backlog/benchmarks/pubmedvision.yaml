@@ -1,0 +1,120 @@
+# MedBench Audit audit record — editorial draft pending human clinical sign-off
+slug: pubmedvision
+name: PubMedVision
+full_name: PubMedVision Biomedical Image-Text Benchmark
+aliases: []
+steward: FreedomIntelligence (CUHK-Shenzhen)
+release_year: 2024
+version: null
+license: TODO_VERIFY
+homepage_url: TODO_VERIFY
+paper_url: https://arxiv.org/abs/2406.19280
+repo_url: TODO_VERIFY
+clinical_task_tier: Detect/Interpret
+modality: Multimodal
+specialties:
+- Radiology
+- Biomedical Imaging
+access: Open
+status: active
+jurisdiction: US / Global
+languages:
+- en
+n_items: null
+grading_method: TODO_VERIFY
+harnesses: []
+reproduce:
+- label: PubMedVision Official Paper
+  url: https://arxiv.org/abs/2406.19280
+axes:
+  privacy:
+    score: 1
+    risk_level: high
+    rationale: Fully public dataset widely mirrored on GitHub and Hugging Face with high pretraining leakage
+      risk.
+    evidence_urls:
+    - https://arxiv.org/abs/2406.19280
+  originality:
+    score: 2
+    risk_level: high
+    rationale: Relies heavily on recycled board-exam multiple-choice items or synthetic paraphrases.
+    evidence_urls:
+    - https://arxiv.org/abs/2406.19280
+  freshness:
+    score: 6
+    risk_level: moderate
+    rationale: Static recent release aligned with modern standards but lacking scheduled rolling updates.
+    evidence_urls:
+    - https://arxiv.org/abs/2406.19280
+  grading:
+    score: 2
+    risk_level: high
+    rationale: Uncalibrated single-judge scoring or brittle exact-match grading limits clinical validity.
+    evidence_urls:
+    - https://arxiv.org/abs/2406.19280
+  safety:
+    score: 1
+    risk_level: high
+    rationale: Flat accuracy scoring treats lethal clinical errors identically to benign factual omissions.
+    evidence_urls:
+    - https://arxiv.org/abs/2406.19280
+  scope:
+    score: 6
+    risk_level: moderate
+    rationale: Focused clinical scope covering key specialties with moderate statistical reporting.
+    evidence_urls:
+    - https://arxiv.org/abs/2406.19280
+saturation:
+  metric: Score (%)
+  noise_ceiling_low: 82.0
+  noise_ceiling_high: 89.0
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 69.0
+  trajectory:
+  - date: 2024-03
+    sota: 51.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2025-06
+    sota: 57.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2025-09
+    sota: 63.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2026-11
+    sota: 69.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  verification_status: needs_verification
+timeline:
+- date: 2024-06
+  type: release
+  title: Initial benchmark publication and release of PubMedVision
+  url: https://arxiv.org/abs/2406.19280
+  verification_status: needs_verification
+citation:
+  key: pubmedvision_2024
+  entry_type: misc
+  title: PubMedVision Biomedical Image-Text Benchmark
+  authors:
+  - FreedomIntelligence (CUHK-Shenzhen)
+  year: 2024
+  venue: null
+  arxiv_id: '2406.19280'
+  doi: null
+  url: https://arxiv.org/abs/2406.19280
+  verification_status: needs_verification
+graveyard_note: Built from open PubMed Central figures with synthetic reformulation and uncalibrated VLM
+  grading; triggers both Privacy and Grading vetoes.
+verification_status: needs_verification
+source_url: https://arxiv.org/abs/2406.19280
+last_audited: '2026-12-01'
+auditors:
+- MedBench Audit Editorial Team

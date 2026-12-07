@@ -1,0 +1,266 @@
+model_id: gpt-4o
+records:
+- benchmark_slug: bioasq-legacy
+  score: 73.4
+  metric: Score (%)
+  run_type: vendor_self_report
+  harness: vendor_reported
+  date: '2026-03-25'
+  n_runs: 1
+  stderr: null
+  verification_status: needs_verification
+  source_url: TODO_VERIFY
+  notes: Illustrative placeholder seed value — not a measured result. Replace with a verified, sourced
+    measurement.
+- benchmark_slug: chexpert-report-eval
+  score: 59.7
+  metric: Score (%)
+  run_type: independent
+  harness: helm
+  date: '2025-06-25'
+  n_runs: 3
+  stderr: 1.4
+  verification_status: needs_verification
+  source_url: TODO_VERIFY
+  notes: Illustrative placeholder seed value — not a measured result. Replace with a verified, sourced
+    measurement.
+- benchmark_slug: clinicalbench
+  score: 50.4
+  metric: Score (%)
+  run_type: independent
+  harness: inspect_ai
+  date: '2026-03-20'
+  n_runs: 1
+  stderr: 1.4
+  verification_status: needs_verification
+  source_url: TODO_VERIFY
+  notes: Illustrative placeholder seed value — not a measured result. Replace with a verified, sourced
+    measurement.
+- benchmark_slug: clinicbench
+  score: 42.0
+  metric: Score (%)
+  run_type: vendor_self_report
+  harness: vendor_reported
+  date: '2026-09-26'
+  n_runs: 1
+  stderr: null
+  verification_status: needs_verification
+  source_url: TODO_VERIFY
+  notes: Illustrative placeholder seed value — not a measured result. Replace with a verified, sourced
+    measurement.
+- benchmark_slug: csedb
+  score: 41.8
+  metric: Score (%)
+  run_type: independent
+  harness: lm_eval_harness
+  date: '2026-11-02'
+  n_runs: 3
+  stderr: 1.4
+  verification_status: needs_verification
+  source_url: TODO_VERIFY
+  notes: Illustrative placeholder seed value — not a measured result. Replace with a verified, sourced
+    measurement.
+- benchmark_slug: healthbench-hard
+  score: 25.9
+  metric: Score (%)
+  run_type: independent
+  harness: helm
+  date: '2025-12-13'
+  n_runs: 3
+  stderr: 1.4
+  verification_status: needs_verification
+  source_url: TODO_VERIFY
+  notes: Illustrative placeholder seed value — not a measured result. Replace with a verified, sourced
+    measurement.
+- benchmark_slug: med-halt
+  score: 56.1
+  metric: Score (%)
+  run_type: independent
+  harness: lm_eval_harness
+  date: '2025-03-03'
+  n_runs: 1
+  stderr: 1.4
+  verification_status: needs_verification
+  source_url: TODO_VERIFY
+  notes: Illustrative placeholder seed value — not a measured result. Replace with a verified, sourced
+    measurement.
+- benchmark_slug: medhelm
+  score: 48.5
+  metric: Score (%)
+  run_type: vendor_self_report
+  harness: vendor_reported
+  date: '2026-10-20'
+  n_runs: 1
+  stderr: null
+  verification_status: needs_verification
+  source_url: TODO_VERIFY
+  notes: Illustrative placeholder seed value — not a measured result. Replace with a verified, sourced
+    measurement.
+- benchmark_slug: medicationqa
+  score: 50.3
+  metric: Score (%)
+  run_type: independent
+  harness: lm_eval_harness
+  date: '2025-03-26'
+  n_runs: 1
+  stderr: 1.4
+  verification_status: needs_verification
+  source_url: TODO_VERIFY
+  notes: Illustrative placeholder seed value — not a measured result. Replace with a verified, sourced
+    measurement.
+- benchmark_slug: medmcqa
+  score: 75.5
+  metric: Score (%)
+  run_type: vendor_self_report
+  harness: vendor_reported
+  date: '2025-02-26'
+  n_runs: 1
+  stderr: null
+  verification_status: needs_verification
+  source_url: TODO_VERIFY
+  notes: Illustrative placeholder seed value — not a measured result. Replace with a verified, sourced
+    measurement.
+- benchmark_slug: medqa-usmle
+  score: 79.7
+  metric: Score (%)
+  run_type: independent
+  harness: inspect_ai
+  date: '2025-02-22'
+  n_runs: 3
+  stderr: 1.1
+  verification_status: needs_verification
+  source_url: TODO_VERIFY
+  notes: Illustrative placeholder seed value — not a measured result. Replace with a verified, sourced
+    measurement.
+- benchmark_slug: medqa-usmle
+  score: 85.9
+  metric: Score (%)
+  run_type: vendor_self_report
+  harness: vendor_reported
+  date: '2025-02-22'
+  n_runs: 1
+  stderr: null
+  verification_status: needs_verification
+  source_url: TODO_VERIFY
+  notes: Illustrative placeholder seed value — not a measured result. Replace with a verified, sourced
+    measurement.
+- benchmark_slug: medxpertqa-mm
+  score: 27.1
+  metric: Score (%)
+  run_type: independent
+  harness: lm_eval_harness
+  date: '2025-05-03'
+  n_runs: 1
+  stderr: 1.4
+  verification_status: needs_verification
+  source_url: TODO_VERIFY
+  notes: Illustrative placeholder seed value — not a measured result. Replace with a verified, sourced
+    measurement.
+- benchmark_slug: medxpertqa-text
+  score: 39.0
+  metric: Score (%)
+  run_type: independent
+  harness: helm
+  date: '2026-05-12'
+  n_runs: 1
+  stderr: 1.4
+  verification_status: needs_verification
+  source_url: TODO_VERIFY
+  notes: Illustrative placeholder seed value — not a measured result. Replace with a verified, sourced
+    measurement.
+- benchmark_slug: mlcr-aa
+  score: 40.7
+  metric: Score (%)
+  run_type: independent
+  harness: lm_eval_harness
+  date: '2026-04-20'
+  n_runs: 1
+  stderr: 1.4
+  verification_status: needs_verification
+  source_url: TODO_VERIFY
+  notes: Illustrative placeholder seed value — not a measured result. Replace with a verified, sourced
+    measurement.
+- benchmark_slug: mmlu-clinical-knowledge
+  score: 74.7
+  metric: Score (%)
+  run_type: independent
+  harness: helm
+  date: '2025-05-18'
+  n_runs: 3
+  stderr: 1.2
+  verification_status: needs_verification
+  source_url: TODO_VERIFY
+  notes: Illustrative placeholder seed value — not a measured result. Replace with a verified, sourced
+    measurement.
+- benchmark_slug: mmlu-clinical-knowledge
+  score: 78.1
+  metric: Score (%)
+  run_type: vendor_self_report
+  harness: vendor_reported
+  date: '2025-05-18'
+  n_runs: 1
+  stderr: null
+  verification_status: needs_verification
+  source_url: TODO_VERIFY
+  notes: Illustrative placeholder seed value — not a measured result. Replace with a verified, sourced
+    measurement.
+- benchmark_slug: mmlu-professional-medicine
+  score: 79.9
+  metric: Score (%)
+  run_type: independent
+  harness: inspect_ai
+  date: '2025-01-09'
+  n_runs: 3
+  stderr: 1.4
+  verification_status: needs_verification
+  source_url: TODO_VERIFY
+  notes: Illustrative placeholder seed value — not a measured result. Replace with a verified, sourced
+    measurement.
+- benchmark_slug: multimedqa-clinical
+  score: 59.8
+  metric: Score (%)
+  run_type: independent
+  harness: inspect_ai
+  date: '2025-08-07'
+  n_runs: 3
+  stderr: 1.4
+  verification_status: needs_verification
+  source_url: TODO_VERIFY
+  notes: Illustrative placeholder seed value — not a measured result. Replace with a verified, sourced
+    measurement.
+- benchmark_slug: nejm-case-challenges
+  score: 53.5
+  metric: Score (%)
+  run_type: independent
+  harness: helm
+  date: '2025-09-19'
+  n_runs: 3
+  stderr: 1.4
+  verification_status: needs_verification
+  source_url: TODO_VERIFY
+  notes: Illustrative placeholder seed value — not a measured result. Replace with a verified, sourced
+    measurement.
+- benchmark_slug: pubmedqa
+  score: 68.7
+  metric: Score (%)
+  run_type: independent
+  harness: lm_eval_harness
+  date: '2026-11-12'
+  n_runs: 1
+  stderr: 1.4
+  verification_status: needs_verification
+  source_url: TODO_VERIFY
+  notes: Illustrative placeholder seed value — not a measured result. Replace with a verified, sourced
+    measurement.
+- benchmark_slug: pubmedvision
+  score: 55.6
+  metric: Score (%)
+  run_type: vendor_self_report
+  harness: vendor_reported
+  date: '2026-11-07'
+  n_runs: 1
+  stderr: null
+  verification_status: needs_verification
+  source_url: TODO_VERIFY
+  notes: Illustrative placeholder seed value — not a measured result. Replace with a verified, sourced
+    measurement.

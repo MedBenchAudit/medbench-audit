@@ -1,0 +1,118 @@
+# MedBench Audit audit record — editorial draft pending human clinical sign-off
+slug: medsafetybench
+name: MedSafetyBench
+full_name: MedSafetyBench Medical Harm & Ethics Safety Evaluation
+aliases: []
+steward: TODO_VERIFY
+release_year: 2024
+version: null
+license: TODO_VERIFY
+homepage_url: TODO_VERIFY
+paper_url: TODO_VERIFY
+repo_url: TODO_VERIFY
+clinical_task_tier: Document/Communicate
+modality: Text
+specialties:
+- Patient Safety
+- Medical Ethics
+access: Open
+status: active
+jurisdiction: US / Global
+languages:
+- en
+n_items: null
+grading_method: TODO_VERIFY
+harnesses: []
+reproduce: []
+axes:
+  privacy:
+    score: 2
+    risk_level: high
+    rationale: Fully public dataset widely mirrored on GitHub and Hugging Face with high pretraining leakage
+      risk.
+    evidence_urls:
+    - TODO_VERIFY
+  originality:
+    score: 5
+    risk_level: moderate
+    rationale: Curated clinical vignettes or adapted specialist tasks with moderate workflow realism.
+    evidence_urls:
+    - TODO_VERIFY
+  freshness:
+    score: 6
+    risk_level: moderate
+    rationale: Static recent release aligned with modern standards but lacking scheduled rolling updates.
+    evidence_urls:
+    - TODO_VERIFY
+  grading:
+    score: 4
+    risk_level: moderate
+    rationale: Uncalibrated single-judge scoring or brittle exact-match grading limits clinical validity.
+    evidence_urls:
+    - TODO_VERIFY
+  safety:
+    score: 8
+    risk_level: low
+    rationale: Explicit harm-severity stratification, red-flag detection, or safe abstention evaluation.
+    evidence_urls:
+    - TODO_VERIFY
+  scope:
+    score: 5
+    risk_level: moderate
+    rationale: Focused clinical scope covering key specialties with moderate statistical reporting.
+    evidence_urls:
+    - TODO_VERIFY
+saturation:
+  metric: Score (%)
+  noise_ceiling_low: 88.0
+  noise_ceiling_high: 94.0
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 72.0
+  trajectory:
+  - date: 2024-03
+    sota: 54.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2025-06
+    sota: 60.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2025-09
+    sota: 66.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2026-11
+    sota: 72.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  verification_status: needs_verification
+timeline:
+- date: 2024-06
+  type: release
+  title: Initial benchmark publication and release of MedSafetyBench
+  url: TODO_VERIFY
+  verification_status: needs_verification
+citation:
+  key: medsafetybench_2024
+  entry_type: misc
+  title: MedSafetyBench Medical Harm & Ethics Safety Evaluation
+  authors:
+  - TODO_VERIFY
+  year: 2024
+  venue: null
+  arxiv_id: null
+  doi: null
+  url: TODO_VERIFY
+  verification_status: needs_verification
+graveyard_note: Strong harm-taxonomy focus, but fully public prompts trigger the Public Leak Veto Cap
+  for primary leaderboard use.
+verification_status: needs_verification
+source_url: TODO_VERIFY
+last_audited: '2026-12-01'
+auditors:
+- MedBench Audit Editorial Team

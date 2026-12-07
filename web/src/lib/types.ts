@@ -1,0 +1,304 @@
+export type VerificationStatus = 'verified' | 'needs_verification';
+export type RiskLevel = 'low' | 'moderate' | 'high';
+export type Tier = 'S' | 'A' | 'B' | 'C' | 'D';
+export type TaskTier = 'Document/Communicate' | 'Detect/Interpret' | 'Act/Coordinate';
+export type Modality = 'Text' | 'Multimodal' | 'Agentic';
+export type AccessLevel = 'Private' | 'Gated' | 'Open';
+export type HealthStatus = 'ACTIVE' | 'SATURATED' | 'RETIRED';
+export type AxisKey = 'privacy' | 'originality' | 'freshness' | 'grading' | 'safety' | 'scope';
+
+export interface AxisAssessment {
+  score: number;
+  risk_level: RiskLevel;
+  rationale: string;
+  evidence_urls: string[];
+}
+
+export interface Axes {
+  privacy: AxisAssessment;
+  originality: AxisAssessment;
+  freshness: AxisAssessment;
+  grading: AxisAssessment;
+  safety: AxisAssessment;
+  scope: AxisAssessment;
+}
+
+export interface TrajectoryPoint {
+  date: string;
+  sota: number;
+  model: string;
+  verification_status: VerificationStatus;
+  source_url: string;
+}
+
+export interface Saturation {
+  metric: string;
+  noise_ceiling_low: number | null;
+  noise_ceiling_high: number | null;
+  human_baseline: number | null;
+  human_baseline_label: string | null;
+  latest_sota: number | null;
+  saturated_override?: boolean;
+  trajectory: TrajectoryPoint[];
+  verification_status: VerificationStatus;
+}
+
+export interface TimelineEvent {
+  date: string;
+  type:
+    | 'release'
+    | 'contamination'
+    | 'errata'
+    | 'guideline_update'
+    | 'saturation'
+    | 'retirement'
+    | 'version';
+  title: string;
+  url: string;
+  verification_status: VerificationStatus;
+}
+
+export interface Citation {
+  key: string;
+  entry_type: 'article' | 'inproceedings' | 'misc';
+  title: string;
+  authors: string[];
+  year: number;
+  venue: string | null;
+  arxiv_id: string | null;
+  doi: string | null;
+  url: string;
+  verification_status: VerificationStatus;
+}
+
+export interface ReproduceLink {
+  label: string;
+  url: string;
+}
+
+export interface ComputedBenchmark {
+  raw_composite: number;
+  effective_score: number;
+  tier: Tier;
+  base_tier: Tier;
+  veto_flags: string[];
+  health_status: HealthStatus;
+  contaminated: boolean;
+  latest_sota: number | null;
+  saturation_threshold: number | null;
+  saturated_date: string | null;
+  max_harness_discrepancy_pp: number | null;
+  warning_chips: string[];
+  rank: number;
+  default_pool: 'clean' | 'exposed' | 'none';
+  n_scored: number;
+}
+
+export interface BenchmarkEntry {
+  slug: string;
+  name: string;
+  full_name: string;
+  aliases: string[];
+  steward: string;
+  release_year: number;
+  version: string | null;
+  license: string;
+  homepage_url: string;
+  paper_url: string;
+  repo_url: string | null;
+  parent_benchmark?: string | null;
+  exclude_from_true_index_pool?: boolean;
+  clinical_task_tier: TaskTier;
+  modality: Modality;
+  specialties: string[];
+  access: AccessLevel;
+  status: 'active' | 'saturated' | 'retired';
+  jurisdiction: string;
+  languages: string[];
+  n_items: number | null;
+  grading_method: string;
+  harnesses: ('inspect_ai' | 'lm_eval_harness' | 'helm')[];
+  reproduce: ReproduceLink[];
+  axes: Axes;
+  saturation: Saturation;
+  timeline: TimelineEvent[];
+  citation: Citation;
+  graveyard_note: string | null;
+  verification_status: VerificationStatus;
+  source_url: string;
+  last_audited: string;
+  auditors: string[];
+  computed: ComputedBenchmark;
+  bibtex: string;
+}
+
+export interface ModelEntry {
+  id: string;
+  name: string;
+  developer: string;
+  open_weight: boolean;
+  license: string;
+  params_b: number | null;
+  min_vram_gb: 4 | 8 | 16 | 24 | 48 | 80 | null;
+  vram_basis: string | null;
+  input_modalities: ('text' | 'image')[];
+  release_date: string;
+  homepage_url: string;
+  cohort: '2025-baseline' | '2026-frontier';
+  verification_status: VerificationStatus;
+  source_url: string;
+  notes: string | null;
+}
+
+export interface DiscrepancyEntry {
+  id: string;
+  benchmark_slug: string;
+  model_id: string;
+  vendor_score: number;
+  independent_score: number;
+  independent_harness: string;
+  scaffold_notes: string;
+  vendor_source_url: string;
+  independent_source_url: string;
+  date: string;
+  verification_status: VerificationStatus;
+  delta_pp: number;
+}
+
+export interface ScenarioModelRow {
+  model_id: string;
+  name: string;
+  open_weight: boolean;
+  min_vram_gb: number | null;
+  k_clean: number;
+  k_exposed: number;
+  eligible: boolean;
+  clean_benchmarks: string[];
+  raw_unfiltered_mean: number | null;
+  adjusted_index: number | null;
+  adjusted_ci: [number, number] | null;
+  raw_clean_mean: number | null;
+  raw_clean_ci: [number, number] | null;
+  raw_rank: number | null;
+  adjusted_rank: number | null;
+  raw_clean_rank: number | null;
+  rank_shift_adjusted: number | null;
+  rank_shift_raw_clean: number | null;
+  exposed_mean: number | null;
+  clean_mean: number | null;
+  exam_maxxing_boost_pp: number | null;
+  cohort_relative_boost_pp: number | null;
+  exam_signal: 'high' | 'strong_generalization' | 'normal' | null;
+  includes_unverified: boolean;
+}
+
+export interface DisconnectedComponent {
+  models: string[];
+  benchmarks: string[];
+}
+
+export interface PartialCoverageModel {
+  model_id: string;
+  name: string;
+  open_weight: boolean;
+  min_vram_gb: number | null;
+  k_clean: number;
+  clean_benchmarks: string[];
+  clean_scores: Record<string, number>;
+  raw_clean_mean: number | null;
+  includes_unverified: boolean;
+}
+
+export interface ScenarioResult {
+  key: string;
+  scenario: {
+    exclude_saturated: boolean;
+    exclude_contaminated: boolean;
+    independent_only: boolean;
+    include_unverified: boolean;
+    open_weight: null | 'all' | 8 | 24 | 80;
+  };
+  clean_pool: string[];
+  exposed_pool: string[];
+  benchmark_stats: Record<string, { mu: number; sigma: number; n: number; normalized?: boolean }>;
+  mu_clean_bar: number | null;
+  median_boost_pp: number | null;
+  spearman_raw_vs_adjusted: number | null;
+  graph_connected: boolean;
+  disconnected_components: DisconnectedComponent[];
+  partial_coverage_models: PartialCoverageModel[];
+  models: ScenarioModelRow[];
+}
+
+export interface GraveyardItem {
+  slug: string;
+  name: string;
+  release_year: number;
+  saturated_date: string | null;
+  years_to_saturation: number | null;
+  years_active: number;
+  health_status: HealthStatus;
+  tier: Tier;
+}
+
+export interface CompiledData {
+  meta: {
+    name: string;
+    schema_version: string;
+    data_as_of: string;
+    data_status: 'draft' | 'verified';
+    counts: {
+      benchmarks: number;
+      backlog_benchmarks: number;
+      models: number;
+      score_records: number;
+      discrepancies: number;
+    };
+    verification: {
+      unverified_count: number;
+      benchmarks_unverified: number;
+      models_unverified: number;
+      scores_unverified: number;
+      todo_verify_fields: number;
+    };
+    disambiguation: string;
+    site_url: string;
+  };
+  config: {
+    weights: Record<AxisKey, number>;
+    tier_thresholds: Record<Tier, number>;
+    veto_cap: number;
+    veto_threshold: number;
+    saturation_margin: number;
+    harness_variance_pp: number;
+    coverage_floor: number;
+    tier_weights: Record<'S' | 'A', number>;
+    bootstrap_b: number;
+    sigma_floor: number;
+    high_exam_signal_pp: number;
+    strong_generalization_pp: number;
+    min_models_for_norm?: number;
+  };
+  benchmarks: BenchmarkEntry[];
+  backlog_benchmarks: BenchmarkEntry[];
+  models: ModelEntry[];
+  scores: Array<Record<string, unknown>>;
+  discrepancies: DiscrepancyEntry[];
+  stats: {
+    n_benchmarks: number;
+    n_models: number;
+    n_open_weight: number;
+    tier_counts: Record<Tier, number>;
+    tier_sa_share: number;
+    saturated_or_exposed_count: number;
+    median_exam_maxxing_gap_pp: number | null;
+  };
+  true_index_default: ScenarioResult;
+  graveyard: GraveyardItem[];
+}
+
+export interface ScenariosBundle {
+  meta: CompiledData['meta'];
+  default_key: string;
+  scenarios: Record<string, ScenarioResult>;
+}

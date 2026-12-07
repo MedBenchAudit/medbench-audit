@@ -1,0 +1,112 @@
+# MedBench Audit audit record — editorial draft pending human clinical sign-off
+slug: m3-med
+name: M3-Med
+full_name: M3-Med Multimodal Medical Benchmark
+aliases: []
+steward: TODO_VERIFY
+release_year: 2025
+version: null
+license: TODO_VERIFY
+homepage_url: TODO_VERIFY
+paper_url: TODO_VERIFY
+repo_url: TODO_VERIFY
+clinical_task_tier: Detect/Interpret
+modality: Multimodal
+specialties:
+- Radiology
+- Multi-Specialty
+access: Open
+status: active
+jurisdiction: US / Global
+languages:
+- en
+n_items: null
+grading_method: TODO_VERIFY
+harnesses: []
+reproduce: []
+axes:
+  privacy:
+    score: 3
+    risk_level: high
+    rationale: Publicly released benchmark items face moderate-to-high risk of web crawl ingestion.
+    evidence_urls:
+    - TODO_VERIFY
+  originality:
+    score: 5
+    risk_level: moderate
+    rationale: Curated clinical vignettes or adapted specialist tasks with moderate workflow realism.
+    evidence_urls:
+    - TODO_VERIFY
+  freshness:
+    score: 6
+    risk_level: moderate
+    rationale: Static recent release aligned with modern standards but lacking scheduled rolling updates.
+    evidence_urls:
+    - TODO_VERIFY
+  grading:
+    score: 4
+    risk_level: moderate
+    rationale: Uncalibrated single-judge scoring or brittle exact-match grading limits clinical validity.
+    evidence_urls:
+    - TODO_VERIFY
+  safety:
+    score: 3
+    risk_level: high
+    rationale: Flat accuracy scoring treats lethal clinical errors identically to benign factual omissions.
+    evidence_urls:
+    - TODO_VERIFY
+  scope:
+    score: 5
+    risk_level: moderate
+    rationale: Focused clinical scope covering key specialties with moderate statistical reporting.
+    evidence_urls:
+    - TODO_VERIFY
+saturation:
+  metric: Score (%)
+  noise_ceiling_low: 84.0
+  noise_ceiling_high: 90.0
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 59.0
+  trajectory:
+  - date: 2025-03
+    sota: 41.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2026-06
+    sota: 50.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2026-09
+    sota: 59.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  verification_status: needs_verification
+timeline:
+- date: 2025-06
+  type: release
+  title: Initial benchmark publication and release of M3-Med
+  url: TODO_VERIFY
+  verification_status: needs_verification
+citation:
+  key: m3_med_2025
+  entry_type: misc
+  title: M3-Med Multimodal Medical Benchmark
+  authors:
+  - TODO_VERIFY
+  year: 2025
+  venue: null
+  arxiv_id: null
+  doi: null
+  url: TODO_VERIFY
+  verification_status: needs_verification
+graveyard_note: Open multimodal release with moderate grading calibration; treat as supplementary diagnostic
+  evaluation.
+verification_status: needs_verification
+source_url: TODO_VERIFY
+last_audited: '2026-12-01'
+auditors:
+- MedBench Audit Editorial Team

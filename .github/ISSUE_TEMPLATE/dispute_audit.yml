@@ -1,0 +1,47 @@
+name: Dispute an Audit Score or Flag
+description: Challenge an axis score, veto cap, saturation threshold, or discrepancy record with primary evidence.
+title: "[Dispute] "
+labels: ["audit-dispute", "needs-review"]
+body:
+  - type: input
+    id: slug
+    attributes:
+      label: Benchmark Slug
+      placeholder: "e.g., medhelm"
+    validations:
+      required: true
+  - type: dropdown
+    id: axis
+    attributes:
+      label: Disputed Axis or Rule
+      options:
+        - privacy (Privacy & Leak Resistance)
+        - originality (Originality & Clinical Realism)
+        - freshness (Freshness & Guideline Currency)
+        - grading (Grading & Judge Validity)
+        - safety (Safety & Harm Sensitivity)
+        - scope (Scope & Statistical Rigor)
+        - saturation / label-noise ceiling
+        - harness discrepancy record
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Verifiable Evidence URLs
+      description: Link directly to peer-reviewed papers, errata, official documentation, or independent evaluation harness logs.
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Proposed Correction & Rationale
+    validations:
+      required: true
+  - type: checkboxes
+    id: coi
+    attributes:
+      label: Conflict of Interest Disclosure
+      options:
+        - label: I have disclosed any affiliation with the benchmark steward or evaluated model developer.
+          required: true

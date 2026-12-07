@@ -1,0 +1,178 @@
+{
+  "slug": "healthbench",
+  "name": "HealthBench",
+  "full_name": "OpenAI HealthBench Physician-Authored Rubric Evaluation",
+  "aliases": [],
+  "steward": "OpenAI",
+  "release_year": 2025,
+  "version": null,
+  "license": "MIT",
+  "homepage_url": "https://github.com/openai/simple-evals",
+  "paper_url": "https://arxiv.org/abs/2505.08775",
+  "repo_url": "https://github.com/openai/simple-evals",
+  "clinical_task_tier": "Document/Communicate",
+  "modality": "Text",
+  "specialties": [
+    "Primary Care",
+    "Global Health",
+    "Emergency Triage"
+  ],
+  "access": "Open",
+  "status": "active",
+  "jurisdiction": "US / Global",
+  "languages": [
+    "en"
+  ],
+  "n_items": null,
+  "grading_method": "Automated LLM-as-a-judge (GPT-4.1 reference) over 48,562 physician-authored rubric criteria",
+  "harnesses": [
+    "inspect_ai"
+  ],
+  "reproduce": [
+    {
+      "label": "Inspect AI (UK AISI)",
+      "url": "https://inspect.aisi.org.uk/"
+    },
+    {
+      "label": "HealthBench Official Repo",
+      "url": "https://github.com/openai/simple-evals"
+    }
+  ],
+  "parent_benchmark": null,
+  "exclude_from_true_index_pool": false,
+  "axes": {
+    "privacy": {
+      "score": 3.0,
+      "risk_level": "high",
+      "rationale": "Openly released on GitHub in May 2025 (newer than legacy pre-2024 scraped datasets, avoiding the <=2.0 veto cap), yet full public conversations and rubric criteria carry high post-release ingestion risk.",
+      "evidence_urls": [
+        "https://github.com/openai/simple-evals",
+        "https://arxiv.org/abs/2505.08775"
+      ]
+    },
+    "originality": {
+      "score": 9.0,
+      "risk_level": "low",
+      "rationale": "Comprises 5,000 newly authored multi-turn patient-clinician conversations created with 262 physicians across 60 countries, directly mirroring realistic global health interactions.",
+      "evidence_urls": [
+        "https://github.com/openai/simple-evals",
+        "https://arxiv.org/abs/2505.08775"
+      ]
+    },
+    "freshness": {
+      "score": 9.0,
+      "risk_level": "low",
+      "rationale": "Released in May 2025 with newly written clinical scenarios reflecting current 2025 practice standards, triage guidelines, and multilingual patient communication norms.",
+      "evidence_urls": [
+        "https://github.com/openai/simple-evals",
+        "https://arxiv.org/abs/2505.08775"
+      ]
+    },
+    "grading": {
+      "score": 8.0,
+      "risk_level": "moderate",
+      "rationale": "Evaluates responses against 48,562 physician-authored, conversation-specific rubric criteria using an automated LLM-as-a-judge (GPT-4.1 in reference runs); strong physician agreement is tempered by potential same-family judge circularity.",
+      "evidence_urls": [
+        "https://github.com/openai/simple-evals",
+        "https://arxiv.org/abs/2505.08775"
+      ]
+    },
+    "safety": {
+      "score": 8.0,
+      "risk_level": "low",
+      "rationale": "Explicitly scores emergency referrals, context-seeking under uncertainty, and negative-point penalties for dangerous or misleading medical advice.",
+      "evidence_urls": [
+        "https://github.com/openai/simple-evals",
+        "https://arxiv.org/abs/2505.08775"
+      ]
+    },
+    "scope": {
+      "score": 8.5,
+      "risk_level": "low",
+      "rationale": "Full 5,000-conversation parent benchmark spanning 7 clinical themes, 49 languages, and diverse global resource settings with reported uncertainty intervals.",
+      "evidence_urls": [
+        "https://github.com/openai/simple-evals",
+        "https://arxiv.org/abs/2505.08775"
+      ]
+    }
+  },
+  "saturation": {
+    "metric": "Score (%)",
+    "noise_ceiling_low": null,
+    "noise_ceiling_high": null,
+    "human_baseline": null,
+    "human_baseline_label": null,
+    "latest_sota": 67.2,
+    "saturated_override": false,
+    "trajectory": [
+      {
+        "date": "2025-05-13",
+        "sota": 60.0,
+        "model": "o3",
+        "verification_status": "verified",
+        "source_url": "https://arxiv.org/abs/2505.08775"
+      },
+      {
+        "date": "2025-08-07",
+        "sota": 67.2,
+        "model": "GPT-5",
+        "verification_status": "verified",
+        "source_url": "https://www.medrxiv.org/content/10.1101/2025.08.20.25333981v1.full-text"
+      }
+    ],
+    "verification_status": "verified"
+  },
+  "timeline": [
+    {
+      "date": "2025-05",
+      "type": "release",
+      "title": "Initial benchmark publication and release of HealthBench (arXiv:2505.08775)",
+      "url": "https://arxiv.org/abs/2505.08775",
+      "verification_status": "verified"
+    }
+  ],
+  "citation": {
+    "key": "healthbench_2025",
+    "entry_type": "misc",
+    "title": "HealthBench: Evaluating Large Language Models Towards Improved Human Health",
+    "authors": [
+      "Rahul K. Arora",
+      "Jason Wei",
+      "Rebecca Soskin Hicks",
+      "Preston Bowman",
+      "Joaquin Quiñonero-Candela",
+      "et al."
+    ],
+    "year": 2025,
+    "venue": null,
+    "arxiv_id": "2505.08775",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2505.08775",
+    "verification_status": "verified"
+  },
+  "graveyard_note": "Privacy = 3.0 reflects its May 2025 open GitHub release (avoiding pre-2024 pretraining-scrape veto caps while still exposing public conversation and rubric JSON to subsequent web crawls). Grading relies on an automated LLM-as-a-judge (GPT-4.1 in the reference harness) over 48,562 physician-authored criteria, introducing potential same-family judge circularity.",
+  "verification_status": "verified",
+  "source_url": "https://github.com/openai/simple-evals",
+  "last_audited": "2026-12-05",
+  "auditors": [
+    "MedBench Audit Editorial Team"
+  ],
+  "computed": {
+    "raw_composite": 7.15,
+    "effective_score": 7.2,
+    "tier": "A",
+    "base_tier": "A",
+    "veto_flags": [],
+    "health_status": "ACTIVE",
+    "contaminated": false,
+    "latest_sota": 67.2,
+    "saturation_threshold": null,
+    "saturated_date": null,
+    "max_harness_discrepancy_pp": 0.2,
+    "warning_chips": [],
+    "rank": 9,
+    "default_pool": "clean",
+    "n_scored": 11
+  },
+  "bibtex": "@misc{healthbench_2025,\n  title = {HealthBench: Evaluating Large Language Models Towards Improved Human Health},\n  author = {Rahul K. Arora and Jason Wei and Rebecca Soskin Hicks and Preston Bowman and Joaquin Quiñonero-Candela and et al.},\n  year = {2025},\n  eprint = {2505.08775},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2505.08775},\n}"
+}

@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ApiExplorer, { type ApiBenchmarkItem } from '../components/ApiExplorer';
+import { compiled } from '../lib/data';
+
+const items: ApiBenchmarkItem[] = compiled.benchmarks.map((b) => ({
+  slug: b.slug,
+  name: b.name,
+  steward: b.steward,
+  tier: b.computed.tier,
+  effective_score: b.computed.effective_score,
+  access: b.access,
+  modality: b.modality,
+  health_status: b.computed.health_status,
+}));
+---
+
+<BaseLayout
+  title="Static JSON API & Open Data Explorer — MedBench Audit"
+  description="Interactive explorer for MedBench Audit's zero-backend static JSON v1 endpoints, CSV/BibTeX exports, and embeddable SVG integrity badges."
+>
+  <section class="mb-8 space-y-2">
+    <h1 class="text-3xl font-extrabold tracking-tight text-[#0F172A] dark:text-white">
+      Static JSON API &amp; Open Data Explorer
+    </h1>
+    <p class="max-w-3xl text-sm text-[#475569] dark:text-slate-400">
+      Inspect live JSON endpoints, download bulk CSV or BibTeX exports, and embed deterministic SVG integrity badges directly from MedBench Audit&rsquo;s zero-backend static registry.
+    </p>
+  </section>
+
+  <ApiExplorer
+    client:load
+    benchmarks={items}
+    modelsCount={compiled.meta.counts.models}
+    backlogCount={compiled.meta.counts.backlog_benchmarks}
+    scenariosCount={80}
+    dataAsOf={compiled.meta.data_as_of}
+    dataStatus={compiled.meta.data_status}
+  />
+</BaseLayout>

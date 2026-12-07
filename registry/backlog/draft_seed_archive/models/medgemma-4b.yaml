@@ -1,0 +1,16 @@
+id: medgemma-4b
+name: MedGemma 4B
+developer: Google Health AI
+open_weight: true
+license: Health AI Developer Foundations Terms
+params_b: 4.0
+min_vram_gb: 4
+input_modalities:
+- text
+- image
+release_date: 2025-05
+vram_basis: Approximate 4-bit quantized inference estimate
+homepage_url: TODO_VERIFY
+verification_status: needs_verification
+source_url: TODO_VERIFY
+notes: Model metadata draft pending human verification.

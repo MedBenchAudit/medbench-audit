@@ -1,0 +1,14 @@
+# MedBench Audit — Verified harness variance discrepancy record
+id: medmcqa__deepseek-r1
+benchmark_slug: medmcqa
+model_id: deepseek-r1
+vendor_score: 82.2
+independent_score: 78.8
+independent_harness: vendor_reported
+scaffold_notes: MedAgentsBench (arXiv:2503.07459v3, 3-run mean) reported 82.2% vs
+  78.8% in the MedGemma Technical Report Table 3 (arXiv:2507.05201v3), a 3.4 pp prompt/scaffold
+  delta on MedMCQA.
+vendor_source_url: https://arxiv.org/html/2503.07459v3
+independent_source_url: https://arxiv.org/html/2507.05201v3
+date: '2025-07-08'
+verification_status: verified

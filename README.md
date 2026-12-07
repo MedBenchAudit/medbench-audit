@@ -1,0 +1,51 @@
+# MedBench Audit
+
+**MedBench Audit** is a standalone, zero-backend, open-science web observatory that audits the methodological integrity, leak resistance, clinical realism, and grading validity of medical & clinical AI benchmarks.
+
+> **Disambiguation:** MedBench Audit is an independent open-science meta-evaluation observatory auditing clinical AI benchmarks worldwide. It is not affiliated with Shanghai AI Lab's MedBench benchmark suite, Microsoft's healthcare-ai-model-evaluator, or any AI model developer.
+
+## Architecture
+
+- **Registry (`registry/`):** Human-audited YAML files for 17 active Golden Core medical AI benchmarks (+28 queued backlog suites), 22 representative models (2025 & 2026 cohorts, closed and open-weight), 64 verified score records, and 6 empirical harness discrepancy records.
+- **Engine (`engine/`):** Python 3.11+ Pydantic v2 validator, deterministic 6-axis weighted scorer with veto caps, Clinical True Index v1 & Exam-Maxxing Boost calculator, SVG integrity badge generator, static API/CSV/BibTeX exporter, and open-source/literature monitoring pipelines.
+- **Frontend (`web/`):** Astro 5 (`output: "static"`) + React 19 interactive islands + Tailwind CSS v4 + Apache ECharts + Fuse.js. Deploys cleanly to Cloudflare Pages (`web/dist`) with zero runtime backend.
+
+## Quick Start
+
+### Python Engine
+
+```bash
+uv sync --extra dev
+uv run pytest -v
+uv run python -m engine.cli validate
+uv run python -m engine.cli build
+```
+
+Run `uv run python -m engine.cli validate --strict` to enforce zero `needs_verification` or `TODO_VERIFY` entries before production releases.
+
+### Static Frontend
+
+```bash
+cd web
+npm install
+npm run dev
+```
+
+Build for static deployment:
+
+```bash
+cd web
+npm run check
+npm run build
+```
+
+### Environment Variables (Forks & Deployments)
+
+- `PUBLIC_REPO_URL`: Set to your repository URL (defaults to `https://github.com/MedBenchAudit/medbench-audit`) so "Dispute This Audit" links target your fork.
+- `PUBLIC_SITE_URL`: Set to your deployed origin (defaults to `https://medbenchaudit.org`) for canonical URLs and embeddable SVG badge Markdown.
+- `PUBLIC_SHOW_DRAFT_INDICATORS`: Set to `"false"` to hide amber `Unverified Draft` pills (defaults to `"true"`).
+
+## Licenses
+
+- Code (`engine/`, `web/`, `tests/`): [MIT](LICENSE-CODE)
+- Registry & Compiled Data (`registry/`, `web/public/api/`, `web/public/exports/`, `web/public/badges/`): [CC-BY-4.0](LICENSE-DATA)

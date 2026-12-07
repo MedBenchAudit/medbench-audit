@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LandingGateway, {
+  type IllusionBarItem,
+  type SpotlightItem,
+} from '../components/LandingGateway';
+import { compiled } from '../lib/data';
+
+const { stats, meta, benchmarks, scores, graveyard, true_index_default, discrepancies } = compiled;
+const graveyardCount = graveyard.filter((g) => g.health_status === 'SATURATED').length;
+const medhelm = benchmarks.find((b) => b.slug === 'medhelm') ?? benchmarks[0];
+const medqa = benchmarks.find((b) => b.slug === 'medqa-usmle') ?? benchmarks[benchmarks.length - 1];
+
+const scoreMap = new Map<string, number>();
+for (const rec of scores) {
+  const mid = String(rec.model_id ?? '');
+  const slug = String(rec.benchmark_slug ?? '');
+  const val = Number(rec.score);
+  if (mid && slug && !Number.isNaN(val)) {
+    scoreMap.set(`${mid}__${slug}`, val);
+  }
+}
+
+const geminiRow =
+  true_index_default.models.find((m) => m.model_id === 'gemini-2-5-pro') ??
+  true_index_default.models[0];
+
+const illusionBars: IllusionBarItem[] = [
+  {
+    slug: 'mmlu-professional-medicine',
+    label: 'MMLU-Pro Medicine',
+    score: scoreMap.get('gemini-2-5-pro__mmlu-professional-medicine') ?? 96.3,
+    pool: 'exposed',
+    detail: 'Pretraining-exposed 4-choice MCQ',
+  },
+  {
+    slug: 'medqa-usmle',
+    label: 'MedQA (USMLE)',
+    score: scoreMap.get('gemini-2-5-pro__medqa-usmle') ?? 92.6,
+    pool: 'exposed',
+    detail: 'Public leak veto · Saturated',
+  },
+  {
+    slug: 'medmcqa',
+    label: 'MedMCQA',
+    score: scoreMap.get('gemini-2-5-pro__medmcqa') ?? 81.1,
+    pool: 'exposed',
+    detail: 'Indian PG recall · Saturated',
+  },
+  {
+    slug: 'medhelm',
+    label: 'Stanford MedHELM',
+    score: scoreMap.get('gemini-2-5-pro__medhelm') ?? 51.9,
+    pool: 'clean',
+    detail: '37 real EHR & clinical scenarios',
+  },
+  {
+    slug: 'healthbench',
+    label: 'OpenAI HealthBench',
+    score: scoreMap.get('gemini-2-5-pro__healthbench') ?? 49.7,
+    pool: 'clean',
+    detail: 'Multi-turn clinician rubric eval',
+  },
+  {
+    slug: 'shanghai-medbench-v4',
+    label: 'MedBench v4',
+    score: scoreMap.get('gemini-2-5-pro__shanghai-medbench-v4') ?? 53.5,
+    pool: 'clean',
+    detail: 'Private held-out Chinese clinical suite',
+  },
+];
+
+const hbDisc = discrepancies.find((d) => d.id === 'healthbench-professional__claude-opus-5-5');
+const mhDisc = discrepancies.find((d) => d.id === 'medhelm__deepseek-r1');
+
+const spotlights: SpotlightItem[] = [
+  {
+    slug: 'healthbench-professional',
+    benchmarkName: 'HealthBench Professional',
+    modelName: 'Claude Opus 5.5',
+    badge: 'Verbosity Penalty',
+    headline: 'Verbosity penalty flips headline score by -11.5 pp',
+    summary:
+      'Raw rubric quality reached 71.4%, but averaging 5,931 characters triggered the -1.47 pp / 500-char verbosity penalty down to 59.9%.',
+    vendorScore: hbDisc?.vendor_score ?? 71.4,
+    independentScore: hbDisc?.independent_score ?? 59.9,
+    deltaLabel: '-11.5 pp verbosity',
+    tone: 'amber',
+  },
+  {
+    slug: 'medhelm',
+    benchmarkName: 'Stanford MedHELM',
+    modelName: 'DeepSeek R1',
+    badge: 'Cohort Expansion',
+    headline: 'Expanded EHR scenario cohort shifts DeepSeek R1 by -9.5 pp',
+    summary:
+      'Moving from the May 2025 v1 paper subset (66.0% win rate) to the expanded v4.0.0 37-scenario suite lowered win rate to 56.5%.',
+    vendorScore: mhDisc?.vendor_score ?? 66.0,
+    independentScore: mhDisc?.independent_score ?? 56.5,
+    deltaLabel: '-9.5 pp cohort shift',
+    tone: 'teal',
+  },
+  {
+    slug: 'healthadminbench',
+    benchmarkName: 'HealthAdminBench',
+    modelName: 'Claude Opus 4.6',
+    badge: 'Scaffold Swing',
+    headline: 'Accessibility-tree vs screenshot harness swings score +37.1 pp',
+    summary:
+      'Under standardized screenshot-only computer-use evaluation Claude Opus 4.6 scores 14.8%, versus 51.9% when granted DOM accessibility trees.',
+    vendorScore: 51.9,
+    independentScore: 14.8,
+    deltaLabel: '+37.1 pp scaffold gap',
+    tone: 'rose',
+  },
+];
+
+const citationBibtex = `@misc{medbenchaudit2026,
+  title = {MedBench Audit: Open-Science Meta-Evaluation Observatory for Clinical AI Benchmarks},
+  author = {{MedBench Audit Contributors}},
+  year = {2026},
+  url = {https://medbenchaudit.org},
+  note = {CC-BY-4.0 Registry, 17 Audited Suites, Verified v1.0.0}
+}`;
+---
+
+<BaseLayout
+  title="MedBench Audit — Clinical AI Benchmark Integrity Observatory"
+  description="Open-science meta-evaluation observatory auditing 17 clinical AI benchmarks to expose exam-maxxing, public leakage, and saturation."
+  fullBleed={true}
+>
+  <LandingGateway
+    client:load
+    stats={stats}
+    scoreRecordsCount={meta.counts.score_records}
+    graveyardCount={graveyardCount}
+    medhelm={medhelm}
+    medqa={medqa}
+    illusionBars={illusionBars}
+    spotlights={spotlights}
+    trueIndexSample={{
+      name: 'Gemini 2.5 Pro',
+      rawMean: geminiRow?.raw_unfiltered_mean ?? 74.9,
+      trueIndex: geminiRow?.adjusted_index ?? 44.4,
+      gapPp: geminiRow?.exam_maxxing_boost_pp ?? 29.1,
+    }}
+    citationBibtex={citationBibtex}
+  />
+</BaseLayout>

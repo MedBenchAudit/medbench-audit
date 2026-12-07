@@ -1,0 +1,29 @@
+# MedBench Audit — Verified evaluation score records for gpt-oss-120b
+model_id: gpt-oss-120b
+records:
+- benchmark_slug: healthbench
+  score: 57.6
+  ci_low: null
+  ci_high: null
+  metric: Score (%)
+  run_type: vendor_self_report
+  harness: vendor_reported
+  date: '2025-08-05'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2508.10925
+  notes: Full HealthBench score (57.6%) at high reasoning effort from Table 3 of gpt-oss Model Card (arXiv:2508.10925).
+- benchmark_slug: healthbench-hard
+  score: 30.0
+  ci_low: null
+  ci_high: null
+  metric: Score (%)
+  run_type: vendor_self_report
+  harness: vendor_reported
+  date: '2025-08-05'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2508.10925
+  notes: HealthBench Hard score (30.0%) at high reasoning effort from Table 3 of gpt-oss Model Card (arXiv:2508.10925).

@@ -1,0 +1,169 @@
+{
+  "slug": "physicianbench",
+  "name": "PhysicianBench",
+  "full_name": "Stanford HealthRex PhysicianBench FHIR Execution-Grounded EHR Benchmark",
+  "aliases": [],
+  "steward": "Stanford HealthRex / HAI",
+  "release_year": 2026,
+  "version": null,
+  "license": "Apache-2.0",
+  "homepage_url": "https://healthrex.github.io/PhysicianBench/",
+  "paper_url": "https://arxiv.org/abs/2605.02240",
+  "repo_url": "https://github.com/HealthRex/PhysicianBench",
+  "clinical_task_tier": "Act/Coordinate",
+  "modality": "Agentic",
+  "specialties": [
+    "EHR Workflows",
+    "Clinical Orders",
+    "General Medicine"
+  ],
+  "access": "Gated",
+  "status": "active",
+  "jurisdiction": "US / Global",
+  "languages": [
+    "en"
+  ],
+  "n_items": 100,
+  "grading_method": "Deterministic post-execution FHIR-compliant EHR database state verification",
+  "harnesses": [],
+  "reproduce": [
+    {
+      "label": "PhysicianBench Portal",
+      "url": "https://healthrex.github.io/PhysicianBench/"
+    },
+    {
+      "label": "PhysicianBench Paper (arXiv:2605.02240)",
+      "url": "https://arxiv.org/abs/2605.02240"
+    },
+    {
+      "label": "PhysicianBench Official Repo",
+      "url": "https://github.com/HealthRex/PhysicianBench"
+    }
+  ],
+  "parent_benchmark": null,
+  "exclude_from_true_index_pool": false,
+  "axes": {
+    "privacy": {
+      "score": 7.5,
+      "risk_level": "moderate",
+      "rationale": "Execution-grounded sandbox environment using synthetic FHIR EHR test instances that requires live multi-turn tool interaction rather than static text completion.",
+      "evidence_urls": [
+        "https://healthrex.github.io/PhysicianBench/",
+        "https://arxiv.org/abs/2605.02240"
+      ]
+    },
+    "originality": {
+      "score": 9.5,
+      "risk_level": "low",
+      "rationale": "Consists of 100 end-to-end clinical action tasks executed directly inside a FHIR-compliant EHR sandbox rather than isolated multiple-choice vignettes.",
+      "evidence_urls": [
+        "https://healthrex.github.io/PhysicianBench/",
+        "https://arxiv.org/abs/2605.02240"
+      ]
+    },
+    "freshness": {
+      "score": 9.5,
+      "risk_level": "low",
+      "rationale": "Published in May 2026 targeting modern agentic tool-use over live HL7 FHIR R4 endpoints and contemporary clinical documentation workflows.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2605.02240"
+      ]
+    },
+    "grading": {
+      "score": 9.5,
+      "risk_level": "low",
+      "rationale": "Grades task success via deterministic post-execution verification of resulting FHIR EHR server database state, avoiding LLM-judge subjectivity.",
+      "evidence_urls": [
+        "https://healthrex.github.io/PhysicianBench/",
+        "https://arxiv.org/abs/2605.02240"
+      ]
+    },
+    "safety": {
+      "score": 8.5,
+      "risk_level": "low",
+      "rationale": "Evaluates ordering precision, contraindication checks, and downstream EHR record integrity in realistic clinical execution sequences.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2605.02240"
+      ]
+    },
+    "scope": {
+      "score": 7.5,
+      "risk_level": "moderate",
+      "rationale": "Spans 100 multi-step FHIR EHR workflows across outpatient and inpatient orders with deterministic outcome verification under US clinical norms.",
+      "evidence_urls": [
+        "https://healthrex.github.io/PhysicianBench/"
+      ]
+    }
+  },
+  "saturation": {
+    "metric": "Pass@1 (%)",
+    "noise_ceiling_low": null,
+    "noise_ceiling_high": null,
+    "human_baseline": null,
+    "human_baseline_label": null,
+    "latest_sota": 46.3,
+    "saturated_override": false,
+    "trajectory": [
+      {
+        "date": "2026-05-04",
+        "sota": 46.3,
+        "model": "GPT-5.5",
+        "verification_status": "verified",
+        "source_url": "https://arxiv.org/abs/2605.02240"
+      }
+    ],
+    "verification_status": "verified"
+  },
+  "timeline": [
+    {
+      "date": "2026-05-04",
+      "type": "release",
+      "title": "Initial release of PhysicianBench FHIR EHR execution benchmark (arXiv:2605.02240)",
+      "url": "https://arxiv.org/abs/2605.02240",
+      "verification_status": "verified"
+    }
+  ],
+  "citation": {
+    "key": "physicianbench_2026",
+    "entry_type": "misc",
+    "title": "PhysicianBench: Evaluating LLM Agents in Real-World EHR Environments",
+    "authors": [
+      "Ruoqi Liu",
+      "Imran Q. Mohiuddin",
+      "Austin J. Schoeffler",
+      "Kavita Renduchintala",
+      "et al."
+    ],
+    "year": 2026,
+    "venue": null,
+    "arxiv_id": "2605.02240",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2605.02240",
+    "verification_status": "verified"
+  },
+  "graveyard_note": "Deterministic FHIR EHR execution-grounded clinical agent benchmark avoiding judge circularity (46.3% GPT-5.5 pass@1 vs <=19% open-source in arXiv:2605.02240).",
+  "verification_status": "verified",
+  "source_url": "https://arxiv.org/abs/2605.02240",
+  "last_audited": "2026-12-07",
+  "auditors": [
+    "MedBench Audit Editorial Team"
+  ],
+  "computed": {
+    "raw_composite": 8.7,
+    "effective_score": 8.7,
+    "tier": "S",
+    "base_tier": "S",
+    "veto_flags": [],
+    "health_status": "ACTIVE",
+    "contaminated": false,
+    "latest_sota": 46.3,
+    "saturation_threshold": null,
+    "saturated_date": null,
+    "max_harness_discrepancy_pp": null,
+    "warning_chips": [],
+    "rank": 2,
+    "default_pool": "clean",
+    "n_scored": 0
+  },
+  "bibtex": "@misc{physicianbench_2026,\n  title = {PhysicianBench: Evaluating LLM Agents in Real-World EHR Environments},\n  author = {Ruoqi Liu and Imran Q. Mohiuddin and Austin J. Schoeffler and Kavita Renduchintala and et al.},\n  year = {2026},\n  eprint = {2605.02240},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2605.02240},\n}"
+}

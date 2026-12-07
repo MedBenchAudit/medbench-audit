@@ -1,0 +1,55 @@
+# MedBench Audit — Verified evaluation score records for gpt-5
+model_id: gpt-5
+records:
+- benchmark_slug: healthbench
+  score: 67.2
+  ci_low: null
+  ci_high: null
+  metric: Score (%)
+  run_type: vendor_self_report
+  harness: vendor_reported
+  date: '2025-08-07'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://www.medrxiv.org/content/10.1101/2025.08.20.25333981v1.full-text
+  notes: Full HealthBench score (67.2%) reported for GPT-5 thinking citing OpenAI GPT-5 release.
+- benchmark_slug: healthbench-hard
+  score: 46.2
+  ci_low: null
+  ci_high: null
+  metric: Score (%)
+  run_type: vendor_self_report
+  harness: vendor_reported
+  date: '2025-08-07'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://cdn.openai.com/gpt-5-system-card.pdf
+  notes: HealthBench Hard score (46.2%) for gpt-5-thinking in OpenAI GPT-5 System Card.
+- benchmark_slug: medhelm
+  score: 70.3
+  ci_low: null
+  ci_high: null
+  metric: Score (%)
+  run_type: independent
+  harness: helm
+  date: '2025-08-07'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://crfm.stanford.edu/helm/medhelm/latest/
+  notes: Mean win rate (0.703) for GPT-5 (2025-08-07) on Stanford CRFM MedHELM latest leaderboard.
+- benchmark_slug: shanghai-medbench-v4
+  score: 54.9
+  ci_low: null
+  ci_high: null
+  metric: Score (%)
+  run_type: independent
+  harness: official_leaderboard
+  date: '2025-11-18'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2511.14439
+  notes: Top multimodal overall score (54.9/100) for GPT-5 reported in MedBench v4 paper abstract (arXiv:2511.14439).

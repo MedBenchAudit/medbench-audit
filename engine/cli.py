@@ -1,0 +1,430 @@
+"""CLI entry point for MedBench Audit: validate, build, new-audit, check-links."""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import datetime
+import re
+import sys
+from pathlib import Path
+from typing import Any
+
+import httpx
+import yaml
+
+from engine.exports import build_compiled, write_outputs
+from engine.import_scores import ScoreImportError, import_scores_csv
+from engine.probe_metadata import probe_missing_metadata
+from engine.schemas import RegistryError, find_unverified, load_registry
+from engine.signoff import generate_signoff
+from engine.strict_gaps import generate_strict_gaps_report
+from engine.verify_citations import verify_citations
+
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+_HTTP_RE = re.compile(r"^https?://")
+
+
+def _cmd_validate(
+    registry_dir: Path, strict: bool, report_path: Path | None = None
+) -> int:
+    try:
+        reg = load_registry(registry_dir)
+    except RegistryError as exc:
+        print(f"VALIDATION FAILED ({len(exc.errors)} error(s)):", file=sys.stderr)
+        for err in exc.errors:
+            print(f"  - {err}", file=sys.stderr)
+        return 1
+
+    backlog_note = (
+        f" ({len(reg.backlog_benchmarks)} backlog)" if reg.backlog_benchmarks else ""
+    )
+    print(
+        f"OK: {len(reg.benchmarks)} benchmarks{backlog_note}, {len(reg.models)} models, "
+        f"{len(reg.scores)} score records, {len(reg.discrepancies)} discrepancies"
+    )
+    if strict:
+        unverified = find_unverified(reg)
+        if report_path is not None:
+            gap_summary = generate_strict_gaps_report(registry_dir, report_path)
+            print(
+                f"STRICT GAP REPORT: {gap_summary['total']} paths "
+                f"(benchmarks: {gap_summary['benchmarks']}, models: {gap_summary['models']}, "
+                f"saturation: {gap_summary['saturation']}) -> {gap_summary['out_path']}"
+            )
+        if unverified:
+            print(
+                f"STRICT FAILED: {len(unverified)} unverified or TODO_VERIFY entries found:",
+                file=sys.stderr,
+            )
+            for item in unverified[:50]:
+                print(f"  - {item}", file=sys.stderr)
+            if len(unverified) > 50:
+                print(f"  ... and {len(unverified) - 50} more", file=sys.stderr)
+            return 1
+        print("STRICT OK: 0 unverified or TODO_VERIFY entries")
+    return 0
+
+
+def _cmd_build(registry_dir: Path, web_dir: Path) -> int:
+    try:
+        reg = load_registry(registry_dir)
+    except RegistryError as exc:
+        print(f"BUILD FAILED during validation ({len(exc.errors)} error(s)):", file=sys.stderr)
+        for err in exc.errors:
+            print(f"  - {err}", file=sys.stderr)
+        return 1
+
+    compiled, scenarios_bundle = build_compiled(reg)
+    counts = write_outputs(compiled, scenarios_bundle, web_dir)
+    print(
+        f"BUILT: {counts['benchmarks']} benchmarks, {counts['badges']} SVG badges, "
+        f"{counts['scenarios']} True Index scenarios -> {web_dir}"
+    )
+    return 0
+
+
+def _cmd_new_audit(registry_dir: Path, slug: str, name: str, backlog: bool = False) -> int:
+    base_dir = registry_dir / "backlog" / "benchmarks" if backlog else registry_dir / "benchmarks"
+    target = base_dir / f"{slug}.yaml"
+    if target.exists():
+        print(f"ERROR: {target} already exists; refusing to overwrite.", file=sys.stderr)
+        return 1
+
+    today = datetime.date.today().isoformat()
+    bib_key = slug.replace("-", "_")
+    axis_tpl = {
+        "score": 0.0,
+        "risk_level": "high",
+        "rationale": "TODO_VERIFY: pending editorial audit of this axis.",
+        "evidence_urls": ["TODO_VERIFY"],
+    }
+    doc = {
+        "slug": slug,
+        "name": name,
+        "full_name": name,
+        "aliases": [],
+        "steward": "TODO_VERIFY",
+        "release_year": datetime.date.today().year,
+        "version": None,
+        "license": "TODO_VERIFY",
+        "homepage_url": "TODO_VERIFY",
+        "paper_url": "TODO_VERIFY",
+        "repo_url": "TODO_VERIFY",
+        "clinical_task_tier": "Detect/Interpret",
+        "modality": "Text",
+        "specialties": ["General Medicine"],
+        "access": "Open",
+        "status": "active",
+        "jurisdiction": "TODO_VERIFY",
+        "languages": ["en"],
+        "n_items": None,
+        "grading_method": "TODO_VERIFY",
+        "harnesses": [],
+        "reproduce": [],
+        "axes": {
+            "privacy": dict(axis_tpl),
+            "originality": dict(axis_tpl),
+            "freshness": dict(axis_tpl),
+            "grading": dict(axis_tpl),
+            "safety": dict(axis_tpl),
+            "scope": dict(axis_tpl),
+        },
+        "saturation": {
+            "metric": "Accuracy (%)",
+            "noise_ceiling_low": None,
+            "noise_ceiling_high": None,
+            "human_baseline": None,
+            "human_baseline_label": None,
+            "latest_sota": None,
+            "trajectory": [],
+            "verification_status": "needs_verification",
+        },
+        "timeline": [
+            {
+                "date": today[:7],
+                "type": "release",
+                "title": f"Initial draft audit created for {name}",
+                "url": "TODO_VERIFY",
+                "verification_status": "needs_verification",
+            }
+        ],
+        "citation": {
+            "key": bib_key,
+            "entry_type": "misc",
+            "title": name,
+            "authors": ["TODO_VERIFY"],
+            "year": datetime.date.today().year,
+            "venue": None,
+            "arxiv_id": None,
+            "doi": None,
+            "url": "TODO_VERIFY",
+            "verification_status": "needs_verification",
+        },
+        "graveyard_note": None,
+        "verification_status": "needs_verification",
+        "source_url": "TODO_VERIFY",
+        "last_audited": today,
+        "auditors": ["MedBench Audit Editorial Team"],
+    }
+    target.parent.mkdir(parents=True, exist_ok=True)
+    header = "# MedBench Audit audit record — editorial draft pending human clinical sign-off\n"
+    body = yaml.safe_dump(doc, sort_keys=False, allow_unicode=True, width=100)
+    target.write_text(header + body, encoding="utf-8")
+    print(f"CREATED: {target}")
+    return 0
+
+
+def _collect_urls(obj: Any, out: set[str]) -> None:
+    if isinstance(obj, dict):
+        for v in obj.values():
+            _collect_urls(v, out)
+    elif isinstance(obj, list):
+        for item in obj:
+            _collect_urls(item, out)
+    elif isinstance(obj, str) and _HTTP_RE.match(obj):
+        out.add(obj)
+
+
+async def _check_urls_async(
+    urls: list[str], timeout: float, concurrency: int
+) -> list[tuple[str, str]]:
+    sem = asyncio.Semaphore(concurrency)
+    failures: list[tuple[str, str]] = []
+
+    async with httpx.AsyncClient(
+        timeout=timeout,
+        follow_redirects=True,
+        headers={"User-Agent": "MedBenchAudit-LinkChecker/1.0"},
+    ) as client:
+
+        async def _probe(url: str) -> None:
+            async with sem:
+                try:
+                    resp = await client.head(url)
+                    if resp.status_code in (405, 403, 400):
+                        resp = await client.get(url)
+                    if resp.status_code >= 400:
+                        failures.append((url, f"HTTP {resp.status_code}"))
+                except httpx.HTTPError as exc:
+                    failures.append((url, str(exc)))
+
+        await asyncio.gather(*(_probe(u) for u in urls))
+    return failures
+
+
+def _cmd_check_links(
+    registry_dir: Path, timeout: float, concurrency: int, warn_only: bool
+) -> int:
+    try:
+        reg = load_registry(registry_dir)
+    except RegistryError as exc:
+        print(f"ERROR loading registry: {exc}", file=sys.stderr)
+        return 1
+
+    url_set: set[str] = set()
+    for data in reg.raw.values():
+        _collect_urls(data, url_set)
+    urls = sorted(url_set)
+    print(f"Checking {len(urls)} unique HTTP(S) URLs...")
+    failures = asyncio.run(_check_urls_async(urls, timeout=timeout, concurrency=concurrency))
+    if failures:
+        for url, reason in sorted(failures):
+            print(f"  FAIL: {url} -> {reason}", file=sys.stderr)
+        if warn_only:
+            print(f"WARN: {len(failures)} URL(s) failed (--warn-only set)")
+            return 0
+        return 1
+    print(f"OK: all {len(urls)} URLs reachable")
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="medbench-audit", description="MedBench Audit CLI")
+    parser.add_argument(
+        "--registry",
+        type=Path,
+        default=_REPO_ROOT / "registry",
+        help="Path to registry directory",
+    )
+    parser.add_argument(
+        "--web-dir",
+        type=Path,
+        default=_REPO_ROOT / "web",
+        help="Path to web directory",
+    )
+
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_val = sub.add_parser("validate", help="Validate all registry YAML files")
+    p_val.add_argument(
+        "--strict",
+        action="store_true",
+        help="Fail if any needs_verification or TODO_VERIFY entry exists",
+    )
+    p_val.add_argument(
+        "--report",
+        type=Path,
+        default=None,
+        help="Optional Markdown output path for grouped strict-gap checklist (used with --strict)",
+    )
+
+    sub.add_parser("build", help="Compile registry into JSON, CSV, BibTeX, and SVG badges")
+
+    p_new = sub.add_parser("new-audit", help="Scaffold a new benchmark YAML audit template")
+    p_new.add_argument("slug", help="Benchmark slug (lowercase alphanumeric + hyphens)")
+    p_new.add_argument("--name", required=True, help="Display name of the benchmark")
+    p_new.add_argument(
+        "--backlog",
+        action="store_true",
+        help="Write template into registry/backlog/benchmarks/ instead of active benchmarks/",
+    )
+
+    p_links = sub.add_parser("check-links", help="Check all HTTP(S) URLs in the registry")
+    p_links.add_argument("--timeout", type=float, default=10.0)
+    p_links.add_argument("--concurrency", type=int, default=8)
+    p_links.add_argument("--warn-only", action="store_true")
+
+    p_cit = sub.add_parser(
+        "verify-citations",
+        help="Query arXiv, Crossref, and GitHub APIs and write reports/citation_verification.md",
+    )
+    p_cit.add_argument(
+        "--out",
+        type=Path,
+        default=_REPO_ROOT / "reports" / "citation_verification.md",
+        help="Output Markdown report path",
+    )
+    p_cit.add_argument("--timeout", type=float, default=15.0)
+
+    p_sig = sub.add_parser(
+        "generate-signoff",
+        help="Generate reports/golden_core_signoff.md clinical sign-off worksheet",
+    )
+    p_sig.add_argument(
+        "--out",
+        type=Path,
+        default=_REPO_ROOT / "reports" / "golden_core_signoff.md",
+        help="Output Markdown sign-off worksheet path",
+    )
+    p_sig.add_argument("--timeout", type=float, default=15.0)
+
+    p_probe = sub.add_parser(
+        "probe-metadata",
+        help="Read-only discovery of missing repo/license metadata via arXiv, HF, and GitHub",
+    )
+    p_probe.add_argument(
+        "--out",
+        type=Path,
+        default=_REPO_ROOT / "reports" / "missing_metadata_probe.md",
+        help="Output Markdown probe report path",
+    )
+    p_probe.add_argument("--timeout", type=float, default=12.0)
+
+    p_imp = sub.add_parser(
+        "import-scores",
+        help="Validate and import human-verified evaluation scores from CSV into registry/scores/",
+    )
+    p_imp.add_argument("csv_path", type=Path, help="Path to human-verified scores CSV")
+    p_imp.add_argument(
+        "--sync-sota",
+        action="store_true",
+        help="Update saturation.latest_sota when imported score exceeds current latest_sota",
+    )
+    p_imp.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Validate CSV against registry without modifying any YAML files",
+    )
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+
+    if args.command == "validate":
+        return _cmd_validate(args.registry, strict=args.strict, report_path=args.report)
+    if args.command == "build":
+        return _cmd_build(args.registry, args.web_dir)
+    if args.command == "new-audit":
+        return _cmd_new_audit(args.registry, slug=args.slug, name=args.name, backlog=args.backlog)
+    if args.command == "check-links":
+        return _cmd_check_links(
+            args.registry,
+            timeout=args.timeout,
+            concurrency=args.concurrency,
+            warn_only=args.warn_only,
+        )
+    if args.command == "verify-citations":
+        try:
+            summary = verify_citations(args.registry, out_path=args.out, timeout=args.timeout)
+        except RegistryError as exc:
+            print(f"ERROR loading registry: {exc}", file=sys.stderr)
+            return 1
+        print(
+            f"VERIFIED: {summary['benchmarks']} benchmarks | "
+            f"arXiv {summary['arxiv_ok']}/{summary['arxiv_total']} | "
+            f"Crossref {summary['crossref_ok']}/{summary['crossref_total']} | "
+            f"Repos {summary['repo_ok']}/{summary['repo_total']} | "
+            f"{summary['warnings']} warnings, {summary['homonyms']} homonym pairs "
+            f"-> {summary['out_path']}"
+        )
+        return 0
+    if args.command == "generate-signoff":
+        try:
+            res = generate_signoff(args.registry, out_path=args.out, timeout=args.timeout)
+        except RegistryError as exc:
+            print(f"ERROR loading registry: {exc}", file=sys.stderr)
+            return 1
+        bd = res["strict_breakdown"]
+        print(
+            f"SIGNOFF WORKSHEET: {res['benchmarks']} Golden Core benchmarks, "
+            f"{res['models']} flagship models | {res['mismatches']} citation/license mismatches | "
+            f"{res['strict_unverified']} strict unverified paths "
+            f"(benchmarks: {bd['benchmarks']}, models: {bd['models']}, "
+            f"scores/discrepancies: {bd['scores_discrepancies']}) -> {res['out_path']}"
+        )
+        return 0
+    if args.command == "probe-metadata":
+        try:
+            res = probe_missing_metadata(args.registry, out_path=args.out, timeout=args.timeout)
+        except RegistryError as exc:
+            print(f"ERROR loading registry: {exc}", file=sys.stderr)
+            return 1
+        ep = (
+            f"HTTP {res['endpoint_status']}"
+            if res["endpoint_status"] is not None
+            else f"UNREACHABLE ({res['endpoint_error']})"
+        )
+        print(
+            f"PROBED: {res['benchmarks_probed']} benchmarks | "
+            f"GitHub 200: {res['github_200']} | HF 200: {res['hf_200']} | "
+            f"OpenCompass: {ep} -> {res['out_path']}"
+        )
+        return 0
+    if args.command == "import-scores":
+        try:
+            res = import_scores_csv(
+                args.registry,
+                csv_path=args.csv_path,
+                sync_sota=args.sync_sota,
+                dry_run=args.dry_run,
+            )
+        except (RegistryError, ScoreImportError) as exc:
+            print(f"IMPORT FAILED ({len(exc.errors)} error(s)):", file=sys.stderr)
+            for err in exc.errors:
+                print(f"  - {err}", file=sys.stderr)
+            return 1
+        mode = "DRY-RUN" if res["dry_run"] else "IMPORTED"
+        print(
+            f"{mode}: {res['imported']} verified score row(s) across "
+            f"{res['models_updated']} model file(s) ({res['sota_updated']} SOTA update(s))"
+        )
+        return 0
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

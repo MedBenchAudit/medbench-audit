@@ -1,0 +1,112 @@
+# MedBench Audit record — verified primary-source 2026 process-oriented clinical benchmark
+slug: shanghai-medbench-v5
+name: MedBench v5
+full_name: Shanghai AI Lab MedBench v5 Dynamic Process-Oriented Clinical Benchmark
+aliases: []
+steward: Shanghai AI Laboratory
+release_year: 2026
+version: v5
+license: Proprietary / Portal Evaluation Terms
+homepage_url: https://arxiv.org/abs/2606.24155
+paper_url: https://arxiv.org/abs/2606.24155
+repo_url: null
+clinical_task_tier: Act/Coordinate
+modality: Multimodal
+specialties:
+- Multi-Specialty
+- Multimodal Reasoning
+- Clinical Safety
+access: Private
+status: active
+jurisdiction: China / International
+languages:
+- zh
+- en
+n_items: null
+grading_method: Dynamic process-oriented hallucination-aware multi-dimensional clinical verification on held-out cloud evaluation platform
+harnesses: []
+reproduce:
+- label: MedBench v5 Paper (arXiv:2606.24155)
+  url: https://arxiv.org/abs/2606.24155
+parent_benchmark: null
+exclude_from_true_index_pool: false
+axes:
+  privacy:
+    score: 9.0
+    risk_level: low
+    rationale: Cloud-hosted private evaluation suite superseding MedBench v4 with held-out dynamic multimodal and clinical reasoning test pools.
+    evidence_urls:
+    - https://arxiv.org/abs/2606.24155
+  originality:
+    score: 9.0
+    risk_level: low
+    rationale: Introduces dynamic process-oriented clinical scenarios and hallucination-aware multimodal tracks that go beyond static Q&A pairs.
+    evidence_urls:
+    - https://arxiv.org/abs/2606.24155
+  freshness:
+    score: 9.5
+    risk_level: low
+    rationale: Published June 2026 superseding MedBench v4 with continuously refreshed evaluation tracks and current clinical guidelines.
+    evidence_urls:
+    - https://arxiv.org/abs/2606.24155
+  grading:
+    score: 8.5
+    risk_level: low
+    rationale: Adds process-oriented step verification and hallucination detection checks over clinical reasoning trajectories rather than final-answer-only grading.
+    evidence_urls:
+    - https://arxiv.org/abs/2606.24155
+  safety:
+    score: 8.5
+    risk_level: low
+    rationale: Explicitly audits clinical hallucination rates, unsupported assertions, and safety failures during multi-step clinical processes.
+    evidence_urls:
+    - https://arxiv.org/abs/2606.24155
+  scope:
+    score: 9.0
+    risk_level: low
+    rationale: Spans multimodal, text, and agentic clinical tracks across diverse hospital specialties on the updated MedBench v5 evaluation stack.
+    evidence_urls:
+    - https://arxiv.org/abs/2606.24155
+saturation:
+  metric: CCR-LLM Macro-Average (%)
+  noise_ceiling_low: null
+  noise_ceiling_high: null
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 69.16
+  saturated_override: false
+  trajectory:
+  - date: '2026-06-23'
+    sota: 69.16
+    model: Claude Opus 4.7
+    verification_status: verified
+    source_url: https://arxiv.org/abs/2606.24155
+  verification_status: verified
+timeline:
+- date: '2026-06-23'
+  type: release
+  title: Release of MedBench v5 dynamic process-oriented clinical evaluation suite (arXiv:2606.24155)
+  url: https://arxiv.org/abs/2606.24155
+  verification_status: verified
+citation:
+  key: shanghai_medbench_v5_2026
+  entry_type: misc
+  title: 'MedBench v5: A Dynamic, Process-Oriented, and Hallucination-Aware Benchmark for Clinical Multimodal Models'
+  authors:
+  - Jinru Ding
+  - Chuchu Jiang
+  - Lu Lu
+  - Wenrao Pang
+  - et al.
+  year: 2026
+  venue: null
+  arxiv_id: '2606.24155'
+  doi: null
+  url: https://arxiv.org/abs/2606.24155
+  verification_status: verified
+graveyard_note: Supersedes MedBench v4 with dynamic process-oriented, hallucination-aware multimodal evaluation (arXiv:2606.24155 Table 2 baseline SOTA 69.16% CCR-LLM).
+verification_status: verified
+source_url: https://arxiv.org/abs/2606.24155
+last_audited: '2026-12-07'
+auditors:
+- MedBench Audit Editorial Team

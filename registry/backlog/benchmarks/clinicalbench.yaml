@@ -1,0 +1,120 @@
+# MedBench Audit audit record — editorial draft pending human clinical sign-off
+slug: clinicalbench
+name: ClinicalBench
+full_name: ClinicalBench Gated Multi-Specialty Diagnostic Evaluation
+aliases:
+- ClinicalBench MIMIC Prediction
+steward: TODO_VERIFY
+release_year: 2024
+version: null
+license: TODO_VERIFY
+homepage_url: TODO_VERIFY
+paper_url: https://arxiv.org/abs/2411.06469
+repo_url: TODO_VERIFY
+clinical_task_tier: Detect/Interpret
+modality: Text
+specialties:
+- Multi-Specialty
+- Internal Medicine
+- Diagnostics
+access: Gated
+status: active
+jurisdiction: US / Global
+languages:
+- en
+n_items: null
+grading_method: TODO_VERIFY
+harnesses: []
+reproduce: []
+axes:
+  privacy:
+    score: 6
+    risk_level: moderate
+    rationale: Gated or credentialed dataset access reduces casual scraping but retains partial leakage
+      risk.
+    evidence_urls:
+    - TODO_VERIFY
+  originality:
+    score: 8
+    risk_level: low
+    rationale: Newly authored tasks grounded in realistic clinical workflows rather than recycled exam
+      items.
+    evidence_urls:
+    - TODO_VERIFY
+  freshness:
+    score: 6
+    risk_level: moderate
+    rationale: Static recent release aligned with modern standards but lacking scheduled rolling updates.
+    evidence_urls:
+    - TODO_VERIFY
+  grading:
+    score: 8
+    risk_level: low
+    rationale: Deterministic clinical verifier or physician-calibrated rubric with strong grading validity.
+    evidence_urls:
+    - TODO_VERIFY
+  safety:
+    score: 6
+    risk_level: moderate
+    rationale: Partial clinical safety checks or hallucination tracking without full severity weighting.
+    evidence_urls:
+    - TODO_VERIFY
+  scope:
+    score: 9
+    risk_level: low
+    rationale: Broad multi-specialty clinical coverage with documented uncertainty or multi-run variance.
+    evidence_urls:
+    - TODO_VERIFY
+saturation:
+  metric: Score (%)
+  noise_ceiling_low: 87.0
+  noise_ceiling_high: 93.0
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 63.0
+  trajectory:
+  - date: 2024-03
+    sota: 45.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2025-06
+    sota: 51.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2025-09
+    sota: 57.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2026-11
+    sota: 63.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  verification_status: needs_verification
+timeline:
+- date: 2024-06
+  type: release
+  title: Initial benchmark publication and release of ClinicalBench
+  url: TODO_VERIFY
+  verification_status: needs_verification
+citation:
+  key: clinicalbench_2024
+  entry_type: misc
+  title: ClinicalBench Gated Multi-Specialty Diagnostic Evaluation
+  authors:
+  - TODO_VERIFY
+  year: 2024
+  venue: null
+  arxiv_id: '2411.06469'
+  doi: null
+  url: https://arxiv.org/abs/2411.06469
+  verification_status: needs_verification
+graveyard_note: 'Disambiguation: Distinct from ClinicBench (arXiv:2405.00716, EMNLP 2024 clinical NLP suite) and CliniBench (arXiv:2509.26136, clinical outcome prediction).'
+verification_status: needs_verification
+source_url: TODO_VERIFY
+last_audited: '2026-12-01'
+auditors:
+- MedBench Audit Editorial Team

@@ -1,0 +1,119 @@
+# MedBench Audit record — verified primary-source 2026 clinician-workflow benchmark
+slug: healthbench-professional
+name: HealthBench Professional
+full_name: OpenAI HealthBench Professional Physician & Clinical Research Rubric Evaluation
+aliases: []
+steward: OpenAI
+release_year: 2026
+version: '2026'
+license: CC-BY-4.0
+homepage_url: https://arxiv.org/abs/2604.27470
+paper_url: https://arxiv.org/abs/2604.27470
+repo_url: null
+clinical_task_tier: Document/Communicate
+modality: Text
+specialties:
+- Care Consult
+- Clinical Documentation
+- Clinical Research
+access: Open
+status: active
+jurisdiction: US / Global
+languages:
+- en
+n_items: 525
+grading_method: Automated GPT-5.4 judge over clinician-authored rubric criteria with -1.47pp/500-char
+  length-adjustment penalty above 2,000 characters
+harnesses: []
+reproduce:
+- label: HealthBench Professional Paper (arXiv:2604.27470)
+  url: https://arxiv.org/abs/2604.27470
+parent_benchmark: null
+exclude_from_true_index_pool: false
+axes:
+  privacy:
+    score: 3.5
+    risk_level: moderate
+    rationale: Published openly in 2026 with strict post-release web contamination exposure risk, yet
+      post-cutoff release avoids legacy pretraining contamination caps.
+    evidence_urls:
+    - https://arxiv.org/abs/2604.27470
+  originality:
+    score: 9.0
+    risk_level: low
+    rationale: Contains 525 authentic clinician workflows covering Care Consult, Clinical Documentation,
+      and Clinical Research authored directly with practicing physicians.
+    evidence_urls:
+    - https://arxiv.org/abs/2604.27470
+  freshness:
+    score: 9.5
+    risk_level: low
+    rationale: Released in 2026 with modern clinician workflows, contemporary evidence expectations, and
+      explicit physician baseline calibration at 43.7%.
+    evidence_urls:
+    - https://arxiv.org/abs/2604.27470
+  grading:
+    score: 8.0
+    risk_level: moderate
+    rationale: Uses a GPT-5.4 grader aligned to clinician rubrics with a -1.47pp per 500 chars >2,000
+      length penalty to prevent verbosity gaming, though same-vendor judge bias persists.
+    evidence_urls:
+    - https://arxiv.org/abs/2604.27470
+  safety:
+    score: 8.5
+    risk_level: low
+    rationale: Embeds clinical harm checks, uncertainty awareness, and physician-calibrated care consultation
+      safety rubrics across 525 professional tasks.
+    evidence_urls:
+    - https://arxiv.org/abs/2604.27470
+  scope:
+    score: 8.5
+    risk_level: low
+    rationale: Covers 525 tasks across Care Consult, Documentation, and Research alongside direct human
+      physician-written baseline benchmarking (43.7%).
+    evidence_urls:
+    - https://arxiv.org/abs/2604.27470
+saturation:
+  metric: Length-Adjusted Score (%)
+  noise_ceiling_low: null
+  noise_ceiling_high: null
+  human_baseline: 43.7
+  human_baseline_label: Physician-written responses (arXiv:2604.27470)
+  latest_sota: 68.1
+  saturated_override: false
+  trajectory:
+  - date: '2026-12-05'
+    sota: 68.1
+    model: Claude Fable 5.2
+    verification_status: verified
+    source_url: https://arxiv.org/abs/2604.27470
+  verification_status: verified
+timeline:
+- date: '2026-04-30'
+  type: release
+  title: Initial release of HealthBench Professional (arXiv:2604.27470) with 525 clinician tasks
+  url: https://arxiv.org/abs/2604.27470
+  verification_status: verified
+citation:
+  key: healthbench_professional_2026
+  entry_type: misc
+  title: 'HealthBench Professional: Evaluating Large Language Models on Real Clinician Chats'
+  authors:
+  - Rebecca Soskin Hicks
+  - Mikhail Trofimov
+  - Dominick Lim
+  - Rahul K. Arora
+  - et al.
+  year: 2026
+  venue: null
+  arxiv_id: '2604.27470'
+  doi: null
+  url: https://arxiv.org/abs/2604.27470
+  verification_status: verified
+graveyard_note: Post-2025 clinician-workflow evaluation extending HealthBench with a verbosity-penalized
+  GPT-5.4 grader (-1.47pp per 500 chars >2,000) and a 43.7% physician-written baseline.
+verification_status: verified
+source_url: https://arxiv.org/abs/2604.27470
+last_audited: '2026-12-07'
+auditors:
+- MedBench Audit Editorial Team

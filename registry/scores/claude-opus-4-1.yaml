@@ -1,0 +1,4 @@
+# MedBench Audit — Verified score records for claude-opus-4-1
+# Import verified primary-source scores with: uv run python -m engine.cli import-scores <csv> --sync-sota
+model_id: claude-opus-4-1
+records: []

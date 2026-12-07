@@ -1,0 +1,155 @@
+{
+  "slug": "mlcr-aa",
+  "name": "MLCR-AA",
+  "full_name": "Medical Long Context Reasoning (MLCR-AA)",
+  "aliases": [],
+  "steward": "Wisedocs & Artificial Analysis",
+  "release_year": 2026,
+  "version": "1.1",
+  "license": "Proprietary Held-Out Evaluation",
+  "homepage_url": "https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning",
+  "paper_url": "https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning",
+  "repo_url": null,
+  "clinical_task_tier": "Act/Coordinate",
+  "modality": "Text",
+  "specialties": [
+    "Internal Medicine",
+    "Emergency Medicine",
+    "Care Coordination"
+  ],
+  "access": "Private",
+  "status": "active",
+  "jurisdiction": "US / Global",
+  "languages": [
+    "en"
+  ],
+  "n_items": null,
+  "grading_method": "Source-anchored automated LLM-as-a-judge (3 runs per item; v1.1 judge calibration)",
+  "harnesses": [],
+  "reproduce": [
+    {
+      "label": "Wisedocs MLCR v1.1 Judge Calibration Post",
+      "url": "https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning"
+    }
+  ],
+  "parent_benchmark": null,
+  "exclude_from_true_index_pool": false,
+  "axes": {
+    "privacy": {
+      "score": 9.0,
+      "risk_level": "low",
+      "rationale": "Private difficult held-out medical record test set run independently by Artificial Analysis (3 runs per question).",
+      "evidence_urls": [
+        "https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning"
+      ]
+    },
+    "originality": {
+      "score": 9.0,
+      "risk_level": "low",
+      "rationale": "Multi-document long-context reasoning over fragmented clinical/claims records requiring intermediate analytical chains and negative findings.",
+      "evidence_urls": [
+        "https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning"
+      ]
+    },
+    "freshness": {
+      "score": 9.0,
+      "risk_level": "low",
+      "rationale": "Actively maintained in 2026 (v1.1 released August 2026) with continuous model leaderboard updates.",
+      "evidence_urls": [
+        "https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning"
+      ]
+    },
+    "grading": {
+      "score": 6.5,
+      "risk_level": "moderate",
+      "rationale": "Automated LLM-as-a-judge anchored to source records; Wisedocs' own v1.1 calibration study reported inter-judge accuracy agreement of 62.3% (Opus-to-GPT) and 47.9% (Gemini-to-GPT), creating notable judge-variance risk.",
+      "evidence_urls": [
+        "https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning"
+      ]
+    },
+    "safety": {
+      "score": 7.5,
+      "risk_level": "moderate",
+      "rationale": "Explicitly treats negative findings as meaningful clinical findings and enforces completeness across reasoning chains, though lacks formal patient-harm severity tiers.",
+      "evidence_urls": [
+        "https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning"
+      ]
+    },
+    "scope": {
+      "score": 8.0,
+      "risk_level": "low",
+      "rationale": "Evaluates long-context multi-document medical record synthesis across 3 repeated runs per item to measure run-to-run variance.",
+      "evidence_urls": [
+        "https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning"
+      ]
+    }
+  },
+  "saturation": {
+    "metric": "Pass Rate (%)",
+    "noise_ceiling_low": null,
+    "noise_ceiling_high": null,
+    "human_baseline": null,
+    "human_baseline_label": null,
+    "latest_sota": 43.9,
+    "saturated_override": false,
+    "trajectory": [
+      {
+        "date": "2026-12-05",
+        "sota": 43.9,
+        "model": "Claude Fable 5.2",
+        "verification_status": "verified",
+        "source_url": "https://artificialanalysis.ai/evaluations/mlcr-aa"
+      }
+    ],
+    "verification_status": "verified"
+  },
+  "timeline": [
+    {
+      "date": "2026-08",
+      "type": "version",
+      "title": "MLCR-AA v1.1 released by Wisedocs & Artificial Analysis with multi-judge calibration study",
+      "url": "https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning",
+      "verification_status": "verified"
+    }
+  ],
+  "citation": {
+    "key": "mlcr_aa_2026",
+    "entry_type": "misc",
+    "title": "Medical Long Context Reasoning (MLCR-AA) — v1.1 Judge Calibration",
+    "authors": [
+      "Wisedocs Research",
+      "Artificial Analysis"
+    ],
+    "year": 2026,
+    "venue": null,
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning",
+    "verification_status": "verified"
+  },
+  "graveyard_note": null,
+  "verification_status": "verified",
+  "source_url": "https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning",
+  "last_audited": "2026-12-05",
+  "auditors": [
+    "MedBench Audit Editorial Team"
+  ],
+  "computed": {
+    "raw_composite": 8.25,
+    "effective_score": 8.3,
+    "tier": "A",
+    "base_tier": "A",
+    "veto_flags": [],
+    "health_status": "ACTIVE",
+    "contaminated": false,
+    "latest_sota": 43.9,
+    "saturation_threshold": null,
+    "saturated_date": null,
+    "max_harness_discrepancy_pp": null,
+    "warning_chips": [],
+    "rank": 5,
+    "default_pool": "clean",
+    "n_scored": 7
+  },
+  "bibtex": "@misc{mlcr_aa_2026,\n  title = {Medical Long Context Reasoning (MLCR-AA) — v1.1 Judge Calibration},\n  author = {Wisedocs Research and Artificial Analysis},\n  year = {2026},\n  url = {https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning},\n}"
+}

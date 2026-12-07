@@ -1,0 +1,105 @@
+# MedBench Audit Backlog Queue — Bedside Bench (Doximity, 2026-12) pending full clinical audit
+slug: bedside-bench
+name: Bedside Bench
+full_name: Doximity Bedside Bench Clinical AI Benchmark
+aliases: []
+steward: Doximity
+release_year: 2026
+version: null
+license: Pending Verification
+homepage_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench
+paper_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench
+repo_url: null
+clinical_task_tier: Document/Communicate
+modality: Text
+specialties:
+- Internal Medicine
+- Clinical Decision Support
+access: Private
+status: active
+jurisdiction: US / Global
+languages:
+- en
+n_items: null
+grading_method: Pending primary-source protocol extraction
+harnesses: []
+reproduce:
+- label: Bedside Bench Official Listing
+  url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench
+axes:
+  privacy:
+    score: 5.0
+    risk_level: moderate
+    rationale: Pending full editorial sign-off of privacy methodology for Bedside Bench (Dec 2026 Audit
+      Queue intake).
+    evidence_urls:
+    - https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench
+  originality:
+    score: 5.0
+    risk_level: moderate
+    rationale: Pending full editorial sign-off of originality methodology for Bedside Bench (Dec 2026
+      Audit Queue intake).
+    evidence_urls:
+    - https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench
+  freshness:
+    score: 5.0
+    risk_level: moderate
+    rationale: Pending full editorial sign-off of freshness methodology for Bedside Bench (Dec 2026 Audit
+      Queue intake).
+    evidence_urls:
+    - https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench
+  grading:
+    score: 5.0
+    risk_level: moderate
+    rationale: Pending full editorial sign-off of grading methodology for Bedside Bench (Dec 2026 Audit
+      Queue intake).
+    evidence_urls:
+    - https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench
+  safety:
+    score: 5.0
+    risk_level: moderate
+    rationale: Pending full editorial sign-off of safety methodology for Bedside Bench (Dec 2026 Audit
+      Queue intake).
+    evidence_urls:
+    - https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench
+  scope:
+    score: 5.0
+    risk_level: moderate
+    rationale: Pending full editorial sign-off of scope methodology for Bedside Bench (Dec 2026 Audit
+      Queue intake).
+    evidence_urls:
+    - https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench
+saturation:
+  metric: Score (%)
+  noise_ceiling_low: null
+  noise_ceiling_high: null
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: null
+  saturated_override: false
+  trajectory: []
+  verification_status: needs_verification
+timeline:
+- date: 2026-12
+  type: release
+  title: Doximity Bedside Bench clinical practice benchmark staged from Dec 2026 catalog.
+  url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench
+  verification_status: needs_verification
+citation:
+  key: bedside_bench_2026
+  entry_type: misc
+  title: Doximity Bedside Bench
+  authors:
+  - Doximity Team
+  year: 2026
+  venue: null
+  arxiv_id: null
+  doi: null
+  url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench
+  verification_status: needs_verification
+graveyard_note: null
+verification_status: needs_verification
+source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench
+last_audited: '2026-12-06'
+auditors:
+- MedBench Audit Editorial Team

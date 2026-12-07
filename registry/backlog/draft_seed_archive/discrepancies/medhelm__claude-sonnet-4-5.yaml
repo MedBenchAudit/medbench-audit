@@ -1,0 +1,12 @@
+id: medhelm__claude-sonnet-4-5
+benchmark_slug: medhelm
+model_id: claude-sonnet-4-5
+vendor_score: 53.2
+independent_score: 47.4
+independent_harness: inspect_ai
+scaffold_notes: Vendor figure reportedly used 5-shot chain-of-thought with self-consistency; independent
+  run used zero-shot single-sample via inspect_ai (illustrative placeholder pending verification).
+vendor_source_url: TODO_VERIFY
+independent_source_url: TODO_VERIFY
+date: '2026-09-07'
+verification_status: needs_verification

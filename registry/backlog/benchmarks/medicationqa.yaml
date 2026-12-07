@@ -1,0 +1,120 @@
+# MedBench Audit audit record — editorial draft pending human clinical sign-off
+slug: medicationqa
+name: MedicationQA
+full_name: Consumer Health Medication Question Answering Dataset
+aliases: []
+steward: US NLM (Ben Abacha et al.)
+release_year: 2019
+version: null
+license: TODO_VERIFY
+homepage_url: https://github.com/abachaa/Medication_QA_MedInfo2019
+paper_url: TODO_VERIFY
+repo_url: https://github.com/abachaa/Medication_QA_MedInfo2019
+clinical_task_tier: Document/Communicate
+modality: Text
+specialties:
+- Pharmacology
+- Patient Communication
+access: Open
+status: active
+jurisdiction: US / Global
+languages:
+- en
+n_items: null
+grading_method: TODO_VERIFY
+harnesses: []
+reproduce:
+- label: MedicationQA Official Repo
+  url: https://github.com/abachaa/Medication_QA_MedInfo2019
+axes:
+  privacy:
+    score: 1
+    risk_level: high
+    rationale: Fully public dataset widely mirrored on GitHub and Hugging Face with high pretraining leakage
+      risk.
+    evidence_urls:
+    - https://github.com/abachaa/Medication_QA_MedInfo2019
+  originality:
+    score: 5
+    risk_level: moderate
+    rationale: Curated clinical vignettes or adapted specialist tasks with moderate workflow realism.
+    evidence_urls:
+    - https://github.com/abachaa/Medication_QA_MedInfo2019
+  freshness:
+    score: 1
+    risk_level: high
+    rationale: Older static test set encoding superseded clinical guidelines and pre-cutoff knowledge.
+    evidence_urls:
+    - https://github.com/abachaa/Medication_QA_MedInfo2019
+  grading:
+    score: 2
+    risk_level: high
+    rationale: Uncalibrated single-judge scoring or brittle exact-match grading limits clinical validity.
+    evidence_urls:
+    - https://github.com/abachaa/Medication_QA_MedInfo2019
+  safety:
+    score: 3
+    risk_level: high
+    rationale: Flat accuracy scoring treats lethal clinical errors identically to benign factual omissions.
+    evidence_urls:
+    - https://github.com/abachaa/Medication_QA_MedInfo2019
+  scope:
+    score: 3
+    risk_level: high
+    rationale: Narrow specialty or trivia subset reporting point estimates without uncertainty bounds.
+    evidence_urls:
+    - https://github.com/abachaa/Medication_QA_MedInfo2019
+saturation:
+  metric: Score (%)
+  noise_ceiling_low: 84.0
+  noise_ceiling_high: 90.0
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 65.0
+  trajectory:
+  - date: 2020-03
+    sota: 47.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2022-06
+    sota: 53.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2024-09
+    sota: 59.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2026-11
+    sota: 65.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  verification_status: needs_verification
+timeline:
+- date: 2019-06
+  type: release
+  title: Initial benchmark publication and release of MedicationQA
+  url: https://github.com/abachaa/Medication_QA_MedInfo2019
+  verification_status: needs_verification
+citation:
+  key: medicationqa_2019
+  entry_type: misc
+  title: Consumer Health Medication Question Answering Dataset
+  authors:
+  - US NLM (Ben Abacha et al.)
+  year: 2019
+  venue: null
+  arxiv_id: null
+  doi: null
+  url: https://github.com/abachaa/Medication_QA_MedInfo2019
+  verification_status: needs_verification
+graveyard_note: Pre-2020 public dataset with superseded drug guidance and brittle lexical overlap grading;
+  triggers both Privacy and Grading vetoes.
+verification_status: needs_verification
+source_url: https://github.com/abachaa/Medication_QA_MedInfo2019
+last_audited: '2026-12-01'
+auditors:
+- MedBench Audit Editorial Team

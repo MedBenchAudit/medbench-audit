@@ -1,0 +1,115 @@
+# MedBench Audit audit record — editorial draft pending human clinical sign-off
+slug: medxpertqa-mm
+name: MedXpertQA (MM)
+full_name: MedXpertQA Multimodal Expert Clinical Reasoning
+aliases: []
+steward: Tsinghua University
+release_year: 2025
+version: null
+license: TODO_VERIFY
+homepage_url: TODO_VERIFY
+paper_url: https://arxiv.org/abs/2501.18362
+repo_url: TODO_VERIFY
+clinical_task_tier: Detect/Interpret
+modality: Multimodal
+specialties:
+- Radiology
+- Pathology
+- Multi-Specialty
+access: Open
+status: active
+jurisdiction: US / Global
+languages:
+- en
+n_items: null
+grading_method: TODO_VERIFY
+harnesses: []
+reproduce:
+- label: MedXpertQA (MM) Official Paper
+  url: https://arxiv.org/abs/2501.18362
+axes:
+  privacy:
+    score: 3
+    risk_level: high
+    rationale: Publicly released benchmark items face moderate-to-high risk of web crawl ingestion.
+    evidence_urls:
+    - https://arxiv.org/abs/2501.18362
+  originality:
+    score: 6
+    risk_level: moderate
+    rationale: Curated clinical vignettes or adapted specialist tasks with moderate workflow realism.
+    evidence_urls:
+    - https://arxiv.org/abs/2501.18362
+  freshness:
+    score: 8
+    risk_level: low
+    rationale: Recent 2025–2026 release or versioned updates reflecting contemporary clinical practice
+      guidelines.
+    evidence_urls:
+    - https://arxiv.org/abs/2501.18362
+  grading:
+    score: 7
+    risk_level: low
+    rationale: Structured rubric or multi-model evaluation with partial clinical calibration.
+    evidence_urls:
+    - https://arxiv.org/abs/2501.18362
+  safety:
+    score: 2
+    risk_level: high
+    rationale: Flat accuracy scoring treats lethal clinical errors identically to benign factual omissions.
+    evidence_urls:
+    - https://arxiv.org/abs/2501.18362
+  scope:
+    score: 7
+    risk_level: low
+    rationale: Focused clinical scope covering key specialties with moderate statistical reporting.
+    evidence_urls:
+    - https://arxiv.org/abs/2501.18362
+saturation:
+  metric: Score (%)
+  noise_ceiling_low: 84.0
+  noise_ceiling_high: 91.0
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 46.0
+  trajectory:
+  - date: 2025-03
+    sota: 28.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2026-06
+    sota: 37.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2026-09
+    sota: 46.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  verification_status: needs_verification
+timeline:
+- date: 2025-06
+  type: release
+  title: Initial benchmark publication and release of MedXpertQA (MM)
+  url: https://arxiv.org/abs/2501.18362
+  verification_status: needs_verification
+citation:
+  key: medxpertqa_mm_2025
+  entry_type: misc
+  title: MedXpertQA Multimodal Expert Clinical Reasoning
+  authors:
+  - Tsinghua University
+  year: 2025
+  venue: null
+  arxiv_id: '2501.18362'
+  doi: null
+  url: https://arxiv.org/abs/2501.18362
+  verification_status: needs_verification
+graveyard_note: null
+verification_status: needs_verification
+source_url: https://arxiv.org/abs/2501.18362
+last_audited: '2026-12-01'
+auditors:
+- MedBench Audit Editorial Team

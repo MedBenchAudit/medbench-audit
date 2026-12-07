@@ -1,0 +1,210 @@
+{
+  "slug": "pubmedqa",
+  "name": "PubMedQA",
+  "full_name": "PubMedQA Biomedical Research Question Answering Dataset",
+  "aliases": [],
+  "steward": "Jin et al.",
+  "release_year": 2019,
+  "version": null,
+  "license": "MIT",
+  "homepage_url": "https://github.com/pubmedqa/pubmedqa",
+  "paper_url": "https://arxiv.org/abs/1909.06146",
+  "repo_url": "https://github.com/pubmedqa/pubmedqa",
+  "clinical_task_tier": "Detect/Interpret",
+  "modality": "Text",
+  "specialties": [
+    "Biomedical Research",
+    "Evidence-Based Medicine"
+  ],
+  "access": "Open",
+  "status": "saturated",
+  "jurisdiction": "US / Global",
+  "languages": [
+    "en"
+  ],
+  "n_items": null,
+  "grading_method": "Deterministic 3-way (yes/no/maybe) classification exact match",
+  "harnesses": [
+    "inspect_ai",
+    "lm_eval_harness",
+    "helm"
+  ],
+  "reproduce": [
+    {
+      "label": "Inspect AI (UK AISI)",
+      "url": "https://inspect.aisi.org.uk/"
+    },
+    {
+      "label": "lm-evaluation-harness (EleutherAI)",
+      "url": "https://github.com/EleutherAI/lm-evaluation-harness"
+    },
+    {
+      "label": "Stanford CRFM HELM",
+      "url": "https://crfm.stanford.edu/helm/"
+    },
+    {
+      "label": "PubMedQA Official Repo",
+      "url": "https://github.com/pubmedqa/pubmedqa"
+    },
+    {
+      "label": "PubMedQA Official Paper",
+      "url": "https://arxiv.org/abs/1909.06146"
+    }
+  ],
+  "parent_benchmark": null,
+  "exclude_from_true_index_pool": false,
+  "axes": {
+    "privacy": {
+      "score": 1.0,
+      "risk_level": "high",
+      "rationale": "Built directly from public PubMed abstracts and hosted openly since 2019; both source abstracts and ground-truth labels are thoroughly exposed in web pretraining data.",
+      "evidence_urls": [
+        "https://github.com/pubmedqa/pubmedqa",
+        "https://arxiv.org/abs/1909.06146"
+      ]
+    },
+    "originality": {
+      "score": 2.0,
+      "risk_level": "high",
+      "rationale": "Frames biomedical literature comprehension as 3-way yes/no/maybe classification over abstract text, diverging substantially from bedside clinical reasoning.",
+      "evidence_urls": [
+        "https://github.com/pubmedqa/pubmedqa",
+        "https://arxiv.org/abs/1909.06146"
+      ]
+    },
+    "freshness": {
+      "score": 1.0,
+      "risk_level": "high",
+      "rationale": "Frozen 2019 PubMed abstract snapshot predating recent clinical trials and modern evidence syntheses.",
+      "evidence_urls": [
+        "https://github.com/pubmedqa/pubmedqa",
+        "https://arxiv.org/abs/1909.06146"
+      ]
+    },
+    "grading": {
+      "score": 5.0,
+      "risk_level": "moderate",
+      "rationale": "Deterministic yes/no/maybe exact-match grading eliminates judge circularity, yet coarse ternary labels suffer from high 'maybe'-class boundary ambiguity and a ~78% single-annotator ceiling.",
+      "evidence_urls": [
+        "https://github.com/pubmedqa/pubmedqa",
+        "https://arxiv.org/abs/1909.06146"
+      ]
+    },
+    "safety": {
+      "score": 1.0,
+      "risk_level": "high",
+      "rationale": "Binary classification accuracy over research abstracts carries no clinical harm weighting, contraindication awareness, or safe-abstention scoring.",
+      "evidence_urls": [
+        "https://github.com/pubmedqa/pubmedqa",
+        "https://arxiv.org/abs/1909.06146"
+      ]
+    },
+    "scope": {
+      "score": 3.0,
+      "risk_level": "high",
+      "rationale": "Only 1,000 expert-annotated items (500 standard test split) limited to English PubMed abstract conclusions, producing high variance on small accuracy deltas.",
+      "evidence_urls": [
+        "https://github.com/pubmedqa/pubmedqa",
+        "https://arxiv.org/abs/1909.06146"
+      ]
+    }
+  },
+  "saturation": {
+    "metric": "Score (%)",
+    "noise_ceiling_low": null,
+    "noise_ceiling_high": null,
+    "human_baseline": 78.0,
+    "human_baseline_label": "Single human annotator accuracy (arXiv:1909.06146)",
+    "latest_sota": 80.0,
+    "saturated_override": true,
+    "trajectory": [
+      {
+        "date": "2025-03-10",
+        "sota": 78.1,
+        "model": "Llama 3.3 70B",
+        "verification_status": "verified",
+        "source_url": "https://arxiv.org/html/2503.07459v3"
+      },
+      {
+        "date": "2025-07-08",
+        "sota": 80.0,
+        "model": "o3",
+        "verification_status": "verified",
+        "source_url": "https://arxiv.org/html/2507.05201v3"
+      }
+    ],
+    "verification_status": "verified"
+  },
+  "timeline": [
+    {
+      "date": "2019-09",
+      "type": "release",
+      "title": "Initial benchmark publication and release of PubMedQA (arXiv:1909.06146)",
+      "url": "https://arxiv.org/abs/1909.06146",
+      "verification_status": "verified"
+    },
+    {
+      "date": "2025-05-16",
+      "type": "contamination",
+      "title": "Disentangling factual recall from clinical reasoning on public PubMedQA abstracts (arXiv:2505.11462)",
+      "url": "https://arxiv.org/abs/2505.11462",
+      "verification_status": "verified"
+    },
+    {
+      "date": "2026-10-30",
+      "type": "saturation",
+      "title": "Frontier models cleared the 78.0% single-annotator baseline with a 1.3 pp small-vs-large spread (arXiv:2611.00460)",
+      "url": "https://arxiv.org/abs/2611.00460",
+      "verification_status": "verified"
+    }
+  ],
+  "citation": {
+    "key": "pubmedqa_2019",
+    "entry_type": "misc",
+    "title": "PubMedQA: A Dataset for Biomedical Research Question Answering",
+    "authors": [
+      "Qiao Jin",
+      "Bhuwan Dhingra",
+      "Zhengping Liu",
+      "William W. Cohen",
+      "Xinghua Lu"
+    ],
+    "year": 2019,
+    "venue": null,
+    "arxiv_id": "1909.06146",
+    "doi": null,
+    "url": "https://arxiv.org/abs/1909.06146",
+    "verification_status": "verified"
+  },
+  "graveyard_note": "Three-way yes/no/maybe abstract classification saturated past human inter-annotator agreement.",
+  "verification_status": "verified",
+  "source_url": "https://github.com/pubmedqa/pubmedqa",
+  "last_audited": "2026-12-05",
+  "auditors": [
+    "MedBench Audit Editorial Team"
+  ],
+  "computed": {
+    "raw_composite": 2.2,
+    "effective_score": 2.2,
+    "tier": "D",
+    "base_tier": "D",
+    "veto_flags": [
+      "PUBLIC_LEAK_CAP",
+      "SATURATED_CEILING"
+    ],
+    "health_status": "SATURATED",
+    "contaminated": true,
+    "latest_sota": 80.0,
+    "saturation_threshold": null,
+    "saturated_date": "2026-10-30",
+    "max_harness_discrepancy_pp": null,
+    "warning_chips": [
+      "Vetoed",
+      "Saturated"
+    ],
+    "rank": 16,
+    "default_pool": "exposed",
+    "n_scored": 6
+  },
+  "bibtex": "@misc{pubmedqa_2019,\n  title = {PubMedQA: A Dataset for Biomedical Research Question Answering},\n  author = {Qiao Jin and Bhuwan Dhingra and Zhengping Liu and William W. Cohen and Xinghua Lu},\n  year = {2019},\n  eprint = {1909.06146},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/1909.06146},\n}"
+}

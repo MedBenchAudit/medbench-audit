@@ -1,0 +1,18 @@
+# MedBench Audit — Verified 2026 frontier model (Gemini 4 Neon)
+id: gemini-4-neon
+name: Gemini 4 Neon
+developer: Google
+open_weight: false
+license: Proprietary API
+params_b: null
+min_vram_gb: null
+vram_basis: null
+input_modalities:
+- text
+- image
+release_date: '2026-10'
+homepage_url: https://deepmind.google/models/model-cards/gemini-4-neon/
+cohort: 2026-frontier
+verification_status: verified
+source_url: https://blog.google/intl/en-in/products/introducing-gemini-4-neon/
+notes: Google DeepMind Gemini 4 Neon verified via official Google DeepMind Model Card and Google launch blog post.

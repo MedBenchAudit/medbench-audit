@@ -1,0 +1,55 @@
+# MedBench Audit — Verified evaluation score records for llama-3-3-70b
+model_id: llama-3-3-70b
+records:
+- benchmark_slug: medhelm
+  score: 30.0
+  ci_low: null
+  ci_high: null
+  metric: Score (%)
+  run_type: independent
+  harness: helm
+  date: '2025-05-26'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2505.23802
+  notes: Win rate (30%) for Llama 3.3 70B Instruct reported in Stanford MedHELM v1 paper (arXiv:2505.23802).
+- benchmark_slug: medmcqa
+  score: 71.3
+  ci_low: null
+  ci_high: null
+  metric: Score (%)
+  run_type: independent
+  harness: other
+  date: '2025-03-10'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://arxiv.org/html/2503.07459v3
+  notes: Full-set MedMCQA mean accuracy 71.3% (± 1.3 std over 3 runs) in MedAgentsBench Table 3.
+- benchmark_slug: medqa-usmle
+  score: 76.8
+  ci_low: null
+  ci_high: null
+  metric: Score (%)
+  run_type: independent
+  harness: other
+  date: '2025-03-10'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://arxiv.org/html/2503.07459v3
+  notes: Full-set MedQA mean accuracy 76.8% (± 2.1 std over 3 runs) in MedAgentsBench Table 3.
+- benchmark_slug: pubmedqa
+  score: 78.1
+  ci_low: null
+  ci_high: null
+  metric: Score (%)
+  run_type: independent
+  harness: other
+  date: '2025-03-10'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://arxiv.org/html/2503.07459v3
+  notes: Full-set PubMedQA mean accuracy 78.1% (± 0.5 std over 3 runs) in MedAgentsBench Table 3.

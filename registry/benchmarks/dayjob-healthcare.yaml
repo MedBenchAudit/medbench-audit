@@ -1,0 +1,119 @@
+# MedBench Audit record — verified primary-source 2026 Surge AI DAYJOB Healthcare benchmark
+slug: dayjob-healthcare
+name: DayJob Healthcare
+full_name: Surge AI DayJob Long-Horizon Healthcare Professional Benchmark
+aliases: []
+steward: Surge AI
+release_year: 2026
+version: null
+license: Proprietary Held-Out Evaluation (Surge AI)
+homepage_url: https://arxiv.org/abs/2610.01306
+paper_url: https://arxiv.org/abs/2610.01306
+repo_url: null
+clinical_task_tier: Act/Coordinate
+modality: Agentic
+specialties:
+- Clinical Operations
+- Pharmacy
+- Healthcare Quality Assurance
+access: Private
+status: active
+jurisdiction: US
+languages:
+- en
+n_items: 50
+grading_method: Multi-item expert-authored checklist grading over long-horizon multi-file professional
+  deliverables
+harnesses: []
+reproduce:
+- label: DayJob Paper (arXiv:2610.01306)
+  url: https://arxiv.org/abs/2610.01306
+parent_benchmark: null
+exclude_from_true_index_pool: false
+axes:
+  privacy:
+    score: 8.5
+    risk_level: low
+    rationale: Private held-out benchmark tasks and expert grading checklists curated by Surge AI to prevent
+      public web scraping and memorization.
+    evidence_urls:
+    - https://arxiv.org/abs/2610.01306
+  originality:
+    score: 9.5
+    risk_level: low
+    rationale: Captures 50 authentic multi-step day-job assignments across clinical care, pharmacy operations,
+      payer utilization, and QA workflows.
+    evidence_urls:
+    - https://arxiv.org/abs/2610.01306
+  freshness:
+    score: 9.5
+    risk_level: low
+    rationale: Published October 2026 reflecting contemporary tool-assisted healthcare workflows, documentation
+      tools, and payer rules.
+    evidence_urls:
+    - https://arxiv.org/abs/2610.01306
+  grading:
+    score: 8.0
+    risk_level: moderate
+    rationale: Uses granular domain-expert checklists verifying every required artifact and decision criterion
+      across long-horizon deliverables.
+    evidence_urls:
+    - https://arxiv.org/abs/2610.01306
+  safety:
+    score: 7.5
+    risk_level: moderate
+    rationale: Tests medication reconciliation, prior-authorization accuracy, and clinical QA omissions
+      within realistic operational tolerances.
+    evidence_urls:
+    - https://arxiv.org/abs/2610.01306
+  scope:
+    score: 7.0
+    risk_level: moderate
+    rationale: Evaluates 50 deep end-to-end assignments spanning clinical, pharmacy, payer, and QA job
+      families within US healthcare delivery.
+    evidence_urls:
+    - https://arxiv.org/abs/2610.01306
+saturation:
+  metric: All-Pass Rate (%)
+  noise_ceiling_low: null
+  noise_ceiling_high: null
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 25.2
+  saturated_override: false
+  trajectory:
+  - date: '2026-10-01'
+    sota: 25.2
+    model: Claude Opus 5.5
+    verification_status: verified
+    source_url: https://arxiv.org/abs/2610.01306
+  verification_status: verified
+timeline:
+- date: '2026-10-01'
+  type: release
+  title: Release of Surge AI DayJob Healthcare long-horizon agent benchmark (arXiv:2610.01306)
+  url: https://arxiv.org/abs/2610.01306
+  verification_status: verified
+citation:
+  key: dayjob_healthcare_2026
+  entry_type: misc
+  title: 'DAYJOB: A Benchmark for Long-Horizon Professional Work'
+  authors:
+  - Stephanie Finley
+  - Liudas Panavas
+  - Thomas Mikkelson
+  - Cam Hinton
+  - et al.
+  year: 2026
+  venue: null
+  arxiv_id: '2610.01306'
+  doi: null
+  url: https://arxiv.org/abs/2610.01306
+  verification_status: verified
+graveyard_note: Long-horizon 50-task realistic clinical, pharmacy, payer, and QA benchmark graded against
+  expert checklists (arXiv:2610.01306).
+verification_status: verified
+source_url: https://arxiv.org/abs/2610.01306
+last_audited: '2026-12-07'
+auditors:
+- MedBench Audit Editorial Team

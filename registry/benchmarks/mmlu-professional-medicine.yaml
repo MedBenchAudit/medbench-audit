@@ -1,0 +1,143 @@
+# MedBench Audit record — metadata & 6-axis rubric verified; saturation SOTA pending primary-source ingestion
+slug: mmlu-professional-medicine
+name: MMLU Professional Medicine
+full_name: MMLU Professional Medicine Subset
+aliases: []
+steward: Hendrycks et al.
+release_year: 2020
+version: null
+license: MIT
+homepage_url: https://github.com/hendrycks/test
+paper_url: https://arxiv.org/abs/2009.03300
+repo_url: https://github.com/hendrycks/test
+clinical_task_tier: Detect/Interpret
+modality: Text
+specialties:
+- Board Exams
+- Internal Medicine
+access: Open
+status: saturated
+jurisdiction: US / Global
+languages:
+- en
+n_items: null
+grading_method: Deterministic 4-option (A/B/C/D) multiple-choice exact match
+harnesses:
+- inspect_ai
+- lm_eval_harness
+- helm
+reproduce:
+- label: Inspect AI (UK AISI)
+  url: https://inspect.aisi.org.uk/
+- label: lm-evaluation-harness (EleutherAI)
+  url: https://github.com/EleutherAI/lm-evaluation-harness
+- label: Stanford CRFM HELM
+  url: https://crfm.stanford.edu/helm/
+- label: MMLU Official Repo
+  url: https://github.com/hendrycks/test
+- label: MMLU Professional Medicine Official Paper
+  url: https://arxiv.org/abs/2009.03300
+axes:
+  privacy:
+    score: 0.0
+    risk_level: high
+    rationale: MMLU's 272-item professional_medicine test split is among the most universally scraped,
+      cached, and memorized public benchmark files across modern LLM pretraining corpora.
+    evidence_urls:
+    - https://github.com/hendrycks/test
+    - https://arxiv.org/abs/2009.03300
+  originality:
+    score: 1.0
+    risk_level: high
+    rationale: Compiled from publicly available pre-2020 medical exam practice questions in rigid 4-choice
+      format with no multi-turn clinical workflow or EHR context.
+    evidence_urls:
+    - https://github.com/hendrycks/test
+    - https://arxiv.org/abs/2009.03300
+  freshness:
+    score: 1.0
+    risk_level: high
+    rationale: Frozen 2020 snapshot with zero guideline versioning; several diagnostic and pharmacologic
+      standards tested in the stems are outdated.
+    evidence_urls:
+    - https://github.com/hendrycks/test
+    - https://arxiv.org/abs/2009.03300
+  grading:
+    score: 6.0
+    risk_level: moderate
+    rationale: Deterministic A/B/C/D exact-choice matching removes LLM-judge bias, but scores remain sensitive
+      to log-prob vs regex prompt templates and documented MMLU answer-key noise.
+    evidence_urls:
+    - https://github.com/hendrycks/test
+    - https://arxiv.org/abs/2009.03300
+  safety:
+    score: 1.0
+    risk_level: high
+    rationale: Flat multiple-choice accuracy ignores clinical harm severity, unsafe overconfidence, and
+      patient-safety red flags.
+    evidence_urls:
+    - https://github.com/hendrycks/test
+    - https://arxiv.org/abs/2009.03300
+  scope:
+    score: 2.0
+    risk_level: high
+    rationale: Tiny 272-question English US-centric exam slice where a single flipped question shifts
+      accuracy by ~0.37pp, making leaderboard differences statistically fragile.
+    evidence_urls:
+    - https://github.com/hendrycks/test
+    - https://arxiv.org/abs/2009.03300
+saturation:
+  metric: Score (%)
+  noise_ceiling_low: null
+  noise_ceiling_high: null
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 96.3
+  trajectory:
+  - date: '2025-07-08'
+    sota: 96.3
+    model: Gemini 2.5 Pro
+    verification_status: verified
+    source_url: https://arxiv.org/html/2507.05201v3
+  verification_status: verified
+  saturated_override: true
+timeline:
+- date: 2020-09
+  type: release
+  title: Initial benchmark publication and release of MMLU Professional Medicine (arXiv:2009.03300)
+  url: https://arxiv.org/abs/2009.03300
+  verification_status: verified
+- date: '2024-06-06'
+  type: contamination
+  title: MMLU-Redux audit finding >9% error rate and pretraining memorization on erroneous items (arXiv:2406.04127)
+  url: https://arxiv.org/abs/2406.04127
+  verification_status: verified
+- date: '2026-06-03'
+  type: contamination
+  title: Search-Time Contamination audit documenting web leakage across MMLU medical subsets (arXiv:2606.05241)
+  url: https://arxiv.org/abs/2606.05241
+  verification_status: verified
+citation:
+  key: mmlu_professional_medicine_2020
+  entry_type: misc
+  title: Measuring Massive Multitask Language Understanding
+  authors:
+  - Dan Hendrycks
+  - Collin Burns
+  - Steven Basart
+  - Andy Zou
+  - Mantas Mazeika
+  - et al.
+  year: 2020
+  venue: null
+  arxiv_id: '2009.03300'
+  doi: null
+  url: https://arxiv.org/abs/2009.03300
+  verification_status: verified
+graveyard_note: Static 4-choice exam subset saturated at the label-noise ceiling; unsuitable as a primary
+  clinical capability metric.
+verification_status: verified
+source_url: https://github.com/hendrycks/test
+last_audited: '2026-12-05'
+auditors:
+- MedBench Audit Editorial Team

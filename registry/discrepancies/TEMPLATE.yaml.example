@@ -1,0 +1,12 @@
+# Example discrepancy record template (copy to <benchmark_slug>__<model_id>.yaml once verified)
+# id: medhelm__gpt-5
+# benchmark_slug: medhelm
+# model_id: gpt-5
+# vendor_score: 0.0
+# independent_score: 0.0
+# independent_harness: helm
+# scaffold_notes: "Describe prompt/few-shot/grading differences between vendor report and independent harness (>=20 chars)."
+# vendor_source_url: TODO_VERIFY
+# independent_source_url: TODO_VERIFY
+# date: "2026-12-01"
+# verification_status: needs_verification

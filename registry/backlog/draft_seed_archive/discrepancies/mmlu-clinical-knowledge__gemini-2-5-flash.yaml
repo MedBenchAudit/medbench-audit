@@ -1,0 +1,12 @@
+id: mmlu-clinical-knowledge__gemini-2-5-flash
+benchmark_slug: mmlu-clinical-knowledge
+model_id: gemini-2-5-flash
+vendor_score: 84.2
+independent_score: 81.2
+independent_harness: lm_eval_harness
+scaffold_notes: Vendor figure reportedly used 5-shot chain-of-thought with self-consistency; independent
+  run used zero-shot single-sample via lm_eval_harness (illustrative placeholder pending verification).
+vendor_source_url: TODO_VERIFY
+independent_source_url: TODO_VERIFY
+date: '2025-04-06'
+verification_status: needs_verification

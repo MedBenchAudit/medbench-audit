@@ -1,0 +1,73 @@
+# MedBench Audit — Verified evaluation score records for claude-opus-5-5
+model_id: claude-opus-5-5
+records:
+- benchmark_slug: dayjob-healthcare
+  score: 25.2
+  ci_low: null
+  ci_high: null
+  metric: All-Pass Rate (%)
+  run_type: independent
+  harness: official_leaderboard
+  date: '2026-10-01'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2610.01306
+  notes: 'DAYJOB: Healthcare all-pass rate (25.2%; rubric score 48.3%) across 50 long-horizon clinical/pharmacy/payer
+    assignments.'
+- benchmark_slug: healthadminbench
+  score: 54.6
+  ci_low: null
+  ci_high: null
+  metric: Task Success Rate (%)
+  run_type: independent
+  harness: official_leaderboard
+  date: '2026-12-05'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://leaderboard.steel.dev/leaderboards/healthadminbench/
+  notes: HealthAdminBench overall task success rate (54.6%) on official Stanford HAI / Kinetic Systems
+    leaderboard (Dec 2026 snapshot).
+- benchmark_slug: healthbench
+  score: 64.3
+  ci_low: null
+  ci_high: null
+  metric: Score (%)
+  run_type: independent
+  harness: official_leaderboard
+  date: '2026-12-05'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
+  notes: Full HealthBench rubric score (64.3% raw; 57.0% length-adjusted, mean 3,217 chars) for Claude
+    Opus 5.5 (Max) from Artificial Analysis independent run.
+- benchmark_slug: healthbench-professional
+  score: 59.9
+  ci_low: null
+  ci_high: null
+  metric: Length-Adjusted Score (%)
+  run_type: independent
+  harness: vendor_reported
+  date: '2026-12-05'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2604.27470
+  notes: HealthBench Professional length-adjusted score (59.9%; 71.4% raw prior to -1.47pp/500-char penalty
+    over 2,000 chars).
+- benchmark_slug: mlcr-aa
+  score: 27.8
+  ci_low: null
+  ci_high: null
+  metric: Pass Rate (%)
+  run_type: independent
+  harness: official_leaderboard
+  date: '2026-12-05'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
+  notes: MLCR-AA Pass Rate (27.8%; Accuracy 37.2%, Completeness 63.3%) for Claude Opus 5.5 (Max) from
+    Artificial Analysis live evaluation payload.

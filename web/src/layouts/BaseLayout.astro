@@ -1,0 +1,114 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
+import CommandPalette, { type PaletteBenchmarkItem } from '../components/CommandPalette';
+import { SITE_URL } from '../lib/config';
+import { compiled } from '../lib/data';
+
+interface Props {
+  title: string;
+  description?: string;
+  fullBleed?: boolean;
+}
+
+const {
+  title,
+  description = 'Open-science meta-evaluation observatory auditing the methodological integrity of medical & clinical AI benchmarks.',
+  fullBleed = false,
+} = Astro.props;
+const currentPath = Astro.url.pathname;
+const canonicalOrigin = (Astro.site?.toString() ?? SITE_URL).replace(/\/$/, '');
+const canonicalUrl = new URL(currentPath, `${canonicalOrigin}/`).toString();
+const ogImageUrl = `${canonicalOrigin}/images/hero-prism-light.jpg`;
+const unverifiedCount = compiled.meta.verification.unverified_count;
+const strictPendingCount =
+  compiled.meta.verification.unverified_count + compiled.meta.verification.todo_verify_fields;
+const paletteItems: PaletteBenchmarkItem[] = compiled.benchmarks.map((b) => ({
+  slug: b.slug,
+  name: b.name,
+  full_name: b.full_name,
+  steward: b.steward,
+  tier: b.computed.tier,
+  effective_score: b.computed.effective_score,
+  modality: b.modality,
+  clinical_task_tier: b.clinical_task_tier,
+  access: b.access,
+  health_status: b.computed.health_status,
+  specialties: b.specialties,
+}));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MedBench Audit" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    {unverifiedCount > 0 && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (function () {
+        try {
+          var saved = window.localStorage.getItem('medbench-theme');
+          var mode = saved === 'dark' ? 'dark' : 'light';
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) {
+            meta.setAttribute('content', mode);
+          }
+          if (mode === 'dark') {
+            document.documentElement.classList.add('dark');
+            document.documentElement.dataset.theme = 'dark';
+          } else {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.dataset.theme = 'light';
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+    <div aria-hidden="true" class="ambient-glow"></div>
+    <div class="relative z-10 flex min-h-screen flex-col">
+      {unverifiedCount > 0 && (
+        <div
+          role="region"
+          aria-label="Editorial draft warning"
+          data-testid="draft-mode-banner"
+          class="w-full border-b border-[#F59E0B]/40 bg-[#FFFBEB] px-4 py-2 text-center text-xs font-semibold text-[#92400E] dark:border-amber-500/30 dark:bg-amber-950/70 dark:text-amber-200"
+        >
+          Editorial Draft Mode — Contains unverified placeholder records. Do not cite.
+        </div>
+      )}
+      <Navbar client:load currentPath={currentPath} />
+      <CommandPalette client:load benchmarks={paletteItems} />
+      <main class={fullBleed ? 'w-full flex-1' : 'mx-auto w-full max-w-7xl flex-1 px-4 py-8'}>
+        <slot />
+      </main>
+      <Footer
+        dataAsOf={compiled.meta.data_as_of}
+        dataStatus={compiled.meta.data_status}
+        unverifiedCount={strictPendingCount}
+      />
+    </div>
+  </body>
+</html>

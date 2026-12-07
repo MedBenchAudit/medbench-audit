@@ -1,0 +1,15 @@
+id: gpt-oss-20b
+name: gpt-oss-20b
+developer: OpenAI
+open_weight: true
+license: Apache-2.0
+params_b: 21.0
+min_vram_gb: 16
+input_modalities:
+- text
+release_date: 2025-08
+vram_basis: Approximate 4-bit quantized inference estimate
+homepage_url: TODO_VERIFY
+verification_status: needs_verification
+source_url: TODO_VERIFY
+notes: Model metadata draft pending human verification.

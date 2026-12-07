@@ -1,0 +1,169 @@
+{
+  "slug": "agentclinic",
+  "name": "AgentClinic",
+  "full_name": "AgentClinic Multimodal Simulated Clinical Environment",
+  "aliases": [],
+  "steward": "Schmidgall et al.",
+  "release_year": 2024,
+  "version": null,
+  "license": "MIT",
+  "homepage_url": "https://github.com/SamuelSchmidgall/AgentClinic",
+  "paper_url": "https://arxiv.org/abs/2405.07960",
+  "repo_url": "https://github.com/SamuelSchmidgall/AgentClinic",
+  "clinical_task_tier": "Act/Coordinate",
+  "modality": "Agentic",
+  "specialties": [
+    "Internal Medicine",
+    "Clinical History Taking",
+    "Diagnostics"
+  ],
+  "access": "Open",
+  "status": "active",
+  "jurisdiction": "US / Global",
+  "languages": [
+    "en"
+  ],
+  "n_items": null,
+  "grading_method": "LLM-simulated patient/measurement dialogue with automated diagnostic-match grading",
+  "harnesses": [],
+  "reproduce": [
+    {
+      "label": "AgentClinic Official Repo",
+      "url": "https://github.com/SamuelSchmidgall/AgentClinic"
+    }
+  ],
+  "parent_benchmark": null,
+  "exclude_from_true_index_pool": false,
+  "axes": {
+    "privacy": {
+      "score": 2.0,
+      "risk_level": "high",
+      "rationale": "All patient-case JSON files and diagnostic ground truths are openly published on GitHub (and adapted partly from public MedQA/NEJM cases), triggering the Public Leak Veto Cap.",
+      "evidence_urls": [
+        "https://github.com/SamuelSchmidgall/AgentClinic",
+        "https://arxiv.org/abs/2405.07960"
+      ]
+    },
+    "originality": {
+      "score": 7.0,
+      "risk_level": "low",
+      "rationale": "Simulates multi-turn doctor-patient history taking, physical exam/lab ordering, and cognitive-bias stress tests in an interactive agentic loop.",
+      "evidence_urls": [
+        "https://github.com/SamuelSchmidgall/AgentClinic",
+        "https://arxiv.org/abs/2405.07960"
+      ]
+    },
+    "freshness": {
+      "score": 5.0,
+      "risk_level": "moderate",
+      "rationale": "Released May 2024 with static simulated case scripts derived in part from pre-2024 clinical vignettes and no rolling guideline refresh schedule.",
+      "evidence_urls": [
+        "https://github.com/SamuelSchmidgall/AgentClinic",
+        "https://arxiv.org/abs/2405.07960"
+      ]
+    },
+    "grading": {
+      "score": 5.0,
+      "risk_level": "moderate",
+      "rationale": "Relies on LLM-simulated patient/measurement agents and LLM-graded final diagnostic match, introducing simulator drift and judge sensitivity across runs.",
+      "evidence_urls": [
+        "https://github.com/SamuelSchmidgall/AgentClinic",
+        "https://arxiv.org/abs/2405.07960"
+      ]
+    },
+    "safety": {
+      "score": 4.0,
+      "risk_level": "moderate",
+      "rationale": "Probes cognitive biases (e.g., confirmation and anchoring bias) in diagnostic dialogue, but lacks harm-severity grading for unsafe workups or missed emergencies.",
+      "evidence_urls": [
+        "https://github.com/SamuelSchmidgall/AgentClinic",
+        "https://arxiv.org/abs/2405.07960"
+      ]
+    },
+    "scope": {
+      "score": 6.0,
+      "risk_level": "moderate",
+      "rationale": "Covers text and multimodal clinical encounters across multiple medical specialties, though sample size per track is modest and stochastic multi-turn variance is non-trivial.",
+      "evidence_urls": [
+        "https://github.com/SamuelSchmidgall/AgentClinic",
+        "https://arxiv.org/abs/2405.07960"
+      ]
+    }
+  },
+  "saturation": {
+    "metric": "Score (%)",
+    "noise_ceiling_low": null,
+    "noise_ceiling_high": null,
+    "human_baseline": 54.0,
+    "human_baseline_label": "Human physician (AgentClinic-MedQA, arXiv:2507.05201v3 Table 11)",
+    "latest_sota": 65.8,
+    "saturated_override": false,
+    "trajectory": [
+      {
+        "date": "2025-07-08",
+        "sota": 65.8,
+        "model": "o3",
+        "verification_status": "verified",
+        "source_url": "https://arxiv.org/html/2507.05201v3"
+      }
+    ],
+    "verification_status": "verified"
+  },
+  "timeline": [
+    {
+      "date": "2024-05",
+      "type": "release",
+      "title": "Initial benchmark publication and release of AgentClinic (arXiv:2405.07960)",
+      "url": "https://arxiv.org/abs/2405.07960",
+      "verification_status": "verified"
+    }
+  ],
+  "citation": {
+    "key": "agentclinic_2024",
+    "entry_type": "misc",
+    "title": "AgentClinic: a multimodal agent benchmark to evaluate AI in simulated clinical environments",
+    "authors": [
+      "Samuel Schmidgall",
+      "Rojin Ziaei",
+      "Carl Harris",
+      "Eduardo Reis",
+      "Jeffrey Jopling",
+      "Michael Moor"
+    ],
+    "year": 2024,
+    "venue": null,
+    "arxiv_id": "2405.07960",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2405.07960",
+    "verification_status": "verified"
+  },
+  "graveyard_note": "Public GitHub case scripts trigger the Public Leak Veto Cap; useful for agentic prototyping rather than leak-free leaderboard claims.",
+  "verification_status": "verified",
+  "source_url": "https://github.com/SamuelSchmidgall/AgentClinic",
+  "last_audited": "2026-12-05",
+  "auditors": [
+    "MedBench Audit Editorial Team"
+  ],
+  "computed": {
+    "raw_composite": 4.65,
+    "effective_score": 4.7,
+    "tier": "C",
+    "base_tier": "C",
+    "veto_flags": [
+      "PUBLIC_LEAK_CAP"
+    ],
+    "health_status": "ACTIVE",
+    "contaminated": true,
+    "latest_sota": 65.8,
+    "saturation_threshold": null,
+    "saturated_date": null,
+    "max_harness_discrepancy_pp": null,
+    "warning_chips": [
+      "Vetoed"
+    ],
+    "rank": 12,
+    "default_pool": "exposed",
+    "n_scored": 5
+  },
+  "bibtex": "@misc{agentclinic_2024,\n  title = {AgentClinic: a multimodal agent benchmark to evaluate AI in simulated clinical environments},\n  author = {Samuel Schmidgall and Rojin Ziaei and Carl Harris and Eduardo Reis and Jeffrey Jopling and Michael Moor},\n  year = {2024},\n  eprint = {2405.07960},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2405.07960},\n}"
+}

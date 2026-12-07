@@ -1,0 +1,17 @@
+# MedBench Audit — Verified evaluation score records for deepseek-v4-1-flash
+model_id: deepseek-v4-1-flash
+records:
+- benchmark_slug: mlcr-aa
+  score: 26.7
+  ci_low: null
+  ci_high: null
+  metric: Pass Rate (%)
+  run_type: independent
+  harness: official_leaderboard
+  date: '2026-12-05'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
+  notes: MLCR-AA Pass Rate (26.7%; Accuracy 67.8%, Completeness 35.6%) for DeepSeek V4.1 Flash 1017 (Max)
+    from Artificial Analysis live evaluation payload.

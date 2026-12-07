@@ -1,0 +1,120 @@
+# MedBench Audit audit record — editorial draft pending human clinical sign-off
+slug: lab-bench
+name: LAB-Bench
+full_name: Language Agent Biology Benchmark
+aliases: []
+steward: FutureHouse
+release_year: 2024
+version: null
+license: TODO_VERIFY
+homepage_url: TODO_VERIFY
+paper_url: https://arxiv.org/abs/2407.10362
+repo_url: TODO_VERIFY
+clinical_task_tier: Detect/Interpret
+modality: Text
+specialties:
+- Biomedical Research
+- Genomics
+- Pharmacology
+access: Gated
+status: active
+jurisdiction: US / Global
+languages:
+- en
+n_items: null
+grading_method: TODO_VERIFY
+harnesses: []
+reproduce:
+- label: LAB-Bench Official Paper
+  url: https://arxiv.org/abs/2407.10362
+axes:
+  privacy:
+    score: 6
+    risk_level: moderate
+    rationale: Gated or credentialed dataset access reduces casual scraping but retains partial leakage
+      risk.
+    evidence_urls:
+    - https://arxiv.org/abs/2407.10362
+  originality:
+    score: 7
+    risk_level: low
+    rationale: Curated clinical vignettes or adapted specialist tasks with moderate workflow realism.
+    evidence_urls:
+    - https://arxiv.org/abs/2407.10362
+  freshness:
+    score: 6
+    risk_level: moderate
+    rationale: Static recent release aligned with modern standards but lacking scheduled rolling updates.
+    evidence_urls:
+    - https://arxiv.org/abs/2407.10362
+  grading:
+    score: 8
+    risk_level: low
+    rationale: Deterministic clinical verifier or physician-calibrated rubric with strong grading validity.
+    evidence_urls:
+    - https://arxiv.org/abs/2407.10362
+  safety:
+    score: 4
+    risk_level: moderate
+    rationale: Partial clinical safety checks or hallucination tracking without full severity weighting.
+    evidence_urls:
+    - https://arxiv.org/abs/2407.10362
+  scope:
+    score: 7
+    risk_level: low
+    rationale: Focused clinical scope covering key specialties with moderate statistical reporting.
+    evidence_urls:
+    - https://arxiv.org/abs/2407.10362
+saturation:
+  metric: Score (%)
+  noise_ceiling_low: 86.0
+  noise_ceiling_high: 93.0
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 62.0
+  trajectory:
+  - date: 2024-03
+    sota: 44.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2025-06
+    sota: 50.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2025-09
+    sota: 56.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2026-11
+    sota: 62.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  verification_status: needs_verification
+timeline:
+- date: 2024-06
+  type: release
+  title: Initial benchmark publication and release of LAB-Bench
+  url: https://arxiv.org/abs/2407.10362
+  verification_status: needs_verification
+citation:
+  key: lab_bench_2024
+  entry_type: misc
+  title: Language Agent Biology Benchmark
+  authors:
+  - FutureHouse
+  year: 2024
+  venue: null
+  arxiv_id: '2407.10362'
+  doi: null
+  url: https://arxiv.org/abs/2407.10362
+  verification_status: needs_verification
+graveyard_note: null
+verification_status: needs_verification
+source_url: https://arxiv.org/abs/2407.10362
+last_audited: '2026-12-01'
+auditors:
+- MedBench Audit Editorial Team

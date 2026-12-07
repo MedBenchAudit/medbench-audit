@@ -1,0 +1,16 @@
+id: qwen3-235b-a22b
+name: Qwen3-235B-A22B
+developer: Alibaba Qwen
+open_weight: true
+license: Apache-2.0
+params_b: 235.0
+min_vram_gb: null
+input_modalities:
+- text
+release_date: 2025-04
+vram_basis: Approximate 4-bit quantized inference estimate
+homepage_url: https://huggingface.co/Qwen/Qwen3-235B-A22B
+verification_status: verified
+source_url: https://huggingface.co/Qwen/Qwen3-235B-A22B
+notes: Verified against official model release announcement / model card.
+cohort: 2025-baseline

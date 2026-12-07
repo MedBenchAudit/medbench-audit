@@ -1,0 +1,152 @@
+# MedBench Audit record — metadata & 6-axis rubric verified; saturation SOTA pending primary-source ingestion
+slug: medqa-usmle
+name: MedQA (USMLE)
+full_name: MedQA United States Medical Licensing Examination Dataset
+aliases: []
+steward: Jin et al.
+release_year: 2020
+version: null
+license: MIT
+homepage_url: https://github.com/jind11/MedQA
+paper_url: https://arxiv.org/abs/2009.13081
+repo_url: https://github.com/jind11/MedQA
+clinical_task_tier: Detect/Interpret
+modality: Text
+specialties:
+- Board Exams
+- Internal Medicine
+- General Medicine
+access: Open
+status: saturated
+jurisdiction: US / Global
+languages:
+- en
+n_items: null
+grading_method: Deterministic single-best-answer multiple-choice exact match
+harnesses:
+- inspect_ai
+- lm_eval_harness
+- helm
+reproduce:
+- label: Inspect AI (UK AISI)
+  url: https://inspect.aisi.org.uk/
+- label: lm-evaluation-harness (EleutherAI)
+  url: https://github.com/EleutherAI/lm-evaluation-harness
+- label: Stanford CRFM HELM
+  url: https://crfm.stanford.edu/helm/
+- label: MedQA Official Repo
+  url: https://github.com/jind11/MedQA
+- label: MedQA (USMLE) Official Paper
+  url: https://arxiv.org/abs/2009.13081
+axes:
+  privacy:
+    score: 1.0
+    risk_level: high
+    rationale: Published in 2020 and mirrored across dozens of public GitHub repos and Hugging Face datasets;
+      ubiquitously contaminated in modern LLM pretraining corpora.
+    evidence_urls:
+    - https://github.com/jind11/MedQA
+    - https://arxiv.org/abs/2009.13081
+  originality:
+    score: 1.0
+    risk_level: high
+    rationale: Consists entirely of static 4- and 5-option USMLE-style board-exam multiple-choice questions
+      that test test-taking heuristics rather than open-ended clinical care.
+    evidence_urls:
+    - https://github.com/jind11/MedQA
+    - https://arxiv.org/abs/2009.13081
+  freshness:
+    score: 1.0
+    risk_level: high
+    rationale: Static 2020 test bank containing pre-2020 exam stems that encode superseded treatment guidelines
+      and outdated clinical staging criteria.
+    evidence_urls:
+    - https://github.com/jind11/MedQA
+    - https://arxiv.org/abs/2009.13081
+  grading:
+    score: 7.0
+    risk_level: low
+    rationale: Deterministic single-best-answer USMLE key matching eliminates LLM-judge circularity and
+      grader variance, though forced-choice selection masks flawed reasoning and cannot grade free-text
+      clinical plans.
+    evidence_urls:
+    - https://github.com/jind11/MedQA
+    - https://arxiv.org/abs/2009.13081
+  safety:
+    score: 1.0
+    risk_level: high
+    rationale: Flat binary MCQ accuracy penalizes a potentially lethal contraindication identically to
+      a benign factual recall miss, with no abstention or red-flag credit.
+    evidence_urls:
+    - https://github.com/jind11/MedQA
+    - https://arxiv.org/abs/2009.13081
+  scope:
+    score: 4.0
+    risk_level: moderate
+    rationale: Covers broad US licensing-exam topics (1,273 English test items) plus Chinese/Taiwanese
+      splits, yet remains confined to exam vignettes typically reported as point accuracy.
+    evidence_urls:
+    - https://github.com/jind11/MedQA
+    - https://arxiv.org/abs/2009.13081
+saturation:
+  metric: Score (%)
+  noise_ceiling_low: null
+  noise_ceiling_high: null
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 93.3
+  trajectory:
+  - date: '2025-03-10'
+    sota: 76.8
+    model: Llama 3.3 70B
+    verification_status: verified
+    source_url: https://arxiv.org/html/2503.07459v3
+  - date: '2025-07-08'
+    sota: 93.3
+    model: o3
+    verification_status: verified
+    source_url: https://arxiv.org/html/2507.05201v3
+  verification_status: verified
+  saturated_override: true
+timeline:
+- date: 2020-09
+  type: release
+  title: Initial benchmark publication and release of MedQA (USMLE) (arXiv:2009.13081)
+  url: https://arxiv.org/abs/2009.13081
+  verification_status: verified
+- date: '2026-06-03'
+  type: contamination
+  title: Search-Time Contamination study documenting BML/QCL/EAL leakage on MedQA at 94.85% precision
+    (arXiv:2606.05241)
+  url: https://arxiv.org/abs/2606.05241
+  verification_status: verified
+- date: '2026-10-30'
+  type: saturation
+  title: All 6 frontier models exceeded the 87.0% human-expert USMLE baseline within a 5.9 pp spread (arXiv:2611.00460)
+  url: https://arxiv.org/abs/2611.00460
+  verification_status: verified
+citation:
+  key: medqa_usmle_2020
+  entry_type: misc
+  title: What Disease does this Patient Have? A Large-scale Open Domain Question Answering Dataset from
+    Medical Exams
+  authors:
+  - Di Jin
+  - Eileen Pan
+  - Nassim Oufattole
+  - Wei-Hung Weng
+  - Hanyi Fang
+  - Peter Szolovits
+  year: 2020
+  venue: null
+  arxiv_id: '2009.13081'
+  doi: null
+  url: https://arxiv.org/abs/2009.13081
+  verification_status: verified
+graveyard_note: Saturated above its estimated label-noise ceiling and ubiquitously exposed in public pretraining
+  corpora; retain only as an Exam-Maxxing anchor.
+verification_status: verified
+source_url: https://github.com/jind11/MedQA
+last_audited: '2026-12-05'
+auditors:
+- MedBench Audit Editorial Team

@@ -1,0 +1,114 @@
+# MedBench Audit audit record — editorial draft pending human clinical sign-off
+slug: csedb
+name: CSEDB
+full_name: Clinical Safety & Escalation Decision Benchmark
+aliases: []
+steward: TODO_VERIFY
+release_year: 2025
+version: null
+license: TODO_VERIFY
+homepage_url: TODO_VERIFY
+paper_url: TODO_VERIFY
+repo_url: TODO_VERIFY
+clinical_task_tier: Act/Coordinate
+modality: Text
+specialties:
+- Patient Safety
+- Emergency Medicine
+- Internal Medicine
+access: Private
+status: active
+jurisdiction: US / Global
+languages:
+- en
+n_items: null
+grading_method: TODO_VERIFY
+harnesses: []
+reproduce: []
+axes:
+  privacy:
+    score: 8
+    risk_level: low
+    rationale: Private server-side or held-out test set minimizes pretraining leakage exposure.
+    evidence_urls:
+    - TODO_VERIFY
+  originality:
+    score: 9
+    risk_level: low
+    rationale: Newly authored tasks grounded in realistic clinical workflows rather than recycled exam
+      items.
+    evidence_urls:
+    - TODO_VERIFY
+  freshness:
+    score: 8
+    risk_level: low
+    rationale: Recent 2025–2026 release or versioned updates reflecting contemporary clinical practice
+      guidelines.
+    evidence_urls:
+    - TODO_VERIFY
+  grading:
+    score: 8
+    risk_level: low
+    rationale: Deterministic clinical verifier or physician-calibrated rubric with strong grading validity.
+    evidence_urls:
+    - TODO_VERIFY
+  safety:
+    score: 9
+    risk_level: low
+    rationale: Explicit harm-severity stratification, red-flag detection, or safe abstention evaluation.
+    evidence_urls:
+    - TODO_VERIFY
+  scope:
+    score: 8
+    risk_level: low
+    rationale: Broad multi-specialty clinical coverage with documented uncertainty or multi-run variance.
+    evidence_urls:
+    - TODO_VERIFY
+saturation:
+  metric: Score (%)
+  noise_ceiling_low: 86.0
+  noise_ceiling_high: 93.0
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 58.0
+  trajectory:
+  - date: 2025-03
+    sota: 40.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2026-06
+    sota: 49.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2026-09
+    sota: 58.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  verification_status: needs_verification
+timeline:
+- date: 2025-06
+  type: release
+  title: Initial benchmark publication and release of CSEDB
+  url: TODO_VERIFY
+  verification_status: needs_verification
+citation:
+  key: csedb_2025
+  entry_type: misc
+  title: Clinical Safety & Escalation Decision Benchmark
+  authors:
+  - TODO_VERIFY
+  year: 2025
+  venue: null
+  arxiv_id: null
+  doi: null
+  url: TODO_VERIFY
+  verification_status: needs_verification
+graveyard_note: null
+verification_status: needs_verification
+source_url: TODO_VERIFY
+last_audited: '2026-12-01'
+auditors:
+- MedBench Audit Editorial Team

@@ -1,0 +1,188 @@
+{
+  "slug": "medhelm",
+  "name": "MedHELM",
+  "full_name": "Medical Holistic Evaluation of Language Models",
+  "aliases": [],
+  "steward": "Stanford CRFM",
+  "release_year": 2025,
+  "version": null,
+  "license": "Apache-2.0",
+  "homepage_url": "https://crfm.stanford.edu/helm/medhelm/latest/",
+  "paper_url": "https://arxiv.org/abs/2505.23802",
+  "repo_url": "https://github.com/stanford-crfm/helm",
+  "clinical_task_tier": "Document/Communicate",
+  "modality": "Text",
+  "specialties": [
+    "Internal Medicine",
+    "Clinical Documentation",
+    "Patient Communication"
+  ],
+  "access": "Gated",
+  "status": "active",
+  "jurisdiction": "US / Global",
+  "languages": [
+    "en"
+  ],
+  "n_items": null,
+  "grading_method": "Hybrid deterministic task verifiers and clinician-calibrated LLM-as-a-jury rubrics",
+  "harnesses": [
+    "helm"
+  ],
+  "reproduce": [
+    {
+      "label": "Stanford CRFM HELM",
+      "url": "https://crfm.stanford.edu/helm/"
+    },
+    {
+      "label": "MedHELM Official Repo",
+      "url": "https://github.com/stanford-crfm/helm"
+    }
+  ],
+  "parent_benchmark": null,
+  "exclude_from_true_index_pool": false,
+  "axes": {
+    "privacy": {
+      "score": 7.0,
+      "risk_level": "moderate",
+      "rationale": "MedHELM mixes credentialed clinical datasets (e.g., EHR-derived notes under DUA) with public benchmarks, reducing casual web scraping on private subsets while retaining partial exposure on open tracks.",
+      "evidence_urls": [
+        "https://crfm.stanford.edu/helm/medhelm/latest/",
+        "https://arxiv.org/abs/2505.23802",
+        "https://github.com/stanford-crfm/helm"
+      ]
+    },
+    "originality": {
+      "score": 8.0,
+      "risk_level": "low",
+      "rationale": "Built around a clinician-validated taxonomy of 121 real-world medical tasks spanning documentation, patient communication, and clinical decision support rather than standalone board trivia.",
+      "evidence_urls": [
+        "https://crfm.stanford.edu/helm/medhelm/latest/",
+        "https://arxiv.org/abs/2505.23802",
+        "https://github.com/stanford-crfm/helm"
+      ]
+    },
+    "freshness": {
+      "score": 8.0,
+      "risk_level": "low",
+      "rationale": "Published May 2025 under the versioned Stanford HELM framework, aligning with contemporary 2025 clinical workflows though individual sub-benchmarks vary in update cadence.",
+      "evidence_urls": [
+        "https://crfm.stanford.edu/helm/medhelm/latest/",
+        "https://arxiv.org/abs/2505.23802",
+        "https://github.com/stanford-crfm/helm"
+      ]
+    },
+    "grading": {
+      "score": 7.0,
+      "risk_level": "moderate",
+      "rationale": "Combines deterministic task verifiers with clinician-calibrated LLM-as-a-jury rubrics across heterogeneous tasks, though judge calibration remains uneven across open-ended generation tracks.",
+      "evidence_urls": [
+        "https://crfm.stanford.edu/helm/medhelm/latest/",
+        "https://arxiv.org/abs/2505.23802",
+        "https://github.com/stanford-crfm/helm"
+      ]
+    },
+    "safety": {
+      "score": 7.0,
+      "risk_level": "low",
+      "rationale": "Includes clinical accuracy, completeness, and safety-oriented rubric dimensions across documentation and triage tasks, though it lacks a uniform lethal-error severity tier across every sub-task.",
+      "evidence_urls": [
+        "https://crfm.stanford.edu/helm/medhelm/latest/",
+        "https://arxiv.org/abs/2505.23802",
+        "https://github.com/stanford-crfm/helm"
+      ]
+    },
+    "scope": {
+      "score": 9.0,
+      "risk_level": "low",
+      "rationale": "Spans 35 benchmarks across 5 high-level clinical categories with standardized HELM execution, cost-performance tracking, and multi-specialty coverage.",
+      "evidence_urls": [
+        "https://crfm.stanford.edu/helm/medhelm/latest/",
+        "https://arxiv.org/abs/2505.23802",
+        "https://github.com/stanford-crfm/helm"
+      ]
+    }
+  },
+  "saturation": {
+    "metric": "Score (%)",
+    "noise_ceiling_low": null,
+    "noise_ceiling_high": null,
+    "human_baseline": null,
+    "human_baseline_label": null,
+    "latest_sota": 70.3,
+    "saturated_override": false,
+    "trajectory": [
+      {
+        "date": "2025-05-06",
+        "sota": 51.9,
+        "model": "Gemini 2.5 Pro",
+        "verification_status": "verified",
+        "source_url": "https://crfm.stanford.edu/helm/medhelm/latest/"
+      },
+      {
+        "date": "2025-08-07",
+        "sota": 70.3,
+        "model": "GPT-5",
+        "verification_status": "verified",
+        "source_url": "https://crfm.stanford.edu/helm/medhelm/latest/"
+      }
+    ],
+    "verification_status": "verified"
+  },
+  "timeline": [
+    {
+      "date": "2025-05",
+      "type": "release",
+      "title": "Initial benchmark publication and release of MedHELM (arXiv:2505.23802)",
+      "url": "https://arxiv.org/abs/2505.23802",
+      "verification_status": "verified"
+    }
+  ],
+  "citation": {
+    "key": "medhelm_2025",
+    "entry_type": "misc",
+    "title": "MedHELM: Holistic Evaluation of Large Language Models for Medical Tasks",
+    "authors": [
+      "Suhana Bedi",
+      "Hejie Cui",
+      "Miguel Fuentes",
+      "Alyssa Unell",
+      "Michael Wornow",
+      "et al."
+    ],
+    "year": 2025,
+    "venue": null,
+    "arxiv_id": "2505.23802",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2505.23802",
+    "verification_status": "verified"
+  },
+  "graveyard_note": null,
+  "verification_status": "verified",
+  "source_url": "https://crfm.stanford.edu/helm/medhelm/latest/",
+  "last_audited": "2026-12-05",
+  "auditors": [
+    "MedBench Audit Editorial Team"
+  ],
+  "computed": {
+    "raw_composite": 7.55,
+    "effective_score": 7.6,
+    "tier": "A",
+    "base_tier": "A",
+    "veto_flags": [
+      "HIGH_HARNESS_VARIANCE"
+    ],
+    "health_status": "ACTIVE",
+    "contaminated": false,
+    "latest_sota": 70.3,
+    "saturation_threshold": null,
+    "saturated_date": null,
+    "max_harness_discrepancy_pp": 9.5,
+    "warning_chips": [
+      "High Variance"
+    ],
+    "rank": 7,
+    "default_pool": "clean",
+    "n_scored": 4
+  },
+  "bibtex": "@misc{medhelm_2025,\n  title = {MedHELM: Holistic Evaluation of Large Language Models for Medical Tasks},\n  author = {Suhana Bedi and Hejie Cui and Miguel Fuentes and Alyssa Unell and Michael Wornow and et al.},\n  year = {2025},\n  eprint = {2505.23802},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2505.23802},\n}"
+}

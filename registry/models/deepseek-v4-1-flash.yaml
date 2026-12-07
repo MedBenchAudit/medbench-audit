@@ -1,0 +1,17 @@
+# MedBench Audit — Verified 2026 frontier model (DeepSeek V4.1 Flash)
+id: deepseek-v4-1-flash
+name: DeepSeek V4.1 Flash
+developer: DeepSeek
+open_weight: true
+license: MIT
+params_b: 552.0
+min_vram_gb: null
+vram_basis: null
+input_modalities:
+- text
+release_date: '2026-09-10'
+homepage_url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash
+cohort: 2026-frontier
+verification_status: verified
+source_url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash
+notes: DeepSeek V4.1 Flash MIT-licensed MoE release verified via Hugging Face model repository and API metadata (license:mit, created 2026-09-10).

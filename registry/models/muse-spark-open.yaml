@@ -1,0 +1,17 @@
+# MedBench Audit — Verified 2026 frontier model (Muse Spark Open)
+id: muse-spark-open
+name: Muse Spark Open
+developer: Meta
+open_weight: true
+license: Meta Open Model License (see Meta Model API docs)
+params_b: 816.0
+min_vram_gb: null
+vram_basis: null
+input_modalities:
+- text
+release_date: '2026-10'
+homepage_url: https://dev.meta.ai/docs/muse-spark-open
+cohort: 2026-frontier
+verification_status: verified
+source_url: https://dev.meta.ai/docs/muse-spark-open
+notes: Meta Muse Spark Open verified via official Meta Model API documentation page (HTTP 200; Hugging Face meta-llama mirror returns HTTP 401 gated access).

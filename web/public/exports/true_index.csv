@@ -1,0 +1,23 @@
+model_id,name,open_weight,min_vram_gb,eligible,k_clean,k_exposed,adjusted_rank,adjusted_index,raw_clean_mean,raw_unfiltered_mean,raw_rank,rank_shift_adjusted,exam_maxxing_boost_pp,cohort_relative_boost_pp,exam_signal
+gpt-5,GPT-5,False,,True,3,0,1,55.96,64.13,59.65,2,1,,,
+claude-fable-5-2,Claude Fable 5.2,False,,True,3,0,2,52.72,56.93,56.93,3,1,,,
+claude-sonnet-5-5,Claude Sonnet 5.5,False,,True,3,0,3,52.66,56.87,56.87,4,1,,,
+claude-opus-5-5,Claude Opus 5.5,False,,True,5,0,4,48.68,46.36,46.36,6,2,,,
+gemini-4-neon,Gemini 4 Neon,False,,True,4,0,5,47.9,45.17,45.17,7,2,,,
+gpt-6-2-astra,GPT-6.2 Astra,False,,True,3,0,6,47.39,51.6,51.6,5,-1,,,
+gemini-2-5-pro,Gemini 2.5 Pro,False,,True,3,5,7,44.38,51.71,69.9,1,-6,29.11,2.34,normal
+deepseek-r1,DeepSeek-R1,True,,False,2,5,,47.61,55.53,72.98,,,24.43,-2.34,strong_generalization
+inkling-2-small,Inkling 2 Small,True,,False,2,0,,38.4,39.15,39.15,,,,,
+deepseek-v4-1-flash,DeepSeek V4.1 Flash,True,,False,1,0,,41.05,26.7,26.7,,,,,
+gpt-oss-120b,gpt-oss-120b,True,80,False,1,0,,46.47,57.6,43.8,,,,,
+llama-3-3-70b,Llama 3.3 70B,True,48,False,1,3,,25.29,30.0,64.05,,,,,
+o3,o3,False,,False,1,5,,48.87,60.0,72.86,,,,,
+qwen3-235b-a22b,Qwen3-235B-A22B,True,,False,1,0,,43.75,54.88,54.88,,,,,
+claude-opus-4-1,Claude Opus 4.1,False,,False,0,0,,,,,,,,,
+claude-sonnet-4-5,Claude Sonnet 4.5,False,,False,0,0,,,,,,,,,
+gemma-3-27b,Gemma 3 27B,True,24,False,0,5,,,,69.46,,,,,
+grok-4,Grok 4,False,,False,0,0,,,,,,,,,
+medgemma-2-26b-moe,MedGemma 2 26B MoE,True,80,False,0,0,,,,,,,,,
+medgemma-2-e4b,MedGemma 2 E4B,True,4,False,0,0,,,,,,,,,
+medgemma-27b,MedGemma 27B,True,24,False,0,5,,,,77.66,,,,,
+muse-spark-open,Muse Spark Open,True,,False,0,0,,,,,,,,,

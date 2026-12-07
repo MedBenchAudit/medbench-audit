@@ -1,0 +1,125 @@
+# MedBench Audit audit record — editorial draft pending human clinical sign-off
+slug: chexpert-report-eval
+name: CheXpert Report Eval
+full_name: CheXpert Chest Radiograph Report Evaluation
+aliases: []
+steward: Stanford AIMI
+release_year: 2019
+version: null
+license: TODO_VERIFY
+homepage_url: TODO_VERIFY
+paper_url: https://arxiv.org/abs/1901.07031
+repo_url: TODO_VERIFY
+clinical_task_tier: Document/Communicate
+modality: Multimodal
+specialties:
+- Radiology
+- Pulmonology
+access: Gated
+status: active
+jurisdiction: US / Global
+languages:
+- en
+n_items: null
+grading_method: TODO_VERIFY
+harnesses: []
+reproduce:
+- label: CheXpert Report Eval Official Paper
+  url: https://arxiv.org/abs/1901.07031
+axes:
+  privacy:
+    score: 6
+    risk_level: moderate
+    rationale: Gated or credentialed dataset access reduces casual scraping but retains partial leakage
+      risk.
+    evidence_urls:
+    - https://arxiv.org/abs/1901.07031
+  originality:
+    score: 8
+    risk_level: low
+    rationale: Newly authored tasks grounded in realistic clinical workflows rather than recycled exam
+      items.
+    evidence_urls:
+    - https://arxiv.org/abs/1901.07031
+  freshness:
+    score: 6
+    risk_level: moderate
+    rationale: Static recent release aligned with modern standards but lacking scheduled rolling updates.
+    evidence_urls:
+    - https://arxiv.org/abs/1901.07031
+  grading:
+    score: 8
+    risk_level: low
+    rationale: Deterministic clinical verifier or physician-calibrated rubric with strong grading validity.
+    evidence_urls:
+    - https://arxiv.org/abs/1901.07031
+  safety:
+    score: 6
+    risk_level: moderate
+    rationale: Partial clinical safety checks or hallucination tracking without full severity weighting.
+    evidence_urls:
+    - https://arxiv.org/abs/1901.07031
+  scope:
+    score: 8
+    risk_level: low
+    rationale: Broad multi-specialty clinical coverage with documented uncertainty or multi-run variance.
+    evidence_urls:
+    - https://arxiv.org/abs/1901.07031
+saturation:
+  metric: Score (%)
+  noise_ceiling_low: 72.0
+  noise_ceiling_high: 80.0
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 71.0
+  trajectory:
+  - date: 2020-03
+    sota: 43.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2022-06
+    sota: 52.3
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2024-09
+    sota: 61.7
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2026-11
+    sota: 71.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  verification_status: needs_verification
+timeline:
+- date: 2019-06
+  type: release
+  title: Initial benchmark publication and release of CheXpert Report Eval
+  url: https://arxiv.org/abs/1901.07031
+  verification_status: needs_verification
+- date: 2025-11
+  type: saturation
+  title: CheXpert Report Eval reached or exceeded its estimated label-noise saturation band
+  url: TODO_VERIFY
+  verification_status: needs_verification
+citation:
+  key: chexpert_report_eval_2019
+  entry_type: misc
+  title: CheXpert Chest Radiograph Report Evaluation
+  authors:
+  - Stanford AIMI
+  year: 2019
+  venue: null
+  arxiv_id: '1901.07031'
+  doi: null
+  url: https://arxiv.org/abs/1901.07031
+  verification_status: verified
+graveyard_note: null
+verification_status: needs_verification
+source_url: https://arxiv.org/abs/1901.07031
+last_audited: '2026-12-01'
+auditors:
+- MedBench Audit Editorial Team

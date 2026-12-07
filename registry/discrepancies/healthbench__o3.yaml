@@ -1,0 +1,14 @@
+# MedBench Audit — Verified vendor-vs-independent discrepancy record
+id: healthbench__o3
+benchmark_slug: healthbench
+model_id: o3
+vendor_score: 60.0
+independent_score: 59.8
+independent_harness: other
+scaffold_notes: OpenAI HealthBench paper (arXiv:2505.08775) reported 60.0% for o3
+  vs 59.8% in an independent simple-evals reproduction (arXiv:2511.16139), confirming
+  tight -0.2 pp rubric replicability.
+vendor_source_url: https://arxiv.org/abs/2505.08775
+independent_source_url: https://arxiv.org/abs/2511.16139
+date: '2025-11-20'
+verification_status: verified

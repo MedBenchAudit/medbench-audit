@@ -1,0 +1,12 @@
+id: medxpertqa-text__deepseek-r1
+benchmark_slug: medxpertqa-text
+model_id: deepseek-r1
+vendor_score: 50.1
+independent_score: 43.6
+independent_harness: lm_eval_harness
+scaffold_notes: Vendor figure reportedly used 5-shot chain-of-thought with self-consistency; independent
+  run used zero-shot single-sample via lm_eval_harness (illustrative placeholder pending verification).
+vendor_source_url: TODO_VERIFY
+independent_source_url: TODO_VERIFY
+date: '2025-04-25'
+verification_status: needs_verification

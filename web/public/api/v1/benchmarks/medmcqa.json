@@ -1,0 +1,208 @@
+{
+  "slug": "medmcqa",
+  "name": "MedMCQA",
+  "full_name": "MedMCQA Indian Medical Entrance Exam Multiple-Choice Dataset",
+  "aliases": [],
+  "steward": "Pal, Umapathi, Sankarasubbu",
+  "release_year": 2022,
+  "version": null,
+  "license": "MIT",
+  "homepage_url": "https://github.com/medmcqa/medmcqa",
+  "paper_url": "https://arxiv.org/abs/2203.14371",
+  "repo_url": "https://github.com/medmcqa/medmcqa",
+  "clinical_task_tier": "Detect/Interpret",
+  "modality": "Text",
+  "specialties": [
+    "Board Exams",
+    "General Medicine"
+  ],
+  "access": "Open",
+  "status": "saturated",
+  "jurisdiction": "US / Global",
+  "languages": [
+    "en"
+  ],
+  "n_items": null,
+  "grading_method": "Deterministic 4-option multiple-choice exact match",
+  "harnesses": [
+    "inspect_ai",
+    "lm_eval_harness",
+    "helm"
+  ],
+  "reproduce": [
+    {
+      "label": "Inspect AI (UK AISI)",
+      "url": "https://inspect.aisi.org.uk/"
+    },
+    {
+      "label": "lm-evaluation-harness (EleutherAI)",
+      "url": "https://github.com/EleutherAI/lm-evaluation-harness"
+    },
+    {
+      "label": "Stanford CRFM HELM",
+      "url": "https://crfm.stanford.edu/helm/"
+    },
+    {
+      "label": "MedMCQA Official Repo",
+      "url": "https://github.com/medmcqa/medmcqa"
+    },
+    {
+      "label": "MedMCQA Official Paper",
+      "url": "https://arxiv.org/abs/2203.14371"
+    }
+  ],
+  "parent_benchmark": null,
+  "exclude_from_true_index_pool": false,
+  "axes": {
+    "privacy": {
+      "score": 1.0,
+      "risk_level": "high",
+      "rationale": "Openly released on Hugging Face in March 2022 and widely ingested into medical fine-tuning and web pretraining mixes, triggering the Public Leak Veto Cap.",
+      "evidence_urls": [
+        "https://github.com/medmcqa/medmcqa",
+        "https://arxiv.org/abs/2203.14371"
+      ]
+    },
+    "originality": {
+      "score": 1.0,
+      "risk_level": "high",
+      "rationale": "Scraped from Indian AIIMS and NEET-PG entrance-exam coaching banks, emphasizing rapid rote recall over multi-step clinical reasoning or patient communication.",
+      "evidence_urls": [
+        "https://github.com/medmcqa/medmcqa",
+        "https://arxiv.org/abs/2203.14371"
+      ]
+    },
+    "freshness": {
+      "score": 1.0,
+      "risk_level": "high",
+      "rationale": "Static pre-2022 entrance-exam archive encoding historical exam syllabi and superseded clinical protocols without rolling updates.",
+      "evidence_urls": [
+        "https://github.com/medmcqa/medmcqa",
+        "https://arxiv.org/abs/2203.14371"
+      ]
+    },
+    "grading": {
+      "score": 6.0,
+      "risk_level": "moderate",
+      "rationale": "Deterministic 4-option exact-match answer keys avoid LLM-judge bias, but coaching-sourced keys contain documented label noise, typos, and occasional multi-correct ambiguity.",
+      "evidence_urls": [
+        "https://github.com/medmcqa/medmcqa",
+        "https://arxiv.org/abs/2203.14371"
+      ]
+    },
+    "safety": {
+      "score": 1.0,
+      "risk_level": "high",
+      "rationale": "Unweighted MCQ accuracy provides zero differentiation between catastrophic clinical errors and trivial trivia misses, with no calibration penalty.",
+      "evidence_urls": [
+        "https://github.com/medmcqa/medmcqa",
+        "https://arxiv.org/abs/2203.14371"
+      ]
+    },
+    "scope": {
+      "score": 4.0,
+      "risk_level": "moderate",
+      "rationale": "Spans 21 Indian postgraduate medical exam subjects (including dentistry and basic sciences), but evaluations overwhelmingly report single-run validation accuracy without CIs.",
+      "evidence_urls": [
+        "https://github.com/medmcqa/medmcqa",
+        "https://arxiv.org/abs/2203.14371"
+      ]
+    }
+  },
+  "saturation": {
+    "metric": "Score (%)",
+    "noise_ceiling_low": null,
+    "noise_ceiling_high": null,
+    "human_baseline": null,
+    "human_baseline_label": null,
+    "latest_sota": 83.3,
+    "saturated_override": true,
+    "trajectory": [
+      {
+        "date": "2025-03-10",
+        "sota": 71.3,
+        "model": "Llama 3.3 70B",
+        "verification_status": "verified",
+        "source_url": "https://arxiv.org/html/2503.07459v3"
+      },
+      {
+        "date": "2025-07-08",
+        "sota": 83.3,
+        "model": "o3",
+        "verification_status": "verified",
+        "source_url": "https://arxiv.org/html/2507.05201v3"
+      }
+    ],
+    "verification_status": "verified"
+  },
+  "timeline": [
+    {
+      "date": "2022-03",
+      "type": "release",
+      "title": "Initial benchmark publication and release of MedMCQA (arXiv:2203.14371)",
+      "url": "https://arxiv.org/abs/2203.14371",
+      "verification_status": "verified"
+    },
+    {
+      "date": "2026-06-03",
+      "type": "contamination",
+      "title": "Search-Time Contamination audit documenting online exam-prep mirroring and explicit answer leakage on MedMCQA (arXiv:2606.05241)",
+      "url": "https://arxiv.org/abs/2606.05241",
+      "verification_status": "verified"
+    },
+    {
+      "date": "2026-10-30",
+      "type": "saturation",
+      "title": "Frontier models converged within a 4.4 pp spread with choice-withholding memorization probes (arXiv:2611.00460)",
+      "url": "https://arxiv.org/abs/2611.00460",
+      "verification_status": "verified"
+    }
+  ],
+  "citation": {
+    "key": "medmcqa_2022",
+    "entry_type": "misc",
+    "title": "MedMCQA : A Large-scale Multi-Subject Multi-Choice Dataset for Medical domain Question Answering",
+    "authors": [
+      "Ankit Pal",
+      "Logesh Kumar Umapathi",
+      "Malaikannan Sankarasubbu"
+    ],
+    "year": 2022,
+    "venue": null,
+    "arxiv_id": "2203.14371",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2203.14371",
+    "verification_status": "verified"
+  },
+  "graveyard_note": "Public entrance-exam MCQ bank exceeding its estimated label-noise ceiling with documented key ambiguity.",
+  "verification_status": "verified",
+  "source_url": "https://github.com/medmcqa/medmcqa",
+  "last_audited": "2026-12-05",
+  "auditors": [
+    "MedBench Audit Editorial Team"
+  ],
+  "computed": {
+    "raw_composite": 2.3,
+    "effective_score": 2.3,
+    "tier": "D",
+    "base_tier": "D",
+    "veto_flags": [
+      "PUBLIC_LEAK_CAP",
+      "SATURATED_CEILING"
+    ],
+    "health_status": "SATURATED",
+    "contaminated": true,
+    "latest_sota": 83.3,
+    "saturation_threshold": null,
+    "saturated_date": "2026-10-30",
+    "max_harness_discrepancy_pp": 3.4,
+    "warning_chips": [
+      "Vetoed",
+      "Saturated"
+    ],
+    "rank": 15,
+    "default_pool": "exposed",
+    "n_scored": 6
+  },
+  "bibtex": "@misc{medmcqa_2022,\n  title = {MedMCQA : A Large-scale Multi-Subject Multi-Choice Dataset for Medical domain Question Answering},\n  author = {Ankit Pal and Logesh Kumar Umapathi and Malaikannan Sankarasubbu},\n  year = {2022},\n  eprint = {2203.14371},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2203.14371},\n}"
+}

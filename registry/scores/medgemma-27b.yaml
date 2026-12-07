@@ -1,0 +1,69 @@
+# MedBench Audit — Verified evaluation score records for medgemma-27b
+model_id: medgemma-27b
+records:
+- benchmark_slug: agentclinic
+  score: 56.2
+  ci_low: null
+  ci_high: null
+  metric: Score (%)
+  run_type: vendor_self_report
+  harness: vendor_reported
+  date: '2025-07-08'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://arxiv.org/html/2507.05201v3
+  notes: AgentClinic-MedQA accuracy (56.2%; MIMIC OOD 46.0%) reported in MedGemma Technical Report Table
+    11.
+- benchmark_slug: medmcqa
+  score: 74.2
+  ci_low: null
+  ci_high: null
+  metric: Score (%)
+  run_type: vendor_self_report
+  harness: vendor_reported
+  date: '2025-07-08'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2507.05201
+  notes: MedGemma 27B text-only accuracy (74.2%) on MedMCQA (4,183 items) in MedGemma Technical Report.
+- benchmark_slug: medqa-usmle
+  score: 87.7
+  ci_low: null
+  ci_high: null
+  metric: Score (%)
+  run_type: vendor_self_report
+  harness: vendor_reported
+  date: '2025-07-08'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2507.05201
+  notes: MedGemma 27B text-only zero-shot accuracy (87.7%; 89.8% best-of-5) on 4-option MedQA (1,273 items).
+- benchmark_slug: mmlu-professional-medicine
+  score: 93.4
+  ci_low: null
+  ci_high: null
+  metric: Score (%)
+  run_type: vendor_self_report
+  harness: vendor_reported
+  date: '2025-07-08'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2507.05201
+  notes: MedGemma 27B text-only accuracy (93.4%) on MMLU Professional Medicine in MedGemma Technical Report.
+- benchmark_slug: pubmedqa
+  score: 76.8
+  ci_low: null
+  ci_high: null
+  metric: Score (%)
+  run_type: vendor_self_report
+  harness: vendor_reported
+  date: '2025-07-08'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2507.05201
+  notes: MedGemma 27B text-only accuracy (76.8%) on PubMedQA (500 test items) in MedGemma Technical Report.

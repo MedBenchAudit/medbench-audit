@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BenchmarkPicker from '../components/BenchmarkPicker';
+import { compiled } from '../lib/data';
+---
+
+<BaseLayout
+  title="Clinical Benchmark Suite Picker — MedBench Audit"
+  description="Interactive 5-filter selector returning a tailored, leak-resistant 3-to-5 medical benchmark evaluation suite."
+>
+  <section class="mb-8">
+    <h1 class="text-3xl font-extrabold tracking-tight text-[#0F172A] dark:text-white">
+      Clinical Benchmark Suite Picker
+    </h1>
+    <p class="mt-1.5 max-w-3xl text-sm text-[#475569] dark:text-slate-400">
+      Select your clinical specialty, modality, and methodological guardrails to assemble a balanced 3-to-5 benchmark evaluation suite excluding saturated and retired datasets.
+    </p>
+  </section>
+
+  <BenchmarkPicker client:load benchmarks={compiled.benchmarks} />
+</BaseLayout>

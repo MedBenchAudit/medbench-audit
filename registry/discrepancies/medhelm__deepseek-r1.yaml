@@ -1,0 +1,14 @@
+# MedBench Audit — Verified harness/cohort discrepancy record
+id: medhelm__deepseek-r1
+benchmark_slug: medhelm
+model_id: deepseek-r1
+vendor_score: 66.0
+independent_score: 56.5
+independent_harness: helm
+scaffold_notes: Stanford MedHELM v1 paper (May 2025 cohort, arXiv:2505.23802) reported
+  a 66.0% win rate vs 56.5% on the expanded latest MedHELM cohort (-9.5 pp cohort-shift
+  variance across pairwise win-rate pools).
+vendor_source_url: https://arxiv.org/abs/2505.23802
+independent_source_url: https://crfm.stanford.edu/helm/medhelm/latest/
+date: '2025-08-07'
+verification_status: verified

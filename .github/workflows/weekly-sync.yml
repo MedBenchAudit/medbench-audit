@@ -1,0 +1,41 @@
+name: Weekly Open-Source & Literature Sync
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  weekly-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install engine
+        run: pip install -e "."
+
+      - name: Sync open feeds & scan literature
+        id: scan
+        run: |
+          TODAY=$(date -u +%Y-%m-%d)
+          echo "today=$TODAY" >> "$GITHUB_OUTPUT"
+          python -m engine.pipelines.sync_open_sources
+          python -m engine.pipelines.scan_literature --out "registry/_drafts/digest-${TODAY}.md"
+
+      - name: Create Draft PR with weekly findings
+        uses: peter-evans/create-pull-request@v7
+        with:
+          draft: true
+          branch: "chore/weekly-sync-${{ steps.scan.outputs.today }}"
+          commit-message: "chore: weekly open-source & literature sync (${{ steps.scan.outputs.today }})"
+          title: "Weekly Benchmark Sync & Literature Digest (${{ steps.scan.outputs.today }})"
+          body-path: "registry/_drafts/digest-${{ steps.scan.outputs.today }}.md"
+          labels: "automated-sync,needs-verification"

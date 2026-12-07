@@ -1,0 +1,22 @@
+model_id,benchmark_slug,score,ci_low,ci_high,harness,run_type,eval_date,source_url,notes
+o3,agentclinic,65.8,,,Google MedGemma Eval,independent,2025-07-08,https://arxiv.org/html/2507.05201v3,AgentClinic-MedQA accuracy (65.8%; MIMIC OOD 50.6%) reported in MedGemma Technical Report Table 11.
+gemini-2-5-pro,agentclinic,58.3,,,Google MedGemma Eval,vendor_self_report,2025-07-08,https://arxiv.org/html/2507.05201v3,AgentClinic-MedQA accuracy (58.3%; MIMIC OOD 48.4%) reported in MedGemma Technical Report Table 11.
+deepseek-r1,agentclinic,58.1,,,Google MedGemma Eval,independent,2025-07-08,https://arxiv.org/html/2507.05201v3,AgentClinic-MedQA accuracy (58.1%; MIMIC OOD 43.8%) reported in MedGemma Technical Report Table 11.
+medgemma-27b,agentclinic,56.2,,,Google MedGemma Eval,vendor_self_report,2025-07-08,https://arxiv.org/html/2507.05201v3,AgentClinic-MedQA accuracy (56.2%; MIMIC OOD 46.0%) reported in MedGemma Technical Report Table 11.
+gemma-3-27b,agentclinic,50.7,,,Google MedGemma Eval,vendor_self_report,2025-07-08,https://arxiv.org/html/2507.05201v3,AgentClinic-MedQA accuracy (50.7%; MIMIC OOD 35.2%) reported in MedGemma Technical Report Table 11.
+o3,medqa-usmle,93.3,,,Google MedGemma Eval,independent,2025-07-08,https://arxiv.org/html/2507.05201v3,MedQA accuracy (93.3%) for full o3 reported in MedGemma Technical Report Table 3.
+o3,medmcqa,83.3,,,Google MedGemma Eval,independent,2025-07-08,https://arxiv.org/html/2507.05201v3,MedMCQA accuracy (83.3%) for full o3 reported in MedGemma Technical Report Table 3.
+o3,pubmedqa,80.0,,,Google MedGemma Eval,independent,2025-07-08,https://arxiv.org/html/2507.05201v3,PubMedQA accuracy (80.0%) for full o3 reported in MedGemma Technical Report Table 3.
+o3,mmlu-professional-medicine,96.0,,,Google MedGemma Eval,independent,2025-07-08,https://arxiv.org/html/2507.05201v3,MMLU Professional Medicine accuracy (96.0%) for full o3 reported in MedGemma Technical Report Table 3.
+gemini-2-5-pro,medqa-usmle,92.6,,,Google MedGemma Eval,vendor_self_report,2025-07-08,https://arxiv.org/html/2507.05201v3,MedQA accuracy (92.6%) for Gemini 2.5 Pro reported in MedGemma Technical Report Table 3.
+gemini-2-5-pro,medmcqa,81.1,,,Google MedGemma Eval,vendor_self_report,2025-07-08,https://arxiv.org/html/2507.05201v3,MedMCQA accuracy (81.1%) for Gemini 2.5 Pro reported in MedGemma Technical Report Table 3.
+gemini-2-5-pro,pubmedqa,75.8,,,Google MedGemma Eval,vendor_self_report,2025-07-08,https://arxiv.org/html/2507.05201v3,PubMedQA accuracy (75.8%) for Gemini 2.5 Pro reported in MedGemma Technical Report Table 3.
+gemini-2-5-pro,mmlu-professional-medicine,96.3,,,Google MedGemma Eval,vendor_self_report,2025-07-08,https://arxiv.org/html/2507.05201v3,MMLU Professional Medicine accuracy (96.3%) for Gemini 2.5 Pro reported in MedGemma Technical Report Table 3.
+deepseek-r1,medqa-usmle,90.1,,,Google MedGemma Eval,independent,2025-07-08,https://arxiv.org/html/2507.05201v3,MedQA accuracy (90.1%) for DeepSeek-R1 reported in MedGemma Technical Report Table 3.
+deepseek-r1,medmcqa,78.8,,,Google MedGemma Eval,independent,2025-07-08,https://arxiv.org/html/2507.05201v3,MedMCQA accuracy (78.8%) for DeepSeek-R1 reported in MedGemma Technical Report Table 3.
+deepseek-r1,pubmedqa,77.2,,,Google MedGemma Eval,independent,2025-07-08,https://arxiv.org/html/2507.05201v3,PubMedQA accuracy (77.2%) for DeepSeek-R1 reported in MedGemma Technical Report Table 3.
+deepseek-r1,mmlu-professional-medicine,95.6,,,Google MedGemma Eval,independent,2025-07-08,https://arxiv.org/html/2507.05201v3,MMLU Professional Medicine accuracy (95.6%) for DeepSeek-R1 reported in MedGemma Technical Report Table 3.
+llama-3-3-70b,medqa-usmle,76.8,,,MedAgentsBench,independent,2025-03-10,https://arxiv.org/html/2503.07459v3,Full-set MedQA mean accuracy 76.8% (± 2.1 std over 3 runs) in MedAgentsBench Table 3.
+llama-3-3-70b,medmcqa,71.3,,,MedAgentsBench,independent,2025-03-10,https://arxiv.org/html/2503.07459v3,Full-set MedMCQA mean accuracy 71.3% (± 1.3 std over 3 runs) in MedAgentsBench Table 3.
+llama-3-3-70b,pubmedqa,78.1,,,MedAgentsBench,independent,2025-03-10,https://arxiv.org/html/2503.07459v3,Full-set PubMedQA mean accuracy 78.1% (± 0.5 std over 3 runs) in MedAgentsBench Table 3.
+gemini-2-5-pro,shanghai-medbench-v4,53.5,,,MedBench v4 Official Portal,independent,2025-11-18,https://arxiv.org/html/2511.14439v2,Multimodal Track macro-averaged overall score (53.5/100) matching GPT-5's Multimodal Track score (54.9/100) in Section 2.

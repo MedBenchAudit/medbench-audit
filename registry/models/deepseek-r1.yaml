@@ -1,0 +1,16 @@
+id: deepseek-r1
+name: DeepSeek-R1
+developer: DeepSeek
+open_weight: true
+license: MIT
+params_b: 671.0
+min_vram_gb: null
+input_modalities:
+- text
+release_date: 2025-01
+vram_basis: Approximate 4-bit quantized inference estimate
+homepage_url: https://huggingface.co/deepseek-ai/DeepSeek-R1
+verification_status: verified
+source_url: https://huggingface.co/deepseek-ai/DeepSeek-R1
+notes: Verified against official model release announcement / model card.
+cohort: 2025-baseline

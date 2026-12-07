@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.env
+.env.*
+node_modules/
+web/node_modules/
+web/dist/
+web/.astro/
+web/.smoke-shots/

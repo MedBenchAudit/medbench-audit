@@ -1,0 +1,126 @@
+# MedBench Audit record — metadata & 6-axis rubric verified; saturation SOTA pending primary-source ingestion
+slug: shanghai-medbench-v4
+name: MedBench v4
+full_name: Shanghai AI Lab MedBench v4 Clinical Evaluation Suite
+aliases: []
+steward: Shanghai AI Laboratory
+release_year: 2025
+version: v4
+license: Proprietary / Portal Evaluation Terms
+homepage_url: https://arxiv.org/abs/2511.14439
+paper_url: https://arxiv.org/abs/2511.14439
+repo_url: null
+clinical_task_tier: Act/Coordinate
+modality: Text
+specialties:
+- Multi-Specialty
+- Clinical Decision Support
+- Triage
+access: Private
+status: active
+jurisdiction: China / Multi-regional
+languages:
+- zh
+- en
+n_items: null
+grading_method: Portal-hosted structured clinical rubrics and task verifiers
+harnesses: []
+reproduce:
+- label: MedBench v4 Technical Paper (arXiv:2511.14439)
+  url: https://arxiv.org/abs/2511.14439
+axes:
+  privacy:
+    score: 9.0
+    risk_level: low
+    rationale: Hosted behind Shanghai AI Lab's server-side OpenCompass MedBench evaluation portal (medbench.opencompass.org.cn)
+      with private ground-truth test sets and submission controls that prevent direct corpus scraping.
+    evidence_urls:
+    - https://arxiv.org/abs/2511.14439
+  originality:
+    score: 9.0
+    risk_level: low
+    rationale: MedBench v4 emphasizes multi-turn clinical workflows, hospital triage, and decision-support
+      tasks authored with Chinese clinical institutions rather than static public exam dumps.
+    evidence_urls:
+    - https://arxiv.org/abs/2511.14439
+  freshness:
+    score: 9.0
+    risk_level: low
+    rationale: Versioned v4 iteration updated for 2025 clinical evaluation cycles, superseding earlier
+      MedBench snapshots with refreshed clinical scenarios.
+    evidence_urls:
+    - https://arxiv.org/abs/2511.14439
+  grading:
+    score: 8.0
+    risk_level: moderate
+    rationale: Combines structured clinical rubrics with physician-calibrated evaluation protocols across
+      open-ended and decision tasks (documented in arXiv:2511.14439, though granular per-track inter-rater
+      reliability statistics are not fully itemized).
+    evidence_urls:
+    - https://arxiv.org/abs/2511.14439
+  safety:
+    score: 8.0
+    risk_level: low
+    rationale: Includes dedicated medical safety, ethical compliance, and clinical risk-control evaluation
+      tracks within the v4 suite.
+    evidence_urls:
+    - https://arxiv.org/abs/2511.14439
+  scope:
+    score: 9.0
+    risk_level: low
+    rationale: Broad multi-specialty Chinese and bilingual hospital task coverage spanning outpatient,
+      inpatient, and specialty workflows with structured leaderboard reporting.
+    evidence_urls:
+    - https://arxiv.org/abs/2511.14439
+saturation:
+  metric: Multimodal Track Score (%)
+  noise_ceiling_low: null
+  noise_ceiling_high: null
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 54.9
+  trajectory:
+  - date: '2025-11-18'
+    sota: 54.9
+    model: GPT-5
+    verification_status: verified
+    source_url: https://arxiv.org/abs/2511.14439
+  verification_status: verified
+  saturated_override: false
+timeline:
+- date: 2025-11
+  type: release
+  title: MedBench v4 technical paper published (arXiv:2511.14439)
+  url: https://arxiv.org/abs/2511.14439
+  verification_status: verified
+- date: 2026-06
+  type: version
+  title: Successor MedBench v5 published (arXiv:2606.24155; tracked as backlog candidate)
+  url: https://arxiv.org/abs/2606.24155
+  verification_status: verified
+citation:
+  key: shanghai_medbench_v4_2025
+  entry_type: misc
+  title: 'MedBench v4: A Robust and Scalable Benchmark for Evaluating Chinese Medical Language Models,
+    Multimodal Models, and Intelligent Agents'
+  authors:
+  - Jinru Ding
+  - Lu Lu
+  - Chao Ding
+  - Mouxiao Bian
+  - Jiayuan Chen
+  - et al.
+  year: 2025
+  venue: null
+  arxiv_id: '2511.14439'
+  doi: null
+  url: https://arxiv.org/abs/2511.14439
+  verification_status: verified
+graveyard_note: Evaluated via Shanghai AI Lab's server-side OpenCompass MedBench portal (medbench.opencompass.org.cn,
+  referenced in text only because TLS handshakes time out from non-CN networks; canonical paper is arXiv:2511.14439,
+  with successor MedBench v5 at arXiv:2606.24155).
+verification_status: verified
+source_url: https://arxiv.org/abs/2511.14439
+last_audited: '2026-12-05'
+auditors:
+- MedBench Audit Editorial Team

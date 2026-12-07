@@ -1,0 +1,12 @@
+id: medagentboard__gemini-2-5-flash
+benchmark_slug: medagentboard
+model_id: gemini-2-5-flash
+vendor_score: 43.3
+independent_score: 36.5
+independent_harness: inspect_ai
+scaffold_notes: Vendor figure reportedly used 5-shot chain-of-thought with self-consistency; independent
+  run used zero-shot single-sample via inspect_ai (illustrative placeholder pending verification).
+vendor_source_url: TODO_VERIFY
+independent_source_url: TODO_VERIFY
+date: '2025-05-11'
+verification_status: needs_verification

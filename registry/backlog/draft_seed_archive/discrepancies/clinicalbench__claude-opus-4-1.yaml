@@ -1,0 +1,12 @@
+id: clinicalbench__claude-opus-4-1
+benchmark_slug: clinicalbench
+model_id: claude-opus-4-1
+vendor_score: 48.6
+independent_score: 42.5
+independent_harness: inspect_ai
+scaffold_notes: Vendor figure reportedly used 5-shot chain-of-thought with self-consistency; independent
+  run used zero-shot single-sample via inspect_ai (illustrative placeholder pending verification).
+vendor_source_url: TODO_VERIFY
+independent_source_url: TODO_VERIFY
+date: '2026-09-15'
+verification_status: needs_verification

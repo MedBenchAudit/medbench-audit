@@ -1,0 +1,17 @@
+id: gemma-3-27b
+name: Gemma 3 27B
+developer: Google
+open_weight: true
+license: Gemma Terms of Use
+params_b: 27.0
+min_vram_gb: 24
+input_modalities:
+- text
+- image
+release_date: 2025-03
+vram_basis: Approximate 4-bit quantized inference estimate
+homepage_url: https://blog.google/innovation-and-ai/technology/developers-tools/gemma-3/
+verification_status: verified
+source_url: https://blog.google/innovation-and-ai/technology/developers-tools/gemma-3/
+notes: Verified against official model release announcement / model card.
+cohort: 2025-baseline

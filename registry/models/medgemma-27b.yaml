@@ -1,0 +1,16 @@
+id: medgemma-27b
+name: MedGemma 27B
+developer: Google Health AI
+open_weight: true
+license: Health AI Developer Foundations Terms
+params_b: 27.0
+min_vram_gb: 24
+input_modalities:
+- text
+release_date: 2025-05
+vram_basis: Approximate 4-bit quantized inference estimate
+homepage_url: https://research.google/blog/medgemma-our-most-capable-open-models-for-health-ai-development/
+verification_status: verified
+source_url: https://research.google/blog/medgemma-our-most-capable-open-models-for-health-ai-development/
+notes: Verified against official model release announcement / model card.
+cohort: 2025-baseline

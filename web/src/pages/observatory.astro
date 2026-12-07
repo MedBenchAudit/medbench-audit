@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ObservatoryMatrix from '../components/ObservatoryMatrix';
+import TrueIndexSection from '../components/TrueIndexSection';
+import AuditQueue from '../components/AuditQueue';
+import { compiled } from '../lib/data';
+
+const { stats, meta, benchmarks, backlog_benchmarks, models, true_index_default } = compiled;
+const tierSaCount = stats.tier_counts.S + stats.tier_counts.A;
+const tierSaPct = `${(stats.tier_sa_share * 100).toFixed(1)}%`;
+const medianGap =
+  stats.median_exam_maxxing_gap_pp !== null
+    ? `${stats.median_exam_maxxing_gap_pp >= 0 ? '+' : ''}${stats.median_exam_maxxing_gap_pp.toFixed(1)}pp`
+    : 'Pending';
+const medianGapSub =
+  stats.median_exam_maxxing_gap_pp !== null
+    ? 'Exposed minus Clean Pool'
+    : 'Awaiting verified Clean vs. Exposed scores';
+const benchmarkNames = Object.fromEntries(benchmarks.map((b) => [b.slug, b.name]));
+---
+
+<BaseLayout
+  title="Clinical AI Benchmark Observatory — MedBench Audit"
+  description="Interactive 17-benchmark Integrity Matrix, difficulty-adjusted Clinical True Index v1, bipartite Clean Pool connectivity checks, Exam-Maxxing Radar, and 28-suite Audit Queue."
+>
+  <div id="observatory" class="space-y-12">
+    <section class="space-y-6">
+      <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <div>
+          <h1 class="font-display text-3xl font-extrabold tracking-tight text-[#08131A] sm:text-4xl dark:text-white">
+            Clinical AI Benchmark Observatory
+          </h1>
+          <p class="mt-1.5 max-w-3xl text-sm text-[#3D515C] sm:text-base dark:text-slate-400">
+            Independent methodological audits of medical AI benchmarks exposing pretraining leakage, saturation ceilings, and exam-maxxing gaps.
+          </p>
+        </div>
+        <div class="tnum text-xs font-medium text-[#5A6F7B] dark:text-slate-400">
+          {meta.data_status === 'draft' ? 'Editorial Draft' : 'Verified Release'} · Updated {meta.data_as_of}
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <a
+          href="#matrix-heading"
+          data-testid="kpi-card"
+          class="bento-card group block rounded-2xl p-4 no-underline sm:p-5"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-medium text-[#3D515C] dark:text-slate-400">Benchmarks audited</p>
+            <span class="tnum rounded-md bg-[#EBF1F2] px-2 py-0.5 text-[11px] font-semibold text-[#3D515C] dark:bg-[#132230] dark:text-slate-300">
+              +{backlog_benchmarks.length} queued
+            </span>
+          </div>
+          <p class="tnum mt-2 font-display text-3xl font-extrabold tracking-tight text-[#08131A] dark:text-white">
+            {stats.n_benchmarks}
+          </p>
+          <p class="mt-1 text-xs text-[#5A6F7B] group-hover:text-[#076E64] dark:text-slate-400 dark:group-hover:text-[#2EE6C5]">
+            Jump to Integrity Matrix →
+          </p>
+        </a>
+
+        <a
+          href="/observatory/?tier=S,A#matrix-heading"
+          data-testid="kpi-card"
+          class="bento-card group block rounded-2xl p-4 no-underline sm:p-5"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-medium text-[#3D515C] dark:text-slate-400">Tier S / A share</p>
+            <span class="tnum rounded-md border border-[#A7F3D0] bg-[#ECFDF5] px-2 py-0.5 text-[11px] font-semibold text-[#059669] dark:border-emerald-500/35 dark:bg-emerald-950/60 dark:text-emerald-300">
+              {tierSaCount} suites
+            </span>
+          </div>
+          <p class="tnum mt-2 font-display text-3xl font-extrabold tracking-tight text-[#059669] dark:text-emerald-400">
+            {tierSaPct}
+          </p>
+          <p class="tnum mt-1 text-xs text-[#5A6F7B] group-hover:text-[#059669] dark:text-slate-400 dark:group-hover:text-emerald-300">
+            {stats.tier_counts.S} Tier S · {stats.tier_counts.A} Tier A · Filter →
+          </p>
+        </a>
+
+        <a
+          href="/graveyard/"
+          data-testid="kpi-card"
+          class="bento-card group block rounded-2xl p-4 no-underline sm:p-5"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-medium text-[#3D515C] dark:text-slate-400">Saturated / exposed</p>
+            <span class="rounded-md border border-[#FDE68A] bg-[#FFFBEB] px-2 py-0.5 text-[11px] font-semibold text-[#D97706] dark:border-amber-500/35 dark:bg-amber-950/60 dark:text-amber-300">
+              Vetoed
+            </span>
+          </div>
+          <p class="tnum mt-2 font-display text-3xl font-extrabold tracking-tight text-[#D97706] dark:text-amber-400">
+            {stats.saturated_or_exposed_count}
+          </p>
+          <p class="mt-1 text-xs text-[#5A6F7B] group-hover:text-[#D97706] dark:text-slate-400 dark:group-hover:text-amber-300">
+            Open Saturation Graveyard →
+          </p>
+        </a>
+
+        <a
+          href="#true-index-heading"
+          data-testid="kpi-card"
+          class="bento-card group block rounded-2xl border-[#0A8A7E]/25 bg-gradient-to-br from-[#E6F7F5]/75 to-white p-4 no-underline sm:p-5 dark:border-[#2EE6C5]/25 dark:from-teal-950/35 dark:to-[#0C1620]"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-medium text-[#3D515C] dark:text-slate-300">Exam-maxxing gap</p>
+            <span class="rounded-md border border-[#99F6E4] bg-[#E6F7F5] px-2 py-0.5 text-[11px] font-semibold text-[#076E64] dark:border-[#2EE6C5]/35 dark:bg-teal-950/70 dark:text-[#2EE6C5]">
+              Median
+            </span>
+          </div>
+          <p class="tnum mt-2 font-display text-3xl font-extrabold tracking-tight text-[#076E64] dark:text-[#2EE6C5]">
+            {medianGap}
+          </p>
+          <p class="mt-1 text-xs text-[#5A6F7B] group-hover:text-[#076E64] dark:text-slate-400 dark:group-hover:text-[#2EE6C5]">
+            {medianGapSub} →
+          </p>
+        </a>
+      </div>
+    </section>
+
+    <ObservatoryMatrix client:load benchmarks={benchmarks} />
+
+    <TrueIndexSection
+      client:load
+      defaultScenario={true_index_default}
+      models={models}
+      benchmarkNames={benchmarkNames}
+    />
+
+    <AuditQueue items={backlog_benchmarks} />
+  </div>
+</BaseLayout>

@@ -1,0 +1,17 @@
+# MedBench Audit — Verified 2026 frontier model (Inkling 2 Small)
+id: inkling-2-small
+name: Inkling 2 Small
+developer: Thinking Machines Lab
+open_weight: true
+license: Apache-2.0
+params_b: 594.0
+min_vram_gb: null
+vram_basis: null
+input_modalities:
+- text
+release_date: '2026-11-04'
+homepage_url: https://huggingface.co/thinkingmachines/Inkling-2-Small
+cohort: 2026-frontier
+verification_status: verified
+source_url: https://huggingface.co/thinkingmachines/Inkling-2-Small
+notes: Thinking Machines Lab Inkling 2 Small (594B total MoE, Apache-2.0 license, created 2026-11-04) verified via Hugging Face repository and API metadata; evaluated on HealthBench Professional Fireworks SII.

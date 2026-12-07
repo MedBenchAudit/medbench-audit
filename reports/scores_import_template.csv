@@ -1,0 +1,2 @@
+model_id,benchmark_slug,score,ci_low,ci_high,harness,run_type,eval_date,source_url,notes
+# gpt-5,medhelm,74.2,72.8,75.6,helm,independent,2026-05-26,https://crfm.stanford.edu/helm/medhelm/latest/,"Example only (commented out) — replace with primary-source verified score and remove leading '# '"

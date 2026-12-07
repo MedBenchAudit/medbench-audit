@@ -1,0 +1,14 @@
+# MedBench Audit — Verified test-time compute discrepancy record
+id: medqa-usmle__medgemma-27b
+benchmark_slug: medqa-usmle
+model_id: medgemma-27b
+vendor_score: 89.8
+independent_score: 87.7
+independent_harness: vendor_reported
+scaffold_notes: MedGemma Technical Report (arXiv:2507.05201) reports 89.8% with best-of-5
+  test-time scaling vs 87.7% standard single-pass zero-shot accuracy (-2.1 pp test-time
+  compute delta on 4-option MedQA).
+vendor_source_url: https://arxiv.org/abs/2507.05201
+independent_source_url: https://arxiv.org/abs/2507.05201
+date: '2025-07-08'
+verification_status: verified

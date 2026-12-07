@@ -1,0 +1,16 @@
+# MedBench Audit — Verified evaluation score records for qwen3-235b-a22b
+model_id: qwen3-235b-a22b
+records:
+- benchmark_slug: healthbench
+  score: 54.88
+  ci_low: null
+  ci_high: null
+  metric: Score (%)
+  run_type: independent
+  harness: other
+  date: '2025-09-01'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://github.com/AQ-MedAI/MedEQBench
+  notes: Independent HealthBench evaluation of Qwen3-235B-A22B-Thinking-2507 reported by MedEQBench.

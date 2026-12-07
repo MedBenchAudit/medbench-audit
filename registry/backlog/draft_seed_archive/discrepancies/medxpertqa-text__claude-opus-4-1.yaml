@@ -1,0 +1,12 @@
+id: medxpertqa-text__claude-opus-4-1
+benchmark_slug: medxpertqa-text
+model_id: claude-opus-4-1
+vendor_score: 39.3
+independent_score: 32.4
+independent_harness: lm_eval_harness
+scaffold_notes: Vendor figure reportedly used 5-shot chain-of-thought with self-consistency; independent
+  run used zero-shot single-sample via lm_eval_harness (illustrative placeholder pending verification).
+vendor_source_url: TODO_VERIFY
+independent_source_url: TODO_VERIFY
+date: '2026-02-09'
+verification_status: needs_verification

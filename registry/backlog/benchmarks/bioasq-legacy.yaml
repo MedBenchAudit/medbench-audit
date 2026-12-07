@@ -1,0 +1,138 @@
+# MedBench Audit audit record — editorial draft pending human clinical sign-off
+slug: bioasq-legacy
+name: BioASQ (Legacy Task B)
+full_name: BioASQ Legacy Task B Biomedical QA Snapshot
+aliases: []
+steward: BioASQ consortium
+release_year: 2013
+version: null
+license: TODO_VERIFY
+homepage_url: http://bioasq.org/
+paper_url: TODO_VERIFY
+repo_url: TODO_VERIFY
+clinical_task_tier: Document/Communicate
+modality: Text
+specialties:
+- Biomedical Research
+- Literature QA
+access: Open
+status: retired
+jurisdiction: US / Global
+languages:
+- en
+n_items: null
+grading_method: TODO_VERIFY
+harnesses:
+- inspect_ai
+- lm_eval_harness
+- helm
+reproduce:
+- label: Inspect AI (UK AISI)
+  url: https://inspect.aisi.org.uk/
+- label: lm-evaluation-harness (EleutherAI)
+  url: https://github.com/EleutherAI/lm-evaluation-harness
+- label: Stanford CRFM HELM
+  url: https://crfm.stanford.edu/helm/
+axes:
+  privacy:
+    score: 2
+    risk_level: high
+    rationale: Fully public dataset widely mirrored on GitHub and Hugging Face with high pretraining leakage
+      risk.
+    evidence_urls:
+    - http://bioasq.org/
+  originality:
+    score: 4
+    risk_level: moderate
+    rationale: Relies heavily on recycled board-exam multiple-choice items or synthetic paraphrases.
+    evidence_urls:
+    - http://bioasq.org/
+  freshness:
+    score: 2
+    risk_level: high
+    rationale: Older static test set encoding superseded clinical guidelines and pre-cutoff knowledge.
+    evidence_urls:
+    - http://bioasq.org/
+  grading:
+    score: 5
+    risk_level: moderate
+    rationale: Structured rubric or multi-model evaluation with partial clinical calibration.
+    evidence_urls:
+    - http://bioasq.org/
+  safety:
+    score: 1
+    risk_level: high
+    rationale: Flat accuracy scoring treats lethal clinical errors identically to benign factual omissions.
+    evidence_urls:
+    - http://bioasq.org/
+  scope:
+    score: 4
+    risk_level: moderate
+    rationale: Narrow specialty or trivia subset reporting point estimates without uncertainty bounds.
+    evidence_urls:
+    - http://bioasq.org/
+saturation:
+  metric: Score (%)
+  noise_ceiling_low: 85.0
+  noise_ceiling_high: 91.0
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 86.0
+  trajectory:
+  - date: 2020-03
+    sota: 58.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2022-06
+    sota: 67.3
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2024-09
+    sota: 76.7
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2026-11
+    sota: 86.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  verification_status: needs_verification
+timeline:
+- date: 2013-06
+  type: release
+  title: Initial benchmark publication and release of BioASQ (Legacy Task B)
+  url: http://bioasq.org/
+  verification_status: needs_verification
+- date: 2024-03
+  type: contamination
+  title: Public test set widely mirrored on web/Hugging Face; contamination risk documented (citation
+    pending)
+  url: TODO_VERIFY
+  verification_status: needs_verification
+- date: 2025-11
+  type: retirement
+  title: BioASQ (Legacy Task B) reached or exceeded its estimated label-noise saturation band
+  url: TODO_VERIFY
+  verification_status: needs_verification
+citation:
+  key: bioasq_legacy_2013
+  entry_type: misc
+  title: BioASQ Legacy Task B Biomedical QA Snapshot
+  authors:
+  - BioASQ consortium
+  year: 2013
+  venue: null
+  arxiv_id: null
+  doi: null
+  url: http://bioasq.org/
+  verification_status: needs_verification
+graveyard_note: Retired historical Task B snapshot superseded by newer BioASQ editions; pre-2020 questions
+  are widely exposed.
+verification_status: needs_verification
+source_url: http://bioasq.org/
+last_audited: '2026-12-01'
+auditors:
+- MedBench Audit Editorial Team

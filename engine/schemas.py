@@ -1,0 +1,597 @@
+"""Strict Pydantic v2 schemas and registry loader for MedBench Audit."""
+
+from __future__ import annotations
+
+import datetime
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Literal
+
+import yaml
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
+
+VerificationStatus = Literal["verified", "needs_verification"]
+RiskLevel = Literal["low", "moderate", "high"]
+TaskTier = Literal["Document/Communicate", "Detect/Interpret", "Act/Coordinate"]
+Modality = Literal["Text", "Multimodal", "Agentic"]
+AccessLevel = Literal["Private", "Gated", "Open"]
+BenchmarkStatus = Literal["active", "saturated", "retired"]
+HarnessId = Literal["inspect_ai", "lm_eval_harness", "helm"]
+ScoreHarness = Literal[
+    "inspect_ai",
+    "lm_eval_harness",
+    "helm",
+    "official_leaderboard",
+    "vendor_reported",
+    "other",
+]
+RunType = Literal["independent", "vendor_self_report"]
+VramTier = Literal[4, 8, 16, 24, 48, 80]
+ModelCohort = Literal["2025-baseline", "2026-frontier"]
+
+_URL_RE = re.compile(r"^https?://[^\s/$.?#].[^\s]*$")
+_DATE_RE = re.compile(r"^\d{4}-\d{2}(-\d{2})?$")
+_SLUG_RE = re.compile(r"^[a-z0-9-]+$")
+_KEY_RE = re.compile(r"^[a-z0-9_]+$")
+_ARXIV_RE = re.compile(r"^\d{4}\.\d{4,5}$")
+_DOI_RE = re.compile(r"^10\.\S+$")
+
+
+def _coerce_date(value: Any) -> Any:
+    if isinstance(value, datetime.datetime):
+        return value.date().isoformat()
+    if isinstance(value, datetime.date):
+        return value.isoformat()
+    return value
+
+
+def _validate_date_str(value: str) -> str:
+    if not _DATE_RE.match(value):
+        raise ValueError(f"Invalid date format '{value}'; expected YYYY-MM or YYYY-MM-DD")
+    return value
+
+
+def _validate_url_or_todo(value: str) -> str:
+    if value == "TODO_VERIFY":
+        return value
+    if not _URL_RE.match(value):
+        raise ValueError(f"Invalid URL '{value}'; expected http(s)://... or 'TODO_VERIFY'")
+    return value
+
+
+class StrictModel(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class AxisAssessment(StrictModel):
+    score: float = Field(ge=0.0, le=10.0)
+    risk_level: RiskLevel
+    rationale: str = Field(min_length=20)
+    evidence_urls: list[str] = Field(min_length=1)
+
+    @field_validator("evidence_urls")
+    @classmethod
+    def _check_evidence_urls(cls, urls: list[str]) -> list[str]:
+        return [_validate_url_or_todo(u) for u in urls]
+
+
+class Axes(StrictModel):
+    privacy: AxisAssessment
+    originality: AxisAssessment
+    freshness: AxisAssessment
+    grading: AxisAssessment
+    safety: AxisAssessment
+    scope: AxisAssessment
+
+    def score_dict(self) -> dict[str, float]:
+        return {
+            "privacy": float(self.privacy.score),
+            "originality": float(self.originality.score),
+            "freshness": float(self.freshness.score),
+            "grading": float(self.grading.score),
+            "safety": float(self.safety.score),
+            "scope": float(self.scope.score),
+        }
+
+
+class TrajectoryPoint(StrictModel):
+    date: str
+    sota: float = Field(ge=0.0, le=100.0)
+    model: str = Field(min_length=1)
+    verification_status: VerificationStatus
+    source_url: str
+
+    @field_validator("date", mode="before")
+    @classmethod
+    def _coerce_pt_date(cls, v: Any) -> Any:
+        return _coerce_date(v)
+
+    @field_validator("date")
+    @classmethod
+    def _check_pt_date(cls, v: str) -> str:
+        return _validate_date_str(v)
+
+    @field_validator("source_url")
+    @classmethod
+    def _check_pt_url(cls, v: str) -> str:
+        return _validate_url_or_todo(v)
+
+
+class Saturation(StrictModel):
+    metric: str = Field(min_length=1)
+    noise_ceiling_low: float | None = Field(default=None, ge=0.0, le=100.0)
+    noise_ceiling_high: float | None = Field(default=None, ge=0.0, le=100.0)
+    human_baseline: float | None = Field(default=None, ge=0.0, le=100.0)
+    human_baseline_label: str | None = None
+    latest_sota: float | None = Field(default=None, ge=0.0, le=100.0)
+    saturated_override: bool = False
+    trajectory: list[TrajectoryPoint] = Field(default_factory=list)
+    verification_status: VerificationStatus
+
+    @model_validator(mode="after")
+    def _check_ceiling_order(self) -> Saturation:
+        if (
+            self.noise_ceiling_low is not None
+            and self.noise_ceiling_high is not None
+            and self.noise_ceiling_low > self.noise_ceiling_high
+        ):
+            raise ValueError("noise_ceiling_low must be <= noise_ceiling_high")
+        return self
+
+
+class TimelineEvent(StrictModel):
+    date: str
+    type: Literal[
+        "release",
+        "contamination",
+        "errata",
+        "guideline_update",
+        "saturation",
+        "retirement",
+        "version",
+    ]
+    title: str = Field(min_length=10)
+    url: str
+    verification_status: VerificationStatus
+
+    @field_validator("date", mode="before")
+    @classmethod
+    def _coerce_ev_date(cls, v: Any) -> Any:
+        return _coerce_date(v)
+
+    @field_validator("date")
+    @classmethod
+    def _check_ev_date(cls, v: str) -> str:
+        return _validate_date_str(v)
+
+    @field_validator("url")
+    @classmethod
+    def _check_ev_url(cls, v: str) -> str:
+        return _validate_url_or_todo(v)
+
+
+class Citation(StrictModel):
+    key: str
+    entry_type: Literal["article", "inproceedings", "misc"]
+    title: str = Field(min_length=1)
+    authors: list[str] = Field(min_length=1)
+    year: int = Field(ge=1990, le=2035)
+    venue: str | None = None
+    arxiv_id: str | None = None
+    doi: str | None = None
+    url: str
+    verification_status: VerificationStatus
+
+    @field_validator("key")
+    @classmethod
+    def _check_key(cls, v: str) -> str:
+        if not _KEY_RE.match(v):
+            raise ValueError(f"Invalid BibTeX key '{v}'; expected ^[a-z0-9_]+$")
+        return v
+
+    @field_validator("arxiv_id")
+    @classmethod
+    def _check_arxiv(cls, v: str | None) -> str | None:
+        if v is not None and not _ARXIV_RE.match(v):
+            raise ValueError(f"Invalid arXiv ID '{v}'; expected YYYY.NNNNN")
+        return v
+
+    @field_validator("doi")
+    @classmethod
+    def _check_doi(cls, v: str | None) -> str | None:
+        if v is not None and not _DOI_RE.match(v):
+            raise ValueError(f"Invalid DOI '{v}'; expected prefix '10.'")
+        return v
+
+    @field_validator("url")
+    @classmethod
+    def _check_cit_url(cls, v: str) -> str:
+        return _validate_url_or_todo(v)
+
+
+class ReproduceLink(StrictModel):
+    label: str = Field(min_length=1)
+    url: str
+
+    @field_validator("url")
+    @classmethod
+    def _check_rep_url(cls, v: str) -> str:
+        return _validate_url_or_todo(v)
+
+
+class Benchmark(StrictModel):
+    slug: str
+    name: str = Field(min_length=1)
+    full_name: str = Field(min_length=1)
+    aliases: list[str] = Field(default_factory=list)
+    steward: str = Field(min_length=1)
+    release_year: int = Field(ge=1990, le=2035)
+    version: str | None = None
+    license: str = Field(min_length=1)
+
+    homepage_url: str
+    paper_url: str
+    repo_url: str | None = None
+
+    clinical_task_tier: TaskTier
+    modality: Modality
+    specialties: list[str] = Field(min_length=1)
+    access: AccessLevel
+    status: BenchmarkStatus
+    jurisdiction: str = Field(min_length=1)
+    languages: list[str] = Field(min_length=1)
+
+    n_items: int | None = Field(default=None, ge=1)
+    grading_method: str = Field(min_length=1)
+    harnesses: list[HarnessId] = Field(default_factory=list)
+    reproduce: list[ReproduceLink] = Field(default_factory=list)
+    parent_benchmark: str | None = None
+    exclude_from_true_index_pool: bool = False
+
+    axes: Axes
+    saturation: Saturation
+    timeline: list[TimelineEvent] = Field(default_factory=list)
+    citation: Citation
+    graveyard_note: str | None = None
+
+    verification_status: VerificationStatus
+    source_url: str
+    last_audited: str
+    auditors: list[str] = Field(min_length=1)
+
+    @field_validator("slug")
+    @classmethod
+    def _check_slug(cls, v: str) -> str:
+        if not _SLUG_RE.match(v):
+            raise ValueError(f"Invalid slug '{v}'; expected ^[a-z0-9-]+$")
+        return v
+
+    @field_validator("homepage_url", "paper_url", "source_url")
+    @classmethod
+    def _check_urls(cls, v: str) -> str:
+        return _validate_url_or_todo(v)
+
+    @field_validator("repo_url")
+    @classmethod
+    def _check_repo_url(cls, v: str | None) -> str | None:
+        return None if v is None else _validate_url_or_todo(v)
+
+    @field_validator("last_audited", mode="before")
+    @classmethod
+    def _coerce_audit_date(cls, v: Any) -> Any:
+        return _coerce_date(v)
+
+    @field_validator("last_audited")
+    @classmethod
+    def _check_audit_date(cls, v: str) -> str:
+        return _validate_date_str(v)
+
+
+class Model(StrictModel):
+    id: str
+    name: str = Field(min_length=1)
+    developer: str = Field(min_length=1)
+    open_weight: bool
+    license: str = Field(min_length=1)
+    params_b: float | None = Field(default=None, gt=0)
+    min_vram_gb: VramTier | None = None
+    vram_basis: str | None = None
+    input_modalities: list[Literal["text", "image"]] = Field(min_length=1)
+    release_date: str
+    homepage_url: str
+    cohort: ModelCohort = "2025-baseline"
+    verification_status: VerificationStatus
+    source_url: str
+    notes: str | None = None
+
+    @field_validator("id")
+    @classmethod
+    def _check_id(cls, v: str) -> str:
+        if not _SLUG_RE.match(v):
+            raise ValueError(f"Invalid model id '{v}'; expected ^[a-z0-9-]+$")
+        return v
+
+    @field_validator("release_date", mode="before")
+    @classmethod
+    def _coerce_rel_date(cls, v: Any) -> Any:
+        return _coerce_date(v)
+
+    @field_validator("release_date")
+    @classmethod
+    def _check_rel_date(cls, v: str) -> str:
+        return _validate_date_str(v)
+
+    @field_validator("homepage_url", "source_url")
+    @classmethod
+    def _check_model_urls(cls, v: str) -> str:
+        return _validate_url_or_todo(v)
+
+    @model_validator(mode="after")
+    def _check_closed_vram(self) -> Model:
+        if not self.open_weight and self.min_vram_gb is not None:
+            raise ValueError("Closed models must have min_vram_gb = None")
+        return self
+
+
+class ScoreRecord(StrictModel):
+    benchmark_slug: str
+    score: float | None = Field(default=None, ge=0.0, le=100.0)
+    ci_low: float | None = Field(default=None, ge=0.0, le=100.0)
+    ci_high: float | None = Field(default=None, ge=0.0, le=100.0)
+    metric: str = Field(min_length=1)
+    run_type: RunType
+    harness: ScoreHarness
+    date: str
+    n_runs: int = Field(default=1, ge=1)
+    stderr: float | None = Field(default=None, ge=0.0)
+    verification_status: VerificationStatus
+    source_url: str
+    notes: str | None = None
+
+    @field_validator("date", mode="before")
+    @classmethod
+    def _coerce_score_date(cls, v: Any) -> Any:
+        return _coerce_date(v)
+
+    @field_validator("date")
+    @classmethod
+    def _check_score_date(cls, v: str) -> str:
+        return _validate_date_str(v)
+
+    @field_validator("source_url")
+    @classmethod
+    def _check_score_url(cls, v: str) -> str:
+        return _validate_url_or_todo(v)
+
+    @model_validator(mode="after")
+    def _check_score_ci_bounds(self) -> ScoreRecord:
+        if self.ci_low is not None and self.ci_high is not None and self.ci_low > self.ci_high:
+            raise ValueError("ci_low must be <= ci_high")
+        if self.score is not None:
+            if self.ci_low is not None and self.ci_low > self.score:
+                raise ValueError("ci_low must be <= score")
+            if self.ci_high is not None and self.score > self.ci_high:
+                raise ValueError("score must be <= ci_high")
+        return self
+
+
+class ScoreFile(StrictModel):
+    model_id: str
+    records: list[ScoreRecord]
+
+
+class Discrepancy(StrictModel):
+    id: str = Field(min_length=1)
+    benchmark_slug: str
+    model_id: str
+    vendor_score: float = Field(ge=0.0, le=100.0)
+    independent_score: float = Field(ge=0.0, le=100.0)
+    independent_harness: ScoreHarness
+    scaffold_notes: str = Field(min_length=20)
+    vendor_source_url: str
+    independent_source_url: str
+    date: str
+    verification_status: VerificationStatus
+
+    @field_validator("date", mode="before")
+    @classmethod
+    def _coerce_disc_date(cls, v: Any) -> Any:
+        return _coerce_date(v)
+
+    @field_validator("date")
+    @classmethod
+    def _check_disc_date(cls, v: str) -> str:
+        return _validate_date_str(v)
+
+    @field_validator("vendor_source_url", "independent_source_url")
+    @classmethod
+    def _check_disc_urls(cls, v: str) -> str:
+        return _validate_url_or_todo(v)
+
+    @property
+    def delta_pp(self) -> float:
+        return round(self.vendor_score - self.independent_score, 4)
+
+
+@dataclass
+class Registry:
+    benchmarks: dict[str, Benchmark]
+    models: dict[str, Model]
+    scores: list[tuple[str, ScoreRecord]]
+    discrepancies: list[Discrepancy]
+    raw: dict[Path, Any]
+    backlog_benchmarks: dict[str, Benchmark] = field(default_factory=dict)
+
+
+class RegistryError(Exception):
+    def __init__(self, errors: list[str]) -> None:
+        self.errors = errors
+        super().__init__("\n".join(errors))
+
+
+def _load_yaml_file(path: Path) -> Any:
+    text = path.read_text(encoding="utf-8")
+    return yaml.safe_load(text)
+
+
+def load_registry(root: Path) -> Registry:
+    """Load and cross-validate benchmarks, models, scores, and discrepancies."""
+    errors: list[str] = []
+    benchmarks: dict[str, Benchmark] = {}
+    models: dict[str, Model] = {}
+    scores: list[tuple[str, ScoreRecord]] = []
+    discrepancies: list[Discrepancy] = []
+    raw: dict[Path, Any] = {}
+
+    bench_dir = root / "benchmarks"
+    if bench_dir.exists():
+        for path in sorted(bench_dir.glob("*.yaml")):
+            try:
+                data = _load_yaml_file(path)
+                raw[path] = data
+                bench = Benchmark.model_validate(data)
+            except (yaml.YAMLError, ValidationError) as exc:
+                errors.append(f"{path}: {exc}")
+                continue
+            if bench.slug != path.stem:
+                errors.append(f"{path}: slug '{bench.slug}' does not match filename '{path.stem}'")
+            elif bench.slug in benchmarks:
+                errors.append(f"{path}: duplicate benchmark slug '{bench.slug}'")
+            else:
+                benchmarks[bench.slug] = bench
+
+    models_dir = root / "models"
+    if models_dir.exists():
+        for path in sorted(models_dir.glob("*.yaml")):
+            try:
+                data = _load_yaml_file(path)
+                raw[path] = data
+                model = Model.model_validate(data)
+            except (yaml.YAMLError, ValidationError) as exc:
+                errors.append(f"{path}: {exc}")
+                continue
+            if model.id != path.stem:
+                errors.append(f"{path}: id '{model.id}' does not match filename '{path.stem}'")
+            elif model.id in models:
+                errors.append(f"{path}: duplicate model id '{model.id}'")
+            else:
+                models[model.id] = model
+
+    scores_dir = root / "scores"
+    seen_score_files: set[str] = set()
+    if scores_dir.exists():
+        for path in sorted(scores_dir.glob("*.yaml")):
+            try:
+                data = _load_yaml_file(path)
+                raw[path] = data
+                sf = ScoreFile.model_validate(data)
+            except (yaml.YAMLError, ValidationError) as exc:
+                errors.append(f"{path}: {exc}")
+                continue
+            if sf.model_id != path.stem:
+                errors.append(
+                    f"{path}: model_id '{sf.model_id}' does not match filename '{path.stem}'"
+                )
+            if sf.model_id in seen_score_files:
+                errors.append(f"{path}: duplicate score file for model '{sf.model_id}'")
+            seen_score_files.add(sf.model_id)
+            if sf.model_id not in models:
+                errors.append(f"{path}: unknown model_id '{sf.model_id}'")
+            for idx, rec in enumerate(sf.records):
+                if rec.benchmark_slug not in benchmarks:
+                    errors.append(
+                        f"{path}: records[{idx}] references unknown benchmark "
+                        f"'{rec.benchmark_slug}'"
+                    )
+                scores.append((sf.model_id, rec))
+
+    disc_dir = root / "discrepancies"
+    seen_disc_ids: set[str] = set()
+    if disc_dir.exists():
+        for path in sorted(disc_dir.glob("*.yaml")):
+            try:
+                data = _load_yaml_file(path)
+                raw[path] = data
+                disc = Discrepancy.model_validate(data)
+            except (yaml.YAMLError, ValidationError) as exc:
+                errors.append(f"{path}: {exc}")
+                continue
+            if disc.id != path.stem:
+                errors.append(f"{path}: id '{disc.id}' does not match filename '{path.stem}'")
+            if disc.id in seen_disc_ids:
+                errors.append(f"{path}: duplicate discrepancy id '{disc.id}'")
+            seen_disc_ids.add(disc.id)
+            if disc.benchmark_slug not in benchmarks:
+                errors.append(f"{path}: unknown benchmark_slug '{disc.benchmark_slug}'")
+            if disc.model_id not in models:
+                errors.append(f"{path}: unknown model_id '{disc.model_id}'")
+            discrepancies.append(disc)
+
+    backlog_benchmarks: dict[str, Benchmark] = {}
+    backlog_dir = root / "backlog" / "benchmarks"
+    if backlog_dir.exists():
+        for path in sorted(backlog_dir.glob("*.yaml")):
+            try:
+                data = _load_yaml_file(path)
+                bench = Benchmark.model_validate(data)
+            except (yaml.YAMLError, ValidationError) as exc:
+                errors.append(f"{path}: {exc}")
+                continue
+            if bench.slug != path.stem:
+                errors.append(
+                    f"{path}: backlog slug '{bench.slug}' does not match filename '{path.stem}'"
+                )
+            elif bench.slug in benchmarks:
+                errors.append(
+                    f"{path}: backlog benchmark slug '{bench.slug}' duplicates active benchmark"
+                )
+            elif bench.slug in backlog_benchmarks:
+                errors.append(f"{path}: duplicate backlog benchmark slug '{bench.slug}'")
+            else:
+                backlog_benchmarks[bench.slug] = bench
+
+    all_known_slugs = set(benchmarks.keys()) | set(backlog_benchmarks.keys())
+    for slug, bench in benchmarks.items():
+        if bench.parent_benchmark is not None:
+            if bench.parent_benchmark == slug:
+                errors.append(f"benchmarks/{slug}.yaml: parent_benchmark cannot reference self")
+            elif bench.parent_benchmark not in all_known_slugs:
+                errors.append(
+                    f"benchmarks/{slug}.yaml: unknown parent_benchmark '{bench.parent_benchmark}'"
+                )
+
+    if errors:
+        raise RegistryError(errors)
+
+    return Registry(
+        benchmarks=benchmarks,
+        models=models,
+        scores=scores,
+        discrepancies=discrepancies,
+        raw=raw,
+        backlog_benchmarks=backlog_benchmarks,
+    )
+
+
+def _walk_unverified(obj: Any, prefix: str, out: list[str]) -> None:
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            path = f"{prefix}.{k}" if prefix else str(k)
+            if k == "verification_status" and v == "needs_verification":
+                out.append(f"{path}=needs_verification")
+            else:
+                _walk_unverified(v, path, out)
+    elif isinstance(obj, list):
+        for idx, item in enumerate(obj):
+            _walk_unverified(item, f"{prefix}[{idx}]", out)
+    elif isinstance(obj, str) and obj == "TODO_VERIFY":
+        out.append(f"{prefix}=TODO_VERIFY")
+
+
+def find_unverified(registry: Registry) -> list[str]:
+    """Return every path in raw registry YAML with needs_verification or TODO_VERIFY."""
+    found: list[str] = []
+    for path in sorted(registry.raw.keys()):
+        _walk_unverified(registry.raw[path], path.as_posix(), found)
+    return found

@@ -1,0 +1,12 @@
+id: medqa-usmle__gemini-2-5-pro
+benchmark_slug: medqa-usmle
+model_id: gemini-2-5-pro
+vendor_score: 96.1
+independent_score: 90.6
+independent_harness: helm
+scaffold_notes: Vendor figure reportedly used 5-shot chain-of-thought with self-consistency; independent
+  run used zero-shot single-sample via helm (illustrative placeholder pending verification).
+vendor_source_url: TODO_VERIFY
+independent_source_url: TODO_VERIFY
+date: '2025-12-15'
+verification_status: needs_verification

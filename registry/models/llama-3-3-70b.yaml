@@ -1,0 +1,16 @@
+id: llama-3-3-70b
+name: Llama 3.3 70B
+developer: Meta
+open_weight: true
+license: Llama 3.3 Community License
+params_b: 70.0
+min_vram_gb: 48
+input_modalities:
+- text
+release_date: 2024-12
+vram_basis: Approximate 4-bit quantized inference estimate
+homepage_url: https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct
+verification_status: verified
+source_url: https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct
+notes: Verified against official model release announcement / model card.
+cohort: 2025-baseline

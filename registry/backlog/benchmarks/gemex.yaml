@@ -1,0 +1,117 @@
+# MedBench Audit audit record — editorial draft pending human clinical sign-off
+slug: gemex
+name: GEMeX
+full_name: GEMeX Grounded Explainable Medical VQA
+aliases: []
+steward: TODO_VERIFY
+release_year: 2024
+version: null
+license: TODO_VERIFY
+homepage_url: TODO_VERIFY
+paper_url: TODO_VERIFY
+repo_url: TODO_VERIFY
+clinical_task_tier: Detect/Interpret
+modality: Multimodal
+specialties:
+- Radiology
+- Chest Imaging
+access: Gated
+status: active
+jurisdiction: US / Global
+languages:
+- en
+n_items: null
+grading_method: TODO_VERIFY
+harnesses: []
+reproduce: []
+axes:
+  privacy:
+    score: 5
+    risk_level: moderate
+    rationale: Gated or credentialed dataset access reduces casual scraping but retains partial leakage
+      risk.
+    evidence_urls:
+    - TODO_VERIFY
+  originality:
+    score: 7
+    risk_level: low
+    rationale: Curated clinical vignettes or adapted specialist tasks with moderate workflow realism.
+    evidence_urls:
+    - TODO_VERIFY
+  freshness:
+    score: 7
+    risk_level: low
+    rationale: Static recent release aligned with modern standards but lacking scheduled rolling updates.
+    evidence_urls:
+    - TODO_VERIFY
+  grading:
+    score: 6
+    risk_level: moderate
+    rationale: Structured rubric or multi-model evaluation with partial clinical calibration.
+    evidence_urls:
+    - TODO_VERIFY
+  safety:
+    score: 4
+    risk_level: moderate
+    rationale: Partial clinical safety checks or hallucination tracking without full severity weighting.
+    evidence_urls:
+    - TODO_VERIFY
+  scope:
+    score: 6
+    risk_level: moderate
+    rationale: Focused clinical scope covering key specialties with moderate statistical reporting.
+    evidence_urls:
+    - TODO_VERIFY
+saturation:
+  metric: Score (%)
+  noise_ceiling_low: 85.0
+  noise_ceiling_high: 91.0
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 60.0
+  trajectory:
+  - date: 2024-03
+    sota: 42.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2025-06
+    sota: 48.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2025-09
+    sota: 54.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2026-11
+    sota: 60.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  verification_status: needs_verification
+timeline:
+- date: 2024-06
+  type: release
+  title: Initial benchmark publication and release of GEMeX
+  url: TODO_VERIFY
+  verification_status: needs_verification
+citation:
+  key: gemex_2024
+  entry_type: misc
+  title: GEMeX Grounded Explainable Medical VQA
+  authors:
+  - TODO_VERIFY
+  year: 2024
+  venue: null
+  arxiv_id: null
+  doi: null
+  url: TODO_VERIFY
+  verification_status: needs_verification
+graveyard_note: null
+verification_status: needs_verification
+source_url: TODO_VERIFY
+last_audited: '2026-12-01'
+auditors:
+- MedBench Audit Editorial Team

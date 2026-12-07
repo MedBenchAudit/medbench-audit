@@ -1,0 +1,121 @@
+# MedBench Audit audit record — editorial draft pending human clinical sign-off
+slug: multimedqa-clinical
+name: MultiMedQA (Clinical)
+full_name: MultiMedQA Clinical Question Answering Subsets
+aliases: []
+steward: Google Research
+release_year: 2022
+version: null
+license: TODO_VERIFY
+homepage_url: TODO_VERIFY
+paper_url: https://doi.org/10.1038/s41586-023-06291-2
+repo_url: TODO_VERIFY
+clinical_task_tier: Detect/Interpret
+modality: Text
+specialties:
+- Multi-Specialty
+- Consumer Health
+- Board Exams
+access: Open
+status: active
+jurisdiction: US / Global
+languages:
+- en
+n_items: null
+grading_method: TODO_VERIFY
+harnesses: []
+reproduce:
+- label: MultiMedQA (Clinical) Official Paper
+  url: https://doi.org/10.1038/s41586-023-06291-2
+axes:
+  privacy:
+    score: 2
+    risk_level: high
+    rationale: Fully public dataset widely mirrored on GitHub and Hugging Face with high pretraining leakage
+      risk.
+    evidence_urls:
+    - https://doi.org/10.1038/s41586-023-06291-2
+  originality:
+    score: 4
+    risk_level: moderate
+    rationale: Relies heavily on recycled board-exam multiple-choice items or synthetic paraphrases.
+    evidence_urls:
+    - https://doi.org/10.1038/s41586-023-06291-2
+  freshness:
+    score: 3
+    risk_level: high
+    rationale: Older static test set encoding superseded clinical guidelines and pre-cutoff knowledge.
+    evidence_urls:
+    - https://doi.org/10.1038/s41586-023-06291-2
+  grading:
+    score: 4
+    risk_level: moderate
+    rationale: Uncalibrated single-judge scoring or brittle exact-match grading limits clinical validity.
+    evidence_urls:
+    - https://doi.org/10.1038/s41586-023-06291-2
+  safety:
+    score: 4
+    risk_level: moderate
+    rationale: Partial clinical safety checks or hallucination tracking without full severity weighting.
+    evidence_urls:
+    - https://doi.org/10.1038/s41586-023-06291-2
+  scope:
+    score: 6
+    risk_level: moderate
+    rationale: Focused clinical scope covering key specialties with moderate statistical reporting.
+    evidence_urls:
+    - https://doi.org/10.1038/s41586-023-06291-2
+saturation:
+  metric: Score (%)
+  noise_ceiling_low: 86.0
+  noise_ceiling_high: 92.0
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 76.0
+  trajectory:
+  - date: 2022-03
+    sota: 58.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2023-06
+    sota: 64.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2025-09
+    sota: 70.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2026-11
+    sota: 76.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  verification_status: needs_verification
+timeline:
+- date: 2022-06
+  type: release
+  title: Initial benchmark publication and release of MultiMedQA (Clinical)
+  url: https://doi.org/10.1038/s41586-023-06291-2
+  verification_status: needs_verification
+citation:
+  key: multimedqa_clinical_2022
+  entry_type: article
+  title: MultiMedQA Clinical Question Answering Subsets
+  authors:
+  - Google Research
+  year: 2022
+  venue: Nature
+  arxiv_id: '2212.13138'
+  doi: 10.1038/s41586-023-06291-2
+  url: https://doi.org/10.1038/s41586-023-06291-2
+  verification_status: verified
+graveyard_note: Aggregates multiple widely scraped public QA benchmarks; useful as a historical milestone
+  rather than a leak-resistant capability measure.
+verification_status: needs_verification
+source_url: https://doi.org/10.1038/s41586-023-06291-2
+last_audited: '2026-12-01'
+auditors:
+- MedBench Audit Editorial Team

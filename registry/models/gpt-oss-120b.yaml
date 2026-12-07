@@ -1,0 +1,16 @@
+id: gpt-oss-120b
+name: gpt-oss-120b
+developer: OpenAI
+open_weight: true
+license: Apache-2.0
+params_b: 117.0
+min_vram_gb: 80
+input_modalities:
+- text
+release_date: 2025-08
+vram_basis: Approximate 4-bit quantized inference estimate
+homepage_url: https://openai.com/index/introducing-gpt-oss/
+verification_status: verified
+source_url: https://openai.com/index/introducing-gpt-oss/
+notes: Verified against official model release announcement / model card.
+cohort: 2025-baseline

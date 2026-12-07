@@ -1,0 +1,131 @@
+# MedBench Audit record — metadata, 6-axis rubric & primary-paper SOTA verified
+slug: medcalc-bench
+name: MedCalc-Bench
+full_name: MedCalc-Bench Clinical Risk & Dosing Calculator Benchmark
+aliases: []
+steward: NIH NLM (Khandekar et al.)
+release_year: 2024
+version: null
+license: CC-BY-4.0
+homepage_url: https://github.com/ncbi-nlp/MedCalc-Bench
+paper_url: https://arxiv.org/abs/2406.12036
+repo_url: https://github.com/ncbi-nlp/MedCalc-Bench
+clinical_task_tier: Detect/Interpret
+modality: Text
+specialties:
+- Pharmacology
+- Critical Care
+- Internal Medicine
+access: Open
+status: active
+jurisdiction: US / Global
+languages:
+- en
+n_items: null
+grading_method: Deterministic Python clinical equation verifiers with tolerance bands
+harnesses: []
+reproduce:
+- label: MedCalc-Bench Official Repo
+  url: https://github.com/ncbi-nlp/MedCalc-Bench
+- label: MedCalc-Bench v1.0 Dataset (Hugging Face)
+  url: https://huggingface.co/datasets/ncbi/MedCalc-Bench-v1.0
+axes:
+  privacy:
+    score: 2.0
+    risk_level: high
+    rationale: All 1,047 test instances and step-by-step calculation ground truths are publicly hosted
+      on GitHub and Hugging Face, triggering the Public Leak Veto Cap.
+    evidence_urls:
+    - https://github.com/ncbi-nlp/MedCalc-Bench
+    - https://huggingface.co/datasets/ncbi/MedCalc-Bench-v1.0
+    - https://arxiv.org/abs/2406.12036
+  originality:
+    score: 6.0
+    risk_level: moderate
+    rationale: Adapts patient notes from PMC-Patients and synthesized clinical vignettes to test 55 real
+      medical risk scores and dosing equations rather than trivia recall.
+    evidence_urls:
+    - https://github.com/ncbi-nlp/MedCalc-Bench
+    - https://huggingface.co/datasets/ncbi/MedCalc-Bench-v1.0
+    - https://arxiv.org/abs/2406.12036
+  freshness:
+    score: 6.0
+    risk_level: moderate
+    rationale: Released June 2024 with widely used clinical equations (e.g., Wells, MELD, creatinine clearance),
+      though the static test set does not auto-update when clinical calculators revise.
+    evidence_urls:
+    - https://github.com/ncbi-nlp/MedCalc-Bench
+    - https://huggingface.co/datasets/ncbi/MedCalc-Bench-v1.0
+    - https://arxiv.org/abs/2406.12036
+  grading:
+    score: 9.0
+    risk_level: low
+    rationale: Uses deterministic Python equation verifiers with clinically defined numerical tolerance
+      bands, eliminating LLM-judge subjectivity on final computed outputs.
+    evidence_urls:
+    - https://github.com/ncbi-nlp/MedCalc-Bench
+    - https://huggingface.co/datasets/ncbi/MedCalc-Bench-v1.0
+    - https://arxiv.org/abs/2406.12036
+  safety:
+    score: 4.0
+    risk_level: moderate
+    rationale: Captures dangerous arithmetic and unit-conversion errors in dosing/risk calculators, but
+      scores all calculation misses identically regardless of lethal clinical severity.
+    evidence_urls:
+    - https://github.com/ncbi-nlp/MedCalc-Bench
+    - https://huggingface.co/datasets/ncbi/MedCalc-Bench-v1.0
+    - https://arxiv.org/abs/2406.12036
+  scope:
+    score: 6.0
+    risk_level: moderate
+    rationale: Covers 55 clinical calculators across internal medicine, nephrology, cardiology, and critical
+      care, though restricted to English single-turn numeric calculation.
+    evidence_urls:
+    - https://github.com/ncbi-nlp/MedCalc-Bench
+    - https://huggingface.co/datasets/ncbi/MedCalc-Bench-v1.0
+    - https://arxiv.org/abs/2406.12036
+saturation:
+  metric: One-Shot CoT Accuracy (%)
+  noise_ceiling_low: null
+  noise_ceiling_high: null
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 50.91
+  trajectory:
+  - date: '2024-06-17'
+    sota: 50.91
+    model: GPT-4 (One-shot CoT)
+    verification_status: verified
+    source_url: https://arxiv.org/abs/2406.12036
+  verification_status: verified
+  saturated_override: false
+timeline:
+- date: 2024-06
+  type: release
+  title: Initial benchmark publication and release of MedCalc-Bench (arXiv:2406.12036)
+  url: https://arxiv.org/abs/2406.12036
+  verification_status: verified
+citation:
+  key: medcalc_bench_2024
+  entry_type: misc
+  title: 'MedCalc-Bench: Evaluating Large Language Models for Medical Calculations'
+  authors:
+  - Nikhil Khandekar
+  - Qiao Jin
+  - Guangzhi Xiong
+  - Soren Dunn
+  - Serina S Applebaum
+  - et al.
+  year: 2024
+  venue: null
+  arxiv_id: '2406.12036'
+  doi: null
+  url: https://arxiv.org/abs/2406.12036
+  verification_status: verified
+graveyard_note: Strong deterministic clinical calculator grading, but fully public GitHub test items trigger
+  the Public Leak Veto Cap (capped from 5.4 to 4.9 Tier C).
+verification_status: verified
+source_url: https://github.com/ncbi-nlp/MedCalc-Bench
+last_audited: '2026-12-05'
+auditors:
+- MedBench Audit Editorial Team

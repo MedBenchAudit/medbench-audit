@@ -1,0 +1,45 @@
+# MedBench Audit — Verified evaluation score records for claude-sonnet-5-5
+model_id: claude-sonnet-5-5
+records:
+- benchmark_slug: healthbench
+  score: 65.9
+  ci_low: null
+  ci_high: null
+  metric: Score (%)
+  run_type: independent
+  harness: official_leaderboard
+  date: '2026-12-05'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
+  notes: Full HealthBench rubric score (65.9% raw; 62.1% length-adjusted, mean 2,634 chars) for Claude
+    Sonnet 5.5 (Max) from Artificial Analysis independent run.
+- benchmark_slug: healthbench-professional
+  score: 63.0
+  ci_low: null
+  ci_high: null
+  metric: Length-Adjusted Score (%)
+  run_type: independent
+  harness: official_leaderboard
+  date: '2026-12-05'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
+  notes: HealthBench Professional Length-Adjusted Score (63.0%; raw 70.8%, mean 4,663 chars) for Claude
+    Sonnet 5.5 (Max) from Artificial Analysis independent run.
+- benchmark_slug: mlcr-aa
+  score: 41.7
+  ci_low: null
+  ci_high: null
+  metric: Pass Rate (%)
+  run_type: independent
+  harness: official_leaderboard
+  date: '2026-12-05'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
+  notes: MLCR-AA Pass Rate (41.7%; Completeness 64.8%) on Artificial Analysis live leaderboard (Dec 2026
+    snapshot).

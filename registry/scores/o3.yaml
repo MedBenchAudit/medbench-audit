@@ -1,0 +1,96 @@
+# MedBench Audit — Verified evaluation score records for o3
+model_id: o3
+records:
+- benchmark_slug: agentclinic
+  score: 65.8
+  ci_low: null
+  ci_high: null
+  metric: Score (%)
+  run_type: independent
+  harness: vendor_reported
+  date: '2025-07-08'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://arxiv.org/html/2507.05201v3
+  notes: AgentClinic-MedQA accuracy (65.8%; MIMIC OOD 50.6%) reported in MedGemma Technical Report Table
+    11.
+- benchmark_slug: healthbench
+  score: 60.0
+  ci_low: null
+  ci_high: null
+  metric: Score (%)
+  run_type: vendor_self_report
+  harness: vendor_reported
+  date: '2025-05-13'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2505.08775
+  notes: Full HealthBench score (60%) for OpenAI o3 in original HealthBench paper (arXiv:2505.08775).
+- benchmark_slug: healthbench-hard
+  score: 31.6
+  ci_low: null
+  ci_high: null
+  metric: Score (%)
+  run_type: vendor_self_report
+  harness: vendor_reported
+  date: '2025-08-07'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://cdn.openai.com/gpt-5-system-card.pdf
+  notes: HealthBench Hard score (31.6%) for OpenAI o3 in OpenAI GPT-5 System Card (rounded to 32% in arXiv:2505.08775).
+- benchmark_slug: medmcqa
+  score: 83.3
+  ci_low: null
+  ci_high: null
+  metric: Score (%)
+  run_type: independent
+  harness: vendor_reported
+  date: '2025-07-08'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://arxiv.org/html/2507.05201v3
+  notes: MedMCQA accuracy (83.3%) for full o3 reported in MedGemma Technical Report Table 3.
+- benchmark_slug: medqa-usmle
+  score: 93.3
+  ci_low: null
+  ci_high: null
+  metric: Score (%)
+  run_type: independent
+  harness: vendor_reported
+  date: '2025-07-08'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://arxiv.org/html/2507.05201v3
+  notes: MedQA accuracy (93.3%) for full o3 reported in MedGemma Technical Report Table 3.
+- benchmark_slug: mmlu-professional-medicine
+  score: 96.0
+  ci_low: null
+  ci_high: null
+  metric: Score (%)
+  run_type: independent
+  harness: vendor_reported
+  date: '2025-07-08'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://arxiv.org/html/2507.05201v3
+  notes: MMLU Professional Medicine accuracy (96.0%) for full o3 reported in MedGemma Technical Report
+    Table 3.
+- benchmark_slug: pubmedqa
+  score: 80.0
+  ci_low: null
+  ci_high: null
+  metric: Score (%)
+  run_type: independent
+  harness: vendor_reported
+  date: '2025-07-08'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://arxiv.org/html/2507.05201v3
+  notes: PubMedQA accuracy (80.0%) for full o3 reported in MedGemma Technical Report Table 3.

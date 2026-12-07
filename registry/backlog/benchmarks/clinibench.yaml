@@ -1,0 +1,102 @@
+# MedBench Audit backlog record — queued for clinical sign-off (excluded from active Golden Core strict gate)
+slug: clinibench
+name: CliniBench
+full_name: 'CliniBench: A Clinical Outcome Prediction Benchmark for Generative and Encoder-Based Language Models'
+aliases: []
+steward: Grundmann et al. (DATEXIS)
+release_year: 2025
+version: null
+license: TODO_VERIFY
+homepage_url: TODO_VERIFY
+paper_url: https://arxiv.org/abs/2509.26136
+repo_url: TODO_VERIFY
+clinical_task_tier: Detect/Interpret
+modality: Text
+specialties:
+- Clinical Outcome Prediction
+- Internal Medicine
+- Hospital EHR
+access: Gated
+status: active
+jurisdiction: US (MIMIC-IV)
+languages:
+- en
+n_items: null
+grading_method: TODO_VERIFY
+harnesses: []
+reproduce:
+- label: CliniBench Official Paper
+  url: https://arxiv.org/abs/2509.26136
+axes:
+  privacy:
+    score: 6
+    risk_level: moderate
+    rationale: Provisional backlog entry pending full credentialed EHR access review.
+    evidence_urls:
+    - https://arxiv.org/abs/2509.26136
+  originality:
+    score: 7
+    risk_level: low
+    rationale: Provisional backlog entry pending clinical workflow realism audit.
+    evidence_urls:
+    - https://arxiv.org/abs/2509.26136
+  freshness:
+    score: 8
+    risk_level: low
+    rationale: Released September 2025; pending clinical guideline currency review.
+    evidence_urls:
+    - https://arxiv.org/abs/2509.26136
+  grading:
+    score: 7
+    risk_level: low
+    rationale: Provisional backlog entry pending grading protocol verification.
+    evidence_urls:
+    - https://arxiv.org/abs/2509.26136
+  safety:
+    score: 5
+    risk_level: moderate
+    rationale: Provisional backlog entry pending clinical harm-sensitivity review.
+    evidence_urls:
+    - https://arxiv.org/abs/2509.26136
+  scope:
+    score: 7
+    risk_level: low
+    rationale: Provisional backlog entry pending multi-run variance and scope audit.
+    evidence_urls:
+    - https://arxiv.org/abs/2509.26136
+saturation:
+  metric: AUROC / F1 (%)
+  noise_ceiling_low: null
+  noise_ceiling_high: null
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: null
+  trajectory: []
+  verification_status: needs_verification
+timeline:
+- date: '2025-09'
+  type: release
+  title: Preprint posted on arXiv (2509.26136); queued for MedBench Audit review
+  url: https://arxiv.org/abs/2509.26136
+  verification_status: needs_verification
+citation:
+  key: clinibench_2025
+  entry_type: misc
+  title: 'CliniBench: A Clinical Outcome Prediction Benchmark for Generative and Encoder-Based Language Models'
+  authors:
+  - Paul Grundmann
+  - Dennis Fast
+  - Jan Frick
+  - Thomas Steffek
+  year: 2025
+  venue: null
+  arxiv_id: '2509.26136'
+  doi: null
+  url: https://arxiv.org/abs/2509.26136
+  verification_status: needs_verification
+graveyard_note: 'Disambiguation: Distinct from ClinicBench (arXiv:2405.00716) and ClinicalBench (arXiv:2411.06469).'
+verification_status: needs_verification
+source_url: https://arxiv.org/abs/2509.26136
+last_audited: '2026-12-05'
+auditors:
+- MedBench Audit Editorial Team

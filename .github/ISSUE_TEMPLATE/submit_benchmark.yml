@@ -1,0 +1,60 @@
+name: Submit a Medical AI Benchmark
+description: Propose a new clinical or medical AI benchmark for 6-axis integrity auditing.
+title: "[Benchmark Submission] "
+labels: ["benchmark-submission", "needs-triage"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Benchmark Name
+      placeholder: "e.g., MedHELM"
+    validations:
+      required: true
+  - type: input
+    id: steward
+    attributes:
+      label: Steward / Institution
+      placeholder: "e.g., Stanford CRFM"
+    validations:
+      required: true
+  - type: input
+    id: links
+    attributes:
+      label: Primary Paper, Homepage & Repository URLs
+      placeholder: "https://arxiv.org/abs/..."
+    validations:
+      required: true
+  - type: dropdown
+    id: modality
+    attributes:
+      label: Modality
+      options:
+        - Text
+        - Multimodal
+        - Agentic
+    validations:
+      required: true
+  - type: dropdown
+    id: access
+    attributes:
+      label: Test Set Access Model
+      options:
+        - Private
+        - Gated
+        - Open
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Clinical Realism, Grading Method & Leakage Evidence
+      description: Summarize how ground truth is protected, how items were authored, and how grading is validated.
+    validations:
+      required: true
+  - type: checkboxes
+    id: coi
+    attributes:
+      label: Conflict of Interest Disclosure
+      options:
+        - label: I have disclosed any affiliation with the benchmark authors or sponsoring organization in the notes above.
+          required: true

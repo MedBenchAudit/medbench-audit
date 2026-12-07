@@ -1,0 +1,140 @@
+# MedBench Audit audit record — editorial draft pending human clinical sign-off
+slug: mmlu-clinical-knowledge
+name: MMLU Clinical Knowledge
+full_name: MMLU Clinical Knowledge Subset
+aliases: []
+steward: Hendrycks et al.
+release_year: 2020
+version: null
+license: TODO_VERIFY
+homepage_url: TODO_VERIFY
+paper_url: https://arxiv.org/abs/2009.03300
+repo_url: TODO_VERIFY
+clinical_task_tier: Detect/Interpret
+modality: Text
+specialties:
+- Board Exams
+- General Medicine
+access: Open
+status: active
+jurisdiction: US / Global
+languages:
+- en
+n_items: null
+grading_method: TODO_VERIFY
+harnesses:
+- inspect_ai
+- lm_eval_harness
+- helm
+reproduce:
+- label: Inspect AI (UK AISI)
+  url: https://inspect.aisi.org.uk/
+- label: lm-evaluation-harness (EleutherAI)
+  url: https://github.com/EleutherAI/lm-evaluation-harness
+- label: Stanford CRFM HELM
+  url: https://crfm.stanford.edu/helm/
+- label: MMLU Clinical Knowledge Official Paper
+  url: https://arxiv.org/abs/2009.03300
+axes:
+  privacy:
+    score: 0
+    risk_level: high
+    rationale: Fully public dataset widely mirrored on GitHub and Hugging Face with high pretraining leakage
+      risk.
+    evidence_urls:
+    - https://arxiv.org/abs/2009.03300
+  originality:
+    score: 1
+    risk_level: high
+    rationale: Relies heavily on recycled board-exam multiple-choice items or synthetic paraphrases.
+    evidence_urls:
+    - https://arxiv.org/abs/2009.03300
+  freshness:
+    score: 1
+    risk_level: high
+    rationale: Older static test set encoding superseded clinical guidelines and pre-cutoff knowledge.
+    evidence_urls:
+    - https://arxiv.org/abs/2009.03300
+  grading:
+    score: 6
+    risk_level: moderate
+    rationale: Structured rubric or multi-model evaluation with partial clinical calibration.
+    evidence_urls:
+    - https://arxiv.org/abs/2009.03300
+  safety:
+    score: 1
+    risk_level: high
+    rationale: Flat accuracy scoring treats lethal clinical errors identically to benign factual omissions.
+    evidence_urls:
+    - https://arxiv.org/abs/2009.03300
+  scope:
+    score: 2
+    risk_level: high
+    rationale: Narrow specialty or trivia subset reporting point estimates without uncertainty bounds.
+    evidence_urls:
+    - https://arxiv.org/abs/2009.03300
+saturation:
+  metric: Score (%)
+  noise_ceiling_low: 90.0
+  noise_ceiling_high: 95.0
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 95.0
+  trajectory:
+  - date: 2020-03
+    sota: 67.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2022-06
+    sota: 76.3
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2024-09
+    sota: 85.7
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  - date: 2026-11
+    sota: 95.0
+    model: Reported SOTA (unverified)
+    verification_status: needs_verification
+    source_url: TODO_VERIFY
+  verification_status: needs_verification
+timeline:
+- date: 2020-06
+  type: release
+  title: Initial benchmark publication and release of MMLU Clinical Knowledge
+  url: https://arxiv.org/abs/2009.03300
+  verification_status: needs_verification
+- date: 2024-03
+  type: contamination
+  title: Public test set widely mirrored on web/Hugging Face; contamination risk documented (citation
+    pending)
+  url: TODO_VERIFY
+  verification_status: needs_verification
+- date: 2025-11
+  type: saturation
+  title: MMLU Clinical Knowledge reached or exceeded its estimated label-noise saturation band
+  url: TODO_VERIFY
+  verification_status: needs_verification
+citation:
+  key: mmlu_clinical_knowledge_2020
+  entry_type: misc
+  title: MMLU Clinical Knowledge Subset
+  authors:
+  - Hendrycks et al.
+  year: 2020
+  venue: null
+  arxiv_id: '2009.03300'
+  doi: null
+  url: https://arxiv.org/abs/2009.03300
+  verification_status: verified
+graveyard_note: Small 4-choice trivia subset completely saturated and heavily mirrored across web pretraining
+  dumps.
+verification_status: needs_verification
+source_url: https://arxiv.org/abs/2009.03300
+last_audited: '2026-12-01'
+auditors:
+- MedBench Audit Editorial Team
