@@ -5,6 +5,7 @@ __pycache__/
 .coverage
 .env
 .env.*
+!.env.analytics.example
 node_modules/
 web/node_modules/
 web/dist/

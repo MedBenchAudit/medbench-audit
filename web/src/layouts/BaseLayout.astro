@@ -22,6 +22,7 @@ const canonicalOrigin = (Astro.site?.toString() ?? SITE_URL).replace(/\/$/, '');
 const canonicalUrl = new URL(currentPath, `${canonicalOrigin}/`).toString();
 const ogImageUrl = `${canonicalOrigin}/images/hero-prism-light.jpg`;
 const unverifiedCount = compiled.meta.verification.unverified_count;
+const cfWebAnalyticsToken = (import.meta.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN ?? '').trim();
 const strictPendingCount =
   compiled.meta.verification.unverified_count + compiled.meta.verification.todo_verify_fields;
 const paletteItems: PaletteBenchmarkItem[] = compiled.benchmarks.map((b) => ({
@@ -85,6 +86,14 @@ const paletteItems: PaletteBenchmarkItem[] = compiled.benchmarks.map((b) => ({
         } catch (e) {}
       })();
     </script>
+    {cfWebAnalyticsToken && (
+      <script
+        is:inline
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: cfWebAnalyticsToken })}
+      ></script>
+    )}
   </head>
   <body class="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
     <div aria-hidden="true" class="ambient-glow"></div>
