@@ -19,3 +19,6 @@ records:
   verification_status: verified
   source_url: https://github.com/AQ-MedAI/MedEQBench
   notes: Independent HealthBench evaluation of Qwen3-235B-A22B-Thinking-2507 reported by MedEQBench.
+  evaluator_org: null
+  latency_sec_median: null
+  cost_per_task_usd: null

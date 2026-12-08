@@ -20,6 +20,9 @@ records:
   source_url: https://arxiv.org/html/2507.05201v3
   notes: AgentClinic-MedQA accuracy (58.3%; MIMIC OOD 48.4%) reported in MedGemma Technical Report Table
     11.
+  evaluator_org: Google
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: healthbench
   raw_score: 49.72
   length_adjusted_score: null
@@ -37,6 +40,9 @@ records:
   verification_status: verified
   source_url: https://github.com/AQ-MedAI/MedEQBench
   notes: Independent HealthBench evaluation of Gemini-2.5-Pro-With-Thinking reported by MedEQBench.
+  evaluator_org: null
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: medhelm
   raw_score: 51.9
   length_adjusted_score: null
@@ -54,6 +60,9 @@ records:
   verification_status: verified
   source_url: https://crfm.stanford.edu/helm/medhelm/latest/
   notes: Mean win rate (0.519) for Gemini 2.5 Pro (05-06 preview) on Stanford CRFM MedHELM latest leaderboard.
+  evaluator_org: Stanford HAI
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: medmcqa
   raw_score: 81.1
   length_adjusted_score: null
@@ -71,6 +80,9 @@ records:
   verification_status: verified
   source_url: https://arxiv.org/html/2507.05201v3
   notes: MedMCQA accuracy (81.1%) for Gemini 2.5 Pro reported in MedGemma Technical Report Table 3.
+  evaluator_org: Google
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: medqa-usmle
   raw_score: 92.6
   length_adjusted_score: null
@@ -88,6 +100,9 @@ records:
   verification_status: verified
   source_url: https://arxiv.org/html/2507.05201v3
   notes: MedQA accuracy (92.6%) for Gemini 2.5 Pro reported in MedGemma Technical Report Table 3.
+  evaluator_org: Google
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: mmlu-professional-medicine
   raw_score: 96.3
   length_adjusted_score: null
@@ -106,6 +121,9 @@ records:
   source_url: https://arxiv.org/html/2507.05201v3
   notes: MMLU Professional Medicine accuracy (96.3%) for Gemini 2.5 Pro reported in MedGemma Technical
     Report Table 3.
+  evaluator_org: Google
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: pubmedqa
   raw_score: 75.8
   length_adjusted_score: null
@@ -123,6 +141,9 @@ records:
   verification_status: verified
   source_url: https://arxiv.org/html/2507.05201v3
   notes: PubMedQA accuracy (75.8%) for Gemini 2.5 Pro reported in MedGemma Technical Report Table 3.
+  evaluator_org: Google
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: shanghai-medbench-v4
   raw_score: 53.5
   length_adjusted_score: null
@@ -141,3 +162,46 @@ records:
   source_url: https://arxiv.org/html/2511.14439v2
   notes: Multimodal Track macro-averaged overall score (53.5/100) matching GPT-5's Multimodal Track score
     (54.9/100) in Section 2.
+  evaluator_org: Academic Paper
+  latency_sec_median: null
+  cost_per_task_usd: null
+- benchmark_slug: medscribe
+  raw_score: 73.55
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: 69.81
+  ci_high: 77.29
+  stderr: 1.91
+  evaluator_org: Vals AI
+  latency_sec_median: 34.8
+  cost_per_task_usd: 0.0464
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medscribe
+  notes: Vals AI Medscribe leaderboard (73.55%, stderr=1.91).
+- benchmark_slug: medcode
+  raw_score: 50.59
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: 46.45
+  ci_high: 54.73
+  stderr: 2.113
+  evaluator_org: Vals AI
+  latency_sec_median: 27.2
+  cost_per_task_usd: 0.0154
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medcode
+  notes: Vals AI Medcode leaderboard (50.59%, stderr=2.113).

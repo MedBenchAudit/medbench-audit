@@ -95,10 +95,10 @@ def test_real_registry_tiers_and_end_to_end_build(tmp_path: Path) -> None:
     from engine import cli
 
     reg = load_registry(REGISTRY_DIR)
-    assert len(reg.benchmarks) == 21
-    assert len(reg.backlog_benchmarks) == 24
-    assert len(reg.models) == 23
-    assert len(reg.scores) == 84
+    assert len(reg.benchmarks) == 26
+    assert len(reg.backlog_benchmarks) == 21
+    assert len(reg.models) == 39
+    assert len(reg.scores) == 200
     assert len(reg.discrepancies) == 6
     assert len(reg.disputes) == 0
     assert find_v2_schema_gaps(reg) == []
@@ -119,15 +119,15 @@ def test_real_registry_tiers_and_end_to_end_build(tmp_path: Path) -> None:
     for b in compiled["benchmarks"]:
         for ax in b["axes"].values():
             all_rationales.append(ax["rationale"])
-    assert len(all_rationales) == 126
-    assert len(set(all_rationales)) == 126
+    assert len(all_rationales) == 156
+    assert len(set(all_rationales)) == 156
 
     # healthbench-hard must never double-count in Clean Pool even when exclude_contaminated=False
     ec_off = scenarios_bundle["scenarios"]["es1-ec0-io0-iu1-ow-off"]
     assert "healthbench" in ec_off["clean_pool"]
     assert "healthbench-hard" not in ec_off["clean_pool"]
 
-    # All 21 active benchmarks have verified SOTA & monotonic trajectories
+    # All 26 active benchmarks have verified SOTA & monotonic trajectories
     for b in compiled["benchmarks"]:
         assert b["saturation"]["latest_sota"] is not None, f"{b['slug']}: missing latest_sota"
         assert len(b["saturation"]["trajectory"]) >= 1, f"{b['slug']}: empty trajectory"
@@ -186,14 +186,14 @@ def test_real_registry_tiers_and_end_to_end_build(tmp_path: Path) -> None:
     counts = write_outputs(compiled, scenarios_bundle, out1)
     write_outputs(compiled, scenarios_bundle, out2)
 
-    assert counts == {"benchmarks": 21, "badges": 21, "scenarios": 80, "sitemap_urls": 28}
+    assert counts == {"benchmarks": 26, "badges": 26, "scenarios": 80, "sitemap_urls": 33}
     compiled_path = out1 / "src" / "data" / "compiled.json"
     compiled_bytes = compiled_path.read_bytes()
     assert len(gzip.compress(compiled_bytes)) < 150 * 1024
     compiled_json = json.loads(compiled_bytes.decode("utf-8"))
     assert compiled_json["meta"]["site_url"] == "https://medbenchaudit.org"
-    assert len(compiled_json["benchmarks"]) == 21
-    assert len(compiled_json["backlog_benchmarks"]) == 24
+    assert len(compiled_json["benchmarks"]) == 26
+    assert len(compiled_json["backlog_benchmarks"]) == 21
     assert compiled_json["meta"]["data_status"] == "verified"
     assert compiled_json["meta"]["verification"]["benchmarks_unverified"] == 0
     assert compiled_json["meta"]["verification"]["models_unverified"] == 0
@@ -230,7 +230,7 @@ def test_real_registry_tiers_and_end_to_end_build(tmp_path: Path) -> None:
         elem.text
         for elem in sitemap_root.findall(f"{url_ns}url/{url_ns}loc")
     ]
-    assert len(locs) == 28
+    assert len(locs) == 33
     assert "https://medbenchaudit.org/" in locs
     assert "https://medbenchaudit.org/observatory/" in locs
     assert "https://medbenchaudit.org/atlas/" in locs
@@ -238,7 +238,7 @@ def test_real_registry_tiers_and_end_to_end_build(tmp_path: Path) -> None:
     assert all(loc and loc.startswith("https://medbenchaudit.org/") for loc in locs)
 
     badges1 = sorted((out1 / "public" / "badges").glob("*.svg"))
-    assert len(badges1) == 21
+    assert len(badges1) == 26
     for bpath in badges1:
         svg_bytes = bpath.read_bytes()
         ET.fromstring(svg_bytes)
@@ -387,9 +387,9 @@ def test_verify_citations_and_signoff_mock_transport_read_only(tmp_path: Path) -
         sig = generate_signoff(REGISTRY_DIR, out_path=out_sig, client=mock_client)
 
     assert out_cit.exists() and out_sig.exists()
-    assert summary["benchmarks"] == 45
+    assert summary["benchmarks"] == 47
     assert summary["homonyms"] >= 1
-    assert sig["benchmarks"] == 21
+    assert sig["benchmarks"] == 26
     assert sig["mismatches"] > 0
 
     sig_text = out_sig.read_text(encoding="utf-8")
@@ -397,7 +397,7 @@ def test_verify_citations_and_signoff_mock_transport_read_only(tmp_path: Path) -
     assert "`PUBLIC_LEAK_CAP`" in sig_text
     assert "Noise Ceiling:" in sig_text
     assert "| Axis | Weight | Score | Risk | Evidence URLs | Rationale |" in sig_text
-    assert "## Flagship Model Metadata Sign-Off (23 Active Models)" in sig_text
+    assert "## Flagship Model Metadata Sign-Off (39 Active Models)" in sig_text
     assert sig["strict_breakdown"]["benchmarks"] == 0
     assert sig["strict_breakdown"]["models"] == 0
 

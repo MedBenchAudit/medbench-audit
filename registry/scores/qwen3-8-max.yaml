@@ -1,0 +1,44 @@
+# MedBench Audit — Verified evaluation score records for qwen3-8-max
+schema_version: 2
+model_id: qwen3-8-max
+records:
+- benchmark_slug: medscribe
+  raw_score: 84.95
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: 81.03
+  ci_high: 88.87
+  stderr: 1.999
+  evaluator_org: Vals AI
+  latency_sec_median: 252.1
+  cost_per_task_usd: 0.0896
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medscribe
+  notes: Vals AI Medscribe leaderboard (84.95%, stderr=1.999).
+- benchmark_slug: medcode
+  raw_score: 40.67
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: 36.69
+  ci_high: 44.65
+  stderr: 2.029
+  evaluator_org: Vals AI
+  latency_sec_median: 376.9
+  cost_per_task_usd: 0.1208
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medcode
+  notes: Vals AI Medcode leaderboard (40.67%, stderr=2.029).

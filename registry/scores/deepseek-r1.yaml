@@ -20,6 +20,9 @@ records:
   source_url: https://arxiv.org/html/2507.05201v3
   notes: AgentClinic-MedQA accuracy (58.1%; MIMIC OOD 43.8%) reported in MedGemma Technical Report Table
     11.
+  evaluator_org: Google
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: healthbench
   raw_score: 54.56
   length_adjusted_score: null
@@ -37,6 +40,9 @@ records:
   verification_status: verified
   source_url: https://github.com/AQ-MedAI/MedEQBench
   notes: Independent HealthBench evaluation of DeepSeek-R1-0528 reported by MedEQBench.
+  evaluator_org: null
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: medhelm
   raw_score: 56.5
   length_adjusted_score: null
@@ -55,6 +61,9 @@ records:
   source_url: https://crfm.stanford.edu/helm/medhelm/latest/
   notes: Mean win rate (0.565) on expanded Stanford CRFM MedHELM latest cohort (was 66.0% in May 2025
     v1 paper arXiv:2505.23802).
+  evaluator_org: Stanford HAI
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: medmcqa
   raw_score: 78.8
   length_adjusted_score: null
@@ -72,6 +81,9 @@ records:
   verification_status: verified
   source_url: https://arxiv.org/html/2507.05201v3
   notes: MedMCQA accuracy (78.8%) for DeepSeek-R1 reported in MedGemma Technical Report Table 3.
+  evaluator_org: Google
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: medqa-usmle
   raw_score: 90.1
   length_adjusted_score: null
@@ -89,6 +101,9 @@ records:
   verification_status: verified
   source_url: https://arxiv.org/html/2507.05201v3
   notes: MedQA accuracy (90.1%) for DeepSeek-R1 reported in MedGemma Technical Report Table 3.
+  evaluator_org: Google
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: mmlu-professional-medicine
   raw_score: 95.6
   length_adjusted_score: null
@@ -107,6 +122,9 @@ records:
   source_url: https://arxiv.org/html/2507.05201v3
   notes: MMLU Professional Medicine accuracy (95.6%) for DeepSeek-R1 reported in MedGemma Technical Report
     Table 3.
+  evaluator_org: Google
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: pubmedqa
   raw_score: 77.2
   length_adjusted_score: null
@@ -124,3 +142,6 @@ records:
   verification_status: verified
   source_url: https://arxiv.org/html/2507.05201v3
   notes: PubMedQA accuracy (77.2%) for DeepSeek-R1 reported in MedGemma Technical Report Table 3.
+  evaluator_org: Google
+  latency_sec_median: null
+  cost_per_task_usd: null

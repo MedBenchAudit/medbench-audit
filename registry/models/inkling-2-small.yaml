@@ -18,3 +18,8 @@ source_url: https://huggingface.co/thinkingmachines/Inkling-2-Small
 notes: Thinking Machines Lab Inkling 2 Small (594B total MoE, Apache-2.0 license, created 2026-11-04)
   verified via Hugging Face repository and API metadata; evaluated on HealthBench Professional Fireworks
   SII.
+input_cost_per_1m_usd: null
+output_cost_per_1m_usd: null
+hipaa_baa_posture: self_host_only
+deployment_tier: open_weights_enterprise_gpu
+license_spdx: Apache-2.0

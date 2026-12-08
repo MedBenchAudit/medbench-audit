@@ -17,3 +17,8 @@ verification_status: verified
 source_url: https://dev.meta.ai/docs/muse-spark-open
 notes: Meta Muse Spark Open verified via official Meta Model API documentation page (HTTP 200; Hugging
   Face meta-llama mirror returns HTTP 401 gated access).
+input_cost_per_1m_usd: 1.25
+output_cost_per_1m_usd: 4.25
+hipaa_baa_posture: self_host_only
+deployment_tier: open_weights_enterprise_gpu
+license_spdx: null

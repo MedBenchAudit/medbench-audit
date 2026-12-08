@@ -20,6 +20,9 @@ records:
   source_url: https://arxiv.org/html/2507.05201v3
   notes: AgentClinic-MedQA accuracy (50.7%; MIMIC OOD 35.2%) reported in MedGemma Technical Report Table
     11.
+  evaluator_org: Google
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: medmcqa
   raw_score: 62.6
   length_adjusted_score: null
@@ -37,6 +40,9 @@ records:
   verification_status: verified
   source_url: https://arxiv.org/abs/2507.05201
   notes: Gemma 3 27B baseline accuracy (62.6%) on MedMCQA (4,183 items) in MedGemma Technical Report.
+  evaluator_org: Google
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: medqa-usmle
   raw_score: 74.9
   length_adjusted_score: null
@@ -55,6 +61,9 @@ records:
   source_url: https://arxiv.org/abs/2507.05201
   notes: Gemma 3 27B baseline zero-shot accuracy (74.9%) on 4-option MedQA (1,273 items) in MedGemma Technical
     Report.
+  evaluator_org: Google
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: mmlu-professional-medicine
   raw_score: 85.7
   length_adjusted_score: null
@@ -72,6 +81,9 @@ records:
   verification_status: verified
   source_url: https://arxiv.org/abs/2507.05201
   notes: Gemma 3 27B baseline accuracy (85.7%) on MMLU Professional Medicine in MedGemma Technical Report.
+  evaluator_org: Google
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: pubmedqa
   raw_score: 73.4
   length_adjusted_score: null
@@ -89,3 +101,6 @@ records:
   verification_status: verified
   source_url: https://arxiv.org/abs/2507.05201
   notes: Gemma 3 27B baseline accuracy (73.4%) on PubMedQA (500 test items) in MedGemma Technical Report.
+  evaluator_org: Google
+  latency_sec_median: null
+  cost_per_task_usd: null

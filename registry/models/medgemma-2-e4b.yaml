@@ -18,3 +18,8 @@ verification_status: verified
 source_url: https://huggingface.co/collections/google/medgemma-2
 notes: Google Research compact multimodal MedGemma 2 E4B verified via Hugging Face repository and official
   Google MedGemma 2 collection.
+input_cost_per_1m_usd: null
+output_cost_per_1m_usd: null
+hipaa_baa_posture: self_host_only
+deployment_tier: open_weights_single_gpu
+license_spdx: HAI-DEF-Terms

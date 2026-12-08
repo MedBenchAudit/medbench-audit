@@ -1,0 +1,104 @@
+# MedBench Audit — Verified evaluation score records for gemini-4-carbon
+schema_version: 2
+model_id: gemini-4-carbon
+records:
+- benchmark_slug: whbench
+  raw_score: 80.44
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Rubric Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-05'
+  n_runs: 3
+  ci_low: 76.97
+  ci_high: 83.59
+  stderr: null
+  evaluator_org: Fireworks SII
+  latency_sec_median: 107.7
+  cost_per_task_usd: 0.1311
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/whbench
+  notes: Align AI WHBench via Fireworks SII (score 80.44%, harm rate 9.9%, 3 runs).
+- benchmark_slug: disease-odyssey
+  raw_score: 42.58
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Free-Response Diagnosis Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-05'
+  n_runs: 3
+  ci_low: 36.07
+  ci_high: 48.7
+  stderr: 0.39
+  evaluator_org: Fireworks SII
+  latency_sec_median: 458.7
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/disease-odyssey
+  notes: Protege Disease Odyssey free-response accuracy (42.58%; MCQ=79.04%) on Fireworks SII.
+- benchmark_slug: rcm-bench-1
+  raw_score: 90.38
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Task Pass Rate (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-10-15'
+  n_runs: 3
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Fireworks SII
+  latency_sec_median: null
+  cost_per_task_usd: 0.1529
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
+  notes: Commure RCM-Bench-1 via Fireworks SII (90.38% pass rate across 97 tasks × 3 runs).
+- benchmark_slug: realm-pathology
+  raw_score: 75.17
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Mean Reward (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-11-25'
+  n_runs: 3
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: micro1 / Fireworks SII
+  latency_sec_median: null
+  cost_per_task_usd: 0.348
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.micro1.ai/benchmark/realm-pathology
+  notes: micro1 REALM-Pathology mean reward (75.17% across 50 pathology tasks × 3 rollouts).
+- benchmark_slug: protege-dermatology
+  raw_score: 28.64
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Image-Only Free-Response Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-11-27'
+  n_runs: 3
+  ci_low: 25.2
+  ci_high: 32.14
+  stderr: 0.78
+  evaluator_org: Protege / Fireworks SII
+  latency_sec_median: 277.4
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology
+  notes: Protege Dermatology image-only free-response accuracy (28.64%).

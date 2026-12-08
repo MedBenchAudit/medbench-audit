@@ -1,0 +1,44 @@
+# MedBench Audit — Verified evaluation score records for qwen3-8-27b
+schema_version: 2
+model_id: qwen3-8-27b
+records:
+- benchmark_slug: medscribe
+  raw_score: 83.85
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: 79.98
+  ci_high: 87.72
+  stderr: 1.977
+  evaluator_org: Vals AI
+  latency_sec_median: 84.4
+  cost_per_task_usd: 0.0467
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medscribe
+  notes: Vals AI Medscribe leaderboard (83.85%, stderr=1.977).
+- benchmark_slug: medcode
+  raw_score: 28.7
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: 24.84
+  ci_high: 32.56
+  stderr: 1.971
+  evaluator_org: Vals AI
+  latency_sec_median: 89.5
+  cost_per_task_usd: 0.0501
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medcode
+  notes: Vals AI Medcode leaderboard (28.7%, stderr=1.971).

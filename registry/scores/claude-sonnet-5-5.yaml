@@ -20,6 +20,9 @@ records:
   source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
   notes: Full HealthBench rubric score (65.9% raw; 62.1% length-adjusted, mean 2,634 chars) for Claude
     Sonnet 5.5 (Max) from Artificial Analysis independent run.
+  evaluator_org: Artificial Analysis
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: healthbench-professional
   raw_score: 70.8
   length_adjusted_score: 63.0
@@ -38,6 +41,9 @@ records:
   source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
   notes: HealthBench Professional Length-Adjusted Score (63.0%; raw 70.8%, mean 4,663 chars) for Claude
     Sonnet 5.5 (Max) from Artificial Analysis independent run.
+  evaluator_org: Artificial Analysis
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: mlcr-aa
   raw_score: 41.7
   length_adjusted_score: null
@@ -56,6 +62,9 @@ records:
   source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
   notes: MLCR-AA Pass Rate (41.7%; Completeness 64.8%) on Artificial Analysis live leaderboard (Dec 2026
     snapshot).
+  evaluator_org: Artificial Analysis
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: realm-pathology
   raw_score: 77.3
   length_adjusted_score: null
@@ -73,3 +82,66 @@ records:
   verification_status: verified
   source_url: https://www.micro1.ai/benchmark/realm-pathology
   notes: micro1 RealmPathology mean reward score (77.3%; Best@3 83.2%) across 50 pathology tasks × 3 rollouts.
+  evaluator_org: micro1
+  latency_sec_median: null
+  cost_per_task_usd: null
+- benchmark_slug: medscribe
+  raw_score: 91.1
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: 87.26
+  ci_high: 94.94
+  stderr: 1.96
+  evaluator_org: Vals AI
+  latency_sec_median: 315.3
+  cost_per_task_usd: 0.5086
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medscribe
+  notes: Vals AI Medscribe leaderboard (91.1%, stderr=1.96).
+- benchmark_slug: medcode
+  raw_score: 52.92
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: 48.77
+  ci_high: 57.07
+  stderr: 2.119
+  evaluator_org: Vals AI
+  latency_sec_median: 218.6
+  cost_per_task_usd: 0.3916
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medcode
+  notes: Vals AI Medcode leaderboard (52.92%, stderr=2.119).
+- benchmark_slug: rcm-bench-1
+  raw_score: 91.05
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Task Pass Rate (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-10-15'
+  n_runs: 3
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Fireworks SII
+  latency_sec_median: null
+  cost_per_task_usd: 0.0391
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
+  notes: Commure RCM-Bench-1 via Fireworks SII (91.05% pass rate across 97 tasks × 3 runs).

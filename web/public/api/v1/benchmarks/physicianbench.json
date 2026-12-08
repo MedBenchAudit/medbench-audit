@@ -158,6 +158,21 @@
       "hallucination"
     ]
   },
+  "clinical_rubric_profile": {
+    "rubric_type": "deterministic_ehr_state",
+    "grader_method": "deterministic_programmatic",
+    "physician_baseline_pct": null,
+    "inter_rater_agreement": null,
+    "specialties": [
+      "primary_care",
+      "internal_medicine"
+    ],
+    "chai_assurance_pillars": [
+      "clinical_validity",
+      "safety_critical_failures",
+      "usability_and_latency"
+    ]
+  },
   "evidence": [],
   "saturation_history": [
     {
@@ -180,7 +195,7 @@
     "saturated_date": null,
     "max_harness_discrepancy_pp": null,
     "warning_chips": [],
-    "rank": 2,
+    "rank": 3,
     "default_pool": "clean",
     "n_scored": 0
   },

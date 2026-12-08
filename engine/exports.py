@@ -631,6 +631,10 @@ def _write_v2_outputs(
                 "construct_modality",
                 "construct_risk_tier",
                 "failure_modes",
+                "rubric_type",
+                "grader_method",
+                "physician_baseline_pct",
+                "chai_assurance_pillars",
                 "n_evidence",
                 "n_saturation_points",
                 "access",
@@ -652,6 +656,7 @@ def _write_v2_outputs(
             c = b["computed"]
             ax = b["axes"]
             construct = b.get("construct") or {}
+            rubric = b.get("clinical_rubric_profile") or {}
             writer.writerow(
                 [
                     c["rank"],
@@ -664,6 +669,12 @@ def _write_v2_outputs(
                     construct.get("modality", ""),
                     construct.get("risk_tier", ""),
                     "|".join(construct.get("failure_modes", [])),
+                    rubric.get("rubric_type", ""),
+                    rubric.get("grader_method", ""),
+                    rubric.get("physician_baseline_pct")
+                    if rubric.get("physician_baseline_pct") is not None
+                    else "",
+                    "|".join(rubric.get("chai_assurance_pillars", [])),
                     len(b.get("evidence", [])),
                     len(b.get("saturation_history", [])),
                     b["access"],
@@ -697,6 +708,9 @@ def _write_v2_outputs(
         "ci_low",
         "ci_high",
         "stderr",
+        "evaluator_org",
+        "latency_sec_median",
+        "cost_per_task_usd",
         "provenance_sha256",
         "verification_status",
         "source_url",
@@ -725,6 +739,9 @@ def _write_v2_outputs(
             ("ci_low", pa.float64()),
             ("ci_high", pa.float64()),
             ("stderr", pa.float64()),
+            ("evaluator_org", pa.string()),
+            ("latency_sec_median", pa.float64()),
+            ("cost_per_task_usd", pa.float64()),
             ("provenance_sha256", pa.string()),
             ("verification_status", pa.string()),
             ("source_url", pa.string()),

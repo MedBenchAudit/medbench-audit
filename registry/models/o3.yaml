@@ -16,3 +16,8 @@ verification_status: verified
 source_url: https://openai.com/index/introducing-o3-and-o4-mini/
 notes: Verified against official model release announcement / model card.
 cohort: 2025-baseline
+input_cost_per_1m_usd: 2.0
+output_cost_per_1m_usd: 8.0
+hipaa_baa_posture: enterprise_api
+deployment_tier: api_only
+license_spdx: Proprietary

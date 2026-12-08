@@ -143,6 +143,20 @@
       "hallucination"
     ]
   },
+  "clinical_rubric_profile": {
+    "rubric_type": "physician_authored_criteria",
+    "grader_method": "llm_judge_multi_panel",
+    "physician_baseline_pct": null,
+    "inter_rater_agreement": "62.3% (Opus-to-GPT) / 47.9% (Gemini-to-GPT)",
+    "specialties": [
+      "internal_medicine",
+      "clinical_documentation"
+    ],
+    "chai_assurance_pillars": [
+      "clinical_validity",
+      "post_deployment_drift"
+    ]
+  },
   "evidence": [
     {
       "evidence_type": "judge_drift",
@@ -173,7 +187,7 @@
     "saturated_date": null,
     "max_harness_discrepancy_pp": null,
     "warning_chips": [],
-    "rank": 9,
+    "rank": 14,
     "default_pool": "clean",
     "n_scored": 8
   },

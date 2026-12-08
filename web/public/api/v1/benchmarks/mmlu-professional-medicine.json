@@ -186,6 +186,18 @@
       "omission"
     ]
   },
+  "clinical_rubric_profile": {
+    "rubric_type": "board_exam_mcq",
+    "grader_method": "deterministic_programmatic",
+    "physician_baseline_pct": null,
+    "inter_rater_agreement": null,
+    "specialties": [
+      "general_medicine"
+    ],
+    "chai_assurance_pillars": [
+      "clinical_validity"
+    ]
+  },
   "evidence": [
     {
       "evidence_type": "verbatim_overlap",
@@ -229,7 +241,7 @@
       "Vetoed",
       "Saturated"
     ],
-    "rank": 21,
+    "rank": 26,
     "default_pool": "exposed",
     "n_scored": 5
   },

@@ -116,7 +116,8 @@ evidence:
   source_url: https://leaderboard.steel.dev/leaderboards/healthadminbench/
   observed_date: '2026-12-05'
   delta_pp: 37.1
-  summary: 'HealthAdminBench GUI observation-mode sensitivity: Claude Opus 4.6 scores 14.8% using screenshot-only observation vs 51.9% using accessibility-tree observation (+37.1 pp observation-mode swing).'
+  summary: 'HealthAdminBench GUI observation-mode sensitivity: Claude Opus 4.6 scores 14.8% using screenshot-only
+    observation vs 51.9% using accessibility-tree observation (+37.1 pp observation-mode swing).'
 citation:
   key: healthadminbench_2026
   entry_type: misc
@@ -140,3 +141,14 @@ source_url: https://arxiv.org/abs/2604.09937
 last_audited: '2026-12-07'
 auditors:
 - MedBench Audit Editorial Team
+clinical_rubric_profile:
+  rubric_type: deterministic_ehr_state
+  grader_method: deterministic_programmatic
+  physician_baseline_pct: null
+  inter_rater_agreement: null
+  specialties:
+  - hospital_admin
+  - medical_coding_rcm
+  chai_assurance_pillars:
+  - usability_and_latency
+  - safety_critical_failures

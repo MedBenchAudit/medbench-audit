@@ -1,0 +1,144 @@
+# MedBench Audit — Verified evaluation score records for gemini-4-argon
+schema_version: 2
+model_id: gemini-4-argon
+records:
+- benchmark_slug: medscribe
+  raw_score: 87.43
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: 83.58
+  ci_high: 91.28
+  stderr: 1.964
+  evaluator_org: Vals AI
+  latency_sec_median: 92.0
+  cost_per_task_usd: 0.1472
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medscribe
+  notes: Vals AI Medscribe leaderboard (87.43%, stderr=1.964).
+- benchmark_slug: medcode
+  raw_score: 58.8
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: 54.68
+  ci_high: 62.92
+  stderr: 2.1
+  evaluator_org: Vals AI
+  latency_sec_median: 62.5
+  cost_per_task_usd: 0.1372
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medcode
+  notes: Vals AI Medcode leaderboard (58.8%, stderr=2.1).
+- benchmark_slug: rcm-bench-1
+  raw_score: 91.49
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Task Pass Rate (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-10-15'
+  n_runs: 3
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Fireworks SII
+  latency_sec_median: null
+  cost_per_task_usd: 0.1726
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
+  notes: Commure RCM-Bench-1 via Fireworks SII (91.49% pass rate across 97 tasks × 3 runs).
+- benchmark_slug: realm-pathology
+  raw_score: 72.03
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Mean Reward (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-11-25'
+  n_runs: 3
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: micro1 / Fireworks SII
+  latency_sec_median: null
+  cost_per_task_usd: 0.19
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.micro1.ai/benchmark/realm-pathology
+  notes: micro1 REALM-Pathology mean reward (72.03% across 50 pathology tasks × 3 rollouts).
+- benchmark_slug: bedside-bench
+  raw_score: 92.7
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Macro Mean Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-11-04'
+  n_runs: 3
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Fireworks SII
+  latency_sec_median: 37.9
+  cost_per_task_usd: 0.0579
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/bedside-bench
+  notes: Doximity Bedside Bench macro mean (92.70%) on Fireworks SII.
+- benchmark_slug: healthbench-professional
+  raw_score: 54.84
+  length_adjusted_score: 54.84
+  harness_range_pp: null
+  metric: Length-Adjusted Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-11-04'
+  n_runs: 8
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Fireworks SII
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/healthbench-professional
+  notes: Fireworks SII HealthBench Professional (54.84% length-adjusted across 525 cases × 8 attempts).
+- benchmark_slug: healthadminbench
+  raw_score: 46.17
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Task Success Rate (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-11-07'
+  n_runs: 3
+  ci_low: 38.77
+  ci_high: 53.58
+  stderr: null
+  evaluator_org: Kinetic Systems / Fireworks SII
+  latency_sec_median: 373.51
+  cost_per_task_usd: 0.9208
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthadminbench
+  notes: HealthAdminBench strict task success rate (46.17%, 135 tasks × 3 runs).

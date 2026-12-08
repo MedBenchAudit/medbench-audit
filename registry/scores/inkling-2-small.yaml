@@ -19,6 +19,9 @@ records:
   verification_status: verified
   source_url: https://arxiv.org/abs/2604.27470
   notes: HealthBench Professional score (57.7%) — top open-weight model on Fireworks SII (Dec 2026 snapshot).
+  evaluator_org: Fireworks SII
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: mlcr-aa
   raw_score: 20.6
   length_adjusted_score: null
@@ -37,6 +40,9 @@ records:
   source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
   notes: MLCR-AA Pass Rate (20.6%; Accuracy 39.4%, Completeness 38.3%) for Inkling 2 Small from Artificial
     Analysis live evaluation payload.
+  evaluator_org: Artificial Analysis
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: protege-dermatology
   raw_score: 14.22
   length_adjusted_score: null
@@ -55,3 +61,66 @@ records:
   source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology
   notes: Protege Dermatology headline image-only free-response accuracy (14.22%, 95% CI 11.71–16.73%;
     39.61% with clinical context) for self-hosted NVFP4 Inkling 2 Small over 504 cases × 3 runs.
+  evaluator_org: Fireworks SII
+  latency_sec_median: null
+  cost_per_task_usd: null
+- benchmark_slug: medscribe
+  raw_score: 90.16
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: 86.4
+  ci_high: 93.92
+  stderr: 1.919
+  evaluator_org: Vals AI
+  latency_sec_median: 79.1
+  cost_per_task_usd: 0.0132
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medscribe
+  notes: Vals AI Medscribe leaderboard (90.16%, stderr=1.919).
+- benchmark_slug: medcode
+  raw_score: 44.07
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: 39.94
+  ci_high: 48.2
+  stderr: 2.108
+  evaluator_org: Vals AI
+  latency_sec_median: 160.7
+  cost_per_task_usd: 0.0256
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medcode
+  notes: Vals AI Medcode leaderboard (44.07%, stderr=2.108).
+- benchmark_slug: disease-odyssey
+  raw_score: 55.6
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Free-Response Diagnosis Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-05'
+  n_runs: 3
+  ci_low: 50.0
+  ci_high: 61.2
+  stderr: 0.69
+  evaluator_org: Fireworks SII
+  latency_sec_median: 130.1
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/disease-odyssey
+  notes: Protege Disease Odyssey free-response accuracy (55.60%; MCQ=86.59%) on Fireworks SII.

@@ -147,6 +147,21 @@
       "over_treatment"
     ]
   },
+  "clinical_rubric_profile": {
+    "rubric_type": "physician_authored_criteria",
+    "grader_method": "llm_judge_single",
+    "physician_baseline_pct": 43.7,
+    "inter_rater_agreement": null,
+    "specialties": [
+      "multi_specialty",
+      "clinical_documentation"
+    ],
+    "chai_assurance_pillars": [
+      "clinical_validity",
+      "safety_critical_failures",
+      "bias_and_equity"
+    ]
+  },
   "evidence": [
     {
       "evidence_type": "harness_variant",
@@ -181,9 +196,9 @@
     "warning_chips": [
       "High Variance"
     ],
-    "rank": 12,
+    "rank": 17,
     "default_pool": "clean",
-    "n_scored": 9
+    "n_scored": 15
   },
   "bibtex": "@misc{healthbench_professional_2026,\n  title = {HealthBench Professional: Evaluating Large Language Models on Real Clinician Chats},\n  author = {Rebecca Soskin Hicks and Mikhail Trofimov and Dominick Lim and Rahul K. Arora and et al.},\n  year = {2026},\n  eprint = {2604.27470},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2604.27470},\n}"
 }

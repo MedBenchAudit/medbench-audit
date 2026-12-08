@@ -20,6 +20,9 @@ records:
   source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
   notes: MLCR-AA Pass Rate (38.3%; Accuracy 93.9%, Completeness 39.4%) for Kimi K3.1 Pro from Artificial
     Analysis live evaluation payload.
+  evaluator_org: Artificial Analysis
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: healthbench-professional
   raw_score: 57.56
   length_adjusted_score: 57.56
@@ -38,6 +41,9 @@ records:
   source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthbench-professional
   notes: Fireworks SII HealthBench Professional score (57.56%, 95% CI 53.80–61.32%) for Kimi K3.1 Pro
     across 3 complete 4,200-response runs.
+  evaluator_org: Fireworks SII
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: healthadminbench
   raw_score: 40.25
   length_adjusted_score: null
@@ -56,6 +62,9 @@ records:
   source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthadminbench
   notes: Kinetic Systems / Fireworks SII HealthAdminBench strict task success rate (40.25%, 95% CI 33.09–47.41%)
     for Kimi K3.1 Pro across 135 tasks × 3 runs.
+  evaluator_org: Fireworks SII
+  latency_sec_median: 742.93
+  cost_per_task_usd: 0.7915
 - benchmark_slug: realm-pathology
   raw_score: 73.3
   length_adjusted_score: null
@@ -74,6 +83,9 @@ records:
   source_url: https://www.micro1.ai/benchmark/realm-pathology
   notes: micro1 RealmPathology mean reward score (73.3%; Best@3 78.6%) for Kimi K3.1 Pro across 50 pathology
     tasks × 3 rollouts.
+  evaluator_org: micro1
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: bedside-bench
   raw_score: 91.46
   length_adjusted_score: null
@@ -92,3 +104,26 @@ records:
   source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench
   notes: Doximity Bedside Bench macro mean score (91.46%; runs 91.1, 91.2, 92.0) for Kimi K3.1 Pro across
     500 cases × 3 runs on Fireworks SII.
+  evaluator_org: Fireworks SII
+  latency_sec_median: null
+  cost_per_task_usd: null
+- benchmark_slug: whbench
+  raw_score: 79.79
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Rubric Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-05'
+  n_runs: 3
+  ci_low: 77.22
+  ci_high: 82.4
+  stderr: null
+  evaluator_org: Fireworks SII
+  latency_sec_median: 164.6
+  cost_per_task_usd: 0.0585
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/whbench
+  notes: Align AI WHBench via Fireworks SII (score 79.79%, harm rate 14.9%, 3 runs).

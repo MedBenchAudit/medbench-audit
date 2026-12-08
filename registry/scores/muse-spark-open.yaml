@@ -20,6 +20,9 @@ records:
   source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthbench-professional
   notes: Fireworks SII HealthBench Professional score (57.35%) for Muse Spark Open on 1 complete 4,200-response
     serverless run.
+  evaluator_org: Fireworks SII
+  latency_sec_median: null
+  cost_per_task_usd: 0.0176
 - benchmark_slug: healthadminbench
   raw_score: 16.79
   length_adjusted_score: null
@@ -38,6 +41,9 @@ records:
   source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthadminbench
   notes: Kinetic Systems / Fireworks SII HealthAdminBench strict task success rate (16.79%, 95% CI 12.35–21.48%)
     for Muse Spark Open across 135 tasks × 3 runs.
+  evaluator_org: Fireworks SII
+  latency_sec_median: 808.49
+  cost_per_task_usd: 2.0852
 - benchmark_slug: bedside-bench
   raw_score: 94.3
   length_adjusted_score: null
@@ -56,3 +62,66 @@ records:
   source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench
   notes: Doximity Bedside Bench macro mean score (94.3%; runs 94.5, 94.1, 94.3) for Muse Spark Open across
     500 cases × 3 runs on Fireworks SII.
+  evaluator_org: Fireworks SII
+  latency_sec_median: 78.7
+  cost_per_task_usd: 0.0168
+- benchmark_slug: medscribe
+  raw_score: 85.9
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: 82.28
+  ci_high: 89.52
+  stderr: 1.847
+  evaluator_org: Vals AI
+  latency_sec_median: 189.0
+  cost_per_task_usd: 0.0077
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medscribe
+  notes: Vals AI Medscribe leaderboard (85.9%, stderr=1.847).
+- benchmark_slug: medcode
+  raw_score: 51.31
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: 46.91
+  ci_high: 55.71
+  stderr: 2.244
+  evaluator_org: Vals AI
+  latency_sec_median: 119.1
+  cost_per_task_usd: 0.0053
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medcode
+  notes: Vals AI Medcode leaderboard (51.31%, stderr=2.244).
+- benchmark_slug: whbench
+  raw_score: 84.81
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Rubric Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-05'
+  n_runs: 3
+  ci_low: 82.6
+  ci_high: 86.93
+  stderr: null
+  evaluator_org: Fireworks SII
+  latency_sec_median: 62.0
+  cost_per_task_usd: 0.0201
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/whbench
+  notes: Align AI WHBench via Fireworks SII (score 84.81%, harm rate 2.1%, 3 runs).

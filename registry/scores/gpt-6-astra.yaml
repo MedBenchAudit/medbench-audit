@@ -1,0 +1,224 @@
+# MedBench Audit — Verified evaluation score records for gpt-6-astra
+schema_version: 2
+model_id: gpt-6-astra
+records:
+- benchmark_slug: medscribe
+  raw_score: 87.91
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: 84.11
+  ci_high: 91.71
+  stderr: 1.938
+  evaluator_org: Vals AI
+  latency_sec_median: 147.7
+  cost_per_task_usd: 0.582
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medscribe
+  notes: Vals AI Medscribe leaderboard (87.91%, stderr=1.938).
+- benchmark_slug: medcode
+  raw_score: 48.49
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: 44.31
+  ci_high: 52.67
+  stderr: 2.131
+  evaluator_org: Vals AI
+  latency_sec_median: 94.9
+  cost_per_task_usd: 0.4514
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medcode
+  notes: Vals AI Medcode leaderboard (48.49%, stderr=2.131).
+- benchmark_slug: whbench
+  raw_score: 72.56
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Rubric Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-05'
+  n_runs: 3
+  ci_low: 69.82
+  ci_high: 75.28
+  stderr: null
+  evaluator_org: Fireworks SII
+  latency_sec_median: 120.8
+  cost_per_task_usd: 0.2471
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/whbench
+  notes: Align AI WHBench via Fireworks SII (score 72.56%, harm rate 34%, 3 runs).
+- benchmark_slug: disease-odyssey
+  raw_score: 74.48
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Free-Response Diagnosis Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-05'
+  n_runs: 3
+  ci_low: 69.14
+  ci_high: 79.56
+  stderr: 0.52
+  evaluator_org: Fireworks SII
+  latency_sec_median: 31.6
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/disease-odyssey
+  notes: Protege Disease Odyssey free-response accuracy (74.48%; MCQ=95.57%) on Fireworks SII.
+- benchmark_slug: rcm-bench-1
+  raw_score: 77.2
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Task Pass Rate (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-10-15'
+  n_runs: 3
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Fireworks SII
+  latency_sec_median: null
+  cost_per_task_usd: 0.1563
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
+  notes: Commure RCM-Bench-1 via Fireworks SII (77.20% pass rate across 97 tasks × 3 runs).
+- benchmark_slug: realm-pathology
+  raw_score: 70.29
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Mean Reward (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-11-25'
+  n_runs: 3
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: micro1 / Fireworks SII
+  latency_sec_median: null
+  cost_per_task_usd: 0.741
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.micro1.ai/benchmark/realm-pathology
+  notes: micro1 REALM-Pathology mean reward (70.29% across 50 pathology tasks × 3 rollouts).
+- benchmark_slug: bedside-bench
+  raw_score: 93.4
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Macro Mean Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-11-04'
+  n_runs: 3
+  ci_low: 91.8
+  ci_high: 94.9
+  stderr: null
+  evaluator_org: Fireworks SII
+  latency_sec_median: 53.6
+  cost_per_task_usd: 0.106
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/bedside-bench
+  notes: Doximity Bedside Bench macro mean (93.40%) on Fireworks SII.
+- benchmark_slug: healthbench-professional
+  raw_score: 64.43
+  length_adjusted_score: 64.43
+  harness_range_pp: null
+  metric: Length-Adjusted Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-11-04'
+  n_runs: 8
+  ci_low: 63.95
+  ci_high: 64.69
+  stderr: null
+  evaluator_org: Fireworks SII
+  latency_sec_median: 26.5
+  cost_per_task_usd: 0.0533
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/healthbench-professional
+  notes: Fireworks SII HealthBench Professional (64.43% length-adjusted across 525 cases × 8 attempts).
+- benchmark_slug: healthadminbench
+  raw_score: 45.68
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Task Success Rate (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-11-07'
+  n_runs: 3
+  ci_low: 38.02
+  ci_high: 53.33
+  stderr: null
+  evaluator_org: Kinetic Systems / Fireworks SII
+  latency_sec_median: 358.23
+  cost_per_task_usd: 5.4118
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthadminbench
+  notes: HealthAdminBench strict task success rate (45.68%, 135 tasks × 3 runs).
+- benchmark_slug: apex-1-gp
+  raw_score: 61.03
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Mean Rubric Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-01'
+  n_runs: 4
+  ci_low: 56.77
+  ci_high: 65.29
+  stderr: null
+  evaluator_org: Mercor / Fireworks SII
+  latency_sec_median: null
+  cost_per_task_usd: 0.709
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner
+  notes: Mercor APEX-1 General Practitioner (61.03%, 100 cases × 4 runs) on Fireworks SII.
+- benchmark_slug: protege-dermatology
+  raw_score: 14.95
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Image-Only Free-Response Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-11-27'
+  n_runs: 3
+  ci_low: 12.3
+  ci_high: 17.53
+  stderr: 0.53
+  evaluator_org: Protege / Fireworks SII
+  latency_sec_median: 77.3
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology
+  notes: Protege Dermatology image-only free-response accuracy (14.95%).

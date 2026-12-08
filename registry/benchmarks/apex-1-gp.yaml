@@ -136,3 +136,14 @@ source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healt
 last_audited: '2026-12-08'
 auditors:
 - MedBench Audit Editorial Team
+clinical_rubric_profile:
+  rubric_type: physician_authored_criteria
+  grader_method: llm_judge_single
+  physician_baseline_pct: null
+  inter_rater_agreement: null
+  specialties:
+  - primary_care
+  - general_medicine
+  chai_assurance_pillars:
+  - clinical_validity
+  - safety_critical_failures

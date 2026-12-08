@@ -1,5 +1,44 @@
-# MedBench Audit — Verified score records for claude-sonnet-4-5
-# Import verified primary-source scores with: uv run python -m engine.cli import-scores <csv> --sync-sota
+# MedBench Audit — Verified evaluation score records for claude-sonnet-4-5
 schema_version: 2
 model_id: claude-sonnet-4-5
-records: []
+records:
+- benchmark_slug: medscribe
+  raw_score: 84.52
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: 80.74
+  ci_high: 88.3
+  stderr: 1.929
+  evaluator_org: Vals AI
+  latency_sec_median: 45.6
+  cost_per_task_usd: 0.0546
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medscribe
+  notes: Vals AI Medscribe leaderboard (84.52%, stderr=1.929).
+- benchmark_slug: medcode
+  raw_score: 40.57
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: 36.66
+  ci_high: 44.48
+  stderr: 1.995
+  evaluator_org: Vals AI
+  latency_sec_median: 11.4
+  cost_per_task_usd: 0.0424
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medcode
+  notes: Vals AI Medcode leaderboard (40.57%, stderr=1.995).

@@ -1,0 +1,25 @@
+# MedBench Audit — Verified schema v2 model record (GPT-6 Astra)
+schema_version: 2
+id: gpt-6-astra
+name: GPT-6 Astra
+developer: OpenAI
+open_weight: false
+license: Proprietary API
+parameter_count_b: null
+vram_gb: null
+vram_basis: null
+input_modalities:
+- text
+- image
+release_date: 2026-09
+homepage_url: https://www.vals.ai/models/openai_gpt-6-astra
+cohort: 2026-frontier
+input_cost_per_1m_usd: 10.0
+output_cost_per_1m_usd: 50.0
+hipaa_baa_posture: enterprise_api
+deployment_tier: api_only
+license_spdx: Proprietary
+verification_status: verified
+source_url: https://www.vals.ai/models/openai_gpt-6-astra
+notes: OpenAI GPT-6 Astra verified across Vals AI MedScribe/MedCode and Fireworks SII Healthcare ($10/$50
+  per 1M tokens).

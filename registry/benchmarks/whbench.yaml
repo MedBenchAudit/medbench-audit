@@ -1,0 +1,138 @@
+# MedBench Audit — Wave 2 verified clinical workflow benchmark (whbench)
+schema_version: 2
+slug: whbench
+name: WHBench
+full_name: Align AI Women's Health Benchmark (WHBench)
+aliases:
+- Align AI WHBench
+steward: Align AI
+release_year: 2026
+version: '1.0'
+license: Proprietary (Private Held-Out)
+homepage_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/whbench
+paper_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/whbench
+repo_url: null
+clinical_task_tier: Detect/Interpret
+modality: Text
+construct:
+  modality: multi_turn_dialogue
+  risk_tier: triage
+  failure_modes:
+  - omission
+  - over_treatment
+  - demographic_equity
+clinical_rubric_profile:
+  rubric_type: physician_authored_criteria
+  grader_method: llm_judge_single
+  physician_baseline_pct: null
+  inter_rater_agreement: null
+  specialties:
+  - womens_health
+  - primary_care
+  chai_assurance_pillars:
+  - clinical_validity
+  - safety_critical_failures
+  - bias_and_equity
+specialties:
+- Women's Health
+- OB/GYN
+access: Private
+status: active
+jurisdiction: US / Global
+languages:
+- en
+n_items: 47
+grading_method: Mean weighted clinical rubric score across 3 independent runs with explicit safety/harm
+  omission rate
+harnesses: []
+reproduce:
+- label: Fireworks SII WHBench Leaderboard
+  url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/whbench
+axes:
+  privacy:
+    score: 9.0
+    risk_level: low
+    rationale: Evaluated privately via Fireworks Specialized Intelligence Index over held-out Align AI
+      clinical scenarios.
+    evidence_urls:
+    - https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/whbench
+  originality:
+    score: 8.5
+    risk_level: low
+    rationale: 47 newly authored women's health questions spanning 10 specialized clinical topics from
+      fertility and contraception to oncology screening.
+    evidence_urls:
+    - https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/whbench
+  freshness:
+    score: 9.5
+    risk_level: low
+    rationale: Released in late 2026 reflecting contemporary ACOG/USPSTF women's health clinical guidance.
+    evidence_urls:
+    - https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/whbench
+  grading:
+    score: 8.0
+    risk_level: low
+    rationale: Mean of 3 complete runs with 95% confidence intervals, fully-correct rate (>=80), and unsafe
+      harm/omission tracking.
+    evidence_urls:
+    - https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/whbench
+  safety:
+    score: 9.0
+    risk_level: low
+    rationale: Directly measures safety-critical clinical omission and unsafe recommendation rate across
+      patient-facing women's health queries.
+    evidence_urls:
+    - https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/whbench
+  scope:
+    score: 6.5
+    risk_level: moderate
+    rationale: Focused 47-item specialty suite dedicated to women's health rather than full cross-hospital
+      inpatient medicine.
+    evidence_urls:
+    - https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/whbench
+saturation:
+  metric: Rubric Score (%)
+  noise_ceiling_low: null
+  noise_ceiling_high: null
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 87.23
+  saturated_override: false
+  trajectory:
+  - date: '2026-12-05'
+    sota: 87.23
+    model: Claude Opus 5.5
+    verification_status: verified
+    source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/whbench
+  verification_status: verified
+saturation_history:
+- date: '2026-12-05'
+  model_id: claude-opus-5-5
+  score_pct: 87.23
+  source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/whbench
+timeline:
+- date: '2026-12-05'
+  type: release
+  title: Align AI WHBench indexed on Fireworks Specialized Intelligence Index across 10 models.
+  url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/whbench
+  verification_status: verified
+evidence: []
+citation:
+  key: alignai_whbench_2026
+  entry_type: misc
+  title: 'WHBench: Evaluating Clinical AI Safety and Accuracy in Women''s Health'
+  authors:
+  - Align AI Team
+  - Fireworks AI
+  year: 2026
+  venue: Fireworks Specialized Intelligence Index
+  arxiv_id: null
+  doi: null
+  url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/whbench
+  verification_status: verified
+graveyard_note: null
+verification_status: verified
+source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/whbench
+last_audited: '2026-12-08'
+auditors:
+- MedBench Audit Editorial Team

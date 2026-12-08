@@ -170,6 +170,106 @@
       "title": "Citation",
       "type": "object"
     },
+    "ClinicalRubricProfile": {
+      "additionalProperties": false,
+      "description": "Clinical rubric design, inter-rater reliability & CHAI pillar governance profile.",
+      "properties": {
+        "rubric_type": {
+          "enum": [
+            "physician_authored_criteria",
+            "certified_coder_key",
+            "deterministic_ehr_state",
+            "board_exam_mcq",
+            "clinical_simulation",
+            "mixed"
+          ],
+          "title": "Rubric Type",
+          "type": "string"
+        },
+        "grader_method": {
+          "enum": [
+            "llm_judge_single",
+            "llm_judge_multi_panel",
+            "deterministic_programmatic",
+            "human_clinician_panel",
+            "hybrid"
+          ],
+          "title": "Grader Method",
+          "type": "string"
+        },
+        "physician_baseline_pct": {
+          "anyOf": [
+            {
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Physician Baseline Pct"
+        },
+        "inter_rater_agreement": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Inter Rater Agreement"
+        },
+        "specialties": {
+          "items": {
+            "enum": [
+              "general_medicine",
+              "primary_care",
+              "internal_medicine",
+              "pathology",
+              "dermatology",
+              "womens_health",
+              "radiology",
+              "psychiatry",
+              "medical_coding_rcm",
+              "hospital_admin",
+              "clinical_documentation",
+              "multi_specialty"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Specialties",
+          "type": "array"
+        },
+        "chai_assurance_pillars": {
+          "items": {
+            "enum": [
+              "clinical_validity",
+              "safety_critical_failures",
+              "bias_and_equity",
+              "usability_and_latency",
+              "post_deployment_drift"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Chai Assurance Pillars",
+          "type": "array"
+        }
+      },
+      "required": [
+        "rubric_type",
+        "grader_method",
+        "specialties",
+        "chai_assurance_pillars"
+      ],
+      "title": "ClinicalRubricProfile",
+      "type": "object"
+    },
     "ConstructTaxonomy": {
       "additionalProperties": false,
       "description": "Controlled clinical construct taxonomy for schema_version: 2 benchmarks.",
@@ -758,6 +858,17 @@
     },
     "construct": {
       "$ref": "#/$defs/ConstructTaxonomy"
+    },
+    "clinical_rubric_profile": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ClinicalRubricProfile"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "evidence": {
       "items": {

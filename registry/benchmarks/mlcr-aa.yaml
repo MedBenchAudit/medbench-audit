@@ -109,7 +109,8 @@ evidence:
   source_url: https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning
   observed_date: '2026-12-05'
   delta_pp: 14.4
-  summary: 'MLCR-AA v1.1 multi-judge calibration study reports inter-judge accuracy agreement of 62.3% (Opus-to-GPT) vs 47.9% (Gemini-to-GPT), a 14.4 pp cross-judge calibration spread.'
+  summary: MLCR-AA v1.1 multi-judge calibration study reports inter-judge accuracy agreement of 62.3%
+    (Opus-to-GPT) vs 47.9% (Gemini-to-GPT), a 14.4 pp cross-judge calibration spread.
 citation:
   key: mlcr_aa_2026
   entry_type: misc
@@ -129,3 +130,14 @@ source_url: https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-l
 last_audited: '2026-12-05'
 auditors:
 - MedBench Audit Editorial Team
+clinical_rubric_profile:
+  rubric_type: physician_authored_criteria
+  grader_method: llm_judge_multi_panel
+  physician_baseline_pct: null
+  inter_rater_agreement: 62.3% (Opus-to-GPT) / 47.9% (Gemini-to-GPT)
+  specialties:
+  - internal_medicine
+  - clinical_documentation
+  chai_assurance_pillars:
+  - clinical_validity
+  - post_deployment_drift

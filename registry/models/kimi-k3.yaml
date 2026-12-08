@@ -1,0 +1,25 @@
+# MedBench Audit — Verified schema v2 model record (Kimi K3)
+schema_version: 2
+id: kimi-k3
+name: Kimi K3
+developer: Moonshot AI
+open_weight: true
+license: Kimi K3 License
+parameter_count_b: 2779.9
+vram_gb: null
+vram_basis: null
+input_modalities:
+- text
+- image
+release_date: '2026-06-13'
+homepage_url: https://huggingface.co/moonshotai/Kimi-K3
+cohort: 2026-frontier
+input_cost_per_1m_usd: null
+output_cost_per_1m_usd: null
+hipaa_baa_posture: self_host_only
+deployment_tier: open_weights_enterprise_gpu
+license_spdx: null
+verification_status: verified
+source_url: https://huggingface.co/moonshotai/Kimi-K3
+notes: Moonshot AI Kimi K3 open-weight multimodal MoE (2.78T safetensors total) verified on Hugging Face,
+  Vals AI, and Fireworks SII.

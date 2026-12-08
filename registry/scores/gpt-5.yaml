@@ -19,6 +19,9 @@ records:
   verification_status: verified
   source_url: https://www.medrxiv.org/content/10.1101/2025.08.20.25333981v1.full-text
   notes: Full HealthBench score (67.2%) reported for GPT-5 thinking citing OpenAI GPT-5 release.
+  evaluator_org: null
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: healthbench-hard
   raw_score: 46.2
   length_adjusted_score: null
@@ -36,6 +39,9 @@ records:
   verification_status: verified
   source_url: https://cdn.openai.com/gpt-5-system-card.pdf
   notes: HealthBench Hard score (46.2%) for gpt-5-thinking in OpenAI GPT-5 System Card.
+  evaluator_org: OpenAI
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: medhelm
   raw_score: 70.3
   length_adjusted_score: null
@@ -53,6 +59,9 @@ records:
   verification_status: verified
   source_url: https://crfm.stanford.edu/helm/medhelm/latest/
   notes: Mean win rate (0.703) for GPT-5 (2025-08-07) on Stanford CRFM MedHELM latest leaderboard.
+  evaluator_org: Stanford HAI
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: shanghai-medbench-v4
   raw_score: 54.9
   length_adjusted_score: null
@@ -70,3 +79,46 @@ records:
   verification_status: verified
   source_url: https://arxiv.org/abs/2511.14439
   notes: Top multimodal overall score (54.9/100) for GPT-5 reported in MedBench v4 paper abstract (arXiv:2511.14439).
+  evaluator_org: Academic Paper
+  latency_sec_median: null
+  cost_per_task_usd: null
+- benchmark_slug: medscribe
+  raw_score: 83.65
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: 79.86
+  ci_high: 87.44
+  stderr: 1.936
+  evaluator_org: Vals AI
+  latency_sec_median: 194.4
+  cost_per_task_usd: 0.1015
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medscribe
+  notes: Vals AI Medscribe leaderboard (83.65%, stderr=1.936).
+- benchmark_slug: medcode
+  raw_score: 49.63
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: 45.52
+  ci_high: 53.74
+  stderr: 2.098
+  evaluator_org: Vals AI
+  latency_sec_median: 54.9
+  cost_per_task_usd: 0.0459
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medcode
+  notes: Vals AI Medcode leaderboard (49.63%, stderr=2.098).

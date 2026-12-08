@@ -15,3 +15,8 @@ verification_status: verified
 source_url: https://research.google/blog/medgemma-our-most-capable-open-models-for-health-ai-development/
 notes: Verified against official model release announcement / model card.
 cohort: 2025-baseline
+input_cost_per_1m_usd: null
+output_cost_per_1m_usd: null
+hipaa_baa_posture: self_host_only
+deployment_tier: open_weights_single_gpu
+license_spdx: HAI-DEF-Terms

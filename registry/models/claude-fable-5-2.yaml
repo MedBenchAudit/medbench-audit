@@ -18,3 +18,8 @@ verification_status: verified
 source_url: https://www.anthropic.com/claude-fable-and-mythos-5-2
 notes: Anthropic flagship frontier model verified via official Claude Fable 5.2 & Mythos 5.2 release page
   and MLCR-AA / HealthBench Professional evaluations.
+input_cost_per_1m_usd: null
+output_cost_per_1m_usd: null
+hipaa_baa_posture: enterprise_api
+deployment_tier: api_only
+license_spdx: Proprietary

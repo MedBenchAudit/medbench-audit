@@ -17,3 +17,8 @@ verification_status: verified
 source_url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash
 notes: DeepSeek V4.1 Flash MIT-licensed MoE release verified via Hugging Face model repository and API
   metadata (license:mit, created 2026-09-10).
+input_cost_per_1m_usd: 0.3
+output_cost_per_1m_usd: 1.2
+hipaa_baa_posture: self_host_only
+deployment_tier: open_weights_enterprise_gpu
+license_spdx: MIT

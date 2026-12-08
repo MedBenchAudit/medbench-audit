@@ -19,3 +19,8 @@ source_url: https://huggingface.co/moonshotai/Kimi-K3.1-Pro
 notes: Moonshot AI Kimi K3.1 Pro open-weight multimodal MoE (2.8T total / 104B active parameters; ~1.56
   TB checkpoint, exceeds <=80GB single-node tier) verified via Hugging Face repository metadata (created
   2026-11-02).
+input_cost_per_1m_usd: null
+output_cost_per_1m_usd: null
+hipaa_baa_posture: self_host_only
+deployment_tier: open_weights_enterprise_gpu
+license_spdx: null

@@ -138,3 +138,13 @@ source_url: https://arxiv.org/abs/2511.14439
 last_audited: '2026-12-05'
 auditors:
 - MedBench Audit Editorial Team
+clinical_rubric_profile:
+  rubric_type: mixed
+  grader_method: hybrid
+  physician_baseline_pct: null
+  inter_rater_agreement: null
+  specialties:
+  - multi_specialty
+  chai_assurance_pillars:
+  - clinical_validity
+  - safety_critical_failures

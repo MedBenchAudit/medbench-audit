@@ -19,6 +19,9 @@ records:
   verification_status: verified
   source_url: https://arxiv.org/abs/2505.23802
   notes: Win rate (30%) for Llama 3.3 70B Instruct reported in Stanford MedHELM v1 paper (arXiv:2505.23802).
+  evaluator_org: Stanford HAI
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: medmcqa
   raw_score: 71.3
   length_adjusted_score: null
@@ -36,6 +39,9 @@ records:
   verification_status: verified
   source_url: https://arxiv.org/html/2503.07459v3
   notes: Full-set MedMCQA mean accuracy 71.3% (± 1.3 std over 3 runs) in MedAgentsBench Table 3.
+  evaluator_org: Academic Paper
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: medqa-usmle
   raw_score: 76.8
   length_adjusted_score: null
@@ -53,6 +59,9 @@ records:
   verification_status: verified
   source_url: https://arxiv.org/html/2503.07459v3
   notes: Full-set MedQA mean accuracy 76.8% (± 2.1 std over 3 runs) in MedAgentsBench Table 3.
+  evaluator_org: Academic Paper
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: pubmedqa
   raw_score: 78.1
   length_adjusted_score: null
@@ -70,3 +79,6 @@ records:
   verification_status: verified
   source_url: https://arxiv.org/html/2503.07459v3
   notes: Full-set PubMedQA mean accuracy 78.1% (± 0.5 std over 3 runs) in MedAgentsBench Table 3.
+  evaluator_org: Academic Paper
+  latency_sec_median: null
+  cost_per_task_usd: null

@@ -20,6 +20,9 @@ records:
   source_url: https://arxiv.org/html/2507.05201v3
   notes: AgentClinic-MedQA accuracy (65.8%; MIMIC OOD 50.6%) reported in MedGemma Technical Report Table
     11.
+  evaluator_org: Google
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: healthbench
   raw_score: 60.0
   length_adjusted_score: null
@@ -37,6 +40,9 @@ records:
   verification_status: verified
   source_url: https://arxiv.org/abs/2505.08775
   notes: Full HealthBench score (60%) for OpenAI o3 in original HealthBench paper (arXiv:2505.08775).
+  evaluator_org: OpenAI
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: healthbench-hard
   raw_score: 31.6
   length_adjusted_score: null
@@ -54,6 +60,9 @@ records:
   verification_status: verified
   source_url: https://cdn.openai.com/gpt-5-system-card.pdf
   notes: HealthBench Hard score (31.6%) for OpenAI o3 in OpenAI GPT-5 System Card (rounded to 32% in arXiv:2505.08775).
+  evaluator_org: OpenAI
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: medmcqa
   raw_score: 83.3
   length_adjusted_score: null
@@ -71,6 +80,9 @@ records:
   verification_status: verified
   source_url: https://arxiv.org/html/2507.05201v3
   notes: MedMCQA accuracy (83.3%) for full o3 reported in MedGemma Technical Report Table 3.
+  evaluator_org: Google
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: medqa-usmle
   raw_score: 93.3
   length_adjusted_score: null
@@ -88,6 +100,9 @@ records:
   verification_status: verified
   source_url: https://arxiv.org/html/2507.05201v3
   notes: MedQA accuracy (93.3%) for full o3 reported in MedGemma Technical Report Table 3.
+  evaluator_org: Google
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: mmlu-professional-medicine
   raw_score: 96.0
   length_adjusted_score: null
@@ -106,6 +121,9 @@ records:
   source_url: https://arxiv.org/html/2507.05201v3
   notes: MMLU Professional Medicine accuracy (96.0%) for full o3 reported in MedGemma Technical Report
     Table 3.
+  evaluator_org: Google
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: pubmedqa
   raw_score: 80.0
   length_adjusted_score: null
@@ -123,3 +141,46 @@ records:
   verification_status: verified
   source_url: https://arxiv.org/html/2507.05201v3
   notes: PubMedQA accuracy (80.0%) for full o3 reported in MedGemma Technical Report Table 3.
+  evaluator_org: Google
+  latency_sec_median: null
+  cost_per_task_usd: null
+- benchmark_slug: medscribe
+  raw_score: 76.65
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: 72.98
+  ci_high: 80.32
+  stderr: 1.871
+  evaluator_org: Vals AI
+  latency_sec_median: 45.0
+  cost_per_task_usd: 0.0403
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medscribe
+  notes: Vals AI Medscribe leaderboard (76.65%, stderr=1.871).
+- benchmark_slug: medcode
+  raw_score: 47.29
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: 43.05
+  ci_high: 51.53
+  stderr: 2.161
+  evaluator_org: Vals AI
+  latency_sec_median: 17.6
+  cost_per_task_usd: 0.0298
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medcode
+  notes: Vals AI Medcode leaderboard (47.29%, stderr=2.161).

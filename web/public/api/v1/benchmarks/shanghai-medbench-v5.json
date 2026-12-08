@@ -148,6 +148,20 @@
       "over_treatment"
     ]
   },
+  "clinical_rubric_profile": {
+    "rubric_type": "mixed",
+    "grader_method": "hybrid",
+    "physician_baseline_pct": null,
+    "inter_rater_agreement": null,
+    "specialties": [
+      "multi_specialty",
+      "radiology"
+    ],
+    "chai_assurance_pillars": [
+      "clinical_validity",
+      "safety_critical_failures"
+    ]
+  },
   "evidence": [],
   "saturation_history": [
     {

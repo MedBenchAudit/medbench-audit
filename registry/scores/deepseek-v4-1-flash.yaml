@@ -20,6 +20,9 @@ records:
   source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
   notes: MLCR-AA Pass Rate (26.7%; Accuracy 67.8%, Completeness 35.6%) for DeepSeek V4.1 Flash 1017 (Max)
     from Artificial Analysis live evaluation payload.
+  evaluator_org: Artificial Analysis
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: healthbench-professional
   raw_score: 51.73
   length_adjusted_score: 51.73
@@ -38,6 +41,9 @@ records:
   source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthbench-professional
   notes: Fireworks SII HealthBench Professional score (51.73%, run min-max 51.52–51.96%) for DeepSeek
     V4.1 Flash (1017) across 3 complete 4,200-response runs.
+  evaluator_org: Fireworks SII
+  latency_sec_median: null
+  cost_per_task_usd: 0.0094
 - benchmark_slug: healthadminbench
   raw_score: 33.58
   length_adjusted_score: null
@@ -56,6 +62,9 @@ records:
   source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthadminbench
   notes: Kinetic Systems / Fireworks SII HealthAdminBench strict task success rate (33.58%, 95% CI 26.67–40.49%)
     for DeepSeek V4.1 Flash (1017) across 135 tasks × 3 runs.
+  evaluator_org: Fireworks SII
+  latency_sec_median: 260.19
+  cost_per_task_usd: 0.0981
 - benchmark_slug: apex-1-gp
   raw_score: 56.18
   length_adjusted_score: null
@@ -74,6 +83,9 @@ records:
   source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner
   notes: Mercor APEX-1 General Practitioner mean rubric score (56.18%, 95% CI 51.71–60.65%) for DeepSeek
     V4.1 Flash across 100 tasks × 4 runs (batch_a40c124259db4d18b70731fadc7ab97d).
+  evaluator_org: Fireworks SII
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: bedside-bench
   raw_score: 85.65
   length_adjusted_score: null
@@ -92,3 +104,106 @@ records:
   source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench
   notes: Doximity Bedside Bench macro mean score (85.65%; 2 complete error-free 500-case runs, 84.5 and
     86.8) for DeepSeek V4.1 Flash (1017) on Fireworks SII.
+  evaluator_org: Fireworks SII
+  latency_sec_median: 36.6
+  cost_per_task_usd: 0.0066
+- benchmark_slug: medscribe
+  raw_score: 85.5
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: 81.74
+  ci_high: 89.26
+  stderr: 1.918
+  evaluator_org: Vals AI
+  latency_sec_median: 50.6
+  cost_per_task_usd: 0.0154
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medscribe
+  notes: Vals AI Medscribe leaderboard (85.5%, stderr=1.918).
+- benchmark_slug: medcode
+  raw_score: 41.17
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: 37.17
+  ci_high: 45.17
+  stderr: 2.042
+  evaluator_org: Vals AI
+  latency_sec_median: 31.6
+  cost_per_task_usd: 0.0124
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medcode
+  notes: Vals AI Medcode leaderboard (41.17%, stderr=2.042).
+- benchmark_slug: whbench
+  raw_score: 79.54
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Rubric Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-05'
+  n_runs: 3
+  ci_low: 76.92
+  ci_high: 82.03
+  stderr: null
+  evaluator_org: Fireworks SII
+  latency_sec_median: 46.7
+  cost_per_task_usd: 0.004
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/whbench
+  notes: Align AI WHBench via Fireworks SII (score 79.54%, harm rate 15.6%, 3 runs).
+- benchmark_slug: rcm-bench-1
+  raw_score: 88.99
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Task Pass Rate (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-10-15'
+  n_runs: 3
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Fireworks SII
+  latency_sec_median: null
+  cost_per_task_usd: 0.0112
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
+  notes: Commure RCM-Bench-1 via Fireworks SII (88.99% pass rate across 97 tasks × 3 runs).
+- benchmark_slug: realm-pathology
+  raw_score: 72.76
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Mean Reward (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-11-25'
+  n_runs: 3
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: micro1 / Fireworks SII
+  latency_sec_median: null
+  cost_per_task_usd: 0.048
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.micro1.ai/benchmark/realm-pathology
+  notes: micro1 REALM-Pathology mean reward (72.76% across 50 pathology tasks × 3 rollouts).

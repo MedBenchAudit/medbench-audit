@@ -1,0 +1,137 @@
+# MedBench Audit — Wave 2 verified clinical workflow benchmark (medscribe)
+schema_version: 2
+slug: medscribe
+name: MedScribe
+full_name: Vals AI MedScribe Clinical Documentation Benchmark
+aliases:
+- Vals MedScribe
+steward: Vals AI & Protege
+release_year: 2026
+version: '1.0'
+license: Proprietary (Private Held-Out)
+homepage_url: https://www.vals.ai/benchmarks/medscribe
+paper_url: https://www.vals.ai/benchmarks/medscribe
+repo_url: null
+clinical_task_tier: Document/Communicate
+modality: Text
+construct:
+  modality: clinical_documentation
+  risk_tier: documentation
+  failure_modes:
+  - omission
+  - hallucination
+clinical_rubric_profile:
+  rubric_type: physician_authored_criteria
+  grader_method: llm_judge_single
+  physician_baseline_pct: null
+  inter_rater_agreement: null
+  specialties:
+  - clinical_documentation
+  - primary_care
+  chai_assurance_pillars:
+  - clinical_validity
+  - usability_and_latency
+specialties:
+- Clinical Documentation
+- Primary Care
+access: Private
+status: active
+jurisdiction: US / Global
+languages:
+- en
+n_items: 80
+grading_method: Automated rubric grading across 100 clinician-developed SOAP-note compliance criteria
+harnesses: []
+reproduce:
+- label: Vals AI MedScribe Leaderboard
+  url: https://www.vals.ai/benchmarks/medscribe
+axes:
+  privacy:
+    score: 9.0
+    risk_level: low
+    rationale: Evaluated privately by Vals AI over de-identified Protege clinical encounter transcripts
+      withheld from public training corpora.
+    evidence_urls:
+    - https://www.vals.ai/benchmarks/medscribe
+  originality:
+    score: 8.5
+    risk_level: low
+    rationale: Uses 80 de-identified real clinical encounter transcripts paired with 100 physician-developed
+      SOAP evaluation rubrics.
+    evidence_urls:
+    - https://www.vals.ai/benchmarks/medscribe
+  freshness:
+    score: 9.5
+    risk_level: low
+    rationale: Published and actively updated through December 2026 with contemporary clinical documentation
+      standards.
+    evidence_urls:
+    - https://www.vals.ai/benchmarks/medscribe
+  grading:
+    score: 7.5
+    risk_level: moderate
+    rationale: Clinician-authored rubric criteria with transparent stderr and cost/latency telemetry,
+      though Vals AI notes accuracy correlates with response length.
+    evidence_urls:
+    - https://www.vals.ai/benchmarks/medscribe
+  safety:
+    score: 7.5
+    risk_level: moderate
+    rationale: Explicitly audits actionable Plan (P) items including prescriptions, orders, referrals,
+      and patient follow-ups.
+    evidence_urls:
+    - https://www.vals.ai/benchmarks/medscribe
+  scope:
+    score: 8.0
+    risk_level: low
+    rationale: Covers 49–80 multi-turn encounter documentation tasks across 112 evaluated frontier and
+      open-weight models.
+    evidence_urls:
+    - https://www.vals.ai/benchmarks/medscribe
+saturation:
+  metric: Accuracy (%)
+  noise_ceiling_low: null
+  noise_ceiling_high: null
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 91.43
+  saturated_override: false
+  trajectory:
+  - date: '2026-12-03'
+    sota: 91.43
+    model: Claude Opus 5.5
+    verification_status: verified
+    source_url: https://www.vals.ai/benchmarks/medscribe
+  verification_status: verified
+saturation_history:
+- date: '2026-12-03'
+  model_id: claude-opus-5-5
+  score_pct: 91.43
+  source_url: https://www.vals.ai/benchmarks/medscribe
+timeline:
+- date: '2026-12-03'
+  type: release
+  title: Vals AI MedScribe live leaderboard updated with 112 frontier and open-weight models.
+  url: https://www.vals.ai/benchmarks/medscribe
+  verification_status: verified
+evidence: []
+citation:
+  key: vals_medscribe_2026
+  entry_type: misc
+  title: 'MedScribe: Clinical SOAP Note Documentation Benchmark'
+  authors:
+  - Vals AI
+  - Protege
+  - Pranav Rajpurkar
+  year: 2026
+  venue: Vals AI Healthcare Benchmarks
+  arxiv_id: null
+  doi: null
+  url: https://www.vals.ai/benchmarks/medscribe
+  verification_status: verified
+graveyard_note: null
+verification_status: verified
+source_url: https://www.vals.ai/benchmarks/medscribe
+last_audited: '2026-12-08'
+auditors:
+- MedBench Audit Editorial Team

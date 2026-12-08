@@ -1,0 +1,24 @@
+# MedBench Audit — Verified schema v2 model record (Gemini 4 Argon)
+schema_version: 2
+id: gemini-4-argon
+name: Gemini 4 Argon
+developer: Google
+open_weight: false
+license: Proprietary API
+parameter_count_b: null
+vram_gb: null
+vram_basis: null
+input_modalities:
+- text
+- image
+release_date: 2026-10
+homepage_url: https://www.vals.ai/models/google_gemini-4-argon
+cohort: 2026-frontier
+input_cost_per_1m_usd: 4.0
+output_cost_per_1m_usd: 20.0
+hipaa_baa_posture: enterprise_api
+deployment_tier: api_only
+license_spdx: Proprietary
+verification_status: verified
+source_url: https://www.vals.ai/models/google_gemini-4-argon
+notes: Google Gemini 4 Argon verified across Vals AI and Fireworks SII Healthcare ($4/$20 per 1M tokens).

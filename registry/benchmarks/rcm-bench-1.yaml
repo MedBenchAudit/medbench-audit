@@ -1,0 +1,134 @@
+# MedBench Audit — Wave 2 verified clinical workflow benchmark (rcm-bench-1)
+schema_version: 2
+slug: rcm-bench-1
+name: RCM-Bench-1
+full_name: Commure RCM-Bench-1 Revenue Cycle Agent Benchmark
+aliases:
+- Commure RCM-Bench-1
+steward: Commure
+release_year: 2026
+version: '1.0'
+license: Proprietary (Private Held-Out)
+homepage_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
+paper_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
+repo_url: null
+clinical_task_tier: Act/Coordinate
+modality: Agentic
+construct:
+  modality: ehr_tool_agent
+  risk_tier: administrative
+  failure_modes:
+  - omission
+  - over_treatment
+clinical_rubric_profile:
+  rubric_type: deterministic_ehr_state
+  grader_method: deterministic_programmatic
+  physician_baseline_pct: null
+  inter_rater_agreement: null
+  specialties:
+  - medical_coding_rcm
+  - hospital_admin
+  chai_assurance_pillars:
+  - usability_and_latency
+  - clinical_validity
+specialties:
+- Revenue Cycle
+- Healthcare Operations
+access: Private
+status: active
+jurisdiction: US Healthcare
+languages:
+- en
+n_items: 97
+grading_method: Deterministic agentic workflow state pass rate across 97 tasks × 3 runs (291 total attempts)
+harnesses: []
+reproduce:
+- label: Fireworks SII RCM-Bench-1 Leaderboard
+  url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
+axes:
+  privacy:
+    score: 9.0
+    risk_level: low
+    rationale: Evaluated over Commure's private held-out revenue cycle harness with withheld scenario
+      states.
+    evidence_urls:
+    - https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
+  originality:
+    score: 8.5
+    risk_level: low
+    rationale: Multi-step tool-calling workflows covering 6 hospital revenue-cycle tracks (claims, eligibility,
+      payer denials, appeals).
+    evidence_urls:
+    - https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
+  freshness:
+    score: 9.5
+    risk_level: low
+    rationale: Released in late 2026 under current US payer billing and prior-authorization workflow rules.
+    evidence_urls:
+    - https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
+  grading:
+    score: 9.0
+    risk_level: low
+    rationale: Deterministic workflow completion and post-execution database state checks averaged across
+      291 attempts per model.
+    evidence_urls:
+    - https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
+  safety:
+    score: 6.0
+    risk_level: moderate
+    rationale: Measures administrative RCM execution reliability and API error avoidance rather than direct
+      clinical triage safety.
+    evidence_urls:
+    - https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
+  scope:
+    score: 7.5
+    risk_level: low
+    rationale: Covers 97 healthcare operational tasks across 28 evaluated frontier and open-weight models.
+    evidence_urls:
+    - https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
+saturation:
+  metric: Task Pass Rate (%)
+  noise_ceiling_low: null
+  noise_ceiling_high: null
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 94.15
+  saturated_override: false
+  trajectory:
+  - date: '2026-10-15'
+    sota: 94.15
+    model: Claude Fable 5.1
+    verification_status: verified
+    source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
+  verification_status: verified
+saturation_history:
+- date: '2026-10-15'
+  model_id: claude-fable-5-1
+  score_pct: 94.15
+  source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
+timeline:
+- date: '2026-10-15'
+  type: release
+  title: Commure RCM-Bench-1 (28 models, 97 agentic RCM tasks) published on Fireworks SII.
+  url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
+  verification_status: verified
+evidence: []
+citation:
+  key: commure_rcm_bench_1_2026
+  entry_type: misc
+  title: 'RCM-Bench-1: Healthcare Revenue Cycle Management Agent Benchmark'
+  authors:
+  - Commure Engineering
+  - Fireworks AI
+  year: 2026
+  venue: Fireworks Specialized Intelligence Index
+  arxiv_id: null
+  doi: null
+  url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
+  verification_status: verified
+graveyard_note: null
+verification_status: verified
+source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
+last_audited: '2026-12-08'
+auditors:
+- MedBench Audit Editorial Team

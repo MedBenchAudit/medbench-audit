@@ -1,0 +1,44 @@
+# MedBench Audit — Verified evaluation score records for glm-5-3-flash
+schema_version: 2
+model_id: glm-5-3-flash
+records:
+- benchmark_slug: medscribe
+  raw_score: 88.94
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: 85.2
+  ci_high: 92.68
+  stderr: 1.907
+  evaluator_org: Vals AI
+  latency_sec_median: 84.2
+  cost_per_task_usd: 0.0022
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medscribe
+  notes: Vals AI Medscribe leaderboard (88.94%, stderr=1.907).
+- benchmark_slug: healthadminbench
+  raw_score: 41.98
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Task Success Rate (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-11-07'
+  n_runs: 3
+  ci_low: 34.81
+  ci_high: 49.38
+  stderr: null
+  evaluator_org: Kinetic Systems / Fireworks SII
+  latency_sec_median: 389.84
+  cost_per_task_usd: 0.122
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthadminbench
+  notes: HealthAdminBench strict task success rate (41.98%, 135 tasks × 3 runs).

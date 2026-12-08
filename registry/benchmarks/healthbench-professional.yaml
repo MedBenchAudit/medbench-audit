@@ -138,3 +138,15 @@ source_url: https://arxiv.org/abs/2604.27470
 last_audited: '2026-12-07'
 auditors:
 - MedBench Audit Editorial Team
+clinical_rubric_profile:
+  rubric_type: physician_authored_criteria
+  grader_method: llm_judge_single
+  physician_baseline_pct: 43.7
+  inter_rater_agreement: null
+  specialties:
+  - multi_specialty
+  - clinical_documentation
+  chai_assurance_pillars:
+  - clinical_validity
+  - safety_critical_failures
+  - bias_and_equity

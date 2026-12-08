@@ -1,0 +1,25 @@
+# MedBench Audit — Verified schema v2 model record (Muse Wonder 1.0)
+schema_version: 2
+id: muse-wonder-1-0
+name: Muse Wonder 1.0
+developer: Meta
+open_weight: false
+license: Proprietary API
+parameter_count_b: null
+vram_gb: null
+vram_basis: null
+input_modalities:
+- text
+- image
+release_date: 2026-10
+homepage_url: https://fireworks.ai/specialized-intelligence-index/healthcare
+cohort: 2026-frontier
+input_cost_per_1m_usd: 4.0
+output_cost_per_1m_usd: 20.0
+hipaa_baa_posture: unknown
+deployment_tier: api_only
+license_spdx: Proprietary
+verification_status: verified
+source_url: https://fireworks.ai/specialized-intelligence-index/healthcare
+notes: Meta Muse Wonder 1.0 proprietary frontier reasoning model ($4/$20 per 1M tokens) verified on Fireworks
+  SII Healthcare.

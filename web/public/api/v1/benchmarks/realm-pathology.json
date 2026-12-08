@@ -169,6 +169,19 @@
       "omission"
     ]
   },
+  "clinical_rubric_profile": {
+    "rubric_type": "physician_authored_criteria",
+    "grader_method": "llm_judge_single",
+    "physician_baseline_pct": null,
+    "inter_rater_agreement": null,
+    "specialties": [
+      "pathology"
+    ],
+    "chai_assurance_pillars": [
+      "clinical_validity",
+      "safety_critical_failures"
+    ]
+  },
   "evidence": [],
   "saturation_history": [
     {
@@ -197,9 +210,9 @@
     "saturated_date": null,
     "max_harness_discrepancy_pp": null,
     "warning_chips": [],
-    "rank": 6,
+    "rank": 10,
     "default_pool": "clean",
-    "n_scored": 6
+    "n_scored": 16
   },
   "bibtex": "@misc{realm_pathology_2026,\n  title = {RealmPathology: Evaluating Frontier AI Models on Anatomic Pathology Report Synthesis},\n  author = {micro1 Research Team},\n  year = {2026},\n  url = {https://www.micro1.ai/benchmark/realm-pathology},\n}"
 }

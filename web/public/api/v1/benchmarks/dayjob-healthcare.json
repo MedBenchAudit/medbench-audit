@@ -146,6 +146,21 @@
       "hallucination"
     ]
   },
+  "clinical_rubric_profile": {
+    "rubric_type": "mixed",
+    "grader_method": "hybrid",
+    "physician_baseline_pct": null,
+    "inter_rater_agreement": null,
+    "specialties": [
+      "multi_specialty",
+      "hospital_admin"
+    ],
+    "chai_assurance_pillars": [
+      "clinical_validity",
+      "safety_critical_failures",
+      "usability_and_latency"
+    ]
+  },
   "evidence": [],
   "saturation_history": [
     {
@@ -168,7 +183,7 @@
     "saturated_date": null,
     "max_harness_discrepancy_pp": null,
     "warning_chips": [],
-    "rank": 5,
+    "rank": 9,
     "default_pool": "clean",
     "n_scored": 2
   },

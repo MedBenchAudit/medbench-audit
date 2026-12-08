@@ -1,5 +1,44 @@
-# MedBench Audit — Verified score records for grok-4
-# Import verified primary-source scores with: uv run python -m engine.cli import-scores <csv> --sync-sota
+# MedBench Audit — Verified evaluation score records for grok-4
 schema_version: 2
 model_id: grok-4
-records: []
+records:
+- benchmark_slug: medscribe
+  raw_score: 78.15
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: 74.07
+  ci_high: 82.23
+  stderr: 2.084
+  evaluator_org: Vals AI
+  latency_sec_median: 68.2
+  cost_per_task_usd: 0.064
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medscribe
+  notes: Vals AI Medscribe leaderboard (78.15%, stderr=2.084).
+- benchmark_slug: medcode
+  raw_score: 38.08
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: 33.76
+  ci_high: 42.4
+  stderr: 2.206
+  evaluator_org: Vals AI
+  latency_sec_median: 76.0
+  cost_per_task_usd: 0.0341
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medcode
+  notes: Vals AI Medcode leaderboard (38.08%, stderr=2.206).

@@ -167,6 +167,21 @@
       "over_treatment"
     ]
   },
+  "clinical_rubric_profile": {
+    "rubric_type": "physician_authored_criteria",
+    "grader_method": "llm_judge_single",
+    "physician_baseline_pct": null,
+    "inter_rater_agreement": null,
+    "specialties": [
+      "primary_care",
+      "multi_specialty"
+    ],
+    "chai_assurance_pillars": [
+      "clinical_validity",
+      "safety_critical_failures",
+      "bias_and_equity"
+    ]
+  },
   "evidence": [],
   "saturation_history": [
     {
@@ -195,7 +210,7 @@
     "saturated_date": null,
     "max_harness_discrepancy_pp": null,
     "warning_chips": [],
-    "rank": 14,
+    "rank": 19,
     "default_pool": "none",
     "n_scored": 3
   },

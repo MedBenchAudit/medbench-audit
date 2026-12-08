@@ -1,0 +1,64 @@
+# MedBench Audit — Verified evaluation score records for muse-wonder-1-0
+schema_version: 2
+model_id: muse-wonder-1-0
+records:
+- benchmark_slug: whbench
+  raw_score: 85.27
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Rubric Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-05'
+  n_runs: 3
+  ci_low: 83.19
+  ci_high: 87.27
+  stderr: null
+  evaluator_org: Fireworks SII
+  latency_sec_median: 65.9
+  cost_per_task_usd: 0.0938
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/whbench
+  notes: Align AI WHBench via Fireworks SII (score 85.27%, harm rate 1.4%, 3 runs).
+- benchmark_slug: realm-pathology
+  raw_score: 76.36
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Mean Reward (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-11-25'
+  n_runs: 3
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: micro1 / Fireworks SII
+  latency_sec_median: null
+  cost_per_task_usd: 0.191
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.micro1.ai/benchmark/realm-pathology
+  notes: micro1 REALM-Pathology mean reward (76.36% across 50 pathology tasks × 3 rollouts).
+- benchmark_slug: healthadminbench
+  raw_score: 36.3
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Task Success Rate (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-11-07'
+  n_runs: 3
+  ci_low: 29.88
+  ci_high: 42.96
+  stderr: null
+  evaluator_org: Kinetic Systems / Fireworks SII
+  latency_sec_median: 451.47
+  cost_per_task_usd: 3.3475
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthadminbench
+  notes: HealthAdminBench strict task success rate (36.30%, 135 tasks × 3 runs).

@@ -127,6 +127,44 @@
           "default": null,
           "title": "Stderr"
         },
+        "evaluator_org": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evaluator Org"
+        },
+        "latency_sec_median": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Latency Sec Median"
+        },
+        "cost_per_task_usd": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cost Per Task Usd"
+        },
         "provenance_sha256": {
           "anyOf": [
             {

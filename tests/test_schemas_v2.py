@@ -15,6 +15,7 @@ from engine.exports import build_compiled
 from engine.schemas import RegistryError, find_v2_schema_gaps, load_registry
 from engine.schemas_v2 import (
     BenchmarkV2,
+    ClinicalRubricProfile,
     ConstructTaxonomy,
     DisputeRecord,
     EvidenceRecord,
@@ -386,3 +387,77 @@ def test_v1_to_v2_migration_idempotent_and_preserves_cti(tmp_path: Path) -> None
     assert [(r["model_id"], r["adjusted_rank"], r["adjusted_index"]) for r in post_cti] == [
         (r["model_id"], r["adjusted_rank"], r["adjusted_index"]) for r in pre_cti
     ]
+
+
+def test_v2_enterprise_rubric_economics_and_provenance_validation() -> None:
+    rubric = ClinicalRubricProfile.model_validate(
+        {
+            "rubric_type": "physician_authored_criteria",
+            "grader_method": "llm_judge_multi_panel",
+            "physician_baseline_pct": 43.7,
+            "inter_rater_agreement": "Cohen's kappa = 0.81",
+            "specialties": ["primary_care", "womens_health"],
+            "chai_assurance_pillars": ["clinical_validity", "safety_critical_failures"],
+        }
+    )
+    assert rubric.physician_baseline_pct == 43.7
+
+    bench_with_rubric = BenchmarkV2.model_validate(
+        _v2_benchmark_dict(clinical_rubric_profile=rubric.model_dump(mode="json"))
+    )
+    assert bench_with_rubric.clinical_rubric_profile is not None
+    assert bench_with_rubric.clinical_rubric_profile.rubric_type == "physician_authored_criteria"
+
+    with pytest.raises(ValidationError):
+        ClinicalRubricProfile.model_validate(
+            {
+                "rubric_type": "invalid_rubric",
+                "grader_method": "llm_judge_single",
+                "specialties": ["general_medicine"],
+                "chai_assurance_pillars": ["clinical_validity"],
+            }
+        )
+    with pytest.raises(ValidationError):
+        ClinicalRubricProfile.model_validate(
+            {
+                "rubric_type": "board_exam_mcq",
+                "grader_method": "deterministic_programmatic",
+                "physician_baseline_pct": 105.0,
+                "specialties": ["general_medicine"],
+                "chai_assurance_pillars": ["clinical_validity"],
+            }
+        )
+
+    m_ent = ModelV2.model_validate(
+        _v2_model_dict(
+            input_cost_per_1m_usd=2.0,
+            output_cost_per_1m_usd=10.0,
+            hipaa_baa_posture="enterprise_api",
+            deployment_tier="open_weights_single_gpu",
+            license_spdx="Apache-2.0",
+        )
+    )
+    assert m_ent.input_cost_per_1m_usd == 2.0
+    assert m_ent.hipaa_baa_posture == "enterprise_api"
+    assert m_ent.license_spdx == "Apache-2.0"
+
+    with pytest.raises(ValidationError):
+        ModelV2.model_validate(_v2_model_dict(input_cost_per_1m_usd=-0.5))
+    with pytest.raises(ValidationError):
+        ModelV2.model_validate(_v2_model_dict(hipaa_baa_posture="baa_guaranteed"))
+
+    rec_ent = ScoreRecordV2.model_validate(
+        _v2_score_record(
+            evaluator_org="Fireworks SII",
+            latency_sec_median=14.2,
+            cost_per_task_usd=0.042,
+        )
+    )
+    assert rec_ent.evaluator_org == "Fireworks SII"
+    assert rec_ent.latency_sec_median == 14.2
+    assert rec_ent.cost_per_task_usd == 0.042
+
+    with pytest.raises(ValidationError):
+        ScoreRecordV2.model_validate(_v2_score_record(latency_sec_median=-1.0))
+    with pytest.raises(ValidationError):
+        ScoreRecordV2.model_validate(_v2_score_record(cost_per_task_usd=-0.01))

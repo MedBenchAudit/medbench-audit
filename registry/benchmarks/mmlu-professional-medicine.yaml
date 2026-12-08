@@ -164,3 +164,12 @@ source_url: https://github.com/hendrycks/test
 last_audited: '2026-12-05'
 auditors:
 - MedBench Audit Editorial Team
+clinical_rubric_profile:
+  rubric_type: board_exam_mcq
+  grader_method: deterministic_programmatic
+  physician_baseline_pct: null
+  inter_rater_agreement: null
+  specialties:
+  - general_medicine
+  chai_assurance_pillars:
+  - clinical_validity

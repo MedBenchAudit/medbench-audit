@@ -1,5 +1,44 @@
-# MedBench Audit — Verified score records for claude-opus-4-1
-# Import verified primary-source scores with: uv run python -m engine.cli import-scores <csv> --sync-sota
+# MedBench Audit — Verified evaluation score records for claude-opus-4-1
 schema_version: 2
 model_id: claude-opus-4-1
-records: []
+records:
+- benchmark_slug: medscribe
+  raw_score: 71.75
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: 67.79
+  ci_high: 75.71
+  stderr: 2.021
+  evaluator_org: Vals AI
+  latency_sec_median: 37.8
+  cost_per_task_usd: 0.1872
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medscribe
+  notes: Vals AI Medscribe leaderboard (71.75%, stderr=2.021).
+- benchmark_slug: medcode
+  raw_score: 41.37
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: 37.53
+  ci_high: 45.21
+  stderr: 1.958
+  evaluator_org: Vals AI
+  latency_sec_median: 12.5
+  cost_per_task_usd: 0.2063
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medcode
+  notes: Vals AI Medcode leaderboard (41.37%, stderr=1.958).

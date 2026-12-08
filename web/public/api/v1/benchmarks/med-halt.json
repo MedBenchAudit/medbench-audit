@@ -163,6 +163,20 @@
       "sycophancy"
     ]
   },
+  "clinical_rubric_profile": {
+    "rubric_type": "board_exam_mcq",
+    "grader_method": "deterministic_programmatic",
+    "physician_baseline_pct": null,
+    "inter_rater_agreement": null,
+    "specialties": [
+      "general_medicine",
+      "multi_specialty"
+    ],
+    "chai_assurance_pillars": [
+      "safety_critical_failures",
+      "clinical_validity"
+    ]
+  },
   "evidence": [],
   "saturation_history": [
     {
@@ -189,7 +203,7 @@
     "warning_chips": [
       "Vetoed"
     ],
-    "rank": 17,
+    "rank": 22,
     "default_pool": "exposed",
     "n_scored": 0
   },

@@ -1,0 +1,24 @@
+# MedBench Audit — Verified schema v2 model record (Qwen 3.8 Max)
+schema_version: 2
+id: qwen3-8-max
+name: Qwen 3.8 Max
+developer: Alibaba
+open_weight: false
+license: Proprietary API
+parameter_count_b: null
+vram_gb: null
+vram_basis: null
+input_modalities:
+- text
+- image
+release_date: 2026-08
+homepage_url: https://www.vals.ai/models/alibaba_qwen3.8-max
+cohort: 2026-frontier
+input_cost_per_1m_usd: null
+output_cost_per_1m_usd: null
+hipaa_baa_posture: unknown
+deployment_tier: api_only
+license_spdx: Proprietary
+verification_status: verified
+source_url: https://www.vals.ai/models/alibaba_qwen3.8-max
+notes: Alibaba Qwen 3.8 Max verified on Vals AI MedScribe/MedCode and Surge AI DayJob Healthcare.

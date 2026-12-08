@@ -18,3 +18,8 @@ verification_status: verified
 source_url: https://deploymentsafety.openai.com/gpt-6-2-astra-sol
 notes: OpenAI frontier reasoning model verified via official OpenAI API documentation and Deployment Safety
   Hub System Card.
+input_cost_per_1m_usd: 8.0
+output_cost_per_1m_usd: 40.0
+hipaa_baa_posture: enterprise_api
+deployment_tier: api_only
+license_spdx: Proprietary

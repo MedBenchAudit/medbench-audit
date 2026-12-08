@@ -150,6 +150,20 @@
       "omission"
     ]
   },
+  "clinical_rubric_profile": {
+    "rubric_type": "physician_authored_criteria",
+    "grader_method": "llm_judge_single",
+    "physician_baseline_pct": null,
+    "inter_rater_agreement": null,
+    "specialties": [
+      "general_medicine",
+      "multi_specialty"
+    ],
+    "chai_assurance_pillars": [
+      "clinical_validity",
+      "safety_critical_failures"
+    ]
+  },
   "evidence": [],
   "saturation_history": [
     {
@@ -172,9 +186,9 @@
     "saturated_date": null,
     "max_harness_discrepancy_pp": null,
     "warning_chips": [],
-    "rank": 7,
+    "rank": 11,
     "default_pool": "clean",
-    "n_scored": 3
+    "n_scored": 9
   },
   "bibtex": "@misc{bedside_bench_2026,\n  title = {Bedside Bench: Evaluating Clinical Reasoning and Safety Across 500 Physician-Authored Cases},\n  author = {Doximity Clinical AI Team},\n  year = {2026},\n  url = {https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench},\n}"
 }

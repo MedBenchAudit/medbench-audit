@@ -1,0 +1,64 @@
+# MedBench Audit — Verified evaluation score records for claude-haiku-5-5
+schema_version: 2
+model_id: claude-haiku-5-5
+records:
+- benchmark_slug: medscribe
+  raw_score: 89.54
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: 85.78
+  ci_high: 93.3
+  stderr: 1.917
+  evaluator_org: Vals AI
+  latency_sec_median: 323.4
+  cost_per_task_usd: 0.0438
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medscribe
+  notes: Vals AI Medscribe leaderboard (89.54%, stderr=1.917).
+- benchmark_slug: medcode
+  raw_score: 51.54
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: 47.29
+  ci_high: 55.79
+  stderr: 2.166
+  evaluator_org: Vals AI
+  latency_sec_median: 226.46
+  cost_per_task_usd: 0.0319
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medcode
+  notes: Vals AI Medcode leaderboard (51.54%, stderr=2.166).
+- benchmark_slug: rcm-bench-1
+  raw_score: 88.38
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Task Pass Rate (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-10-15'
+  n_runs: 3
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Fireworks SII
+  latency_sec_median: null
+  cost_per_task_usd: 0.003
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
+  notes: Commure RCM-Bench-1 via Fireworks SII (88.38% pass rate across 97 tasks × 3 runs).

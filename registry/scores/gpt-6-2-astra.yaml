@@ -20,6 +20,9 @@ records:
   source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
   notes: Full HealthBench rubric score (48.3% raw; 53.5% length-adjusted, mean 1,126 chars) for GPT-6.2
     Astra (Max) from Artificial Analysis independent run.
+  evaluator_org: Artificial Analysis
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: healthbench-professional
   raw_score: 67.1
   length_adjusted_score: 67.1
@@ -38,6 +41,9 @@ records:
   source_url: https://arxiv.org/abs/2604.27470
   notes: HealthBench Professional score (67.1%) on Fireworks Specialized Intelligence Index (Dec 2026
     snapshot).
+  evaluator_org: OpenAI
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: mlcr-aa
   raw_score: 39.4
   length_adjusted_score: null
@@ -56,6 +62,9 @@ records:
   source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
   notes: MLCR-AA Pass Rate (39.4%; Accuracy 96.7%, Completeness 40.0%) for GPT-6.2 Astra (Max) from Artificial
     Analysis live evaluation payload.
+  evaluator_org: Artificial Analysis
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: realm-pathology
   raw_score: 71.6
   length_adjusted_score: null
@@ -73,3 +82,26 @@ records:
   verification_status: verified
   source_url: https://www.micro1.ai/benchmark/realm-pathology
   notes: micro1 RealmPathology mean reward score (71.6%; Best@3 77.1%) across 50 pathology tasks × 3 rollouts.
+  evaluator_org: micro1
+  latency_sec_median: null
+  cost_per_task_usd: null
+- benchmark_slug: rcm-bench-1
+  raw_score: 84.14
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Task Pass Rate (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-10-15'
+  n_runs: 3
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Fireworks SII
+  latency_sec_median: null
+  cost_per_task_usd: 0.4399
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
+  notes: Commure RCM-Bench-1 via Fireworks SII (84.14% pass rate across 97 tasks × 3 runs).

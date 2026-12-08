@@ -156,6 +156,19 @@
       "over_treatment"
     ]
   },
+  "clinical_rubric_profile": {
+    "rubric_type": "mixed",
+    "grader_method": "hybrid",
+    "physician_baseline_pct": null,
+    "inter_rater_agreement": null,
+    "specialties": [
+      "multi_specialty"
+    ],
+    "chai_assurance_pillars": [
+      "clinical_validity",
+      "safety_critical_failures"
+    ]
+  },
   "evidence": [],
   "saturation_history": [
     {
@@ -178,7 +191,7 @@
     "saturated_date": null,
     "max_harness_discrepancy_pp": null,
     "warning_chips": [],
-    "rank": 3,
+    "rank": 4,
     "default_pool": "clean",
     "n_scored": 2
   },

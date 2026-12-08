@@ -170,7 +170,7 @@ def test_live_registry_stability_matches_v1_baseline() -> None:
     balanced_by_slug = {
         b["slug"]: b for b in report["presets"]["balanced_default"]["benchmarks"]
     }
-    assert len(balanced_by_slug) == len(compiled["benchmarks"]) == 21
+    assert len(balanced_by_slug) == len(compiled["benchmarks"]) == 26
     for b in compiled["benchmarks"]:
         p_row = balanced_by_slug[b["slug"]]
         assert p_row["tier"] == b["computed"]["tier"]

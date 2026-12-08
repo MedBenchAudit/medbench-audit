@@ -154,6 +154,21 @@
       "demographic_equity"
     ]
   },
+  "clinical_rubric_profile": {
+    "rubric_type": "clinical_simulation",
+    "grader_method": "llm_judge_single",
+    "physician_baseline_pct": 54.0,
+    "inter_rater_agreement": null,
+    "specialties": [
+      "general_medicine",
+      "internal_medicine"
+    ],
+    "chai_assurance_pillars": [
+      "clinical_validity",
+      "safety_critical_failures",
+      "usability_and_latency"
+    ]
+  },
   "evidence": [],
   "saturation_history": [
     {
@@ -180,7 +195,7 @@
     "warning_chips": [
       "Vetoed"
     ],
-    "rank": 16,
+    "rank": 21,
     "default_pool": "exposed",
     "n_scored": 5
   },

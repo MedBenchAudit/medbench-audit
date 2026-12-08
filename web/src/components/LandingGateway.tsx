@@ -591,7 +591,7 @@ export default function LandingGateway({
             <div className="mt-1 font-display text-3xl font-extrabold text-[#08131A] dark:text-white">
               <CountUpNumber target={stats.n_benchmarks} reducedMotion={reducedMotion} />
             </div>
-            <div className="text-[11px] text-[#076E64] dark:text-[#2EE6C5]">+24 queued backlog</div>
+            <div className="text-[11px] text-[#076E64] dark:text-[#2EE6C5]">+21 queued backlog</div>
           </div>
 
           <div className="rounded-2xl border border-[#DCE5E6]/80 bg-[#F5F8F8]/70 p-4 dark:border-white/10 dark:bg-[#0C1620]/70">

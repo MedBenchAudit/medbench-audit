@@ -153,6 +153,19 @@
       "hallucination"
     ]
   },
+  "clinical_rubric_profile": {
+    "rubric_type": "mixed",
+    "grader_method": "llm_judge_multi_panel",
+    "physician_baseline_pct": null,
+    "inter_rater_agreement": null,
+    "specialties": [
+      "dermatology"
+    ],
+    "chai_assurance_pillars": [
+      "clinical_validity",
+      "bias_and_equity"
+    ]
+  },
   "evidence": [],
   "saturation_history": [
     {
@@ -175,9 +188,9 @@
     "saturated_date": null,
     "max_harness_discrepancy_pp": null,
     "warning_chips": [],
-    "rank": 8,
+    "rank": 13,
     "default_pool": "clean",
-    "n_scored": 2
+    "n_scored": 6
   },
   "bibtex": "@misc{protege_dermatology_2026,\n  title = {Protege Dermatology: Multimodal Free-Response Diagnostic Evaluation},\n  author = {Protege Clinical Data Team},\n  year = {2026},\n  url = {https://www.withprotege.ai/},\n}"
 }

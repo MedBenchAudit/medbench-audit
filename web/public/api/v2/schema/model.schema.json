@@ -97,6 +97,72 @@
       "title": "Cohort",
       "type": "string"
     },
+    "input_cost_per_1m_usd": {
+      "anyOf": [
+        {
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Input Cost Per 1M Usd"
+    },
+    "output_cost_per_1m_usd": {
+      "anyOf": [
+        {
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Output Cost Per 1M Usd"
+    },
+    "hipaa_baa_posture": {
+      "default": "unknown",
+      "enum": [
+        "enterprise_api",
+        "self_host_only",
+        "none",
+        "unknown"
+      ],
+      "title": "Hipaa Baa Posture",
+      "type": "string"
+    },
+    "deployment_tier": {
+      "anyOf": [
+        {
+          "enum": [
+            "api_only",
+            "open_weights_enterprise_gpu",
+            "open_weights_single_gpu"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Deployment Tier"
+    },
+    "license_spdx": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "License Spdx"
+    },
     "verification_status": {
       "enum": [
         "verified",

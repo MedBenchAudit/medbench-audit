@@ -173,6 +173,22 @@
       "over_treatment"
     ]
   },
+  "clinical_rubric_profile": {
+    "rubric_type": "mixed",
+    "grader_method": "hybrid",
+    "physician_baseline_pct": null,
+    "inter_rater_agreement": null,
+    "specialties": [
+      "multi_specialty",
+      "clinical_documentation"
+    ],
+    "chai_assurance_pillars": [
+      "clinical_validity",
+      "safety_critical_failures",
+      "bias_and_equity",
+      "post_deployment_drift"
+    ]
+  },
   "evidence": [
     {
       "evidence_type": "harness_variant",
@@ -213,7 +229,7 @@
     "warning_chips": [
       "High Variance"
     ],
-    "rank": 11,
+    "rank": 16,
     "default_pool": "clean",
     "n_scored": 4
   },

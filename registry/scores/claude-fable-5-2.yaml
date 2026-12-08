@@ -20,6 +20,9 @@ records:
   source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
   notes: Full HealthBench rubric score (58.8% raw; 59.6% length-adjusted, mean 1,874 chars) for Claude
     Fable 5.2 (Max) from Artificial Analysis independent run.
+  evaluator_org: Artificial Analysis
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: healthbench-professional
   raw_score: 68.1
   length_adjusted_score: 68.1
@@ -38,6 +41,9 @@ records:
   source_url: https://arxiv.org/abs/2604.27470
   notes: 'HealthBench Professional score (68.1%) — #1 on Artificial Analysis independent run (Dec 2026
     snapshot).'
+  evaluator_org: Artificial Analysis
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: mlcr-aa
   raw_score: 43.9
   length_adjusted_score: null
@@ -56,6 +62,9 @@ records:
   source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
   notes: 'MLCR-AA Pass Rate (43.9%) — #1 overall on Artificial Analysis private held-out medical record
     benchmark (Dec 2026 snapshot).'
+  evaluator_org: Artificial Analysis
+  latency_sec_median: null
+  cost_per_task_usd: null
 - benchmark_slug: realm-pathology
   raw_score: 76.6
   length_adjusted_score: null
@@ -73,3 +82,6 @@ records:
   verification_status: verified
   source_url: https://www.micro1.ai/benchmark/realm-pathology
   notes: micro1 RealmPathology mean reward score (76.6%; Best@3 82.2%) across 50 pathology tasks × 3 rollouts.
+  evaluator_org: micro1
+  latency_sec_median: null
+  cost_per_task_usd: null

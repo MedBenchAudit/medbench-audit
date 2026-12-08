@@ -1,0 +1,25 @@
+# MedBench Audit — Verified schema v2 model record (Qwen 3.8 27B)
+schema_version: 2
+id: qwen3-8-27b
+name: Qwen 3.8 27B
+developer: Alibaba
+open_weight: true
+license: Apache-2.0
+parameter_count_b: 27.8
+vram_gb: 24.0
+vram_basis: Approximate 4-bit quantized inference estimate
+input_modalities:
+- text
+- image
+release_date: '2026-08-05'
+homepage_url: https://huggingface.co/Qwen/Qwen3.8-27B
+cohort: 2026-frontier
+input_cost_per_1m_usd: null
+output_cost_per_1m_usd: null
+hipaa_baa_posture: self_host_only
+deployment_tier: open_weights_single_gpu
+license_spdx: Apache-2.0
+verification_status: verified
+source_url: https://huggingface.co/Qwen/Qwen3.8-27B
+notes: Alibaba Qwen3.8-27B Apache-2.0 dense model (27.8B safetensors) verified on Hugging Face and Vals
+  AI MedScribe/MedCode.

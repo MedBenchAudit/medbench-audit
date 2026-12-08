@@ -1,0 +1,104 @@
+# MedBench Audit — Verified evaluation score records for deepseek-v4-pro
+schema_version: 2
+model_id: deepseek-v4-pro
+records:
+- benchmark_slug: medscribe
+  raw_score: 80.17
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: 76.24
+  ci_high: 84.1
+  stderr: 2.004
+  evaluator_org: Vals AI
+  latency_sec_median: 152.3
+  cost_per_task_usd: 0.0411
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medscribe
+  notes: Vals AI Medscribe leaderboard (80.17%, stderr=2.004).
+- benchmark_slug: medcode
+  raw_score: 42.47
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: 38.24
+  ci_high: 46.7
+  stderr: 2.16
+  evaluator_org: Vals AI
+  latency_sec_median: 177.0
+  cost_per_task_usd: 0.0611
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medcode
+  notes: Vals AI Medcode leaderboard (42.47%, stderr=2.16).
+- benchmark_slug: bedside-bench
+  raw_score: 80.6
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Macro Mean Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-11-04'
+  n_runs: 3
+  ci_low: 77.8
+  ci_high: 83.3
+  stderr: null
+  evaluator_org: Fireworks SII
+  latency_sec_median: 62.9
+  cost_per_task_usd: 0.0157
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/bedside-bench
+  notes: Doximity Bedside Bench macro mean (80.60%) on Fireworks SII.
+- benchmark_slug: healthbench-professional
+  raw_score: 38.91
+  length_adjusted_score: 38.91
+  harness_range_pp: null
+  metric: Length-Adjusted Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-11-04'
+  n_runs: 8
+  ci_low: 34.15
+  ci_high: 43.66
+  stderr: null
+  evaluator_org: Fireworks SII
+  latency_sec_median: 63.7
+  cost_per_task_usd: 0.0202
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/healthbench-professional
+  notes: Fireworks SII HealthBench Professional (38.91% length-adjusted across 525 cases × 8 attempts).
+- benchmark_slug: apex-1-gp
+  raw_score: 56.53
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Mean Rubric Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-01'
+  n_runs: 4
+  ci_low: 52.1
+  ci_high: 60.96
+  stderr: null
+  evaluator_org: Mercor / Fireworks SII
+  latency_sec_median: null
+  cost_per_task_usd: 0.316
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner
+  notes: Mercor APEX-1 General Practitioner (56.53%, 100 cases × 4 runs) on Fireworks SII.

@@ -1,0 +1,24 @@
+# MedBench Audit — Verified schema v2 model record (DeepSeek V4 Pro)
+schema_version: 2
+id: deepseek-v4-pro
+name: DeepSeek V4 Pro
+developer: DeepSeek
+open_weight: true
+license: MIT
+parameter_count_b: 1598.8
+vram_gb: null
+vram_basis: null
+input_modalities:
+- text
+release_date: '2026-04-22'
+homepage_url: https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro
+cohort: 2026-frontier
+input_cost_per_1m_usd: null
+output_cost_per_1m_usd: null
+hipaa_baa_posture: self_host_only
+deployment_tier: open_weights_enterprise_gpu
+license_spdx: MIT
+verification_status: verified
+source_url: https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro
+notes: DeepSeek V4 Pro (0813) MIT open-weight MoE (1.60T safetensors / 49B active) verified on Hugging
+  Face, Vals AI, and Fireworks SII.

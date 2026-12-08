@@ -163,6 +163,20 @@
       "omission"
     ]
   },
+  "clinical_rubric_profile": {
+    "rubric_type": "mixed",
+    "grader_method": "deterministic_programmatic",
+    "physician_baseline_pct": null,
+    "inter_rater_agreement": null,
+    "specialties": [
+      "internal_medicine",
+      "general_medicine"
+    ],
+    "chai_assurance_pillars": [
+      "clinical_validity",
+      "safety_critical_failures"
+    ]
+  },
   "evidence": [],
   "saturation_history": [
     {
@@ -189,7 +203,7 @@
     "warning_chips": [
       "Vetoed"
     ],
-    "rank": 15,
+    "rank": 20,
     "default_pool": "exposed",
     "n_scored": 0
   },

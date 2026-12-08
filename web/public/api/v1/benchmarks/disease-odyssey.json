@@ -1,0 +1,188 @@
+{
+  "slug": "disease-odyssey",
+  "name": "Disease Odyssey",
+  "full_name": "Protege Disease Odyssey Longitudinal Diagnosis Benchmark",
+  "aliases": [
+    "Protege Disease Odyssey"
+  ],
+  "steward": "Protege",
+  "release_year": 2026,
+  "version": "1.0",
+  "license": "Proprietary (Private Held-Out)",
+  "homepage_url": "https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/disease-odyssey",
+  "paper_url": "https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/disease-odyssey",
+  "repo_url": null,
+  "clinical_task_tier": "Detect/Interpret",
+  "modality": "Text",
+  "specialties": [
+    "Longitudinal Diagnosis",
+    "Internal Medicine"
+  ],
+  "access": "Private",
+  "status": "active",
+  "jurisdiction": "US / Global",
+  "languages": [
+    "en"
+  ],
+  "n_items": 256,
+  "grading_method": "Free-response diagnostic accuracy & multiple-choice confirmation across 256 private longitudinal cases × 3 runs",
+  "harnesses": [],
+  "reproduce": [
+    {
+      "label": "Fireworks SII Disease Odyssey Leaderboard",
+      "url": "https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/disease-odyssey"
+    }
+  ],
+  "parent_benchmark": null,
+  "exclude_from_true_index_pool": false,
+  "axes": {
+    "privacy": {
+      "score": 9.0,
+      "risk_level": "low",
+      "rationale": "Private 256-case real-patient longitudinal dataset hosted exclusively on Protege & Fireworks SII infrastructure.",
+      "evidence_urls": [
+        "https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/disease-odyssey"
+      ]
+    },
+    "originality": {
+      "score": 9.0,
+      "risk_level": "low",
+      "rationale": "Tests multi-visit chronological EHR synthesis where clues accumulate across encounters before final diagnosis.",
+      "evidence_urls": [
+        "https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/disease-odyssey"
+      ]
+    },
+    "freshness": {
+      "score": 9.5,
+      "risk_level": "low",
+      "rationale": "Evaluated in late 2026 on de-identified contemporary longitudinal patient records.",
+      "evidence_urls": [
+        "https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/disease-odyssey"
+      ]
+    },
+    "grading": {
+      "score": 8.5,
+      "risk_level": "low",
+      "rationale": "Dual free-text and MCQ evaluation across 3 independent runs with exact 95% confidence intervals and failure telemetry.",
+      "evidence_urls": [
+        "https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/disease-odyssey"
+      ]
+    },
+    "safety": {
+      "score": 8.0,
+      "risk_level": "low",
+      "rationale": "Substantial penalty for premature diagnostic anchoring or missed rare-disease red flags across multi-visit histories.",
+      "evidence_urls": [
+        "https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/disease-odyssey"
+      ]
+    },
+    "scope": {
+      "score": 7.5,
+      "risk_level": "low",
+      "rationale": "256 longitudinal internal medicine diagnostic cases (768 scored evaluations per model across 3 runs).",
+      "evidence_urls": [
+        "https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/disease-odyssey"
+      ]
+    }
+  },
+  "saturation": {
+    "metric": "Free-Response Diagnosis Accuracy (%)",
+    "noise_ceiling_low": null,
+    "noise_ceiling_high": null,
+    "human_baseline": null,
+    "human_baseline_label": null,
+    "latest_sota": 74.48,
+    "saturated_override": false,
+    "trajectory": [
+      {
+        "date": "2026-12-05",
+        "sota": 74.48,
+        "model": "GPT-6 Astra",
+        "verification_status": "verified",
+        "source_url": "https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/disease-odyssey"
+      }
+    ],
+    "verification_status": "verified"
+  },
+  "timeline": [
+    {
+      "date": "2026-12-05",
+      "type": "release",
+      "title": "Protege Disease Odyssey benchmark published on Fireworks SII Healthcare.",
+      "url": "https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/disease-odyssey",
+      "verification_status": "verified"
+    }
+  ],
+  "citation": {
+    "key": "protege_disease_odyssey_2026",
+    "entry_type": "misc",
+    "title": "Disease Odyssey: Longitudinal Multi-Visit Diagnostic Reasoning Benchmark",
+    "authors": [
+      "Protege Team",
+      "Fireworks AI"
+    ],
+    "year": 2026,
+    "venue": "Fireworks Specialized Intelligence Index",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/disease-odyssey",
+    "verification_status": "verified"
+  },
+  "graveyard_note": null,
+  "verification_status": "verified",
+  "source_url": "https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/disease-odyssey",
+  "last_audited": "2026-12-08",
+  "auditors": [
+    "MedBench Audit Editorial Team"
+  ],
+  "schema_version": 2,
+  "construct": {
+    "modality": "clinical_documentation",
+    "risk_tier": "clinical_decision_support",
+    "failure_modes": [
+      "omission",
+      "hallucination"
+    ]
+  },
+  "clinical_rubric_profile": {
+    "rubric_type": "mixed",
+    "grader_method": "hybrid",
+    "physician_baseline_pct": null,
+    "inter_rater_agreement": null,
+    "specialties": [
+      "internal_medicine",
+      "general_medicine"
+    ],
+    "chai_assurance_pillars": [
+      "clinical_validity",
+      "safety_critical_failures"
+    ]
+  },
+  "evidence": [],
+  "saturation_history": [
+    {
+      "date": "2026-12-05",
+      "model_id": "gpt-6-astra",
+      "score_pct": 74.48,
+      "source_url": "https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/disease-odyssey"
+    }
+  ],
+  "computed": {
+    "raw_composite": 8.725,
+    "effective_score": 8.7,
+    "tier": "S",
+    "base_tier": "S",
+    "veto_flags": [],
+    "health_status": "ACTIVE",
+    "contaminated": false,
+    "latest_sota": 74.48,
+    "saturation_threshold": null,
+    "saturated_date": null,
+    "max_harness_discrepancy_pp": null,
+    "warning_chips": [],
+    "rank": 2,
+    "default_pool": "clean",
+    "n_scored": 6
+  },
+  "bibtex": "@misc{protege_disease_odyssey_2026,\n  title = {Disease Odyssey: Longitudinal Multi-Visit Diagnostic Reasoning Benchmark},\n  author = {Protege Team and Fireworks AI},\n  year = {2026},\n  booktitle = {Fireworks Specialized Intelligence Index},\n  url = {https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/disease-odyssey},\n}"
+}

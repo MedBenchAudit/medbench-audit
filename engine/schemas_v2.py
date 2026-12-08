@@ -65,6 +65,84 @@ DisputeVerdict = Literal[
     "under_review",
 ]
 
+RubricType = Literal[
+    "physician_authored_criteria",
+    "certified_coder_key",
+    "deterministic_ehr_state",
+    "board_exam_mcq",
+    "clinical_simulation",
+    "mixed",
+]
+
+GraderMethod = Literal[
+    "llm_judge_single",
+    "llm_judge_multi_panel",
+    "deterministic_programmatic",
+    "human_clinician_panel",
+    "hybrid",
+]
+
+ClinicalSpecialty = Literal[
+    "general_medicine",
+    "primary_care",
+    "internal_medicine",
+    "pathology",
+    "dermatology",
+    "womens_health",
+    "radiology",
+    "psychiatry",
+    "medical_coding_rcm",
+    "hospital_admin",
+    "clinical_documentation",
+    "multi_specialty",
+]
+
+ChaiPillar = Literal[
+    "clinical_validity",
+    "safety_critical_failures",
+    "bias_and_equity",
+    "usability_and_latency",
+    "post_deployment_drift",
+]
+
+HipaaBaaPosture = Literal[
+    "enterprise_api",
+    "self_host_only",
+    "none",
+    "unknown",
+]
+
+DeploymentTier = Literal[
+    "api_only",
+    "open_weights_enterprise_gpu",
+    "open_weights_single_gpu",
+]
+
+
+class ClinicalRubricProfile(StrictModel):
+    """Clinical rubric design, inter-rater reliability & CHAI pillar governance profile."""
+
+    rubric_type: RubricType
+    grader_method: GraderMethod
+    physician_baseline_pct: float | None = Field(default=None, ge=0.0, le=100.0)
+    inter_rater_agreement: str | None = None
+    specialties: list[ClinicalSpecialty] = Field(min_length=1)
+    chai_assurance_pillars: list[ChaiPillar] = Field(min_length=1)
+
+    @field_validator("specialties")
+    @classmethod
+    def _check_unique_specialties(cls, specs: list[ClinicalSpecialty]) -> list[ClinicalSpecialty]:
+        if len(specs) != len(set(specs)):
+            raise ValueError("specialties must not contain duplicates")
+        return specs
+
+    @field_validator("chai_assurance_pillars")
+    @classmethod
+    def _check_unique_pillars(cls, pillars: list[ChaiPillar]) -> list[ChaiPillar]:
+        if len(pillars) != len(set(pillars)):
+            raise ValueError("chai_assurance_pillars must not contain duplicates")
+        return pillars
+
 
 class ConstructTaxonomy(StrictModel):
     """Controlled clinical construct taxonomy for schema_version: 2 benchmarks."""
@@ -142,6 +220,7 @@ with warnings.catch_warnings():
 
         schema_version: Literal[2]
         construct: ConstructTaxonomy
+        clinical_rubric_profile: ClinicalRubricProfile | None = None
         evidence: list[EvidenceRecord] = Field(default_factory=list)
         saturation_history: list[SaturationPoint] = Field(default_factory=list)
 
@@ -162,6 +241,11 @@ class ModelV2(StrictModel):
     release_date: str
     homepage_url: str
     cohort: ModelCohort = "2025-baseline"
+    input_cost_per_1m_usd: float | None = Field(default=None, ge=0.0)
+    output_cost_per_1m_usd: float | None = Field(default=None, ge=0.0)
+    hipaa_baa_posture: HipaaBaaPosture = "unknown"
+    deployment_tier: DeploymentTier | None = None
+    license_spdx: str | None = None
     verification_status: VerificationStatus
     source_url: str
     notes: str | None = None
@@ -222,6 +306,9 @@ class ScoreRecordV2(StrictModel):
     ci_low: float | None = Field(default=None, ge=0.0, le=100.0)
     ci_high: float | None = Field(default=None, ge=0.0, le=100.0)
     stderr: float | None = Field(default=None, ge=0.0)
+    evaluator_org: str | None = None
+    latency_sec_median: float | None = Field(default=None, ge=0.0)
+    cost_per_task_usd: float | None = Field(default=None, ge=0.0)
     provenance_sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
     verification_status: VerificationStatus
     source_url: str
