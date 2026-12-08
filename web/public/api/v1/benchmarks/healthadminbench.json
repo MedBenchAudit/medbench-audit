@@ -154,7 +154,15 @@
       "hallucination"
     ]
   },
-  "evidence": [],
+  "evidence": [
+    {
+      "evidence_type": "harness_variant",
+      "source_url": "https://leaderboard.steel.dev/leaderboards/healthadminbench/",
+      "observed_date": "2026-12-05",
+      "delta_pp": 37.1,
+      "summary": "HealthAdminBench GUI observation-mode sensitivity: Claude Opus 4.6 scores 14.8% using screenshot-only observation vs 51.9% using accessibility-tree observation (+37.1 pp observation-mode swing)."
+    }
+  ],
   "saturation_history": [
     {
       "date": "2026-12-05",

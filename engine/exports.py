@@ -941,6 +941,7 @@ def write_outputs(
     sitemap_paths = [
         "/",
         "/observatory/",
+        "/atlas/",
         "/picker/",
         "/graveyard/",
         "/methodology/",

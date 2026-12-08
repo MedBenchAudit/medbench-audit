@@ -111,7 +111,12 @@ timeline:
   title: Release of HealthAdminBench 135-task healthcare GUI computer-use benchmark (arXiv:2604.09937)
   url: https://arxiv.org/abs/2604.09937
   verification_status: verified
-evidence: []
+evidence:
+- evidence_type: harness_variant
+  source_url: https://leaderboard.steel.dev/leaderboards/healthadminbench/
+  observed_date: '2026-12-05'
+  delta_pp: 37.1
+  summary: 'HealthAdminBench GUI observation-mode sensitivity: Claude Opus 4.6 scores 14.8% using screenshot-only observation vs 51.9% using accessibility-tree observation (+37.1 pp observation-mode swing).'
 citation:
   key: healthadminbench_2026
   entry_type: misc

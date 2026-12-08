@@ -1,92 +1,48 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { EChartsCoreOption } from 'echarts/core';
-import { AlertTriangle, Cpu, Info } from 'lucide-react';
-import { buildScenarioKey, type OpenWeightOption } from '../lib/scenario';
+import {
+  AlertTriangle,
+  ChevronDown,
+  ChevronUp,
+  Cpu,
+  GitCompare,
+  Info,
+  ShieldCheck,
+} from 'lucide-react';
 import { useTheme } from '../lib/theme';
 import { readParams, writeParams } from '../lib/urlState';
 import type {
-  DisconnectedComponent,
   ModelEntry,
-  PartialCoverageModel,
-  ScenarioModelRow,
+  RankedModelV2,
   ScenarioResult,
-  ScenariosBundle,
+  TrueIndexV2Report,
+  V1VsV2DiffReport,
 } from '../lib/types';
 import EChart from './EChart';
 
-function checkBipartiteConnectivity(
-  rows: ScenarioModelRow[],
-): { connected: boolean; components: DisconnectedComponent[] } {
-  if (rows.length <= 1) return { connected: true, components: [] };
-  const byMid = new Map(rows.map((r) => [r.model_id, r]));
-  const benchToModels = new Map<string, string[]>();
-  for (const r of rows) {
-    for (const b of r.clean_benchmarks) {
-      const list = benchToModels.get(b) ?? [];
-      list.push(r.model_id);
-      benchToModels.set(b, list);
-    }
-  }
-  const visited = new Set<string>();
-  const components: DisconnectedComponent[] = [];
-  for (const start of [...byMid.keys()].sort()) {
-    if (visited.has(start)) continue;
-    const queue = [start];
-    visited.add(start);
-    const compModels: string[] = [];
-    const compBenches = new Set<string>();
-    while (queue.length > 0) {
-      const cur = queue.shift() as string;
-      compModels.push(cur);
-      const row = byMid.get(cur);
-      if (!row) continue;
-      for (const b of row.clean_benchmarks) {
-        compBenches.add(b);
-        for (const nxt of benchToModels.get(b) ?? []) {
-          if (!visited.has(nxt)) {
-            visited.add(nxt);
-            queue.push(nxt);
-          }
-        }
-      }
-    }
-    components.push({
-      models: compModels.sort(),
-      benchmarks: [...compBenches].sort(),
-    });
-  }
-  if (components.length <= 1) return { connected: true, components: [] };
-  components.sort((a, b) => b.models.length - a.models.length || a.models[0].localeCompare(b.models[0]));
-  return { connected: false, components };
-}
-
 interface TrueIndexSectionProps {
   defaultScenario: ScenarioResult;
+  trueIndexV2: TrueIndexV2Report;
+  v1VsV2Diff: V1VsV2DiffReport;
   models: ModelEntry[];
   benchmarkNames: Record<string, string>;
 }
-
-const ROW_HEIGHT = 56;
 
 function PillSwitch({
   testId,
   label,
   checked,
   onToggle,
-  amber = false,
   icon,
 }: {
   testId: string;
   label: string;
   checked: boolean;
   onToggle: () => void;
-  amber?: boolean;
   icon?: React.ReactNode;
 }) {
   const trackCls = checked
-    ? amber
-      ? 'bg-[#D97706] dark:bg-amber-500'
-      : 'bg-[#0A8A7E] dark:bg-[#2EE6C5]'
+    ? 'bg-[#0A8A7E] dark:bg-[#2EE6C5]'
     : 'bg-[#B8C8CA] dark:bg-slate-700';
 
   return (
@@ -97,9 +53,7 @@ function PillSwitch({
       onClick={onToggle}
       className={`tactile inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium ${
         checked
-          ? amber
-            ? 'border-[#FDE68A] bg-[#FFFBEB] text-[#92400E] dark:border-amber-500/40 dark:bg-amber-950/50 dark:text-amber-200'
-            : 'border-[#0A8A7E]/40 bg-[#E6F7F5] text-[#076E64] dark:border-[#2EE6C5]/40 dark:bg-teal-950/50 dark:text-[#2EE6C5]'
+          ? 'border-[#0A8A7E]/40 bg-[#E6F7F5] text-[#076E64] dark:border-[#2EE6C5]/40 dark:bg-teal-950/50 dark:text-[#2EE6C5]'
           : 'border-[#DCE5E6] bg-white text-[#3D515C] hover:border-[#B8C8CA] hover:text-[#08131A] dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-300 dark:hover:border-white/25 dark:hover:text-white'
       }`}
     >
@@ -121,30 +75,27 @@ function PillSwitch({
 
 function CIWhisker({
   value,
-  ci,
-  minVal,
-  maxVal,
+  ciLow,
+  ciHigh,
   isDark,
 }: {
   value: number;
-  ci: [number, number] | null;
-  minVal: number;
-  maxVal: number;
+  ciLow: number;
+  ciHigh: number;
   isDark: boolean;
 }) {
-  const span = Math.max(10, maxVal - minVal);
-  const pos = (v: number) => Math.max(4, Math.min(96, ((v - minVal) / span) * 92 + 4));
+  const pos = (v: number) => Math.max(4, Math.min(96, (v / 100) * 92 + 4));
   const cx = pos(value);
-  const lo = ci ? pos(ci[0]) : cx;
-  const hi = ci ? pos(ci[1]) : cx;
+  const lo = pos(ciLow);
+  const hi = pos(ciHigh);
 
   return (
     <svg
-      width="96"
+      width="112"
       height="16"
       viewBox="0 0 100 16"
       className="shrink-0"
-      aria-label={ci ? `Score ${value.toFixed(1)}, 95% CI ${ci[0]} to ${ci[1]}` : `Score ${value.toFixed(1)}`}
+      aria-label={`BT Index ${value.toFixed(2)}, 95% CI ${ciLow.toFixed(1)} to ${ciHigh.toFixed(1)}`}
     >
       <line
         x1="4"
@@ -155,13 +106,9 @@ function CIWhisker({
         strokeWidth="2"
         strokeLinecap="round"
       />
-      {ci && (
-        <>
-          <line x1={lo} y1="8" x2={hi} y2="8" stroke={isDark ? '#2DD4BF' : '#0D9488'} strokeWidth="2.5" />
-          <line x1={lo} y1="4" x2={lo} y2="12" stroke={isDark ? '#2DD4BF' : '#0D9488'} strokeWidth="1.5" />
-          <line x1={hi} y1="4" x2={hi} y2="12" stroke={isDark ? '#2DD4BF' : '#0D9488'} strokeWidth="1.5" />
-        </>
-      )}
+      <line x1={lo} y1="8" x2={hi} y2="8" stroke={isDark ? '#2DD4BF' : '#0D9488'} strokeWidth="2.5" />
+      <line x1={lo} y1="4" x2={lo} y2="12" stroke={isDark ? '#2DD4BF' : '#0D9488'} strokeWidth="1.5" />
+      <line x1={hi} y1="4" x2={hi} y2="12" stroke={isDark ? '#2DD4BF' : '#0D9488'} strokeWidth="1.5" />
       <circle cx={cx} cy="8" r="3.5" fill={isDark ? '#F8FAFC' : '#0F172A'} />
     </svg>
   );
@@ -170,20 +117,26 @@ function CIWhisker({
 function RankShiftBadge({ shift }: { shift: number | null }) {
   if (shift === null || shift === 0) {
     return (
-      <span className="tnum inline-flex min-w-[34px] items-center justify-center rounded-full bg-[#F1F5F9] px-1.5 py-0.5 text-[11px] font-semibold text-[#64748B] dark:bg-slate-800 dark:text-slate-400">
+      <span className="tnum inline-flex min-w-[32px] items-center justify-center rounded-full bg-[#F1F5F9] px-1.5 py-0.5 text-[11px] font-semibold text-[#64748B] dark:bg-slate-800 dark:text-slate-400">
         —
       </span>
     );
   }
   if (shift > 0) {
     return (
-      <span className="tnum rank-glow-pos inline-flex min-w-[34px] items-center justify-center rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-[#059669] ring-1 ring-emerald-500/30 dark:text-emerald-300">
+      <span
+        title={`+${shift} vs Clinical True Index v1`}
+        className="tnum inline-flex min-w-[32px] items-center justify-center rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-[#059669] ring-1 ring-emerald-500/30 dark:text-emerald-300"
+      >
         +{shift}
       </span>
     );
   }
   return (
-    <span className="tnum rank-glow-neg inline-flex min-w-[34px] items-center justify-center rounded-full bg-rose-500/15 px-2 py-0.5 text-[11px] font-bold text-[#DC2626] ring-1 ring-rose-500/30 dark:text-rose-300">
+    <span
+      title={`${shift} vs Clinical True Index v1`}
+      className="tnum inline-flex min-w-[32px] items-center justify-center rounded-full bg-rose-500/15 px-2 py-0.5 text-[11px] font-bold text-[#DC2626] ring-1 ring-rose-500/30 dark:text-rose-300"
+    >
       {shift}
     </span>
   );
@@ -191,77 +144,27 @@ function RankShiftBadge({ shift }: { shift: number | null }) {
 
 export default function TrueIndexSection({
   defaultScenario,
+  trueIndexV2,
+  v1VsV2Diff,
   models,
   benchmarkNames,
 }: TrueIndexSectionProps) {
   const { isDark } = useTheme();
-  const [excludeSaturated, setExcludeSaturated] = useState(true);
-  const [excludeContaminated, setExcludeContaminated] = useState(true);
   const [independentOnly, setIndependentOnly] = useState(false);
-  const [includeUnverified, setIncludeUnverified] = useState(true);
   const [openWeightOn, setOpenWeightOn] = useState(false);
   const [vramCap, setVramCap] = useState<'all' | 8 | 24 | 80>('all');
   const [cohortFilter, setCohortFilter] = useState<'all' | '2026-frontier' | '2025-baseline'>('all');
-  const [mode, setMode] = useState<'adjusted' | 'raw'>('adjusted');
+  const [diffDrawerOpen, setDiffDrawerOpen] = useState(false);
   const [hydrated, setHydrated] = useState(false);
-
-  const [bundle, setBundle] = useState<ScenariosBundle | null>(null);
-  const [loadingBundle, setLoadingBundle] = useState(false);
-  const fetchedRef = useRef(false);
-
-  const ensureBundle = () => {
-    if (fetchedRef.current) return;
-    fetchedRef.current = true;
-    setLoadingBundle(true);
-    fetch('/api/v1/true_index.json')
-      .then((res) => res.json())
-      .then((data: ScenariosBundle) => {
-        setBundle(data);
-      })
-      .catch(() => {
-        fetchedRef.current = false;
-      })
-      .finally(() => setLoadingBundle(false));
-  };
 
   useEffect(() => {
     const p = readParams();
-    let changedFromDefault = false;
-    if (p.get('es') === '0') {
-      setExcludeSaturated(false);
-      changedFromDefault = true;
-    }
-    if (p.get('ec') === '0') {
-      setExcludeContaminated(false);
-      changedFromDefault = true;
-    }
-    if (p.get('io') === '1') {
-      setIndependentOnly(true);
-      changedFromDefault = true;
-    }
-    if (p.get('iu') === '0') {
-      setIncludeUnverified(false);
-      changedFromDefault = true;
-    }
-    if (p.get('ow') === '1') {
-      setOpenWeightOn(true);
-      changedFromDefault = true;
-    }
+    if (p.get('io') === '1') setIndependentOnly(true);
+    if (p.get('ow') === '1') setOpenWeightOn(true);
     const v = p.get('vram');
-    if (v === '8' || v === '24' || v === '80') {
-      setVramCap(Number(v) as 8 | 24 | 80);
-      changedFromDefault = true;
-    }
-    if (p.get('mode') === 'raw') {
-      setMode('raw');
-    }
+    if (v === '8' || v === '24' || v === '80') setVramCap(Number(v) as 8 | 24 | 80);
     const ch = p.get('cohort');
-    if (ch === '2026-frontier' || ch === '2025-baseline') {
-      setCohortFilter(ch);
-    }
-    if (changedFromDefault) {
-      ensureBundle();
-    }
+    if (ch === '2026-frontier' || ch === '2025-baseline') setCohortFilter(ch);
     setHydrated(true);
   }, []);
 
@@ -269,122 +172,71 @@ export default function TrueIndexSection({
     if (!hydrated) return;
     writeParams(
       {
-        es: excludeSaturated ? '1' : '0',
-        ec: excludeContaminated ? '1' : '0',
         io: independentOnly ? '1' : '0',
-        iu: includeUnverified ? '1' : '0',
         ow: openWeightOn ? '1' : '0',
         vram: openWeightOn ? String(vramCap) : null,
         cohort: cohortFilter,
-        mode,
       },
-      { es: '1', ec: '1', io: '0', iu: '1', ow: '0', vram: 'all', cohort: 'all', mode: 'adjusted' },
+      { io: '0', ow: '0', vram: 'all', cohort: 'all' },
     );
-  }, [
-    hydrated,
-    excludeSaturated,
-    excludeContaminated,
-    independentOnly,
-    includeUnverified,
-    openWeightOn,
-    vramCap,
-    cohortFilter,
-    mode,
-  ]);
-
-  const openWeightOpt: OpenWeightOption = openWeightOn ? vramCap : null;
-  const scenarioKey = buildScenarioKey({
-    excludeSaturated,
-    excludeContaminated,
-    independentOnly,
-    includeUnverified,
-    openWeight: openWeightOpt,
-  });
-
-  const activeScenario: ScenarioResult = useMemo(() => {
-    if (scenarioKey === defaultScenario.key) return defaultScenario;
-    if (bundle && bundle.scenarios[scenarioKey]) return bundle.scenarios[scenarioKey];
-    return defaultScenario;
-  }, [scenarioKey, defaultScenario, bundle]);
+  }, [hydrated, independentOnly, openWeightOn, vramCap, cohortFilter]);
 
   const modelMetaById = useMemo(
     () => Object.fromEntries(models.map((m) => [m.id, m])),
     [models],
   );
 
-  const cohortModels = useMemo(
+  const v1DiffById = useMemo(
+    () => Object.fromEntries(v1VsV2Diff.models.map((d) => [d.model_id, d])),
+    [v1VsV2Diff],
+  );
+
+  const activePoolView = independentOnly ? trueIndexV2.independent_only : trueIndexV2;
+  const activeBridge = activePoolView.bridge_diagnostics;
+
+  const matchesModelFilter = (modelId: string, openWeight: boolean, minVram: number | null) => {
+    if (cohortFilter !== 'all' && modelMetaById[modelId]?.cohort !== cohortFilter) return false;
+    if (!openWeightOn) return true;
+    if (!openWeight) return false;
+    if (vramCap === 'all') return true;
+    return minVram !== null && minVram <= vramCap;
+  };
+
+  const filteredRanked: RankedModelV2[] = useMemo(
     () =>
-      activeScenario.models.filter(
-        (r) => cohortFilter === 'all' || modelMetaById[r.model_id]?.cohort === cohortFilter,
+      activePoolView.ranked_models.filter((r) =>
+        matchesModelFilter(r.model_id, r.open_weight, r.min_vram_gb),
       ),
-    [activeScenario, cohortFilter, modelMetaById],
+    [activePoolView, cohortFilter, openWeightOn, vramCap, modelMetaById],
   );
 
-  const eligibleRows = useMemo(
-    () => cohortModels.filter((r) => r.eligible),
-    [cohortModels],
-  );
-  const ineligibleRows = useMemo(
-    () => cohortModels.filter((r) => !r.eligible),
-    [cohortModels],
-  );
-
-  const connectivity = useMemo(() => {
-    if (cohortFilter === 'all') {
-      return {
-        connected: activeScenario.graph_connected,
-        components: activeScenario.disconnected_components,
-      };
-    }
-    return checkBipartiteConnectivity(eligibleRows);
-  }, [activeScenario, cohortFilter, eligibleRows]);
-
-  const partialRows: PartialCoverageModel[] = useMemo(
+  const filteredEmerging = useMemo(
     () =>
-      (activeScenario.partial_coverage_models ?? []).filter(
-        (p) => cohortFilter === 'all' || modelMetaById[p.model_id]?.cohort === cohortFilter,
+      activePoolView.emerging_models.filter((r) =>
+        matchesModelFilter(r.model_id, r.open_weight, r.min_vram_gb),
       ),
-    [activeScenario, cohortFilter, modelMetaById],
+    [activePoolView, cohortFilter, openWeightOn, vramCap, modelMetaById],
   );
 
-  const rawOrdered = useMemo(
-    () => [...eligibleRows].sort((a, b) => (a.raw_rank ?? 999) - (b.raw_rank ?? 999)),
-    [eligibleRows],
+  const examCandidateRows = useMemo(
+    () =>
+      defaultScenario.models.filter((r) =>
+        matchesModelFilter(r.model_id, r.open_weight, r.min_vram_gb),
+      ),
+    [defaultScenario, cohortFilter, openWeightOn, vramCap, modelMetaById],
   );
-
-  const trueOrdered = useMemo(() => {
-    const rankKey = mode === 'adjusted' ? 'adjusted_rank' : 'raw_clean_rank';
-    return [...eligibleRows].sort((a, b) => (a[rankKey] ?? 999) - (b[rankKey] ?? 999));
-  }, [eligibleRows, mode]);
-
-  const { minTrack, maxTrack } = useMemo(() => {
-    const vals: number[] = [];
-    for (const r of eligibleRows) {
-      const v = mode === 'adjusted' ? r.adjusted_index : r.raw_clean_mean;
-      const ci = mode === 'adjusted' ? r.adjusted_ci : r.raw_clean_ci;
-      if (v !== null) vals.push(v);
-      if (ci) {
-        vals.push(ci[0], ci[1]);
-      }
-    }
-    if (!vals.length) return { minTrack: 0, maxTrack: 100 };
-    return {
-      minTrack: Math.max(0, Math.floor(Math.min(...vals) - 3)),
-      maxTrack: Math.min(100, Math.ceil(Math.max(...vals) + 3)),
-    };
-  }, [eligibleRows, mode]);
 
   const examRows = useMemo(
     () =>
-      cohortModels
+      examCandidateRows
         .filter((r) => r.cohort_relative_boost_pp !== null)
         .sort((a, b) => (a.cohort_relative_boost_pp ?? 0) - (b.cohort_relative_boost_pp ?? 0)),
-    [cohortModels],
+    [examCandidateRows],
   );
 
   const missingExamRows = useMemo(
-    () => cohortModels.filter((r) => r.cohort_relative_boost_pp === null),
-    [cohortModels],
+    () => examCandidateRows.filter((r) => r.cohort_relative_boost_pp === null),
+    [examCandidateRows],
   );
 
   const examOption = useMemo<EChartsCoreOption>(() => {
@@ -400,9 +252,7 @@ export default function TrueIndexSection({
             ? isDark
               ? '#34D399'
               : '#059669'
-            : isDark
-              ? '#64748B'
-              : '#64748B';
+            : '#64748B';
       return {
         value: rel,
         itemStyle: { color, borderRadius: rel >= 0 ? [0, 4, 4, 0] : [4, 0, 0, 4] },
@@ -482,13 +332,6 @@ export default function TrueIndexSection({
     };
   }, [examRows, isDark]);
 
-  const anyUnverified = activeScenario.models.some((m) => m.includes_unverified);
-
-  const toggle = (setter: React.Dispatch<React.SetStateAction<boolean>>) => {
-    ensureBundle();
-    setter((prev) => !prev);
-  };
-
   return (
     <section aria-labelledby="true-index-heading" className="mb-12 space-y-5">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
@@ -497,85 +340,98 @@ export default function TrueIndexSection({
             id="true-index-heading"
             className="font-display text-2xl font-bold tracking-tight text-[#08131A] dark:text-white"
           >
-            Clinical True Index v1 &amp; Exam-Maxxing Radar
+            Clinical True Index v2 &amp; Bridge Diagnostics
           </h2>
           <p className="text-sm text-[#3D515C] dark:text-slate-400">
-            Watch model rankings shift when saturated and leaked board-exam benchmarks are filtered out.
+            Scale-invariant Bradley-Terry calibration across the Clean Pool ({activePoolView.clean_pool.length} suites),
+            with 1,000-draw bootstrap CIs and Leave-One-Benchmark-Out (LOBO) rank bounds.
           </p>
         </div>
-        {loadingBundle && (
-          <span className="text-xs font-medium text-[#0A8A7E] dark:text-[#2EE6C5]">
-            Loading scenario matrix…
-          </span>
-        )}
+
+        <button
+          type="button"
+          data-testid="toggle-v1-v2-diff"
+          aria-expanded={diffDrawerOpen}
+          onClick={() => setDiffDrawerOpen((prev) => !prev)}
+          className={`tactile inline-flex items-center gap-1.5 self-start rounded-xl border px-3 py-1.5 text-xs font-semibold sm:self-auto ${
+            diffDrawerOpen
+              ? 'border-[#0A8A7E]/50 bg-[#E6F7F5] text-[#076E64] dark:border-[#2EE6C5]/40 dark:bg-teal-950/60 dark:text-[#2EE6C5]'
+              : 'border-[#DCE5E6] bg-white text-[#3D515C] hover:border-[#B8C8CA] dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-200'
+          }`}
+        >
+          <GitCompare className="h-3.5 w-3.5" />
+          v1 vs. v2 Methodology Diff (ρ = {v1VsV2Diff.spearman_rho?.toFixed(4) ?? '—'})
+          {diffDrawerOpen ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+        </button>
       </div>
 
-      {/* Integrity Toggle Bar */}
+      {/* Filter & Pool Control Bar */}
       <div className="glass-card space-y-3 rounded-2xl p-4 sm:p-5">
-        <div className="flex flex-wrap items-center gap-2">
-          <PillSwitch
-            testId="toggle-es"
-            label="Exclude saturated"
-            checked={excludeSaturated}
-            onToggle={() => toggle(setExcludeSaturated)}
-          />
-          <PillSwitch
-            testId="toggle-ec"
-            label="Exclude contaminated"
-            checked={excludeContaminated}
-            onToggle={() => toggle(setExcludeContaminated)}
-          />
-          <PillSwitch
-            testId="toggle-io"
-            label="Independent runs only"
-            checked={independentOnly}
-            onToggle={() => toggle(setIndependentOnly)}
-          />
-          <PillSwitch
-            testId="toggle-ow"
-            label="Open-weight only"
-            checked={openWeightOn}
-            onToggle={() => toggle(setOpenWeightOn)}
-            icon={<Cpu className="h-3.5 w-3.5" />}
-          />
-          <PillSwitch
-            testId="toggle-iu"
-            label="Include unverified drafts"
-            checked={includeUnverified}
-            onToggle={() => toggle(setIncludeUnverified)}
-            amber
-          />
-        </div>
-
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DCE5E6]/80 pt-3 dark:border-white/10">
-          <div className="flex flex-wrap items-center gap-1.5 text-xs">
-            <span className="font-semibold text-[#3D515C] dark:text-slate-400">VRAM cap:</span>
-            {(['all', 8, 24, 80] as const).map((cap) => (
-              <button
-                key={String(cap)}
-                type="button"
-                disabled={!openWeightOn}
-                onClick={() => {
-                  ensureBundle();
-                  setVramCap(cap);
-                }}
-                className={`tactile rounded-lg border px-2.5 py-1 text-xs font-medium disabled:cursor-not-allowed disabled:opacity-40 ${
-                  openWeightOn && vramCap === cap
-                    ? 'border-[#0A8A7E] bg-[#E6F7F5] text-[#076E64] dark:border-[#2EE6C5]/50 dark:bg-teal-950/60 dark:text-[#2EE6C5]'
-                    : 'border-[#DCE5E6] bg-white text-[#3D515C] dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-300'
-                }`}
-              >
-                {cap === 'all' ? 'All' : `≤${cap}GB`}
-              </button>
-            ))}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div
+            className="surface-inset inline-flex items-center rounded-xl p-1 text-xs"
+            role="group"
+            aria-label="Pool evidence mode"
+          >
+            <button
+              type="button"
+              data-testid="pool-all-clean"
+              onClick={() => setIndependentOnly(false)}
+              className={`tactile rounded-lg px-3 py-1.5 font-semibold ${
+                !independentOnly
+                  ? 'bg-white text-[#076E64] shadow-xs dark:bg-[#132230] dark:text-[#2EE6C5]'
+                  : 'text-[#3D515C] dark:text-slate-400'
+              }`}
+            >
+              All Clean Pool ({trueIndexV2.ranked_models.length} models)
+            </button>
+            <button
+              type="button"
+              data-testid="pool-independent-only"
+              onClick={() => setIndependentOnly(true)}
+              className={`tactile inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-semibold ${
+                independentOnly
+                  ? 'bg-white text-[#076E64] shadow-xs dark:bg-[#132230] dark:text-[#2EE6C5]'
+                  : 'text-[#3D515C] dark:text-slate-400'
+              }`}
+            >
+              <ShieldCheck className="h-3.5 w-3.5" />
+              Independent Replication Only ({trueIndexV2.independent_only.ranked_models.length} models)
+            </button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <PillSwitch
+              testId="toggle-ow"
+              label="Open-weight only"
+              checked={openWeightOn}
+              onToggle={() => setOpenWeightOn((prev) => !prev)}
+              icon={<Cpu className="h-3.5 w-3.5" />}
+            />
+
+            <div className="flex items-center gap-1 text-xs">
+              <span className="font-semibold text-[#3D515C] dark:text-slate-400">VRAM:</span>
+              {(['all', 8, 24, 80] as const).map((cap) => (
+                <button
+                  key={String(cap)}
+                  type="button"
+                  disabled={!openWeightOn}
+                  onClick={() => setVramCap(cap)}
+                  className={`tactile rounded-lg border px-2 py-1 text-xs font-medium disabled:cursor-not-allowed disabled:opacity-40 ${
+                    openWeightOn && vramCap === cap
+                      ? 'border-[#0A8A7E] bg-[#E6F7F5] text-[#076E64] dark:border-[#2EE6C5]/50 dark:bg-teal-950/60 dark:text-[#2EE6C5]'
+                      : 'border-[#DCE5E6] bg-white text-[#3D515C] dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-300'
+                  }`}
+                >
+                  {cap === 'all' ? 'All' : `≤${cap}GB`}
+                </button>
+              ))}
+            </div>
+
             <div className="surface-inset inline-flex items-center rounded-xl p-0.5 text-xs">
-              <span className="px-2 font-semibold text-[#3D515C] dark:text-slate-400">Cohort:</span>
               {(
                 [
-                  ['all', 'All'],
+                  ['all', 'All cohorts'],
                   ['2026-frontier', '2026 Frontier'],
                   ['2025-baseline', '2025 Baseline'],
                 ] as const
@@ -595,285 +451,270 @@ export default function TrueIndexSection({
                 </button>
               ))}
             </div>
-
-            <div className="surface-inset inline-flex rounded-xl p-0.5 text-xs">
-              <button
-                type="button"
-                onClick={() => setMode('adjusted')}
-                className={`tactile rounded-lg px-3 py-1 font-semibold ${
-                  mode === 'adjusted'
-                    ? 'bg-white text-[#08131A] shadow-xs dark:bg-[#132230] dark:text-white'
-                    : 'text-[#3D515C] dark:text-slate-400'
-                }`}
-              >
-                Difficulty-adjusted
-              </button>
-              <button
-                type="button"
-                data-testid="mode-raw"
-                onClick={() => setMode('raw')}
-                className={`tactile rounded-lg px-3 py-1 font-semibold ${
-                  mode === 'raw'
-                    ? 'bg-white text-[#08131A] shadow-xs dark:bg-[#132230] dark:text-white'
-                    : 'text-[#3D515C] dark:text-slate-400'
-                }`}
-              >
-                Raw mean
-              </button>
-            </div>
           </div>
         </div>
       </div>
 
-      {anyUnverified && (
-        <div className="flex items-start gap-2.5 rounded-xl border border-[#FDE68A] bg-[#FFFBEB] px-4 py-3 text-xs text-[#92400E] dark:border-amber-500/30 dark:bg-amber-950/50 dark:text-amber-200">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#D97706] dark:text-amber-400" />
-          <p>
-            <strong>Illustrative draft data:</strong> model scores are placeholder seed values pending
-            verification and must not be cited.
-          </p>
-        </div>
-      )}
-
-      {!connectivity.connected && (
+      {/* Live Bipartite Bridge Warning Banner */}
+      {activeBridge.weak_bridge_warning && (
         <div
-          data-testid="disconnected-graph-banner"
+          data-testid="bridge-warning-banner"
           role="alert"
-          className="flex items-start gap-3 rounded-xl border border-[#FDE68A] bg-[#FFFBEB] px-4 py-3 text-xs text-[#92400E] dark:border-amber-500/35 dark:bg-amber-950/55 dark:text-amber-200"
+          className="flex items-start gap-3 rounded-2xl border border-[#FDE68A] bg-[#FFFBEB] p-4 text-xs text-[#92400E] sm:p-5 dark:border-amber-500/35 dark:bg-amber-950/55 dark:text-amber-200"
         >
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#D97706] dark:text-amber-400" />
-          <div className="space-y-1">
-            <p className="font-bold">
-              Disconnected Clean Pool Bipartite Graph ({connectivity.components.length} disjoint subgraphs)
-            </p>
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="text-sm font-bold">
+                Structural Bridge Fragility Warning (min_vertex_cut = {activeBridge.min_vertex_cut})
+              </p>
+              <span className="tnum rounded-md border border-[#FCD34D] bg-white/80 px-2 py-0.5 text-[11px] font-semibold text-[#92400E] dark:border-amber-500/40 dark:bg-amber-950/80 dark:text-amber-200">
+                Fiedler λ₂ = {activeBridge.fiedler_value.toFixed(4)}
+              </span>
+              <span className="tnum rounded-md border border-[#FCD34D] bg-white/80 px-2 py-0.5 text-[11px] font-semibold text-[#92400E] dark:border-amber-500/40 dark:bg-amber-950/80 dark:text-amber-200">
+                {activeBridge.n_models} models × {activeBridge.n_benchmarks} suites ({activeBridge.n_edges} edges)
+              </span>
+            </div>
             <p className="leading-relaxed">
-              Cross-cohort ranks are <strong>non-transitive</strong> because zero Clean Pool benchmarks bridge these model subsets. Compare models strictly within connected components:
-            </p>
-            <ul className="list-disc space-y-0.5 pl-4">
-              {connectivity.components.map((comp, idx) => (
-                <li key={idx}>
-                  <strong>Component {idx + 1}:</strong>{' '}
-                  {comp.models.map((mid) => modelMetaById[mid]?.name ?? mid).join(', ')} (
-                  {comp.benchmarks.map((slug) => benchmarkNames[slug] ?? slug).join(', ')})
-                </li>
+              Cross-cohort comparisons between <strong>2025 baseline</strong> and{' '}
+              <strong>2026 frontier</strong> models currently depend on a single bridging benchmark
+              ({activeBridge.bridge_benchmarks.map((slug, idx) => (
+                <span key={slug}>
+                  {idx > 0 ? ', ' : ''}
+                  <a
+                    href={`/benchmarks/${slug}/`}
+                    className="font-bold underline decoration-amber-500/60 underline-offset-2 hover:text-[#78350F] dark:hover:text-amber-100"
+                  >
+                    {benchmarkNames[slug] ?? slug}
+                  </a>
+                </span>
               ))}
-            </ul>
+              {activeBridge.bridge_models.length > 0 && (
+                <span>
+                  {activeBridge.bridge_benchmarks.length > 0 ? ' and model ' : ''}
+                  {activeBridge.bridge_models.join(', ')}
+                </span>
+              )}
+              ). Removing that articulation vertex splits the Clean Pool bipartite graph.
+            </p>
           </div>
         </div>
       )}
 
-      {eligibleRows.length === 0 ? (
+      {/* Expandable v1 vs v2 Methodology Diff Drawer */}
+      {diffDrawerOpen && (
+        <div
+          data-testid="v1-v2-diff-drawer"
+          className="glass-card space-y-3 rounded-2xl border-[#0A8A7E]/30 p-4 sm:p-5 dark:border-[#2EE6C5]/30"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="text-sm font-bold text-[#08131A] dark:text-white">
+                Reproducibility Audit: Clinical True Index v1 vs. Bradley-Terry v2
+              </h3>
+              <p className="text-xs text-[#3D515C] dark:text-slate-400">
+                Comparing frozen v1 difficulty-adjusted means against v2 scale-invariant pairwise calibration ({v1VsV2Diff.n_overlap} overlapping models).
+              </p>
+            </div>
+            <div className="tnum flex flex-wrap gap-2 text-xs font-semibold">
+              <span className="rounded-lg bg-[#E6F7F5] px-2.5 py-1 text-[#076E64] dark:bg-teal-950/60 dark:text-[#2EE6C5]">
+                Spearman ρ = {v1VsV2Diff.spearman_rho?.toFixed(4) ?? '—'}
+              </span>
+              <span className="rounded-lg bg-[#E6F7F5] px-2.5 py-1 text-[#076E64] dark:bg-teal-950/60 dark:text-[#2EE6C5]">
+                Kendall τ-b = {v1VsV2Diff.kendall_tau_b?.toFixed(4) ?? '—'}
+              </span>
+              <span className="rounded-lg bg-[#EDF3F4] px-2.5 py-1 text-[#3D515C] dark:bg-[#132230] dark:text-slate-200">
+                Max |Δ rank| = {v1VsV2Diff.max_abs_rank_shift}
+              </span>
+            </div>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[640px] border-collapse text-left text-xs">
+              <thead>
+                <tr className="border-b border-[#DCE5E6] text-[#5A6F7B] dark:border-white/10 dark:text-slate-400">
+                  <th className="py-2 pr-3 font-semibold">Model</th>
+                  <th className="px-3 py-2 font-semibold">v1 Rank → v2 Rank</th>
+                  <th className="px-3 py-2 font-semibold">Shift</th>
+                  <th className="px-3 py-2 text-right font-semibold">v1 Score</th>
+                  <th className="px-3 py-2 text-right font-semibold">v2 BT Index</th>
+                  <th className="py-2 pl-3 text-right font-semibold">Clean Suites</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#DCE5E6]/70 dark:divide-white/8">
+                {v1VsV2Diff.models.map((row) => (
+                  <tr key={row.model_id}>
+                    <td className="py-2 pr-3 font-semibold text-[#08131A] dark:text-white">
+                      {row.name}
+                    </td>
+                    <td className="tnum px-3 py-2 text-[#3D515C] dark:text-slate-300">
+                      #{row.v1_rank} → <strong className="text-[#076E64] dark:text-[#2EE6C5]">#{row.v2_rank}</strong>
+                    </td>
+                    <td className="px-3 py-2">
+                      <RankShiftBadge shift={row.rank_delta} />
+                    </td>
+                    <td className="tnum px-3 py-2 text-right text-[#3D515C] dark:text-slate-300">
+                      {row.v1_score.toFixed(2)}
+                    </td>
+                    <td className="tnum px-3 py-2 text-right font-bold text-[#08131A] dark:text-white">
+                      {row.v2_score.toFixed(2)}
+                    </td>
+                    <td className="tnum py-2 pl-3 text-right text-[#5A6F7B] dark:text-slate-400">
+                      {row.k_clean}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* Clinical True Index v2 Ranked Leaderboard */}
+      {filteredRanked.length === 0 ? (
         <div
           data-testid="true-index-empty"
           className="glass-card rounded-2xl p-8 text-center text-sm text-[#475569] dark:text-slate-400"
         >
-          {!includeUnverified ? (
-            <p>
-              No verified score records yet. Toggle &ldquo;Include unverified drafts&rdquo; ON or
-              populate verified measurements in <code className="font-mono text-xs">registry/scores/*.yaml</code>.
-            </p>
-          ) : activeScenario.models.every((m) => m.raw_unfiltered_mean === null) ? (
-            <div className="mx-auto max-w-2xl space-y-2.5">
-              <p className="font-semibold text-[#0F172A] dark:text-white">
-                Awaiting Verified Model Evaluations (0 Score Records Loaded)
-              </p>
-              <p className="text-xs text-[#475569] dark:text-slate-400">
-                All seeded RNG placeholder scores have been quarantined to{' '}
-                <code className="font-mono">registry/backlog/draft_seed_archive/</code>. Populate
-                verified model runs in <code className="font-mono">registry/scores/*.yaml</code>{' '}
-                (≥3 Clean Pool benchmarks per model) to activate Clinical True Index v1 rankings.
-              </p>
-              <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs">
-                {activeScenario.clean_pool.map((slug) => (
-                  <a
-                    key={slug}
-                    href={`/benchmarks/${slug}/`}
-                    className="rounded-full border border-[#99F6E4] bg-[#F0FDFA] px-2.5 py-1 font-semibold text-[#0F766E] transition-colors hover:border-[#0D9488] dark:border-teal-500/40 dark:bg-teal-950/50 dark:text-teal-300"
-                  >
-                    Clean Pool: {benchmarkNames[slug] ?? slug} ↗
-                  </a>
-                ))}
-                <a
-                  href="/methodology/#true-index-math"
-                  className="rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 font-medium text-[#475569] transition-colors hover:border-[#0D9488] hover:text-[#0F172A] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:text-white"
-                >
-                  True Index Math →
-                </a>
-                <a
-                  href="/api/"
-                  className="rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 font-medium text-[#475569] transition-colors hover:border-[#0D9488] hover:text-[#0F172A] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:text-white"
-                >
-                  Inspect API →
-                </a>
-              </div>
-            </div>
-          ) : (
-            <div className="mx-auto max-w-2xl space-y-2.5">
-              <p className="font-semibold text-[#0F172A] dark:text-white">
-                No models meet the minimum 3-benchmark Clean Pool coverage floor for this filter
-                combination.
-              </p>
-              <p className="text-xs text-[#475569] dark:text-slate-400">
-                Toggle &ldquo;Exclude contaminated&rdquo; OFF above to include HealthBench in the
-                Clean Pool and view live ranked models, or inspect individual Clean Pool dossiers:
-              </p>
-              <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs">
-                {activeScenario.clean_pool.map((slug) => (
-                  <a
-                    key={slug}
-                    href={`/benchmarks/${slug}/`}
-                    className="rounded-full border border-[#99F6E4] bg-[#F0FDFA] px-2.5 py-1 font-semibold text-[#0F766E] transition-colors hover:border-[#0D9488] dark:border-teal-500/40 dark:bg-teal-950/50 dark:text-teal-300"
-                  >
-                    Clean Pool: {benchmarkNames[slug] ?? slug} ↗
-                  </a>
-                ))}
-              </div>
-            </div>
-          )}
+          No ranked models match the active hardware / cohort filter combination (minimum{' '}
+          {trueIndexV2.config.min_clean_suites_for_rank} Clean Pool benchmarks required).
         </div>
       ) : (
-        <div className="grid gap-5 lg:grid-cols-2">
-          {/* Before: Raw Unfiltered Leaderboard */}
-          <div className="glass-card rounded-2xl p-4 sm:p-5">
-            <div className="mb-3 flex items-center justify-between">
-              <div>
-                <h3 className="text-sm font-bold text-[#08131A] dark:text-white">
-                  Before: Raw Unfiltered Leaderboard
-                </h3>
-                <p className="text-[11px] text-[#3D515C] dark:text-slate-400">
-                  Unweighted mean across all covered benchmarks (including saturated &amp; exposed)
-                </p>
-              </div>
-              <span className="tnum rounded-md bg-[#EBF1F2] px-2 py-0.5 text-[11px] font-semibold text-[#3D515C] dark:bg-[#132230] dark:text-slate-300">
-                n = {rawOrdered.length}
-              </span>
-            </div>
+        <div className="glass-card overflow-x-auto rounded-2xl border-[#0A8A7E]/30 dark:border-[#2EE6C5]/30">
+          <table className="w-full min-w-[920px] border-collapse text-left text-xs">
+            <thead>
+              <tr className="border-b border-[#DCE5E6] bg-[#F5F8F8]/90 text-xs font-semibold text-[#3D515C] dark:border-white/10 dark:bg-[#070F16]/80 dark:text-slate-300">
+                <th className="w-12 px-4 py-3 text-right">Rank</th>
+                <th className="w-14 px-2 py-3 text-center">vs v1</th>
+                <th className="px-3 py-3">Model</th>
+                <th className="px-3 py-3">BT Index (0–100)</th>
+                <th className="px-3 py-3">95% Bootstrap CI</th>
+                <th className="px-3 py-3">LOBO Rank Range</th>
+                <th className="px-3 py-3">Harness / Length Variance</th>
+                <th className="px-4 py-3 text-right">Clean Coverage</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#DCE5E6]/75 dark:divide-white/8">
+              {filteredRanked.map((r) => {
+                const meta = modelMetaById[r.model_id];
+                const diffRow = !independentOnly ? v1DiffById[r.model_id] : undefined;
+                const shift = diffRow ? diffRow.rank_delta : null;
+                const hasHarnessVar =
+                  r.max_harness_range_pp !== null && r.max_harness_range_pp > 0;
+                const hasLenPenalty =
+                  r.length_penalty_observed_pp !== null && r.length_penalty_observed_pp > 0;
 
-            <div className="divide-y divide-[#DCE5E6]/75 dark:divide-white/8">
-              {rawOrdered.map((r) => (
-                <div
-                  key={r.model_id}
-                  className="flex h-[56px] items-center justify-between gap-2 px-2 text-xs"
-                >
-                  <div className="flex min-w-0 items-center gap-2.5">
-                    <span className="tnum w-5 text-right font-bold text-[#5A6F7B] dark:text-slate-400">
-                      {r.raw_rank}
-                    </span>
-                    <div className="min-w-0">
+                return (
+                  <tr
+                    key={r.model_id}
+                    data-testid="true-index-row"
+                    data-model-id={r.model_id}
+                    data-rank={r.bt_rank}
+                    className="transition-colors hover:bg-[#F5F8F8] dark:hover:bg-white/[0.03]"
+                  >
+                    <td className="tnum px-4 py-3.5 text-right text-sm font-extrabold text-[#076E64] dark:text-[#2EE6C5]">
+                      #{r.bt_rank}
+                    </td>
+                    <td className="px-2 py-3.5 text-center">
+                      <RankShiftBadge shift={shift} />
+                    </td>
+                    <td className="px-3 py-3.5">
                       <div className="flex items-center gap-1.5">
-                        <span className="truncate font-semibold text-[#08131A] dark:text-white">
+                        <span className="text-sm font-semibold text-[#08131A] dark:text-white">
                           {r.name}
                         </span>
                         {r.open_weight && (
-                          <span
-                            title={`Open-weight (${modelMetaById[r.model_id]?.license ?? 'Open'})`}
-                            className="inline-flex items-center rounded bg-[#EFF6FF] px-1.5 py-0.5 text-[10px] font-semibold text-[#2563EB] dark:bg-sky-950/70 dark:text-sky-300"
-                          >
+                          <span className="inline-flex items-center gap-1 rounded bg-[#EFF6FF] px-1.5 py-0.5 text-[10px] font-semibold text-[#2563EB] dark:bg-sky-950/70 dark:text-sky-300">
+                            <Cpu className="h-2.5 w-2.5" />
                             Open
                           </span>
                         )}
                       </div>
-                      <span className="text-[10px] text-[#5A6F7B] dark:text-slate-400">
-                        {modelMetaById[r.model_id]?.developer ?? ''}
-                      </span>
-                    </div>
-                  </div>
-                  <span className="tnum text-sm font-bold text-[#08131A] dark:text-white">
-                    {r.raw_unfiltered_mean?.toFixed(1) ?? '—'}%
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* After: Clinical True Index v1 (Animated Reorder) */}
-          <div className="glass-card rounded-2xl border-[#0A8A7E]/30 p-4 sm:p-5 dark:border-[#2EE6C5]/30">
-            <div className="mb-3 flex items-center justify-between">
-              <div>
-                <h3 className="text-sm font-bold text-[#076E64] dark:text-[#2EE6C5]">
-                  After: Clinical True Index v1 ({mode === 'adjusted' ? 'Difficulty-Adjusted' : 'Raw Mean'})
-                </h3>
-                <p className="text-[11px] text-[#3D515C] dark:text-slate-400">
-                  Clean Pool ({activeScenario.clean_pool.length} benchmarks) · 95% bootstrap CI
-                </p>
-              </div>
-              {activeScenario.spearman_raw_vs_adjusted !== null && (
-                <span className="tnum rounded-md bg-[#E6F7F5] px-2 py-0.5 text-[11px] font-semibold text-[#076E64] dark:bg-teal-950/60 dark:text-[#2EE6C5]">
-                  Spearman ρ = {activeScenario.spearman_raw_vs_adjusted.toFixed(2)}
-                </span>
-              )}
-            </div>
-
-            <div className="relative" style={{ height: `${trueOrdered.length * ROW_HEIGHT}px` }}>
-              {trueOrdered.map((r: ScenarioModelRow, idx: number) => {
-                const rank = mode === 'adjusted' ? r.adjusted_rank : r.raw_clean_rank;
-                const val = mode === 'adjusted' ? r.adjusted_index : r.raw_clean_mean;
-                const ci = mode === 'adjusted' ? r.adjusted_ci : r.raw_clean_ci;
-                const shift =
-                  mode === 'adjusted' ? r.rank_shift_adjusted : r.rank_shift_raw_clean;
-
-                return (
-                  <div
-                    key={r.model_id}
-                    data-testid="true-index-row"
-                    data-model-id={r.model_id}
-                    data-rank={rank ?? idx + 1}
-                    style={{
-                      top: `${idx * ROW_HEIGHT}px`,
-                      height: `${ROW_HEIGHT}px`,
-                      transition: 'top 380ms cubic-bezier(0.22, 1, 0.36, 1)',
-                    }}
-                    className="absolute inset-x-0 flex items-center justify-between gap-2 border-b border-[#DCE5E6]/75 px-2 text-xs last:border-b-0 dark:border-white/8"
-                  >
-                    <div className="flex min-w-0 items-center gap-2">
-                      <span className="tnum w-5 text-right font-bold text-[#076E64] dark:text-[#2EE6C5]">
-                        {rank}
-                      </span>
-                      <RankShiftBadge shift={shift} />
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-1.5">
-                          <span className="truncate font-semibold text-[#08131A] dark:text-white">
-                            {r.name}
-                          </span>
-                          {r.open_weight && (
-                            <Cpu
-                              className="h-3 w-3 shrink-0 text-[#2563EB] dark:text-sky-400"
-                              aria-label="Open-weight model"
-                            />
-                          )}
-                        </div>
-                        <span className="tnum text-[10px] text-[#5A6F7B] dark:text-slate-400">
-                          {r.k_clean} clean · {ci ? `95% CI [${ci[0].toFixed(1)}, ${ci[1].toFixed(1)}]` : ''}
+                      <div className="mt-0.5 text-[11px] text-[#5A6F7B] dark:text-slate-400">
+                        {meta?.developer ?? ''} · {meta?.cohort ?? ''}
+                        {r.min_vram_gb ? ` · ≤${r.min_vram_gb}GB VRAM` : ''}
+                      </div>
+                    </td>
+                    <td className="px-3 py-3.5">
+                      <div className="tnum text-sm font-extrabold text-[#08131A] dark:text-white">
+                        {r.bt_index.toFixed(2)}
+                      </div>
+                      <div className="tnum text-[10px] text-[#5A6F7B] dark:text-slate-400">
+                        θ = {r.theta >= 0 ? '+' : ''}
+                        {r.theta.toFixed(3)}
+                      </div>
+                    </td>
+                    <td className="px-3 py-3.5">
+                      <div className="flex items-center gap-2.5">
+                        <CIWhisker
+                          value={r.bt_index}
+                          ciLow={r.ci_low}
+                          ciHigh={r.ci_high}
+                          isDark={isDark}
+                        />
+                        <span className="tnum text-[11px] font-medium text-[#3D515C] dark:text-slate-300">
+                          [{r.ci_low.toFixed(1)}, {r.ci_high.toFixed(1)}]
                         </span>
                       </div>
-                    </div>
-
-                    <div className="flex items-center gap-2.5">
-                      <div className="hidden sm:block">
-                        {val !== null && (
-                          <CIWhisker
-                            value={val}
-                            ci={ci}
-                            minVal={minTrack}
-                            maxVal={maxTrack}
-                            isDark={isDark}
-                          />
+                    </td>
+                    <td className="px-3 py-3.5">
+                      <div
+                        className="tnum font-semibold text-[#08131A] dark:text-slate-200"
+                        title={
+                          r.most_influential_benchmark
+                            ? `Most influential benchmark: ${benchmarkNames[r.most_influential_benchmark] ?? r.most_influential_benchmark} (max shift ${r.lobo_max_rank_shift})`
+                            : undefined
+                        }
+                      >
+                        Rank #{r.lobo_best_rank}–#{r.lobo_worst_rank}
+                      </div>
+                      {r.most_influential_benchmark && (
+                        <div className="text-[10px] text-[#5A6F7B] dark:text-slate-400">
+                          Top driver:{' '}
+                          <a
+                            href={`/benchmarks/${r.most_influential_benchmark}/`}
+                            className="font-medium text-[#076E64] hover:underline dark:text-[#2EE6C5]"
+                          >
+                            {benchmarkNames[r.most_influential_benchmark] ?? r.most_influential_benchmark}
+                          </a>
+                        </div>
+                      )}
+                    </td>
+                    <td className="px-3 py-3.5">
+                      <div className="flex flex-wrap gap-1">
+                        {hasHarnessVar && (
+                          <span className="tnum rounded-full border border-[#FDE68A] bg-[#FFFBEB] px-2 py-0.5 text-[10px] font-semibold text-[#B45309] dark:border-amber-500/40 dark:bg-amber-950/60 dark:text-amber-300">
+                            Harness Δ {r.max_harness_range_pp?.toFixed(1)}pp
+                          </span>
+                        )}
+                        {hasLenPenalty && (
+                          <span className="tnum rounded-full border border-[#FECACA] bg-[#FEF2F2] px-2 py-0.5 text-[10px] font-semibold text-[#DC2626] dark:border-rose-500/40 dark:bg-rose-950/60 dark:text-rose-300">
+                            Verbosity −{r.length_penalty_observed_pp?.toFixed(1)}pp
+                          </span>
+                        )}
+                        {!hasHarnessVar && !hasLenPenalty && (
+                          <span className="text-[11px] text-[#94A3B8] dark:text-slate-500">—</span>
                         )}
                       </div>
-                      <span className="tnum w-12 text-right text-sm font-bold text-[#08131A] dark:text-white">
-                        {val !== null ? `${val.toFixed(1)}%` : '—'}
-                      </span>
-                    </div>
-                  </div>
+                    </td>
+                    <td className="px-4 py-3.5 text-right">
+                      <div className="tnum font-semibold text-[#08131A] dark:text-slate-200">
+                        {r.k_clean} clean
+                      </div>
+                      <div className="tnum text-[10px] text-[#5A6F7B] dark:text-slate-400">
+                        {r.independent_clean_count} indep.
+                      </div>
+                    </td>
+                  </tr>
                 );
               })}
-            </div>
-          </div>
+            </tbody>
+          </table>
         </div>
       )}
 
       {/* Emerging / Partial-Coverage Shelf (1-2 Clean Suites) */}
-      {partialRows.length > 0 && (
+      {filteredEmerging.length > 0 && (
         <div data-testid="emerging-coverage-shelf" className="glass-card rounded-2xl p-4 sm:p-5">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -881,16 +722,16 @@ export default function TrueIndexSection({
                 Emerging Coverage (1–2 Clean Suites)
               </h3>
               <p className="text-xs text-[#3D515C] dark:text-slate-400">
-                Open-weight and newly released models with 1–2 verified Clean Pool scores awaiting a 3rd benchmark to enter ranked Clinical True Index standings.
+                Models with 1–2 verified Clean Pool scores awaiting a 3rd suite to enter Bradley-Terry v2 rankings.
               </p>
             </div>
             <span className="tnum rounded-full border border-[#DCE5E6] bg-[#F5F8F8] px-2.5 py-0.5 text-[11px] font-semibold text-[#3D515C] dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-300">
-              {partialRows.length} partial model{partialRows.length === 1 ? '' : 's'}
+              {filteredEmerging.length} partial model{filteredEmerging.length === 1 ? '' : 's'}
             </span>
           </div>
 
           <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-            {partialRows.map((pm) => {
+            {filteredEmerging.map((pm) => {
               const meta = modelMetaById[pm.model_id];
               return (
                 <div
@@ -920,17 +761,21 @@ export default function TrueIndexSection({
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap gap-1.5">
-                    {pm.clean_benchmarks.map((slug) => (
-                      <a
-                        key={slug}
-                        href={`/benchmarks/${slug}/`}
-                        className="tnum inline-flex items-center gap-1 rounded-md border border-[#DCE5E6] bg-white px-2 py-0.5 text-[11px] font-medium text-[#076E64] no-underline hover:border-[#0A8A7E] dark:border-white/15 dark:bg-[#0C1620] dark:text-[#2EE6C5] dark:hover:border-[#2EE6C5]"
-                      >
-                        <span>{benchmarkNames[slug] ?? slug}:</span>
-                        <strong>{pm.clean_scores[slug]?.toFixed(1)}%</strong>
-                      </a>
-                    ))}
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
+                    <div className="flex flex-wrap gap-1.5">
+                      {pm.clean_benchmarks.map((slug) => (
+                        <a
+                          key={slug}
+                          href={`/benchmarks/${slug}/`}
+                          className="inline-flex items-center rounded-md border border-[#DCE5E6] bg-white px-2 py-0.5 text-[11px] font-medium text-[#076E64] no-underline hover:border-[#0A8A7E] dark:border-white/15 dark:bg-[#0C1620] dark:text-[#2EE6C5]"
+                        >
+                          {benchmarkNames[slug] ?? slug}
+                        </a>
+                      ))}
+                    </div>
+                    <span className="tnum font-semibold text-[#08131A] dark:text-slate-200">
+                      Mean {pm.raw_clean_mean.toFixed(1)}%
+                    </span>
                   </div>
                 </div>
               );
@@ -939,8 +784,8 @@ export default function TrueIndexSection({
         </div>
       )}
 
-      {/* Exam-Maxxing Radar */}
-      {examRows.length > 0 ? (
+      {/* Exam-Maxxing Radar (preserved from v1) */}
+      {examRows.length > 0 && (
         <div className="glass-card rounded-2xl p-5 sm:p-6">
           <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
@@ -950,8 +795,8 @@ export default function TrueIndexSection({
               <p className="text-xs text-[#3D515C] dark:text-slate-400">
                 Exposed Pool Mean minus Clean Pool Mean, centered on cohort median (
                 <span className="tnum font-semibold text-[#08131A] dark:text-white">
-                  {activeScenario.median_boost_pp !== null
-                    ? `${activeScenario.median_boost_pp >= 0 ? '+' : ''}${activeScenario.median_boost_pp.toFixed(1)}pp`
+                  {defaultScenario.median_boost_pp !== null
+                    ? `${defaultScenario.median_boost_pp >= 0 ? '+' : ''}${defaultScenario.median_boost_pp.toFixed(1)}pp`
                     : 'N/A'}
                 </span>
                 ). Coral red (≥ +8.0pp) signals disproportionate board-exam memorization.
@@ -982,174 +827,33 @@ export default function TrueIndexSection({
             </p>
           )}
         </div>
-      ) : (
-        <div
-          data-testid="exam-radar-empty"
-          className="rounded-2xl border border-dashed border-[#CBD5E1] bg-white/70 p-6 text-center text-xs text-[#475569] dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-400"
-        >
-          <p className="font-semibold text-[#0F172A] dark:text-white">
-            Exam-Maxxing Radar: Awaiting Verified Scores
-          </p>
-          <p className="mt-1">
-            Cohort-relative Exam-Maxxing bars render automatically once models have ≥2 verified Clean
-            Pool benchmarks and ≥2 verified Exposed Pool benchmarks.
-          </p>
-        </div>
       )}
 
-      {/* Expandable Drawers */}
-      <div className="grid gap-4 md:grid-cols-2">
-        <details className="glass-card rounded-2xl p-4 text-xs">
-          <summary className="cursor-pointer font-semibold text-[#0F172A] dark:text-white">
-            Insufficient Coverage ({ineligibleRows.length} model{ineligibleRows.length === 1 ? '' : 's'} below 3-benchmark floor)
-          </summary>
-          <div className="mt-3 space-y-2">
-            {ineligibleRows.length === 0 ? (
-              <p className="text-[#475569] dark:text-slate-400">
-                All models in this scenario meet the 3-benchmark coverage floor.
-              </p>
-            ) : (
-              ineligibleRows.map((m) => {
-                const meta = modelMetaById[m.model_id];
-                const url = meta?.homepage_url && meta.homepage_url !== 'TODO_VERIFY' ? meta.homepage_url : null;
-                return (
-                  <div
-                    key={m.model_id}
-                    className="flex items-center justify-between rounded-lg bg-[#F8FAFC] px-3 py-2 dark:bg-slate-800/60"
-                  >
-                    <div className="min-w-0">
-                      {url ? (
-                        <a
-                          href={url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="font-medium text-[#0F172A] hover:text-[#0D9488] hover:underline dark:text-slate-100 dark:hover:text-teal-300"
-                        >
-                          {m.name} ↗
-                        </a>
-                      ) : (
-                        <span className="font-medium text-[#0F172A] dark:text-slate-100">{m.name}</span>
-                      )}
-                      {meta && (
-                        <span className="ml-2 text-[10px] text-[#64748B] dark:text-slate-400">
-                          {meta.developer}
-                        </span>
-                      )}
-                    </div>
-                    <span className="tnum rounded-full bg-[#FFFBEB] px-2 py-0.5 font-semibold text-[#D97706] dark:bg-amber-950/60 dark:text-amber-300">
-                      {m.k_clean}/3 benchmarks
-                    </span>
-                  </div>
-                );
-              })
-            )}
+      {/* Expandable Methodology Details */}
+      <details className="glass-card rounded-2xl p-4 text-xs">
+        <summary className="inline-flex cursor-pointer items-center gap-1.5 font-semibold text-[#0F172A] dark:text-white">
+          <Info className="h-3.5 w-3.5 text-[#0D9488] dark:text-teal-400" />
+          Statistical Engine v2 Contract &amp; Clean Pool Diagnostics ({trueIndexV2.convergence.iterations} MM iterations, seed = {trueIndexV2.config.bootstrap_seed})
+        </summary>
+        <div className="mt-3 space-y-3 text-[#475569] dark:text-slate-400">
+          <pre className="overflow-x-auto rounded-xl border border-slate-800 bg-[#0B0F19] p-3 font-mono text-[11px] text-[#E2E8F0]">
+{`y_{ij,b}        = sigmoid((score_{i,b} - score_{j,b}) / sigma_b)   [scale-invariant]
+BT_Index_m     = 100 * sigmoid(theta_m)   [MM converged, prior epsilon = 0.5, sum(theta) = 0]
+BridgeGraph    = (M_elig, B_clean, E)     [Fiedler lambda_2 = ${activeBridge.fiedler_value.toFixed(4)}, min_vertex_cut = ${activeBridge.min_vertex_cut}]`}
+          </pre>
+          <div className="flex flex-wrap gap-1.5">
+            {activePoolView.clean_pool.map((slug) => (
+              <a
+                key={slug}
+                href={`/benchmarks/${slug}/`}
+                className="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 text-[11px] font-medium text-[#0F766E] hover:border-[#0D9488] hover:underline dark:border-slate-700 dark:bg-slate-800 dark:text-teal-300"
+              >
+                {benchmarkNames[slug] ?? slug}
+              </a>
+            ))}
           </div>
-        </details>
-
-        <details className="glass-card rounded-2xl p-4 text-xs">
-          <summary className="inline-flex cursor-pointer items-center gap-1.5 font-semibold text-[#0F172A] dark:text-white">
-            <Info className="h-3.5 w-3.5 text-[#0D9488] dark:text-teal-400" />
-            Formula &amp; Pool Diagnostics (μ̄_clean = {activeScenario.mu_clean_bar?.toFixed(2) ?? 'N/A'})
-          </summary>
-          <div className="mt-3 space-y-3 text-[#475569] dark:text-slate-400">
-            <pre className="overflow-x-auto rounded-xl border border-slate-800 bg-[#0B0F19] p-3 font-mono text-[11px] text-[#E2E8F0]">
-{`Adjusted_{m,b} = clamp(Score_{m,b} - (mu_b - mu_clean_bar), 0, 100)
-TrueIndex_m    = sum(w_tier * Adjusted_{m,b}) / sum(w_tier)   [S=1.25, A=1.0]
-ExamBoost_m    = Mean(ExposedPool_m) - Mean(CleanPool_m)`}
-            </pre>
-            <div>
-              <p className="font-semibold text-[#0F172A] dark:text-white">
-                Clean Pool ({activeScenario.clean_pool.length}):
-              </p>
-              <div className="mt-1 flex flex-wrap gap-1.5">
-                {activeScenario.clean_pool.length === 0 ? (
-                  <span>None</span>
-                ) : (
-                  activeScenario.clean_pool.map((slug) => (
-                    <a
-                      key={slug}
-                      href={`/benchmarks/${slug}/`}
-                      className="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 text-[11px] font-medium text-[#0F766E] hover:border-[#0D9488] hover:underline dark:border-slate-700 dark:bg-slate-800 dark:text-teal-300"
-                    >
-                      {benchmarkNames[slug] ?? slug}
-                    </a>
-                  ))
-                )}
-              </div>
-            </div>
-            <div>
-              <p className="font-semibold text-[#0F172A] dark:text-white">
-                Exposed Pool ({activeScenario.exposed_pool.length}):
-              </p>
-              <div className="mt-1 flex flex-wrap gap-1.5">
-                {activeScenario.exposed_pool.length === 0 ? (
-                  <span>None</span>
-                ) : (
-                  activeScenario.exposed_pool.map((slug) => (
-                    <a
-                      key={slug}
-                      href={`/benchmarks/${slug}/`}
-                      className="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 text-[11px] font-medium text-[#475569] hover:border-[#0D9488] hover:text-[#0F766E] hover:underline dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:text-teal-300"
-                    >
-                      {benchmarkNames[slug] ?? slug}
-                    </a>
-                  ))
-                )}
-              </div>
-            </div>
-            {activeScenario.clean_pool.length > 0 && (
-              <div className="overflow-x-auto">
-                <table className="w-full border-collapse text-left text-[11px]">
-                  <thead>
-                    <tr className="border-b border-[#E2E8F0] dark:border-slate-800">
-                      <th className="py-1 font-semibold text-[#0F172A] dark:text-slate-200">Clean benchmark</th>
-                      <th className="py-1 font-semibold text-[#0F172A] dark:text-slate-200">μ_b</th>
-                      <th className="py-1 font-semibold text-[#0F172A] dark:text-slate-200">σ_b</th>
-                      <th className="py-1 font-semibold text-[#0F172A] dark:text-slate-200">n</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#F1F5F9] dark:divide-slate-800/80">
-                    {activeScenario.clean_pool.map((slug) => {
-                      const st = activeScenario.benchmark_stats[slug];
-                      return (
-                        <tr key={slug}>
-                          <td className="py-1">
-                            <a
-                              href={`/benchmarks/${slug}/`}
-                              className="font-medium text-[#0F766E] hover:underline dark:text-teal-300"
-                            >
-                              {benchmarkNames[slug] ?? slug}
-                            </a>
-                          </td>
-                          <td className="tnum py-1">{st ? st.mu.toFixed(1) : '—'}</td>
-                          <td className="tnum py-1">{st ? st.sigma.toFixed(1) : '—'}</td>
-                          <td className="tnum py-1">
-                            {st ? (
-                              <span className="inline-flex items-center gap-1">
-                                <span>{st.n}</span>
-                                {st.normalized === false && (
-                                  <span
-                                    title="Excluded from μ_b normalization (n < 2 models)"
-                                    className="rounded bg-[#FFFBEB] px-1 text-[10px] font-semibold text-[#92400E] dark:bg-amber-950/60 dark:text-amber-300"
-                                  >
-                                    unnorm
-                                  </span>
-                                )}
-                              </span>
-                            ) : (
-                              0
-                            )}
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </div>
-        </details>
-      </div>
+        </div>
+      </details>
     </section>
   );
 }

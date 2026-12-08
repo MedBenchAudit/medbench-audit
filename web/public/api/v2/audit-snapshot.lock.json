@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "engine_version": "1.5.0",
-  "git_commit": "d0e3893e834b35932f6ebfd8832d654d0d5ec151",
+  "git_commit": "47d5c02594b4a842c4bd1cbf88d116dac02a21d6",
   "counts": {
     "benchmarks": 21,
     "backlog_benchmarks": 24,
@@ -10,13 +10,13 @@
     "discrepancies": 6,
     "disputes": 0
   },
-  "registry_tree_sha256": "7c1a32065cbd1ccbab8e4cc08805c94a3be40023efb8550b621af5f76e2cc63b",
+  "registry_tree_sha256": "4cac7ce5a0bd68f17154868b89be20866f5197008b20c434369861ff983454bb",
   "files": {
     "benchmarks/agentclinic.yaml": "8dc4927d4c2b1f8ebd10517e698f9a278f3aa9ac449671f130641a664b69bb6f",
     "benchmarks/apex-1-gp.yaml": "5d4f5760ca83ec516261f804c5ac438c5bb9adb90b897d5f9ee6050fec8f899b",
     "benchmarks/bedside-bench.yaml": "a80c0d8382bdae267a85384cc8bb4b344cbf8eb53f598393b28b0600fab98bbd",
     "benchmarks/dayjob-healthcare.yaml": "cf487a859be69a2212505a9a04abf43b1be44cd189c02432de4af39597d37488",
-    "benchmarks/healthadminbench.yaml": "c5f70df9e5cb3fc99999410501bb44a9051b2b3c27fab6f48bd0a2b0848f8ef1",
+    "benchmarks/healthadminbench.yaml": "c5728ab1830157e227b9de8d8ae563ebb54443349acb00d965692d4df7fd4934",
     "benchmarks/healthbench-hard.yaml": "de06926bbfd31168d1d55df265da133b218492a389065e83fc132cabfcf92d35",
     "benchmarks/healthbench-professional.yaml": "8cbfdcde8a4b4d9d41ee8e450eddf8fabe3e33c14c76251b08af3729641572d7",
     "benchmarks/healthbench.yaml": "ebdcb31fd2aa6a0198f11cc152d6a7a09f7cc1a805cf953ad93be81685d902a5",
@@ -25,7 +25,7 @@
     "benchmarks/medhelm.yaml": "0eb587d1233b0bcb3dc7c99841327e6f62f1255e5fbf94f2c346384e9b8238cb",
     "benchmarks/medmcqa.yaml": "4b62e29db21762023df104f6ababc2099c0e10d6c13df1e979cbcfc36a775542",
     "benchmarks/medqa-usmle.yaml": "5985c864394035e06e94ff3f859dc2a54aaaa3a26a8e55881a2384ec808f4399",
-    "benchmarks/mlcr-aa.yaml": "b1017bdb76b760aba9de36e031fe5a3dce2dc5617544c25cef3c1594df79b0a7",
+    "benchmarks/mlcr-aa.yaml": "bb399bc2e1675c1c3b8c37ce7c5737651543e5da9a9d608ed33284573f0f928f",
     "benchmarks/mmlu-professional-medicine.yaml": "8254aff5d6d7d88a75bb580dc0a4753f22373b7382bf8e48796279f39a0df92f",
     "benchmarks/physicianbench.yaml": "eb0eaa6e47c8772b83fbe8124e89e89ca8191cc71ca16c6c2c6c7883c4ac2df3",
     "benchmarks/protege-dermatology.yaml": "db5bf345bb49d79129ff1472d332253c441e8b691e3e9e4b63cc6faf540672ab",

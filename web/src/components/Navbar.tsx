@@ -11,6 +11,7 @@ interface NavbarProps {
 const LINKS = [
   { href: '/', label: 'Home' },
   { href: '/observatory/', label: 'Observatory' },
+  { href: '/atlas/', label: 'Atlas' },
   { href: '/picker/', label: 'Picker' },
   { href: '/graveyard/', label: 'Graveyard' },
   { href: '/methodology/', label: 'Methodology' },

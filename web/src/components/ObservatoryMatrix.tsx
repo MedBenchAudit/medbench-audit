@@ -1,13 +1,31 @@
 import { useEffect, useMemo, useState } from 'react';
 import Fuse from 'fuse.js';
-import { ArrowDown, ArrowUp, ArrowUpDown, ExternalLink, Scale, Search, X } from 'lucide-react';
+import {
+  ArrowDown,
+  ArrowUp,
+  ArrowUpDown,
+  ChevronDown,
+  ChevronUp,
+  ExternalLink,
+  RotateCcw,
+  Scale,
+  Search,
+  SlidersHorizontal,
+  X,
+} from 'lucide-react';
 import { AXIS_META, SHOW_DRAFTS, TIER_STYLES } from '../lib/config';
 import { readParams, writeParams } from '../lib/urlState';
 import type {
   AccessLevel,
+  AxisKey,
   BenchmarkEntry,
+  BenchmarkStabilityRow,
+  ClinicalModality,
+  ClinicalRiskTier,
   HealthStatus,
   Modality,
+  PolicyPresetKey,
+  StabilityReportV2,
   TaskTier,
   Tier,
 } from '../lib/types';
@@ -15,9 +33,10 @@ import CompareModal from './CompareModal';
 
 interface ObservatoryMatrixProps {
   benchmarks: BenchmarkEntry[];
+  stability?: StabilityReportV2;
 }
 
-type SortField = 'rank' | 'name' | 'task' | 'modality' | 'composite';
+type SortField = 'rank' | 'name' | 'task' | 'modality' | 'composite' | 'stability';
 type SortDir = 'asc' | 'desc';
 
 const ALL_TIERS: Tier[] = ['S', 'A', 'B', 'C', 'D'];
@@ -25,23 +44,75 @@ const ALL_TASKS: TaskTier[] = ['Document/Communicate', 'Detect/Interpret', 'Act/
 const ALL_MODALITIES: Modality[] = ['Text', 'Multimodal', 'Agentic'];
 const ALL_ACCESS: AccessLevel[] = ['Private', 'Gated', 'Open'];
 const ALL_HEALTH: HealthStatus[] = ['ACTIVE', 'SATURATED', 'RETIRED'];
+const PRESET_KEYS: PolicyPresetKey[] = [
+  'balanced_default',
+  'hospital_deployment',
+  'frontier_research',
+];
+
+const CONSTRUCT_MODALITY_LABELS: Array<{ key: ClinicalModality; label: string }> = [
+  { key: 'single_turn_mcq', label: 'MCQ' },
+  { key: 'multi_turn_dialogue', label: 'Dialogue' },
+  { key: 'ehr_tool_agent', label: 'EHR Agent' },
+  { key: 'multimodal_imaging', label: 'Imaging' },
+  { key: 'clinical_documentation', label: 'Docs' },
+];
+
+const CONSTRUCT_RISK_LABELS: Array<{ key: ClinicalRiskTier; label: string }> = [
+  { key: 'administrative', label: 'Administrative' },
+  { key: 'documentation', label: 'Documentation' },
+  { key: 'triage', label: 'Triage' },
+  { key: 'clinical_decision_support', label: 'Decision Support' },
+];
 
 function toggleInList<T>(list: T[], item: T): T[] {
   return list.includes(item) ? list.filter((x) => x !== item) : [...list, item];
 }
 
-export default function ObservatoryMatrix({ benchmarks }: ObservatoryMatrixProps) {
+function tierForScore(score: number): Tier {
+  if (score >= 8.5) return 'S';
+  if (score >= 7.0) return 'A';
+  if (score >= 5.0) return 'B';
+  if (score >= 3.0) return 'C';
+  return 'D';
+}
+
+function stabilityBadgeStyle(pct: number): string {
+  if (pct >= 95) {
+    return 'border-[#A7F3D0] bg-[#ECFDF5] text-[#059669] dark:border-emerald-500/35 dark:bg-emerald-950/50 dark:text-emerald-300';
+  }
+  if (pct >= 70) {
+    return 'border-[#99F6E4] bg-[#F0FDFA] text-[#0F766E] dark:border-teal-500/35 dark:bg-teal-950/50 dark:text-teal-300';
+  }
+  return 'border-[#FDE68A] bg-[#FFFBEB] text-[#B45309] dark:border-amber-500/40 dark:bg-amber-950/60 dark:text-amber-300';
+}
+
+export default function ObservatoryMatrix({ benchmarks, stability }: ObservatoryMatrixProps) {
   const [query, setQuery] = useState('');
   const [tiers, setTiers] = useState<Tier[]>([]);
   const [tasks, setTasks] = useState<TaskTier[]>([]);
   const [modalities, setModalities] = useState<Modality[]>([]);
   const [accesses, setAccesses] = useState<AccessLevel[]>([]);
   const [healths, setHealths] = useState<HealthStatus[]>([]);
+  const [constructMods, setConstructMods] = useState<ClinicalModality[]>([]);
+  const [constructRisks, setConstructRisks] = useState<ClinicalRiskTier[]>([]);
   const [verifiedOnly, setVerifiedOnly] = useState(false);
   const [sortField, setSortField] = useState<SortField>('composite');
   const [sortDir, setSortDir] = useState<SortDir>('desc');
   const [compareSlugs, setCompareSlugs] = useState<string[]>([]);
   const [modalOpen, setModalOpen] = useState(false);
+
+  const [presetKey, setPresetKey] = useState<PolicyPresetKey>('balanced_default');
+  const [customDrawerOpen, setCustomDrawerOpen] = useState(false);
+  const [customActive, setCustomActive] = useState(false);
+  const [customWeightsPct, setCustomWeightsPct] = useState<Record<AxisKey, number>>({
+    privacy: 25,
+    originality: 20,
+    freshness: 15,
+    grading: 20,
+    safety: 10,
+    scope: 10,
+  });
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
@@ -63,9 +134,21 @@ export default function ObservatoryMatrix({ benchmarks }: ObservatoryMatrixProps
     if (ac.length) setAccesses(ac);
     const hl = split('health').filter((v): v is HealthStatus => ALL_HEALTH.includes(v as HealthStatus));
     if (hl.length) setHealths(hl);
+    const cm = split('cmod').filter((v): v is ClinicalModality =>
+      CONSTRUCT_MODALITY_LABELS.some((x) => x.key === v),
+    );
+    if (cm.length) setConstructMods(cm);
+    const cr = split('crisk').filter((v): v is ClinicalRiskTier =>
+      CONSTRUCT_RISK_LABELS.some((x) => x.key === v),
+    );
+    if (cr.length) setConstructRisks(cr);
+    const pk = p.get('preset') as PolicyPresetKey | null;
+    if (pk && PRESET_KEYS.includes(pk)) setPresetKey(pk);
     if (p.get('verified') === '1') setVerifiedOnly(true);
     const sf = p.get('sort') as SortField | null;
-    if (sf && ['rank', 'name', 'task', 'modality', 'composite'].includes(sf)) setSortField(sf);
+    if (sf && ['rank', 'name', 'task', 'modality', 'composite', 'stability'].includes(sf)) {
+      setSortField(sf);
+    }
     const sd = p.get('dir') as SortDir | null;
     if (sd && ['asc', 'desc'].includes(sd)) setSortDir(sd);
     const validSlugs = new Set(benchmarks.map((b) => b.slug));
@@ -89,12 +172,15 @@ export default function ObservatoryMatrix({ benchmarks }: ObservatoryMatrixProps
         modality: modalities.length ? modalities.join(',') : null,
         access: accesses.length ? accesses.join(',') : null,
         health: healths.length ? healths.join(',') : null,
+        cmod: constructMods.length ? constructMods.join(',') : null,
+        crisk: constructRisks.length ? constructRisks.join(',') : null,
+        preset: presetKey,
         verified: verifiedOnly ? '1' : null,
         sort: sortField,
         dir: sortDir,
         compare: compareSlugs.length ? compareSlugs.join(',') : null,
       },
-      { sort: 'composite', dir: 'desc' },
+      { sort: 'composite', dir: 'desc', preset: 'balanced_default' },
     );
   }, [
     hydrated,
@@ -104,11 +190,111 @@ export default function ObservatoryMatrix({ benchmarks }: ObservatoryMatrixProps
     modalities,
     accesses,
     healths,
+    constructMods,
+    constructRisks,
+    presetKey,
     verifiedOnly,
     sortField,
     sortDir,
     compareSlugs,
   ]);
+
+  const activePreset = stability?.presets[presetKey];
+
+  const normalizedCustomWeights = useMemo(() => {
+    const sum = Object.values(customWeightsPct).reduce((acc, v) => acc + v, 0);
+    if (sum <= 0) {
+      return { privacy: 0.25, originality: 0.2, freshness: 0.15, grading: 0.2, safety: 0.1, scope: 0.1 };
+    }
+    return {
+      privacy: customWeightsPct.privacy / sum,
+      originality: customWeightsPct.originality / sum,
+      freshness: customWeightsPct.freshness / sum,
+      grading: customWeightsPct.grading / sum,
+      safety: customWeightsPct.safety / sum,
+      scope: customWeightsPct.scope / sum,
+    };
+  }, [customWeightsPct]);
+
+  const activeWeights = customActive
+    ? normalizedCustomWeights
+    : (activePreset?.weights ?? normalizedCustomWeights);
+
+  const stabilityBySlug = useMemo(() => {
+    const map = new Map<string, BenchmarkStabilityRow>();
+    for (const row of stability?.benchmarks ?? []) {
+      map.set(row.slug, row);
+    }
+    return map;
+  }, [stability]);
+
+  const activeMetricsBySlug = useMemo(() => {
+    const map = new Map<
+      string,
+      { effective_score: number; tier: Tier; rank: number; veto_capped: boolean; in_clean_pool: boolean }
+    >();
+
+    if (!customActive && activePreset) {
+      for (const row of activePreset.benchmarks) {
+        map.set(row.slug, {
+          effective_score: row.effective_score,
+          tier: row.tier,
+          rank: row.rank,
+          veto_capped: row.veto_capped,
+          in_clean_pool: row.in_clean_pool,
+        });
+      }
+      return map;
+    }
+
+    const computed = benchmarks.map((b) => {
+      const raw = AXIS_META.reduce(
+        (acc, ax) => acc + activeWeights[ax.key] * b.axes[ax.key].score,
+        0,
+      );
+      const vetoed = b.axes.privacy.score <= 2.0 || b.axes.grading.score <= 2.0;
+      const effRaw = vetoed ? Math.min(raw, 4.9) : raw;
+      const eff = Math.round(effRaw * 10) / 10;
+      const tier = tierForScore(eff);
+      const inClean =
+        !b.exclude_from_true_index_pool &&
+        (tier === 'S' || tier === 'A') &&
+        b.computed.health_status === 'ACTIVE' &&
+        !b.computed.contaminated;
+      return {
+        slug: b.slug,
+        raw,
+        effective_score: eff,
+        tier,
+        veto_capped: vetoed,
+        in_clean_pool: inClean,
+      };
+    });
+    computed.sort(
+      (a, b) =>
+        b.effective_score - a.effective_score ||
+        b.raw - a.raw ||
+        a.slug.localeCompare(b.slug),
+    );
+    computed.forEach((row, i) => {
+      map.set(row.slug, {
+        effective_score: row.effective_score,
+        tier: row.tier,
+        rank: i + 1,
+        veto_capped: row.veto_capped,
+        in_clean_pool: row.in_clean_pool,
+      });
+    });
+    return map;
+  }, [benchmarks, activePreset, customActive, activeWeights]);
+
+  const cleanPoolCount = useMemo(() => {
+    let n = 0;
+    for (const m of activeMetricsBySlug.values()) {
+      if (m.in_clean_pool) n += 1;
+    }
+    return n;
+  }, [activeMetricsBySlug]);
 
   const fuse = useMemo(
     () =>
@@ -132,22 +318,49 @@ export default function ObservatoryMatrix({ benchmarks }: ObservatoryMatrixProps
   const filtered = useMemo(() => {
     const base = query.trim() ? fuse.search(query.trim()).map((r) => r.item) : benchmarks;
     const out = base.filter((b) => {
-      if (tiers.length && !tiers.includes(b.computed.tier)) return false;
+      const m = activeMetricsBySlug.get(b.slug);
+      const tier = m?.tier ?? b.computed.tier;
+      if (tiers.length && !tiers.includes(tier)) return false;
       if (tasks.length && !tasks.includes(b.clinical_task_tier)) return false;
       if (modalities.length && !modalities.includes(b.modality)) return false;
       if (accesses.length && !accesses.includes(b.access)) return false;
       if (healths.length && !healths.includes(b.computed.health_status)) return false;
+      if (
+        constructMods.length &&
+        (!b.construct || !constructMods.includes(b.construct.modality))
+      ) {
+        return false;
+      }
+      if (
+        constructRisks.length &&
+        (!b.construct || !constructRisks.includes(b.construct.risk_tier))
+      ) {
+        return false;
+      }
       if (verifiedOnly && b.verification_status !== 'verified') return false;
       return true;
     });
 
     const mult = sortDir === 'asc' ? 1 : -1;
     return [...out].sort((a, b) => {
-      if (sortField === 'rank') return (a.computed.rank - b.computed.rank) * mult;
+      const ma = activeMetricsBySlug.get(a.slug);
+      const mb = activeMetricsBySlug.get(b.slug);
+      if (sortField === 'rank') {
+        return ((ma?.rank ?? a.computed.rank) - (mb?.rank ?? b.computed.rank)) * mult;
+      }
       if (sortField === 'name') return a.name.localeCompare(b.name) * mult;
-      if (sortField === 'task') return a.clinical_task_tier.localeCompare(b.clinical_task_tier) * mult;
+      if (sortField === 'task') {
+        return a.clinical_task_tier.localeCompare(b.clinical_task_tier) * mult;
+      }
       if (sortField === 'modality') return a.modality.localeCompare(b.modality) * mult;
-      const diff = a.computed.effective_score - b.computed.effective_score;
+      if (sortField === 'stability') {
+        const sa = stabilityBySlug.get(a.slug)?.tier_stability_pct ?? 0;
+        const sb = stabilityBySlug.get(b.slug)?.tier_stability_pct ?? 0;
+        if (sa !== sb) return (sa - sb) * mult;
+      }
+      const effA = ma?.effective_score ?? a.computed.effective_score;
+      const effB = mb?.effective_score ?? b.computed.effective_score;
+      const diff = effA - effB;
       if (diff !== 0) return diff * mult;
       return a.slug.localeCompare(b.slug);
     });
@@ -160,9 +373,13 @@ export default function ObservatoryMatrix({ benchmarks }: ObservatoryMatrixProps
     modalities,
     accesses,
     healths,
+    constructMods,
+    constructRisks,
     verifiedOnly,
     sortField,
     sortDir,
+    activeMetricsBySlug,
+    stabilityBySlug,
   ]);
 
   const handleSort = (field: SortField) => {
@@ -170,7 +387,23 @@ export default function ObservatoryMatrix({ benchmarks }: ObservatoryMatrixProps
       setSortDir((prev) => (prev === 'asc' ? 'desc' : 'asc'));
     } else {
       setSortField(field);
-      setSortDir(field === 'composite' ? 'desc' : 'asc');
+      setSortDir(field === 'composite' || field === 'stability' ? 'desc' : 'asc');
+    }
+  };
+
+  const selectPreset = (key: PolicyPresetKey) => {
+    setPresetKey(key);
+    setCustomActive(false);
+    const w = stability?.presets[key]?.weights;
+    if (w) {
+      setCustomWeightsPct({
+        privacy: Math.round(w.privacy * 100),
+        originality: Math.round(w.originality * 100),
+        freshness: Math.round(w.freshness * 100),
+        grading: Math.round(w.grading * 100),
+        safety: Math.round(w.safety * 100),
+        scope: Math.round(w.scope * 100),
+      });
     }
   };
 
@@ -203,6 +436,8 @@ export default function ObservatoryMatrix({ benchmarks }: ObservatoryMatrixProps
     modalities.length > 0 ||
     accesses.length > 0 ||
     healths.length > 0 ||
+    constructMods.length > 0 ||
+    constructRisks.length > 0 ||
     verifiedOnly;
 
   const chipClass = (active: boolean) =>
@@ -221,14 +456,149 @@ export default function ObservatoryMatrix({ benchmarks }: ObservatoryMatrixProps
             Benchmark Integrity Matrix
           </h2>
           <p className="text-sm text-[#3D515C] dark:text-slate-400">
-            Audited across 6 methodological axes with hard veto caps for public leakage and broken grading.
+            Audited across 6 methodological axes with hard veto caps, Policy Presets, and Dirichlet Tier Stability %.
           </p>
         </div>
         <p className="tnum text-xs font-medium text-[#3D515C] dark:text-slate-400">
           Showing <span className="font-bold text-[#08131A] dark:text-white">{filtered.length}</span> of{' '}
-          {benchmarks.length} benchmarks
+          {benchmarks.length} benchmarks ·{' '}
+          <span className="font-semibold text-[#076E64] dark:text-[#2EE6C5]">
+            {cleanPoolCount} Clean Pool
+          </span>
         </p>
       </div>
+
+      {/* Institutional Policy Preset Selector + Advanced Weight Drawer */}
+      {stability && (
+        <div className="glass-card space-y-3 rounded-2xl p-4 sm:p-5">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <div className="space-y-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-bold tracking-wide text-[#08131A] uppercase dark:text-slate-200">
+                  Institutional Policy Preset
+                </span>
+                {customActive && (
+                  <span className="rounded-full border border-[#FDE68A] bg-[#FFFBEB] px-2 py-0.5 text-[11px] font-semibold text-[#B45309] dark:border-amber-500/40 dark:bg-amber-950/60 dark:text-amber-300">
+                    Custom weights active
+                  </span>
+                )}
+              </div>
+              <p className="text-xs text-[#5A6F7B] dark:text-slate-400">
+                {customActive
+                  ? 'Live browser evaluation under your custom normalized weights (v1 veto rules preserved).'
+                  : activePreset?.description}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <div
+                className="surface-inset inline-flex flex-wrap items-center gap-1 rounded-xl p-1 text-xs"
+                role="group"
+                aria-label="Institutional Policy Presets"
+              >
+                {PRESET_KEYS.map((key) => {
+                  const p = stability.presets[key];
+                  const isSel = !customActive && presetKey === key;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      data-testid={`preset-${key}`}
+                      onClick={() => selectPreset(key)}
+                      className={`tactile rounded-lg px-3 py-1.5 font-semibold transition-colors ${
+                        isSel
+                          ? 'bg-white text-[#076E64] shadow-xs dark:bg-[#132230] dark:text-[#2EE6C5]'
+                          : 'text-[#3D515C] hover:text-[#08131A] dark:text-slate-400 dark:hover:text-white'
+                      }`}
+                    >
+                      {p.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                data-testid="toggle-custom-weights"
+                aria-expanded={customDrawerOpen}
+                onClick={() => setCustomDrawerOpen((prev) => !prev)}
+                className={`tactile inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold ${
+                  customDrawerOpen || customActive
+                    ? 'border-[#0A8A7E]/50 bg-[#E6F7F5] text-[#076E64] dark:border-[#2EE6C5]/40 dark:bg-teal-950/60 dark:text-[#2EE6C5]'
+                    : 'border-[#DCE5E6] bg-white text-[#3D515C] hover:border-[#B8C8CA] dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-300'
+                }`}
+              >
+                <SlidersHorizontal className="h-3.5 w-3.5" />
+                Advanced: Custom Rubric Weights
+                {customDrawerOpen ? (
+                  <ChevronUp className="h-3.5 w-3.5" />
+                ) : (
+                  <ChevronDown className="h-3.5 w-3.5" />
+                )}
+              </button>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+            {AXIS_META.map((ax) => (
+              <span
+                key={ax.key}
+                className="tnum rounded-md bg-[#EDF3F4] px-2 py-0.5 font-medium text-[#3D515C] dark:bg-[#132230] dark:text-slate-300"
+              >
+                {ax.short} {(activeWeights[ax.key] * 100).toFixed(0)}%
+              </span>
+            ))}
+          </div>
+
+          {customDrawerOpen && (
+            <div
+              data-testid="custom-weights-drawer"
+              className="surface-inset space-y-3 rounded-xl border border-[#DCE5E6] p-4 dark:border-white/10"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs font-semibold text-[#08131A] dark:text-white">
+                  What-If Axis Weight Simulator (Normalized to 100%, Hard Veto Caps Preserved)
+                </p>
+                <button
+                  type="button"
+                  onClick={() => selectPreset(presetKey)}
+                  className="tactile inline-flex items-center gap-1 rounded-lg border border-[#DCE5E6] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#3D515C] hover:text-[#08131A] dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-300 dark:hover:text-white"
+                >
+                  <RotateCcw className="h-3 w-3" />
+                  Reset to {activePreset?.label ?? 'Preset'}
+                </button>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {AXIS_META.map((ax) => (
+                  <label key={ax.key} className="space-y-1 text-xs">
+                    <div className="flex items-center justify-between">
+                      <span className="font-medium text-[#3D515C] dark:text-slate-300">
+                        {ax.label}
+                      </span>
+                      <span className="tnum font-bold text-[#076E64] dark:text-[#2EE6C5]">
+                        {(normalizedCustomWeights[ax.key] * 100).toFixed(0)}%
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min={0}
+                      max={50}
+                      step={5}
+                      value={customWeightsPct[ax.key]}
+                      onChange={(e) => {
+                        setCustomActive(true);
+                        const val = Number(e.target.value);
+                        setCustomWeightsPct((prev) => ({ ...prev, [ax.key]: val }));
+                      }}
+                      className="w-full accent-[#0A8A7E] dark:accent-[#2EE6C5]"
+                    />
+                  </label>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Search & Filter Panel */}
       <div className="glass-card space-y-3 rounded-2xl p-4 sm:p-5">
@@ -265,6 +635,8 @@ export default function ObservatoryMatrix({ benchmarks }: ObservatoryMatrixProps
                 setModalities([]);
                 setAccesses([]);
                 setHealths([]);
+                setConstructMods([]);
+                setConstructRisks([]);
                 setVerifiedOnly(false);
               }}
               className="tactile inline-flex items-center gap-1 rounded-xl border border-[#DCE5E6] px-3 py-2 text-xs font-medium text-[#3D515C] hover:bg-[#F5F8F8] hover:text-[#08131A] dark:border-white/15 dark:text-slate-300 dark:hover:bg-[#132230] dark:hover:text-white"
@@ -360,12 +732,44 @@ export default function ObservatoryMatrix({ benchmarks }: ObservatoryMatrixProps
               </button>
             ))}
           </div>
+
+          <div className="flex flex-wrap items-center gap-1">
+            <span className="font-semibold text-[#475569] dark:text-slate-400">Construct:</span>
+            {CONSTRUCT_MODALITY_LABELS.map((cm) => (
+              <button
+                key={cm.key}
+                type="button"
+                onClick={() => setConstructMods((prev) => toggleInList(prev, cm.key))}
+                className={`rounded-full border px-2.5 py-0.5 font-medium transition-colors ${chipClass(
+                  constructMods.includes(cm.key),
+                )}`}
+              >
+                {cm.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1">
+            <span className="font-semibold text-[#475569] dark:text-slate-400">Clinical Risk:</span>
+            {CONSTRUCT_RISK_LABELS.map((cr) => (
+              <button
+                key={cr.key}
+                type="button"
+                onClick={() => setConstructRisks((prev) => toggleInList(prev, cr.key))}
+                className={`rounded-full border px-2.5 py-0.5 font-medium transition-colors ${chipClass(
+                  constructRisks.includes(cr.key),
+                )}`}
+              >
+                {cr.label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
       {/* Table */}
       <div className="glass-card overflow-x-auto rounded-2xl">
-        <table className="w-full min-w-[1080px] border-collapse text-left text-xs">
+        <table className="w-full min-w-[1140px] border-collapse text-left text-xs">
           <thead>
             <tr className="border-b border-[#DCE5E6] bg-[#F5F8F8]/90 text-xs font-semibold text-[#3D515C] dark:border-white/10 dark:bg-[#070F16]/80 dark:text-slate-300">
               <th className="w-10 px-3 py-3 text-center">Cmp</th>
@@ -415,6 +819,19 @@ export default function ObservatoryMatrix({ benchmarks }: ObservatoryMatrixProps
                   Index score {sortIcon('composite')}
                 </button>
               </th>
+              {stability && (
+                <th className="px-3 py-3" aria-sort={ariaSort('stability')}>
+                  <button
+                    type="button"
+                    data-testid="sort-stability"
+                    onClick={() => handleSort('stability')}
+                    title="Dirichlet Tier Stability % across 1,000 weight perturbations (5th-95th score band)"
+                    className="inline-flex items-center gap-1 hover:text-[#0F172A] dark:hover:text-white"
+                  >
+                    Tier stability {sortIcon('stability')}
+                  </button>
+                </th>
+              )}
               <th className="px-3 py-3">Integrity vector (P · O · F · G · S · Sc)</th>
               <th className="px-3 py-3">Warnings</th>
               <th className="px-3 py-3 text-right">Dossier</th>
@@ -422,7 +839,12 @@ export default function ObservatoryMatrix({ benchmarks }: ObservatoryMatrixProps
           </thead>
           <tbody className="divide-y divide-[#DCE5E6]/75 dark:divide-white/8">
             {filtered.map((b) => {
-              const st = TIER_STYLES[b.computed.tier];
+              const activeMetric = activeMetricsBySlug.get(b.slug);
+              const effScore = activeMetric?.effective_score ?? b.computed.effective_score;
+              const activeTier = activeMetric?.tier ?? b.computed.tier;
+              const activeRank = activeMetric?.rank ?? b.computed.rank;
+              const st = TIER_STYLES[activeTier];
+              const stabRow = stabilityBySlug.get(b.slug);
               const isChecked = compareSlugs.includes(b.slug);
               const disableCheck = !isChecked && compareSlugs.length >= 5;
 
@@ -453,7 +875,7 @@ export default function ObservatoryMatrix({ benchmarks }: ObservatoryMatrixProps
                     />
                   </td>
                   <td className="tnum px-2 py-3.5 font-semibold text-[#64748B] dark:text-slate-400">
-                    {String(b.computed.rank).padStart(2, '0')}
+                    {String(activeRank).padStart(2, '0')}
                   </td>
                   <td className="px-3 py-3.5">
                     <div className="flex items-center gap-1.5">
@@ -507,9 +929,33 @@ export default function ObservatoryMatrix({ benchmarks }: ObservatoryMatrixProps
                       href={`/benchmarks/${b.slug}/`}
                       className={`tnum inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 py-1 text-xs font-bold no-underline transition-opacity hover:opacity-85 ${st.bg} ${st.fg} ${st.border}`}
                     >
-                      {b.computed.effective_score.toFixed(1)} · Tier {b.computed.tier}
+                      {effScore.toFixed(1)} · Tier {activeTier}
                     </a>
                   </td>
+                  {stability && (
+                    <td className="px-3 py-3.5">
+                      {stabRow ? (
+                        <div
+                          className="space-y-0.5"
+                          title={`Dirichlet stability (seed=42, n=1000): S ${(stabRow.tier_distribution.S * 100).toFixed(0)}%, A ${(stabRow.tier_distribution.A * 100).toFixed(0)}%, B ${(stabRow.tier_distribution.B * 100).toFixed(0)}%, C ${(stabRow.tier_distribution.C * 100).toFixed(0)}%, D ${(stabRow.tier_distribution.D * 100).toFixed(0)}%`}
+                        >
+                          <span
+                            data-testid="tier-stability-badge"
+                            className={`tnum inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-bold ${stabilityBadgeStyle(
+                              stabRow.tier_stability_pct,
+                            )}`}
+                          >
+                            {stabRow.tier_stability_pct.toFixed(1)}%
+                          </span>
+                          <div className="tnum text-[10px] text-[#5A6F7B] dark:text-slate-400">
+                            {stabRow.score_p05.toFixed(1)}–{stabRow.score_p95.toFixed(1)}
+                          </div>
+                        </div>
+                      ) : (
+                        <span className="text-[#94A3B8]">—</span>
+                      )}
+                    </td>
+                  )}
                   <td className="px-3 py-3.5">
                     <a
                       href={`/benchmarks/${b.slug}/`}
@@ -588,7 +1034,7 @@ export default function ObservatoryMatrix({ benchmarks }: ObservatoryMatrixProps
             {filtered.length === 0 && (
               <tr>
                 <td
-                  colSpan={9}
+                  colSpan={stability ? 10 : 9}
                   className="px-4 py-10 text-center text-sm text-[#475569] dark:text-slate-400"
                 >
                   No benchmarks match the active filters.

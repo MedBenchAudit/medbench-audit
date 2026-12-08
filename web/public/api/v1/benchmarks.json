@@ -1625,7 +1625,15 @@
         "hallucination"
       ]
     },
-    "evidence": [],
+    "evidence": [
+      {
+        "evidence_type": "judge_drift",
+        "source_url": "https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning",
+        "observed_date": "2026-12-05",
+        "delta_pp": 14.4,
+        "summary": "MLCR-AA v1.1 multi-judge calibration study reports inter-judge accuracy agreement of 62.3% (Opus-to-GPT) vs 47.9% (Gemini-to-GPT), a 14.4 pp cross-judge calibration spread."
+      }
+    ],
     "saturation_history": [
       {
         "date": "2026-12-05",
@@ -1809,7 +1817,15 @@
         "hallucination"
       ]
     },
-    "evidence": [],
+    "evidence": [
+      {
+        "evidence_type": "harness_variant",
+        "source_url": "https://leaderboard.steel.dev/leaderboards/healthadminbench/",
+        "observed_date": "2026-12-05",
+        "delta_pp": 37.1,
+        "summary": "HealthAdminBench GUI observation-mode sensitivity: Claude Opus 4.6 scores 14.8% using screenshot-only observation vs 51.9% using accessibility-tree observation (+37.1 pp observation-mode swing)."
+      }
+    ],
     "saturation_history": [
       {
         "date": "2026-12-05",

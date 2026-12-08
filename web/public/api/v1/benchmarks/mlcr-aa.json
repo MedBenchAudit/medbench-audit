@@ -143,7 +143,15 @@
       "hallucination"
     ]
   },
-  "evidence": [],
+  "evidence": [
+    {
+      "evidence_type": "judge_drift",
+      "source_url": "https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning",
+      "observed_date": "2026-12-05",
+      "delta_pp": 14.4,
+      "summary": "MLCR-AA v1.1 multi-judge calibration study reports inter-judge accuracy agreement of 62.3% (Opus-to-GPT) vs 47.9% (Gemini-to-GPT), a 14.4 pp cross-judge calibration spread."
+    }
+  ],
   "saturation_history": [
     {
       "date": "2026-12-05",

@@ -6,6 +6,31 @@ export type Modality = 'Text' | 'Multimodal' | 'Agentic';
 export type AccessLevel = 'Private' | 'Gated' | 'Open';
 export type HealthStatus = 'ACTIVE' | 'SATURATED' | 'RETIRED';
 export type AxisKey = 'privacy' | 'originality' | 'freshness' | 'grading' | 'safety' | 'scope';
+export type ClinicalModality =
+  | 'single_turn_mcq'
+  | 'multi_turn_dialogue'
+  | 'ehr_tool_agent'
+  | 'multimodal_imaging'
+  | 'clinical_documentation';
+export type ClinicalRiskTier =
+  | 'administrative'
+  | 'documentation'
+  | 'triage'
+  | 'clinical_decision_support';
+
+export interface ConstructTaxonomy {
+  modality: ClinicalModality;
+  risk_tier: ClinicalRiskTier;
+  failure_modes: string[];
+}
+
+export interface EvidenceItem {
+  evidence_type: string;
+  source_url: string;
+  observed_date: string;
+  delta_pp: number | null;
+  summary: string;
+}
 
 export interface AxisAssessment {
   score: number;
@@ -124,6 +149,8 @@ export interface BenchmarkEntry {
   timeline: TimelineEvent[];
   citation: Citation;
   graveyard_note: string | null;
+  construct?: ConstructTaxonomy | null;
+  evidence?: EvidenceItem[];
   verification_status: VerificationStatus;
   source_url: string;
   last_audited: string;
@@ -301,4 +328,170 @@ export interface ScenariosBundle {
   meta: CompiledData['meta'];
   default_key: string;
   scenarios: Record<string, ScenarioResult>;
+}
+
+export type PolicyPresetKey = 'balanced_default' | 'hospital_deployment' | 'frontier_research';
+
+export interface PresetBenchmarkRow {
+  slug: string;
+  name: string;
+  raw_composite: number;
+  effective_score: number;
+  tier: Tier;
+  veto_capped: boolean;
+  veto_flags: string[];
+  health_status: HealthStatus;
+  contaminated: boolean;
+  in_clean_pool: boolean;
+  rank: number;
+}
+
+export interface PolicyPresetResult {
+  label: string;
+  description: string;
+  weights: Record<AxisKey, number>;
+  clean_pool_count: number;
+  clean_pool_slugs: string[];
+  benchmarks: PresetBenchmarkRow[];
+}
+
+export interface BenchmarkStabilityRow {
+  slug: string;
+  name: string;
+  baseline_tier: Tier;
+  baseline_score: number;
+  baseline_in_clean_pool: boolean;
+  veto_capped: boolean;
+  tier_stability_pct: number;
+  clean_pool_stability_pct: number;
+  tier_counts: Record<Tier, number>;
+  tier_distribution: Record<Tier, number>;
+  score_p05: number;
+  score_p95: number;
+}
+
+export interface StabilityReportV2 {
+  meta?: { schema_version: number; engine_version: string; data_as_of: string };
+  schema_version: number;
+  method: string;
+  seed: number;
+  n_draws: number;
+  concentration: number;
+  baseline_weights: Record<AxisKey, number>;
+  presets: Record<PolicyPresetKey, PolicyPresetResult>;
+  benchmarks: BenchmarkStabilityRow[];
+}
+
+export interface BridgeDiagnosticsV2 {
+  n_models: number;
+  n_benchmarks: number;
+  n_edges: number;
+  connected_components: number;
+  graph_connected: boolean;
+  fiedler_value: number;
+  min_vertex_cut: number;
+  bridge_models: string[];
+  bridge_benchmarks: string[];
+  weak_bridge_warning: boolean;
+  diagnostic_note: string;
+}
+
+export interface RankedModelV2 {
+  model_id: string;
+  name: string;
+  open_weight: boolean;
+  min_vram_gb: number | null;
+  bt_rank: number;
+  bt_index: number;
+  theta: number;
+  ci_low: number;
+  ci_high: number;
+  lobo_best_rank: number;
+  lobo_worst_rank: number;
+  lobo_max_rank_shift: number;
+  most_influential_benchmark: string | null;
+  k_clean: number;
+  independent_clean_count: number;
+  max_harness_range_pp: number | null;
+  length_penalty_observed_pp: number | null;
+  clean_benchmarks: string[];
+}
+
+export interface EmergingModelV2 {
+  model_id: string;
+  name: string;
+  open_weight: boolean;
+  min_vram_gb: number | null;
+  k_clean: number;
+  clean_benchmarks: string[];
+  raw_clean_mean: number;
+}
+
+export interface TrueIndexV2Report {
+  meta?: { schema_version: number; engine_version: string; data_as_of: string };
+  schema_version: number;
+  method: string;
+  config: {
+    min_models_for_norm: number;
+    min_clean_suites_for_rank: number;
+    prior_epsilon: number;
+    tol: number;
+    bootstrap_draws: number;
+    bootstrap_seed: number;
+  };
+  clean_pool: string[];
+  convergence: { iterations: number; converged: boolean };
+  bridge_diagnostics: BridgeDiagnosticsV2;
+  ranked_models: RankedModelV2[];
+  emerging_models: EmergingModelV2[];
+  independent_only: {
+    clean_pool: string[];
+    ranked_models: RankedModelV2[];
+    emerging_models: EmergingModelV2[];
+    bridge_diagnostics: BridgeDiagnosticsV2;
+  };
+}
+
+export interface V1VsV2ModelDiff {
+  model_id: string;
+  name: string;
+  v1_rank: number;
+  v2_rank: number;
+  rank_delta: number;
+  v1_score: number;
+  v2_score: number;
+  k_clean: number;
+}
+
+export interface V1VsV2DiffReport {
+  meta?: { schema_version: number; engine_version: string; data_as_of: string };
+  schema_version: number;
+  n_overlap: number;
+  spearman_rho: number | null;
+  kendall_tau_b: number | null;
+  max_abs_rank_shift: number;
+  v1_only_models: string[];
+  v2_only_models: string[];
+  models: V1VsV2ModelDiff[];
+}
+
+export interface ScoreV2Entry {
+  model_id: string;
+  benchmark_slug: string;
+  raw_score: number;
+  length_adjusted_score: number | null;
+  harness_range_pp: number | null;
+  ci_low: number | null;
+  ci_high: number | null;
+  metric: string;
+  run_type: string;
+  verification_source: string;
+  harness: string;
+  evaluated_at: string;
+  n_runs: number;
+  stderr: number | null;
+  provenance_sha256: string | null;
+  verification_status: VerificationStatus;
+  source_url: string;
+  notes: string | null;
 }

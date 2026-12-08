@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SensitivityAtlas from '../../components/SensitivityAtlas';
+import { compiled } from '../../lib/data';
+import { benchmarksV2, discrepanciesV2, scoresV2 } from '../../lib/v2Data';
+---
+
+<BaseLayout
+  title="Harness & Grading Sensitivity Atlas — MedBench Audit"
+  description="Primary-source verified empirical swings across GUI observation mode, response-length penalties, LLM-as-a-judge disagreement, and harness scaffolding in medical AI benchmarks."
+>
+  <SensitivityAtlas
+    client:load
+    discrepancies={discrepanciesV2}
+    benchmarks={benchmarksV2}
+    scores={scoresV2}
+    models={compiled.models}
+  />
+</BaseLayout>

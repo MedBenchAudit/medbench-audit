@@ -4,8 +4,9 @@ import ObservatoryMatrix from '../components/ObservatoryMatrix';
 import TrueIndexSection from '../components/TrueIndexSection';
 import AuditQueue from '../components/AuditQueue';
 import { compiled } from '../lib/data';
+import { benchmarksV2, stabilityV2, trueIndexV2, v1VsV2Diff } from '../lib/v2Data';
 
-const { stats, meta, benchmarks, backlog_benchmarks, models, true_index_default } = compiled;
+const { stats, meta, backlog_benchmarks, models, true_index_default } = compiled;
 const tierSaCount = stats.tier_counts.S + stats.tier_counts.A;
 const tierSaPct = `${(stats.tier_sa_share * 100).toFixed(1)}%`;
 const medianGap =
@@ -16,12 +17,12 @@ const medianGapSub =
   stats.median_exam_maxxing_gap_pp !== null
     ? 'Exposed minus Clean Pool'
     : 'Awaiting verified Clean vs. Exposed scores';
-const benchmarkNames = Object.fromEntries(benchmarks.map((b) => [b.slug, b.name]));
+const benchmarkNames = Object.fromEntries(benchmarksV2.map((b) => [b.slug, b.name]));
 ---
 
 <BaseLayout
   title="Clinical AI Benchmark Observatory — MedBench Audit"
-  description="Interactive 17-benchmark Integrity Matrix, difficulty-adjusted Clinical True Index v1, bipartite Clean Pool connectivity checks, Exam-Maxxing Radar, and 28-suite Audit Queue."
+  description={`Interactive ${stats.n_benchmarks}-benchmark Integrity Matrix with Institutional Policy Presets, Dirichlet Tier Stability, Bradley-Terry Clinical True Index v2, bipartite bridge diagnostics, and Exam-Maxxing Radar.`}
 >
   <div id="observatory" class="space-y-12">
     <section class="space-y-6">
@@ -31,7 +32,7 @@ const benchmarkNames = Object.fromEntries(benchmarks.map((b) => [b.slug, b.name]
             Clinical AI Benchmark Observatory
           </h1>
           <p class="mt-1.5 max-w-3xl text-sm text-[#3D515C] sm:text-base dark:text-slate-400">
-            Independent methodological audits of medical AI benchmarks exposing pretraining leakage, saturation ceilings, and exam-maxxing gaps.
+            Independent methodological audits of medical AI benchmarks exposing pretraining leakage, saturation ceilings, weight sensitivity, and structural Clean Pool bridges.
           </p>
         </div>
         <div class="tnum text-xs font-medium text-[#5A6F7B] dark:text-slate-400">
@@ -118,11 +119,13 @@ const benchmarkNames = Object.fromEntries(benchmarks.map((b) => [b.slug, b.name]
       </div>
     </section>
 
-    <ObservatoryMatrix client:load benchmarks={benchmarks} />
+    <ObservatoryMatrix client:load benchmarks={benchmarksV2} stability={stabilityV2} />
 
     <TrueIndexSection
       client:load
       defaultScenario={true_index_default}
+      trueIndexV2={trueIndexV2}
+      v1VsV2Diff={v1VsV2Diff}
       models={models}
       benchmarkNames={benchmarkNames}
     />
