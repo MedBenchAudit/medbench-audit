@@ -1,58 +1,75 @@
 # MedBench Audit — Verified evaluation score records for gpt-6-2-astra
+schema_version: 2
 model_id: gpt-6-2-astra
 records:
 - benchmark_slug: healthbench
-  score: 48.3
-  ci_low: null
-  ci_high: null
+  raw_score: 48.3
+  length_adjusted_score: 53.5
+  harness_range_pp: null
   metric: Score (%)
   run_type: independent
+  verification_source: independent_replication
   harness: official_leaderboard
-  date: '2026-12-05'
+  evaluated_at: '2026-12-05'
   n_runs: 1
+  ci_low: null
+  ci_high: null
   stderr: null
+  provenance_sha256: null
   verification_status: verified
   source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
   notes: Full HealthBench rubric score (48.3% raw; 53.5% length-adjusted, mean 1,126 chars) for GPT-6.2
     Astra (Max) from Artificial Analysis independent run.
 - benchmark_slug: healthbench-professional
-  score: 67.1
-  ci_low: null
-  ci_high: null
+  raw_score: 67.1
+  length_adjusted_score: 67.1
+  harness_range_pp: null
   metric: Length-Adjusted Score (%)
   run_type: independent
+  verification_source: independent_replication
   harness: other
-  date: '2026-12-05'
+  evaluated_at: '2026-12-05'
   n_runs: 1
+  ci_low: null
+  ci_high: null
   stderr: null
+  provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/abs/2604.27470
   notes: HealthBench Professional score (67.1%) on Fireworks Specialized Intelligence Index (Dec 2026
     snapshot).
 - benchmark_slug: mlcr-aa
-  score: 39.4
-  ci_low: null
-  ci_high: null
+  raw_score: 39.4
+  length_adjusted_score: null
+  harness_range_pp: null
   metric: Pass Rate (%)
   run_type: independent
+  verification_source: independent_replication
   harness: official_leaderboard
-  date: '2026-12-05'
+  evaluated_at: '2026-12-05'
   n_runs: 1
+  ci_low: null
+  ci_high: null
   stderr: null
+  provenance_sha256: null
   verification_status: verified
   source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
   notes: MLCR-AA Pass Rate (39.4%; Accuracy 96.7%, Completeness 40.0%) for GPT-6.2 Astra (Max) from Artificial
     Analysis live evaluation payload.
 - benchmark_slug: realm-pathology
-  score: 71.6
-  ci_low: null
-  ci_high: null
+  raw_score: 71.6
+  length_adjusted_score: null
+  harness_range_pp: null
   metric: Mean Reward (%)
   run_type: independent
+  verification_source: independent_replication
   harness: official_leaderboard
-  date: '2026-11-25'
+  evaluated_at: '2026-11-25'
   n_runs: 3
+  ci_low: null
+  ci_high: null
   stderr: null
+  provenance_sha256: null
   verification_status: verified
   source_url: https://www.micro1.ai/benchmark/realm-pathology
   notes: micro1 RealmPathology mean reward score (71.6%; Best@3 77.1%) across 50 pathology tasks × 3 rollouts.

@@ -1,10 +1,11 @@
+schema_version: 2
 id: medgemma-27b
 name: MedGemma 27B
 developer: Google Health AI
 open_weight: true
 license: Health AI Developer Foundations Terms
-params_b: 27.0
-min_vram_gb: 24
+parameter_count_b: 27.0
+vram_gb: 24.0
 input_modalities:
 - text
 release_date: 2025-05

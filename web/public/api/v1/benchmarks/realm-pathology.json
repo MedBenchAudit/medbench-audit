@@ -159,6 +159,31 @@
   "auditors": [
     "MedBench Audit Editorial Team"
   ],
+  "schema_version": 2,
+  "construct": {
+    "modality": "clinical_documentation",
+    "risk_tier": "clinical_decision_support",
+    "failure_modes": [
+      "over_treatment",
+      "hallucination",
+      "omission"
+    ]
+  },
+  "evidence": [],
+  "saturation_history": [
+    {
+      "date": "2026-10-01",
+      "model_id": "claude-fable-5-1",
+      "score_pct": 78.0,
+      "source_url": "https://www.micro1.ai/benchmark/realm-pathology"
+    },
+    {
+      "date": "2026-11-25",
+      "model_id": "gemini-4-hydrogen",
+      "score_pct": 79.2,
+      "source_url": "https://www.micro1.ai/benchmark/realm-pathology"
+    }
+  ],
   "computed": {
     "raw_composite": 8.5,
     "effective_score": 8.5,

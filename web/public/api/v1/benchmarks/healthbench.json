@@ -157,6 +157,39 @@
   "auditors": [
     "MedBench Audit Editorial Team"
   ],
+  "schema_version": 2,
+  "construct": {
+    "modality": "multi_turn_dialogue",
+    "risk_tier": "triage",
+    "failure_modes": [
+      "omission",
+      "hallucination",
+      "demographic_equity"
+    ]
+  },
+  "evidence": [
+    {
+      "evidence_type": "harness_variant",
+      "source_url": "https://arxiv.org/abs/2511.16139",
+      "observed_date": "2025-11-20",
+      "delta_pp": 0.2,
+      "summary": "OpenAI HealthBench paper (arXiv:2505.08775) reported 60.0% for o3 vs 59.8% in an independent simple-evals reproduction (arXiv:2511.16139), confirming tight -0.2 pp rubric replicability."
+    }
+  ],
+  "saturation_history": [
+    {
+      "date": "2025-05-13",
+      "model_id": "o3",
+      "score_pct": 60.0,
+      "source_url": "https://arxiv.org/abs/2505.08775"
+    },
+    {
+      "date": "2025-08-07",
+      "model_id": "gpt-5",
+      "score_pct": 67.2,
+      "source_url": "https://www.medrxiv.org/content/10.1101/2025.08.20.25333981v1.full-text"
+    }
+  ],
   "computed": {
     "raw_composite": 7.15,
     "effective_score": 7.2,

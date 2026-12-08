@@ -1,4 +1,5 @@
 # MedBench Audit record — verified primary-source 2026 healthcare admin GUI benchmark
+schema_version: 2
 slug: healthadminbench
 name: HealthAdminBench
 full_name: Stanford HAI / Kinetic Systems Healthcare Administrative GUI Agent Benchmark
@@ -12,6 +13,12 @@ paper_url: https://arxiv.org/abs/2604.09937
 repo_url: https://github.com/som-shahlab/health-admin-bench
 clinical_task_tier: Act/Coordinate
 modality: Agentic
+construct:
+  modality: ehr_tool_agent
+  risk_tier: administrative
+  failure_modes:
+  - omission
+  - hallucination
 specialties:
 - Prior Authorization
 - Denials & Appeals
@@ -93,12 +100,18 @@ saturation:
     verification_status: verified
     source_url: https://leaderboard.steel.dev/leaderboards/healthadminbench/
   verification_status: verified
+saturation_history:
+- date: '2026-12-05'
+  model_id: claude-opus-5-5
+  score_pct: 54.6
+  source_url: https://leaderboard.steel.dev/leaderboards/healthadminbench/
 timeline:
 - date: '2026-04-10'
   type: release
   title: Release of HealthAdminBench 135-task healthcare GUI computer-use benchmark (arXiv:2604.09937)
   url: https://arxiv.org/abs/2604.09937
   verification_status: verified
+evidence: []
 citation:
   key: healthadminbench_2026
   entry_type: misc

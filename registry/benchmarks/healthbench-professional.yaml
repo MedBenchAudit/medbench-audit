@@ -1,4 +1,5 @@
 # MedBench Audit record — verified primary-source 2026 clinician-workflow benchmark
+schema_version: 2
 slug: healthbench-professional
 name: HealthBench Professional
 full_name: OpenAI HealthBench Professional Physician & Clinical Research Rubric Evaluation
@@ -12,6 +13,13 @@ paper_url: https://arxiv.org/abs/2604.27470
 repo_url: null
 clinical_task_tier: Document/Communicate
 modality: Text
+construct:
+  modality: multi_turn_dialogue
+  risk_tier: clinical_decision_support
+  failure_modes:
+  - omission
+  - hallucination
+  - over_treatment
 specialties:
 - Care Consult
 - Clinical Documentation
@@ -88,12 +96,25 @@ saturation:
     verification_status: verified
     source_url: https://arxiv.org/abs/2604.27470
   verification_status: verified
+saturation_history:
+- date: '2026-12-05'
+  model_id: claude-fable-5-2
+  score_pct: 68.1
+  source_url: https://arxiv.org/abs/2604.27470
 timeline:
 - date: '2026-04-30'
   type: release
   title: Initial release of HealthBench Professional (arXiv:2604.27470) with 525 clinician tasks
   url: https://arxiv.org/abs/2604.27470
   verification_status: verified
+evidence:
+- evidence_type: harness_variant
+  source_url: https://arxiv.org/abs/2604.27470
+  observed_date: '2026-12-05'
+  delta_pp: 11.5
+  summary: HealthBench Professional (arXiv:2604.27470) reports 71.4% raw unadjusted rubric score for Claude
+    Opus 5.5 vs 59.9% length-adjusted score after applying the -1.47pp per 500 chars >2,000 chars verbosity
+    penalty (-11.5 pp verbosity-penalty variance).
 citation:
   key: healthbench_professional_2026
   entry_type: misc

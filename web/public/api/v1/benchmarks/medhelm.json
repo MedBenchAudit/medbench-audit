@@ -163,6 +163,39 @@
   "auditors": [
     "MedBench Audit Editorial Team"
   ],
+  "schema_version": 2,
+  "construct": {
+    "modality": "ehr_tool_agent",
+    "risk_tier": "clinical_decision_support",
+    "failure_modes": [
+      "omission",
+      "hallucination",
+      "over_treatment"
+    ]
+  },
+  "evidence": [
+    {
+      "evidence_type": "harness_variant",
+      "source_url": "https://crfm.stanford.edu/helm/medhelm/latest/",
+      "observed_date": "2025-08-07",
+      "delta_pp": 9.5,
+      "summary": "Stanford MedHELM v1 paper (May 2025 cohort, arXiv:2505.23802) reported a 66.0% win rate vs 56.5% on the expanded latest MedHELM cohort (-9.5 pp cohort-shift variance across pairwise win-rate pools)."
+    }
+  ],
+  "saturation_history": [
+    {
+      "date": "2025-05-06",
+      "model_id": "gemini-2-5-pro",
+      "score_pct": 51.9,
+      "source_url": "https://crfm.stanford.edu/helm/medhelm/latest/"
+    },
+    {
+      "date": "2025-08-07",
+      "model_id": "gpt-5",
+      "score_pct": 70.3,
+      "source_url": "https://crfm.stanford.edu/helm/medhelm/latest/"
+    }
+  ],
   "computed": {
     "raw_composite": 7.55,
     "effective_score": 7.6,

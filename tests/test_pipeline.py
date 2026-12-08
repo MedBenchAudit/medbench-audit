@@ -12,7 +12,8 @@ import pytest
 
 from engine.exports import build_compiled, write_outputs
 from engine.pipelines import scan_literature, sync_open_sources
-from engine.schemas import Registry, ScoreRecord, load_registry
+from engine.schemas import Registry, ScoreRecord, find_v2_schema_gaps, load_registry
+from engine.schemas_v2 import BenchmarkV2, ModelV2, ScoreRecordV2
 from engine.signoff import generate_signoff
 from engine.verify_citations import verify_citations
 
@@ -99,7 +100,12 @@ def test_real_registry_tiers_and_end_to_end_build(tmp_path: Path) -> None:
     assert len(reg.models) == 23
     assert len(reg.scores) == 84
     assert len(reg.discrepancies) == 6
-    assert cli.main(["--registry", str(REGISTRY_DIR), "validate", "--strict"]) == 0
+    assert len(reg.disputes) == 0
+    assert find_v2_schema_gaps(reg) == []
+    assert all(isinstance(b, BenchmarkV2) for b in reg.benchmarks.values())
+    assert all(isinstance(m, ModelV2) for m in reg.models.values())
+    assert all(isinstance(rec, ScoreRecordV2) for _, rec in reg.scores)
+    assert cli.main(["--registry", str(REGISTRY_DIR), "validate", "--strict", "--require-v2"]) == 0
 
     compiled, scenarios_bundle = build_compiled(reg)
     assert len(scenarios_bundle["scenarios"]) == 80

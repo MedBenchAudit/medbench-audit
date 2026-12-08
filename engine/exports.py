@@ -217,12 +217,22 @@ def build_compiled(
             }
         )
 
-    models_out = [registry.models[mid].model_dump(mode="json") for mid in sorted(registry.models)]
-    scores_out = [
-        {"model_id": mid, **rec.model_dump(mode="json")}
-        for mid, rec in registry.scores
-        if rec.score is not None
-    ]
+    models_out: list[dict[str, Any]] = []
+    for mid in sorted(registry.models):
+        m = registry.models[mid]
+        m_dump = m.model_dump(mode="json")
+        m_dump.setdefault("params_b", m.params_b)
+        m_dump.setdefault("min_vram_gb", m.min_vram_gb)
+        models_out.append(m_dump)
+
+    scores_out: list[dict[str, Any]] = []
+    for mid, rec in registry.scores:
+        if rec.score is None:
+            continue
+        r_dump = rec.model_dump(mode="json")
+        r_dump.setdefault("score", rec.score)
+        r_dump.setdefault("date", rec.date)
+        scores_out.append({"model_id": mid, **r_dump})
     discrepancies_out = [
         {**disc.model_dump(mode="json"), "delta_pp": round(disc.delta_pp, 2)}
         for disc in registry.discrepancies

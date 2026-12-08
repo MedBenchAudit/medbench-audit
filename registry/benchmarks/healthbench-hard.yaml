@@ -1,4 +1,5 @@
 # MedBench Audit record — metadata & 6-axis rubric verified; saturation SOTA pending primary-source ingestion
+schema_version: 2
 slug: healthbench-hard
 name: HealthBench Hard
 full_name: HealthBench Hard Challenging Clinical Rubric Subset
@@ -12,6 +13,13 @@ paper_url: https://arxiv.org/abs/2505.08775
 repo_url: https://github.com/openai/simple-evals
 clinical_task_tier: Document/Communicate
 modality: Text
+construct:
+  modality: multi_turn_dialogue
+  risk_tier: clinical_decision_support
+  failure_modes:
+  - omission
+  - hallucination
+  - over_treatment
 specialties:
 - Primary Care
 - Complex Diagnosis
@@ -100,12 +108,22 @@ saturation:
     source_url: https://cdn.openai.com/gpt-5-system-card.pdf
   verification_status: verified
   saturated_override: false
+saturation_history:
+- date: '2025-08-05'
+  model_id: gpt-oss-120b
+  score_pct: 30.0
+  source_url: https://arxiv.org/abs/2508.10925
+- date: '2025-08-07'
+  model_id: gpt-5
+  score_pct: 46.2
+  source_url: https://cdn.openai.com/gpt-5-system-card.pdf
 timeline:
 - date: 2025-05
   type: release
   title: Initial benchmark publication and release of HealthBench Hard (arXiv:2505.08775)
   url: https://arxiv.org/abs/2505.08775
   verification_status: verified
+evidence: []
 citation:
   key: healthbench_hard_2025
   entry_type: misc

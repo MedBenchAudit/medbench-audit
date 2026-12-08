@@ -137,6 +137,33 @@
   "auditors": [
     "MedBench Audit Editorial Team"
   ],
+  "schema_version": 2,
+  "construct": {
+    "modality": "multi_turn_dialogue",
+    "risk_tier": "clinical_decision_support",
+    "failure_modes": [
+      "omission",
+      "hallucination",
+      "over_treatment"
+    ]
+  },
+  "evidence": [
+    {
+      "evidence_type": "harness_variant",
+      "source_url": "https://arxiv.org/abs/2604.27470",
+      "observed_date": "2026-12-05",
+      "delta_pp": 11.5,
+      "summary": "HealthBench Professional (arXiv:2604.27470) reports 71.4% raw unadjusted rubric score for Claude Opus 5.5 vs 59.9% length-adjusted score after applying the -1.47pp per 500 chars >2,000 chars verbosity penalty (-11.5 pp verbosity-penalty variance)."
+    }
+  ],
+  "saturation_history": [
+    {
+      "date": "2026-12-05",
+      "model_id": "claude-fable-5-2",
+      "score_pct": 68.1,
+      "source_url": "https://arxiv.org/abs/2604.27470"
+    }
+  ],
   "computed": {
     "raw_composite": 7.4,
     "effective_score": 7.4,

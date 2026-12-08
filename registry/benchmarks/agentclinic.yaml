@@ -1,4 +1,5 @@
 # MedBench Audit record — metadata & 6-axis rubric verified; saturation SOTA pending primary-source ingestion
+schema_version: 2
 slug: agentclinic
 name: AgentClinic
 full_name: AgentClinic Multimodal Simulated Clinical Environment
@@ -12,6 +13,13 @@ paper_url: https://arxiv.org/abs/2405.07960
 repo_url: https://github.com/SamuelSchmidgall/AgentClinic
 clinical_task_tier: Act/Coordinate
 modality: Agentic
+construct:
+  modality: multi_turn_dialogue
+  risk_tier: clinical_decision_support
+  failure_modes:
+  - omission
+  - sycophancy
+  - demographic_equity
 specialties:
 - Internal Medicine
 - Clinical History Taking
@@ -91,12 +99,18 @@ saturation:
     source_url: https://arxiv.org/html/2507.05201v3
   verification_status: verified
   saturated_override: false
+saturation_history:
+- date: '2025-07-08'
+  model_id: o3
+  score_pct: 65.8
+  source_url: https://arxiv.org/html/2507.05201v3
 timeline:
 - date: 2024-05
   type: release
   title: Initial benchmark publication and release of AgentClinic (arXiv:2405.07960)
   url: https://arxiv.org/abs/2405.07960
   verification_status: verified
+evidence: []
 citation:
   key: agentclinic_2024
   entry_type: misc

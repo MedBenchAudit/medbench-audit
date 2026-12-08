@@ -1,10 +1,11 @@
+schema_version: 2
 id: qwen3-235b-a22b
 name: Qwen3-235B-A22B
 developer: Alibaba Qwen
 open_weight: true
 license: Apache-2.0
-params_b: 235.0
-min_vram_gb: null
+parameter_count_b: 235.0
+vram_gb: null
 input_modalities:
 - text
 release_date: 2025-04

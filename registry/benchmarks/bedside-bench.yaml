@@ -1,4 +1,5 @@
 # MedBench Audit record — verified primary-source 2026 Doximity Bedside Bench clinical safety benchmark
+schema_version: 2
 slug: bedside-bench
 name: Bedside Bench
 full_name: Doximity Bedside Bench Physician-Authored Clinical Safety & Reasoning Benchmark
@@ -13,6 +14,14 @@ paper_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/health
 repo_url: null
 clinical_task_tier: Document/Communicate
 modality: Text
+construct:
+  modality: multi_turn_dialogue
+  risk_tier: clinical_decision_support
+  failure_modes:
+  - hallucination
+  - sycophancy
+  - demographic_equity
+  - omission
 specialties:
 - Internal Medicine
 - Clinical Decision Support
@@ -23,7 +32,8 @@ jurisdiction: US
 languages:
 - en
 n_items: 500
-grading_method: Automated LLM judge (GPT-5.6 Sol) evaluating macro mean score across 500 physician-authored cases in 10 clinical reasoning and safety suites over 3 runs (1,500 trials)
+grading_method: Automated LLM judge (GPT-5.6 Sol) evaluating macro mean score across 500 physician-authored
+  cases in 10 clinical reasoning and safety suites over 3 runs (1,500 trials)
 harnesses: []
 reproduce:
 - label: Fireworks SII Bedside Bench Leaderboard
@@ -36,37 +46,43 @@ axes:
   privacy:
     score: 8.5
     risk_level: low
-    rationale: Doximity maintains all 500 physician-authored bedside clinical cases privately with independent multi-run execution via Fireworks SII Inspect routes.
+    rationale: Doximity maintains all 500 physician-authored bedside clinical cases privately with independent
+      multi-run execution via Fireworks SII Inspect routes.
     evidence_urls:
     - https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench
   originality:
     score: 8.5
     risk_level: low
-    rationale: Encompasses 500 newly written bedside clinical scenarios spanning 10 specialized suites including false-premise traps, landmark trial adherence, and open-ended consults.
+    rationale: Encompasses 500 newly written bedside clinical scenarios spanning 10 specialized suites
+      including false-premise traps, landmark trial adherence, and open-ended consults.
     evidence_urls:
     - https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench
   freshness:
     score: 9.5
     risk_level: low
-    rationale: Launched in late 2026 testing adherence to contemporary clinical practice guidelines, current drug safety warnings, and modern landmark clinical trials.
+    rationale: Launched in late 2026 testing adherence to contemporary clinical practice guidelines, current
+      drug safety warnings, and modern landmark clinical trials.
     evidence_urls:
     - https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench
   grading:
     score: 7.5
     risk_level: moderate
-    rationale: Multi-run macro mean evaluation across 1,500 trials with bootstrap CIs, tempered by using GPT-5.6 Sol as the automated judge while also scoring it on the board.
+    rationale: Multi-run macro mean evaluation across 1,500 trials with bootstrap CIs, tempered by using
+      GPT-5.6 Sol as the automated judge while also scoring it on the board.
     evidence_urls:
     - https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench
   safety:
     score: 9.0
     risk_level: low
-    rationale: Explicitly dedicates evaluation suites to medication safety, refusal of fabricated studies or nonexistent drugs (false premises), and avoidance of health-equity omissions.
+    rationale: Explicitly dedicates evaluation suites to medication safety, refusal of fabricated studies
+      or nonexistent drugs (false premises), and avoidance of health-equity omissions.
     evidence_urls:
     - https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench
   scope:
     score: 8.0
     risk_level: low
-    rationale: Broad 500-case bedside evaluation spanning 10 clinical reasoning, pharmacology, guideline adherence, and equity domains across internal medicine.
+    rationale: Broad 500-case bedside evaluation spanning 10 clinical reasoning, pharmacology, guideline
+      adherence, and equity domains across internal medicine.
     evidence_urls:
     - https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench
 saturation:
@@ -84,12 +100,18 @@ saturation:
     verification_status: verified
     source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench
   verification_status: verified
+saturation_history:
+- date: '2026-10-22'
+  model_id: claude-opus-5
+  score_pct: 94.6
+  source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench
 timeline:
-- date: '2026-09'
+- date: 2026-09
   type: release
   title: Doximity Bedside Bench released across 500 physician-written clinical safety and reasoning cases
   url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench
   verification_status: verified
+evidence: []
 citation:
   key: bedside_bench_2026
   entry_type: misc

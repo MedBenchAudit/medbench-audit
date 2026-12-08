@@ -183,6 +183,45 @@
   "auditors": [
     "MedBench Audit Editorial Team"
   ],
+  "schema_version": 2,
+  "construct": {
+    "modality": "single_turn_mcq",
+    "risk_tier": "documentation",
+    "failure_modes": [
+      "hallucination",
+      "sycophancy"
+    ]
+  },
+  "evidence": [
+    {
+      "evidence_type": "leak_proof",
+      "source_url": "https://arxiv.org/abs/2505.11462",
+      "observed_date": "2025-05-16",
+      "delta_pp": null,
+      "summary": "Disentangling factual recall from clinical reasoning on public PubMedQA abstracts (arXiv:2505.11462)"
+    },
+    {
+      "evidence_type": "saturation_milestone",
+      "source_url": "https://arxiv.org/abs/2611.00460",
+      "observed_date": "2026-10-30",
+      "delta_pp": null,
+      "summary": "Frontier models cleared the 78.0% single-annotator baseline with a 1.3 pp small-vs-large spread (arXiv:2611.00460)"
+    }
+  ],
+  "saturation_history": [
+    {
+      "date": "2025-03-10",
+      "model_id": "llama-3-3-70b",
+      "score_pct": 78.1,
+      "source_url": "https://arxiv.org/html/2503.07459v3"
+    },
+    {
+      "date": "2025-07-08",
+      "model_id": "o3",
+      "score_pct": 80.0,
+      "source_url": "https://arxiv.org/html/2507.05201v3"
+    }
+  ],
   "computed": {
     "raw_composite": 2.2,
     "effective_score": 2.2,

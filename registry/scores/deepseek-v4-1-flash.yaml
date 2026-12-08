@@ -1,72 +1,93 @@
 # MedBench Audit — Verified evaluation score records for deepseek-v4-1-flash
+schema_version: 2
 model_id: deepseek-v4-1-flash
 records:
 - benchmark_slug: mlcr-aa
-  score: 26.7
-  ci_low: null
-  ci_high: null
+  raw_score: 26.7
+  length_adjusted_score: null
+  harness_range_pp: null
   metric: Pass Rate (%)
   run_type: independent
+  verification_source: independent_replication
   harness: official_leaderboard
-  date: '2026-12-05'
+  evaluated_at: '2026-12-05'
   n_runs: 1
+  ci_low: null
+  ci_high: null
   stderr: null
+  provenance_sha256: null
   verification_status: verified
   source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
   notes: MLCR-AA Pass Rate (26.7%; Accuracy 67.8%, Completeness 35.6%) for DeepSeek V4.1 Flash 1017 (Max)
     from Artificial Analysis live evaluation payload.
 - benchmark_slug: healthbench-professional
-  score: 51.73
-  ci_low: 51.52
-  ci_high: 51.96
+  raw_score: 51.73
+  length_adjusted_score: 51.73
+  harness_range_pp: null
   metric: Length-Adjusted Score (%)
   run_type: independent
+  verification_source: independent_replication
   harness: official_leaderboard
-  date: '2026-11-01'
+  evaluated_at: '2026-11-01'
   n_runs: 3
+  ci_low: 51.52
+  ci_high: 51.96
   stderr: null
+  provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthbench-professional
-  notes: Fireworks SII HealthBench Professional score (51.73%, run min-max 51.52–51.96%) for DeepSeek V4.1
-    Flash (1017) across 3 complete 4,200-response runs.
+  notes: Fireworks SII HealthBench Professional score (51.73%, run min-max 51.52–51.96%) for DeepSeek
+    V4.1 Flash (1017) across 3 complete 4,200-response runs.
 - benchmark_slug: healthadminbench
-  score: 33.58
-  ci_low: 26.67
-  ci_high: 40.49
+  raw_score: 33.58
+  length_adjusted_score: null
+  harness_range_pp: null
   metric: Task Success Rate (%)
   run_type: independent
+  verification_source: independent_replication
   harness: official_leaderboard
-  date: '2026-11-07'
+  evaluated_at: '2026-11-07'
   n_runs: 3
+  ci_low: 26.67
+  ci_high: 40.49
   stderr: null
+  provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthadminbench
   notes: Kinetic Systems / Fireworks SII HealthAdminBench strict task success rate (33.58%, 95% CI 26.67–40.49%)
     for DeepSeek V4.1 Flash (1017) across 135 tasks × 3 runs.
 - benchmark_slug: apex-1-gp
-  score: 56.18
-  ci_low: 51.71
-  ci_high: 60.65
+  raw_score: 56.18
+  length_adjusted_score: null
+  harness_range_pp: null
   metric: Mean Rubric Score (%)
   run_type: independent
+  verification_source: independent_replication
   harness: official_leaderboard
-  date: '2026-10-01'
+  evaluated_at: '2026-10-01'
   n_runs: 4
+  ci_low: 51.71
+  ci_high: 60.65
   stderr: null
+  provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner
   notes: Mercor APEX-1 General Practitioner mean rubric score (56.18%, 95% CI 51.71–60.65%) for DeepSeek
     V4.1 Flash across 100 tasks × 4 runs (batch_a40c124259db4d18b70731fadc7ab97d).
 - benchmark_slug: bedside-bench
-  score: 85.65
-  ci_low: null
-  ci_high: null
+  raw_score: 85.65
+  length_adjusted_score: null
+  harness_range_pp: null
   metric: Macro Mean Score (%)
   run_type: independent
+  verification_source: independent_replication
   harness: official_leaderboard
-  date: '2026-10-22'
+  evaluated_at: '2026-10-22'
   n_runs: 2
+  ci_low: null
+  ci_high: null
   stderr: null
+  provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench
   notes: Doximity Bedside Bench macro mean score (85.65%; 2 complete error-free 500-case runs, 84.5 and

@@ -144,6 +144,25 @@
   "auditors": [
     "MedBench Audit Editorial Team"
   ],
+  "schema_version": 2,
+  "construct": {
+    "modality": "multi_turn_dialogue",
+    "risk_tier": "clinical_decision_support",
+    "failure_modes": [
+      "omission",
+      "sycophancy",
+      "demographic_equity"
+    ]
+  },
+  "evidence": [],
+  "saturation_history": [
+    {
+      "date": "2025-07-08",
+      "model_id": "o3",
+      "score_pct": 65.8,
+      "source_url": "https://arxiv.org/html/2507.05201v3"
+    }
+  ],
   "computed": {
     "raw_composite": 4.65,
     "effective_score": 4.7,

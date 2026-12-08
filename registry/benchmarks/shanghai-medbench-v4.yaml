@@ -1,4 +1,5 @@
 # MedBench Audit record — metadata & 6-axis rubric verified; saturation SOTA pending primary-source ingestion
+schema_version: 2
 slug: shanghai-medbench-v4
 name: MedBench v4
 full_name: Shanghai AI Lab MedBench v4 Clinical Evaluation Suite
@@ -12,6 +13,13 @@ paper_url: https://arxiv.org/abs/2511.14439
 repo_url: null
 clinical_task_tier: Act/Coordinate
 modality: Text
+construct:
+  modality: ehr_tool_agent
+  risk_tier: triage
+  failure_modes:
+  - omission
+  - hallucination
+  - over_treatment
 specialties:
 - Multi-Specialty
 - Clinical Decision Support
@@ -87,6 +95,11 @@ saturation:
     source_url: https://arxiv.org/abs/2511.14439
   verification_status: verified
   saturated_override: false
+saturation_history:
+- date: '2025-11-18'
+  model_id: gpt-5
+  score_pct: 54.9
+  source_url: https://arxiv.org/abs/2511.14439
 timeline:
 - date: 2025-11
   type: release
@@ -98,6 +111,7 @@ timeline:
   title: Successor MedBench v5 published (arXiv:2606.24155; tracked as backlog candidate)
   url: https://arxiv.org/abs/2606.24155
   verification_status: verified
+evidence: []
 citation:
   key: shanghai_medbench_v4_2025
   entry_type: misc

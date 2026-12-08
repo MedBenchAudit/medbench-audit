@@ -1,4 +1,5 @@
 # MedBench Audit record — metadata, 6-axis rubric & primary-paper SOTA verified
+schema_version: 2
 slug: medcalc-bench
 name: MedCalc-Bench
 full_name: MedCalc-Bench Clinical Risk & Dosing Calculator Benchmark
@@ -12,6 +13,12 @@ paper_url: https://arxiv.org/abs/2406.12036
 repo_url: https://github.com/ncbi-nlp/MedCalc-Bench
 clinical_task_tier: Detect/Interpret
 modality: Text
+construct:
+  modality: ehr_tool_agent
+  risk_tier: clinical_decision_support
+  failure_modes:
+  - hallucination
+  - omission
 specialties:
 - Pharmacology
 - Critical Care
@@ -99,12 +106,18 @@ saturation:
     source_url: https://arxiv.org/abs/2406.12036
   verification_status: verified
   saturated_override: false
+saturation_history:
+- date: '2024-06-17'
+  model_id: gpt-4-one-shot-cot
+  score_pct: 50.91
+  source_url: https://arxiv.org/abs/2406.12036
 timeline:
 - date: 2024-06
   type: release
   title: Initial benchmark publication and release of MedCalc-Bench (arXiv:2406.12036)
   url: https://arxiv.org/abs/2406.12036
   verification_status: verified
+evidence: []
 citation:
   key: medcalc_bench_2024
   entry_type: misc

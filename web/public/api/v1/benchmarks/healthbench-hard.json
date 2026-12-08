@@ -157,6 +157,31 @@
   "auditors": [
     "MedBench Audit Editorial Team"
   ],
+  "schema_version": 2,
+  "construct": {
+    "modality": "multi_turn_dialogue",
+    "risk_tier": "clinical_decision_support",
+    "failure_modes": [
+      "omission",
+      "hallucination",
+      "over_treatment"
+    ]
+  },
+  "evidence": [],
+  "saturation_history": [
+    {
+      "date": "2025-08-05",
+      "model_id": "gpt-oss-120b",
+      "score_pct": 30.0,
+      "source_url": "https://arxiv.org/abs/2508.10925"
+    },
+    {
+      "date": "2025-08-07",
+      "model_id": "gpt-5",
+      "score_pct": 46.2,
+      "source_url": "https://cdn.openai.com/gpt-5-system-card.pdf"
+    }
+  ],
   "computed": {
     "raw_composite": 7.05,
     "effective_score": 7.1,

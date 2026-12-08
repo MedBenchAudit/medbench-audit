@@ -1,10 +1,11 @@
+schema_version: 2
 id: gemini-2-5-pro
 name: Gemini 2.5 Pro
 developer: Google
 open_weight: false
 license: Proprietary API
-params_b: null
-min_vram_gb: null
+parameter_count_b: null
+vram_gb: null
 input_modalities:
 - text
 - image

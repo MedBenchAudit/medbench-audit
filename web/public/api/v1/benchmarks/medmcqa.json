@@ -181,6 +181,52 @@
   "auditors": [
     "MedBench Audit Editorial Team"
   ],
+  "schema_version": 2,
+  "construct": {
+    "modality": "single_turn_mcq",
+    "risk_tier": "clinical_decision_support",
+    "failure_modes": [
+      "hallucination",
+      "omission"
+    ]
+  },
+  "evidence": [
+    {
+      "evidence_type": "harness_variant",
+      "source_url": "https://arxiv.org/html/2507.05201v3",
+      "observed_date": "2025-07-08",
+      "delta_pp": 3.4,
+      "summary": "MedAgentsBench (arXiv:2503.07459v3, 3-run mean) reported 82.2% vs 78.8% in the MedGemma Technical Report Table 3 (arXiv:2507.05201v3), a 3.4 pp prompt/scaffold delta on MedMCQA."
+    },
+    {
+      "evidence_type": "verbatim_overlap",
+      "source_url": "https://arxiv.org/abs/2606.05241",
+      "observed_date": "2026-06-03",
+      "delta_pp": null,
+      "summary": "Search-Time Contamination audit documenting online exam-prep mirroring and explicit answer leakage on MedMCQA (arXiv:2606.05241)"
+    },
+    {
+      "evidence_type": "saturation_milestone",
+      "source_url": "https://arxiv.org/abs/2611.00460",
+      "observed_date": "2026-10-30",
+      "delta_pp": null,
+      "summary": "Frontier models converged within a 4.4 pp spread with choice-withholding memorization probes (arXiv:2611.00460)"
+    }
+  ],
+  "saturation_history": [
+    {
+      "date": "2025-03-10",
+      "model_id": "llama-3-3-70b",
+      "score_pct": 71.3,
+      "source_url": "https://arxiv.org/html/2503.07459v3"
+    },
+    {
+      "date": "2025-07-08",
+      "model_id": "o3",
+      "score_pct": 83.3,
+      "source_url": "https://arxiv.org/html/2507.05201v3"
+    }
+  ],
   "computed": {
     "raw_composite": 2.3,
     "effective_score": 2.3,

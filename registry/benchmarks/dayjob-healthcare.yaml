@@ -1,4 +1,5 @@
 # MedBench Audit record — verified primary-source 2026 Surge AI DAYJOB Healthcare benchmark
+schema_version: 2
 slug: dayjob-healthcare
 name: DayJob Healthcare
 full_name: Surge AI DayJob Long-Horizon Healthcare Professional Benchmark
@@ -12,6 +13,12 @@ paper_url: https://arxiv.org/abs/2610.01306
 repo_url: null
 clinical_task_tier: Act/Coordinate
 modality: Agentic
+construct:
+  modality: ehr_tool_agent
+  risk_tier: administrative
+  failure_modes:
+  - omission
+  - hallucination
 specialties:
 - Clinical Operations
 - Pharmacy
@@ -88,12 +95,18 @@ saturation:
     verification_status: verified
     source_url: https://arxiv.org/abs/2610.01306
   verification_status: verified
+saturation_history:
+- date: '2026-10-01'
+  model_id: claude-opus-5-5
+  score_pct: 25.2
+  source_url: https://arxiv.org/abs/2610.01306
 timeline:
 - date: '2026-10-01'
   type: release
   title: Release of Surge AI DayJob Healthcare long-horizon agent benchmark (arXiv:2610.01306)
   url: https://arxiv.org/abs/2610.01306
   verification_status: verified
+evidence: []
 citation:
   key: dayjob_healthcare_2026
   entry_type: misc

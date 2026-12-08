@@ -154,6 +154,24 @@
   "auditors": [
     "MedBench Audit Editorial Team"
   ],
+  "schema_version": 2,
+  "construct": {
+    "modality": "single_turn_mcq",
+    "risk_tier": "clinical_decision_support",
+    "failure_modes": [
+      "hallucination",
+      "sycophancy"
+    ]
+  },
+  "evidence": [],
+  "saturation_history": [
+    {
+      "date": "2023-07-28",
+      "model_id": "falcon-40b",
+      "score_pct": 42.46,
+      "source_url": "https://arxiv.org/abs/2307.15343"
+    }
+  ],
   "computed": {
     "raw_composite": 3.3,
     "effective_score": 3.3,

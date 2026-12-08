@@ -16,7 +16,7 @@ import yaml
 from engine.exports import build_compiled, write_outputs
 from engine.import_scores import ScoreImportError, import_scores_csv
 from engine.probe_metadata import probe_missing_metadata
-from engine.schemas import RegistryError, find_unverified, load_registry
+from engine.schemas import RegistryError, find_unverified, find_v2_schema_gaps, load_registry
 from engine.signoff import generate_signoff
 from engine.strict_gaps import generate_strict_gaps_report
 from engine.verify_citations import verify_citations
@@ -26,7 +26,10 @@ _HTTP_RE = re.compile(r"^https?://")
 
 
 def _cmd_validate(
-    registry_dir: Path, strict: bool, report_path: Path | None = None
+    registry_dir: Path,
+    strict: bool,
+    report_path: Path | None = None,
+    require_v2: bool = False,
 ) -> int:
     try:
         reg = load_registry(registry_dir)
@@ -41,8 +44,23 @@ def _cmd_validate(
     )
     print(
         f"OK: {len(reg.benchmarks)} benchmarks{backlog_note}, {len(reg.models)} models, "
-        f"{len(reg.scores)} score records, {len(reg.discrepancies)} discrepancies"
+        f"{len(reg.scores)} score records, {len(reg.discrepancies)} discrepancies, "
+        f"{len(reg.disputes)} disputes"
     )
+    has_any_v2 = any(
+        isinstance(d, dict) and d.get("schema_version") == 2 for d in reg.raw.values()
+    )
+    if require_v2 or (strict and has_any_v2):
+        v2_gaps = find_v2_schema_gaps(reg)
+        if v2_gaps:
+            print(
+                f"SCHEMA V2 FAILED: {len(v2_gaps)} active file(s) missing schema_version: 2:",
+                file=sys.stderr,
+            )
+            for item in v2_gaps[:50]:
+                print(f"  - {item}", file=sys.stderr)
+            return 1
+
     if strict:
         unverified = find_unverified(reg)
         if report_path is not None:
@@ -268,6 +286,11 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Optional Markdown output path for grouped strict-gap checklist (used with --strict)",
     )
+    p_val.add_argument(
+        "--require-v2",
+        action="store_true",
+        help="Fail if any active benchmark, model, or score file lacks schema_version: 2",
+    )
 
     sub.add_parser("build", help="Compile registry into JSON, CSV, BibTeX, and SVG badges")
 
@@ -345,7 +368,12 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.command == "validate":
-        return _cmd_validate(args.registry, strict=args.strict, report_path=args.report)
+        return _cmd_validate(
+            args.registry,
+            strict=args.strict,
+            report_path=args.report,
+            require_v2=args.require_v2,
+        )
     if args.command == "build":
         return _cmd_build(args.registry, args.web_dir)
     if args.command == "new-audit":

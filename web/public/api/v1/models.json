@@ -1,12 +1,13 @@
 [
   {
+    "schema_version": 2,
     "id": "claude-fable-5-2",
     "name": "Claude Fable 5.2",
     "developer": "Anthropic",
     "open_weight": false,
     "license": "Proprietary API",
-    "params_b": null,
-    "min_vram_gb": null,
+    "parameter_count_b": null,
+    "vram_gb": null,
     "vram_basis": null,
     "input_modalities": [
       "text",
@@ -17,16 +18,19 @@
     "cohort": "2026-frontier",
     "verification_status": "verified",
     "source_url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
-    "notes": "Anthropic flagship frontier model verified via official Claude Fable 5.2 & Mythos 5.2 release page and MLCR-AA / HealthBench Professional evaluations."
+    "notes": "Anthropic flagship frontier model verified via official Claude Fable 5.2 & Mythos 5.2 release page and MLCR-AA / HealthBench Professional evaluations.",
+    "params_b": null,
+    "min_vram_gb": null
   },
   {
+    "schema_version": 2,
     "id": "claude-opus-4-1",
     "name": "Claude Opus 4.1",
     "developer": "Anthropic",
     "open_weight": false,
     "license": "Proprietary API",
-    "params_b": null,
-    "min_vram_gb": null,
+    "parameter_count_b": null,
+    "vram_gb": null,
     "vram_basis": null,
     "input_modalities": [
       "text",
@@ -37,16 +41,19 @@
     "cohort": "2025-baseline",
     "verification_status": "verified",
     "source_url": "https://www.anthropic.com/news/claude-opus-4-1",
-    "notes": "Verified against official model release announcement / model card."
+    "notes": "Verified against official model release announcement / model card.",
+    "params_b": null,
+    "min_vram_gb": null
   },
   {
+    "schema_version": 2,
     "id": "claude-opus-5-5",
     "name": "Claude Opus 5.5",
     "developer": "Anthropic",
     "open_weight": false,
     "license": "Proprietary API",
-    "params_b": null,
-    "min_vram_gb": null,
+    "parameter_count_b": null,
+    "vram_gb": null,
     "vram_basis": null,
     "input_modalities": [
       "text",
@@ -57,16 +64,19 @@
     "cohort": "2026-frontier",
     "verification_status": "verified",
     "source_url": "https://www.anthropic.com/claude-opus-5-5-system-card",
-    "notes": "Anthropic frontier flagship verified via official Claude Opus 5.5 release page & system card; evaluated on HealthBench Professional, HealthAdminBench, and DayJob Healthcare."
+    "notes": "Anthropic frontier flagship verified via official Claude Opus 5.5 release page & system card; evaluated on HealthBench Professional, HealthAdminBench, and DayJob Healthcare.",
+    "params_b": null,
+    "min_vram_gb": null
   },
   {
+    "schema_version": 2,
     "id": "claude-sonnet-4-5",
     "name": "Claude Sonnet 4.5",
     "developer": "Anthropic",
     "open_weight": false,
     "license": "Proprietary API",
-    "params_b": null,
-    "min_vram_gb": null,
+    "parameter_count_b": null,
+    "vram_gb": null,
     "vram_basis": null,
     "input_modalities": [
       "text",
@@ -77,16 +87,19 @@
     "cohort": "2025-baseline",
     "verification_status": "verified",
     "source_url": "https://www.anthropic.com/news/claude-sonnet-4-5",
-    "notes": "Verified against official model release announcement / model card."
+    "notes": "Verified against official model release announcement / model card.",
+    "params_b": null,
+    "min_vram_gb": null
   },
   {
+    "schema_version": 2,
     "id": "claude-sonnet-5-5",
     "name": "Claude Sonnet 5.5",
     "developer": "Anthropic",
     "open_weight": false,
     "license": "Proprietary API",
-    "params_b": null,
-    "min_vram_gb": null,
+    "parameter_count_b": null,
+    "vram_gb": null,
     "vram_basis": null,
     "input_modalities": [
       "text",
@@ -97,16 +110,19 @@
     "cohort": "2026-frontier",
     "verification_status": "verified",
     "source_url": "https://www.anthropic.com/claude-sonnet-5-5",
-    "notes": "Anthropic Sonnet 5.5 verified via official Introducing Claude Sonnet 5.5 page; evaluated on Artificial Analysis MLCR-AA."
+    "notes": "Anthropic Sonnet 5.5 verified via official Introducing Claude Sonnet 5.5 page; evaluated on Artificial Analysis MLCR-AA.",
+    "params_b": null,
+    "min_vram_gb": null
   },
   {
+    "schema_version": 2,
     "id": "deepseek-r1",
     "name": "DeepSeek-R1",
     "developer": "DeepSeek",
     "open_weight": true,
     "license": "MIT",
-    "params_b": 671.0,
-    "min_vram_gb": null,
+    "parameter_count_b": 671.0,
+    "vram_gb": null,
     "vram_basis": "Approximate 4-bit quantized inference estimate",
     "input_modalities": [
       "text"
@@ -116,16 +132,19 @@
     "cohort": "2025-baseline",
     "verification_status": "verified",
     "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1",
-    "notes": "Verified against official model release announcement / model card."
+    "notes": "Verified against official model release announcement / model card.",
+    "params_b": 671.0,
+    "min_vram_gb": null
   },
   {
+    "schema_version": 2,
     "id": "deepseek-v4-1-flash",
     "name": "DeepSeek V4.1 Flash",
     "developer": "DeepSeek",
     "open_weight": true,
     "license": "MIT",
-    "params_b": 552.0,
-    "min_vram_gb": null,
+    "parameter_count_b": 552.0,
+    "vram_gb": null,
     "vram_basis": null,
     "input_modalities": [
       "text"
@@ -135,16 +154,19 @@
     "cohort": "2026-frontier",
     "verification_status": "verified",
     "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
-    "notes": "DeepSeek V4.1 Flash MIT-licensed MoE release verified via Hugging Face model repository and API metadata (license:mit, created 2026-09-10)."
+    "notes": "DeepSeek V4.1 Flash MIT-licensed MoE release verified via Hugging Face model repository and API metadata (license:mit, created 2026-09-10).",
+    "params_b": 552.0,
+    "min_vram_gb": null
   },
   {
+    "schema_version": 2,
     "id": "gemini-2-5-pro",
     "name": "Gemini 2.5 Pro",
     "developer": "Google",
     "open_weight": false,
     "license": "Proprietary API",
-    "params_b": null,
-    "min_vram_gb": null,
+    "parameter_count_b": null,
+    "vram_gb": null,
     "vram_basis": null,
     "input_modalities": [
       "text",
@@ -155,16 +177,19 @@
     "cohort": "2025-baseline",
     "verification_status": "verified",
     "source_url": "https://blog.google/products-and-platforms/products/gemini/gemini-2-5-model-family-expands/",
-    "notes": "Verified against official model release announcement / model card."
+    "notes": "Verified against official model release announcement / model card.",
+    "params_b": null,
+    "min_vram_gb": null
   },
   {
+    "schema_version": 2,
     "id": "gemini-4-neon",
     "name": "Gemini 4 Neon",
     "developer": "Google",
     "open_weight": false,
     "license": "Proprietary API",
-    "params_b": null,
-    "min_vram_gb": null,
+    "parameter_count_b": null,
+    "vram_gb": null,
     "vram_basis": null,
     "input_modalities": [
       "text",
@@ -175,16 +200,19 @@
     "cohort": "2026-frontier",
     "verification_status": "verified",
     "source_url": "https://blog.google/intl/en-in/products/introducing-gemini-4-neon/",
-    "notes": "Google DeepMind Gemini 4 Neon verified via official Google DeepMind Model Card and Google launch blog post."
+    "notes": "Google DeepMind Gemini 4 Neon verified via official Google DeepMind Model Card and Google launch blog post.",
+    "params_b": null,
+    "min_vram_gb": null
   },
   {
+    "schema_version": 2,
     "id": "gemma-3-27b",
     "name": "Gemma 3 27B",
     "developer": "Google",
     "open_weight": true,
     "license": "Gemma Terms of Use",
-    "params_b": 27.0,
-    "min_vram_gb": 24,
+    "parameter_count_b": 27.0,
+    "vram_gb": 24.0,
     "vram_basis": "Approximate 4-bit quantized inference estimate",
     "input_modalities": [
       "text",
@@ -195,16 +223,19 @@
     "cohort": "2025-baseline",
     "verification_status": "verified",
     "source_url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-3/",
-    "notes": "Verified against official model release announcement / model card."
+    "notes": "Verified against official model release announcement / model card.",
+    "params_b": 27.0,
+    "min_vram_gb": 24
   },
   {
+    "schema_version": 2,
     "id": "gpt-5",
     "name": "GPT-5",
     "developer": "OpenAI",
     "open_weight": false,
     "license": "Proprietary API",
-    "params_b": null,
-    "min_vram_gb": null,
+    "parameter_count_b": null,
+    "vram_gb": null,
     "vram_basis": null,
     "input_modalities": [
       "text",
@@ -215,16 +246,19 @@
     "cohort": "2025-baseline",
     "verification_status": "verified",
     "source_url": "https://openai.com/index/introducing-gpt-5/",
-    "notes": "Verified against official model release announcement / model card."
+    "notes": "Verified against official model release announcement / model card.",
+    "params_b": null,
+    "min_vram_gb": null
   },
   {
+    "schema_version": 2,
     "id": "gpt-6-2-astra",
     "name": "GPT-6.2 Astra",
     "developer": "OpenAI",
     "open_weight": false,
     "license": "Proprietary API",
-    "params_b": null,
-    "min_vram_gb": null,
+    "parameter_count_b": null,
+    "vram_gb": null,
     "vram_basis": null,
     "input_modalities": [
       "text",
@@ -235,16 +269,19 @@
     "cohort": "2026-frontier",
     "verification_status": "verified",
     "source_url": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol",
-    "notes": "OpenAI frontier reasoning model verified via official OpenAI API documentation and Deployment Safety Hub System Card."
+    "notes": "OpenAI frontier reasoning model verified via official OpenAI API documentation and Deployment Safety Hub System Card.",
+    "params_b": null,
+    "min_vram_gb": null
   },
   {
+    "schema_version": 2,
     "id": "gpt-oss-120b",
     "name": "gpt-oss-120b",
     "developer": "OpenAI",
     "open_weight": true,
     "license": "Apache-2.0",
-    "params_b": 117.0,
-    "min_vram_gb": 80,
+    "parameter_count_b": 117.0,
+    "vram_gb": 80.0,
     "vram_basis": "Approximate 4-bit quantized inference estimate",
     "input_modalities": [
       "text"
@@ -254,16 +291,19 @@
     "cohort": "2025-baseline",
     "verification_status": "verified",
     "source_url": "https://openai.com/index/introducing-gpt-oss/",
-    "notes": "Verified against official model release announcement / model card."
+    "notes": "Verified against official model release announcement / model card.",
+    "params_b": 117.0,
+    "min_vram_gb": 80
   },
   {
+    "schema_version": 2,
     "id": "grok-4",
     "name": "Grok 4",
     "developer": "xAI",
     "open_weight": false,
     "license": "Proprietary API",
-    "params_b": null,
-    "min_vram_gb": null,
+    "parameter_count_b": null,
+    "vram_gb": null,
     "vram_basis": null,
     "input_modalities": [
       "text",
@@ -274,16 +314,19 @@
     "cohort": "2025-baseline",
     "verification_status": "verified",
     "source_url": "https://x.ai/news/grok-4",
-    "notes": "Verified against official model release announcement / model card."
+    "notes": "Verified against official model release announcement / model card.",
+    "params_b": null,
+    "min_vram_gb": null
   },
   {
+    "schema_version": 2,
     "id": "inkling-2-small",
     "name": "Inkling 2 Small",
     "developer": "Thinking Machines Lab",
     "open_weight": true,
     "license": "Apache-2.0",
-    "params_b": 594.0,
-    "min_vram_gb": null,
+    "parameter_count_b": 594.0,
+    "vram_gb": null,
     "vram_basis": null,
     "input_modalities": [
       "text"
@@ -293,16 +336,19 @@
     "cohort": "2026-frontier",
     "verification_status": "verified",
     "source_url": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
-    "notes": "Thinking Machines Lab Inkling 2 Small (594B total MoE, Apache-2.0 license, created 2026-11-04) verified via Hugging Face repository and API metadata; evaluated on HealthBench Professional Fireworks SII."
+    "notes": "Thinking Machines Lab Inkling 2 Small (594B total MoE, Apache-2.0 license, created 2026-11-04) verified via Hugging Face repository and API metadata; evaluated on HealthBench Professional Fireworks SII.",
+    "params_b": 594.0,
+    "min_vram_gb": null
   },
   {
+    "schema_version": 2,
     "id": "kimi-k3-1-pro",
     "name": "Kimi K3.1 Pro",
     "developer": "Moonshot AI",
     "open_weight": true,
     "license": "Kimi K3.1-Pro License (open-weight; see Hugging Face model card)",
-    "params_b": 2800.0,
-    "min_vram_gb": null,
+    "parameter_count_b": 2800.0,
+    "vram_gb": null,
     "vram_basis": null,
     "input_modalities": [
       "text",
@@ -313,16 +359,19 @@
     "cohort": "2026-frontier",
     "verification_status": "verified",
     "source_url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
-    "notes": "Moonshot AI Kimi K3.1 Pro open-weight multimodal MoE (2.8T total / 104B active parameters; ~1.56 TB checkpoint, exceeds <=80GB single-node tier) verified via Hugging Face repository metadata (created 2026-11-02)."
+    "notes": "Moonshot AI Kimi K3.1 Pro open-weight multimodal MoE (2.8T total / 104B active parameters; ~1.56 TB checkpoint, exceeds <=80GB single-node tier) verified via Hugging Face repository metadata (created 2026-11-02).",
+    "params_b": 2800.0,
+    "min_vram_gb": null
   },
   {
+    "schema_version": 2,
     "id": "llama-3-3-70b",
     "name": "Llama 3.3 70B",
     "developer": "Meta",
     "open_weight": true,
     "license": "Llama 3.3 Community License",
-    "params_b": 70.0,
-    "min_vram_gb": 48,
+    "parameter_count_b": 70.0,
+    "vram_gb": 48.0,
     "vram_basis": "Approximate 4-bit quantized inference estimate",
     "input_modalities": [
       "text"
@@ -332,16 +381,19 @@
     "cohort": "2025-baseline",
     "verification_status": "verified",
     "source_url": "https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct",
-    "notes": "Verified against official model release announcement / model card."
+    "notes": "Verified against official model release announcement / model card.",
+    "params_b": 70.0,
+    "min_vram_gb": 48
   },
   {
+    "schema_version": 2,
     "id": "medgemma-2-26b-moe",
     "name": "MedGemma 2 26B MoE",
     "developer": "Google Research",
     "open_weight": true,
     "license": "Google Health AI Developer Foundations Terms (Gated)",
-    "params_b": 25.8,
-    "min_vram_gb": 80,
+    "parameter_count_b": 25.8,
+    "vram_gb": 80.0,
     "vram_basis": "25.8B total MoE safetensors weights fit within 80 GB BF16 deployment",
     "input_modalities": [
       "text",
@@ -352,16 +404,19 @@
     "cohort": "2026-frontier",
     "verification_status": "verified",
     "source_url": "https://huggingface.co/collections/google/medgemma-2",
-    "notes": "Google Research MedGemma 2 26B-A4B MoE verified via Hugging Face model repository (HTTP 200; raw README gated HTTP 401 under Health AI Developer Foundations terms) and official Google MedGemma 2 collection."
+    "notes": "Google Research MedGemma 2 26B-A4B MoE verified via Hugging Face model repository (HTTP 200; raw README gated HTTP 401 under Health AI Developer Foundations terms) and official Google MedGemma 2 collection.",
+    "params_b": 25.8,
+    "min_vram_gb": 80
   },
   {
+    "schema_version": 2,
     "id": "medgemma-2-e4b",
     "name": "MedGemma 2 E4B",
     "developer": "Google Research",
     "open_weight": true,
     "license": "Google Health AI Developer Foundations Terms (Gated)",
-    "params_b": 4.0,
-    "min_vram_gb": 4,
+    "parameter_count_b": 4.0,
+    "vram_gb": 4.0,
     "vram_basis": "Compact ~8.0B total safetensors / E4B effective weights fit edge 4 GB VRAM deployment",
     "input_modalities": [
       "text",
@@ -372,16 +427,19 @@
     "cohort": "2026-frontier",
     "verification_status": "verified",
     "source_url": "https://huggingface.co/collections/google/medgemma-2",
-    "notes": "Google Research compact multimodal MedGemma 2 E4B verified via Hugging Face repository and official Google MedGemma 2 collection."
+    "notes": "Google Research compact multimodal MedGemma 2 E4B verified via Hugging Face repository and official Google MedGemma 2 collection.",
+    "params_b": 4.0,
+    "min_vram_gb": 4
   },
   {
+    "schema_version": 2,
     "id": "medgemma-27b",
     "name": "MedGemma 27B",
     "developer": "Google Health AI",
     "open_weight": true,
     "license": "Health AI Developer Foundations Terms",
-    "params_b": 27.0,
-    "min_vram_gb": 24,
+    "parameter_count_b": 27.0,
+    "vram_gb": 24.0,
     "vram_basis": "Approximate 4-bit quantized inference estimate",
     "input_modalities": [
       "text"
@@ -391,16 +449,19 @@
     "cohort": "2025-baseline",
     "verification_status": "verified",
     "source_url": "https://research.google/blog/medgemma-our-most-capable-open-models-for-health-ai-development/",
-    "notes": "Verified against official model release announcement / model card."
+    "notes": "Verified against official model release announcement / model card.",
+    "params_b": 27.0,
+    "min_vram_gb": 24
   },
   {
+    "schema_version": 2,
     "id": "muse-spark-open",
     "name": "Muse Spark Open",
     "developer": "Meta",
     "open_weight": true,
     "license": "Meta Open Model License (see Meta Model API docs)",
-    "params_b": 816.0,
-    "min_vram_gb": null,
+    "parameter_count_b": 816.0,
+    "vram_gb": null,
     "vram_basis": null,
     "input_modalities": [
       "text"
@@ -410,16 +471,19 @@
     "cohort": "2026-frontier",
     "verification_status": "verified",
     "source_url": "https://dev.meta.ai/docs/muse-spark-open",
-    "notes": "Meta Muse Spark Open verified via official Meta Model API documentation page (HTTP 200; Hugging Face meta-llama mirror returns HTTP 401 gated access)."
+    "notes": "Meta Muse Spark Open verified via official Meta Model API documentation page (HTTP 200; Hugging Face meta-llama mirror returns HTTP 401 gated access).",
+    "params_b": 816.0,
+    "min_vram_gb": null
   },
   {
+    "schema_version": 2,
     "id": "o3",
     "name": "o3",
     "developer": "OpenAI",
     "open_weight": false,
     "license": "Proprietary API",
-    "params_b": null,
-    "min_vram_gb": null,
+    "parameter_count_b": null,
+    "vram_gb": null,
     "vram_basis": null,
     "input_modalities": [
       "text",
@@ -430,16 +494,19 @@
     "cohort": "2025-baseline",
     "verification_status": "verified",
     "source_url": "https://openai.com/index/introducing-o3-and-o4-mini/",
-    "notes": "Verified against official model release announcement / model card."
+    "notes": "Verified against official model release announcement / model card.",
+    "params_b": null,
+    "min_vram_gb": null
   },
   {
+    "schema_version": 2,
     "id": "qwen3-235b-a22b",
     "name": "Qwen3-235B-A22B",
     "developer": "Alibaba Qwen",
     "open_weight": true,
     "license": "Apache-2.0",
-    "params_b": 235.0,
-    "min_vram_gb": null,
+    "parameter_count_b": 235.0,
+    "vram_gb": null,
     "vram_basis": "Approximate 4-bit quantized inference estimate",
     "input_modalities": [
       "text"
@@ -449,6 +516,8 @@
     "cohort": "2025-baseline",
     "verification_status": "verified",
     "source_url": "https://huggingface.co/Qwen/Qwen3-235B-A22B",
-    "notes": "Verified against official model release announcement / model card."
+    "notes": "Verified against official model release announcement / model card.",
+    "params_b": 235.0,
+    "min_vram_gb": null
   }
 ]

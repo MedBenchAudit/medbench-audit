@@ -1,109 +1,142 @@
 # MedBench Audit — Verified evaluation score records for gemini-2-5-pro
+schema_version: 2
 model_id: gemini-2-5-pro
 records:
 - benchmark_slug: agentclinic
-  score: 58.3
-  ci_low: null
-  ci_high: null
+  raw_score: 58.3
+  length_adjusted_score: null
+  harness_range_pp: null
   metric: Score (%)
   run_type: vendor_self_report
+  verification_source: primary_paper_author
   harness: vendor_reported
-  date: '2025-07-08'
+  evaluated_at: '2025-07-08'
   n_runs: 1
+  ci_low: null
+  ci_high: null
   stderr: null
+  provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/html/2507.05201v3
   notes: AgentClinic-MedQA accuracy (58.3%; MIMIC OOD 48.4%) reported in MedGemma Technical Report Table
     11.
 - benchmark_slug: healthbench
-  score: 49.72
-  ci_low: null
-  ci_high: null
+  raw_score: 49.72
+  length_adjusted_score: null
+  harness_range_pp: null
   metric: Score (%)
   run_type: independent
+  verification_source: independent_replication
   harness: other
-  date: '2025-09-01'
+  evaluated_at: '2025-09-01'
   n_runs: 1
+  ci_low: null
+  ci_high: null
   stderr: null
+  provenance_sha256: null
   verification_status: verified
   source_url: https://github.com/AQ-MedAI/MedEQBench
   notes: Independent HealthBench evaluation of Gemini-2.5-Pro-With-Thinking reported by MedEQBench.
 - benchmark_slug: medhelm
-  score: 51.9
-  ci_low: null
-  ci_high: null
+  raw_score: 51.9
+  length_adjusted_score: null
+  harness_range_pp: null
   metric: Score (%)
   run_type: independent
+  verification_source: independent_replication
   harness: helm
-  date: '2025-05-06'
+  evaluated_at: '2025-05-06'
   n_runs: 1
+  ci_low: null
+  ci_high: null
   stderr: null
+  provenance_sha256: null
   verification_status: verified
   source_url: https://crfm.stanford.edu/helm/medhelm/latest/
   notes: Mean win rate (0.519) for Gemini 2.5 Pro (05-06 preview) on Stanford CRFM MedHELM latest leaderboard.
 - benchmark_slug: medmcqa
-  score: 81.1
-  ci_low: null
-  ci_high: null
+  raw_score: 81.1
+  length_adjusted_score: null
+  harness_range_pp: null
   metric: Score (%)
   run_type: vendor_self_report
+  verification_source: primary_paper_author
   harness: vendor_reported
-  date: '2025-07-08'
+  evaluated_at: '2025-07-08'
   n_runs: 1
+  ci_low: null
+  ci_high: null
   stderr: null
+  provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/html/2507.05201v3
   notes: MedMCQA accuracy (81.1%) for Gemini 2.5 Pro reported in MedGemma Technical Report Table 3.
 - benchmark_slug: medqa-usmle
-  score: 92.6
-  ci_low: null
-  ci_high: null
+  raw_score: 92.6
+  length_adjusted_score: null
+  harness_range_pp: null
   metric: Score (%)
   run_type: vendor_self_report
+  verification_source: primary_paper_author
   harness: vendor_reported
-  date: '2025-07-08'
+  evaluated_at: '2025-07-08'
   n_runs: 1
+  ci_low: null
+  ci_high: null
   stderr: null
+  provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/html/2507.05201v3
   notes: MedQA accuracy (92.6%) for Gemini 2.5 Pro reported in MedGemma Technical Report Table 3.
 - benchmark_slug: mmlu-professional-medicine
-  score: 96.3
-  ci_low: null
-  ci_high: null
+  raw_score: 96.3
+  length_adjusted_score: null
+  harness_range_pp: null
   metric: Score (%)
   run_type: vendor_self_report
+  verification_source: primary_paper_author
   harness: vendor_reported
-  date: '2025-07-08'
+  evaluated_at: '2025-07-08'
   n_runs: 1
+  ci_low: null
+  ci_high: null
   stderr: null
+  provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/html/2507.05201v3
   notes: MMLU Professional Medicine accuracy (96.3%) for Gemini 2.5 Pro reported in MedGemma Technical
     Report Table 3.
 - benchmark_slug: pubmedqa
-  score: 75.8
-  ci_low: null
-  ci_high: null
+  raw_score: 75.8
+  length_adjusted_score: null
+  harness_range_pp: null
   metric: Score (%)
   run_type: vendor_self_report
+  verification_source: primary_paper_author
   harness: vendor_reported
-  date: '2025-07-08'
+  evaluated_at: '2025-07-08'
   n_runs: 1
+  ci_low: null
+  ci_high: null
   stderr: null
+  provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/html/2507.05201v3
   notes: PubMedQA accuracy (75.8%) for Gemini 2.5 Pro reported in MedGemma Technical Report Table 3.
 - benchmark_slug: shanghai-medbench-v4
-  score: 53.5
-  ci_low: null
-  ci_high: null
+  raw_score: 53.5
+  length_adjusted_score: null
+  harness_range_pp: null
   metric: Multimodal Track Score (%)
   run_type: independent
+  verification_source: independent_replication
   harness: official_leaderboard
-  date: '2025-11-18'
+  evaluated_at: '2025-11-18'
   n_runs: 1
+  ci_low: null
+  ci_high: null
   stderr: null
+  provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/html/2511.14439v2
   notes: Multimodal Track macro-averaged overall score (53.5/100) matching GPT-5's Multimodal Track score

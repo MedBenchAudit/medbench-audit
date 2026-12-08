@@ -134,6 +134,24 @@
   "auditors": [
     "MedBench Audit Editorial Team"
   ],
+  "schema_version": 2,
+  "construct": {
+    "modality": "ehr_tool_agent",
+    "risk_tier": "clinical_decision_support",
+    "failure_modes": [
+      "omission",
+      "hallucination"
+    ]
+  },
+  "evidence": [],
+  "saturation_history": [
+    {
+      "date": "2026-12-05",
+      "model_id": "claude-fable-5-2",
+      "score_pct": 43.9,
+      "source_url": "https://artificialanalysis.ai/evaluations/mlcr-aa"
+    }
+  ],
   "computed": {
     "raw_composite": 8.25,
     "effective_score": 8.3,

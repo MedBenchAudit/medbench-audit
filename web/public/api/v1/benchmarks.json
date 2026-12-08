@@ -139,6 +139,25 @@
     "auditors": [
       "MedBench Audit Editorial Team"
     ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "multimodal_imaging",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "omission",
+        "hallucination",
+        "over_treatment"
+      ]
+    },
+    "evidence": [],
+    "saturation_history": [
+      {
+        "date": "2026-06-23",
+        "model_id": "claude-opus-4-7",
+        "score_pct": 69.16,
+        "source_url": "https://arxiv.org/abs/2606.24155"
+      }
+    ],
     "computed": {
       "raw_composite": 8.925,
       "effective_score": 8.9,
@@ -308,6 +327,25 @@
     "auditors": [
       "MedBench Audit Editorial Team"
     ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "ehr_tool_agent",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "omission",
+        "over_treatment",
+        "hallucination"
+      ]
+    },
+    "evidence": [],
+    "saturation_history": [
+      {
+        "date": "2026-05-04",
+        "model_id": "gpt-5-5",
+        "score_pct": 46.3,
+        "source_url": "https://arxiv.org/abs/2605.02240"
+      }
+    ],
     "computed": {
       "raw_composite": 8.7,
       "effective_score": 8.7,
@@ -475,6 +513,25 @@
     "auditors": [
       "MedBench Audit Editorial Team"
     ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "ehr_tool_agent",
+      "risk_tier": "triage",
+      "failure_modes": [
+        "omission",
+        "hallucination",
+        "over_treatment"
+      ]
+    },
+    "evidence": [],
+    "saturation_history": [
+      {
+        "date": "2025-11-18",
+        "model_id": "gpt-5",
+        "score_pct": 54.9,
+        "source_url": "https://arxiv.org/abs/2511.14439"
+      }
+    ],
     "computed": {
       "raw_composite": 8.7,
       "effective_score": 8.7,
@@ -641,6 +698,25 @@
     "auditors": [
       "MedBench Audit Editorial Team"
     ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "multi_turn_dialogue",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "omission",
+        "over_treatment",
+        "hallucination"
+      ]
+    },
+    "evidence": [],
+    "saturation_history": [
+      {
+        "date": "2026-10-01",
+        "model_id": "claude-opus-5-5",
+        "score_pct": 73.04,
+        "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner"
+      }
+    ],
     "computed": {
       "raw_composite": 8.5,
       "effective_score": 8.5,
@@ -798,6 +874,24 @@
     "last_audited": "2026-12-07",
     "auditors": [
       "MedBench Audit Editorial Team"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "ehr_tool_agent",
+      "risk_tier": "administrative",
+      "failure_modes": [
+        "omission",
+        "hallucination"
+      ]
+    },
+    "evidence": [],
+    "saturation_history": [
+      {
+        "date": "2026-10-01",
+        "model_id": "claude-opus-5-5",
+        "score_pct": 25.2,
+        "source_url": "https://arxiv.org/abs/2610.01306"
+      }
     ],
     "computed": {
       "raw_composite": 8.5,
@@ -979,6 +1073,31 @@
     "auditors": [
       "MedBench Audit Editorial Team"
     ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "clinical_documentation",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "over_treatment",
+        "hallucination",
+        "omission"
+      ]
+    },
+    "evidence": [],
+    "saturation_history": [
+      {
+        "date": "2026-10-01",
+        "model_id": "claude-fable-5-1",
+        "score_pct": 78.0,
+        "source_url": "https://www.micro1.ai/benchmark/realm-pathology"
+      },
+      {
+        "date": "2026-11-25",
+        "model_id": "gemini-4-hydrogen",
+        "score_pct": 79.2,
+        "source_url": "https://www.micro1.ai/benchmark/realm-pathology"
+      }
+    ],
     "computed": {
       "raw_composite": 8.5,
       "effective_score": 8.5,
@@ -1138,6 +1257,26 @@
     "last_audited": "2026-12-08",
     "auditors": [
       "MedBench Audit Editorial Team"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "multi_turn_dialogue",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "hallucination",
+        "sycophancy",
+        "demographic_equity",
+        "omission"
+      ]
+    },
+    "evidence": [],
+    "saturation_history": [
+      {
+        "date": "2026-10-22",
+        "model_id": "claude-opus-5",
+        "score_pct": 94.6,
+        "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench"
+      }
     ],
     "computed": {
       "raw_composite": 8.45,
@@ -1304,6 +1443,24 @@
     "auditors": [
       "MedBench Audit Editorial Team"
     ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "multimodal_imaging",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "omission",
+        "hallucination"
+      ]
+    },
+    "evidence": [],
+    "saturation_history": [
+      {
+        "date": "2026-11-27",
+        "model_id": "gemini-4-carbon",
+        "score_pct": 28.64,
+        "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology"
+      }
+    ],
     "computed": {
       "raw_composite": 8.4,
       "effective_score": 8.4,
@@ -1458,6 +1615,24 @@
     "last_audited": "2026-12-05",
     "auditors": [
       "MedBench Audit Editorial Team"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "ehr_tool_agent",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "omission",
+        "hallucination"
+      ]
+    },
+    "evidence": [],
+    "saturation_history": [
+      {
+        "date": "2026-12-05",
+        "model_id": "claude-fable-5-2",
+        "score_pct": 43.9,
+        "source_url": "https://artificialanalysis.ai/evaluations/mlcr-aa"
+      }
     ],
     "computed": {
       "raw_composite": 8.25,
@@ -1624,6 +1799,24 @@
     "last_audited": "2026-12-07",
     "auditors": [
       "MedBench Audit Editorial Team"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "ehr_tool_agent",
+      "risk_tier": "administrative",
+      "failure_modes": [
+        "omission",
+        "hallucination"
+      ]
+    },
+    "evidence": [],
+    "saturation_history": [
+      {
+        "date": "2026-12-05",
+        "model_id": "claude-opus-5-5",
+        "score_pct": 54.6,
+        "source_url": "https://leaderboard.steel.dev/leaderboards/healthadminbench/"
+      }
     ],
     "computed": {
       "raw_composite": 8.2,
@@ -1809,6 +2002,39 @@
     "auditors": [
       "MedBench Audit Editorial Team"
     ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "ehr_tool_agent",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "omission",
+        "hallucination",
+        "over_treatment"
+      ]
+    },
+    "evidence": [
+      {
+        "evidence_type": "harness_variant",
+        "source_url": "https://crfm.stanford.edu/helm/medhelm/latest/",
+        "observed_date": "2025-08-07",
+        "delta_pp": 9.5,
+        "summary": "Stanford MedHELM v1 paper (May 2025 cohort, arXiv:2505.23802) reported a 66.0% win rate vs 56.5% on the expanded latest MedHELM cohort (-9.5 pp cohort-shift variance across pairwise win-rate pools)."
+      }
+    ],
+    "saturation_history": [
+      {
+        "date": "2025-05-06",
+        "model_id": "gemini-2-5-pro",
+        "score_pct": 51.9,
+        "source_url": "https://crfm.stanford.edu/helm/medhelm/latest/"
+      },
+      {
+        "date": "2025-08-07",
+        "model_id": "gpt-5",
+        "score_pct": 70.3,
+        "source_url": "https://crfm.stanford.edu/helm/medhelm/latest/"
+      }
+    ],
     "computed": {
       "raw_composite": 7.55,
       "effective_score": 7.6,
@@ -1970,6 +2196,33 @@
     "last_audited": "2026-12-07",
     "auditors": [
       "MedBench Audit Editorial Team"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "multi_turn_dialogue",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "omission",
+        "hallucination",
+        "over_treatment"
+      ]
+    },
+    "evidence": [
+      {
+        "evidence_type": "harness_variant",
+        "source_url": "https://arxiv.org/abs/2604.27470",
+        "observed_date": "2026-12-05",
+        "delta_pp": 11.5,
+        "summary": "HealthBench Professional (arXiv:2604.27470) reports 71.4% raw unadjusted rubric score for Claude Opus 5.5 vs 59.9% length-adjusted score after applying the -1.47pp per 500 chars >2,000 chars verbosity penalty (-11.5 pp verbosity-penalty variance)."
+      }
+    ],
+    "saturation_history": [
+      {
+        "date": "2026-12-05",
+        "model_id": "claude-fable-5-2",
+        "score_pct": 68.1,
+        "source_url": "https://arxiv.org/abs/2604.27470"
+      }
     ],
     "computed": {
       "raw_composite": 7.4,
@@ -2153,6 +2406,39 @@
     "auditors": [
       "MedBench Audit Editorial Team"
     ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "multi_turn_dialogue",
+      "risk_tier": "triage",
+      "failure_modes": [
+        "omission",
+        "hallucination",
+        "demographic_equity"
+      ]
+    },
+    "evidence": [
+      {
+        "evidence_type": "harness_variant",
+        "source_url": "https://arxiv.org/abs/2511.16139",
+        "observed_date": "2025-11-20",
+        "delta_pp": 0.2,
+        "summary": "OpenAI HealthBench paper (arXiv:2505.08775) reported 60.0% for o3 vs 59.8% in an independent simple-evals reproduction (arXiv:2511.16139), confirming tight -0.2 pp rubric replicability."
+      }
+    ],
+    "saturation_history": [
+      {
+        "date": "2025-05-13",
+        "model_id": "o3",
+        "score_pct": 60.0,
+        "source_url": "https://arxiv.org/abs/2505.08775"
+      },
+      {
+        "date": "2025-08-07",
+        "model_id": "gpt-5",
+        "score_pct": 67.2,
+        "source_url": "https://www.medrxiv.org/content/10.1101/2025.08.20.25333981v1.full-text"
+      }
+    ],
     "computed": {
       "raw_composite": 7.15,
       "effective_score": 7.2,
@@ -2331,6 +2617,31 @@
     "auditors": [
       "MedBench Audit Editorial Team"
     ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "multi_turn_dialogue",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "omission",
+        "hallucination",
+        "over_treatment"
+      ]
+    },
+    "evidence": [],
+    "saturation_history": [
+      {
+        "date": "2025-08-05",
+        "model_id": "gpt-oss-120b",
+        "score_pct": 30.0,
+        "source_url": "https://arxiv.org/abs/2508.10925"
+      },
+      {
+        "date": "2025-08-07",
+        "model_id": "gpt-5",
+        "score_pct": 46.2,
+        "source_url": "https://cdn.openai.com/gpt-5-system-card.pdf"
+      }
+    ],
     "computed": {
       "raw_composite": 7.05,
       "effective_score": 7.1,
@@ -2506,6 +2817,24 @@
     "auditors": [
       "MedBench Audit Editorial Team"
     ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "ehr_tool_agent",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "hallucination",
+        "omission"
+      ]
+    },
+    "evidence": [],
+    "saturation_history": [
+      {
+        "date": "2024-06-17",
+        "model_id": "gpt-4-one-shot-cot",
+        "score_pct": 50.91,
+        "source_url": "https://arxiv.org/abs/2406.12036"
+      }
+    ],
     "computed": {
       "raw_composite": 5.4,
       "effective_score": 4.9,
@@ -2674,6 +3003,25 @@
     "last_audited": "2026-12-05",
     "auditors": [
       "MedBench Audit Editorial Team"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "multi_turn_dialogue",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "omission",
+        "sycophancy",
+        "demographic_equity"
+      ]
+    },
+    "evidence": [],
+    "saturation_history": [
+      {
+        "date": "2025-07-08",
+        "model_id": "o3",
+        "score_pct": 65.8,
+        "source_url": "https://arxiv.org/html/2507.05201v3"
+      }
     ],
     "computed": {
       "raw_composite": 4.65,
@@ -2853,6 +3201,24 @@
     "last_audited": "2026-12-05",
     "auditors": [
       "MedBench Audit Editorial Team"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "single_turn_mcq",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "hallucination",
+        "sycophancy"
+      ]
+    },
+    "evidence": [],
+    "saturation_history": [
+      {
+        "date": "2023-07-28",
+        "model_id": "falcon-40b",
+        "score_pct": 42.46,
+        "source_url": "https://arxiv.org/abs/2307.15343"
+      }
     ],
     "computed": {
       "raw_composite": 3.3,
@@ -3064,6 +3430,59 @@
     "auditors": [
       "MedBench Audit Editorial Team"
     ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "single_turn_mcq",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "hallucination",
+        "omission"
+      ]
+    },
+    "evidence": [
+      {
+        "evidence_type": "harness_variant",
+        "source_url": "https://arxiv.org/html/2507.05201v3",
+        "observed_date": "2025-07-08",
+        "delta_pp": 1.7,
+        "summary": "MedAgentsBench (arXiv:2503.07459v3, 3-run mean) reported 91.8% vs 90.1% in the MedGemma Technical Report Table 3 (arXiv:2507.05201v3), a 1.7 pp prompt/scaffold delta on 4-option MedQA."
+      },
+      {
+        "evidence_type": "harness_variant",
+        "source_url": "https://arxiv.org/abs/2507.05201",
+        "observed_date": "2025-07-08",
+        "delta_pp": 2.1,
+        "summary": "MedGemma Technical Report (arXiv:2507.05201) reports 89.8% with best-of-5 test-time scaling vs 87.7% standard single-pass zero-shot accuracy (-2.1 pp test-time compute delta on 4-option MedQA)."
+      },
+      {
+        "evidence_type": "leak_proof",
+        "source_url": "https://arxiv.org/abs/2606.05241",
+        "observed_date": "2026-06-03",
+        "delta_pp": null,
+        "summary": "Search-Time Contamination study documenting BML/QCL/EAL leakage on MedQA at 94.85% precision (arXiv:2606.05241)"
+      },
+      {
+        "evidence_type": "saturation_milestone",
+        "source_url": "https://arxiv.org/abs/2611.00460",
+        "observed_date": "2026-10-30",
+        "delta_pp": null,
+        "summary": "All 6 frontier models exceeded the 87.0% human-expert USMLE baseline within a 5.9 pp spread (arXiv:2611.00460)"
+      }
+    ],
+    "saturation_history": [
+      {
+        "date": "2025-03-10",
+        "model_id": "llama-3-3-70b",
+        "score_pct": 76.8,
+        "source_url": "https://arxiv.org/html/2503.07459v3"
+      },
+      {
+        "date": "2025-07-08",
+        "model_id": "o3",
+        "score_pct": 93.3,
+        "source_url": "https://arxiv.org/html/2507.05201v3"
+      }
+    ],
     "computed": {
       "raw_composite": 2.5,
       "effective_score": 2.5,
@@ -3271,6 +3690,52 @@
     "last_audited": "2026-12-05",
     "auditors": [
       "MedBench Audit Editorial Team"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "single_turn_mcq",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "hallucination",
+        "omission"
+      ]
+    },
+    "evidence": [
+      {
+        "evidence_type": "harness_variant",
+        "source_url": "https://arxiv.org/html/2507.05201v3",
+        "observed_date": "2025-07-08",
+        "delta_pp": 3.4,
+        "summary": "MedAgentsBench (arXiv:2503.07459v3, 3-run mean) reported 82.2% vs 78.8% in the MedGemma Technical Report Table 3 (arXiv:2507.05201v3), a 3.4 pp prompt/scaffold delta on MedMCQA."
+      },
+      {
+        "evidence_type": "verbatim_overlap",
+        "source_url": "https://arxiv.org/abs/2606.05241",
+        "observed_date": "2026-06-03",
+        "delta_pp": null,
+        "summary": "Search-Time Contamination audit documenting online exam-prep mirroring and explicit answer leakage on MedMCQA (arXiv:2606.05241)"
+      },
+      {
+        "evidence_type": "saturation_milestone",
+        "source_url": "https://arxiv.org/abs/2611.00460",
+        "observed_date": "2026-10-30",
+        "delta_pp": null,
+        "summary": "Frontier models converged within a 4.4 pp spread with choice-withholding memorization probes (arXiv:2611.00460)"
+      }
+    ],
+    "saturation_history": [
+      {
+        "date": "2025-03-10",
+        "model_id": "llama-3-3-70b",
+        "score_pct": 71.3,
+        "source_url": "https://arxiv.org/html/2503.07459v3"
+      },
+      {
+        "date": "2025-07-08",
+        "model_id": "o3",
+        "score_pct": 83.3,
+        "source_url": "https://arxiv.org/html/2507.05201v3"
+      }
     ],
     "computed": {
       "raw_composite": 2.3,
@@ -3482,6 +3947,45 @@
     "auditors": [
       "MedBench Audit Editorial Team"
     ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "single_turn_mcq",
+      "risk_tier": "documentation",
+      "failure_modes": [
+        "hallucination",
+        "sycophancy"
+      ]
+    },
+    "evidence": [
+      {
+        "evidence_type": "leak_proof",
+        "source_url": "https://arxiv.org/abs/2505.11462",
+        "observed_date": "2025-05-16",
+        "delta_pp": null,
+        "summary": "Disentangling factual recall from clinical reasoning on public PubMedQA abstracts (arXiv:2505.11462)"
+      },
+      {
+        "evidence_type": "saturation_milestone",
+        "source_url": "https://arxiv.org/abs/2611.00460",
+        "observed_date": "2026-10-30",
+        "delta_pp": null,
+        "summary": "Frontier models cleared the 78.0% single-annotator baseline with a 1.3 pp small-vs-large spread (arXiv:2611.00460)"
+      }
+    ],
+    "saturation_history": [
+      {
+        "date": "2025-03-10",
+        "model_id": "llama-3-3-70b",
+        "score_pct": 78.1,
+        "source_url": "https://arxiv.org/html/2503.07459v3"
+      },
+      {
+        "date": "2025-07-08",
+        "model_id": "o3",
+        "score_pct": 80.0,
+        "source_url": "https://arxiv.org/html/2507.05201v3"
+      }
+    ],
     "computed": {
       "raw_composite": 2.2,
       "effective_score": 2.2,
@@ -3685,6 +4189,39 @@
     "last_audited": "2026-12-05",
     "auditors": [
       "MedBench Audit Editorial Team"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "single_turn_mcq",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "hallucination",
+        "omission"
+      ]
+    },
+    "evidence": [
+      {
+        "evidence_type": "verbatim_overlap",
+        "source_url": "https://arxiv.org/abs/2406.04127",
+        "observed_date": "2024-06-06",
+        "delta_pp": null,
+        "summary": "MMLU-Redux audit finding >9% error rate and pretraining memorization on erroneous items (arXiv:2406.04127)"
+      },
+      {
+        "evidence_type": "leak_proof",
+        "source_url": "https://arxiv.org/abs/2606.05241",
+        "observed_date": "2026-06-03",
+        "delta_pp": null,
+        "summary": "Search-Time Contamination audit documenting web leakage across MMLU medical subsets (arXiv:2606.05241)"
+      }
+    ],
+    "saturation_history": [
+      {
+        "date": "2025-07-08",
+        "model_id": "gemini-2-5-pro",
+        "score_pct": 96.3,
+        "source_url": "https://arxiv.org/html/2507.05201v3"
+      }
     ],
     "computed": {
       "raw_composite": 1.85,

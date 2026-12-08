@@ -1,3 +1,4 @@
 # MedBench Audit — Clean verified score template for medgemma-2-26b-moe
+schema_version: 2
 model_id: medgemma-2-26b-moe
 records: []

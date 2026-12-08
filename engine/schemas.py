@@ -6,10 +6,13 @@ import datetime
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Literal
+from typing import TYPE_CHECKING, Any, Literal
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
+
+if TYPE_CHECKING:
+    from engine.schemas_v2 import BenchmarkV2, DisputeRecord, ModelV2, ScoreRecordV2
 
 VerificationStatus = Literal["verified", "needs_verification"]
 RiskLevel = Literal["low", "moderate", "high"]
@@ -416,12 +419,13 @@ class Discrepancy(StrictModel):
 
 @dataclass
 class Registry:
-    benchmarks: dict[str, Benchmark]
-    models: dict[str, Model]
-    scores: list[tuple[str, ScoreRecord]]
+    benchmarks: dict[str, Benchmark | BenchmarkV2]
+    models: dict[str, Model | ModelV2]
+    scores: list[tuple[str, ScoreRecord | ScoreRecordV2]]
     discrepancies: list[Discrepancy]
     raw: dict[Path, Any]
-    backlog_benchmarks: dict[str, Benchmark] = field(default_factory=dict)
+    backlog_benchmarks: dict[str, Benchmark | BenchmarkV2] = field(default_factory=dict)
+    disputes: list[DisputeRecord] = field(default_factory=list)
 
 
 class RegistryError(Exception):
@@ -435,13 +439,20 @@ def _load_yaml_file(path: Path) -> Any:
     return yaml.safe_load(text)
 
 
+def _is_v2(data: Any) -> bool:
+    return isinstance(data, dict) and data.get("schema_version") == 2
+
+
 def load_registry(root: Path) -> Registry:
-    """Load and cross-validate benchmarks, models, scores, and discrepancies."""
+    """Load and cross-validate v1/v2 benchmarks, models, scores, discrepancies, and disputes."""
+    from engine.schemas_v2 import BenchmarkV2, DisputeRecord, ModelV2, ScoreFileV2
+
     errors: list[str] = []
-    benchmarks: dict[str, Benchmark] = {}
-    models: dict[str, Model] = {}
-    scores: list[tuple[str, ScoreRecord]] = []
+    benchmarks: dict[str, Benchmark | BenchmarkV2] = {}
+    models: dict[str, Model | ModelV2] = {}
+    scores: list[tuple[str, ScoreRecord | ScoreRecordV2]] = []
     discrepancies: list[Discrepancy] = []
+    disputes: list[DisputeRecord] = []
     raw: dict[Path, Any] = {}
 
     bench_dir = root / "benchmarks"
@@ -450,7 +461,8 @@ def load_registry(root: Path) -> Registry:
             try:
                 data = _load_yaml_file(path)
                 raw[path] = data
-                bench = Benchmark.model_validate(data)
+                cls_bench = BenchmarkV2 if _is_v2(data) else Benchmark
+                bench = cls_bench.model_validate(data)
             except (yaml.YAMLError, ValidationError) as exc:
                 errors.append(f"{path}: {exc}")
                 continue
@@ -467,7 +479,8 @@ def load_registry(root: Path) -> Registry:
             try:
                 data = _load_yaml_file(path)
                 raw[path] = data
-                model = Model.model_validate(data)
+                cls_model = ModelV2 if _is_v2(data) else Model
+                model = cls_model.model_validate(data)
             except (yaml.YAMLError, ValidationError) as exc:
                 errors.append(f"{path}: {exc}")
                 continue
@@ -485,7 +498,8 @@ def load_registry(root: Path) -> Registry:
             try:
                 data = _load_yaml_file(path)
                 raw[path] = data
-                sf = ScoreFile.model_validate(data)
+                cls_sf = ScoreFileV2 if _is_v2(data) else ScoreFile
+                sf = cls_sf.model_validate(data)
             except (yaml.YAMLError, ValidationError) as exc:
                 errors.append(f"{path}: {exc}")
                 continue
@@ -528,13 +542,14 @@ def load_registry(root: Path) -> Registry:
                 errors.append(f"{path}: unknown model_id '{disc.model_id}'")
             discrepancies.append(disc)
 
-    backlog_benchmarks: dict[str, Benchmark] = {}
+    backlog_benchmarks: dict[str, Benchmark | BenchmarkV2] = {}
     backlog_dir = root / "backlog" / "benchmarks"
     if backlog_dir.exists():
         for path in sorted(backlog_dir.glob("*.yaml")):
             try:
                 data = _load_yaml_file(path)
-                bench = Benchmark.model_validate(data)
+                cls_backlog = BenchmarkV2 if _is_v2(data) else Benchmark
+                bench = cls_backlog.model_validate(data)
             except (yaml.YAMLError, ValidationError) as exc:
                 errors.append(f"{path}: {exc}")
                 continue
@@ -561,6 +576,30 @@ def load_registry(root: Path) -> Registry:
                     f"benchmarks/{slug}.yaml: unknown parent_benchmark '{bench.parent_benchmark}'"
                 )
 
+    disputes_dir = root / "disputes"
+    seen_dispute_ids: set[str] = set()
+    known_targets = all_known_slugs | set(models.keys())
+    if disputes_dir.exists():
+        for path in sorted(disputes_dir.glob("*.yaml")):
+            try:
+                data = _load_yaml_file(path)
+                raw[path] = data
+                dispute = DisputeRecord.model_validate(data)
+            except (yaml.YAMLError, ValidationError) as exc:
+                errors.append(f"{path}: {exc}")
+                continue
+            if dispute.dispute_id != path.stem:
+                errors.append(
+                    f"{path}: dispute_id '{dispute.dispute_id}' "
+                    f"does not match filename '{path.stem}'"
+                )
+            if dispute.dispute_id in seen_dispute_ids:
+                errors.append(f"{path}: duplicate dispute_id '{dispute.dispute_id}'")
+            seen_dispute_ids.add(dispute.dispute_id)
+            if dispute.target_slug not in known_targets:
+                errors.append(f"{path}: unknown target_slug '{dispute.target_slug}'")
+            disputes.append(dispute)
+
     if errors:
         raise RegistryError(errors)
 
@@ -571,6 +610,7 @@ def load_registry(root: Path) -> Registry:
         discrepancies=discrepancies,
         raw=raw,
         backlog_benchmarks=backlog_benchmarks,
+        disputes=disputes,
     )
 
 
@@ -595,3 +635,41 @@ def find_unverified(registry: Registry) -> list[str]:
     for path in sorted(registry.raw.keys()):
         _walk_unverified(registry.raw[path], path.as_posix(), found)
     return found
+
+
+def find_v2_schema_gaps(registry: Registry) -> list[str]:
+    """Return paths of active benchmark, model, or score YAML files not yet at schema_version: 2."""
+    gaps: list[str] = []
+    for path in sorted(registry.raw.keys()):
+        parent_name = path.parent.name
+        if parent_name in ("benchmarks", "models", "scores"):
+            data = registry.raw[path]
+            if not _is_v2(data):
+                gaps.append(f"{path.as_posix()} (missing schema_version: 2)")
+    return gaps
+
+
+_V2_EXPORTS = {
+    "BenchmarkV2",
+    "ClinicalModality",
+    "ClinicalRiskTier",
+    "ConstructTaxonomy",
+    "DisputeRecord",
+    "DisputeVerdict",
+    "EvidenceRecord",
+    "EvidenceType",
+    "FailureMode",
+    "ModelV2",
+    "SaturationPoint",
+    "ScoreFileV2",
+    "ScoreRecordV2",
+    "VerificationSource",
+}
+
+
+def __getattr__(name: str) -> Any:
+    if name in _V2_EXPORTS:
+        from engine import schemas_v2
+
+        return getattr(schemas_v2, name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

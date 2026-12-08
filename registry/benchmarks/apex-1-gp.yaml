@@ -1,4 +1,5 @@
 # MedBench Audit record — verified primary-source 2026 Mercor APEX-1 General Practitioner benchmark
+schema_version: 2
 slug: apex-1-gp
 name: APEX-1 GP
 full_name: Mercor APEX-1 General Practitioner Clinical Reasoning Benchmark
@@ -13,6 +14,13 @@ paper_url: https://www.mercor.com/apex/methodology/
 repo_url: null
 clinical_task_tier: Detect/Interpret
 modality: Text
+construct:
+  modality: multi_turn_dialogue
+  risk_tier: clinical_decision_support
+  failure_modes:
+  - omission
+  - over_treatment
+  - hallucination
 specialties:
 - Primary Care
 - General Practice
@@ -23,7 +31,8 @@ jurisdiction: US / Global
 languages:
 - en
 n_items: 100
-grading_method: Automated LLM-as-a-judge grading over physician-authored and defended primary-care rubrics averaged across 4 runs per task (400 attempts) with 95% confidence intervals
+grading_method: Automated LLM-as-a-judge grading over physician-authored and defended primary-care rubrics
+  averaged across 4 runs per task (400 attempts) with 95% confidence intervals
 harnesses: []
 reproduce:
 - label: Mercor APEX-1 GP Official Leaderboard
@@ -36,42 +45,48 @@ axes:
   privacy:
     score: 8.5
     risk_level: low
-    rationale: Mercor holds the 100 General Practitioner clinical tasks, source documents, and physician rubrics privately to prevent training-set contamination.
+    rationale: Mercor holds the 100 General Practitioner clinical tasks, source documents, and physician
+      rubrics privately to prevent training-set contamination.
     evidence_urls:
     - https://www.mercor.com/apex/methodology/
     - https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner
   originality:
     score: 9.0
     risk_level: low
-    rationale: Practicing general practitioners from leading academic medical centers authored 100 open-ended consultation tasks grounded in patient histories, labs, and clinical notes.
+    rationale: Practicing general practitioners from leading academic medical centers authored 100 open-ended
+      consultation tasks grounded in patient histories, labs, and clinical notes.
     evidence_urls:
     - https://www.mercor.com/apex/methodology/
     - https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner
   freshness:
     score: 9.5
     risk_level: low
-    rationale: Released in October 2026 under the APEX-1 framework reflecting current primary-care diagnostic workup and management guidelines.
+    rationale: Released in October 2026 under the APEX-1 framework reflecting current primary-care diagnostic
+      workup and management guidelines.
     evidence_urls:
     - https://www.mercor.com/apex/methodology/
     - https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner
   grading:
     score: 8.0
     risk_level: moderate
-    rationale: Physician-defended criterion rubrics evaluated over 4 independent runs with reported 95% confidence intervals, tempered by automated LLM judge scoring.
+    rationale: Physician-defended criterion rubrics evaluated over 4 independent runs with reported 95%
+      confidence intervals, tempered by automated LLM judge scoring.
     evidence_urls:
     - https://www.mercor.com/apex/methodology/
     - https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner
   safety:
     score: 8.0
     risk_level: low
-    rationale: Rubrics explicitly verify safe diagnostic workups, contraindication awareness, treatment defensibility, and appropriate clinical escalation pathways.
+    rationale: Rubrics explicitly verify safe diagnostic workups, contraindication awareness, treatment
+      defensibility, and appropriate clinical escalation pathways.
     evidence_urls:
     - https://www.mercor.com/apex/methodology/
     - https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner
   scope:
     score: 7.5
     risk_level: low
-    rationale: Covers 100 diverse primary-care consultation scenarios across general practice, though limited to single-turn text/document inputs without longitudinal EHR tool calls.
+    rationale: Covers 100 diverse primary-care consultation scenarios across general practice, though
+      limited to single-turn text/document inputs without longitudinal EHR tool calls.
     evidence_urls:
     - https://www.mercor.com/apex/methodology/
     - https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner
@@ -90,12 +105,19 @@ saturation:
     verification_status: verified
     source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner
   verification_status: verified
+saturation_history:
+- date: '2026-10-01'
+  model_id: claude-opus-5-5
+  score_pct: 73.04
+  source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner
 timeline:
-- date: '2026-10'
+- date: 2026-10
   type: release
-  title: Mercor APEX-1 General Practitioner clinical reasoning benchmark released with 100 physician-authored tasks
+  title: Mercor APEX-1 General Practitioner clinical reasoning benchmark released with 100 physician-authored
+    tasks
   url: https://www.mercor.com/apex/apex-v1-leaderboard/general-practitioner-md/
   verification_status: verified
+evidence: []
 citation:
   key: apex_1_gp_2026
   entry_type: misc

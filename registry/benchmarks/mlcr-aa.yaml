@@ -1,4 +1,5 @@
 # MedBench Audit record — metadata & 6-axis rubric verified; saturation SOTA pending primary-source ingestion
+schema_version: 2
 slug: mlcr-aa
 name: MLCR-AA
 full_name: Medical Long Context Reasoning (MLCR-AA)
@@ -12,6 +13,12 @@ paper_url: https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-lo
 repo_url: null
 clinical_task_tier: Act/Coordinate
 modality: Text
+construct:
+  modality: ehr_tool_agent
+  risk_tier: clinical_decision_support
+  failure_modes:
+  - omission
+  - hallucination
 specialties:
 - Internal Medicine
 - Emergency Medicine
@@ -86,12 +93,18 @@ saturation:
     source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
   verification_status: verified
   saturated_override: false
+saturation_history:
+- date: '2026-12-05'
+  model_id: claude-fable-5-2
+  score_pct: 43.9
+  source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
 timeline:
 - date: 2026-08
   type: version
   title: MLCR-AA v1.1 released by Wisedocs & Artificial Analysis with multi-judge calibration study
   url: https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning
   verification_status: verified
+evidence: []
 citation:
   key: mlcr_aa_2026
   entry_type: misc

@@ -139,6 +139,26 @@
   "auditors": [
     "MedBench Audit Editorial Team"
   ],
+  "schema_version": 2,
+  "construct": {
+    "modality": "multi_turn_dialogue",
+    "risk_tier": "clinical_decision_support",
+    "failure_modes": [
+      "hallucination",
+      "sycophancy",
+      "demographic_equity",
+      "omission"
+    ]
+  },
+  "evidence": [],
+  "saturation_history": [
+    {
+      "date": "2026-10-22",
+      "model_id": "claude-opus-5",
+      "score_pct": 94.6,
+      "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench"
+    }
+  ],
   "computed": {
     "raw_composite": 8.45,
     "effective_score": 8.5,

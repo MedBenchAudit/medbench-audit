@@ -138,6 +138,25 @@
   "auditors": [
     "MedBench Audit Editorial Team"
   ],
+  "schema_version": 2,
+  "construct": {
+    "modality": "multimodal_imaging",
+    "risk_tier": "clinical_decision_support",
+    "failure_modes": [
+      "omission",
+      "hallucination",
+      "over_treatment"
+    ]
+  },
+  "evidence": [],
+  "saturation_history": [
+    {
+      "date": "2026-06-23",
+      "model_id": "claude-opus-4-7",
+      "score_pct": 69.16,
+      "source_url": "https://arxiv.org/abs/2606.24155"
+    }
+  ],
   "computed": {
     "raw_composite": 8.925,
     "effective_score": 8.9,

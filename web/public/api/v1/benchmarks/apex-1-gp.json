@@ -145,6 +145,25 @@
   "auditors": [
     "MedBench Audit Editorial Team"
   ],
+  "schema_version": 2,
+  "construct": {
+    "modality": "multi_turn_dialogue",
+    "risk_tier": "clinical_decision_support",
+    "failure_modes": [
+      "omission",
+      "over_treatment",
+      "hallucination"
+    ]
+  },
+  "evidence": [],
+  "saturation_history": [
+    {
+      "date": "2026-10-01",
+      "model_id": "claude-opus-5-5",
+      "score_pct": 73.04,
+      "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner"
+    }
+  ],
   "computed": {
     "raw_composite": 8.5,
     "effective_score": 8.5,

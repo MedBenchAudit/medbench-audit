@@ -1,4 +1,5 @@
 # MedBench Audit record — metadata & 6-axis rubric verified; saturation SOTA pending primary-source ingestion
+schema_version: 2
 slug: medhelm
 name: MedHELM
 full_name: Medical Holistic Evaluation of Language Models
@@ -12,6 +13,13 @@ paper_url: https://arxiv.org/abs/2505.23802
 repo_url: https://github.com/stanford-crfm/helm
 clinical_task_tier: Document/Communicate
 modality: Text
+construct:
+  modality: ehr_tool_agent
+  risk_tier: clinical_decision_support
+  failure_modes:
+  - omission
+  - hallucination
+  - over_treatment
 specialties:
 - Internal Medicine
 - Clinical Documentation
@@ -107,12 +115,29 @@ saturation:
     source_url: https://crfm.stanford.edu/helm/medhelm/latest/
   verification_status: verified
   saturated_override: false
+saturation_history:
+- date: '2025-05-06'
+  model_id: gemini-2-5-pro
+  score_pct: 51.9
+  source_url: https://crfm.stanford.edu/helm/medhelm/latest/
+- date: '2025-08-07'
+  model_id: gpt-5
+  score_pct: 70.3
+  source_url: https://crfm.stanford.edu/helm/medhelm/latest/
 timeline:
 - date: 2025-05
   type: release
   title: Initial benchmark publication and release of MedHELM (arXiv:2505.23802)
   url: https://arxiv.org/abs/2505.23802
   verification_status: verified
+evidence:
+- evidence_type: harness_variant
+  source_url: https://crfm.stanford.edu/helm/medhelm/latest/
+  observed_date: '2025-08-07'
+  delta_pp: 9.5
+  summary: Stanford MedHELM v1 paper (May 2025 cohort, arXiv:2505.23802) reported a 66.0% win rate vs
+    56.5% on the expanded latest MedHELM cohort (-9.5 pp cohort-shift variance across pairwise win-rate
+    pools).
 citation:
   key: medhelm_2025
   entry_type: misc

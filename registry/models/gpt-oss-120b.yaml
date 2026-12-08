@@ -1,10 +1,11 @@
+schema_version: 2
 id: gpt-oss-120b
 name: gpt-oss-120b
 developer: OpenAI
 open_weight: true
 license: Apache-2.0
-params_b: 117.0
-min_vram_gb: 80
+parameter_count_b: 117.0
+vram_gb: 80.0
 input_modalities:
 - text
 release_date: 2025-08

@@ -145,6 +145,24 @@
   "auditors": [
     "MedBench Audit Editorial Team"
   ],
+  "schema_version": 2,
+  "construct": {
+    "modality": "ehr_tool_agent",
+    "risk_tier": "administrative",
+    "failure_modes": [
+      "omission",
+      "hallucination"
+    ]
+  },
+  "evidence": [],
+  "saturation_history": [
+    {
+      "date": "2026-12-05",
+      "model_id": "claude-opus-5-5",
+      "score_pct": 54.6,
+      "source_url": "https://leaderboard.steel.dev/leaderboards/healthadminbench/"
+    }
+  ],
   "computed": {
     "raw_composite": 8.2,
     "effective_score": 8.2,

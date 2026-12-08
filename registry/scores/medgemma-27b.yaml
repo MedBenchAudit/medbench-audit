@@ -1,69 +1,90 @@
 # MedBench Audit — Verified evaluation score records for medgemma-27b
+schema_version: 2
 model_id: medgemma-27b
 records:
 - benchmark_slug: agentclinic
-  score: 56.2
-  ci_low: null
-  ci_high: null
+  raw_score: 56.2
+  length_adjusted_score: null
+  harness_range_pp: null
   metric: Score (%)
   run_type: vendor_self_report
+  verification_source: primary_paper_author
   harness: vendor_reported
-  date: '2025-07-08'
+  evaluated_at: '2025-07-08'
   n_runs: 1
+  ci_low: null
+  ci_high: null
   stderr: null
+  provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/html/2507.05201v3
   notes: AgentClinic-MedQA accuracy (56.2%; MIMIC OOD 46.0%) reported in MedGemma Technical Report Table
     11.
 - benchmark_slug: medmcqa
-  score: 74.2
-  ci_low: null
-  ci_high: null
+  raw_score: 74.2
+  length_adjusted_score: null
+  harness_range_pp: null
   metric: Score (%)
   run_type: vendor_self_report
+  verification_source: primary_paper_author
   harness: vendor_reported
-  date: '2025-07-08'
+  evaluated_at: '2025-07-08'
   n_runs: 1
+  ci_low: null
+  ci_high: null
   stderr: null
+  provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/abs/2507.05201
   notes: MedGemma 27B text-only accuracy (74.2%) on MedMCQA (4,183 items) in MedGemma Technical Report.
 - benchmark_slug: medqa-usmle
-  score: 87.7
-  ci_low: null
-  ci_high: null
+  raw_score: 87.7
+  length_adjusted_score: null
+  harness_range_pp: 2.1
   metric: Score (%)
   run_type: vendor_self_report
+  verification_source: primary_paper_author
   harness: vendor_reported
-  date: '2025-07-08'
+  evaluated_at: '2025-07-08'
   n_runs: 1
+  ci_low: null
+  ci_high: null
   stderr: null
+  provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/abs/2507.05201
   notes: MedGemma 27B text-only zero-shot accuracy (87.7%; 89.8% best-of-5) on 4-option MedQA (1,273 items).
 - benchmark_slug: mmlu-professional-medicine
-  score: 93.4
-  ci_low: null
-  ci_high: null
+  raw_score: 93.4
+  length_adjusted_score: null
+  harness_range_pp: null
   metric: Score (%)
   run_type: vendor_self_report
+  verification_source: primary_paper_author
   harness: vendor_reported
-  date: '2025-07-08'
+  evaluated_at: '2025-07-08'
   n_runs: 1
+  ci_low: null
+  ci_high: null
   stderr: null
+  provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/abs/2507.05201
   notes: MedGemma 27B text-only accuracy (93.4%) on MMLU Professional Medicine in MedGemma Technical Report.
 - benchmark_slug: pubmedqa
-  score: 76.8
-  ci_low: null
-  ci_high: null
+  raw_score: 76.8
+  length_adjusted_score: null
+  harness_range_pp: null
   metric: Score (%)
   run_type: vendor_self_report
+  verification_source: primary_paper_author
   harness: vendor_reported
-  date: '2025-07-08'
+  evaluated_at: '2025-07-08'
   n_runs: 1
+  ci_low: null
+  ci_high: null
   stderr: null
+  provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/abs/2507.05201
   notes: MedGemma 27B text-only accuracy (76.8%) on PubMedQA (500 test items) in MedGemma Technical Report.

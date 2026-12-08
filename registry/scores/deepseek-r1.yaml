@@ -1,97 +1,126 @@
 # MedBench Audit — Verified evaluation score records for deepseek-r1
+schema_version: 2
 model_id: deepseek-r1
 records:
 - benchmark_slug: agentclinic
-  score: 58.1
-  ci_low: null
-  ci_high: null
+  raw_score: 58.1
+  length_adjusted_score: null
+  harness_range_pp: null
   metric: Score (%)
   run_type: independent
+  verification_source: independent_replication
   harness: vendor_reported
-  date: '2025-07-08'
+  evaluated_at: '2025-07-08'
   n_runs: 1
+  ci_low: null
+  ci_high: null
   stderr: null
+  provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/html/2507.05201v3
   notes: AgentClinic-MedQA accuracy (58.1%; MIMIC OOD 43.8%) reported in MedGemma Technical Report Table
     11.
 - benchmark_slug: healthbench
-  score: 54.56
-  ci_low: null
-  ci_high: null
+  raw_score: 54.56
+  length_adjusted_score: null
+  harness_range_pp: null
   metric: Score (%)
   run_type: independent
+  verification_source: independent_replication
   harness: other
-  date: '2025-09-01'
+  evaluated_at: '2025-09-01'
   n_runs: 1
+  ci_low: null
+  ci_high: null
   stderr: null
+  provenance_sha256: null
   verification_status: verified
   source_url: https://github.com/AQ-MedAI/MedEQBench
   notes: Independent HealthBench evaluation of DeepSeek-R1-0528 reported by MedEQBench.
 - benchmark_slug: medhelm
-  score: 56.5
-  ci_low: null
-  ci_high: null
+  raw_score: 56.5
+  length_adjusted_score: null
+  harness_range_pp: 9.5
   metric: Score (%)
   run_type: independent
+  verification_source: independent_replication
   harness: helm
-  date: '2025-08-07'
+  evaluated_at: '2025-08-07'
   n_runs: 1
+  ci_low: null
+  ci_high: null
   stderr: null
+  provenance_sha256: null
   verification_status: verified
   source_url: https://crfm.stanford.edu/helm/medhelm/latest/
   notes: Mean win rate (0.565) on expanded Stanford CRFM MedHELM latest cohort (was 66.0% in May 2025
     v1 paper arXiv:2505.23802).
 - benchmark_slug: medmcqa
-  score: 78.8
-  ci_low: null
-  ci_high: null
+  raw_score: 78.8
+  length_adjusted_score: null
+  harness_range_pp: 3.4
   metric: Score (%)
   run_type: independent
+  verification_source: independent_replication
   harness: vendor_reported
-  date: '2025-07-08'
+  evaluated_at: '2025-07-08'
   n_runs: 1
+  ci_low: null
+  ci_high: null
   stderr: null
+  provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/html/2507.05201v3
   notes: MedMCQA accuracy (78.8%) for DeepSeek-R1 reported in MedGemma Technical Report Table 3.
 - benchmark_slug: medqa-usmle
-  score: 90.1
-  ci_low: null
-  ci_high: null
+  raw_score: 90.1
+  length_adjusted_score: null
+  harness_range_pp: 1.7
   metric: Score (%)
   run_type: independent
+  verification_source: independent_replication
   harness: vendor_reported
-  date: '2025-07-08'
+  evaluated_at: '2025-07-08'
   n_runs: 1
+  ci_low: null
+  ci_high: null
   stderr: null
+  provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/html/2507.05201v3
   notes: MedQA accuracy (90.1%) for DeepSeek-R1 reported in MedGemma Technical Report Table 3.
 - benchmark_slug: mmlu-professional-medicine
-  score: 95.6
-  ci_low: null
-  ci_high: null
+  raw_score: 95.6
+  length_adjusted_score: null
+  harness_range_pp: null
   metric: Score (%)
   run_type: independent
+  verification_source: independent_replication
   harness: vendor_reported
-  date: '2025-07-08'
+  evaluated_at: '2025-07-08'
   n_runs: 1
+  ci_low: null
+  ci_high: null
   stderr: null
+  provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/html/2507.05201v3
   notes: MMLU Professional Medicine accuracy (95.6%) for DeepSeek-R1 reported in MedGemma Technical Report
     Table 3.
 - benchmark_slug: pubmedqa
-  score: 77.2
-  ci_low: null
-  ci_high: null
+  raw_score: 77.2
+  length_adjusted_score: null
+  harness_range_pp: null
   metric: Score (%)
   run_type: independent
+  verification_source: independent_replication
   harness: vendor_reported
-  date: '2025-07-08'
+  evaluated_at: '2025-07-08'
   n_runs: 1
+  ci_low: null
+  ci_high: null
   stderr: null
+  provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/html/2507.05201v3
   notes: PubMedQA accuracy (77.2%) for DeepSeek-R1 reported in MedGemma Technical Report Table 3.

@@ -1,11 +1,12 @@
 # MedBench Audit — Verified 2026 frontier model (MedGemma 2 26B MoE)
+schema_version: 2
 id: medgemma-2-26b-moe
 name: MedGemma 2 26B MoE
 developer: Google Research
 open_weight: true
 license: Google Health AI Developer Foundations Terms (Gated)
-params_b: 25.8
-min_vram_gb: 80
+parameter_count_b: 25.8
+vram_gb: 80.0
 vram_basis: 25.8B total MoE safetensors weights fit within 80 GB BF16 deployment
 input_modalities:
 - text
@@ -15,4 +16,5 @@ homepage_url: https://huggingface.co/google/medgemma-2-26B-A4B-it
 cohort: 2026-frontier
 verification_status: verified
 source_url: https://huggingface.co/collections/google/medgemma-2
-notes: Google Research MedGemma 2 26B-A4B MoE verified via Hugging Face model repository (HTTP 200; raw README gated HTTP 401 under Health AI Developer Foundations terms) and official Google MedGemma 2 collection.
+notes: Google Research MedGemma 2 26B-A4B MoE verified via Hugging Face model repository (HTTP 200; raw
+  README gated HTTP 401 under Health AI Developer Foundations terms) and official Google MedGemma 2 collection.

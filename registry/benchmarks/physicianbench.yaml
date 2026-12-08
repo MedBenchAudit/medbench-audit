@@ -1,4 +1,5 @@
 # MedBench Audit record — verified primary-source FHIR EHR benchmark
+schema_version: 2
 slug: physicianbench
 name: PhysicianBench
 full_name: Stanford HealthRex PhysicianBench FHIR Execution-Grounded EHR Benchmark
@@ -12,6 +13,13 @@ paper_url: https://arxiv.org/abs/2605.02240
 repo_url: https://github.com/HealthRex/PhysicianBench
 clinical_task_tier: Act/Coordinate
 modality: Agentic
+construct:
+  modality: ehr_tool_agent
+  risk_tier: clinical_decision_support
+  failure_modes:
+  - omission
+  - over_treatment
+  - hallucination
 specialties:
 - EHR Workflows
 - Clinical Orders
@@ -37,40 +45,46 @@ axes:
   privacy:
     score: 7.5
     risk_level: moderate
-    rationale: Execution-grounded sandbox environment using synthetic FHIR EHR test instances that requires live multi-turn tool interaction rather than static text completion.
+    rationale: Execution-grounded sandbox environment using synthetic FHIR EHR test instances that requires
+      live multi-turn tool interaction rather than static text completion.
     evidence_urls:
     - https://healthrex.github.io/PhysicianBench/
     - https://arxiv.org/abs/2605.02240
   originality:
     score: 9.5
     risk_level: low
-    rationale: Consists of 100 end-to-end clinical action tasks executed directly inside a FHIR-compliant EHR sandbox rather than isolated multiple-choice vignettes.
+    rationale: Consists of 100 end-to-end clinical action tasks executed directly inside a FHIR-compliant
+      EHR sandbox rather than isolated multiple-choice vignettes.
     evidence_urls:
     - https://healthrex.github.io/PhysicianBench/
     - https://arxiv.org/abs/2605.02240
   freshness:
     score: 9.5
     risk_level: low
-    rationale: Published in May 2026 targeting modern agentic tool-use over live HL7 FHIR R4 endpoints and contemporary clinical documentation workflows.
+    rationale: Published in May 2026 targeting modern agentic tool-use over live HL7 FHIR R4 endpoints
+      and contemporary clinical documentation workflows.
     evidence_urls:
     - https://arxiv.org/abs/2605.02240
   grading:
     score: 9.5
     risk_level: low
-    rationale: Grades task success via deterministic post-execution verification of resulting FHIR EHR server database state, avoiding LLM-judge subjectivity.
+    rationale: Grades task success via deterministic post-execution verification of resulting FHIR EHR
+      server database state, avoiding LLM-judge subjectivity.
     evidence_urls:
     - https://healthrex.github.io/PhysicianBench/
     - https://arxiv.org/abs/2605.02240
   safety:
     score: 8.5
     risk_level: low
-    rationale: Evaluates ordering precision, contraindication checks, and downstream EHR record integrity in realistic clinical execution sequences.
+    rationale: Evaluates ordering precision, contraindication checks, and downstream EHR record integrity
+      in realistic clinical execution sequences.
     evidence_urls:
     - https://arxiv.org/abs/2605.02240
   scope:
     score: 7.5
     risk_level: moderate
-    rationale: Spans 100 multi-step FHIR EHR workflows across outpatient and inpatient orders with deterministic outcome verification under US clinical norms.
+    rationale: Spans 100 multi-step FHIR EHR workflows across outpatient and inpatient orders with deterministic
+      outcome verification under US clinical norms.
     evidence_urls:
     - https://healthrex.github.io/PhysicianBench/
 saturation:
@@ -88,12 +102,18 @@ saturation:
     verification_status: verified
     source_url: https://arxiv.org/abs/2605.02240
   verification_status: verified
+saturation_history:
+- date: '2026-05-04'
+  model_id: gpt-5-5
+  score_pct: 46.3
+  source_url: https://arxiv.org/abs/2605.02240
 timeline:
 - date: '2026-05-04'
   type: release
   title: Initial release of PhysicianBench FHIR EHR execution benchmark (arXiv:2605.02240)
   url: https://arxiv.org/abs/2605.02240
   verification_status: verified
+evidence: []
 citation:
   key: physicianbench_2026
   entry_type: misc
@@ -110,7 +130,8 @@ citation:
   doi: null
   url: https://arxiv.org/abs/2605.02240
   verification_status: verified
-graveyard_note: Deterministic FHIR EHR execution-grounded clinical agent benchmark avoiding judge circularity (46.3% GPT-5.5 pass@1 vs <=19% open-source in arXiv:2605.02240).
+graveyard_note: Deterministic FHIR EHR execution-grounded clinical agent benchmark avoiding judge circularity
+  (46.3% GPT-5.5 pass@1 vs <=19% open-source in arXiv:2605.02240).
 verification_status: verified
 source_url: https://arxiv.org/abs/2605.02240
 last_audited: '2026-12-07'

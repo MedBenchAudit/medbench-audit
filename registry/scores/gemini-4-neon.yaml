@@ -1,71 +1,92 @@
 # MedBench Audit — Verified evaluation score records for gemini-4-neon
+schema_version: 2
 model_id: gemini-4-neon
 records:
 - benchmark_slug: dayjob-healthcare
-  score: 21.6
-  ci_low: null
-  ci_high: null
+  raw_score: 21.6
+  length_adjusted_score: null
+  harness_range_pp: null
   metric: All-Pass Rate (%)
   run_type: independent
+  verification_source: independent_replication
   harness: official_leaderboard
-  date: '2026-10-01'
+  evaluated_at: '2026-10-01'
   n_runs: 1
+  ci_low: null
+  ci_high: null
   stderr: null
+  provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/abs/2610.01306
   notes: 'DAYJOB: Healthcare all-pass rate (21.6%) across 50 long-horizon clinical/pharmacy/payer assignments.'
 - benchmark_slug: healthbench
-  score: 63.3
-  ci_low: null
-  ci_high: null
+  raw_score: 63.3
+  length_adjusted_score: 53.0
+  harness_range_pp: null
   metric: Score (%)
   run_type: independent
+  verification_source: independent_replication
   harness: official_leaderboard
-  date: '2026-12-05'
+  evaluated_at: '2026-12-05'
   n_runs: 1
+  ci_low: null
+  ci_high: null
   stderr: null
+  provenance_sha256: null
   verification_status: verified
   source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
   notes: Full HealthBench rubric score (63.3% raw; 53.0% length-adjusted, mean 3,727 chars) for Gemini
     4 Neon (Xhigh) from Artificial Analysis independent run.
 - benchmark_slug: healthbench-professional
-  score: 64.1
-  ci_low: null
-  ci_high: null
+  raw_score: 75.1
+  length_adjusted_score: 64.1
+  harness_range_pp: null
   metric: Length-Adjusted Score (%)
   run_type: independent
+  verification_source: independent_replication
   harness: official_leaderboard
-  date: '2026-12-05'
+  evaluated_at: '2026-12-05'
   n_runs: 1
+  ci_low: null
+  ci_high: null
   stderr: null
+  provenance_sha256: null
   verification_status: verified
   source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
   notes: HealthBench Professional Length-Adjusted Score (64.1%; raw 75.1%, mean 5,754 chars) for Gemini
     4 Neon (Xhigh) from Artificial Analysis independent run.
 - benchmark_slug: mlcr-aa
-  score: 31.7
-  ci_low: null
-  ci_high: null
+  raw_score: 31.7
+  length_adjusted_score: null
+  harness_range_pp: null
   metric: Pass Rate (%)
   run_type: independent
+  verification_source: independent_replication
   harness: official_leaderboard
-  date: '2026-12-05'
+  evaluated_at: '2026-12-05'
   n_runs: 1
+  ci_low: null
+  ci_high: null
   stderr: null
+  provenance_sha256: null
   verification_status: verified
   source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
   notes: MLCR-AA Pass Rate (31.7%; Accuracy 46.1%, Completeness 51.7%) for Gemini 4 Neon (Xhigh) from
     Artificial Analysis live evaluation payload.
 - benchmark_slug: realm-pathology
-  score: 79.1
-  ci_low: null
-  ci_high: null
+  raw_score: 79.1
+  length_adjusted_score: null
+  harness_range_pp: null
   metric: Mean Reward (%)
   run_type: independent
+  verification_source: independent_replication
   harness: official_leaderboard
-  date: '2026-11-25'
+  evaluated_at: '2026-11-25'
   n_runs: 3
+  ci_low: null
+  ci_high: null
   stderr: null
+  provenance_sha256: null
   verification_status: verified
   source_url: https://www.micro1.ai/benchmark/realm-pathology
   notes: micro1 RealmPathology mean reward score (79.1%; Best@3 85.4%) across 50 pathology tasks × 3 rollouts.

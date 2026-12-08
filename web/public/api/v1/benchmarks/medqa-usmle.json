@@ -185,6 +185,59 @@
   "auditors": [
     "MedBench Audit Editorial Team"
   ],
+  "schema_version": 2,
+  "construct": {
+    "modality": "single_turn_mcq",
+    "risk_tier": "clinical_decision_support",
+    "failure_modes": [
+      "hallucination",
+      "omission"
+    ]
+  },
+  "evidence": [
+    {
+      "evidence_type": "harness_variant",
+      "source_url": "https://arxiv.org/html/2507.05201v3",
+      "observed_date": "2025-07-08",
+      "delta_pp": 1.7,
+      "summary": "MedAgentsBench (arXiv:2503.07459v3, 3-run mean) reported 91.8% vs 90.1% in the MedGemma Technical Report Table 3 (arXiv:2507.05201v3), a 1.7 pp prompt/scaffold delta on 4-option MedQA."
+    },
+    {
+      "evidence_type": "harness_variant",
+      "source_url": "https://arxiv.org/abs/2507.05201",
+      "observed_date": "2025-07-08",
+      "delta_pp": 2.1,
+      "summary": "MedGemma Technical Report (arXiv:2507.05201) reports 89.8% with best-of-5 test-time scaling vs 87.7% standard single-pass zero-shot accuracy (-2.1 pp test-time compute delta on 4-option MedQA)."
+    },
+    {
+      "evidence_type": "leak_proof",
+      "source_url": "https://arxiv.org/abs/2606.05241",
+      "observed_date": "2026-06-03",
+      "delta_pp": null,
+      "summary": "Search-Time Contamination study documenting BML/QCL/EAL leakage on MedQA at 94.85% precision (arXiv:2606.05241)"
+    },
+    {
+      "evidence_type": "saturation_milestone",
+      "source_url": "https://arxiv.org/abs/2611.00460",
+      "observed_date": "2026-10-30",
+      "delta_pp": null,
+      "summary": "All 6 frontier models exceeded the 87.0% human-expert USMLE baseline within a 5.9 pp spread (arXiv:2611.00460)"
+    }
+  ],
+  "saturation_history": [
+    {
+      "date": "2025-03-10",
+      "model_id": "llama-3-3-70b",
+      "score_pct": 76.8,
+      "source_url": "https://arxiv.org/html/2503.07459v3"
+    },
+    {
+      "date": "2025-07-08",
+      "model_id": "o3",
+      "score_pct": 93.3,
+      "source_url": "https://arxiv.org/html/2507.05201v3"
+    }
+  ],
   "computed": {
     "raw_composite": 2.5,
     "effective_score": 2.5,

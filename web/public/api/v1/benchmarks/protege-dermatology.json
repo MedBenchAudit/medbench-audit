@@ -144,6 +144,24 @@
   "auditors": [
     "MedBench Audit Editorial Team"
   ],
+  "schema_version": 2,
+  "construct": {
+    "modality": "multimodal_imaging",
+    "risk_tier": "clinical_decision_support",
+    "failure_modes": [
+      "omission",
+      "hallucination"
+    ]
+  },
+  "evidence": [],
+  "saturation_history": [
+    {
+      "date": "2026-11-27",
+      "model_id": "gemini-4-carbon",
+      "score_pct": 28.64,
+      "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology"
+    }
+  ],
   "computed": {
     "raw_composite": 8.4,
     "effective_score": 8.4,

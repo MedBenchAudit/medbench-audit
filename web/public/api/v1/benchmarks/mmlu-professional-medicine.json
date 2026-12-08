@@ -177,6 +177,39 @@
   "auditors": [
     "MedBench Audit Editorial Team"
   ],
+  "schema_version": 2,
+  "construct": {
+    "modality": "single_turn_mcq",
+    "risk_tier": "clinical_decision_support",
+    "failure_modes": [
+      "hallucination",
+      "omission"
+    ]
+  },
+  "evidence": [
+    {
+      "evidence_type": "verbatim_overlap",
+      "source_url": "https://arxiv.org/abs/2406.04127",
+      "observed_date": "2024-06-06",
+      "delta_pp": null,
+      "summary": "MMLU-Redux audit finding >9% error rate and pretraining memorization on erroneous items (arXiv:2406.04127)"
+    },
+    {
+      "evidence_type": "leak_proof",
+      "source_url": "https://arxiv.org/abs/2606.05241",
+      "observed_date": "2026-06-03",
+      "delta_pp": null,
+      "summary": "Search-Time Contamination audit documenting web leakage across MMLU medical subsets (arXiv:2606.05241)"
+    }
+  ],
+  "saturation_history": [
+    {
+      "date": "2025-07-08",
+      "model_id": "gemini-2-5-pro",
+      "score_pct": 96.3,
+      "source_url": "https://arxiv.org/html/2507.05201v3"
+    }
+  ],
   "computed": {
     "raw_composite": 1.85,
     "effective_score": 1.9,

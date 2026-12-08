@@ -148,6 +148,25 @@
   "auditors": [
     "MedBench Audit Editorial Team"
   ],
+  "schema_version": 2,
+  "construct": {
+    "modality": "ehr_tool_agent",
+    "risk_tier": "clinical_decision_support",
+    "failure_modes": [
+      "omission",
+      "over_treatment",
+      "hallucination"
+    ]
+  },
+  "evidence": [],
+  "saturation_history": [
+    {
+      "date": "2026-05-04",
+      "model_id": "gpt-5-5",
+      "score_pct": 46.3,
+      "source_url": "https://arxiv.org/abs/2605.02240"
+    }
+  ],
   "computed": {
     "raw_composite": 8.7,
     "effective_score": 8.7,

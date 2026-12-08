@@ -1,4 +1,5 @@
 # MedBench Audit — Verified score records for grok-4
 # Import verified primary-source scores with: uv run python -m engine.cli import-scores <csv> --sync-sota
+schema_version: 2
 model_id: grok-4
 records: []
