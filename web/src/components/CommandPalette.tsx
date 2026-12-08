@@ -32,9 +32,23 @@ interface CommandPaletteProps {
   benchmarks: PaletteBenchmarkItem[];
 }
 
+interface PagefindSearchResult {
+  id: string;
+  data: () => Promise<{
+    url?: string;
+    excerpt?: string;
+    meta?: { title?: string };
+  }>;
+}
+
+interface PagefindModule {
+  init?: () => Promise<void>;
+  search: (q: string) => Promise<{ results: PagefindSearchResult[] }>;
+}
+
 interface PaletteEntry {
   id: string;
-  group: 'Benchmarks' | 'Quick Filters' | 'Navigation' | 'Preferences';
+  group: 'Benchmarks' | 'Full-Text Search (Pagefind)' | 'Quick Filters' | 'Navigation' | 'Preferences';
   title: string;
   subtitle: string;
   href?: string;
@@ -49,14 +63,27 @@ export default function CommandPalette({ benchmarks }: CommandPaletteProps) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
+  const [pagefindItems, setPagefindItems] = useState<PaletteEntry[]>([]);
+  const pagefindRef = useRef<PagefindModule | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const { isDark, toggleTheme } = useTheme();
 
   useEffect(() => {
     const onKeyDown = (ev: KeyboardEvent) => {
+      const target = ev.target as HTMLElement | null;
+      const inEditable =
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable);
+
       if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === 'k') {
         ev.preventDefault();
         setOpen((prev) => !prev);
+      } else if (!open && !inEditable && ev.key === '/' && !ev.metaKey && !ev.ctrlKey && !ev.altKey) {
+        ev.preventDefault();
+        setOpen(true);
       } else if (ev.key === 'Escape' && open) {
         ev.preventDefault();
         setOpen(false);
@@ -75,10 +102,51 @@ export default function CommandPalette({ benchmarks }: CommandPaletteProps) {
   useEffect(() => {
     if (open) {
       setQuery('');
+      setPagefindItems([]);
       setActiveIndex(0);
       window.setTimeout(() => inputRef.current?.focus(), 20);
     }
   }, [open]);
+
+  useEffect(() => {
+    const q = query.trim();
+    if (!open || q.length < 2) {
+      setPagefindItems([]);
+      return;
+    }
+
+    let cancelled = false;
+    const timer = window.setTimeout(async () => {
+      try {
+        if (!pagefindRef.current) {
+          const pfPath = '/pagefind/pagefind.js';
+          const mod = (await import(/* @vite-ignore */ pfPath)) as PagefindModule;
+          if (mod.init) await mod.init();
+          pagefindRef.current = mod;
+        }
+        const res = await pagefindRef.current.search(q);
+        const top = await Promise.all(res.results.slice(0, 6).map((item) => item.data()));
+        if (cancelled) return;
+        const mapped: PaletteEntry[] = top
+          .filter((d) => Boolean(d.url))
+          .map((d, idx) => ({
+            id: `pf-${idx}-${d.url}`,
+            group: 'Full-Text Search (Pagefind)',
+            title: d.meta?.title || d.url || 'Search result',
+            subtitle: (d.excerpt ?? '').replace(/<[^>]+>/g, '').slice(0, 120) || d.url || '',
+            href: d.url,
+          }));
+        setPagefindItems(mapped);
+      } catch {
+        if (!cancelled) setPagefindItems([]);
+      }
+    }, 150);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [open, query]);
 
   const fuse = useMemo(
     () =>
@@ -108,8 +176,22 @@ export default function CommandPalette({ benchmarks }: CommandPaletteProps) {
         id: 'nav-home',
         group: 'Navigation',
         title: 'Observatory Overview',
-        subtitle: 'Clinical True Index v1 & Master Integrity Matrix',
-        href: '/',
+        subtitle: 'Clinical True Index v2 & Master Integrity Matrix',
+        href: '/observatory/',
+      },
+      {
+        id: 'nav-compare',
+        group: 'Navigation',
+        title: 'Enterprise Model Compare & Pareto Frontier',
+        subtitle: 'Head-to-head quality vs. API cost, HIPAA BAA & coverage heatmap',
+        href: '/compare/',
+      },
+      {
+        id: 'nav-disputes',
+        group: 'Navigation',
+        title: 'Public Audit Dispute Ledger',
+        subtitle: 'Primary-evidence challenges, verdicts & governance workflow',
+        href: '/disputes/',
       },
       {
         id: 'nav-picker',
@@ -203,11 +285,12 @@ export default function CommandPalette({ benchmarks }: CommandPaletteProps) {
 
     return [
       ...benchItems,
+      ...pagefindItems,
       ...filterStatic(filterItems),
       ...filterStatic(navItems),
       ...filterStatic(prefItems),
     ];
-  }, [benchmarks, fuse, query, isDark, toggleTheme]);
+  }, [benchmarks, fuse, query, pagefindItems, isDark, toggleTheme]);
 
   useEffect(() => {
     setActiveIndex(0);
@@ -234,7 +317,13 @@ export default function CommandPalette({ benchmarks }: CommandPaletteProps) {
     arr.push({ entry, idx });
     byGroup.set(entry.group, arr);
   });
-  for (const g of ['Benchmarks', 'Quick Filters', 'Navigation', 'Preferences'] as const) {
+  for (const g of [
+    'Benchmarks',
+    'Full-Text Search (Pagefind)',
+    'Quick Filters',
+    'Navigation',
+    'Preferences',
+  ] as const) {
     const list = byGroup.get(g);
     if (list && list.length > 0) grouped.push({ group: g, items: list });
   }

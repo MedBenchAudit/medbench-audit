@@ -150,7 +150,9 @@ export interface BenchmarkEntry {
   citation: Citation;
   graveyard_note: string | null;
   construct?: ConstructTaxonomy | null;
+  clinical_rubric_profile?: ClinicalRubricProfile | null;
   evidence?: EvidenceItem[];
+  saturation_history?: SaturationPointV2[];
   verification_status: VerificationStatus;
   source_url: string;
   last_audited: string;
@@ -490,8 +492,93 @@ export interface ScoreV2Entry {
   evaluated_at: string;
   n_runs: number;
   stderr: number | null;
+  evaluator_org: string | null;
+  latency_sec_median: number | null;
+  cost_per_task_usd: number | null;
   provenance_sha256: string | null;
   verification_status: VerificationStatus;
   source_url: string;
   notes: string | null;
+}
+
+export interface ClinicalRubricProfile {
+  rubric_type: string;
+  grader_method: string;
+  physician_baseline_pct: number | null;
+  inter_rater_agreement: string | null;
+  specialties: string[];
+  chai_assurance_pillars: string[];
+}
+
+export interface SaturationPointV2 {
+  date: string;
+  model_id: string;
+  score_pct: number;
+  source_url: string;
+}
+
+export type HipaaBaaPosture = 'enterprise_api' | 'self_host_only' | 'none' | 'unknown';
+export type DeploymentTier =
+  | 'api_only'
+  | 'open_weights_enterprise_gpu'
+  | 'open_weights_single_gpu';
+
+export interface ModelV2Entry {
+  schema_version: number;
+  id: string;
+  name: string;
+  developer: string;
+  open_weight: boolean;
+  license: string;
+  parameter_count_b: number | null;
+  vram_gb: number | null;
+  vram_basis: string | null;
+  input_modalities: ('text' | 'image')[];
+  release_date: string;
+  homepage_url: string;
+  cohort: string;
+  input_cost_per_1m_usd: number | null;
+  output_cost_per_1m_usd: number | null;
+  hipaa_baa_posture: HipaaBaaPosture;
+  deployment_tier: DeploymentTier | null;
+  license_spdx: string | null;
+  verification_status: VerificationStatus;
+  source_url: string;
+  notes: string | null;
+}
+
+export type DisputeVerdict =
+  | 'accepted_updated'
+  | 'partially_accepted'
+  | 'rejected_with_rationale'
+  | 'pending_review';
+
+export interface DisputeRecordEntry {
+  schema_version: number;
+  dispute_id: string;
+  target_slug: string;
+  raised_by: string;
+  raised_date: string;
+  claim: string;
+  primary_evidence_urls: string[];
+  verdict: DisputeVerdict;
+  resolution_summary: string;
+  commit_sha: string | null;
+  verification_status: VerificationStatus;
+}
+
+export interface AuditLockfileV2 {
+  schema_version: number;
+  engine_version: string;
+  git_commit: string;
+  counts: {
+    benchmarks: number;
+    backlog_benchmarks: number;
+    models: number;
+    score_records: number;
+    discrepancies: number;
+    disputes: number;
+  };
+  registry_tree_sha256: string;
+  files: Record<string, string>;
 }

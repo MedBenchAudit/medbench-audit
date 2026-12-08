@@ -30,10 +30,13 @@ import type {
   Tier,
 } from '../lib/types';
 import CompareModal from './CompareModal';
+import AnalystActionBar from './AnalystActionBar';
 
 interface ObservatoryMatrixProps {
   benchmarks: BenchmarkEntry[];
   stability?: StabilityReportV2;
+  dataAsOf?: string;
+  treeSha256?: string;
 }
 
 type SortField = 'rank' | 'name' | 'task' | 'modality' | 'composite' | 'stability';
@@ -87,7 +90,12 @@ function stabilityBadgeStyle(pct: number): string {
   return 'border-[#FDE68A] bg-[#FFFBEB] text-[#B45309] dark:border-amber-500/40 dark:bg-amber-950/60 dark:text-amber-300';
 }
 
-export default function ObservatoryMatrix({ benchmarks, stability }: ObservatoryMatrixProps) {
+export default function ObservatoryMatrix({
+  benchmarks,
+  stability,
+  dataAsOf = '2026-12-08',
+  treeSha256 = '000000000000',
+}: ObservatoryMatrixProps) {
   const [query, setQuery] = useState('');
   const [tiers, setTiers] = useState<Tier[]>([]);
   const [tasks, setTasks] = useState<TaskTier[]>([]);
@@ -766,6 +774,66 @@ export default function ObservatoryMatrix({ benchmarks, stability }: Observatory
           </div>
         </div>
       </div>
+
+      {/* Analyst Utility Bar */}
+      <AnalystActionBar
+        filename={`medbench-audit-observatory-${presetKey}.csv`}
+        rowLabel="filtered suites"
+        dataAsOf={dataAsOf}
+        treeSha256={treeSha256}
+        columns={[
+          { key: 'rank', label: 'rank' },
+          { key: 'slug', label: 'slug' },
+          { key: 'name', label: 'name' },
+          { key: 'steward', label: 'steward' },
+          { key: 'tier', label: 'tier' },
+          { key: 'effective_score', label: 'effective_score' },
+          { key: 'in_clean_pool', label: 'in_clean_pool' },
+          { key: 'tier_stability_pct', label: 'tier_stability_pct' },
+          { key: 'clinical_task_tier', label: 'clinical_task_tier' },
+          { key: 'modality', label: 'modality' },
+          { key: 'construct_modality', label: 'construct_modality' },
+          { key: 'construct_risk_tier', label: 'construct_risk_tier' },
+          { key: 'rubric_type', label: 'rubric_type' },
+          { key: 'physician_baseline_pct', label: 'physician_baseline_pct' },
+          { key: 'access', label: 'access' },
+          { key: 'health_status', label: 'health_status' },
+          { key: 'privacy', label: 'privacy' },
+          { key: 'originality', label: 'originality' },
+          { key: 'freshness', label: 'freshness' },
+          { key: 'grading', label: 'grading' },
+          { key: 'safety', label: 'safety' },
+          { key: 'scope', label: 'scope' },
+        ]}
+        rows={filtered.map((b) => {
+          const activeMetric = activeMetricsBySlug.get(b.slug);
+          const stabRow = stabilityBySlug.get(b.slug);
+          return {
+            rank: activeMetric?.rank ?? b.computed.rank,
+            slug: b.slug,
+            name: b.name,
+            steward: b.steward,
+            tier: activeMetric?.tier ?? b.computed.tier,
+            effective_score: activeMetric?.effective_score ?? b.computed.effective_score,
+            in_clean_pool: activeMetric?.in_clean_pool ?? b.computed.default_pool === 'clean',
+            tier_stability_pct: stabRow?.tier_stability_pct ?? '',
+            clinical_task_tier: b.clinical_task_tier,
+            modality: b.modality,
+            construct_modality: b.construct?.modality ?? '',
+            construct_risk_tier: b.construct?.risk_tier ?? '',
+            rubric_type: b.clinical_rubric_profile?.rubric_type ?? '',
+            physician_baseline_pct: b.clinical_rubric_profile?.physician_baseline_pct ?? '',
+            access: b.access,
+            health_status: b.computed.health_status,
+            privacy: b.axes.privacy.score,
+            originality: b.axes.originality.score,
+            freshness: b.axes.freshness.score,
+            grading: b.axes.grading.score,
+            safety: b.axes.safety.score,
+            scope: b.axes.scope.score,
+          };
+        })}
+      />
 
       {/* Table */}
       <div className="glass-card overflow-x-auto rounded-2xl">

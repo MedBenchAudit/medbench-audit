@@ -2,10 +2,12 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AxisRadarChart from '../../components/AxisRadarChart';
 import SaturationChart from '../../components/SaturationChart';
+import SaturationDecaySvg from '../../components/SaturationDecaySvg';
 import RiskOfBiasTable from '../../components/RiskOfBiasTable';
 import DiscrepancyDiff from '../../components/DiscrepancyDiff';
 import ExportBar from '../../components/ExportBar';
 import { compiled } from '../../lib/data';
+import { benchmarksV2 } from '../../lib/v2Data';
 import { SHOW_DRAFTS, TIER_STYLES } from '../../lib/config';
 import type { BenchmarkEntry } from '../../lib/types';
 
@@ -40,6 +42,9 @@ const parentBench = benchmark.parent_benchmark
   ? compiled.benchmarks.find((b) => b.slug === benchmark.parent_benchmark) ?? null
   : null;
 const childBenches = compiled.benchmarks.filter((b) => b.parent_benchmark === benchmark.slug);
+const v2Bench = benchmarksV2.find((b) => b.slug === benchmark.slug) ?? null;
+const rubricProfile = v2Bench?.clinical_rubric_profile ?? null;
+const saturationHistory = v2Bench?.saturation_history ?? [];
 ---
 
 <BaseLayout
@@ -229,9 +234,71 @@ const childBenches = compiled.benchmarks.filter((b) => b.parent_benchmark === be
         saturation={benchmark.saturation}
         saturationThreshold={comp.saturation_threshold}
       />
+      {saturationHistory.length >= 2 && (
+        <SaturationDecaySvg
+          points={saturationHistory}
+          physicianBaselinePct={rubricProfile?.physician_baseline_pct ?? null}
+          saturationThresholdPct={comp.saturation_threshold ?? 90}
+        />
+      )}
       {benchmark.graveyard_note && (
         <div class="rounded-xl border border-[#FDE68A] bg-[#FFFBEB] p-3 text-xs text-[#92400E] dark:border-amber-500/35 dark:bg-amber-950/50 dark:text-amber-200">
           <strong>Editorial Advisory:</strong> {benchmark.graveyard_note}
+        </div>
+      )}
+
+      {rubricProfile && (
+        <div
+          data-testid="clinical-rubric-profile"
+          class="rounded-xl border border-[#DCE5E6] bg-[#F8FAFC]/80 p-4 text-xs dark:border-white/10 dark:bg-[#070F16]/80"
+        >
+          <h3 class="mb-2.5 text-sm font-bold text-[#0F172A] dark:text-white">
+            Clinical Rubric &amp; CHAI Governance Profile
+          </h3>
+          <dl class="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3">
+            <div>
+              <dt class="text-[11px] text-[#64748B] dark:text-slate-400">Rubric Type</dt>
+              <dd class="font-semibold text-[#0F172A] dark:text-slate-200">
+                {rubricProfile.rubric_type}
+              </dd>
+            </div>
+            <div>
+              <dt class="text-[11px] text-[#64748B] dark:text-slate-400">Grader Method</dt>
+              <dd class="font-semibold text-[#0F172A] dark:text-slate-200">
+                {rubricProfile.grader_method}
+              </dd>
+            </div>
+            <div>
+              <dt class="text-[11px] text-[#64748B] dark:text-slate-400">Sample Size (N items)</dt>
+              <dd class="tnum font-semibold text-[#0F172A] dark:text-slate-200">
+                {benchmark.n_items !== null ? benchmark.n_items.toLocaleString() : '—'}
+              </dd>
+            </div>
+            <div>
+              <dt class="text-[11px] text-[#64748B] dark:text-slate-400">Physician Baseline</dt>
+              <dd class="tnum font-semibold text-[#0F172A] dark:text-slate-200">
+                {rubricProfile.physician_baseline_pct !== null
+                  ? `${rubricProfile.physician_baseline_pct.toFixed(1)}%`
+                  : '—'}
+              </dd>
+            </div>
+            <div class="col-span-2 sm:col-span-2">
+              <dt class="text-[11px] text-[#64748B] dark:text-slate-400">Inter-Rater Agreement</dt>
+              <dd class="font-semibold text-[#0F172A] dark:text-slate-200">
+                {rubricProfile.inter_rater_agreement ?? '—'}
+              </dd>
+            </div>
+          </dl>
+          <div class="mt-3 flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-semibold text-[#64748B] dark:text-slate-400">
+              CHAI Pillars:
+            </span>
+            {rubricProfile.chai_assurance_pillars.map((pillar) => (
+              <span class="rounded-md border border-[#99F6E4] bg-[#F0FDFA] px-2 py-0.5 text-[10px] font-semibold text-[#0F766E] dark:border-teal-500/35 dark:bg-teal-950/60 dark:text-teal-300">
+                {pillar}
+              </span>
+            ))}
+          </div>
         </div>
       )}
     </div>

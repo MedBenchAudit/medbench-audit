@@ -20,7 +20,8 @@
     "true_index": "/api/v2/true_index.json",
     "v1_vs_v2_diff": "/api/v2/v1_vs_v2_diff.json",
     "stability": "/api/v2/stability.json",
-    "lockfile": "/api/v2/audit-snapshot.lock.json"
+    "lockfile": "/api/v2/audit-snapshot.lock.json",
+    "data_dictionary": "/api/v2/data-dictionary.json"
   },
   "schemas": {
     "benchmark": "/api/v2/schema/benchmark.schema.json",
@@ -31,6 +32,10 @@
   "exports": {
     "benchmarks_csv": "/api/v2/exports/medbench-audit-v2-benchmarks.csv",
     "scores_csv": "/api/v2/exports/medbench-audit-v2-scores.csv",
-    "scores_parquet": "/api/v2/exports/medbench-audit-v2-scores.parquet"
+    "scores_parquet": "/api/v2/exports/medbench-audit-v2-scores.parquet",
+    "analytical_csv": "/api/v2/exports/medbench-audit-v2-analytical.csv",
+    "analytical_parquet": "/api/v2/exports/medbench-audit-v2-analytical.parquet",
+    "matrix_csv": "/api/v2/exports/medbench-audit-v2-matrix.csv",
+    "matrix_parquet": "/api/v2/exports/medbench-audit-v2-matrix.parquet"
   }
 }

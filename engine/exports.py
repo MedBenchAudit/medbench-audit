@@ -587,6 +587,7 @@ def _write_v2_outputs(
                 "v1_vs_v2_diff": "/api/v2/v1_vs_v2_diff.json",
                 "stability": "/api/v2/stability.json",
                 "lockfile": "/api/v2/audit-snapshot.lock.json",
+                "data_dictionary": "/api/v2/data-dictionary.json",
             },
             "schemas": {
                 "benchmark": "/api/v2/schema/benchmark.schema.json",
@@ -598,6 +599,10 @@ def _write_v2_outputs(
                 "benchmarks_csv": "/api/v2/exports/medbench-audit-v2-benchmarks.csv",
                 "scores_csv": "/api/v2/exports/medbench-audit-v2-scores.csv",
                 "scores_parquet": "/api/v2/exports/medbench-audit-v2-scores.parquet",
+                "analytical_csv": "/api/v2/exports/medbench-audit-v2-analytical.csv",
+                "analytical_parquet": "/api/v2/exports/medbench-audit-v2-analytical.parquet",
+                "matrix_csv": "/api/v2/exports/medbench-audit-v2-matrix.csv",
+                "matrix_parquet": "/api/v2/exports/medbench-audit-v2-matrix.parquet",
             },
         },
     )
@@ -751,6 +756,348 @@ def _write_v2_outputs(
     pa_cols = {col: [s.get(col) for s in v2_scores] for col in score_cols}
     table = pa.table(pa_cols, schema=arrow_schema)
     pq.write_table(table, exports_v2_dir / "medbench-audit-v2-scores.parquet", compression="snappy")
+
+    _write_v2_analyst_exports(
+        compiled=compiled,
+        v2_models=v2_models,
+        v2_scores=v2_scores,
+        clean_pool=set(true_index_v2["clean_pool"]),
+        v2_dir=v2_dir,
+        exports_v2_dir=exports_v2_dir,
+        engine_ver=engine_ver,
+    )
+
+
+def _col_doc(
+    name: str, dtype: str, unit: str | None, nullable: bool, description: str
+) -> dict[str, Any]:
+    return {
+        "name": name,
+        "type": dtype,
+        "unit": unit,
+        "nullable": nullable,
+        "description": description,
+    }
+
+
+def _write_v2_analyst_exports(
+    *,
+    compiled: dict[str, Any],
+    v2_models: list[dict[str, Any]],
+    v2_scores: list[dict[str, Any]],
+    clean_pool: set[str],
+    v2_dir: Path,
+    exports_v2_dir: Path,
+    engine_ver: str,
+) -> None:
+    bench_by_slug = {b["slug"]: b for b in compiled["benchmarks"]}
+    model_by_id = {m["id"]: m for m in v2_models}
+    sorted_slugs = sorted(bench_by_slug.keys())
+
+    analytical_schema_fields = [
+        ("model_id", pa.string(), "slug", False, "Canonical model slug identifier."),
+        ("model_name", pa.string(), "text", False, "Human-readable model display name."),
+        ("cohort", pa.string(), "enum", False, "Model release cohort (2025-baseline or 2026)."),
+        ("open_weight", pa.bool_(), "boolean", False, "Whether weights are publicly downloadable."),
+        ("vram_gb", pa.float64(), "GB", True, "Minimum BF16/FP8 GPU VRAM in gigabytes."),
+        (
+            "input_cost_per_1m_usd",
+            pa.float64(),
+            "USD / 1M tokens",
+            True,
+            "Verified API list price per 1M input tokens.",
+        ),
+        (
+            "output_cost_per_1m_usd",
+            pa.float64(),
+            "USD / 1M tokens",
+            True,
+            "Verified API list price per 1M output tokens.",
+        ),
+        (
+            "hipaa_baa_posture",
+            pa.string(),
+            "enum",
+            False,
+            "HIPAA BAA availability posture (enterprise_api, self_host_only, none, unknown).",
+        ),
+        (
+            "deployment_tier",
+            pa.string(),
+            "enum",
+            True,
+            "Hosting footprint class (api_only, open_weights_enterprise_gpu, or single GPU).",
+        ),
+        ("license_spdx", pa.string(), "SPDX", True, "SPDX or standardized license identifier."),
+        ("benchmark_slug", pa.string(), "slug", False, "Active benchmark slug identifier."),
+        ("benchmark_name", pa.string(), "text", False, "Benchmark display name."),
+        ("tier", pa.string(), "enum", False, "Effective audit tier (S, A, B, C, D)."),
+        (
+            "effective_score",
+            pa.float64(),
+            "0-10",
+            False,
+            "6-axis integrity score after mandatory veto caps.",
+        ),
+        ("clean_pool", pa.bool_(), "boolean", False, "Whether included in Clean Pool v2."),
+        ("modality", pa.string(), "enum", False, "Construct modality taxonomy classification."),
+        ("risk_tier", pa.string(), "enum", True, "Clinical decision risk tier classification."),
+        (
+            "physician_baseline_pct",
+            pa.float64(),
+            "percent (0-100)",
+            True,
+            "Published clinician baseline accuracy on matching tasks.",
+        ),
+        ("specialties", pa.string(), "comma-separated", False, "Clinical specialties covered."),
+        (
+            "raw_score",
+            pa.float64(),
+            "percent (0-100)",
+            False,
+            "Primary unadjusted benchmark score.",
+        ),
+        (
+            "length_adjusted_score",
+            pa.float64(),
+            "percent (0-100)",
+            True,
+            "Verbosity-controlled score when reported separately.",
+        ),
+        (
+            "harness_range_pp",
+            pa.float64(),
+            "percentage points",
+            True,
+            "Max spread across evaluation harnesses on this benchmark.",
+        ),
+        (
+            "verification_source",
+            pa.string(),
+            "enum",
+            False,
+            "Provenance source class (self_reported, independent_replication, etc.).",
+        ),
+        ("evaluator_org", pa.string(), "text", True, "Organization operating the evaluation run."),
+        (
+            "latency_sec_median",
+            pa.float64(),
+            "seconds",
+            True,
+            "Median per-task inference latency when reported.",
+        ),
+        (
+            "cost_per_task_usd",
+            pa.float64(),
+            "USD",
+            True,
+            "Measured API inference cost per benchmark item.",
+        ),
+        ("evaluated_at", pa.string(), "ISO-8601 date", False, "Evaluation publication date."),
+    ]
+
+    analytical_rows: list[dict[str, Any]] = []
+    for s in v2_scores:
+        m = model_by_id[s["model_id"]]
+        b = bench_by_slug[s["benchmark_slug"]]
+        construct = b.get("construct") or {}
+        rubric = b.get("clinical_rubric_profile") or {}
+        specs = rubric.get("specialties") or b.get("specialties") or []
+        analytical_rows.append(
+            {
+                "model_id": m["id"],
+                "model_name": m["name"],
+                "cohort": m["cohort"],
+                "open_weight": bool(m["open_weight"]),
+                "vram_gb": m.get("vram_gb"),
+                "input_cost_per_1m_usd": m.get("input_cost_per_1m_usd"),
+                "output_cost_per_1m_usd": m.get("output_cost_per_1m_usd"),
+                "hipaa_baa_posture": m.get("hipaa_baa_posture", "unknown"),
+                "deployment_tier": m.get("deployment_tier"),
+                "license_spdx": m.get("license_spdx"),
+                "benchmark_slug": b["slug"],
+                "benchmark_name": b["name"],
+                "tier": b["computed"]["tier"],
+                "effective_score": float(b["computed"]["effective_score"]),
+                "clean_pool": b["slug"] in clean_pool,
+                "modality": construct.get("modality") or b["modality"],
+                "risk_tier": construct.get("risk_tier"),
+                "physician_baseline_pct": rubric.get("physician_baseline_pct"),
+                "specialties": ", ".join(str(x) for x in specs),
+                "raw_score": float(s["raw_score"]),
+                "length_adjusted_score": s.get("length_adjusted_score"),
+                "harness_range_pp": s.get("harness_range_pp"),
+                "verification_source": s["verification_source"],
+                "evaluator_org": s.get("evaluator_org"),
+                "latency_sec_median": s.get("latency_sec_median"),
+                "cost_per_task_usd": s.get("cost_per_task_usd"),
+                "evaluated_at": s["evaluated_at"],
+            }
+        )
+
+    an_cols = [f[0] for f in analytical_schema_fields]
+    with (exports_v2_dir / "medbench-audit-v2-analytical.csv").open(
+        "w", encoding="utf-8", newline=""
+    ) as fh:
+        writer = csv.writer(fh, lineterminator="\n")
+        writer.writerow(an_cols)
+        for row in analytical_rows:
+            writer.writerow([row[c] if row[c] is not None else "" for c in an_cols])
+
+    an_arrow = pa.schema([(name, pa_type) for name, pa_type, _, _, _ in analytical_schema_fields])
+    an_table = pa.table({c: [r[c] for r in analytical_rows] for c in an_cols}, schema=an_arrow)
+    pq.write_table(
+        an_table,
+        exports_v2_dir / "medbench-audit-v2-analytical.parquet",
+        compression="snappy",
+    )
+
+    # Canonical score selector matching v2 primary metric priority
+    best_cell: dict[tuple[str, str], tuple[tuple[int, str], float]] = {}
+    for s in v2_scores:
+        la = s.get("length_adjusted_score")
+        primary = (
+            float(la)
+            if la is not None and "length-adjusted" in str(s.get("metric", "")).lower()
+            else float(s["raw_score"])
+        )
+        prio = (1 if s["run_type"] == "independent" else 0, str(s["evaluated_at"]))
+        key = (s["model_id"], s["benchmark_slug"])
+        if key not in best_cell or prio > best_cell[key][0]:
+            best_cell[key] = (prio, primary)
+
+    matrix_cols = ["model_id", "open_weight", "cohort", *sorted_slugs]
+    matrix_rows: list[dict[str, Any]] = []
+    for mid in sorted(model_by_id):
+        m = model_by_id[mid]
+        row: dict[str, Any] = {
+            "model_id": m["id"],
+            "open_weight": bool(m["open_weight"]),
+            "cohort": m["cohort"],
+        }
+        for slug in sorted_slugs:
+            cell = best_cell.get((mid, slug))
+            row[slug] = cell[1] if cell is not None else None
+        matrix_rows.append(row)
+
+    with (exports_v2_dir / "medbench-audit-v2-matrix.csv").open(
+        "w", encoding="utf-8", newline=""
+    ) as fh:
+        writer = csv.writer(fh, lineterminator="\n")
+        writer.writerow(matrix_cols)
+        for row in matrix_rows:
+            writer.writerow([row[c] if row[c] is not None else "" for c in matrix_cols])
+
+    matrix_arrow = pa.schema(
+        [
+            ("model_id", pa.string()),
+            ("open_weight", pa.bool_()),
+            ("cohort", pa.string()),
+            *[(slug, pa.float64()) for slug in sorted_slugs],
+        ]
+    )
+    matrix_table = pa.table(
+        {c: [r[c] for r in matrix_rows] for c in matrix_cols},
+        schema=matrix_arrow,
+    )
+    pq.write_table(
+        matrix_table,
+        exports_v2_dir / "medbench-audit-v2-matrix.parquet",
+        compression="snappy",
+    )
+
+    benchmarks_dict = [
+        _col_doc("rank", "int64", "1-N", False, "Observatory integrity rank (1 = highest)."),
+        _col_doc("slug", "string", "slug", False, "Unique benchmark slug."),
+        _col_doc("name", "string", "text", False, "Benchmark display name."),
+        _col_doc("steward", "string", "text", False, "Maintainer organization."),
+        _col_doc("release_year", "int64", "year", False, "Initial benchmark publication year."),
+        _col_doc("clinical_task_tier", "string", "enum", False, "Clinical workflow tier."),
+        _col_doc("modality", "string", "enum", False, "Top-level interaction modality."),
+        _col_doc("construct_modality", "string", "enum", False, "Granular construct modality."),
+        _col_doc("construct_risk_tier", "string", "enum", False, "Clinical decision risk tier."),
+        _col_doc("failure_modes", "string", "pipe-delimited", False, "Primary failure modes."),
+        _col_doc("rubric_type", "string", "enum", True, "Clinical rubric structure type."),
+        _col_doc("grader_method", "string", "enum", True, "Scoring / judge implementation method."),
+        _col_doc("physician_baseline_pct", "float64", "percent", True, "Physician baseline score."),
+        _col_doc("chai_assurance_pillars", "string", "pipe-delimited", False, "CHAI pillars."),
+        _col_doc("n_evidence", "int64", "count", False, "Number of cited audit evidence records."),
+        _col_doc("n_saturation_points", "int64", "count", False, "Historical SOTA datapoints."),
+        _col_doc("access", "string", "enum", False, "Dataset access tier (Private/Gated/Open)."),
+        _col_doc("health_status", "string", "enum", False, "Lifecycle state (ACTIVE/SATURATED)."),
+        _col_doc("tier", "string", "enum", False, "Effective audit tier (S/A/B/C/D)."),
+        _col_doc("effective_score", "float64", "0-10", False, "Capped 6-axis composite score."),
+        _col_doc("raw_composite", "float64", "0-10", False, "Uncapped 6-axis weighted composite."),
+        _col_doc("privacy", "float64", "0-10", False, "Privacy & leak resistance score."),
+        _col_doc("originality", "float64", "0-10", False, "Originality & clinical realism score."),
+        _col_doc("freshness", "float64", "0-10", False, "Freshness & guideline currency score."),
+        _col_doc("grading", "float64", "0-10", False, "Grading & judge validity score."),
+        _col_doc("safety", "float64", "0-10", False, "Safety & harm sensitivity score."),
+        _col_doc("scope", "float64", "0-10", False, "Scope & statistical rigor score."),
+        _col_doc("veto_flags", "string", "pipe-delimited", False, "Active veto/warning flags."),
+        _col_doc("verification_status", "string", "enum", False, "Strict verification state."),
+    ]
+    scores_dict = [
+        _col_doc("model_id", "string", "slug", False, "Canonical model slug."),
+        _col_doc("benchmark_slug", "string", "slug", False, "Evaluated benchmark slug."),
+        _col_doc("raw_score", "float64", "percent (0-100)", False, "Unadjusted primary score."),
+        _col_doc(
+            "length_adjusted_score",
+            "float64",
+            "percent (0-100)",
+            True,
+            "Length/verbosity-controlled score.",
+        ),
+        _col_doc("harness_range_pp", "float64", "pp", True, "Cross-harness score range."),
+        _col_doc("metric", "string", "text", False, "Published benchmark scoring metric name."),
+        _col_doc("run_type", "string", "enum", False, "Independent vs vendor_reported run type."),
+        _col_doc("verification_source", "string", "enum", False, "Primary verification class."),
+        _col_doc("harness", "string", "enum", False, "Evaluation harness identifier."),
+        _col_doc("evaluated_at", "string", "ISO-8601 date", False, "Evaluation date."),
+        _col_doc("n_runs", "int64", "count", False, "Repeated evaluation runs."),
+        _col_doc("ci_low", "float64", "percent (0-100)", True, "Lower 95% confidence bound."),
+        _col_doc("ci_high", "float64", "percent (0-100)", True, "Upper 95% confidence bound."),
+        _col_doc("stderr", "float64", "percent", True, "Reported standard error."),
+        _col_doc("evaluator_org", "string", "text", True, "Evaluating organization name."),
+        _col_doc("latency_sec_median", "float64", "seconds", True, "Median per-task latency."),
+        _col_doc("cost_per_task_usd", "float64", "USD", True, "Measured USD cost per task."),
+        _col_doc("provenance_sha256", "string", "hex-64", True, "Optional receipt SHA-256 digest."),
+        _col_doc("verification_status", "string", "enum", False, "Strict verification state."),
+        _col_doc("source_url", "string", "URL", False, "Primary source citation URL."),
+        _col_doc("notes", "string", "text", True, "Methodological extraction notes."),
+    ]
+    matrix_dict = [
+        _col_doc("model_id", "string", "slug", False, "Canonical model slug."),
+        _col_doc("open_weight", "bool", "boolean", False, "Open-weight availability."),
+        _col_doc("cohort", "string", "enum", False, "Model release cohort."),
+        *[
+            _col_doc(
+                slug,
+                "float64",
+                "percent (0-100)",
+                True,
+                f"Canonical primary score on {bench_by_slug[slug]['name']} ({slug}).",
+            )
+            for slug in sorted_slugs
+        ],
+    ]
+    _write_json(
+        v2_dir / "data-dictionary.json",
+        {
+            "schema_version": 2,
+            "engine_version": engine_ver,
+            "data_as_of": compiled["meta"]["data_as_of"],
+            "datasets": {
+                "analytical": [
+                    _col_doc(name, str(pa_type), unit, nullable, desc)
+                    for name, pa_type, unit, nullable, desc in analytical_schema_fields
+                ],
+                "matrix": matrix_dict,
+                "benchmarks": benchmarks_dict,
+                "scores": scores_dict,
+            },
+        },
+    )
 
 
 def write_outputs(
@@ -958,6 +1305,8 @@ def write_outputs(
     sitemap_paths = [
         "/",
         "/observatory/",
+        "/compare/",
+        "/disputes/",
         "/atlas/",
         "/picker/",
         "/graveyard/",

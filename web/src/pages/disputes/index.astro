@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DisputesLedger from '../../components/DisputesLedger';
+import { benchmarksV2, disputesV2 } from '../../lib/v2Data';
+
+const benchmarkNames = Object.fromEntries(benchmarksV2.map((b) => [b.slug, b.name]));
+---
+
+<BaseLayout
+  title="Public Audit Dispute Ledger — MedBench Audit"
+  description="Transparent audit-challenge ledger tracking primary-evidence disputes against medical AI benchmark scores, veto caps, and harness discrepancy records."
+>
+  <DisputesLedger client:load disputes={disputesV2} benchmarkNames={benchmarkNames} />
+</BaseLayout>

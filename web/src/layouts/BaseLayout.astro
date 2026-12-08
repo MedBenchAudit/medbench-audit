@@ -110,7 +110,10 @@ const paletteItems: PaletteBenchmarkItem[] = compiled.benchmarks.map((b) => ({
       )}
       <Navbar client:load currentPath={currentPath} />
       <CommandPalette client:load benchmarks={paletteItems} />
-      <main class={fullBleed ? 'w-full flex-1' : 'mx-auto w-full max-w-7xl flex-1 px-4 py-8'}>
+      <main
+        data-pagefind-body
+        class={fullBleed ? 'w-full flex-1' : 'mx-auto w-full max-w-7xl flex-1 px-4 py-8'}
+      >
         <slot />
       </main>
       <Footer

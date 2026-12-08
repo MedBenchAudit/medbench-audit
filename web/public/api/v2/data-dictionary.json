@@ -1,0 +1,757 @@
+{
+  "schema_version": 2,
+  "engine_version": "1.5.0",
+  "data_as_of": "2026-12-08",
+  "datasets": {
+    "analytical": [
+      {
+        "name": "model_id",
+        "type": "string",
+        "unit": "slug",
+        "nullable": false,
+        "description": "Canonical model slug identifier."
+      },
+      {
+        "name": "model_name",
+        "type": "string",
+        "unit": "text",
+        "nullable": false,
+        "description": "Human-readable model display name."
+      },
+      {
+        "name": "cohort",
+        "type": "string",
+        "unit": "enum",
+        "nullable": false,
+        "description": "Model release cohort (2025-baseline or 2026)."
+      },
+      {
+        "name": "open_weight",
+        "type": "bool",
+        "unit": "boolean",
+        "nullable": false,
+        "description": "Whether weights are publicly downloadable."
+      },
+      {
+        "name": "vram_gb",
+        "type": "double",
+        "unit": "GB",
+        "nullable": true,
+        "description": "Minimum BF16/FP8 GPU VRAM in gigabytes."
+      },
+      {
+        "name": "input_cost_per_1m_usd",
+        "type": "double",
+        "unit": "USD / 1M tokens",
+        "nullable": true,
+        "description": "Verified API list price per 1M input tokens."
+      },
+      {
+        "name": "output_cost_per_1m_usd",
+        "type": "double",
+        "unit": "USD / 1M tokens",
+        "nullable": true,
+        "description": "Verified API list price per 1M output tokens."
+      },
+      {
+        "name": "hipaa_baa_posture",
+        "type": "string",
+        "unit": "enum",
+        "nullable": false,
+        "description": "HIPAA BAA availability posture (enterprise_api, self_host_only, none, unknown)."
+      },
+      {
+        "name": "deployment_tier",
+        "type": "string",
+        "unit": "enum",
+        "nullable": true,
+        "description": "Hosting footprint class (api_only, open_weights_enterprise_gpu, or single GPU)."
+      },
+      {
+        "name": "license_spdx",
+        "type": "string",
+        "unit": "SPDX",
+        "nullable": true,
+        "description": "SPDX or standardized license identifier."
+      },
+      {
+        "name": "benchmark_slug",
+        "type": "string",
+        "unit": "slug",
+        "nullable": false,
+        "description": "Active benchmark slug identifier."
+      },
+      {
+        "name": "benchmark_name",
+        "type": "string",
+        "unit": "text",
+        "nullable": false,
+        "description": "Benchmark display name."
+      },
+      {
+        "name": "tier",
+        "type": "string",
+        "unit": "enum",
+        "nullable": false,
+        "description": "Effective audit tier (S, A, B, C, D)."
+      },
+      {
+        "name": "effective_score",
+        "type": "double",
+        "unit": "0-10",
+        "nullable": false,
+        "description": "6-axis integrity score after mandatory veto caps."
+      },
+      {
+        "name": "clean_pool",
+        "type": "bool",
+        "unit": "boolean",
+        "nullable": false,
+        "description": "Whether included in Clean Pool v2."
+      },
+      {
+        "name": "modality",
+        "type": "string",
+        "unit": "enum",
+        "nullable": false,
+        "description": "Construct modality taxonomy classification."
+      },
+      {
+        "name": "risk_tier",
+        "type": "string",
+        "unit": "enum",
+        "nullable": true,
+        "description": "Clinical decision risk tier classification."
+      },
+      {
+        "name": "physician_baseline_pct",
+        "type": "double",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Published clinician baseline accuracy on matching tasks."
+      },
+      {
+        "name": "specialties",
+        "type": "string",
+        "unit": "comma-separated",
+        "nullable": false,
+        "description": "Clinical specialties covered."
+      },
+      {
+        "name": "raw_score",
+        "type": "double",
+        "unit": "percent (0-100)",
+        "nullable": false,
+        "description": "Primary unadjusted benchmark score."
+      },
+      {
+        "name": "length_adjusted_score",
+        "type": "double",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Verbosity-controlled score when reported separately."
+      },
+      {
+        "name": "harness_range_pp",
+        "type": "double",
+        "unit": "percentage points",
+        "nullable": true,
+        "description": "Max spread across evaluation harnesses on this benchmark."
+      },
+      {
+        "name": "verification_source",
+        "type": "string",
+        "unit": "enum",
+        "nullable": false,
+        "description": "Provenance source class (self_reported, independent_replication, etc.)."
+      },
+      {
+        "name": "evaluator_org",
+        "type": "string",
+        "unit": "text",
+        "nullable": true,
+        "description": "Organization operating the evaluation run."
+      },
+      {
+        "name": "latency_sec_median",
+        "type": "double",
+        "unit": "seconds",
+        "nullable": true,
+        "description": "Median per-task inference latency when reported."
+      },
+      {
+        "name": "cost_per_task_usd",
+        "type": "double",
+        "unit": "USD",
+        "nullable": true,
+        "description": "Measured API inference cost per benchmark item."
+      },
+      {
+        "name": "evaluated_at",
+        "type": "string",
+        "unit": "ISO-8601 date",
+        "nullable": false,
+        "description": "Evaluation publication date."
+      }
+    ],
+    "matrix": [
+      {
+        "name": "model_id",
+        "type": "string",
+        "unit": "slug",
+        "nullable": false,
+        "description": "Canonical model slug."
+      },
+      {
+        "name": "open_weight",
+        "type": "bool",
+        "unit": "boolean",
+        "nullable": false,
+        "description": "Open-weight availability."
+      },
+      {
+        "name": "cohort",
+        "type": "string",
+        "unit": "enum",
+        "nullable": false,
+        "description": "Model release cohort."
+      },
+      {
+        "name": "agentclinic",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on AgentClinic (agentclinic)."
+      },
+      {
+        "name": "apex-1-gp",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on APEX-1 GP (apex-1-gp)."
+      },
+      {
+        "name": "bedside-bench",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on Bedside Bench (bedside-bench)."
+      },
+      {
+        "name": "dayjob-healthcare",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on DayJob Healthcare (dayjob-healthcare)."
+      },
+      {
+        "name": "disease-odyssey",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on Disease Odyssey (disease-odyssey)."
+      },
+      {
+        "name": "healthadminbench",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on HealthAdminBench (healthadminbench)."
+      },
+      {
+        "name": "healthbench",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on HealthBench (healthbench)."
+      },
+      {
+        "name": "healthbench-hard",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on HealthBench Hard (healthbench-hard)."
+      },
+      {
+        "name": "healthbench-professional",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on HealthBench Professional (healthbench-professional)."
+      },
+      {
+        "name": "med-halt",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on Med-HALT (med-halt)."
+      },
+      {
+        "name": "medcalc-bench",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on MedCalc-Bench (medcalc-bench)."
+      },
+      {
+        "name": "medcode",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on MedCode (medcode)."
+      },
+      {
+        "name": "medhelm",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on MedHELM (medhelm)."
+      },
+      {
+        "name": "medmcqa",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on MedMCQA (medmcqa)."
+      },
+      {
+        "name": "medqa-usmle",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on MedQA (USMLE) (medqa-usmle)."
+      },
+      {
+        "name": "medscribe",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on MedScribe (medscribe)."
+      },
+      {
+        "name": "mlcr-aa",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on MLCR-AA (mlcr-aa)."
+      },
+      {
+        "name": "mmlu-professional-medicine",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on MMLU Professional Medicine (mmlu-professional-medicine)."
+      },
+      {
+        "name": "physicianbench",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on PhysicianBench (physicianbench)."
+      },
+      {
+        "name": "protege-dermatology",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on Protege Dermatology (protege-dermatology)."
+      },
+      {
+        "name": "pubmedqa",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on PubMedQA (pubmedqa)."
+      },
+      {
+        "name": "rcm-bench-1",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on RCM-Bench-1 (rcm-bench-1)."
+      },
+      {
+        "name": "realm-pathology",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on REALM-Pathology (realm-pathology)."
+      },
+      {
+        "name": "shanghai-medbench-v4",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on MedBench v4 (shanghai-medbench-v4)."
+      },
+      {
+        "name": "shanghai-medbench-v5",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on MedBench v5 (shanghai-medbench-v5)."
+      },
+      {
+        "name": "whbench",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on WHBench (whbench)."
+      }
+    ],
+    "benchmarks": [
+      {
+        "name": "rank",
+        "type": "int64",
+        "unit": "1-N",
+        "nullable": false,
+        "description": "Observatory integrity rank (1 = highest)."
+      },
+      {
+        "name": "slug",
+        "type": "string",
+        "unit": "slug",
+        "nullable": false,
+        "description": "Unique benchmark slug."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "unit": "text",
+        "nullable": false,
+        "description": "Benchmark display name."
+      },
+      {
+        "name": "steward",
+        "type": "string",
+        "unit": "text",
+        "nullable": false,
+        "description": "Maintainer organization."
+      },
+      {
+        "name": "release_year",
+        "type": "int64",
+        "unit": "year",
+        "nullable": false,
+        "description": "Initial benchmark publication year."
+      },
+      {
+        "name": "clinical_task_tier",
+        "type": "string",
+        "unit": "enum",
+        "nullable": false,
+        "description": "Clinical workflow tier."
+      },
+      {
+        "name": "modality",
+        "type": "string",
+        "unit": "enum",
+        "nullable": false,
+        "description": "Top-level interaction modality."
+      },
+      {
+        "name": "construct_modality",
+        "type": "string",
+        "unit": "enum",
+        "nullable": false,
+        "description": "Granular construct modality."
+      },
+      {
+        "name": "construct_risk_tier",
+        "type": "string",
+        "unit": "enum",
+        "nullable": false,
+        "description": "Clinical decision risk tier."
+      },
+      {
+        "name": "failure_modes",
+        "type": "string",
+        "unit": "pipe-delimited",
+        "nullable": false,
+        "description": "Primary failure modes."
+      },
+      {
+        "name": "rubric_type",
+        "type": "string",
+        "unit": "enum",
+        "nullable": true,
+        "description": "Clinical rubric structure type."
+      },
+      {
+        "name": "grader_method",
+        "type": "string",
+        "unit": "enum",
+        "nullable": true,
+        "description": "Scoring / judge implementation method."
+      },
+      {
+        "name": "physician_baseline_pct",
+        "type": "float64",
+        "unit": "percent",
+        "nullable": true,
+        "description": "Physician baseline score."
+      },
+      {
+        "name": "chai_assurance_pillars",
+        "type": "string",
+        "unit": "pipe-delimited",
+        "nullable": false,
+        "description": "CHAI pillars."
+      },
+      {
+        "name": "n_evidence",
+        "type": "int64",
+        "unit": "count",
+        "nullable": false,
+        "description": "Number of cited audit evidence records."
+      },
+      {
+        "name": "n_saturation_points",
+        "type": "int64",
+        "unit": "count",
+        "nullable": false,
+        "description": "Historical SOTA datapoints."
+      },
+      {
+        "name": "access",
+        "type": "string",
+        "unit": "enum",
+        "nullable": false,
+        "description": "Dataset access tier (Private/Gated/Open)."
+      },
+      {
+        "name": "health_status",
+        "type": "string",
+        "unit": "enum",
+        "nullable": false,
+        "description": "Lifecycle state (ACTIVE/SATURATED)."
+      },
+      {
+        "name": "tier",
+        "type": "string",
+        "unit": "enum",
+        "nullable": false,
+        "description": "Effective audit tier (S/A/B/C/D)."
+      },
+      {
+        "name": "effective_score",
+        "type": "float64",
+        "unit": "0-10",
+        "nullable": false,
+        "description": "Capped 6-axis composite score."
+      },
+      {
+        "name": "raw_composite",
+        "type": "float64",
+        "unit": "0-10",
+        "nullable": false,
+        "description": "Uncapped 6-axis weighted composite."
+      },
+      {
+        "name": "privacy",
+        "type": "float64",
+        "unit": "0-10",
+        "nullable": false,
+        "description": "Privacy & leak resistance score."
+      },
+      {
+        "name": "originality",
+        "type": "float64",
+        "unit": "0-10",
+        "nullable": false,
+        "description": "Originality & clinical realism score."
+      },
+      {
+        "name": "freshness",
+        "type": "float64",
+        "unit": "0-10",
+        "nullable": false,
+        "description": "Freshness & guideline currency score."
+      },
+      {
+        "name": "grading",
+        "type": "float64",
+        "unit": "0-10",
+        "nullable": false,
+        "description": "Grading & judge validity score."
+      },
+      {
+        "name": "safety",
+        "type": "float64",
+        "unit": "0-10",
+        "nullable": false,
+        "description": "Safety & harm sensitivity score."
+      },
+      {
+        "name": "scope",
+        "type": "float64",
+        "unit": "0-10",
+        "nullable": false,
+        "description": "Scope & statistical rigor score."
+      },
+      {
+        "name": "veto_flags",
+        "type": "string",
+        "unit": "pipe-delimited",
+        "nullable": false,
+        "description": "Active veto/warning flags."
+      },
+      {
+        "name": "verification_status",
+        "type": "string",
+        "unit": "enum",
+        "nullable": false,
+        "description": "Strict verification state."
+      }
+    ],
+    "scores": [
+      {
+        "name": "model_id",
+        "type": "string",
+        "unit": "slug",
+        "nullable": false,
+        "description": "Canonical model slug."
+      },
+      {
+        "name": "benchmark_slug",
+        "type": "string",
+        "unit": "slug",
+        "nullable": false,
+        "description": "Evaluated benchmark slug."
+      },
+      {
+        "name": "raw_score",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": false,
+        "description": "Unadjusted primary score."
+      },
+      {
+        "name": "length_adjusted_score",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Length/verbosity-controlled score."
+      },
+      {
+        "name": "harness_range_pp",
+        "type": "float64",
+        "unit": "pp",
+        "nullable": true,
+        "description": "Cross-harness score range."
+      },
+      {
+        "name": "metric",
+        "type": "string",
+        "unit": "text",
+        "nullable": false,
+        "description": "Published benchmark scoring metric name."
+      },
+      {
+        "name": "run_type",
+        "type": "string",
+        "unit": "enum",
+        "nullable": false,
+        "description": "Independent vs vendor_reported run type."
+      },
+      {
+        "name": "verification_source",
+        "type": "string",
+        "unit": "enum",
+        "nullable": false,
+        "description": "Primary verification class."
+      },
+      {
+        "name": "harness",
+        "type": "string",
+        "unit": "enum",
+        "nullable": false,
+        "description": "Evaluation harness identifier."
+      },
+      {
+        "name": "evaluated_at",
+        "type": "string",
+        "unit": "ISO-8601 date",
+        "nullable": false,
+        "description": "Evaluation date."
+      },
+      {
+        "name": "n_runs",
+        "type": "int64",
+        "unit": "count",
+        "nullable": false,
+        "description": "Repeated evaluation runs."
+      },
+      {
+        "name": "ci_low",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Lower 95% confidence bound."
+      },
+      {
+        "name": "ci_high",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Upper 95% confidence bound."
+      },
+      {
+        "name": "stderr",
+        "type": "float64",
+        "unit": "percent",
+        "nullable": true,
+        "description": "Reported standard error."
+      },
+      {
+        "name": "evaluator_org",
+        "type": "string",
+        "unit": "text",
+        "nullable": true,
+        "description": "Evaluating organization name."
+      },
+      {
+        "name": "latency_sec_median",
+        "type": "float64",
+        "unit": "seconds",
+        "nullable": true,
+        "description": "Median per-task latency."
+      },
+      {
+        "name": "cost_per_task_usd",
+        "type": "float64",
+        "unit": "USD",
+        "nullable": true,
+        "description": "Measured USD cost per task."
+      },
+      {
+        "name": "provenance_sha256",
+        "type": "string",
+        "unit": "hex-64",
+        "nullable": true,
+        "description": "Optional receipt SHA-256 digest."
+      },
+      {
+        "name": "verification_status",
+        "type": "string",
+        "unit": "enum",
+        "nullable": false,
+        "description": "Strict verification state."
+      },
+      {
+        "name": "source_url",
+        "type": "string",
+        "unit": "URL",
+        "nullable": false,
+        "description": "Primary source citation URL."
+      },
+      {
+        "name": "notes",
+        "type": "string",
+        "unit": "text",
+        "nullable": true,
+        "description": "Methodological extraction notes."
+      }
+    ]
+  }
+}

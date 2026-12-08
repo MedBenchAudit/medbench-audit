@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ModelCompareWorkbench from '../../components/ModelCompareWorkbench';
+import { compiled } from '../../lib/data';
+import {
+  auditLockfileV2,
+  benchmarksV2,
+  modelsV2,
+  scoresV2,
+  trueIndexV2,
+} from '../../lib/v2Data';
+---
+
+<BaseLayout
+  title="Enterprise Model Comparison & Pareto Frontier — MedBench Audit"
+  description="Head-to-head Bradley-Terry clinical AI model comparison, quality vs. API cost Pareto frontier, HIPAA BAA & local VRAM filters, specialty sub-scorecards, and Clean Pool coverage matrix."
+>
+  <ModelCompareWorkbench
+    client:load
+    trueIndexV2={trueIndexV2}
+    modelsV2={modelsV2}
+    benchmarksV2={benchmarksV2}
+    scoresV2={scoresV2}
+    defaultScenario={compiled.true_index_default}
+    dataAsOf={compiled.meta.data_as_of}
+    treeSha256={auditLockfileV2.registry_tree_sha256}
+  />
+</BaseLayout>

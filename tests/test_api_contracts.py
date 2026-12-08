@@ -146,7 +146,54 @@ def test_v2_api_schemas_parquet_csv_and_deterministic_lockfile(tmp_path: Path) -
     assert len(lock["files"]) == 26 + 39 + 39 + 6  # benchmarks + models + scores + discrepancies
 
     # Clinical True Index v2, v1_vs_v2_diff & Stability exports registered and deterministic
-    assert {"true_index", "v1_vs_v2_diff", "stability"} <= set(idx["endpoints"].keys())
+    assert {"true_index", "v1_vs_v2_diff", "stability", "data_dictionary"} <= set(
+        idx["endpoints"].keys()
+    )
+    assert {
+        "analytical_csv",
+        "analytical_parquet",
+        "matrix_csv",
+        "matrix_parquet",
+    } <= set(idx["exports"].keys())
+
+    # Pre-joined analytical CSV & Parquet checks
+    with (v2 / "exports" / "medbench-audit-v2-analytical.csv").open(encoding="utf-8") as fh:
+        an_rows = list(csv.DictReader(fh))
+    assert len(an_rows) == 200
+    assert len(an_rows[0]) == 27
+    an_pq = pq.read_table(v2 / "exports" / "medbench-audit-v2-analytical.parquet")
+    assert an_pq.num_rows == 200
+    assert len(an_pq.column_names) == 27
+    assert {
+        "model_id",
+        "open_weight",
+        "hipaa_baa_posture",
+        "benchmark_slug",
+        "clean_pool",
+        "physician_baseline_pct",
+        "raw_score",
+        "evaluator_org",
+    } <= set(an_pq.column_names)
+
+    # Wide-pivot matrix CSV & Parquet checks
+    with (v2 / "exports" / "medbench-audit-v2-matrix.csv").open(encoding="utf-8") as fh:
+        mat_rows = list(csv.DictReader(fh))
+    assert len(mat_rows) == 39
+    assert len(mat_rows[0]) == 3 + 26
+    mat_pq = pq.read_table(v2 / "exports" / "medbench-audit-v2-matrix.parquet")
+    assert mat_pq.num_rows == 39
+    assert len(mat_pq.column_names) == 3 + 26
+
+    # Machine-readable data dictionary matches exported column names
+    data_dict = json.loads((v2 / "data-dictionary.json").read_text(encoding="utf-8"))
+    assert data_dict["schema_version"] == 2
+    assert set(data_dict["datasets"].keys()) == {"analytical", "matrix", "benchmarks", "scores"}
+    assert [c["name"] for c in data_dict["datasets"]["analytical"]] == an_pq.column_names
+    assert [c["name"] for c in data_dict["datasets"]["matrix"]] == mat_pq.column_names
+    for ds_cols in data_dict["datasets"].values():
+        for col in ds_cols:
+            assert {"name", "type", "unit", "nullable", "description"} <= set(col.keys())
+
     for fname in ("true_index.json", "v1_vs_v2_diff.json", "stability.json"):
         b1 = (out1 / "public" / "api" / "v2" / fname).read_bytes()
         b2 = (out2 / "public" / "api" / "v2" / fname).read_bytes()

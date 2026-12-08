@@ -4,7 +4,7 @@ import ObservatoryMatrix from '../components/ObservatoryMatrix';
 import TrueIndexSection from '../components/TrueIndexSection';
 import AuditQueue from '../components/AuditQueue';
 import { compiled } from '../lib/data';
-import { benchmarksV2, stabilityV2, trueIndexV2, v1VsV2Diff } from '../lib/v2Data';
+import { auditLockfileV2, benchmarksV2, stabilityV2, trueIndexV2, v1VsV2Diff } from '../lib/v2Data';
 
 const { stats, meta, backlog_benchmarks, models, true_index_default } = compiled;
 const tierSaCount = stats.tier_counts.S + stats.tier_counts.A;
@@ -119,7 +119,13 @@ const benchmarkNames = Object.fromEntries(benchmarksV2.map((b) => [b.slug, b.nam
       </div>
     </section>
 
-    <ObservatoryMatrix client:load benchmarks={benchmarksV2} stability={stabilityV2} />
+    <ObservatoryMatrix
+      client:load
+      benchmarks={benchmarksV2}
+      stability={stabilityV2}
+      dataAsOf={meta.data_as_of}
+      treeSha256={auditLockfileV2.registry_tree_sha256}
+    />
 
     <TrueIndexSection
       client:load
