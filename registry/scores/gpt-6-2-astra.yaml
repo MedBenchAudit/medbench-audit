@@ -43,3 +43,16 @@ records:
   source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
   notes: MLCR-AA Pass Rate (39.4%; Accuracy 96.7%, Completeness 40.0%) for GPT-6.2 Astra (Max) from Artificial
     Analysis live evaluation payload.
+- benchmark_slug: realm-pathology
+  score: 71.6
+  ci_low: null
+  ci_high: null
+  metric: Mean Reward (%)
+  run_type: independent
+  harness: official_leaderboard
+  date: '2026-11-25'
+  n_runs: 3
+  stderr: null
+  verification_status: verified
+  source_url: https://www.micro1.ai/benchmark/realm-pathology
+  notes: micro1 RealmPathology mean reward score (71.6%; Best@3 77.1%) across 50 pathology tasks × 3 rollouts.

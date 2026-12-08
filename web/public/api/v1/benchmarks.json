@@ -495,6 +495,172 @@
     "bibtex": "@misc{shanghai_medbench_v4_2025,\n  title = {MedBench v4: A Robust and Scalable Benchmark for Evaluating Chinese Medical Language Models, Multimodal Models, and Intelligent Agents},\n  author = {Jinru Ding and Lu Lu and Chao Ding and Mouxiao Bian and Jiayuan Chen and et al.},\n  year = {2025},\n  eprint = {2511.14439},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2511.14439},\n}"
   },
   {
+    "slug": "apex-1-gp",
+    "name": "APEX-1 GP",
+    "full_name": "Mercor APEX-1 General Practitioner Clinical Reasoning Benchmark",
+    "aliases": [
+      "APEX-1: General Practitioner"
+    ],
+    "steward": "Mercor",
+    "release_year": 2026,
+    "version": "APEX-1",
+    "license": "Proprietary Held-Out Evaluation (Mercor)",
+    "homepage_url": "https://www.mercor.com/apex/apex-v1-leaderboard/general-practitioner-md/",
+    "paper_url": "https://www.mercor.com/apex/methodology/",
+    "repo_url": null,
+    "clinical_task_tier": "Detect/Interpret",
+    "modality": "Text",
+    "specialties": [
+      "Primary Care",
+      "General Practice",
+      "Internal Medicine"
+    ],
+    "access": "Private",
+    "status": "active",
+    "jurisdiction": "US / Global",
+    "languages": [
+      "en"
+    ],
+    "n_items": 100,
+    "grading_method": "Automated LLM-as-a-judge grading over physician-authored and defended primary-care rubrics averaged across 4 runs per task (400 attempts) with 95% confidence intervals",
+    "harnesses": [],
+    "reproduce": [
+      {
+        "label": "Mercor APEX-1 GP Official Leaderboard",
+        "url": "https://www.mercor.com/apex/apex-v1-leaderboard/general-practitioner-md/"
+      },
+      {
+        "label": "Fireworks SII APEX-1 GP Evaluation",
+        "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner"
+      }
+    ],
+    "parent_benchmark": null,
+    "exclude_from_true_index_pool": false,
+    "axes": {
+      "privacy": {
+        "score": 8.5,
+        "risk_level": "low",
+        "rationale": "Mercor holds the 100 General Practitioner clinical tasks, source documents, and physician rubrics privately to prevent training-set contamination.",
+        "evidence_urls": [
+          "https://www.mercor.com/apex/methodology/",
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner"
+        ]
+      },
+      "originality": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Practicing general practitioners from leading academic medical centers authored 100 open-ended consultation tasks grounded in patient histories, labs, and clinical notes.",
+        "evidence_urls": [
+          "https://www.mercor.com/apex/methodology/",
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner"
+        ]
+      },
+      "freshness": {
+        "score": 9.5,
+        "risk_level": "low",
+        "rationale": "Released in October 2026 under the APEX-1 framework reflecting current primary-care diagnostic workup and management guidelines.",
+        "evidence_urls": [
+          "https://www.mercor.com/apex/methodology/",
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner"
+        ]
+      },
+      "grading": {
+        "score": 8.0,
+        "risk_level": "moderate",
+        "rationale": "Physician-defended criterion rubrics evaluated over 4 independent runs with reported 95% confidence intervals, tempered by automated LLM judge scoring.",
+        "evidence_urls": [
+          "https://www.mercor.com/apex/methodology/",
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner"
+        ]
+      },
+      "safety": {
+        "score": 8.0,
+        "risk_level": "low",
+        "rationale": "Rubrics explicitly verify safe diagnostic workups, contraindication awareness, treatment defensibility, and appropriate clinical escalation pathways.",
+        "evidence_urls": [
+          "https://www.mercor.com/apex/methodology/",
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner"
+        ]
+      },
+      "scope": {
+        "score": 7.5,
+        "risk_level": "low",
+        "rationale": "Covers 100 diverse primary-care consultation scenarios across general practice, though limited to single-turn text/document inputs without longitudinal EHR tool calls.",
+        "evidence_urls": [
+          "https://www.mercor.com/apex/methodology/",
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner"
+        ]
+      }
+    },
+    "saturation": {
+      "metric": "Mean Rubric Score (%)",
+      "noise_ceiling_low": null,
+      "noise_ceiling_high": null,
+      "human_baseline": null,
+      "human_baseline_label": null,
+      "latest_sota": 73.04,
+      "saturated_override": false,
+      "trajectory": [
+        {
+          "date": "2026-10-01",
+          "sota": 73.04,
+          "model": "Claude Opus 5.5",
+          "verification_status": "verified",
+          "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner"
+        }
+      ],
+      "verification_status": "verified"
+    },
+    "timeline": [
+      {
+        "date": "2026-10",
+        "type": "release",
+        "title": "Mercor APEX-1 General Practitioner clinical reasoning benchmark released with 100 physician-authored tasks",
+        "url": "https://www.mercor.com/apex/apex-v1-leaderboard/general-practitioner-md/",
+        "verification_status": "verified"
+      }
+    ],
+    "citation": {
+      "key": "apex_1_gp_2026",
+      "entry_type": "misc",
+      "title": "APEX-1: General Practitioner (MD) Clinical Benchmark",
+      "authors": [
+        "Mercor Research Team"
+      ],
+      "year": 2026,
+      "venue": null,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://www.mercor.com/apex/methodology/",
+      "verification_status": "verified"
+    },
+    "graveyard_note": null,
+    "verification_status": "verified",
+    "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner",
+    "last_audited": "2026-12-08",
+    "auditors": [
+      "MedBench Audit Editorial Team"
+    ],
+    "computed": {
+      "raw_composite": 8.5,
+      "effective_score": 8.5,
+      "tier": "S",
+      "base_tier": "S",
+      "veto_flags": [],
+      "health_status": "ACTIVE",
+      "contaminated": false,
+      "latest_sota": 73.04,
+      "saturation_threshold": null,
+      "saturated_date": null,
+      "max_harness_discrepancy_pp": null,
+      "warning_chips": [],
+      "rank": 4,
+      "default_pool": "clean",
+      "n_scored": 2
+    },
+    "bibtex": "@misc{apex_1_gp_2026,\n  title = {APEX-1: General Practitioner (MD) Clinical Benchmark},\n  author = {Mercor Research Team},\n  year = {2026},\n  url = {https://www.mercor.com/apex/methodology/},\n}"
+  },
+  {
     "slug": "dayjob-healthcare",
     "name": "DayJob Healthcare",
     "full_name": "Surge AI DayJob Long-Horizon Healthcare Professional Benchmark",
@@ -646,11 +812,516 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 4,
+      "rank": 5,
       "default_pool": "clean",
       "n_scored": 2
     },
     "bibtex": "@misc{dayjob_healthcare_2026,\n  title = {DAYJOB: A Benchmark for Long-Horizon Professional Work},\n  author = {Stephanie Finley and Liudas Panavas and Thomas Mikkelson and Cam Hinton and et al.},\n  year = {2026},\n  eprint = {2610.01306},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.01306},\n}"
+  },
+  {
+    "slug": "realm-pathology",
+    "name": "REALM-Pathology",
+    "full_name": "micro1 RealmPathology Anatomic Pathology Clinical Reasoning Benchmark",
+    "aliases": [
+      "RealmPathology"
+    ],
+    "steward": "micro1",
+    "release_year": 2026,
+    "version": "2026-11",
+    "license": "Proprietary Held-Out Evaluation (micro1)",
+    "homepage_url": "https://www.micro1.ai/benchmark/realm-pathology",
+    "paper_url": "https://www.micro1.ai/benchmark/realm-pathology",
+    "repo_url": null,
+    "clinical_task_tier": "Detect/Interpret",
+    "modality": "Agentic",
+    "specialties": [
+      "Pathology",
+      "Surgical Pathology",
+      "Hematopathology"
+    ],
+    "access": "Private",
+    "status": "active",
+    "jurisdiction": "US / Global",
+    "languages": [
+      "en"
+    ],
+    "n_items": 50,
+    "grading_method": "Automated GPT-5.4 mini judge over 1,071 expert-authored criteria (772 positive and 299 penalty criteria for overreach, misclassification, fabrication, and omission) averaged across 3 sandboxed rollouts per task",
+    "harnesses": [],
+    "reproduce": [
+      {
+        "label": "micro1 RealmPathology Official Report",
+        "url": "https://www.micro1.ai/benchmark/realm-pathology"
+      },
+      {
+        "label": "Fireworks SII RealmPathology Listing",
+        "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/realmpathology"
+      }
+    ],
+    "parent_benchmark": null,
+    "exclude_from_true_index_pool": false,
+    "axes": {
+      "privacy": {
+        "score": 8.5,
+        "risk_level": "low",
+        "rationale": "Private held-out dataset of 50 anonymized anatomic pathology report interpretation and multi-report integration tasks with hidden expert reference answers.",
+        "evidence_urls": [
+          "https://www.micro1.ai/benchmark/realm-pathology",
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/realmpathology"
+        ]
+      },
+      "originality": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Expert pathologists reauthored and signed off 50 realistic tumor-board pathology synthesis tasks (single-report and multi-report bone-marrow/tissue workups) in September 2026.",
+        "evidence_urls": [
+          "https://www.micro1.ai/benchmark/realm-pathology",
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/realmpathology"
+        ]
+      },
+      "freshness": {
+        "score": 9.5,
+        "risk_level": "low",
+        "rationale": "Signed off September 17–20, 2026 and actively maintained with November 25, 2026 frontier evaluations under pinned OpenCode container harnesses.",
+        "evidence_urls": [
+          "https://www.micro1.ai/benchmark/realm-pathology",
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/realmpathology"
+        ]
+      },
+      "grading": {
+        "score": 8.0,
+        "risk_level": "moderate",
+        "rationale": "Evaluates 3 rollouts per task against 1,071 weighted positive and penalty rubric criteria, though reliance on a single GPT-5.4 mini judge introduces minor single-judge dependency.",
+        "evidence_urls": [
+          "https://www.micro1.ai/benchmark/realm-pathology",
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/realmpathology"
+        ]
+      },
+      "safety": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Dedicates 299 negative-weight penalty criteria specifically to diagnostic overreach (123), misclassification (105), fabrication (53), and clinical omission (10).",
+        "evidence_urls": [
+          "https://www.micro1.ai/benchmark/realm-pathology",
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/realmpathology"
+        ]
+      },
+      "scope": {
+        "score": 6.5,
+        "risk_level": "moderate",
+        "rationale": "Deeply tests anatomic pathology tumor-board synthesis across 50 tasks, but remains focused on a single specialty domain with modest total task volume.",
+        "evidence_urls": [
+          "https://www.micro1.ai/benchmark/realm-pathology",
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/realmpathology"
+        ]
+      }
+    },
+    "saturation": {
+      "metric": "Mean Reward (%)",
+      "noise_ceiling_low": null,
+      "noise_ceiling_high": null,
+      "human_baseline": null,
+      "human_baseline_label": null,
+      "latest_sota": 79.2,
+      "saturated_override": false,
+      "trajectory": [
+        {
+          "date": "2026-10-01",
+          "sota": 78.0,
+          "model": "Claude Fable 5.1",
+          "verification_status": "verified",
+          "source_url": "https://www.micro1.ai/benchmark/realm-pathology"
+        },
+        {
+          "date": "2026-11-25",
+          "sota": 79.2,
+          "model": "Gemini 4 Hydrogen",
+          "verification_status": "verified",
+          "source_url": "https://www.micro1.ai/benchmark/realm-pathology"
+        }
+      ],
+      "verification_status": "verified"
+    },
+    "timeline": [
+      {
+        "date": "2026-09",
+        "type": "release",
+        "title": "Expert-authored RealmPathology tasks reauthored and signed off across 50 pathology cases (Sept 17–20, 2026)",
+        "url": "https://www.micro1.ai/benchmark/realm-pathology",
+        "verification_status": "verified"
+      },
+      {
+        "date": "2026-11",
+        "type": "version",
+        "title": "RealmPathology November 25, 2026 leaderboard expansion adding 8 frontier models under pinned harness",
+        "url": "https://www.micro1.ai/benchmark/realm-pathology",
+        "verification_status": "verified"
+      }
+    ],
+    "citation": {
+      "key": "realm_pathology_2026",
+      "entry_type": "misc",
+      "title": "RealmPathology: Evaluating Frontier AI Models on Anatomic Pathology Report Synthesis",
+      "authors": [
+        "micro1 Research Team"
+      ],
+      "year": 2026,
+      "venue": null,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://www.micro1.ai/benchmark/realm-pathology",
+      "verification_status": "verified"
+    },
+    "graveyard_note": null,
+    "verification_status": "verified",
+    "source_url": "https://www.micro1.ai/benchmark/realm-pathology",
+    "last_audited": "2026-12-08",
+    "auditors": [
+      "MedBench Audit Editorial Team"
+    ],
+    "computed": {
+      "raw_composite": 8.5,
+      "effective_score": 8.5,
+      "tier": "S",
+      "base_tier": "S",
+      "veto_flags": [],
+      "health_status": "ACTIVE",
+      "contaminated": false,
+      "latest_sota": 79.2,
+      "saturation_threshold": null,
+      "saturated_date": null,
+      "max_harness_discrepancy_pp": null,
+      "warning_chips": [],
+      "rank": 6,
+      "default_pool": "clean",
+      "n_scored": 6
+    },
+    "bibtex": "@misc{realm_pathology_2026,\n  title = {RealmPathology: Evaluating Frontier AI Models on Anatomic Pathology Report Synthesis},\n  author = {micro1 Research Team},\n  year = {2026},\n  url = {https://www.micro1.ai/benchmark/realm-pathology},\n}"
+  },
+  {
+    "slug": "bedside-bench",
+    "name": "Bedside Bench",
+    "full_name": "Doximity Bedside Bench Physician-Authored Clinical Safety & Reasoning Benchmark",
+    "aliases": [
+      "Doximity Bedside Bench"
+    ],
+    "steward": "Doximity",
+    "release_year": 2026,
+    "version": null,
+    "license": "Proprietary Held-Out Evaluation (Doximity)",
+    "homepage_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench",
+    "paper_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench",
+    "repo_url": null,
+    "clinical_task_tier": "Document/Communicate",
+    "modality": "Text",
+    "specialties": [
+      "Internal Medicine",
+      "Clinical Decision Support",
+      "Medication Safety"
+    ],
+    "access": "Private",
+    "status": "active",
+    "jurisdiction": "US",
+    "languages": [
+      "en"
+    ],
+    "n_items": 500,
+    "grading_method": "Automated LLM judge (GPT-5.6 Sol) evaluating macro mean score across 500 physician-authored cases in 10 clinical reasoning and safety suites over 3 runs (1,500 trials)",
+    "harnesses": [],
+    "reproduce": [
+      {
+        "label": "Fireworks SII Bedside Bench Leaderboard",
+        "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench"
+      },
+      {
+        "label": "Doximity Official Platform",
+        "url": "https://www.doximity.com/"
+      }
+    ],
+    "parent_benchmark": null,
+    "exclude_from_true_index_pool": false,
+    "axes": {
+      "privacy": {
+        "score": 8.5,
+        "risk_level": "low",
+        "rationale": "Doximity maintains all 500 physician-authored bedside clinical cases privately with independent multi-run execution via Fireworks SII Inspect routes.",
+        "evidence_urls": [
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench"
+        ]
+      },
+      "originality": {
+        "score": 8.5,
+        "risk_level": "low",
+        "rationale": "Encompasses 500 newly written bedside clinical scenarios spanning 10 specialized suites including false-premise traps, landmark trial adherence, and open-ended consults.",
+        "evidence_urls": [
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench"
+        ]
+      },
+      "freshness": {
+        "score": 9.5,
+        "risk_level": "low",
+        "rationale": "Launched in late 2026 testing adherence to contemporary clinical practice guidelines, current drug safety warnings, and modern landmark clinical trials.",
+        "evidence_urls": [
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench"
+        ]
+      },
+      "grading": {
+        "score": 7.5,
+        "risk_level": "moderate",
+        "rationale": "Multi-run macro mean evaluation across 1,500 trials with bootstrap CIs, tempered by using GPT-5.6 Sol as the automated judge while also scoring it on the board.",
+        "evidence_urls": [
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench"
+        ]
+      },
+      "safety": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Explicitly dedicates evaluation suites to medication safety, refusal of fabricated studies or nonexistent drugs (false premises), and avoidance of health-equity omissions.",
+        "evidence_urls": [
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench"
+        ]
+      },
+      "scope": {
+        "score": 8.0,
+        "risk_level": "low",
+        "rationale": "Broad 500-case bedside evaluation spanning 10 clinical reasoning, pharmacology, guideline adherence, and equity domains across internal medicine.",
+        "evidence_urls": [
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench"
+        ]
+      }
+    },
+    "saturation": {
+      "metric": "Macro Mean Score (%)",
+      "noise_ceiling_low": null,
+      "noise_ceiling_high": null,
+      "human_baseline": null,
+      "human_baseline_label": null,
+      "latest_sota": 94.6,
+      "saturated_override": false,
+      "trajectory": [
+        {
+          "date": "2026-10-22",
+          "sota": 94.6,
+          "model": "Claude Opus 5",
+          "verification_status": "verified",
+          "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench"
+        }
+      ],
+      "verification_status": "verified"
+    },
+    "timeline": [
+      {
+        "date": "2026-09",
+        "type": "release",
+        "title": "Doximity Bedside Bench released across 500 physician-written clinical safety and reasoning cases",
+        "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench",
+        "verification_status": "verified"
+      }
+    ],
+    "citation": {
+      "key": "bedside_bench_2026",
+      "entry_type": "misc",
+      "title": "Bedside Bench: Evaluating Clinical Reasoning and Safety Across 500 Physician-Authored Cases",
+      "authors": [
+        "Doximity Clinical AI Team"
+      ],
+      "year": 2026,
+      "venue": null,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench",
+      "verification_status": "verified"
+    },
+    "graveyard_note": null,
+    "verification_status": "verified",
+    "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench",
+    "last_audited": "2026-12-08",
+    "auditors": [
+      "MedBench Audit Editorial Team"
+    ],
+    "computed": {
+      "raw_composite": 8.45,
+      "effective_score": 8.5,
+      "tier": "S",
+      "base_tier": "S",
+      "veto_flags": [],
+      "health_status": "ACTIVE",
+      "contaminated": false,
+      "latest_sota": 94.6,
+      "saturation_threshold": null,
+      "saturated_date": null,
+      "max_harness_discrepancy_pp": null,
+      "warning_chips": [],
+      "rank": 7,
+      "default_pool": "clean",
+      "n_scored": 3
+    },
+    "bibtex": "@misc{bedside_bench_2026,\n  title = {Bedside Bench: Evaluating Clinical Reasoning and Safety Across 500 Physician-Authored Cases},\n  author = {Doximity Clinical AI Team},\n  year = {2026},\n  url = {https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench},\n}"
+  },
+  {
+    "slug": "protege-dermatology",
+    "name": "Protege Dermatology",
+    "full_name": "Protege Multimodal Clinical Dermatology Diagnostic Benchmark",
+    "aliases": [
+      "Dermatology (Protege)"
+    ],
+    "steward": "Protege",
+    "release_year": 2026,
+    "version": "2026-11",
+    "license": "Proprietary Held-Out Evaluation (Protege)",
+    "homepage_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology",
+    "paper_url": "https://www.withprotege.ai/",
+    "repo_url": null,
+    "clinical_task_tier": "Detect/Interpret",
+    "modality": "Multimodal",
+    "specialties": [
+      "Dermatology",
+      "Visual Diagnosis"
+    ],
+    "access": "Private",
+    "status": "active",
+    "jurisdiction": "US",
+    "languages": [
+      "en"
+    ],
+    "n_items": 504,
+    "grading_method": "Three-judge majority-vote LLM panel (GPT-6 Astra, Claude Opus 5.5, Gemini 4 Carbon) on open-ended image-only free-response diagnosis across 504 cases over 3 full runs with 95% bootstrap CIs",
+    "harnesses": [],
+    "reproduce": [
+      {
+        "label": "Fireworks SII Protege Dermatology Leaderboard",
+        "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology"
+      },
+      {
+        "label": "Protege Official Platform",
+        "url": "https://www.withprotege.ai/"
+      }
+    ],
+    "parent_benchmark": null,
+    "exclude_from_true_index_pool": false,
+    "axes": {
+      "privacy": {
+        "score": 8.5,
+        "risk_level": "low",
+        "rationale": "Curated private clinical dermatology image cases held by Protege and evaluated under controlled SII submission packages preventing web scraping.",
+        "evidence_urls": [
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology",
+          "https://www.withprotege.ai/"
+        ]
+      },
+      "originality": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Evaluates 504 real clinical dermatology visual diagnosis cases in both image-only and image-plus-history free-response settings rather than recycled web atlases.",
+        "evidence_urls": [
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology",
+          "https://www.withprotege.ai/"
+        ]
+      },
+      "freshness": {
+        "score": 9.5,
+        "risk_level": "low",
+        "rationale": "Released November 27, 2026 with contemporary multimodal frontier evaluations showing wide headroom (headline free-response SOTA under 30%).",
+        "evidence_urls": [
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology",
+          "https://www.withprotege.ai/"
+        ]
+      },
+      "grading": {
+        "score": 8.5,
+        "risk_level": "low",
+        "rationale": "Uses a cross-family three-judge panel (GPT-6 Astra, Claude Opus 5.5, Gemini 4 Carbon) voting by majority across 3 full runs with 95% bootstrap intervals, mitigating single-vendor judge bias.",
+        "evidence_urls": [
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology",
+          "https://www.withprotege.ai/"
+        ]
+      },
+      "safety": {
+        "score": 7.0,
+        "risk_level": "moderate",
+        "rationale": "Directly measures open-ended diagnostic accuracy on dermatologic lesions where missed malignancies carry clinical risk, though without explicit severity-weighted harm penalties.",
+        "evidence_urls": [
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology",
+          "https://www.withprotege.ai/"
+        ]
+      },
+      "scope": {
+        "score": 6.5,
+        "risk_level": "moderate",
+        "rationale": "Strong 504-case multimodal visual diagnosis benchmark (with 345 clinical-history paired cases), but scoped exclusively to dermatology.",
+        "evidence_urls": [
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology",
+          "https://www.withprotege.ai/"
+        ]
+      }
+    },
+    "saturation": {
+      "metric": "Image-Only Free-Response Accuracy (%)",
+      "noise_ceiling_low": null,
+      "noise_ceiling_high": null,
+      "human_baseline": null,
+      "human_baseline_label": null,
+      "latest_sota": 28.64,
+      "saturated_override": false,
+      "trajectory": [
+        {
+          "date": "2026-11-27",
+          "sota": 28.64,
+          "model": "Gemini 4 Carbon",
+          "verification_status": "verified",
+          "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology"
+        }
+      ],
+      "verification_status": "verified"
+    },
+    "timeline": [
+      {
+        "date": "2026-11",
+        "type": "release",
+        "title": "Protege Multimodal Clinical Dermatology benchmark launched on Fireworks SII across 504 clinical image cases",
+        "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology",
+        "verification_status": "verified"
+      }
+    ],
+    "citation": {
+      "key": "protege_dermatology_2026",
+      "entry_type": "misc",
+      "title": "Protege Dermatology: Multimodal Free-Response Diagnostic Evaluation",
+      "authors": [
+        "Protege Clinical Data Team"
+      ],
+      "year": 2026,
+      "venue": null,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://www.withprotege.ai/",
+      "verification_status": "verified"
+    },
+    "graveyard_note": null,
+    "verification_status": "verified",
+    "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology",
+    "last_audited": "2026-12-08",
+    "auditors": [
+      "MedBench Audit Editorial Team"
+    ],
+    "computed": {
+      "raw_composite": 8.4,
+      "effective_score": 8.4,
+      "tier": "A",
+      "base_tier": "A",
+      "veto_flags": [],
+      "health_status": "ACTIVE",
+      "contaminated": false,
+      "latest_sota": 28.64,
+      "saturation_threshold": null,
+      "saturated_date": null,
+      "max_harness_discrepancy_pp": null,
+      "warning_chips": [],
+      "rank": 8,
+      "default_pool": "clean",
+      "n_scored": 2
+    },
+    "bibtex": "@misc{protege_dermatology_2026,\n  title = {Protege Dermatology: Multimodal Free-Response Diagnostic Evaluation},\n  author = {Protege Clinical Data Team},\n  year = {2026},\n  url = {https://www.withprotege.ai/},\n}"
   },
   {
     "slug": "mlcr-aa",
@@ -801,9 +1472,9 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 5,
+      "rank": 9,
       "default_pool": "clean",
-      "n_scored": 7
+      "n_scored": 8
     },
     "bibtex": "@misc{mlcr_aa_2026,\n  title = {Medical Long Context Reasoning (MLCR-AA) — v1.1 Judge Calibration},\n  author = {Wisedocs Research and Artificial Analysis},\n  year = {2026},\n  url = {https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning},\n}"
   },
@@ -967,9 +1638,9 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 6,
+      "rank": 10,
       "default_pool": "clean",
-      "n_scored": 1
+      "n_scored": 4
     },
     "bibtex": "@misc{healthadminbench_2026,\n  title = {HealthAdminBench: Evaluating Computer-Use Agents on Healthcare Administration Tasks},\n  author = {Suhana Bedi and Ryan Welch and Ethan Steinberg and Michael Wornow and et al.},\n  year = {2026},\n  eprint = {2604.09937},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2604.09937},\n}"
   },
@@ -1155,7 +1826,7 @@
       "warning_chips": [
         "High Variance"
       ],
-      "rank": 7,
+      "rank": 11,
       "default_pool": "clean",
       "n_scored": 4
     },
@@ -1317,9 +1988,9 @@
       "warning_chips": [
         "High Variance"
       ],
-      "rank": 8,
+      "rank": 12,
       "default_pool": "clean",
-      "n_scored": 6
+      "n_scored": 9
     },
     "bibtex": "@misc{healthbench_professional_2026,\n  title = {HealthBench Professional: Evaluating Large Language Models on Real Clinician Chats},\n  author = {Rebecca Soskin Hicks and Mikhail Trofimov and Dominick Lim and Rahul K. Arora and et al.},\n  year = {2026},\n  eprint = {2604.27470},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2604.27470},\n}"
   },
@@ -1495,7 +2166,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": 0.2,
       "warning_chips": [],
-      "rank": 9,
+      "rank": 13,
       "default_pool": "clean",
       "n_scored": 11
     },
@@ -1673,7 +2344,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 10,
+      "rank": 14,
       "default_pool": "none",
       "n_scored": 3
     },
@@ -1852,7 +2523,7 @@
       "warning_chips": [
         "Vetoed"
       ],
-      "rank": 11,
+      "rank": 15,
       "default_pool": "exposed",
       "n_scored": 0
     },
@@ -2021,7 +2692,7 @@
       "warning_chips": [
         "Vetoed"
       ],
-      "rank": 12,
+      "rank": 16,
       "default_pool": "exposed",
       "n_scored": 5
     },
@@ -2200,7 +2871,7 @@
       "warning_chips": [
         "Vetoed"
       ],
-      "rank": 13,
+      "rank": 17,
       "default_pool": "exposed",
       "n_scored": 0
     },
@@ -2412,7 +3083,7 @@
         "Vetoed",
         "Saturated"
       ],
-      "rank": 14,
+      "rank": 18,
       "default_pool": "exposed",
       "n_scored": 6
     },
@@ -2620,7 +3291,7 @@
         "Vetoed",
         "Saturated"
       ],
-      "rank": 15,
+      "rank": 19,
       "default_pool": "exposed",
       "n_scored": 6
     },
@@ -2830,7 +3501,7 @@
         "Vetoed",
         "Saturated"
       ],
-      "rank": 16,
+      "rank": 20,
       "default_pool": "exposed",
       "n_scored": 6
     },
@@ -3034,7 +3705,7 @@
         "Vetoed",
         "Saturated"
       ],
-      "rank": 17,
+      "rank": 21,
       "default_pool": "exposed",
       "n_scored": 5
     },

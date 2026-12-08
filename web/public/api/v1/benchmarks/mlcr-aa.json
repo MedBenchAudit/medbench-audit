@@ -147,9 +147,9 @@
     "saturated_date": null,
     "max_harness_discrepancy_pp": null,
     "warning_chips": [],
-    "rank": 5,
+    "rank": 9,
     "default_pool": "clean",
-    "n_scored": 7
+    "n_scored": 8
   },
   "bibtex": "@misc{mlcr_aa_2026,\n  title = {Medical Long Context Reasoning (MLCR-AA) — v1.1 Judge Calibration},\n  author = {Wisedocs Research and Artificial Analysis},\n  year = {2026},\n  url = {https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning},\n}"
 }

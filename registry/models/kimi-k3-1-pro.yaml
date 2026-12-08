@@ -1,0 +1,18 @@
+# MedBench Audit — Verified 2026 frontier open-weight model (Kimi K3.1 Pro)
+id: kimi-k3-1-pro
+name: Kimi K3.1 Pro
+developer: Moonshot AI
+open_weight: true
+license: Kimi K3.1-Pro License (open-weight; see Hugging Face model card)
+params_b: 2800.0
+min_vram_gb: null
+vram_basis: null
+input_modalities:
+- text
+- image
+release_date: '2026-11-02'
+homepage_url: https://huggingface.co/moonshotai/Kimi-K3.1-Pro
+cohort: 2026-frontier
+verification_status: verified
+source_url: https://huggingface.co/moonshotai/Kimi-K3.1-Pro
+notes: Moonshot AI Kimi K3.1 Pro open-weight multimodal MoE (2.8T total / 104B active parameters; ~1.56 TB checkpoint, exceeds <=80GB single-node tier) verified via Hugging Face repository metadata (created 2026-11-02).

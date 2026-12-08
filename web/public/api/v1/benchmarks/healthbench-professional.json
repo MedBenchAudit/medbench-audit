@@ -154,9 +154,9 @@
     "warning_chips": [
       "High Variance"
     ],
-    "rank": 8,
+    "rank": 12,
     "default_pool": "clean",
-    "n_scored": 6
+    "n_scored": 9
   },
   "bibtex": "@misc{healthbench_professional_2026,\n  title = {HealthBench Professional: Evaluating Large Language Models on Real Clinician Chats},\n  author = {Rebecca Soskin Hicks and Mikhail Trofimov and Dominick Lim and Rahul K. Arora and et al.},\n  year = {2026},\n  eprint = {2604.27470},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2604.27470},\n}"
 }

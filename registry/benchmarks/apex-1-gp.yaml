@@ -1,0 +1,116 @@
+# MedBench Audit record — verified primary-source 2026 Mercor APEX-1 General Practitioner benchmark
+slug: apex-1-gp
+name: APEX-1 GP
+full_name: Mercor APEX-1 General Practitioner Clinical Reasoning Benchmark
+aliases:
+- 'APEX-1: General Practitioner'
+steward: Mercor
+release_year: 2026
+version: APEX-1
+license: Proprietary Held-Out Evaluation (Mercor)
+homepage_url: https://www.mercor.com/apex/apex-v1-leaderboard/general-practitioner-md/
+paper_url: https://www.mercor.com/apex/methodology/
+repo_url: null
+clinical_task_tier: Detect/Interpret
+modality: Text
+specialties:
+- Primary Care
+- General Practice
+- Internal Medicine
+access: Private
+status: active
+jurisdiction: US / Global
+languages:
+- en
+n_items: 100
+grading_method: Automated LLM-as-a-judge grading over physician-authored and defended primary-care rubrics averaged across 4 runs per task (400 attempts) with 95% confidence intervals
+harnesses: []
+reproduce:
+- label: Mercor APEX-1 GP Official Leaderboard
+  url: https://www.mercor.com/apex/apex-v1-leaderboard/general-practitioner-md/
+- label: Fireworks SII APEX-1 GP Evaluation
+  url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner
+parent_benchmark: null
+exclude_from_true_index_pool: false
+axes:
+  privacy:
+    score: 8.5
+    risk_level: low
+    rationale: Mercor holds the 100 General Practitioner clinical tasks, source documents, and physician rubrics privately to prevent training-set contamination.
+    evidence_urls:
+    - https://www.mercor.com/apex/methodology/
+    - https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner
+  originality:
+    score: 9.0
+    risk_level: low
+    rationale: Practicing general practitioners from leading academic medical centers authored 100 open-ended consultation tasks grounded in patient histories, labs, and clinical notes.
+    evidence_urls:
+    - https://www.mercor.com/apex/methodology/
+    - https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner
+  freshness:
+    score: 9.5
+    risk_level: low
+    rationale: Released in October 2026 under the APEX-1 framework reflecting current primary-care diagnostic workup and management guidelines.
+    evidence_urls:
+    - https://www.mercor.com/apex/methodology/
+    - https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner
+  grading:
+    score: 8.0
+    risk_level: moderate
+    rationale: Physician-defended criterion rubrics evaluated over 4 independent runs with reported 95% confidence intervals, tempered by automated LLM judge scoring.
+    evidence_urls:
+    - https://www.mercor.com/apex/methodology/
+    - https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner
+  safety:
+    score: 8.0
+    risk_level: low
+    rationale: Rubrics explicitly verify safe diagnostic workups, contraindication awareness, treatment defensibility, and appropriate clinical escalation pathways.
+    evidence_urls:
+    - https://www.mercor.com/apex/methodology/
+    - https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner
+  scope:
+    score: 7.5
+    risk_level: low
+    rationale: Covers 100 diverse primary-care consultation scenarios across general practice, though limited to single-turn text/document inputs without longitudinal EHR tool calls.
+    evidence_urls:
+    - https://www.mercor.com/apex/methodology/
+    - https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner
+saturation:
+  metric: Mean Rubric Score (%)
+  noise_ceiling_low: null
+  noise_ceiling_high: null
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 73.04
+  saturated_override: false
+  trajectory:
+  - date: '2026-10-01'
+    sota: 73.04
+    model: Claude Opus 5.5
+    verification_status: verified
+    source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner
+  verification_status: verified
+timeline:
+- date: '2026-10'
+  type: release
+  title: Mercor APEX-1 General Practitioner clinical reasoning benchmark released with 100 physician-authored tasks
+  url: https://www.mercor.com/apex/apex-v1-leaderboard/general-practitioner-md/
+  verification_status: verified
+citation:
+  key: apex_1_gp_2026
+  entry_type: misc
+  title: 'APEX-1: General Practitioner (MD) Clinical Benchmark'
+  authors:
+  - Mercor Research Team
+  year: 2026
+  venue: null
+  arxiv_id: null
+  doi: null
+  url: https://www.mercor.com/apex/methodology/
+  verification_status: verified
+graveyard_note: null
+verification_status: verified
+source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner
+last_audited: '2026-12-08'
+auditors:
+- MedBench Audit Editorial Team

@@ -1,6 +1,6 @@
 # MedBench Audit
 
-**[Live Observatory](https://medbenchaudit.org/observatory/)** · **[Landing & Rubric](https://medbenchaudit.org/)** · **[Static JSON API](https://medbenchaudit.org/api/)** · **[v1.0.0 Release](https://github.com/MedBenchAudit/medbench-audit/releases/tag/v1.0.0)**
+**[Live Observatory](https://medbenchaudit.org/observatory/)** · **[Landing & Rubric](https://medbenchaudit.org/)** · **[Static JSON API](https://medbenchaudit.org/api/)** · **[v1.1.0 Release](https://github.com/MedBenchAudit/medbench-audit/releases/tag/v1.1.0)**
 
 **MedBench Audit** is a standalone, zero-backend, open-science web observatory that audits the methodological integrity, leak resistance, clinical realism, and grading validity of medical & clinical AI benchmarks.
 
@@ -8,7 +8,7 @@
 
 ## Architecture
 
-- **Registry (`registry/`):** Human-audited YAML files for 17 active Golden Core medical AI benchmarks (+28 queued backlog suites), 22 representative models (2025 & 2026 cohorts, closed and open-weight), 64 verified score records, and 6 empirical harness discrepancy records.
+- **Registry (`registry/`):** Human-audited YAML files for 21 active Golden Core medical AI benchmarks (+24 queued backlog suites), 23 representative models (2025 & 2026 cohorts, closed and open-weight, including 4 ranked open-weight models in the Clean Pool), 84 verified score records, and 6 empirical harness discrepancy records.
 - **Engine (`engine/`):** Python 3.11+ Pydantic v2 validator, deterministic 6-axis weighted scorer with veto caps, Clinical True Index v1 & Exam-Maxxing Boost calculator, SVG integrity badge generator, static API/CSV/BibTeX exporter, and open-source/literature monitoring pipelines.
 - **Frontend (`web/`):** Astro 5 (`output: "static"`) + React 19 interactive islands + Tailwind CSS v4 + Apache ECharts + Fuse.js. Deploys cleanly to Cloudflare Pages (`web/dist`) with zero runtime backend.
 

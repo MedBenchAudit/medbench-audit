@@ -2,13 +2,13 @@
   "meta": {
     "name": "MedBench Audit",
     "schema_version": "1.0",
-    "data_as_of": "2026-12-07",
+    "data_as_of": "2026-12-08",
     "data_status": "verified",
     "counts": {
-      "benchmarks": 17,
-      "backlog_benchmarks": 28,
-      "models": 22,
-      "score_records": 64,
+      "benchmarks": 21,
+      "backlog_benchmarks": 24,
+      "models": 23,
+      "score_records": 84,
       "discrepancies": 6
     },
     "verification": {

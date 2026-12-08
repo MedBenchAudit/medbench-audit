@@ -28,3 +28,17 @@ records:
   source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
   notes: MLCR-AA Pass Rate (20.6%; Accuracy 39.4%, Completeness 38.3%) for Inkling 2 Small from Artificial
     Analysis live evaluation payload.
+- benchmark_slug: protege-dermatology
+  score: 14.22
+  ci_low: 11.71
+  ci_high: 16.73
+  metric: Image-Only Free-Response Accuracy (%)
+  run_type: independent
+  harness: official_leaderboard
+  date: '2026-11-27'
+  n_runs: 3
+  stderr: 0.63
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology
+  notes: Protege Dermatology headline image-only free-response accuracy (14.22%, 95% CI 11.71–16.73%; 39.61%
+    with clinical context) for self-hosted NVFP4 Inkling 2 Small over 504 cases × 3 runs.

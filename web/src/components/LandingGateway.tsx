@@ -411,7 +411,7 @@ export default function LandingGateway({
                 <span className="anim-pulse-ring absolute inline-flex h-full w-full rounded-full bg-[#0A8A7E] dark:bg-[#2EE6C5]" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-[#0A8A7E] dark:bg-[#2EE6C5]" />
               </span>
-              VERIFIED v1.0.0 · {stats.n_benchmarks} Audited Clinical Suites · {scoreRecordsCount} Verified Measurements
+              VERIFIED v1.1.0 · {stats.n_benchmarks} Audited Clinical Suites · {scoreRecordsCount} Verified Measurements
             </div>
 
             <h1 className="hero-stagger-2 font-display text-4xl leading-[1.06] font-extrabold tracking-tight text-[#08131A] sm:text-5xl lg:text-[3.4rem] dark:text-white">
@@ -591,7 +591,7 @@ export default function LandingGateway({
             <div className="mt-1 font-display text-3xl font-extrabold text-[#08131A] dark:text-white">
               <CountUpNumber target={stats.n_benchmarks} reducedMotion={reducedMotion} />
             </div>
-            <div className="text-[11px] text-[#076E64] dark:text-[#2EE6C5]">+28 queued backlog</div>
+            <div className="text-[11px] text-[#076E64] dark:text-[#2EE6C5]">+24 queued backlog</div>
           </div>
 
           <div className="rounded-2xl border border-[#DCE5E6]/80 bg-[#F5F8F8]/70 p-4 dark:border-white/10 dark:bg-[#0C1620]/70">
@@ -942,7 +942,7 @@ export default function LandingGateway({
                 Open Science · Zero Backend · CC-BY-4.0 Data
               </p>
               <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#08131A] sm:text-3xl dark:text-white">
-                Explore all 17 Benchmark Audits &amp; Live Clinical True Index v1
+                Explore all {stats.n_benchmarks} Benchmark Audits &amp; Live Clinical True Index v1
               </h2>
               <p className="text-sm leading-relaxed text-[#3D515C] dark:text-slate-300">
                 Filter across 80 difficulty-adjusted scenarios, detect bipartite evaluation gaps, compare 3 benchmarks side-by-side, or consume static JSON/CSV endpoints directly in CI.

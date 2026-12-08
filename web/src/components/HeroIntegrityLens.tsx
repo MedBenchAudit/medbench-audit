@@ -599,7 +599,7 @@ export default function HeroIntegrityLens({
             <div className="relative flex min-w-0 flex-col justify-between overflow-hidden rounded-xl border border-[#DCE5E6] bg-[#F4F8F9] lg:col-span-7 dark:border-white/10 dark:bg-[#050B10]/90">
               <canvas
                 ref={canvasRef}
-                aria-label="Interactive optical integrity constellation of all 17 active medical AI benchmarks"
+                aria-label={`Interactive optical integrity constellation of all ${benchmarks.length} active medical AI benchmarks`}
                 onPointerMove={(e) => {
                   const hit = hitNodeAt(e.clientX, e.clientY);
                   setHoveredSlug(hit ? hit.slug : null);

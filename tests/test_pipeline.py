@@ -94,10 +94,10 @@ def test_real_registry_tiers_and_end_to_end_build(tmp_path: Path) -> None:
     from engine import cli
 
     reg = load_registry(REGISTRY_DIR)
-    assert len(reg.benchmarks) == 17
-    assert len(reg.backlog_benchmarks) == 28
-    assert len(reg.models) == 22
-    assert len(reg.scores) == 64
+    assert len(reg.benchmarks) == 21
+    assert len(reg.backlog_benchmarks) == 24
+    assert len(reg.models) == 23
+    assert len(reg.scores) == 84
     assert len(reg.discrepancies) == 6
     assert cli.main(["--registry", str(REGISTRY_DIR), "validate", "--strict"]) == 0
 
@@ -113,15 +113,15 @@ def test_real_registry_tiers_and_end_to_end_build(tmp_path: Path) -> None:
     for b in compiled["benchmarks"]:
         for ax in b["axes"].values():
             all_rationales.append(ax["rationale"])
-    assert len(all_rationales) == 102
-    assert len(set(all_rationales)) == 102
+    assert len(all_rationales) == 126
+    assert len(set(all_rationales)) == 126
 
     # healthbench-hard must never double-count in Clean Pool even when exclude_contaminated=False
     ec_off = scenarios_bundle["scenarios"]["es1-ec0-io0-iu1-ow-off"]
     assert "healthbench" in ec_off["clean_pool"]
     assert "healthbench-hard" not in ec_off["clean_pool"]
 
-    # All 17 active benchmarks have verified SOTA & monotonic trajectories
+    # All 21 active benchmarks have verified SOTA & monotonic trajectories
     for b in compiled["benchmarks"]:
         assert b["saturation"]["latest_sota"] is not None, f"{b['slug']}: missing latest_sota"
         assert len(b["saturation"]["trajectory"]) >= 1, f"{b['slug']}: empty trajectory"
@@ -152,8 +152,8 @@ def test_real_registry_tiers_and_end_to_end_build(tmp_path: Path) -> None:
     assert default_sc["median_boost_pp"] is not None
     assert default_sc["graph_connected"] is True
     partial_ids = {p["model_id"] for p in default_sc["partial_coverage_models"]}
-    assert {"deepseek-r1", "inkling-2-small"} <= partial_ids
-    assert by_slug["mlcr-aa"]["computed"]["n_scored"] >= 7
+    assert "deepseek-r1" in partial_ids
+    assert by_slug["mlcr-aa"]["computed"]["n_scored"] >= 8
 
     default_by_mid = {m["model_id"]: m for m in default_sc["models"]}
     for mid in (
@@ -164,6 +164,10 @@ def test_real_registry_tiers_and_end_to_end_build(tmp_path: Path) -> None:
         "claude-opus-5-5",
         "gpt-6-2-astra",
         "gemini-4-neon",
+        "deepseek-v4-1-flash",
+        "muse-spark-open",
+        "inkling-2-small",
+        "kimi-k3-1-pro",
     ):
         assert default_by_mid[mid]["eligible"] is True
     assert default_by_mid["gemini-2-5-pro"]["exam_maxxing_boost_pp"] is not None
@@ -176,14 +180,14 @@ def test_real_registry_tiers_and_end_to_end_build(tmp_path: Path) -> None:
     counts = write_outputs(compiled, scenarios_bundle, out1)
     write_outputs(compiled, scenarios_bundle, out2)
 
-    assert counts == {"benchmarks": 17, "badges": 17, "scenarios": 80, "sitemap_urls": 23}
+    assert counts == {"benchmarks": 21, "badges": 21, "scenarios": 80, "sitemap_urls": 27}
     compiled_path = out1 / "src" / "data" / "compiled.json"
     compiled_bytes = compiled_path.read_bytes()
     assert len(gzip.compress(compiled_bytes)) < 150 * 1024
     compiled_json = json.loads(compiled_bytes.decode("utf-8"))
     assert compiled_json["meta"]["site_url"] == "https://medbenchaudit.org"
-    assert len(compiled_json["benchmarks"]) == 17
-    assert len(compiled_json["backlog_benchmarks"]) == 28
+    assert len(compiled_json["benchmarks"]) == 21
+    assert len(compiled_json["backlog_benchmarks"]) == 24
     assert compiled_json["meta"]["data_status"] == "verified"
     assert compiled_json["meta"]["verification"]["benchmarks_unverified"] == 0
     assert compiled_json["meta"]["verification"]["models_unverified"] == 0
@@ -199,7 +203,10 @@ def test_real_registry_tiers_and_end_to_end_build(tmp_path: Path) -> None:
     )
     for key, payload in scenarios_json["scenarios"].items():
         if key.endswith(("ow-8", "ow-24", "ow-80")):
-            assert all(m["model_id"] != "inkling-2-small" for m in payload["models"])
+            assert all(
+                m["model_id"] not in ("inkling-2-small", "kimi-k3-1-pro")
+                for m in payload["models"]
+            )
 
     headers_text = (out1 / "public" / "_headers").read_text(encoding="utf-8")
     assert "X-Content-Type-Options: nosniff" in headers_text
@@ -217,14 +224,14 @@ def test_real_registry_tiers_and_end_to_end_build(tmp_path: Path) -> None:
         elem.text
         for elem in sitemap_root.findall(f"{url_ns}url/{url_ns}loc")
     ]
-    assert len(locs) == 23
+    assert len(locs) == 27
     assert "https://medbenchaudit.org/" in locs
     assert "https://medbenchaudit.org/observatory/" in locs
     assert "https://medbenchaudit.org/benchmarks/medhelm/" in locs
     assert all(loc and loc.startswith("https://medbenchaudit.org/") for loc in locs)
 
     badges1 = sorted((out1 / "public" / "badges").glob("*.svg"))
-    assert len(badges1) == 17
+    assert len(badges1) == 21
     for bpath in badges1:
         svg_bytes = bpath.read_bytes()
         ET.fromstring(svg_bytes)
@@ -375,7 +382,7 @@ def test_verify_citations_and_signoff_mock_transport_read_only(tmp_path: Path) -
     assert out_cit.exists() and out_sig.exists()
     assert summary["benchmarks"] == 45
     assert summary["homonyms"] >= 1
-    assert sig["benchmarks"] == 17
+    assert sig["benchmarks"] == 21
     assert sig["mismatches"] > 0
 
     sig_text = out_sig.read_text(encoding="utf-8")
@@ -383,7 +390,7 @@ def test_verify_citations_and_signoff_mock_transport_read_only(tmp_path: Path) -
     assert "`PUBLIC_LEAK_CAP`" in sig_text
     assert "Noise Ceiling:" in sig_text
     assert "| Axis | Weight | Score | Risk | Evidence URLs | Rationale |" in sig_text
-    assert "## Flagship Model Metadata Sign-Off (22 Active Models)" in sig_text
+    assert "## Flagship Model Metadata Sign-Off (23 Active Models)" in sig_text
     assert sig["strict_breakdown"]["benchmarks"] == 0
     assert sig["strict_breakdown"]["models"] == 0
 

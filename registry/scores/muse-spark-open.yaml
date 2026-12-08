@@ -1,3 +1,45 @@
-# MedBench Audit — Clean verified score template for muse-spark-open
+# MedBench Audit — Verified evaluation score records for muse-spark-open
 model_id: muse-spark-open
-records: []
+records:
+- benchmark_slug: healthbench-professional
+  score: 57.35
+  ci_low: null
+  ci_high: null
+  metric: Length-Adjusted Score (%)
+  run_type: independent
+  harness: official_leaderboard
+  date: '2026-11-01'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthbench-professional
+  notes: Fireworks SII HealthBench Professional score (57.35%) for Muse Spark Open on 1 complete 4,200-response
+    serverless run.
+- benchmark_slug: healthadminbench
+  score: 16.79
+  ci_low: 12.35
+  ci_high: 21.48
+  metric: Task Success Rate (%)
+  run_type: independent
+  harness: official_leaderboard
+  date: '2026-11-07'
+  n_runs: 3
+  stderr: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthadminbench
+  notes: Kinetic Systems / Fireworks SII HealthAdminBench strict task success rate (16.79%, 95% CI 12.35–21.48%)
+    for Muse Spark Open across 135 tasks × 3 runs.
+- benchmark_slug: bedside-bench
+  score: 94.3
+  ci_low: null
+  ci_high: null
+  metric: Macro Mean Score (%)
+  run_type: independent
+  harness: official_leaderboard
+  date: '2026-10-22'
+  n_runs: 3
+  stderr: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench
+  notes: Doximity Bedside Bench macro mean score (94.3%; runs 94.5, 94.1, 94.3) for Muse Spark Open across
+    500 cases × 3 runs on Fireworks SII.

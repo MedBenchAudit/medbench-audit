@@ -56,3 +56,16 @@ records:
   source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
   notes: MLCR-AA Pass Rate (31.7%; Accuracy 46.1%, Completeness 51.7%) for Gemini 4 Neon (Xhigh) from
     Artificial Analysis live evaluation payload.
+- benchmark_slug: realm-pathology
+  score: 79.1
+  ci_low: null
+  ci_high: null
+  metric: Mean Reward (%)
+  run_type: independent
+  harness: official_leaderboard
+  date: '2026-11-25'
+  n_runs: 3
+  stderr: null
+  verification_status: verified
+  source_url: https://www.micro1.ai/benchmark/realm-pathology
+  notes: micro1 RealmPathology mean reward score (79.1%; Best@3 85.4%) across 50 pathology tasks × 3 rollouts.

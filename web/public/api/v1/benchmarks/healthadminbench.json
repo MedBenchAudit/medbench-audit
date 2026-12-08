@@ -158,9 +158,9 @@
     "saturated_date": null,
     "max_harness_discrepancy_pp": null,
     "warning_chips": [],
-    "rank": 6,
+    "rank": 10,
     "default_pool": "clean",
-    "n_scored": 1
+    "n_scored": 4
   },
   "bibtex": "@misc{healthadminbench_2026,\n  title = {HealthAdminBench: Evaluating Computer-Use Agents on Healthcare Administration Tasks},\n  author = {Suhana Bedi and Ryan Welch and Ethan Steinberg and Michael Wornow and et al.},\n  year = {2026},\n  eprint = {2604.09937},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2604.09937},\n}"
 }

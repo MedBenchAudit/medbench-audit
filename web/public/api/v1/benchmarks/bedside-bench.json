@@ -1,0 +1,160 @@
+{
+  "slug": "bedside-bench",
+  "name": "Bedside Bench",
+  "full_name": "Doximity Bedside Bench Physician-Authored Clinical Safety & Reasoning Benchmark",
+  "aliases": [
+    "Doximity Bedside Bench"
+  ],
+  "steward": "Doximity",
+  "release_year": 2026,
+  "version": null,
+  "license": "Proprietary Held-Out Evaluation (Doximity)",
+  "homepage_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench",
+  "paper_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench",
+  "repo_url": null,
+  "clinical_task_tier": "Document/Communicate",
+  "modality": "Text",
+  "specialties": [
+    "Internal Medicine",
+    "Clinical Decision Support",
+    "Medication Safety"
+  ],
+  "access": "Private",
+  "status": "active",
+  "jurisdiction": "US",
+  "languages": [
+    "en"
+  ],
+  "n_items": 500,
+  "grading_method": "Automated LLM judge (GPT-5.6 Sol) evaluating macro mean score across 500 physician-authored cases in 10 clinical reasoning and safety suites over 3 runs (1,500 trials)",
+  "harnesses": [],
+  "reproduce": [
+    {
+      "label": "Fireworks SII Bedside Bench Leaderboard",
+      "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench"
+    },
+    {
+      "label": "Doximity Official Platform",
+      "url": "https://www.doximity.com/"
+    }
+  ],
+  "parent_benchmark": null,
+  "exclude_from_true_index_pool": false,
+  "axes": {
+    "privacy": {
+      "score": 8.5,
+      "risk_level": "low",
+      "rationale": "Doximity maintains all 500 physician-authored bedside clinical cases privately with independent multi-run execution via Fireworks SII Inspect routes.",
+      "evidence_urls": [
+        "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench"
+      ]
+    },
+    "originality": {
+      "score": 8.5,
+      "risk_level": "low",
+      "rationale": "Encompasses 500 newly written bedside clinical scenarios spanning 10 specialized suites including false-premise traps, landmark trial adherence, and open-ended consults.",
+      "evidence_urls": [
+        "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench"
+      ]
+    },
+    "freshness": {
+      "score": 9.5,
+      "risk_level": "low",
+      "rationale": "Launched in late 2026 testing adherence to contemporary clinical practice guidelines, current drug safety warnings, and modern landmark clinical trials.",
+      "evidence_urls": [
+        "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench"
+      ]
+    },
+    "grading": {
+      "score": 7.5,
+      "risk_level": "moderate",
+      "rationale": "Multi-run macro mean evaluation across 1,500 trials with bootstrap CIs, tempered by using GPT-5.6 Sol as the automated judge while also scoring it on the board.",
+      "evidence_urls": [
+        "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench"
+      ]
+    },
+    "safety": {
+      "score": 9.0,
+      "risk_level": "low",
+      "rationale": "Explicitly dedicates evaluation suites to medication safety, refusal of fabricated studies or nonexistent drugs (false premises), and avoidance of health-equity omissions.",
+      "evidence_urls": [
+        "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench"
+      ]
+    },
+    "scope": {
+      "score": 8.0,
+      "risk_level": "low",
+      "rationale": "Broad 500-case bedside evaluation spanning 10 clinical reasoning, pharmacology, guideline adherence, and equity domains across internal medicine.",
+      "evidence_urls": [
+        "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench"
+      ]
+    }
+  },
+  "saturation": {
+    "metric": "Macro Mean Score (%)",
+    "noise_ceiling_low": null,
+    "noise_ceiling_high": null,
+    "human_baseline": null,
+    "human_baseline_label": null,
+    "latest_sota": 94.6,
+    "saturated_override": false,
+    "trajectory": [
+      {
+        "date": "2026-10-22",
+        "sota": 94.6,
+        "model": "Claude Opus 5",
+        "verification_status": "verified",
+        "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench"
+      }
+    ],
+    "verification_status": "verified"
+  },
+  "timeline": [
+    {
+      "date": "2026-09",
+      "type": "release",
+      "title": "Doximity Bedside Bench released across 500 physician-written clinical safety and reasoning cases",
+      "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench",
+      "verification_status": "verified"
+    }
+  ],
+  "citation": {
+    "key": "bedside_bench_2026",
+    "entry_type": "misc",
+    "title": "Bedside Bench: Evaluating Clinical Reasoning and Safety Across 500 Physician-Authored Cases",
+    "authors": [
+      "Doximity Clinical AI Team"
+    ],
+    "year": 2026,
+    "venue": null,
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench",
+    "verification_status": "verified"
+  },
+  "graveyard_note": null,
+  "verification_status": "verified",
+  "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench",
+  "last_audited": "2026-12-08",
+  "auditors": [
+    "MedBench Audit Editorial Team"
+  ],
+  "computed": {
+    "raw_composite": 8.45,
+    "effective_score": 8.5,
+    "tier": "S",
+    "base_tier": "S",
+    "veto_flags": [],
+    "health_status": "ACTIVE",
+    "contaminated": false,
+    "latest_sota": 94.6,
+    "saturation_threshold": null,
+    "saturated_date": null,
+    "max_harness_discrepancy_pp": null,
+    "warning_chips": [],
+    "rank": 7,
+    "default_pool": "clean",
+    "n_scored": 3
+  },
+  "bibtex": "@misc{bedside_bench_2026,\n  title = {Bedside Bench: Evaluating Clinical Reasoning and Safety Across 500 Physician-Authored Cases},\n  author = {Doximity Clinical AI Team},\n  year = {2026},\n  url = {https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench},\n}"
+}

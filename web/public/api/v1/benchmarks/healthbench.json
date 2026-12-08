@@ -170,7 +170,7 @@
     "saturated_date": null,
     "max_harness_discrepancy_pp": 0.2,
     "warning_chips": [],
-    "rank": 9,
+    "rank": 13,
     "default_pool": "clean",
     "n_scored": 11
   },

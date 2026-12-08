@@ -1,0 +1,180 @@
+{
+  "slug": "realm-pathology",
+  "name": "REALM-Pathology",
+  "full_name": "micro1 RealmPathology Anatomic Pathology Clinical Reasoning Benchmark",
+  "aliases": [
+    "RealmPathology"
+  ],
+  "steward": "micro1",
+  "release_year": 2026,
+  "version": "2026-11",
+  "license": "Proprietary Held-Out Evaluation (micro1)",
+  "homepage_url": "https://www.micro1.ai/benchmark/realm-pathology",
+  "paper_url": "https://www.micro1.ai/benchmark/realm-pathology",
+  "repo_url": null,
+  "clinical_task_tier": "Detect/Interpret",
+  "modality": "Agentic",
+  "specialties": [
+    "Pathology",
+    "Surgical Pathology",
+    "Hematopathology"
+  ],
+  "access": "Private",
+  "status": "active",
+  "jurisdiction": "US / Global",
+  "languages": [
+    "en"
+  ],
+  "n_items": 50,
+  "grading_method": "Automated GPT-5.4 mini judge over 1,071 expert-authored criteria (772 positive and 299 penalty criteria for overreach, misclassification, fabrication, and omission) averaged across 3 sandboxed rollouts per task",
+  "harnesses": [],
+  "reproduce": [
+    {
+      "label": "micro1 RealmPathology Official Report",
+      "url": "https://www.micro1.ai/benchmark/realm-pathology"
+    },
+    {
+      "label": "Fireworks SII RealmPathology Listing",
+      "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/realmpathology"
+    }
+  ],
+  "parent_benchmark": null,
+  "exclude_from_true_index_pool": false,
+  "axes": {
+    "privacy": {
+      "score": 8.5,
+      "risk_level": "low",
+      "rationale": "Private held-out dataset of 50 anonymized anatomic pathology report interpretation and multi-report integration tasks with hidden expert reference answers.",
+      "evidence_urls": [
+        "https://www.micro1.ai/benchmark/realm-pathology",
+        "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/realmpathology"
+      ]
+    },
+    "originality": {
+      "score": 9.0,
+      "risk_level": "low",
+      "rationale": "Expert pathologists reauthored and signed off 50 realistic tumor-board pathology synthesis tasks (single-report and multi-report bone-marrow/tissue workups) in September 2026.",
+      "evidence_urls": [
+        "https://www.micro1.ai/benchmark/realm-pathology",
+        "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/realmpathology"
+      ]
+    },
+    "freshness": {
+      "score": 9.5,
+      "risk_level": "low",
+      "rationale": "Signed off September 17–20, 2026 and actively maintained with November 25, 2026 frontier evaluations under pinned OpenCode container harnesses.",
+      "evidence_urls": [
+        "https://www.micro1.ai/benchmark/realm-pathology",
+        "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/realmpathology"
+      ]
+    },
+    "grading": {
+      "score": 8.0,
+      "risk_level": "moderate",
+      "rationale": "Evaluates 3 rollouts per task against 1,071 weighted positive and penalty rubric criteria, though reliance on a single GPT-5.4 mini judge introduces minor single-judge dependency.",
+      "evidence_urls": [
+        "https://www.micro1.ai/benchmark/realm-pathology",
+        "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/realmpathology"
+      ]
+    },
+    "safety": {
+      "score": 9.0,
+      "risk_level": "low",
+      "rationale": "Dedicates 299 negative-weight penalty criteria specifically to diagnostic overreach (123), misclassification (105), fabrication (53), and clinical omission (10).",
+      "evidence_urls": [
+        "https://www.micro1.ai/benchmark/realm-pathology",
+        "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/realmpathology"
+      ]
+    },
+    "scope": {
+      "score": 6.5,
+      "risk_level": "moderate",
+      "rationale": "Deeply tests anatomic pathology tumor-board synthesis across 50 tasks, but remains focused on a single specialty domain with modest total task volume.",
+      "evidence_urls": [
+        "https://www.micro1.ai/benchmark/realm-pathology",
+        "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/realmpathology"
+      ]
+    }
+  },
+  "saturation": {
+    "metric": "Mean Reward (%)",
+    "noise_ceiling_low": null,
+    "noise_ceiling_high": null,
+    "human_baseline": null,
+    "human_baseline_label": null,
+    "latest_sota": 79.2,
+    "saturated_override": false,
+    "trajectory": [
+      {
+        "date": "2026-10-01",
+        "sota": 78.0,
+        "model": "Claude Fable 5.1",
+        "verification_status": "verified",
+        "source_url": "https://www.micro1.ai/benchmark/realm-pathology"
+      },
+      {
+        "date": "2026-11-25",
+        "sota": 79.2,
+        "model": "Gemini 4 Hydrogen",
+        "verification_status": "verified",
+        "source_url": "https://www.micro1.ai/benchmark/realm-pathology"
+      }
+    ],
+    "verification_status": "verified"
+  },
+  "timeline": [
+    {
+      "date": "2026-09",
+      "type": "release",
+      "title": "Expert-authored RealmPathology tasks reauthored and signed off across 50 pathology cases (Sept 17–20, 2026)",
+      "url": "https://www.micro1.ai/benchmark/realm-pathology",
+      "verification_status": "verified"
+    },
+    {
+      "date": "2026-11",
+      "type": "version",
+      "title": "RealmPathology November 25, 2026 leaderboard expansion adding 8 frontier models under pinned harness",
+      "url": "https://www.micro1.ai/benchmark/realm-pathology",
+      "verification_status": "verified"
+    }
+  ],
+  "citation": {
+    "key": "realm_pathology_2026",
+    "entry_type": "misc",
+    "title": "RealmPathology: Evaluating Frontier AI Models on Anatomic Pathology Report Synthesis",
+    "authors": [
+      "micro1 Research Team"
+    ],
+    "year": 2026,
+    "venue": null,
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://www.micro1.ai/benchmark/realm-pathology",
+    "verification_status": "verified"
+  },
+  "graveyard_note": null,
+  "verification_status": "verified",
+  "source_url": "https://www.micro1.ai/benchmark/realm-pathology",
+  "last_audited": "2026-12-08",
+  "auditors": [
+    "MedBench Audit Editorial Team"
+  ],
+  "computed": {
+    "raw_composite": 8.5,
+    "effective_score": 8.5,
+    "tier": "S",
+    "base_tier": "S",
+    "veto_flags": [],
+    "health_status": "ACTIVE",
+    "contaminated": false,
+    "latest_sota": 79.2,
+    "saturation_threshold": null,
+    "saturated_date": null,
+    "max_harness_discrepancy_pp": null,
+    "warning_chips": [],
+    "rank": 6,
+    "default_pool": "clean",
+    "n_scored": 6
+  },
+  "bibtex": "@misc{realm_pathology_2026,\n  title = {RealmPathology: Evaluating Frontier AI Models on Anatomic Pathology Report Synthesis},\n  author = {micro1 Research Team},\n  year = {2026},\n  url = {https://www.micro1.ai/benchmark/realm-pathology},\n}"
+}

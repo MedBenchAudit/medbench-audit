@@ -1,0 +1,115 @@
+# MedBench Audit record — verified primary-source 2026 Protege multimodal dermatology diagnostic benchmark
+slug: protege-dermatology
+name: Protege Dermatology
+full_name: Protege Multimodal Clinical Dermatology Diagnostic Benchmark
+aliases:
+- Dermatology (Protege)
+steward: Protege
+release_year: 2026
+version: '2026-11'
+license: Proprietary Held-Out Evaluation (Protege)
+homepage_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology
+paper_url: https://www.withprotege.ai/
+repo_url: null
+clinical_task_tier: Detect/Interpret
+modality: Multimodal
+specialties:
+- Dermatology
+- Visual Diagnosis
+access: Private
+status: active
+jurisdiction: US
+languages:
+- en
+n_items: 504
+grading_method: Three-judge majority-vote LLM panel (GPT-6 Astra, Claude Opus 5.5, Gemini 4 Carbon) on open-ended image-only free-response diagnosis across 504 cases over 3 full runs with 95% bootstrap CIs
+harnesses: []
+reproduce:
+- label: Fireworks SII Protege Dermatology Leaderboard
+  url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology
+- label: Protege Official Platform
+  url: https://www.withprotege.ai/
+parent_benchmark: null
+exclude_from_true_index_pool: false
+axes:
+  privacy:
+    score: 8.5
+    risk_level: low
+    rationale: Curated private clinical dermatology image cases held by Protege and evaluated under controlled SII submission packages preventing web scraping.
+    evidence_urls:
+    - https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology
+    - https://www.withprotege.ai/
+  originality:
+    score: 9.0
+    risk_level: low
+    rationale: Evaluates 504 real clinical dermatology visual diagnosis cases in both image-only and image-plus-history free-response settings rather than recycled web atlases.
+    evidence_urls:
+    - https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology
+    - https://www.withprotege.ai/
+  freshness:
+    score: 9.5
+    risk_level: low
+    rationale: Released November 27, 2026 with contemporary multimodal frontier evaluations showing wide headroom (headline free-response SOTA under 30%).
+    evidence_urls:
+    - https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology
+    - https://www.withprotege.ai/
+  grading:
+    score: 8.5
+    risk_level: low
+    rationale: Uses a cross-family three-judge panel (GPT-6 Astra, Claude Opus 5.5, Gemini 4 Carbon) voting by majority across 3 full runs with 95% bootstrap intervals, mitigating single-vendor judge bias.
+    evidence_urls:
+    - https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology
+    - https://www.withprotege.ai/
+  safety:
+    score: 7.0
+    risk_level: moderate
+    rationale: Directly measures open-ended diagnostic accuracy on dermatologic lesions where missed malignancies carry clinical risk, though without explicit severity-weighted harm penalties.
+    evidence_urls:
+    - https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology
+    - https://www.withprotege.ai/
+  scope:
+    score: 6.5
+    risk_level: moderate
+    rationale: Strong 504-case multimodal visual diagnosis benchmark (with 345 clinical-history paired cases), but scoped exclusively to dermatology.
+    evidence_urls:
+    - https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology
+    - https://www.withprotege.ai/
+saturation:
+  metric: Image-Only Free-Response Accuracy (%)
+  noise_ceiling_low: null
+  noise_ceiling_high: null
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 28.64
+  saturated_override: false
+  trajectory:
+  - date: '2026-11-27'
+    sota: 28.64
+    model: Gemini 4 Carbon
+    verification_status: verified
+    source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology
+  verification_status: verified
+timeline:
+- date: '2026-11'
+  type: release
+  title: Protege Multimodal Clinical Dermatology benchmark launched on Fireworks SII across 504 clinical image cases
+  url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology
+  verification_status: verified
+citation:
+  key: protege_dermatology_2026
+  entry_type: misc
+  title: 'Protege Dermatology: Multimodal Free-Response Diagnostic Evaluation'
+  authors:
+  - Protege Clinical Data Team
+  year: 2026
+  venue: null
+  arxiv_id: null
+  doi: null
+  url: https://www.withprotege.ai/
+  verification_status: verified
+graveyard_note: null
+verification_status: verified
+source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology
+last_audited: '2026-12-08'
+auditors:
+- MedBench Audit Editorial Team

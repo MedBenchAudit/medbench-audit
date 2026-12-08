@@ -1,0 +1,73 @@
+# MedBench Audit — Verified evaluation score records for kimi-k3-1-pro
+model_id: kimi-k3-1-pro
+records:
+- benchmark_slug: mlcr-aa
+  score: 38.3
+  ci_low: null
+  ci_high: null
+  metric: Pass Rate (%)
+  run_type: independent
+  harness: official_leaderboard
+  date: '2026-12-05'
+  n_runs: 1
+  stderr: null
+  verification_status: verified
+  source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
+  notes: MLCR-AA Pass Rate (38.3%; Accuracy 93.9%, Completeness 39.4%) for Kimi K3.1 Pro from Artificial
+    Analysis live evaluation payload.
+- benchmark_slug: healthbench-professional
+  score: 57.56
+  ci_low: 53.8
+  ci_high: 61.32
+  metric: Length-Adjusted Score (%)
+  run_type: independent
+  harness: official_leaderboard
+  date: '2026-11-04'
+  n_runs: 3
+  stderr: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthbench-professional
+  notes: Fireworks SII HealthBench Professional score (57.56%, 95% CI 53.80–61.32%) for Kimi K3.1 Pro
+    across 3 complete 4,200-response runs.
+- benchmark_slug: healthadminbench
+  score: 40.25
+  ci_low: 33.09
+  ci_high: 47.41
+  metric: Task Success Rate (%)
+  run_type: independent
+  harness: official_leaderboard
+  date: '2026-11-07'
+  n_runs: 3
+  stderr: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthadminbench
+  notes: Kinetic Systems / Fireworks SII HealthAdminBench strict task success rate (40.25%, 95% CI 33.09–47.41%)
+    for Kimi K3.1 Pro across 135 tasks × 3 runs.
+- benchmark_slug: realm-pathology
+  score: 73.3
+  ci_low: null
+  ci_high: null
+  metric: Mean Reward (%)
+  run_type: independent
+  harness: official_leaderboard
+  date: '2026-11-25'
+  n_runs: 3
+  stderr: null
+  verification_status: verified
+  source_url: https://www.micro1.ai/benchmark/realm-pathology
+  notes: micro1 RealmPathology mean reward score (73.3%; Best@3 78.6%) for Kimi K3.1 Pro across 50 pathology
+    tasks × 3 rollouts.
+- benchmark_slug: bedside-bench
+  score: 91.46
+  ci_low: null
+  ci_high: null
+  metric: Macro Mean Score (%)
+  run_type: independent
+  harness: official_leaderboard
+  date: '2026-11-04'
+  n_runs: 3
+  stderr: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench
+  notes: Doximity Bedside Bench macro mean score (91.46%; runs 91.1, 91.2, 92.0) for Kimi K3.1 Pro across
+    500 cases × 3 runs on Fireworks SII.
