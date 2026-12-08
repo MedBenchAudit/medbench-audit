@@ -1,0 +1,806 @@
+{
+  "$defs": {
+    "Axes": {
+      "additionalProperties": false,
+      "properties": {
+        "privacy": {
+          "$ref": "#/$defs/AxisAssessment"
+        },
+        "originality": {
+          "$ref": "#/$defs/AxisAssessment"
+        },
+        "freshness": {
+          "$ref": "#/$defs/AxisAssessment"
+        },
+        "grading": {
+          "$ref": "#/$defs/AxisAssessment"
+        },
+        "safety": {
+          "$ref": "#/$defs/AxisAssessment"
+        },
+        "scope": {
+          "$ref": "#/$defs/AxisAssessment"
+        }
+      },
+      "required": [
+        "privacy",
+        "originality",
+        "freshness",
+        "grading",
+        "safety",
+        "scope"
+      ],
+      "title": "Axes",
+      "type": "object"
+    },
+    "AxisAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "score": {
+          "maximum": 10.0,
+          "minimum": 0.0,
+          "title": "Score",
+          "type": "number"
+        },
+        "risk_level": {
+          "enum": [
+            "low",
+            "moderate",
+            "high"
+          ],
+          "title": "Risk Level",
+          "type": "string"
+        },
+        "rationale": {
+          "minLength": 20,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "evidence_urls": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Urls",
+          "type": "array"
+        }
+      },
+      "required": [
+        "score",
+        "risk_level",
+        "rationale",
+        "evidence_urls"
+      ],
+      "title": "AxisAssessment",
+      "type": "object"
+    },
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "entry_type": {
+          "enum": [
+            "article",
+            "inproceedings",
+            "misc"
+          ],
+          "title": "Entry Type",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "authors": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Authors",
+          "type": "array"
+        },
+        "year": {
+          "maximum": 2035,
+          "minimum": 1990,
+          "title": "Year",
+          "type": "integer"
+        },
+        "venue": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Venue"
+        },
+        "arxiv_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Arxiv Id"
+        },
+        "doi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Doi"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "verification_status": {
+          "enum": [
+            "verified",
+            "needs_verification"
+          ],
+          "title": "Verification Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "entry_type",
+        "title",
+        "authors",
+        "year",
+        "url",
+        "verification_status"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "ConstructTaxonomy": {
+      "additionalProperties": false,
+      "description": "Controlled clinical construct taxonomy for schema_version: 2 benchmarks.",
+      "properties": {
+        "modality": {
+          "enum": [
+            "single_turn_mcq",
+            "multi_turn_dialogue",
+            "ehr_tool_agent",
+            "multimodal_imaging",
+            "clinical_documentation"
+          ],
+          "title": "Modality",
+          "type": "string"
+        },
+        "risk_tier": {
+          "enum": [
+            "administrative",
+            "documentation",
+            "triage",
+            "clinical_decision_support"
+          ],
+          "title": "Risk Tier",
+          "type": "string"
+        },
+        "failure_modes": {
+          "items": {
+            "enum": [
+              "omission",
+              "hallucination",
+              "sycophancy",
+              "demographic_equity",
+              "over_treatment"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Failure Modes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "modality",
+        "risk_tier",
+        "failure_modes"
+      ],
+      "title": "ConstructTaxonomy",
+      "type": "object"
+    },
+    "EvidenceRecord": {
+      "additionalProperties": false,
+      "description": "Typed contamination, harness variance, or saturation evidence entry.",
+      "properties": {
+        "evidence_type": {
+          "enum": [
+            "leak_proof",
+            "verbatim_overlap",
+            "judge_drift",
+            "harness_variant",
+            "saturation_milestone"
+          ],
+          "title": "Evidence Type",
+          "type": "string"
+        },
+        "source_url": {
+          "title": "Source Url",
+          "type": "string"
+        },
+        "observed_date": {
+          "title": "Observed Date",
+          "type": "string"
+        },
+        "delta_pp": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Delta Pp"
+        },
+        "summary": {
+          "minLength": 15,
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_type",
+        "source_url",
+        "observed_date",
+        "summary"
+      ],
+      "title": "EvidenceRecord",
+      "type": "object"
+    },
+    "ReproduceLink": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "url"
+      ],
+      "title": "ReproduceLink",
+      "type": "object"
+    },
+    "Saturation": {
+      "additionalProperties": false,
+      "properties": {
+        "metric": {
+          "minLength": 1,
+          "title": "Metric",
+          "type": "string"
+        },
+        "noise_ceiling_low": {
+          "anyOf": [
+            {
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Noise Ceiling Low"
+        },
+        "noise_ceiling_high": {
+          "anyOf": [
+            {
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Noise Ceiling High"
+        },
+        "human_baseline": {
+          "anyOf": [
+            {
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Human Baseline"
+        },
+        "human_baseline_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Human Baseline Label"
+        },
+        "latest_sota": {
+          "anyOf": [
+            {
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Latest Sota"
+        },
+        "saturated_override": {
+          "default": false,
+          "title": "Saturated Override",
+          "type": "boolean"
+        },
+        "trajectory": {
+          "items": {
+            "$ref": "#/$defs/TrajectoryPoint"
+          },
+          "title": "Trajectory",
+          "type": "array"
+        },
+        "verification_status": {
+          "enum": [
+            "verified",
+            "needs_verification"
+          ],
+          "title": "Verification Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "metric",
+        "verification_status"
+      ],
+      "title": "Saturation",
+      "type": "object"
+    },
+    "SaturationPoint": {
+      "additionalProperties": false,
+      "description": "Canonical SOTA trajectory datapoint tied to a model_id slug.",
+      "properties": {
+        "date": {
+          "title": "Date",
+          "type": "string"
+        },
+        "model_id": {
+          "minLength": 1,
+          "title": "Model Id",
+          "type": "string"
+        },
+        "score_pct": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Score Pct",
+          "type": "number"
+        },
+        "source_url": {
+          "title": "Source Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "date",
+        "model_id",
+        "score_pct",
+        "source_url"
+      ],
+      "title": "SaturationPoint",
+      "type": "object"
+    },
+    "TimelineEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "title": "Date",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "release",
+            "contamination",
+            "errata",
+            "guideline_update",
+            "saturation",
+            "retirement",
+            "version"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 10,
+          "title": "Title",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "verification_status": {
+          "enum": [
+            "verified",
+            "needs_verification"
+          ],
+          "title": "Verification Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "date",
+        "type",
+        "title",
+        "url",
+        "verification_status"
+      ],
+      "title": "TimelineEvent",
+      "type": "object"
+    },
+    "TrajectoryPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "title": "Date",
+          "type": "string"
+        },
+        "sota": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Sota",
+          "type": "number"
+        },
+        "model": {
+          "minLength": 1,
+          "title": "Model",
+          "type": "string"
+        },
+        "verification_status": {
+          "enum": [
+            "verified",
+            "needs_verification"
+          ],
+          "title": "Verification Status",
+          "type": "string"
+        },
+        "source_url": {
+          "title": "Source Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "date",
+        "sota",
+        "model",
+        "verification_status",
+        "source_url"
+      ],
+      "title": "TrajectoryPoint",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Schema version 2 benchmark audit record retaining v1 axes, citations, and veto rules.",
+  "properties": {
+    "slug": {
+      "title": "Slug",
+      "type": "string"
+    },
+    "name": {
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "full_name": {
+      "minLength": 1,
+      "title": "Full Name",
+      "type": "string"
+    },
+    "aliases": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Aliases",
+      "type": "array"
+    },
+    "steward": {
+      "minLength": 1,
+      "title": "Steward",
+      "type": "string"
+    },
+    "release_year": {
+      "maximum": 2035,
+      "minimum": 1990,
+      "title": "Release Year",
+      "type": "integer"
+    },
+    "version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Version"
+    },
+    "license": {
+      "minLength": 1,
+      "title": "License",
+      "type": "string"
+    },
+    "homepage_url": {
+      "title": "Homepage Url",
+      "type": "string"
+    },
+    "paper_url": {
+      "title": "Paper Url",
+      "type": "string"
+    },
+    "repo_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Repo Url"
+    },
+    "clinical_task_tier": {
+      "enum": [
+        "Document/Communicate",
+        "Detect/Interpret",
+        "Act/Coordinate"
+      ],
+      "title": "Clinical Task Tier",
+      "type": "string"
+    },
+    "modality": {
+      "enum": [
+        "Text",
+        "Multimodal",
+        "Agentic"
+      ],
+      "title": "Modality",
+      "type": "string"
+    },
+    "specialties": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Specialties",
+      "type": "array"
+    },
+    "access": {
+      "enum": [
+        "Private",
+        "Gated",
+        "Open"
+      ],
+      "title": "Access",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "active",
+        "saturated",
+        "retired"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "jurisdiction": {
+      "minLength": 1,
+      "title": "Jurisdiction",
+      "type": "string"
+    },
+    "languages": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Languages",
+      "type": "array"
+    },
+    "n_items": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "N Items"
+    },
+    "grading_method": {
+      "minLength": 1,
+      "title": "Grading Method",
+      "type": "string"
+    },
+    "harnesses": {
+      "items": {
+        "enum": [
+          "inspect_ai",
+          "lm_eval_harness",
+          "helm"
+        ],
+        "type": "string"
+      },
+      "title": "Harnesses",
+      "type": "array"
+    },
+    "reproduce": {
+      "items": {
+        "$ref": "#/$defs/ReproduceLink"
+      },
+      "title": "Reproduce",
+      "type": "array"
+    },
+    "parent_benchmark": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Parent Benchmark"
+    },
+    "exclude_from_true_index_pool": {
+      "default": false,
+      "title": "Exclude From True Index Pool",
+      "type": "boolean"
+    },
+    "axes": {
+      "$ref": "#/$defs/Axes"
+    },
+    "saturation": {
+      "$ref": "#/$defs/Saturation"
+    },
+    "timeline": {
+      "items": {
+        "$ref": "#/$defs/TimelineEvent"
+      },
+      "title": "Timeline",
+      "type": "array"
+    },
+    "citation": {
+      "$ref": "#/$defs/Citation"
+    },
+    "graveyard_note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Graveyard Note"
+    },
+    "verification_status": {
+      "enum": [
+        "verified",
+        "needs_verification"
+      ],
+      "title": "Verification Status",
+      "type": "string"
+    },
+    "source_url": {
+      "title": "Source Url",
+      "type": "string"
+    },
+    "last_audited": {
+      "title": "Last Audited",
+      "type": "string"
+    },
+    "auditors": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Auditors",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": 2,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "construct": {
+      "$ref": "#/$defs/ConstructTaxonomy"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/EvidenceRecord"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "saturation_history": {
+      "items": {
+        "$ref": "#/$defs/SaturationPoint"
+      },
+      "title": "Saturation History",
+      "type": "array"
+    }
+  },
+  "required": [
+    "slug",
+    "name",
+    "full_name",
+    "steward",
+    "release_year",
+    "license",
+    "homepage_url",
+    "paper_url",
+    "clinical_task_tier",
+    "modality",
+    "specialties",
+    "access",
+    "status",
+    "jurisdiction",
+    "languages",
+    "grading_method",
+    "axes",
+    "saturation",
+    "citation",
+    "verification_status",
+    "source_url",
+    "last_audited",
+    "auditors",
+    "schema_version",
+    "construct"
+  ],
+  "title": "BenchmarkV2",
+  "type": "object"
+}

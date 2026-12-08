@@ -1,0 +1,140 @@
+{
+  "additionalProperties": false,
+  "description": "Schema version 2 model metadata record with unified vram_gb and parameter_count_b.",
+  "properties": {
+    "schema_version": {
+      "const": 2,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "developer": {
+      "minLength": 1,
+      "title": "Developer",
+      "type": "string"
+    },
+    "open_weight": {
+      "title": "Open Weight",
+      "type": "boolean"
+    },
+    "license": {
+      "minLength": 1,
+      "title": "License",
+      "type": "string"
+    },
+    "parameter_count_b": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Parameter Count B"
+    },
+    "vram_gb": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Vram Gb"
+    },
+    "vram_basis": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Vram Basis"
+    },
+    "input_modalities": {
+      "items": {
+        "enum": [
+          "text",
+          "image"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Input Modalities",
+      "type": "array"
+    },
+    "release_date": {
+      "title": "Release Date",
+      "type": "string"
+    },
+    "homepage_url": {
+      "title": "Homepage Url",
+      "type": "string"
+    },
+    "cohort": {
+      "default": "2025-baseline",
+      "enum": [
+        "2025-baseline",
+        "2026-frontier"
+      ],
+      "title": "Cohort",
+      "type": "string"
+    },
+    "verification_status": {
+      "enum": [
+        "verified",
+        "needs_verification"
+      ],
+      "title": "Verification Status",
+      "type": "string"
+    },
+    "source_url": {
+      "title": "Source Url",
+      "type": "string"
+    },
+    "notes": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Notes"
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "developer",
+    "open_weight",
+    "license",
+    "input_modalities",
+    "release_date",
+    "homepage_url",
+    "verification_status",
+    "source_url"
+  ],
+  "title": "ModelV2",
+  "type": "object"
+}

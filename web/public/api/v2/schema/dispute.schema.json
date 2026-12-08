@@ -1,0 +1,90 @@
+{
+  "additionalProperties": false,
+  "description": "Public Dispute Ledger YAML entry under registry/disputes/*.yaml.",
+  "properties": {
+    "schema_version": {
+      "const": 2,
+      "default": 2,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "dispute_id": {
+      "title": "Dispute Id",
+      "type": "string"
+    },
+    "target_slug": {
+      "title": "Target Slug",
+      "type": "string"
+    },
+    "raised_by": {
+      "minLength": 1,
+      "title": "Raised By",
+      "type": "string"
+    },
+    "raised_date": {
+      "title": "Raised Date",
+      "type": "string"
+    },
+    "claim": {
+      "minLength": 15,
+      "title": "Claim",
+      "type": "string"
+    },
+    "primary_evidence_urls": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Primary Evidence Urls",
+      "type": "array"
+    },
+    "verdict": {
+      "enum": [
+        "accepted_updated",
+        "partially_accepted",
+        "rejected_with_evidence",
+        "under_review"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    },
+    "resolution_summary": {
+      "minLength": 15,
+      "title": "Resolution Summary",
+      "type": "string"
+    },
+    "commit_sha": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Commit Sha"
+    },
+    "verification_status": {
+      "default": "verified",
+      "enum": [
+        "verified",
+        "needs_verification"
+      ],
+      "title": "Verification Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "dispute_id",
+    "target_slug",
+    "raised_by",
+    "raised_date",
+    "claim",
+    "primary_evidence_urls",
+    "verdict",
+    "resolution_summary"
+  ],
+  "title": "DisputeRecord",
+  "type": "object"
+}

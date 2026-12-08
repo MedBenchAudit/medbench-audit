@@ -1,0 +1,140 @@
+"""Frozen /api/v1/ contract tests and /api/v2/ Schema, Parquet, CSV & lockfile verification."""
+
+from __future__ import annotations
+
+import csv
+import json
+from pathlib import Path
+
+import pyarrow.parquet as pq
+
+from engine.exports import build_compiled, write_outputs
+from engine.schemas import load_registry
+from engine.schemas_v2 import BenchmarkV2, DisputeRecord, ModelV2, ScoreRecordV2
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+REGISTRY_DIR = REPO_ROOT / "registry"
+
+
+def test_frozen_v1_api_contracts(tmp_path: Path) -> None:
+    reg = load_registry(REGISTRY_DIR)
+    compiled, scenarios_bundle = build_compiled(reg)
+    write_outputs(compiled, scenarios_bundle, tmp_path, registry=reg, registry_dir=REGISTRY_DIR)
+
+    v1 = tmp_path / "public" / "api" / "v1"
+    for fname in (
+        "index.json",
+        "benchmarks.json",
+        "models.json",
+        "scores.json",
+        "stats.json",
+        "true_index.json",
+        "true_index_scenarios.json",
+    ):
+        assert (v1 / fname).exists(), f"Missing frozen v1 artifact: {fname}"
+
+    idx = json.loads((v1 / "index.json").read_text(encoding="utf-8"))
+    assert idx["meta"]["counts"]["benchmarks"] == 21
+    assert idx["meta"]["counts"]["models"] == 23
+    assert idx["meta"]["counts"]["score_records"] == 84
+    assert {"benchmarks", "models", "scores", "stats", "true_index", "true_index_scenarios"} <= set(
+        idx["endpoints"].keys()
+    )
+
+    models_v1 = json.loads((v1 / "models.json").read_text(encoding="utf-8"))
+    assert len(models_v1) == 23
+    for m in models_v1:
+        assert {"id", "name", "developer", "open_weight", "params_b", "min_vram_gb"} <= set(
+            m.keys()
+        )
+
+    scores_v1 = json.loads((v1 / "scores.json").read_text(encoding="utf-8"))
+    assert len(scores_v1) == 84
+    for s in scores_v1:
+        assert {"model_id", "benchmark_slug", "score", "date", "run_type", "harness"} <= set(
+            s.keys()
+        )
+        assert isinstance(s["score"], (int, float))
+        assert isinstance(s["date"], str)
+
+    ti = json.loads((v1 / "true_index.json").read_text(encoding="utf-8"))
+    assert "default_key" in ti and "scenarios" in ti
+    assert len(ti["scenarios"]) == 80
+    default_sc = ti["scenarios"][ti["default_key"]]
+    assert default_sc["graph_connected"] is True
+    assert len(default_sc["clean_pool"]) >= 9
+
+
+def test_v2_api_schemas_parquet_csv_and_deterministic_lockfile(tmp_path: Path) -> None:
+    reg = load_registry(REGISTRY_DIR)
+    compiled, scenarios_bundle = build_compiled(reg)
+    out1 = tmp_path / "run1"
+    out2 = tmp_path / "run2"
+    write_outputs(compiled, scenarios_bundle, out1, registry=reg, registry_dir=REGISTRY_DIR)
+    write_outputs(compiled, scenarios_bundle, out2, registry=reg, registry_dir=REGISTRY_DIR)
+
+    v2 = out1 / "public" / "api" / "v2"
+    idx = json.loads((v2 / "index.json").read_text(encoding="utf-8"))
+    assert idx["schema_version"] == 2
+    assert idx["counts"]["benchmarks"] == 21
+    assert idx["counts"]["score_records"] == 84
+
+    # Validate v2 endpoints strictly against schema_version 2 Pydantic models
+    benchmarks_v2 = json.loads((v2 / "benchmarks.json").read_text(encoding="utf-8"))
+    assert len(benchmarks_v2) == 21
+    for b in benchmarks_v2:
+        stripped = {k: v for k, v in b.items() if k not in ("computed", "bibtex")}
+        BenchmarkV2.model_validate(stripped)
+
+    models_v2 = json.loads((v2 / "models.json").read_text(encoding="utf-8"))
+    assert len(models_v2) == 23
+    for m in models_v2:
+        ModelV2.model_validate(m)
+
+    scores_v2 = json.loads((v2 / "scores.json").read_text(encoding="utf-8"))
+    assert len(scores_v2) == 84
+    for s in scores_v2:
+        stripped = {k: v for k, v in s.items() if k != "model_id"}
+        ScoreRecordV2.model_validate(stripped)
+
+    disputes_v2 = json.loads((v2 / "disputes.json").read_text(encoding="utf-8"))
+    for d in disputes_v2:
+        DisputeRecord.model_validate(d)
+
+    # JSON Schemas generated cleanly
+    for name in (
+        "benchmark.schema.json",
+        "model.schema.json",
+        "score-file.schema.json",
+        "dispute.schema.json",
+    ):
+        schema_doc = json.loads((v2 / "schema" / name).read_text(encoding="utf-8"))
+        assert "properties" in schema_doc and "title" in schema_doc
+
+    # Bulk CSV & Parquet round-trip checks
+    with (v2 / "exports" / "medbench-audit-v2-benchmarks.csv").open(encoding="utf-8") as fh:
+        b_rows = list(csv.DictReader(fh))
+    assert len(b_rows) == 21
+    assert all(r["construct_modality"] and r["construct_risk_tier"] for r in b_rows)
+
+    with (v2 / "exports" / "medbench-audit-v2-scores.csv").open(encoding="utf-8") as fh:
+        s_rows = list(csv.DictReader(fh))
+    assert len(s_rows) == 84
+
+    pq_table = pq.read_table(v2 / "exports" / "medbench-audit-v2-scores.parquet")
+    assert pq_table.num_rows == 84
+    assert "raw_score" in pq_table.column_names
+    assert "verification_source" in pq_table.column_names
+
+    # Lockfile determinism across consecutive runs
+    lock1_bytes = (out1 / "public" / "api" / "v2" / "audit-snapshot.lock.json").read_bytes()
+    lock2_bytes = (out2 / "public" / "api" / "v2" / "audit-snapshot.lock.json").read_bytes()
+    assert lock1_bytes == lock2_bytes
+
+    lock = json.loads(lock1_bytes.decode("utf-8"))
+    assert lock["schema_version"] == 2
+    assert len(lock["registry_tree_sha256"]) == 64
+    assert len(lock["files"]) == 21 + 23 + 23 + 6  # benchmarks + models + scores + discrepancies
+
+    headers = (out1 / "public" / "_headers").read_text(encoding="utf-8")
+    assert "/api/v2/*" in headers

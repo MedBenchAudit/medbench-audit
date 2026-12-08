@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "status": "error",
+  "eval": {
+    "task": "health/sample-bench-v2",
+    "model": "openai/sample-model-v2",
+    "created": "2026-12-06T10:15:00Z"
+  },
+  "results": {
+    "scores": []
+  }
+}

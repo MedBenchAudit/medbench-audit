@@ -1,0 +1,210 @@
+{
+  "$defs": {
+    "ScoreRecordV2": {
+      "additionalProperties": false,
+      "description": "Schema version 2 score measurement separating raw and length-adjusted scores.",
+      "properties": {
+        "benchmark_slug": {
+          "title": "Benchmark Slug",
+          "type": "string"
+        },
+        "raw_score": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Raw Score",
+          "type": "number"
+        },
+        "length_adjusted_score": {
+          "anyOf": [
+            {
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Length Adjusted Score"
+        },
+        "harness_range_pp": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Harness Range Pp"
+        },
+        "metric": {
+          "minLength": 1,
+          "title": "Metric",
+          "type": "string"
+        },
+        "run_type": {
+          "enum": [
+            "independent",
+            "vendor_self_report"
+          ],
+          "title": "Run Type",
+          "type": "string"
+        },
+        "verification_source": {
+          "enum": [
+            "independent_replication",
+            "primary_paper_author",
+            "self_reported_blog"
+          ],
+          "title": "Verification Source",
+          "type": "string"
+        },
+        "harness": {
+          "enum": [
+            "inspect_ai",
+            "lm_eval_harness",
+            "helm",
+            "official_leaderboard",
+            "vendor_reported",
+            "other"
+          ],
+          "title": "Harness",
+          "type": "string"
+        },
+        "evaluated_at": {
+          "format": "date",
+          "title": "Evaluated At",
+          "type": "string"
+        },
+        "n_runs": {
+          "default": 1,
+          "minimum": 1,
+          "title": "N Runs",
+          "type": "integer"
+        },
+        "ci_low": {
+          "anyOf": [
+            {
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ci Low"
+        },
+        "ci_high": {
+          "anyOf": [
+            {
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ci High"
+        },
+        "stderr": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stderr"
+        },
+        "provenance_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance Sha256"
+        },
+        "verification_status": {
+          "enum": [
+            "verified",
+            "needs_verification"
+          ],
+          "title": "Verification Status",
+          "type": "string"
+        },
+        "source_url": {
+          "title": "Source Url",
+          "type": "string"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "benchmark_slug",
+        "raw_score",
+        "metric",
+        "run_type",
+        "verification_source",
+        "harness",
+        "evaluated_at",
+        "verification_status",
+        "source_url"
+      ],
+      "title": "ScoreRecordV2",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Schema version 2 per-model score file.",
+  "properties": {
+    "schema_version": {
+      "const": 2,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "model_id": {
+      "title": "Model Id",
+      "type": "string"
+    },
+    "records": {
+      "items": {
+        "$ref": "#/$defs/ScoreRecordV2"
+      },
+      "title": "Records",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "model_id",
+    "records"
+  ],
+  "title": "ScoreFileV2",
+  "type": "object"
+}

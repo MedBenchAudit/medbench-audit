@@ -1,0 +1,18 @@
+{
+  "receipt_version": "1.0",
+  "payload_sha256": "42b3e6315078947e889cc9637910dc1df022613bcb5df6fd1b6330e34d08dd42",
+  "payload": {
+    "benchmark_slug": "sample-bench-v2",
+    "model_id": "sample-model-v2",
+    "raw_score": 71.4,
+    "length_adjusted_score": 59.9,
+    "metric": "Length-Adjusted Score (%)",
+    "evaluated_at": "2026-12-06",
+    "n_runs": 3,
+    "ci_low": 55.2,
+    "ci_high": 64.8,
+    "harness": "other",
+    "source_url": "https://example.org/receipt",
+    "notes": "Synthetic evaluation-studio Portable Eval Receipt fixture."
+  }
+}

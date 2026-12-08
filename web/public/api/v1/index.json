@@ -9,7 +9,8 @@
       "backlog_benchmarks": 24,
       "models": 23,
       "score_records": 84,
-      "discrepancies": 6
+      "discrepancies": 6,
+      "disputes": 0
     },
     "verification": {
       "unverified_count": 0,

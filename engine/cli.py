@@ -15,6 +15,12 @@ import yaml
 
 from engine.exports import build_compiled, write_outputs
 from engine.import_scores import ScoreImportError, import_scores_csv
+from engine.ingest import (
+    IngestError,
+    ingest_inspect_file,
+    ingest_medeval_file,
+    ingest_receipt_file,
+)
 from engine.probe_metadata import probe_missing_metadata
 from engine.schemas import RegistryError, find_unverified, find_v2_schema_gaps, load_registry
 from engine.signoff import generate_signoff
@@ -94,7 +100,13 @@ def _cmd_build(registry_dir: Path, web_dir: Path) -> int:
         return 1
 
     compiled, scenarios_bundle = build_compiled(reg)
-    counts = write_outputs(compiled, scenarios_bundle, web_dir)
+    counts = write_outputs(
+        compiled,
+        scenarios_bundle,
+        web_dir,
+        registry=reg,
+        registry_dir=registry_dir,
+    )
     print(
         f"BUILT: {counts['benchmarks']} benchmarks, {counts['badges']} SVG badges, "
         f"{counts['scenarios']} True Index scenarios -> {web_dir}"
@@ -360,6 +372,28 @@ def build_parser() -> argparse.ArgumentParser:
         help="Validate CSV against registry without modifying any YAML files",
     )
 
+    for cmd_name, cmd_help in (
+        ("ingest-receipt", "Ingest an evaluation-studio Portable Eval Receipt JSON"),
+        ("ingest-medeval", "Ingest a medeval-lab JSON evaluation report"),
+        ("ingest-inspect", "Ingest an Inspect AI JSON evaluation log"),
+    ):
+        p_ing = sub.add_parser(cmd_name, help=cmd_help)
+        p_ing.add_argument("file_path", type=Path, help="Path to evaluation JSON artifact")
+        p_ing.add_argument("--benchmark", default=None, help="Override benchmark slug")
+        p_ing.add_argument("--model", default=None, help="Override model slug")
+        p_ing.add_argument("--source-url", default=None, help="Override primary source URL")
+        p_ing.add_argument(
+            "--registry-dir",
+            type=Path,
+            default=None,
+            help="Override registry directory path (defaults to --registry)",
+        )
+        p_ing.add_argument(
+            "--dry-run",
+            action="store_true",
+            help="Validate and print YAML record without modifying registry/scores",
+        )
+
     return parser
 
 
@@ -450,6 +484,33 @@ def main(argv: list[str] | None = None) -> int:
             f"{mode}: {res['imported']} verified score row(s) across "
             f"{res['models_updated']} model file(s) ({res['sota_updated']} SOTA update(s))"
         )
+        return 0
+    if args.command in ("ingest-receipt", "ingest-medeval", "ingest-inspect"):
+        reg_dir = args.registry_dir or args.registry
+        handlers = {
+            "ingest-receipt": ingest_receipt_file,
+            "ingest-medeval": ingest_medeval_file,
+            "ingest-inspect": ingest_inspect_file,
+        }
+        try:
+            res = handlers[args.command](
+                args.file_path,
+                registry_dir=reg_dir,
+                benchmark_slug=args.benchmark,
+                model_id=args.model,
+                source_url=args.source_url,
+                dry_run=args.dry_run,
+            )
+        except IngestError as exc:
+            print(f"INGEST FAILED: {exc}", file=sys.stderr)
+            return 1
+        mode = "DRY-RUN" if res["dry_run"] else "INGESTED"
+        print(
+            f"{mode}: {res['model_id']} / {res['benchmark_slug']} "
+            f"(sha256={res['provenance_sha256'][:12]}...) -> {res['target_path']}"
+        )
+        if res["dry_run"]:
+            print(yaml.safe_dump(res["record"], sort_keys=False, allow_unicode=True))
         return 0
     return 2
 

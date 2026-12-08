@@ -1,0 +1,31 @@
+{
+  "version": 2,
+  "status": "success",
+  "eval": {
+    "task": "health/sample-bench-v2",
+    "model": "openai/sample-model-v2",
+    "created": "2026-12-06T10:15:00Z",
+    "epochs": 2,
+    "source_url": "https://example.org/inspect-log"
+  },
+  "stats": {
+    "completed_at": "2026-12-06T10:42:00Z"
+  },
+  "results": {
+    "scores": [
+      {
+        "name": "sample_scorer",
+        "metrics": {
+          "accuracy": {
+            "name": "accuracy",
+            "value": 0.725
+          },
+          "stderr": {
+            "name": "stderr",
+            "value": 0.031
+          }
+        }
+      }
+    ]
+  }
+}

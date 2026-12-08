@@ -3,14 +3,21 @@
 from __future__ import annotations
 
 import csv
+import hashlib
+import importlib.metadata
 import json
 import os
+import subprocess
 from html import escape as _xml_escape
 from pathlib import Path
 from typing import Any
 
+import pyarrow as pa
+import pyarrow.parquet as pq
+
 from engine.badges import render_badge
 from engine.schemas import Benchmark, Citation, Registry, find_unverified
+from engine.schemas_v2 import BenchmarkV2, DisputeRecord, ModelV2, ScoreFileV2
 from engine.scoring import (
     BOOTSTRAP_B,
     COVERAGE_FLOOR,
@@ -237,6 +244,7 @@ def build_compiled(
         {**disc.model_dump(mode="json"), "delta_pp": round(disc.delta_pp, 2)}
         for disc in registry.discrepancies
     ]
+    disputes_out = [disp.model_dump(mode="json") for disp in registry.disputes]
 
     unverified_paths = find_unverified(registry)
     needs_verification_count = sum(
@@ -312,6 +320,7 @@ def build_compiled(
             "models": len(models_out),
             "score_records": len(scores_out),
             "discrepancies": len(discrepancies_out),
+            "disputes": len(disputes_out),
         },
         "verification": {
             "unverified_count": needs_verification_count,
@@ -346,6 +355,7 @@ def build_compiled(
         "models": models_out,
         "scores": scores_out,
         "discrepancies": discrepancies_out,
+        "disputes": disputes_out,
         "stats": {
             "n_benchmarks": n_benchmarks,
             "n_models": len(models_out),
@@ -373,8 +383,269 @@ def _write_json(path: Path, payload: Any) -> None:
     path.write_text(text, encoding="utf-8")
 
 
+def _engine_version() -> str:
+    try:
+        return importlib.metadata.version("medbench-audit")
+    except importlib.metadata.PackageNotFoundError:
+        return "1.5.0"
+
+
+def _resolve_git_commit(cwd: Path | None) -> str:
+    try:
+        proc = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            cwd=str(cwd) if cwd is not None else None,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=5,
+        )
+        if proc.returncode == 0:
+            sha = proc.stdout.strip()
+            if sha:
+                return sha
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return "unknown"
+
+
+def _sha256_normalized_yaml(path: Path) -> str:
+    data = path.read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
+
+
+def build_audit_lockfile(
+    registry_dir: Path | None,
+    registry: Registry | None,
+    compiled: dict[str, Any],
+) -> dict[str, Any]:
+    """Build deterministic audit-snapshot.lock.json payload across registry YAML files."""
+    files: dict[str, str] = {}
+    subdirs = ("benchmarks", "models", "scores", "discrepancies", "disputes")
+    if registry_dir is not None and registry_dir.exists():
+        for sub in subdirs:
+            sub_path = registry_dir / sub
+            if sub_path.exists():
+                for path in sorted(sub_path.glob("*.yaml")):
+                    files[f"{sub}/{path.name}"] = _sha256_normalized_yaml(path)
+    elif registry is not None:
+        for path in sorted(registry.raw.keys()):
+            if path.parent.name in subdirs and path.exists():
+                files[f"{path.parent.name}/{path.name}"] = _sha256_normalized_yaml(path)
+
+    files = dict(sorted(files.items()))
+    manifest_text = "\n".join(f"{rel}:{digest}" for rel, digest in files.items())
+    tree_sha = hashlib.sha256(manifest_text.encode("utf-8")).hexdigest()
+
+    repo_cwd = (
+        registry_dir.parent if registry_dir is not None else Path(__file__).resolve().parents[1]
+    )
+    return {
+        "schema_version": 2,
+        "engine_version": _engine_version(),
+        "git_commit": _resolve_git_commit(repo_cwd),
+        "counts": dict(compiled["meta"]["counts"]),
+        "registry_tree_sha256": tree_sha,
+        "files": files,
+    }
+
+
+def _v2_model_payload(row: dict[str, Any]) -> dict[str, Any]:
+    return {k: v for k, v in row.items() if k not in ("params_b", "min_vram_gb")}
+
+
+def _v2_score_payload(row: dict[str, Any]) -> dict[str, Any]:
+    return {k: v for k, v in row.items() if k not in ("score", "date")}
+
+
+def _write_v2_outputs(
+    compiled: dict[str, Any],
+    web_dir: Path,
+    *,
+    registry: Registry | None = None,
+    registry_dir: Path | None = None,
+) -> None:
+    v2_dir = web_dir / "public" / "api" / "v2"
+    v2_dir.mkdir(parents=True, exist_ok=True)
+    schema_dir = v2_dir / "schema"
+    schema_dir.mkdir(parents=True, exist_ok=True)
+    exports_v2_dir = v2_dir / "exports"
+    exports_v2_dir.mkdir(parents=True, exist_ok=True)
+
+    engine_ver = _engine_version()
+    v2_models = [_v2_model_payload(m) for m in compiled["models"]]
+    v2_scores = [_v2_score_payload(s) for s in compiled["scores"]]
+    v2_disputes = list(compiled.get("disputes", []))
+    lockfile = build_audit_lockfile(registry_dir, registry, compiled)
+
+    _write_json(
+        v2_dir / "index.json",
+        {
+            "schema_version": 2,
+            "engine_version": engine_ver,
+            "data_as_of": compiled["meta"]["data_as_of"],
+            "data_status": compiled["meta"]["data_status"],
+            "counts": compiled["meta"]["counts"],
+            "endpoints": {
+                "benchmarks": "/api/v2/benchmarks.json",
+                "models": "/api/v2/models.json",
+                "scores": "/api/v2/scores.json",
+                "discrepancies": "/api/v2/discrepancies.json",
+                "disputes": "/api/v2/disputes.json",
+                "lockfile": "/api/v2/audit-snapshot.lock.json",
+            },
+            "schemas": {
+                "benchmark": "/api/v2/schema/benchmark.schema.json",
+                "model": "/api/v2/schema/model.schema.json",
+                "score_file": "/api/v2/schema/score-file.schema.json",
+                "dispute": "/api/v2/schema/dispute.schema.json",
+            },
+            "exports": {
+                "benchmarks_csv": "/api/v2/exports/medbench-audit-v2-benchmarks.csv",
+                "scores_csv": "/api/v2/exports/medbench-audit-v2-scores.csv",
+                "scores_parquet": "/api/v2/exports/medbench-audit-v2-scores.parquet",
+            },
+        },
+    )
+    _write_json(v2_dir / "benchmarks.json", compiled["benchmarks"])
+    _write_json(v2_dir / "models.json", v2_models)
+    _write_json(v2_dir / "scores.json", v2_scores)
+    _write_json(v2_dir / "discrepancies.json", compiled["discrepancies"])
+    _write_json(v2_dir / "disputes.json", v2_disputes)
+    _write_json(v2_dir / "audit-snapshot.lock.json", lockfile)
+
+    _write_json(schema_dir / "benchmark.schema.json", BenchmarkV2.model_json_schema())
+    _write_json(schema_dir / "model.schema.json", ModelV2.model_json_schema())
+    _write_json(schema_dir / "score-file.schema.json", ScoreFileV2.model_json_schema())
+    _write_json(schema_dir / "dispute.schema.json", DisputeRecord.model_json_schema())
+
+    bench_csv_path = exports_v2_dir / "medbench-audit-v2-benchmarks.csv"
+    with bench_csv_path.open("w", encoding="utf-8", newline="") as fh:
+        writer = csv.writer(fh, lineterminator="\n")
+        writer.writerow(
+            [
+                "rank",
+                "slug",
+                "name",
+                "steward",
+                "release_year",
+                "clinical_task_tier",
+                "modality",
+                "construct_modality",
+                "construct_risk_tier",
+                "failure_modes",
+                "n_evidence",
+                "n_saturation_points",
+                "access",
+                "health_status",
+                "tier",
+                "effective_score",
+                "raw_composite",
+                "privacy",
+                "originality",
+                "freshness",
+                "grading",
+                "safety",
+                "scope",
+                "veto_flags",
+                "verification_status",
+            ]
+        )
+        for b in compiled["benchmarks"]:
+            c = b["computed"]
+            ax = b["axes"]
+            construct = b.get("construct") or {}
+            writer.writerow(
+                [
+                    c["rank"],
+                    b["slug"],
+                    b["name"],
+                    b["steward"],
+                    b["release_year"],
+                    b["clinical_task_tier"],
+                    b["modality"],
+                    construct.get("modality", ""),
+                    construct.get("risk_tier", ""),
+                    "|".join(construct.get("failure_modes", [])),
+                    len(b.get("evidence", [])),
+                    len(b.get("saturation_history", [])),
+                    b["access"],
+                    c["health_status"],
+                    c["tier"],
+                    c["effective_score"],
+                    c["raw_composite"],
+                    ax["privacy"]["score"],
+                    ax["originality"]["score"],
+                    ax["freshness"]["score"],
+                    ax["grading"]["score"],
+                    ax["safety"]["score"],
+                    ax["scope"]["score"],
+                    "|".join(c["veto_flags"]),
+                    b["verification_status"],
+                ]
+            )
+
+    score_cols = [
+        "model_id",
+        "benchmark_slug",
+        "raw_score",
+        "length_adjusted_score",
+        "harness_range_pp",
+        "metric",
+        "run_type",
+        "verification_source",
+        "harness",
+        "evaluated_at",
+        "n_runs",
+        "ci_low",
+        "ci_high",
+        "stderr",
+        "provenance_sha256",
+        "verification_status",
+        "source_url",
+        "notes",
+    ]
+    scores_csv_path = exports_v2_dir / "medbench-audit-v2-scores.csv"
+    with scores_csv_path.open("w", encoding="utf-8", newline="") as fh:
+        writer = csv.writer(fh, lineterminator="\n")
+        writer.writerow(score_cols)
+        for s in v2_scores:
+            writer.writerow([s.get(col) if s.get(col) is not None else "" for col in score_cols])
+
+    arrow_schema = pa.schema(
+        [
+            ("model_id", pa.string()),
+            ("benchmark_slug", pa.string()),
+            ("raw_score", pa.float64()),
+            ("length_adjusted_score", pa.float64()),
+            ("harness_range_pp", pa.float64()),
+            ("metric", pa.string()),
+            ("run_type", pa.string()),
+            ("verification_source", pa.string()),
+            ("harness", pa.string()),
+            ("evaluated_at", pa.string()),
+            ("n_runs", pa.int64()),
+            ("ci_low", pa.float64()),
+            ("ci_high", pa.float64()),
+            ("stderr", pa.float64()),
+            ("provenance_sha256", pa.string()),
+            ("verification_status", pa.string()),
+            ("source_url", pa.string()),
+            ("notes", pa.string()),
+        ]
+    )
+    pa_cols = {col: [s.get(col) for s in v2_scores] for col in score_cols}
+    table = pa.table(pa_cols, schema=arrow_schema)
+    pq.write_table(table, exports_v2_dir / "medbench-audit-v2-scores.parquet", compression="snappy")
+
+
 def write_outputs(
-    compiled: dict[str, Any], scenarios_bundle: dict[str, Any], web_dir: Path
+    compiled: dict[str, Any],
+    scenarios_bundle: dict[str, Any],
+    web_dir: Path,
+    *,
+    registry: Registry | None = None,
+    registry_dir: Path | None = None,
 ) -> dict[str, int]:
     """Write compiled JSON, static API endpoints, CSV/BibTeX exports, and SVG badges."""
     _write_json(web_dir / "src" / "data" / "compiled.json", compiled)
@@ -406,6 +677,7 @@ def write_outputs(
     _write_json(api_dir / "stats.json", compiled["stats"])
     _write_json(api_dir / "true_index.json", scenarios_bundle)
     _write_json(api_dir / "true_index_scenarios.json", scenarios_bundle)
+    _write_v2_outputs(compiled, web_dir, registry=registry, registry_dir=registry_dir)
 
     cards_dir = api_dir / "benchmarks"
     cards_dir.mkdir(parents=True, exist_ok=True)
@@ -550,6 +822,10 @@ def write_outputs(
             "  Access-Control-Allow-Origin: *",
             "",
             "/api/v1/*",
+            "  Cache-Control: public, max-age=300, stale-while-revalidate=3600",
+            "  Access-Control-Allow-Origin: *",
+            "",
+            "/api/v2/*",
             "  Cache-Control: public, max-age=300, stale-while-revalidate=3600",
             "  Access-Control-Allow-Origin: *",
             "",

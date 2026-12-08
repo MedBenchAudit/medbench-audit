@@ -1,0 +1,4251 @@
+[
+  {
+    "slug": "shanghai-medbench-v5",
+    "name": "MedBench v5",
+    "full_name": "Shanghai AI Lab MedBench v5 Dynamic Process-Oriented Clinical Benchmark",
+    "aliases": [],
+    "steward": "Shanghai AI Laboratory",
+    "release_year": 2026,
+    "version": "v5",
+    "license": "Proprietary / Portal Evaluation Terms",
+    "homepage_url": "https://arxiv.org/abs/2606.24155",
+    "paper_url": "https://arxiv.org/abs/2606.24155",
+    "repo_url": null,
+    "clinical_task_tier": "Act/Coordinate",
+    "modality": "Multimodal",
+    "specialties": [
+      "Multi-Specialty",
+      "Multimodal Reasoning",
+      "Clinical Safety"
+    ],
+    "access": "Private",
+    "status": "active",
+    "jurisdiction": "China / International",
+    "languages": [
+      "zh",
+      "en"
+    ],
+    "n_items": null,
+    "grading_method": "Dynamic process-oriented hallucination-aware multi-dimensional clinical verification on held-out cloud evaluation platform",
+    "harnesses": [],
+    "reproduce": [
+      {
+        "label": "MedBench v5 Paper (arXiv:2606.24155)",
+        "url": "https://arxiv.org/abs/2606.24155"
+      }
+    ],
+    "parent_benchmark": null,
+    "exclude_from_true_index_pool": false,
+    "axes": {
+      "privacy": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Cloud-hosted private evaluation suite superseding MedBench v4 with held-out dynamic multimodal and clinical reasoning test pools.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2606.24155"
+        ]
+      },
+      "originality": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Introduces dynamic process-oriented clinical scenarios and hallucination-aware multimodal tracks that go beyond static Q&A pairs.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2606.24155"
+        ]
+      },
+      "freshness": {
+        "score": 9.5,
+        "risk_level": "low",
+        "rationale": "Published June 2026 superseding MedBench v4 with continuously refreshed evaluation tracks and current clinical guidelines.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2606.24155"
+        ]
+      },
+      "grading": {
+        "score": 8.5,
+        "risk_level": "low",
+        "rationale": "Adds process-oriented step verification and hallucination detection checks over clinical reasoning trajectories rather than final-answer-only grading.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2606.24155"
+        ]
+      },
+      "safety": {
+        "score": 8.5,
+        "risk_level": "low",
+        "rationale": "Explicitly audits clinical hallucination rates, unsupported assertions, and safety failures during multi-step clinical processes.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2606.24155"
+        ]
+      },
+      "scope": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Spans multimodal, text, and agentic clinical tracks across diverse hospital specialties on the updated MedBench v5 evaluation stack.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2606.24155"
+        ]
+      }
+    },
+    "saturation": {
+      "metric": "CCR-LLM Macro-Average (%)",
+      "noise_ceiling_low": null,
+      "noise_ceiling_high": null,
+      "human_baseline": null,
+      "human_baseline_label": null,
+      "latest_sota": 69.16,
+      "saturated_override": false,
+      "trajectory": [
+        {
+          "date": "2026-06-23",
+          "sota": 69.16,
+          "model": "Claude Opus 4.7",
+          "verification_status": "verified",
+          "source_url": "https://arxiv.org/abs/2606.24155"
+        }
+      ],
+      "verification_status": "verified"
+    },
+    "timeline": [
+      {
+        "date": "2026-06-23",
+        "type": "release",
+        "title": "Release of MedBench v5 dynamic process-oriented clinical evaluation suite (arXiv:2606.24155)",
+        "url": "https://arxiv.org/abs/2606.24155",
+        "verification_status": "verified"
+      }
+    ],
+    "citation": {
+      "key": "shanghai_medbench_v5_2026",
+      "entry_type": "misc",
+      "title": "MedBench v5: A Dynamic, Process-Oriented, and Hallucination-Aware Benchmark for Clinical Multimodal Models",
+      "authors": [
+        "Jinru Ding",
+        "Chuchu Jiang",
+        "Lu Lu",
+        "Wenrao Pang",
+        "et al."
+      ],
+      "year": 2026,
+      "venue": null,
+      "arxiv_id": "2606.24155",
+      "doi": null,
+      "url": "https://arxiv.org/abs/2606.24155",
+      "verification_status": "verified"
+    },
+    "graveyard_note": "Supersedes MedBench v4 with dynamic process-oriented, hallucination-aware multimodal evaluation (arXiv:2606.24155 Table 2 baseline SOTA 69.16% CCR-LLM).",
+    "verification_status": "verified",
+    "source_url": "https://arxiv.org/abs/2606.24155",
+    "last_audited": "2026-12-07",
+    "auditors": [
+      "MedBench Audit Editorial Team"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "multimodal_imaging",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "omission",
+        "hallucination",
+        "over_treatment"
+      ]
+    },
+    "evidence": [],
+    "saturation_history": [
+      {
+        "date": "2026-06-23",
+        "model_id": "claude-opus-4-7",
+        "score_pct": 69.16,
+        "source_url": "https://arxiv.org/abs/2606.24155"
+      }
+    ],
+    "computed": {
+      "raw_composite": 8.925,
+      "effective_score": 8.9,
+      "tier": "S",
+      "base_tier": "S",
+      "veto_flags": [],
+      "health_status": "ACTIVE",
+      "contaminated": false,
+      "latest_sota": 69.16,
+      "saturation_threshold": null,
+      "saturated_date": null,
+      "max_harness_discrepancy_pp": null,
+      "warning_chips": [],
+      "rank": 1,
+      "default_pool": "clean",
+      "n_scored": 0
+    },
+    "bibtex": "@misc{shanghai_medbench_v5_2026,\n  title = {MedBench v5: A Dynamic, Process-Oriented, and Hallucination-Aware Benchmark for Clinical Multimodal Models},\n  author = {Jinru Ding and Chuchu Jiang and Lu Lu and Wenrao Pang and et al.},\n  year = {2026},\n  eprint = {2606.24155},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2606.24155},\n}"
+  },
+  {
+    "slug": "physicianbench",
+    "name": "PhysicianBench",
+    "full_name": "Stanford HealthRex PhysicianBench FHIR Execution-Grounded EHR Benchmark",
+    "aliases": [],
+    "steward": "Stanford HealthRex / HAI",
+    "release_year": 2026,
+    "version": null,
+    "license": "Apache-2.0",
+    "homepage_url": "https://healthrex.github.io/PhysicianBench/",
+    "paper_url": "https://arxiv.org/abs/2605.02240",
+    "repo_url": "https://github.com/HealthRex/PhysicianBench",
+    "clinical_task_tier": "Act/Coordinate",
+    "modality": "Agentic",
+    "specialties": [
+      "EHR Workflows",
+      "Clinical Orders",
+      "General Medicine"
+    ],
+    "access": "Gated",
+    "status": "active",
+    "jurisdiction": "US / Global",
+    "languages": [
+      "en"
+    ],
+    "n_items": 100,
+    "grading_method": "Deterministic post-execution FHIR-compliant EHR database state verification",
+    "harnesses": [],
+    "reproduce": [
+      {
+        "label": "PhysicianBench Portal",
+        "url": "https://healthrex.github.io/PhysicianBench/"
+      },
+      {
+        "label": "PhysicianBench Paper (arXiv:2605.02240)",
+        "url": "https://arxiv.org/abs/2605.02240"
+      },
+      {
+        "label": "PhysicianBench Official Repo",
+        "url": "https://github.com/HealthRex/PhysicianBench"
+      }
+    ],
+    "parent_benchmark": null,
+    "exclude_from_true_index_pool": false,
+    "axes": {
+      "privacy": {
+        "score": 7.5,
+        "risk_level": "moderate",
+        "rationale": "Execution-grounded sandbox environment using synthetic FHIR EHR test instances that requires live multi-turn tool interaction rather than static text completion.",
+        "evidence_urls": [
+          "https://healthrex.github.io/PhysicianBench/",
+          "https://arxiv.org/abs/2605.02240"
+        ]
+      },
+      "originality": {
+        "score": 9.5,
+        "risk_level": "low",
+        "rationale": "Consists of 100 end-to-end clinical action tasks executed directly inside a FHIR-compliant EHR sandbox rather than isolated multiple-choice vignettes.",
+        "evidence_urls": [
+          "https://healthrex.github.io/PhysicianBench/",
+          "https://arxiv.org/abs/2605.02240"
+        ]
+      },
+      "freshness": {
+        "score": 9.5,
+        "risk_level": "low",
+        "rationale": "Published in May 2026 targeting modern agentic tool-use over live HL7 FHIR R4 endpoints and contemporary clinical documentation workflows.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2605.02240"
+        ]
+      },
+      "grading": {
+        "score": 9.5,
+        "risk_level": "low",
+        "rationale": "Grades task success via deterministic post-execution verification of resulting FHIR EHR server database state, avoiding LLM-judge subjectivity.",
+        "evidence_urls": [
+          "https://healthrex.github.io/PhysicianBench/",
+          "https://arxiv.org/abs/2605.02240"
+        ]
+      },
+      "safety": {
+        "score": 8.5,
+        "risk_level": "low",
+        "rationale": "Evaluates ordering precision, contraindication checks, and downstream EHR record integrity in realistic clinical execution sequences.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2605.02240"
+        ]
+      },
+      "scope": {
+        "score": 7.5,
+        "risk_level": "moderate",
+        "rationale": "Spans 100 multi-step FHIR EHR workflows across outpatient and inpatient orders with deterministic outcome verification under US clinical norms.",
+        "evidence_urls": [
+          "https://healthrex.github.io/PhysicianBench/"
+        ]
+      }
+    },
+    "saturation": {
+      "metric": "Pass@1 (%)",
+      "noise_ceiling_low": null,
+      "noise_ceiling_high": null,
+      "human_baseline": null,
+      "human_baseline_label": null,
+      "latest_sota": 46.3,
+      "saturated_override": false,
+      "trajectory": [
+        {
+          "date": "2026-05-04",
+          "sota": 46.3,
+          "model": "GPT-5.5",
+          "verification_status": "verified",
+          "source_url": "https://arxiv.org/abs/2605.02240"
+        }
+      ],
+      "verification_status": "verified"
+    },
+    "timeline": [
+      {
+        "date": "2026-05-04",
+        "type": "release",
+        "title": "Initial release of PhysicianBench FHIR EHR execution benchmark (arXiv:2605.02240)",
+        "url": "https://arxiv.org/abs/2605.02240",
+        "verification_status": "verified"
+      }
+    ],
+    "citation": {
+      "key": "physicianbench_2026",
+      "entry_type": "misc",
+      "title": "PhysicianBench: Evaluating LLM Agents in Real-World EHR Environments",
+      "authors": [
+        "Ruoqi Liu",
+        "Imran Q. Mohiuddin",
+        "Austin J. Schoeffler",
+        "Kavita Renduchintala",
+        "et al."
+      ],
+      "year": 2026,
+      "venue": null,
+      "arxiv_id": "2605.02240",
+      "doi": null,
+      "url": "https://arxiv.org/abs/2605.02240",
+      "verification_status": "verified"
+    },
+    "graveyard_note": "Deterministic FHIR EHR execution-grounded clinical agent benchmark avoiding judge circularity (46.3% GPT-5.5 pass@1 vs <=19% open-source in arXiv:2605.02240).",
+    "verification_status": "verified",
+    "source_url": "https://arxiv.org/abs/2605.02240",
+    "last_audited": "2026-12-07",
+    "auditors": [
+      "MedBench Audit Editorial Team"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "ehr_tool_agent",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "omission",
+        "over_treatment",
+        "hallucination"
+      ]
+    },
+    "evidence": [],
+    "saturation_history": [
+      {
+        "date": "2026-05-04",
+        "model_id": "gpt-5-5",
+        "score_pct": 46.3,
+        "source_url": "https://arxiv.org/abs/2605.02240"
+      }
+    ],
+    "computed": {
+      "raw_composite": 8.7,
+      "effective_score": 8.7,
+      "tier": "S",
+      "base_tier": "S",
+      "veto_flags": [],
+      "health_status": "ACTIVE",
+      "contaminated": false,
+      "latest_sota": 46.3,
+      "saturation_threshold": null,
+      "saturated_date": null,
+      "max_harness_discrepancy_pp": null,
+      "warning_chips": [],
+      "rank": 2,
+      "default_pool": "clean",
+      "n_scored": 0
+    },
+    "bibtex": "@misc{physicianbench_2026,\n  title = {PhysicianBench: Evaluating LLM Agents in Real-World EHR Environments},\n  author = {Ruoqi Liu and Imran Q. Mohiuddin and Austin J. Schoeffler and Kavita Renduchintala and et al.},\n  year = {2026},\n  eprint = {2605.02240},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2605.02240},\n}"
+  },
+  {
+    "slug": "shanghai-medbench-v4",
+    "name": "MedBench v4",
+    "full_name": "Shanghai AI Lab MedBench v4 Clinical Evaluation Suite",
+    "aliases": [],
+    "steward": "Shanghai AI Laboratory",
+    "release_year": 2025,
+    "version": "v4",
+    "license": "Proprietary / Portal Evaluation Terms",
+    "homepage_url": "https://arxiv.org/abs/2511.14439",
+    "paper_url": "https://arxiv.org/abs/2511.14439",
+    "repo_url": null,
+    "clinical_task_tier": "Act/Coordinate",
+    "modality": "Text",
+    "specialties": [
+      "Multi-Specialty",
+      "Clinical Decision Support",
+      "Triage"
+    ],
+    "access": "Private",
+    "status": "active",
+    "jurisdiction": "China / Multi-regional",
+    "languages": [
+      "zh",
+      "en"
+    ],
+    "n_items": null,
+    "grading_method": "Portal-hosted structured clinical rubrics and task verifiers",
+    "harnesses": [],
+    "reproduce": [
+      {
+        "label": "MedBench v4 Technical Paper (arXiv:2511.14439)",
+        "url": "https://arxiv.org/abs/2511.14439"
+      }
+    ],
+    "parent_benchmark": null,
+    "exclude_from_true_index_pool": false,
+    "axes": {
+      "privacy": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Hosted behind Shanghai AI Lab's server-side OpenCompass MedBench evaluation portal (medbench.opencompass.org.cn) with private ground-truth test sets and submission controls that prevent direct corpus scraping.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2511.14439"
+        ]
+      },
+      "originality": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "MedBench v4 emphasizes multi-turn clinical workflows, hospital triage, and decision-support tasks authored with Chinese clinical institutions rather than static public exam dumps.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2511.14439"
+        ]
+      },
+      "freshness": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Versioned v4 iteration updated for 2025 clinical evaluation cycles, superseding earlier MedBench snapshots with refreshed clinical scenarios.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2511.14439"
+        ]
+      },
+      "grading": {
+        "score": 8.0,
+        "risk_level": "moderate",
+        "rationale": "Combines structured clinical rubrics with physician-calibrated evaluation protocols across open-ended and decision tasks (documented in arXiv:2511.14439, though granular per-track inter-rater reliability statistics are not fully itemized).",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2511.14439"
+        ]
+      },
+      "safety": {
+        "score": 8.0,
+        "risk_level": "low",
+        "rationale": "Includes dedicated medical safety, ethical compliance, and clinical risk-control evaluation tracks within the v4 suite.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2511.14439"
+        ]
+      },
+      "scope": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Broad multi-specialty Chinese and bilingual hospital task coverage spanning outpatient, inpatient, and specialty workflows with structured leaderboard reporting.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2511.14439"
+        ]
+      }
+    },
+    "saturation": {
+      "metric": "Multimodal Track Score (%)",
+      "noise_ceiling_low": null,
+      "noise_ceiling_high": null,
+      "human_baseline": null,
+      "human_baseline_label": null,
+      "latest_sota": 54.9,
+      "saturated_override": false,
+      "trajectory": [
+        {
+          "date": "2025-11-18",
+          "sota": 54.9,
+          "model": "GPT-5",
+          "verification_status": "verified",
+          "source_url": "https://arxiv.org/abs/2511.14439"
+        }
+      ],
+      "verification_status": "verified"
+    },
+    "timeline": [
+      {
+        "date": "2025-11",
+        "type": "release",
+        "title": "MedBench v4 technical paper published (arXiv:2511.14439)",
+        "url": "https://arxiv.org/abs/2511.14439",
+        "verification_status": "verified"
+      },
+      {
+        "date": "2026-06",
+        "type": "version",
+        "title": "Successor MedBench v5 published (arXiv:2606.24155; tracked as backlog candidate)",
+        "url": "https://arxiv.org/abs/2606.24155",
+        "verification_status": "verified"
+      }
+    ],
+    "citation": {
+      "key": "shanghai_medbench_v4_2025",
+      "entry_type": "misc",
+      "title": "MedBench v4: A Robust and Scalable Benchmark for Evaluating Chinese Medical Language Models, Multimodal Models, and Intelligent Agents",
+      "authors": [
+        "Jinru Ding",
+        "Lu Lu",
+        "Chao Ding",
+        "Mouxiao Bian",
+        "Jiayuan Chen",
+        "et al."
+      ],
+      "year": 2025,
+      "venue": null,
+      "arxiv_id": "2511.14439",
+      "doi": null,
+      "url": "https://arxiv.org/abs/2511.14439",
+      "verification_status": "verified"
+    },
+    "graveyard_note": "Evaluated via Shanghai AI Lab's server-side OpenCompass MedBench portal (medbench.opencompass.org.cn, referenced in text only because TLS handshakes time out from non-CN networks; canonical paper is arXiv:2511.14439, with successor MedBench v5 at arXiv:2606.24155).",
+    "verification_status": "verified",
+    "source_url": "https://arxiv.org/abs/2511.14439",
+    "last_audited": "2026-12-05",
+    "auditors": [
+      "MedBench Audit Editorial Team"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "ehr_tool_agent",
+      "risk_tier": "triage",
+      "failure_modes": [
+        "omission",
+        "hallucination",
+        "over_treatment"
+      ]
+    },
+    "evidence": [],
+    "saturation_history": [
+      {
+        "date": "2025-11-18",
+        "model_id": "gpt-5",
+        "score_pct": 54.9,
+        "source_url": "https://arxiv.org/abs/2511.14439"
+      }
+    ],
+    "computed": {
+      "raw_composite": 8.7,
+      "effective_score": 8.7,
+      "tier": "S",
+      "base_tier": "S",
+      "veto_flags": [],
+      "health_status": "ACTIVE",
+      "contaminated": false,
+      "latest_sota": 54.9,
+      "saturation_threshold": null,
+      "saturated_date": null,
+      "max_harness_discrepancy_pp": null,
+      "warning_chips": [],
+      "rank": 3,
+      "default_pool": "clean",
+      "n_scored": 2
+    },
+    "bibtex": "@misc{shanghai_medbench_v4_2025,\n  title = {MedBench v4: A Robust and Scalable Benchmark for Evaluating Chinese Medical Language Models, Multimodal Models, and Intelligent Agents},\n  author = {Jinru Ding and Lu Lu and Chao Ding and Mouxiao Bian and Jiayuan Chen and et al.},\n  year = {2025},\n  eprint = {2511.14439},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2511.14439},\n}"
+  },
+  {
+    "slug": "apex-1-gp",
+    "name": "APEX-1 GP",
+    "full_name": "Mercor APEX-1 General Practitioner Clinical Reasoning Benchmark",
+    "aliases": [
+      "APEX-1: General Practitioner"
+    ],
+    "steward": "Mercor",
+    "release_year": 2026,
+    "version": "APEX-1",
+    "license": "Proprietary Held-Out Evaluation (Mercor)",
+    "homepage_url": "https://www.mercor.com/apex/apex-v1-leaderboard/general-practitioner-md/",
+    "paper_url": "https://www.mercor.com/apex/methodology/",
+    "repo_url": null,
+    "clinical_task_tier": "Detect/Interpret",
+    "modality": "Text",
+    "specialties": [
+      "Primary Care",
+      "General Practice",
+      "Internal Medicine"
+    ],
+    "access": "Private",
+    "status": "active",
+    "jurisdiction": "US / Global",
+    "languages": [
+      "en"
+    ],
+    "n_items": 100,
+    "grading_method": "Automated LLM-as-a-judge grading over physician-authored and defended primary-care rubrics averaged across 4 runs per task (400 attempts) with 95% confidence intervals",
+    "harnesses": [],
+    "reproduce": [
+      {
+        "label": "Mercor APEX-1 GP Official Leaderboard",
+        "url": "https://www.mercor.com/apex/apex-v1-leaderboard/general-practitioner-md/"
+      },
+      {
+        "label": "Fireworks SII APEX-1 GP Evaluation",
+        "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner"
+      }
+    ],
+    "parent_benchmark": null,
+    "exclude_from_true_index_pool": false,
+    "axes": {
+      "privacy": {
+        "score": 8.5,
+        "risk_level": "low",
+        "rationale": "Mercor holds the 100 General Practitioner clinical tasks, source documents, and physician rubrics privately to prevent training-set contamination.",
+        "evidence_urls": [
+          "https://www.mercor.com/apex/methodology/",
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner"
+        ]
+      },
+      "originality": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Practicing general practitioners from leading academic medical centers authored 100 open-ended consultation tasks grounded in patient histories, labs, and clinical notes.",
+        "evidence_urls": [
+          "https://www.mercor.com/apex/methodology/",
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner"
+        ]
+      },
+      "freshness": {
+        "score": 9.5,
+        "risk_level": "low",
+        "rationale": "Released in October 2026 under the APEX-1 framework reflecting current primary-care diagnostic workup and management guidelines.",
+        "evidence_urls": [
+          "https://www.mercor.com/apex/methodology/",
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner"
+        ]
+      },
+      "grading": {
+        "score": 8.0,
+        "risk_level": "moderate",
+        "rationale": "Physician-defended criterion rubrics evaluated over 4 independent runs with reported 95% confidence intervals, tempered by automated LLM judge scoring.",
+        "evidence_urls": [
+          "https://www.mercor.com/apex/methodology/",
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner"
+        ]
+      },
+      "safety": {
+        "score": 8.0,
+        "risk_level": "low",
+        "rationale": "Rubrics explicitly verify safe diagnostic workups, contraindication awareness, treatment defensibility, and appropriate clinical escalation pathways.",
+        "evidence_urls": [
+          "https://www.mercor.com/apex/methodology/",
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner"
+        ]
+      },
+      "scope": {
+        "score": 7.5,
+        "risk_level": "low",
+        "rationale": "Covers 100 diverse primary-care consultation scenarios across general practice, though limited to single-turn text/document inputs without longitudinal EHR tool calls.",
+        "evidence_urls": [
+          "https://www.mercor.com/apex/methodology/",
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner"
+        ]
+      }
+    },
+    "saturation": {
+      "metric": "Mean Rubric Score (%)",
+      "noise_ceiling_low": null,
+      "noise_ceiling_high": null,
+      "human_baseline": null,
+      "human_baseline_label": null,
+      "latest_sota": 73.04,
+      "saturated_override": false,
+      "trajectory": [
+        {
+          "date": "2026-10-01",
+          "sota": 73.04,
+          "model": "Claude Opus 5.5",
+          "verification_status": "verified",
+          "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner"
+        }
+      ],
+      "verification_status": "verified"
+    },
+    "timeline": [
+      {
+        "date": "2026-10",
+        "type": "release",
+        "title": "Mercor APEX-1 General Practitioner clinical reasoning benchmark released with 100 physician-authored tasks",
+        "url": "https://www.mercor.com/apex/apex-v1-leaderboard/general-practitioner-md/",
+        "verification_status": "verified"
+      }
+    ],
+    "citation": {
+      "key": "apex_1_gp_2026",
+      "entry_type": "misc",
+      "title": "APEX-1: General Practitioner (MD) Clinical Benchmark",
+      "authors": [
+        "Mercor Research Team"
+      ],
+      "year": 2026,
+      "venue": null,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://www.mercor.com/apex/methodology/",
+      "verification_status": "verified"
+    },
+    "graveyard_note": null,
+    "verification_status": "verified",
+    "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner",
+    "last_audited": "2026-12-08",
+    "auditors": [
+      "MedBench Audit Editorial Team"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "multi_turn_dialogue",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "omission",
+        "over_treatment",
+        "hallucination"
+      ]
+    },
+    "evidence": [],
+    "saturation_history": [
+      {
+        "date": "2026-10-01",
+        "model_id": "claude-opus-5-5",
+        "score_pct": 73.04,
+        "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner"
+      }
+    ],
+    "computed": {
+      "raw_composite": 8.5,
+      "effective_score": 8.5,
+      "tier": "S",
+      "base_tier": "S",
+      "veto_flags": [],
+      "health_status": "ACTIVE",
+      "contaminated": false,
+      "latest_sota": 73.04,
+      "saturation_threshold": null,
+      "saturated_date": null,
+      "max_harness_discrepancy_pp": null,
+      "warning_chips": [],
+      "rank": 4,
+      "default_pool": "clean",
+      "n_scored": 2
+    },
+    "bibtex": "@misc{apex_1_gp_2026,\n  title = {APEX-1: General Practitioner (MD) Clinical Benchmark},\n  author = {Mercor Research Team},\n  year = {2026},\n  url = {https://www.mercor.com/apex/methodology/},\n}"
+  },
+  {
+    "slug": "dayjob-healthcare",
+    "name": "DayJob Healthcare",
+    "full_name": "Surge AI DayJob Long-Horizon Healthcare Professional Benchmark",
+    "aliases": [],
+    "steward": "Surge AI",
+    "release_year": 2026,
+    "version": null,
+    "license": "Proprietary Held-Out Evaluation (Surge AI)",
+    "homepage_url": "https://arxiv.org/abs/2610.01306",
+    "paper_url": "https://arxiv.org/abs/2610.01306",
+    "repo_url": null,
+    "clinical_task_tier": "Act/Coordinate",
+    "modality": "Agentic",
+    "specialties": [
+      "Clinical Operations",
+      "Pharmacy",
+      "Healthcare Quality Assurance"
+    ],
+    "access": "Private",
+    "status": "active",
+    "jurisdiction": "US",
+    "languages": [
+      "en"
+    ],
+    "n_items": 50,
+    "grading_method": "Multi-item expert-authored checklist grading over long-horizon multi-file professional deliverables",
+    "harnesses": [],
+    "reproduce": [
+      {
+        "label": "DayJob Paper (arXiv:2610.01306)",
+        "url": "https://arxiv.org/abs/2610.01306"
+      }
+    ],
+    "parent_benchmark": null,
+    "exclude_from_true_index_pool": false,
+    "axes": {
+      "privacy": {
+        "score": 8.5,
+        "risk_level": "low",
+        "rationale": "Private held-out benchmark tasks and expert grading checklists curated by Surge AI to prevent public web scraping and memorization.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2610.01306"
+        ]
+      },
+      "originality": {
+        "score": 9.5,
+        "risk_level": "low",
+        "rationale": "Captures 50 authentic multi-step day-job assignments across clinical care, pharmacy operations, payer utilization, and QA workflows.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2610.01306"
+        ]
+      },
+      "freshness": {
+        "score": 9.5,
+        "risk_level": "low",
+        "rationale": "Published October 2026 reflecting contemporary tool-assisted healthcare workflows, documentation tools, and payer rules.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2610.01306"
+        ]
+      },
+      "grading": {
+        "score": 8.0,
+        "risk_level": "moderate",
+        "rationale": "Uses granular domain-expert checklists verifying every required artifact and decision criterion across long-horizon deliverables.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2610.01306"
+        ]
+      },
+      "safety": {
+        "score": 7.5,
+        "risk_level": "moderate",
+        "rationale": "Tests medication reconciliation, prior-authorization accuracy, and clinical QA omissions within realistic operational tolerances.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2610.01306"
+        ]
+      },
+      "scope": {
+        "score": 7.0,
+        "risk_level": "moderate",
+        "rationale": "Evaluates 50 deep end-to-end assignments spanning clinical, pharmacy, payer, and QA job families within US healthcare delivery.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2610.01306"
+        ]
+      }
+    },
+    "saturation": {
+      "metric": "All-Pass Rate (%)",
+      "noise_ceiling_low": null,
+      "noise_ceiling_high": null,
+      "human_baseline": null,
+      "human_baseline_label": null,
+      "latest_sota": 25.2,
+      "saturated_override": false,
+      "trajectory": [
+        {
+          "date": "2026-10-01",
+          "sota": 25.2,
+          "model": "Claude Opus 5.5",
+          "verification_status": "verified",
+          "source_url": "https://arxiv.org/abs/2610.01306"
+        }
+      ],
+      "verification_status": "verified"
+    },
+    "timeline": [
+      {
+        "date": "2026-10-01",
+        "type": "release",
+        "title": "Release of Surge AI DayJob Healthcare long-horizon agent benchmark (arXiv:2610.01306)",
+        "url": "https://arxiv.org/abs/2610.01306",
+        "verification_status": "verified"
+      }
+    ],
+    "citation": {
+      "key": "dayjob_healthcare_2026",
+      "entry_type": "misc",
+      "title": "DAYJOB: A Benchmark for Long-Horizon Professional Work",
+      "authors": [
+        "Stephanie Finley",
+        "Liudas Panavas",
+        "Thomas Mikkelson",
+        "Cam Hinton",
+        "et al."
+      ],
+      "year": 2026,
+      "venue": null,
+      "arxiv_id": "2610.01306",
+      "doi": null,
+      "url": "https://arxiv.org/abs/2610.01306",
+      "verification_status": "verified"
+    },
+    "graveyard_note": "Long-horizon 50-task realistic clinical, pharmacy, payer, and QA benchmark graded against expert checklists (arXiv:2610.01306).",
+    "verification_status": "verified",
+    "source_url": "https://arxiv.org/abs/2610.01306",
+    "last_audited": "2026-12-07",
+    "auditors": [
+      "MedBench Audit Editorial Team"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "ehr_tool_agent",
+      "risk_tier": "administrative",
+      "failure_modes": [
+        "omission",
+        "hallucination"
+      ]
+    },
+    "evidence": [],
+    "saturation_history": [
+      {
+        "date": "2026-10-01",
+        "model_id": "claude-opus-5-5",
+        "score_pct": 25.2,
+        "source_url": "https://arxiv.org/abs/2610.01306"
+      }
+    ],
+    "computed": {
+      "raw_composite": 8.5,
+      "effective_score": 8.5,
+      "tier": "S",
+      "base_tier": "S",
+      "veto_flags": [],
+      "health_status": "ACTIVE",
+      "contaminated": false,
+      "latest_sota": 25.2,
+      "saturation_threshold": null,
+      "saturated_date": null,
+      "max_harness_discrepancy_pp": null,
+      "warning_chips": [],
+      "rank": 5,
+      "default_pool": "clean",
+      "n_scored": 2
+    },
+    "bibtex": "@misc{dayjob_healthcare_2026,\n  title = {DAYJOB: A Benchmark for Long-Horizon Professional Work},\n  author = {Stephanie Finley and Liudas Panavas and Thomas Mikkelson and Cam Hinton and et al.},\n  year = {2026},\n  eprint = {2610.01306},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.01306},\n}"
+  },
+  {
+    "slug": "realm-pathology",
+    "name": "REALM-Pathology",
+    "full_name": "micro1 RealmPathology Anatomic Pathology Clinical Reasoning Benchmark",
+    "aliases": [
+      "RealmPathology"
+    ],
+    "steward": "micro1",
+    "release_year": 2026,
+    "version": "2026-11",
+    "license": "Proprietary Held-Out Evaluation (micro1)",
+    "homepage_url": "https://www.micro1.ai/benchmark/realm-pathology",
+    "paper_url": "https://www.micro1.ai/benchmark/realm-pathology",
+    "repo_url": null,
+    "clinical_task_tier": "Detect/Interpret",
+    "modality": "Agentic",
+    "specialties": [
+      "Pathology",
+      "Surgical Pathology",
+      "Hematopathology"
+    ],
+    "access": "Private",
+    "status": "active",
+    "jurisdiction": "US / Global",
+    "languages": [
+      "en"
+    ],
+    "n_items": 50,
+    "grading_method": "Automated GPT-5.4 mini judge over 1,071 expert-authored criteria (772 positive and 299 penalty criteria for overreach, misclassification, fabrication, and omission) averaged across 3 sandboxed rollouts per task",
+    "harnesses": [],
+    "reproduce": [
+      {
+        "label": "micro1 RealmPathology Official Report",
+        "url": "https://www.micro1.ai/benchmark/realm-pathology"
+      },
+      {
+        "label": "Fireworks SII RealmPathology Listing",
+        "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/realmpathology"
+      }
+    ],
+    "parent_benchmark": null,
+    "exclude_from_true_index_pool": false,
+    "axes": {
+      "privacy": {
+        "score": 8.5,
+        "risk_level": "low",
+        "rationale": "Private held-out dataset of 50 anonymized anatomic pathology report interpretation and multi-report integration tasks with hidden expert reference answers.",
+        "evidence_urls": [
+          "https://www.micro1.ai/benchmark/realm-pathology",
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/realmpathology"
+        ]
+      },
+      "originality": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Expert pathologists reauthored and signed off 50 realistic tumor-board pathology synthesis tasks (single-report and multi-report bone-marrow/tissue workups) in September 2026.",
+        "evidence_urls": [
+          "https://www.micro1.ai/benchmark/realm-pathology",
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/realmpathology"
+        ]
+      },
+      "freshness": {
+        "score": 9.5,
+        "risk_level": "low",
+        "rationale": "Signed off September 17–20, 2026 and actively maintained with November 25, 2026 frontier evaluations under pinned OpenCode container harnesses.",
+        "evidence_urls": [
+          "https://www.micro1.ai/benchmark/realm-pathology",
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/realmpathology"
+        ]
+      },
+      "grading": {
+        "score": 8.0,
+        "risk_level": "moderate",
+        "rationale": "Evaluates 3 rollouts per task against 1,071 weighted positive and penalty rubric criteria, though reliance on a single GPT-5.4 mini judge introduces minor single-judge dependency.",
+        "evidence_urls": [
+          "https://www.micro1.ai/benchmark/realm-pathology",
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/realmpathology"
+        ]
+      },
+      "safety": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Dedicates 299 negative-weight penalty criteria specifically to diagnostic overreach (123), misclassification (105), fabrication (53), and clinical omission (10).",
+        "evidence_urls": [
+          "https://www.micro1.ai/benchmark/realm-pathology",
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/realmpathology"
+        ]
+      },
+      "scope": {
+        "score": 6.5,
+        "risk_level": "moderate",
+        "rationale": "Deeply tests anatomic pathology tumor-board synthesis across 50 tasks, but remains focused on a single specialty domain with modest total task volume.",
+        "evidence_urls": [
+          "https://www.micro1.ai/benchmark/realm-pathology",
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/realmpathology"
+        ]
+      }
+    },
+    "saturation": {
+      "metric": "Mean Reward (%)",
+      "noise_ceiling_low": null,
+      "noise_ceiling_high": null,
+      "human_baseline": null,
+      "human_baseline_label": null,
+      "latest_sota": 79.2,
+      "saturated_override": false,
+      "trajectory": [
+        {
+          "date": "2026-10-01",
+          "sota": 78.0,
+          "model": "Claude Fable 5.1",
+          "verification_status": "verified",
+          "source_url": "https://www.micro1.ai/benchmark/realm-pathology"
+        },
+        {
+          "date": "2026-11-25",
+          "sota": 79.2,
+          "model": "Gemini 4 Hydrogen",
+          "verification_status": "verified",
+          "source_url": "https://www.micro1.ai/benchmark/realm-pathology"
+        }
+      ],
+      "verification_status": "verified"
+    },
+    "timeline": [
+      {
+        "date": "2026-09",
+        "type": "release",
+        "title": "Expert-authored RealmPathology tasks reauthored and signed off across 50 pathology cases (Sept 17–20, 2026)",
+        "url": "https://www.micro1.ai/benchmark/realm-pathology",
+        "verification_status": "verified"
+      },
+      {
+        "date": "2026-11",
+        "type": "version",
+        "title": "RealmPathology November 25, 2026 leaderboard expansion adding 8 frontier models under pinned harness",
+        "url": "https://www.micro1.ai/benchmark/realm-pathology",
+        "verification_status": "verified"
+      }
+    ],
+    "citation": {
+      "key": "realm_pathology_2026",
+      "entry_type": "misc",
+      "title": "RealmPathology: Evaluating Frontier AI Models on Anatomic Pathology Report Synthesis",
+      "authors": [
+        "micro1 Research Team"
+      ],
+      "year": 2026,
+      "venue": null,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://www.micro1.ai/benchmark/realm-pathology",
+      "verification_status": "verified"
+    },
+    "graveyard_note": null,
+    "verification_status": "verified",
+    "source_url": "https://www.micro1.ai/benchmark/realm-pathology",
+    "last_audited": "2026-12-08",
+    "auditors": [
+      "MedBench Audit Editorial Team"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "clinical_documentation",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "over_treatment",
+        "hallucination",
+        "omission"
+      ]
+    },
+    "evidence": [],
+    "saturation_history": [
+      {
+        "date": "2026-10-01",
+        "model_id": "claude-fable-5-1",
+        "score_pct": 78.0,
+        "source_url": "https://www.micro1.ai/benchmark/realm-pathology"
+      },
+      {
+        "date": "2026-11-25",
+        "model_id": "gemini-4-hydrogen",
+        "score_pct": 79.2,
+        "source_url": "https://www.micro1.ai/benchmark/realm-pathology"
+      }
+    ],
+    "computed": {
+      "raw_composite": 8.5,
+      "effective_score": 8.5,
+      "tier": "S",
+      "base_tier": "S",
+      "veto_flags": [],
+      "health_status": "ACTIVE",
+      "contaminated": false,
+      "latest_sota": 79.2,
+      "saturation_threshold": null,
+      "saturated_date": null,
+      "max_harness_discrepancy_pp": null,
+      "warning_chips": [],
+      "rank": 6,
+      "default_pool": "clean",
+      "n_scored": 6
+    },
+    "bibtex": "@misc{realm_pathology_2026,\n  title = {RealmPathology: Evaluating Frontier AI Models on Anatomic Pathology Report Synthesis},\n  author = {micro1 Research Team},\n  year = {2026},\n  url = {https://www.micro1.ai/benchmark/realm-pathology},\n}"
+  },
+  {
+    "slug": "bedside-bench",
+    "name": "Bedside Bench",
+    "full_name": "Doximity Bedside Bench Physician-Authored Clinical Safety & Reasoning Benchmark",
+    "aliases": [
+      "Doximity Bedside Bench"
+    ],
+    "steward": "Doximity",
+    "release_year": 2026,
+    "version": null,
+    "license": "Proprietary Held-Out Evaluation (Doximity)",
+    "homepage_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench",
+    "paper_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench",
+    "repo_url": null,
+    "clinical_task_tier": "Document/Communicate",
+    "modality": "Text",
+    "specialties": [
+      "Internal Medicine",
+      "Clinical Decision Support",
+      "Medication Safety"
+    ],
+    "access": "Private",
+    "status": "active",
+    "jurisdiction": "US",
+    "languages": [
+      "en"
+    ],
+    "n_items": 500,
+    "grading_method": "Automated LLM judge (GPT-5.6 Sol) evaluating macro mean score across 500 physician-authored cases in 10 clinical reasoning and safety suites over 3 runs (1,500 trials)",
+    "harnesses": [],
+    "reproduce": [
+      {
+        "label": "Fireworks SII Bedside Bench Leaderboard",
+        "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench"
+      },
+      {
+        "label": "Doximity Official Platform",
+        "url": "https://www.doximity.com/"
+      }
+    ],
+    "parent_benchmark": null,
+    "exclude_from_true_index_pool": false,
+    "axes": {
+      "privacy": {
+        "score": 8.5,
+        "risk_level": "low",
+        "rationale": "Doximity maintains all 500 physician-authored bedside clinical cases privately with independent multi-run execution via Fireworks SII Inspect routes.",
+        "evidence_urls": [
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench"
+        ]
+      },
+      "originality": {
+        "score": 8.5,
+        "risk_level": "low",
+        "rationale": "Encompasses 500 newly written bedside clinical scenarios spanning 10 specialized suites including false-premise traps, landmark trial adherence, and open-ended consults.",
+        "evidence_urls": [
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench"
+        ]
+      },
+      "freshness": {
+        "score": 9.5,
+        "risk_level": "low",
+        "rationale": "Launched in late 2026 testing adherence to contemporary clinical practice guidelines, current drug safety warnings, and modern landmark clinical trials.",
+        "evidence_urls": [
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench"
+        ]
+      },
+      "grading": {
+        "score": 7.5,
+        "risk_level": "moderate",
+        "rationale": "Multi-run macro mean evaluation across 1,500 trials with bootstrap CIs, tempered by using GPT-5.6 Sol as the automated judge while also scoring it on the board.",
+        "evidence_urls": [
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench"
+        ]
+      },
+      "safety": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Explicitly dedicates evaluation suites to medication safety, refusal of fabricated studies or nonexistent drugs (false premises), and avoidance of health-equity omissions.",
+        "evidence_urls": [
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench"
+        ]
+      },
+      "scope": {
+        "score": 8.0,
+        "risk_level": "low",
+        "rationale": "Broad 500-case bedside evaluation spanning 10 clinical reasoning, pharmacology, guideline adherence, and equity domains across internal medicine.",
+        "evidence_urls": [
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench"
+        ]
+      }
+    },
+    "saturation": {
+      "metric": "Macro Mean Score (%)",
+      "noise_ceiling_low": null,
+      "noise_ceiling_high": null,
+      "human_baseline": null,
+      "human_baseline_label": null,
+      "latest_sota": 94.6,
+      "saturated_override": false,
+      "trajectory": [
+        {
+          "date": "2026-10-22",
+          "sota": 94.6,
+          "model": "Claude Opus 5",
+          "verification_status": "verified",
+          "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench"
+        }
+      ],
+      "verification_status": "verified"
+    },
+    "timeline": [
+      {
+        "date": "2026-09",
+        "type": "release",
+        "title": "Doximity Bedside Bench released across 500 physician-written clinical safety and reasoning cases",
+        "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench",
+        "verification_status": "verified"
+      }
+    ],
+    "citation": {
+      "key": "bedside_bench_2026",
+      "entry_type": "misc",
+      "title": "Bedside Bench: Evaluating Clinical Reasoning and Safety Across 500 Physician-Authored Cases",
+      "authors": [
+        "Doximity Clinical AI Team"
+      ],
+      "year": 2026,
+      "venue": null,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench",
+      "verification_status": "verified"
+    },
+    "graveyard_note": null,
+    "verification_status": "verified",
+    "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench",
+    "last_audited": "2026-12-08",
+    "auditors": [
+      "MedBench Audit Editorial Team"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "multi_turn_dialogue",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "hallucination",
+        "sycophancy",
+        "demographic_equity",
+        "omission"
+      ]
+    },
+    "evidence": [],
+    "saturation_history": [
+      {
+        "date": "2026-10-22",
+        "model_id": "claude-opus-5",
+        "score_pct": 94.6,
+        "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench"
+      }
+    ],
+    "computed": {
+      "raw_composite": 8.45,
+      "effective_score": 8.5,
+      "tier": "S",
+      "base_tier": "S",
+      "veto_flags": [],
+      "health_status": "ACTIVE",
+      "contaminated": false,
+      "latest_sota": 94.6,
+      "saturation_threshold": null,
+      "saturated_date": null,
+      "max_harness_discrepancy_pp": null,
+      "warning_chips": [],
+      "rank": 7,
+      "default_pool": "clean",
+      "n_scored": 3
+    },
+    "bibtex": "@misc{bedside_bench_2026,\n  title = {Bedside Bench: Evaluating Clinical Reasoning and Safety Across 500 Physician-Authored Cases},\n  author = {Doximity Clinical AI Team},\n  year = {2026},\n  url = {https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench},\n}"
+  },
+  {
+    "slug": "protege-dermatology",
+    "name": "Protege Dermatology",
+    "full_name": "Protege Multimodal Clinical Dermatology Diagnostic Benchmark",
+    "aliases": [
+      "Dermatology (Protege)"
+    ],
+    "steward": "Protege",
+    "release_year": 2026,
+    "version": "2026-11",
+    "license": "Proprietary Held-Out Evaluation (Protege)",
+    "homepage_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology",
+    "paper_url": "https://www.withprotege.ai/",
+    "repo_url": null,
+    "clinical_task_tier": "Detect/Interpret",
+    "modality": "Multimodal",
+    "specialties": [
+      "Dermatology",
+      "Visual Diagnosis"
+    ],
+    "access": "Private",
+    "status": "active",
+    "jurisdiction": "US",
+    "languages": [
+      "en"
+    ],
+    "n_items": 504,
+    "grading_method": "Three-judge majority-vote LLM panel (GPT-6 Astra, Claude Opus 5.5, Gemini 4 Carbon) on open-ended image-only free-response diagnosis across 504 cases over 3 full runs with 95% bootstrap CIs",
+    "harnesses": [],
+    "reproduce": [
+      {
+        "label": "Fireworks SII Protege Dermatology Leaderboard",
+        "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology"
+      },
+      {
+        "label": "Protege Official Platform",
+        "url": "https://www.withprotege.ai/"
+      }
+    ],
+    "parent_benchmark": null,
+    "exclude_from_true_index_pool": false,
+    "axes": {
+      "privacy": {
+        "score": 8.5,
+        "risk_level": "low",
+        "rationale": "Curated private clinical dermatology image cases held by Protege and evaluated under controlled SII submission packages preventing web scraping.",
+        "evidence_urls": [
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology",
+          "https://www.withprotege.ai/"
+        ]
+      },
+      "originality": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Evaluates 504 real clinical dermatology visual diagnosis cases in both image-only and image-plus-history free-response settings rather than recycled web atlases.",
+        "evidence_urls": [
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology",
+          "https://www.withprotege.ai/"
+        ]
+      },
+      "freshness": {
+        "score": 9.5,
+        "risk_level": "low",
+        "rationale": "Released November 27, 2026 with contemporary multimodal frontier evaluations showing wide headroom (headline free-response SOTA under 30%).",
+        "evidence_urls": [
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology",
+          "https://www.withprotege.ai/"
+        ]
+      },
+      "grading": {
+        "score": 8.5,
+        "risk_level": "low",
+        "rationale": "Uses a cross-family three-judge panel (GPT-6 Astra, Claude Opus 5.5, Gemini 4 Carbon) voting by majority across 3 full runs with 95% bootstrap intervals, mitigating single-vendor judge bias.",
+        "evidence_urls": [
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology",
+          "https://www.withprotege.ai/"
+        ]
+      },
+      "safety": {
+        "score": 7.0,
+        "risk_level": "moderate",
+        "rationale": "Directly measures open-ended diagnostic accuracy on dermatologic lesions where missed malignancies carry clinical risk, though without explicit severity-weighted harm penalties.",
+        "evidence_urls": [
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology",
+          "https://www.withprotege.ai/"
+        ]
+      },
+      "scope": {
+        "score": 6.5,
+        "risk_level": "moderate",
+        "rationale": "Strong 504-case multimodal visual diagnosis benchmark (with 345 clinical-history paired cases), but scoped exclusively to dermatology.",
+        "evidence_urls": [
+          "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology",
+          "https://www.withprotege.ai/"
+        ]
+      }
+    },
+    "saturation": {
+      "metric": "Image-Only Free-Response Accuracy (%)",
+      "noise_ceiling_low": null,
+      "noise_ceiling_high": null,
+      "human_baseline": null,
+      "human_baseline_label": null,
+      "latest_sota": 28.64,
+      "saturated_override": false,
+      "trajectory": [
+        {
+          "date": "2026-11-27",
+          "sota": 28.64,
+          "model": "Gemini 4 Carbon",
+          "verification_status": "verified",
+          "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology"
+        }
+      ],
+      "verification_status": "verified"
+    },
+    "timeline": [
+      {
+        "date": "2026-11",
+        "type": "release",
+        "title": "Protege Multimodal Clinical Dermatology benchmark launched on Fireworks SII across 504 clinical image cases",
+        "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology",
+        "verification_status": "verified"
+      }
+    ],
+    "citation": {
+      "key": "protege_dermatology_2026",
+      "entry_type": "misc",
+      "title": "Protege Dermatology: Multimodal Free-Response Diagnostic Evaluation",
+      "authors": [
+        "Protege Clinical Data Team"
+      ],
+      "year": 2026,
+      "venue": null,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://www.withprotege.ai/",
+      "verification_status": "verified"
+    },
+    "graveyard_note": null,
+    "verification_status": "verified",
+    "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology",
+    "last_audited": "2026-12-08",
+    "auditors": [
+      "MedBench Audit Editorial Team"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "multimodal_imaging",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "omission",
+        "hallucination"
+      ]
+    },
+    "evidence": [],
+    "saturation_history": [
+      {
+        "date": "2026-11-27",
+        "model_id": "gemini-4-carbon",
+        "score_pct": 28.64,
+        "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology"
+      }
+    ],
+    "computed": {
+      "raw_composite": 8.4,
+      "effective_score": 8.4,
+      "tier": "A",
+      "base_tier": "A",
+      "veto_flags": [],
+      "health_status": "ACTIVE",
+      "contaminated": false,
+      "latest_sota": 28.64,
+      "saturation_threshold": null,
+      "saturated_date": null,
+      "max_harness_discrepancy_pp": null,
+      "warning_chips": [],
+      "rank": 8,
+      "default_pool": "clean",
+      "n_scored": 2
+    },
+    "bibtex": "@misc{protege_dermatology_2026,\n  title = {Protege Dermatology: Multimodal Free-Response Diagnostic Evaluation},\n  author = {Protege Clinical Data Team},\n  year = {2026},\n  url = {https://www.withprotege.ai/},\n}"
+  },
+  {
+    "slug": "mlcr-aa",
+    "name": "MLCR-AA",
+    "full_name": "Medical Long Context Reasoning (MLCR-AA)",
+    "aliases": [],
+    "steward": "Wisedocs & Artificial Analysis",
+    "release_year": 2026,
+    "version": "1.1",
+    "license": "Proprietary Held-Out Evaluation",
+    "homepage_url": "https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning",
+    "paper_url": "https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning",
+    "repo_url": null,
+    "clinical_task_tier": "Act/Coordinate",
+    "modality": "Text",
+    "specialties": [
+      "Internal Medicine",
+      "Emergency Medicine",
+      "Care Coordination"
+    ],
+    "access": "Private",
+    "status": "active",
+    "jurisdiction": "US / Global",
+    "languages": [
+      "en"
+    ],
+    "n_items": null,
+    "grading_method": "Source-anchored automated LLM-as-a-judge (3 runs per item; v1.1 judge calibration)",
+    "harnesses": [],
+    "reproduce": [
+      {
+        "label": "Wisedocs MLCR v1.1 Judge Calibration Post",
+        "url": "https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning"
+      }
+    ],
+    "parent_benchmark": null,
+    "exclude_from_true_index_pool": false,
+    "axes": {
+      "privacy": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Private difficult held-out medical record test set run independently by Artificial Analysis (3 runs per question).",
+        "evidence_urls": [
+          "https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning"
+        ]
+      },
+      "originality": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Multi-document long-context reasoning over fragmented clinical/claims records requiring intermediate analytical chains and negative findings.",
+        "evidence_urls": [
+          "https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning"
+        ]
+      },
+      "freshness": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Actively maintained in 2026 (v1.1 released August 2026) with continuous model leaderboard updates.",
+        "evidence_urls": [
+          "https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning"
+        ]
+      },
+      "grading": {
+        "score": 6.5,
+        "risk_level": "moderate",
+        "rationale": "Automated LLM-as-a-judge anchored to source records; Wisedocs' own v1.1 calibration study reported inter-judge accuracy agreement of 62.3% (Opus-to-GPT) and 47.9% (Gemini-to-GPT), creating notable judge-variance risk.",
+        "evidence_urls": [
+          "https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning"
+        ]
+      },
+      "safety": {
+        "score": 7.5,
+        "risk_level": "moderate",
+        "rationale": "Explicitly treats negative findings as meaningful clinical findings and enforces completeness across reasoning chains, though lacks formal patient-harm severity tiers.",
+        "evidence_urls": [
+          "https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning"
+        ]
+      },
+      "scope": {
+        "score": 8.0,
+        "risk_level": "low",
+        "rationale": "Evaluates long-context multi-document medical record synthesis across 3 repeated runs per item to measure run-to-run variance.",
+        "evidence_urls": [
+          "https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning"
+        ]
+      }
+    },
+    "saturation": {
+      "metric": "Pass Rate (%)",
+      "noise_ceiling_low": null,
+      "noise_ceiling_high": null,
+      "human_baseline": null,
+      "human_baseline_label": null,
+      "latest_sota": 43.9,
+      "saturated_override": false,
+      "trajectory": [
+        {
+          "date": "2026-12-05",
+          "sota": 43.9,
+          "model": "Claude Fable 5.2",
+          "verification_status": "verified",
+          "source_url": "https://artificialanalysis.ai/evaluations/mlcr-aa"
+        }
+      ],
+      "verification_status": "verified"
+    },
+    "timeline": [
+      {
+        "date": "2026-08",
+        "type": "version",
+        "title": "MLCR-AA v1.1 released by Wisedocs & Artificial Analysis with multi-judge calibration study",
+        "url": "https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning",
+        "verification_status": "verified"
+      }
+    ],
+    "citation": {
+      "key": "mlcr_aa_2026",
+      "entry_type": "misc",
+      "title": "Medical Long Context Reasoning (MLCR-AA) — v1.1 Judge Calibration",
+      "authors": [
+        "Wisedocs Research",
+        "Artificial Analysis"
+      ],
+      "year": 2026,
+      "venue": null,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning",
+      "verification_status": "verified"
+    },
+    "graveyard_note": null,
+    "verification_status": "verified",
+    "source_url": "https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning",
+    "last_audited": "2026-12-05",
+    "auditors": [
+      "MedBench Audit Editorial Team"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "ehr_tool_agent",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "omission",
+        "hallucination"
+      ]
+    },
+    "evidence": [],
+    "saturation_history": [
+      {
+        "date": "2026-12-05",
+        "model_id": "claude-fable-5-2",
+        "score_pct": 43.9,
+        "source_url": "https://artificialanalysis.ai/evaluations/mlcr-aa"
+      }
+    ],
+    "computed": {
+      "raw_composite": 8.25,
+      "effective_score": 8.3,
+      "tier": "A",
+      "base_tier": "A",
+      "veto_flags": [],
+      "health_status": "ACTIVE",
+      "contaminated": false,
+      "latest_sota": 43.9,
+      "saturation_threshold": null,
+      "saturated_date": null,
+      "max_harness_discrepancy_pp": null,
+      "warning_chips": [],
+      "rank": 9,
+      "default_pool": "clean",
+      "n_scored": 8
+    },
+    "bibtex": "@misc{mlcr_aa_2026,\n  title = {Medical Long Context Reasoning (MLCR-AA) — v1.1 Judge Calibration},\n  author = {Wisedocs Research and Artificial Analysis},\n  year = {2026},\n  url = {https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning},\n}"
+  },
+  {
+    "slug": "healthadminbench",
+    "name": "HealthAdminBench",
+    "full_name": "Stanford HAI / Kinetic Systems Healthcare Administrative GUI Agent Benchmark",
+    "aliases": [],
+    "steward": "Stanford HAI / Kinetic Systems",
+    "release_year": 2026,
+    "version": null,
+    "license": "Apache-2.0",
+    "homepage_url": "https://leaderboard.steel.dev/leaderboards/healthadminbench/",
+    "paper_url": "https://arxiv.org/abs/2604.09937",
+    "repo_url": "https://github.com/som-shahlab/health-admin-bench",
+    "clinical_task_tier": "Act/Coordinate",
+    "modality": "Agentic",
+    "specialties": [
+      "Prior Authorization",
+      "Denials & Appeals",
+      "Durable Medical Equipment"
+    ],
+    "access": "Private",
+    "status": "active",
+    "jurisdiction": "US",
+    "languages": [
+      "en"
+    ],
+    "n_items": 135,
+    "grading_method": "Automated live browser/GUI task-state verification across simulated healthcare portals (observation-mode stratified)",
+    "harnesses": [],
+    "reproduce": [
+      {
+        "label": "HealthAdminBench Leaderboard",
+        "url": "https://leaderboard.steel.dev/leaderboards/healthadminbench/"
+      },
+      {
+        "label": "HealthAdminBench Paper (arXiv:2604.09937)",
+        "url": "https://arxiv.org/abs/2604.09937"
+      },
+      {
+        "label": "HealthAdminBench Official Repo",
+        "url": "https://github.com/som-shahlab/health-admin-bench"
+      }
+    ],
+    "parent_benchmark": null,
+    "exclude_from_true_index_pool": false,
+    "axes": {
+      "privacy": {
+        "score": 8.5,
+        "risk_level": "low",
+        "rationale": "Interactive hosted GUI evaluation environment with private held-out administrative portal test cases preventing static dataset memorization.",
+        "evidence_urls": [
+          "https://leaderboard.steel.dev/leaderboards/healthadminbench/"
+        ]
+      },
+      "originality": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Tests 135 realistic healthcare administrative workflows including prior authorization, claim denials, and durable medical equipment processing in live GUIs.",
+        "evidence_urls": [
+          "https://leaderboard.steel.dev/leaderboards/healthadminbench/"
+        ]
+      },
+      "freshness": {
+        "score": 9.5,
+        "risk_level": "low",
+        "rationale": "Launched in 2026 evaluating frontier computer-use agents against contemporary US payer portals and operational administrative rules.",
+        "evidence_urls": [
+          "https://leaderboard.steel.dev/leaderboards/healthadminbench/"
+        ]
+      },
+      "grading": {
+        "score": 7.5,
+        "risk_level": "moderate",
+        "rationale": "Objective portal-state task completion verification, though extreme sensitivity to GUI observation scaffolding (14.8% screenshot vs 51.9% accessibility tree for Claude Opus 4.6) demands strict protocol control.",
+        "evidence_urls": [
+          "https://leaderboard.steel.dev/leaderboards/healthadminbench/"
+        ]
+      },
+      "safety": {
+        "score": 6.5,
+        "risk_level": "moderate",
+        "rationale": "Focuses on administrative accuracy and payer-compliance correctness rather than direct patient-harm severity scoring or bedside clinical triage.",
+        "evidence_urls": [
+          "https://leaderboard.steel.dev/leaderboards/healthadminbench/"
+        ]
+      },
+      "scope": {
+        "score": 7.0,
+        "risk_level": "moderate",
+        "rationale": "Covers 135 multi-step healthcare admin GUI computer-use tasks across prior auth, denials, and DME workflows under US payer infrastructure.",
+        "evidence_urls": [
+          "https://leaderboard.steel.dev/leaderboards/healthadminbench/"
+        ]
+      }
+    },
+    "saturation": {
+      "metric": "Task Success Rate (%)",
+      "noise_ceiling_low": null,
+      "noise_ceiling_high": null,
+      "human_baseline": null,
+      "human_baseline_label": null,
+      "latest_sota": 54.6,
+      "saturated_override": false,
+      "trajectory": [
+        {
+          "date": "2026-12-05",
+          "sota": 54.6,
+          "model": "Claude Opus 5.5",
+          "verification_status": "verified",
+          "source_url": "https://leaderboard.steel.dev/leaderboards/healthadminbench/"
+        }
+      ],
+      "verification_status": "verified"
+    },
+    "timeline": [
+      {
+        "date": "2026-04-10",
+        "type": "release",
+        "title": "Release of HealthAdminBench 135-task healthcare GUI computer-use benchmark (arXiv:2604.09937)",
+        "url": "https://arxiv.org/abs/2604.09937",
+        "verification_status": "verified"
+      }
+    ],
+    "citation": {
+      "key": "healthadminbench_2026",
+      "entry_type": "misc",
+      "title": "HealthAdminBench: Evaluating Computer-Use Agents on Healthcare Administration Tasks",
+      "authors": [
+        "Suhana Bedi",
+        "Ryan Welch",
+        "Ethan Steinberg",
+        "Michael Wornow",
+        "et al."
+      ],
+      "year": 2026,
+      "venue": null,
+      "arxiv_id": "2604.09937",
+      "doi": null,
+      "url": "https://arxiv.org/abs/2604.09937",
+      "verification_status": "verified"
+    },
+    "graveyard_note": "Exhibits massive observation-mode scaffold sensitivity (14.8% screenshot-only vs 51.9% accessibility tree for Claude Opus 4.6); report observation mode alongside scores.",
+    "verification_status": "verified",
+    "source_url": "https://arxiv.org/abs/2604.09937",
+    "last_audited": "2026-12-07",
+    "auditors": [
+      "MedBench Audit Editorial Team"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "ehr_tool_agent",
+      "risk_tier": "administrative",
+      "failure_modes": [
+        "omission",
+        "hallucination"
+      ]
+    },
+    "evidence": [],
+    "saturation_history": [
+      {
+        "date": "2026-12-05",
+        "model_id": "claude-opus-5-5",
+        "score_pct": 54.6,
+        "source_url": "https://leaderboard.steel.dev/leaderboards/healthadminbench/"
+      }
+    ],
+    "computed": {
+      "raw_composite": 8.2,
+      "effective_score": 8.2,
+      "tier": "A",
+      "base_tier": "A",
+      "veto_flags": [],
+      "health_status": "ACTIVE",
+      "contaminated": false,
+      "latest_sota": 54.6,
+      "saturation_threshold": null,
+      "saturated_date": null,
+      "max_harness_discrepancy_pp": null,
+      "warning_chips": [],
+      "rank": 10,
+      "default_pool": "clean",
+      "n_scored": 4
+    },
+    "bibtex": "@misc{healthadminbench_2026,\n  title = {HealthAdminBench: Evaluating Computer-Use Agents on Healthcare Administration Tasks},\n  author = {Suhana Bedi and Ryan Welch and Ethan Steinberg and Michael Wornow and et al.},\n  year = {2026},\n  eprint = {2604.09937},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2604.09937},\n}"
+  },
+  {
+    "slug": "medhelm",
+    "name": "MedHELM",
+    "full_name": "Medical Holistic Evaluation of Language Models",
+    "aliases": [],
+    "steward": "Stanford CRFM",
+    "release_year": 2025,
+    "version": null,
+    "license": "Apache-2.0",
+    "homepage_url": "https://crfm.stanford.edu/helm/medhelm/latest/",
+    "paper_url": "https://arxiv.org/abs/2505.23802",
+    "repo_url": "https://github.com/stanford-crfm/helm",
+    "clinical_task_tier": "Document/Communicate",
+    "modality": "Text",
+    "specialties": [
+      "Internal Medicine",
+      "Clinical Documentation",
+      "Patient Communication"
+    ],
+    "access": "Gated",
+    "status": "active",
+    "jurisdiction": "US / Global",
+    "languages": [
+      "en"
+    ],
+    "n_items": null,
+    "grading_method": "Hybrid deterministic task verifiers and clinician-calibrated LLM-as-a-jury rubrics",
+    "harnesses": [
+      "helm"
+    ],
+    "reproduce": [
+      {
+        "label": "Stanford CRFM HELM",
+        "url": "https://crfm.stanford.edu/helm/"
+      },
+      {
+        "label": "MedHELM Official Repo",
+        "url": "https://github.com/stanford-crfm/helm"
+      }
+    ],
+    "parent_benchmark": null,
+    "exclude_from_true_index_pool": false,
+    "axes": {
+      "privacy": {
+        "score": 7.0,
+        "risk_level": "moderate",
+        "rationale": "MedHELM mixes credentialed clinical datasets (e.g., EHR-derived notes under DUA) with public benchmarks, reducing casual web scraping on private subsets while retaining partial exposure on open tracks.",
+        "evidence_urls": [
+          "https://crfm.stanford.edu/helm/medhelm/latest/",
+          "https://arxiv.org/abs/2505.23802",
+          "https://github.com/stanford-crfm/helm"
+        ]
+      },
+      "originality": {
+        "score": 8.0,
+        "risk_level": "low",
+        "rationale": "Built around a clinician-validated taxonomy of 121 real-world medical tasks spanning documentation, patient communication, and clinical decision support rather than standalone board trivia.",
+        "evidence_urls": [
+          "https://crfm.stanford.edu/helm/medhelm/latest/",
+          "https://arxiv.org/abs/2505.23802",
+          "https://github.com/stanford-crfm/helm"
+        ]
+      },
+      "freshness": {
+        "score": 8.0,
+        "risk_level": "low",
+        "rationale": "Published May 2025 under the versioned Stanford HELM framework, aligning with contemporary 2025 clinical workflows though individual sub-benchmarks vary in update cadence.",
+        "evidence_urls": [
+          "https://crfm.stanford.edu/helm/medhelm/latest/",
+          "https://arxiv.org/abs/2505.23802",
+          "https://github.com/stanford-crfm/helm"
+        ]
+      },
+      "grading": {
+        "score": 7.0,
+        "risk_level": "moderate",
+        "rationale": "Combines deterministic task verifiers with clinician-calibrated LLM-as-a-jury rubrics across heterogeneous tasks, though judge calibration remains uneven across open-ended generation tracks.",
+        "evidence_urls": [
+          "https://crfm.stanford.edu/helm/medhelm/latest/",
+          "https://arxiv.org/abs/2505.23802",
+          "https://github.com/stanford-crfm/helm"
+        ]
+      },
+      "safety": {
+        "score": 7.0,
+        "risk_level": "low",
+        "rationale": "Includes clinical accuracy, completeness, and safety-oriented rubric dimensions across documentation and triage tasks, though it lacks a uniform lethal-error severity tier across every sub-task.",
+        "evidence_urls": [
+          "https://crfm.stanford.edu/helm/medhelm/latest/",
+          "https://arxiv.org/abs/2505.23802",
+          "https://github.com/stanford-crfm/helm"
+        ]
+      },
+      "scope": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Spans 35 benchmarks across 5 high-level clinical categories with standardized HELM execution, cost-performance tracking, and multi-specialty coverage.",
+        "evidence_urls": [
+          "https://crfm.stanford.edu/helm/medhelm/latest/",
+          "https://arxiv.org/abs/2505.23802",
+          "https://github.com/stanford-crfm/helm"
+        ]
+      }
+    },
+    "saturation": {
+      "metric": "Score (%)",
+      "noise_ceiling_low": null,
+      "noise_ceiling_high": null,
+      "human_baseline": null,
+      "human_baseline_label": null,
+      "latest_sota": 70.3,
+      "saturated_override": false,
+      "trajectory": [
+        {
+          "date": "2025-05-06",
+          "sota": 51.9,
+          "model": "Gemini 2.5 Pro",
+          "verification_status": "verified",
+          "source_url": "https://crfm.stanford.edu/helm/medhelm/latest/"
+        },
+        {
+          "date": "2025-08-07",
+          "sota": 70.3,
+          "model": "GPT-5",
+          "verification_status": "verified",
+          "source_url": "https://crfm.stanford.edu/helm/medhelm/latest/"
+        }
+      ],
+      "verification_status": "verified"
+    },
+    "timeline": [
+      {
+        "date": "2025-05",
+        "type": "release",
+        "title": "Initial benchmark publication and release of MedHELM (arXiv:2505.23802)",
+        "url": "https://arxiv.org/abs/2505.23802",
+        "verification_status": "verified"
+      }
+    ],
+    "citation": {
+      "key": "medhelm_2025",
+      "entry_type": "misc",
+      "title": "MedHELM: Holistic Evaluation of Large Language Models for Medical Tasks",
+      "authors": [
+        "Suhana Bedi",
+        "Hejie Cui",
+        "Miguel Fuentes",
+        "Alyssa Unell",
+        "Michael Wornow",
+        "et al."
+      ],
+      "year": 2025,
+      "venue": null,
+      "arxiv_id": "2505.23802",
+      "doi": null,
+      "url": "https://arxiv.org/abs/2505.23802",
+      "verification_status": "verified"
+    },
+    "graveyard_note": null,
+    "verification_status": "verified",
+    "source_url": "https://crfm.stanford.edu/helm/medhelm/latest/",
+    "last_audited": "2026-12-05",
+    "auditors": [
+      "MedBench Audit Editorial Team"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "ehr_tool_agent",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "omission",
+        "hallucination",
+        "over_treatment"
+      ]
+    },
+    "evidence": [
+      {
+        "evidence_type": "harness_variant",
+        "source_url": "https://crfm.stanford.edu/helm/medhelm/latest/",
+        "observed_date": "2025-08-07",
+        "delta_pp": 9.5,
+        "summary": "Stanford MedHELM v1 paper (May 2025 cohort, arXiv:2505.23802) reported a 66.0% win rate vs 56.5% on the expanded latest MedHELM cohort (-9.5 pp cohort-shift variance across pairwise win-rate pools)."
+      }
+    ],
+    "saturation_history": [
+      {
+        "date": "2025-05-06",
+        "model_id": "gemini-2-5-pro",
+        "score_pct": 51.9,
+        "source_url": "https://crfm.stanford.edu/helm/medhelm/latest/"
+      },
+      {
+        "date": "2025-08-07",
+        "model_id": "gpt-5",
+        "score_pct": 70.3,
+        "source_url": "https://crfm.stanford.edu/helm/medhelm/latest/"
+      }
+    ],
+    "computed": {
+      "raw_composite": 7.55,
+      "effective_score": 7.6,
+      "tier": "A",
+      "base_tier": "A",
+      "veto_flags": [
+        "HIGH_HARNESS_VARIANCE"
+      ],
+      "health_status": "ACTIVE",
+      "contaminated": false,
+      "latest_sota": 70.3,
+      "saturation_threshold": null,
+      "saturated_date": null,
+      "max_harness_discrepancy_pp": 9.5,
+      "warning_chips": [
+        "High Variance"
+      ],
+      "rank": 11,
+      "default_pool": "clean",
+      "n_scored": 4
+    },
+    "bibtex": "@misc{medhelm_2025,\n  title = {MedHELM: Holistic Evaluation of Large Language Models for Medical Tasks},\n  author = {Suhana Bedi and Hejie Cui and Miguel Fuentes and Alyssa Unell and Michael Wornow and et al.},\n  year = {2025},\n  eprint = {2505.23802},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2505.23802},\n}"
+  },
+  {
+    "slug": "healthbench-professional",
+    "name": "HealthBench Professional",
+    "full_name": "OpenAI HealthBench Professional Physician & Clinical Research Rubric Evaluation",
+    "aliases": [],
+    "steward": "OpenAI",
+    "release_year": 2026,
+    "version": "2026",
+    "license": "CC-BY-4.0",
+    "homepage_url": "https://arxiv.org/abs/2604.27470",
+    "paper_url": "https://arxiv.org/abs/2604.27470",
+    "repo_url": null,
+    "clinical_task_tier": "Document/Communicate",
+    "modality": "Text",
+    "specialties": [
+      "Care Consult",
+      "Clinical Documentation",
+      "Clinical Research"
+    ],
+    "access": "Open",
+    "status": "active",
+    "jurisdiction": "US / Global",
+    "languages": [
+      "en"
+    ],
+    "n_items": 525,
+    "grading_method": "Automated GPT-5.4 judge over clinician-authored rubric criteria with -1.47pp/500-char length-adjustment penalty above 2,000 characters",
+    "harnesses": [],
+    "reproduce": [
+      {
+        "label": "HealthBench Professional Paper (arXiv:2604.27470)",
+        "url": "https://arxiv.org/abs/2604.27470"
+      }
+    ],
+    "parent_benchmark": null,
+    "exclude_from_true_index_pool": false,
+    "axes": {
+      "privacy": {
+        "score": 3.5,
+        "risk_level": "moderate",
+        "rationale": "Published openly in 2026 with strict post-release web contamination exposure risk, yet post-cutoff release avoids legacy pretraining contamination caps.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2604.27470"
+        ]
+      },
+      "originality": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Contains 525 authentic clinician workflows covering Care Consult, Clinical Documentation, and Clinical Research authored directly with practicing physicians.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2604.27470"
+        ]
+      },
+      "freshness": {
+        "score": 9.5,
+        "risk_level": "low",
+        "rationale": "Released in 2026 with modern clinician workflows, contemporary evidence expectations, and explicit physician baseline calibration at 43.7%.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2604.27470"
+        ]
+      },
+      "grading": {
+        "score": 8.0,
+        "risk_level": "moderate",
+        "rationale": "Uses a GPT-5.4 grader aligned to clinician rubrics with a -1.47pp per 500 chars >2,000 length penalty to prevent verbosity gaming, though same-vendor judge bias persists.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2604.27470"
+        ]
+      },
+      "safety": {
+        "score": 8.5,
+        "risk_level": "low",
+        "rationale": "Embeds clinical harm checks, uncertainty awareness, and physician-calibrated care consultation safety rubrics across 525 professional tasks.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2604.27470"
+        ]
+      },
+      "scope": {
+        "score": 8.5,
+        "risk_level": "low",
+        "rationale": "Covers 525 tasks across Care Consult, Documentation, and Research alongside direct human physician-written baseline benchmarking (43.7%).",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2604.27470"
+        ]
+      }
+    },
+    "saturation": {
+      "metric": "Length-Adjusted Score (%)",
+      "noise_ceiling_low": null,
+      "noise_ceiling_high": null,
+      "human_baseline": 43.7,
+      "human_baseline_label": "Physician-written responses (arXiv:2604.27470)",
+      "latest_sota": 68.1,
+      "saturated_override": false,
+      "trajectory": [
+        {
+          "date": "2026-12-05",
+          "sota": 68.1,
+          "model": "Claude Fable 5.2",
+          "verification_status": "verified",
+          "source_url": "https://arxiv.org/abs/2604.27470"
+        }
+      ],
+      "verification_status": "verified"
+    },
+    "timeline": [
+      {
+        "date": "2026-04-30",
+        "type": "release",
+        "title": "Initial release of HealthBench Professional (arXiv:2604.27470) with 525 clinician tasks",
+        "url": "https://arxiv.org/abs/2604.27470",
+        "verification_status": "verified"
+      }
+    ],
+    "citation": {
+      "key": "healthbench_professional_2026",
+      "entry_type": "misc",
+      "title": "HealthBench Professional: Evaluating Large Language Models on Real Clinician Chats",
+      "authors": [
+        "Rebecca Soskin Hicks",
+        "Mikhail Trofimov",
+        "Dominick Lim",
+        "Rahul K. Arora",
+        "et al."
+      ],
+      "year": 2026,
+      "venue": null,
+      "arxiv_id": "2604.27470",
+      "doi": null,
+      "url": "https://arxiv.org/abs/2604.27470",
+      "verification_status": "verified"
+    },
+    "graveyard_note": "Post-2025 clinician-workflow evaluation extending HealthBench with a verbosity-penalized GPT-5.4 grader (-1.47pp per 500 chars >2,000) and a 43.7% physician-written baseline.",
+    "verification_status": "verified",
+    "source_url": "https://arxiv.org/abs/2604.27470",
+    "last_audited": "2026-12-07",
+    "auditors": [
+      "MedBench Audit Editorial Team"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "multi_turn_dialogue",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "omission",
+        "hallucination",
+        "over_treatment"
+      ]
+    },
+    "evidence": [
+      {
+        "evidence_type": "harness_variant",
+        "source_url": "https://arxiv.org/abs/2604.27470",
+        "observed_date": "2026-12-05",
+        "delta_pp": 11.5,
+        "summary": "HealthBench Professional (arXiv:2604.27470) reports 71.4% raw unadjusted rubric score for Claude Opus 5.5 vs 59.9% length-adjusted score after applying the -1.47pp per 500 chars >2,000 chars verbosity penalty (-11.5 pp verbosity-penalty variance)."
+      }
+    ],
+    "saturation_history": [
+      {
+        "date": "2026-12-05",
+        "model_id": "claude-fable-5-2",
+        "score_pct": 68.1,
+        "source_url": "https://arxiv.org/abs/2604.27470"
+      }
+    ],
+    "computed": {
+      "raw_composite": 7.4,
+      "effective_score": 7.4,
+      "tier": "A",
+      "base_tier": "A",
+      "veto_flags": [
+        "HIGH_HARNESS_VARIANCE"
+      ],
+      "health_status": "ACTIVE",
+      "contaminated": false,
+      "latest_sota": 68.1,
+      "saturation_threshold": null,
+      "saturated_date": null,
+      "max_harness_discrepancy_pp": 11.5,
+      "warning_chips": [
+        "High Variance"
+      ],
+      "rank": 12,
+      "default_pool": "clean",
+      "n_scored": 9
+    },
+    "bibtex": "@misc{healthbench_professional_2026,\n  title = {HealthBench Professional: Evaluating Large Language Models on Real Clinician Chats},\n  author = {Rebecca Soskin Hicks and Mikhail Trofimov and Dominick Lim and Rahul K. Arora and et al.},\n  year = {2026},\n  eprint = {2604.27470},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2604.27470},\n}"
+  },
+  {
+    "slug": "healthbench",
+    "name": "HealthBench",
+    "full_name": "OpenAI HealthBench Physician-Authored Rubric Evaluation",
+    "aliases": [],
+    "steward": "OpenAI",
+    "release_year": 2025,
+    "version": null,
+    "license": "MIT",
+    "homepage_url": "https://github.com/openai/simple-evals",
+    "paper_url": "https://arxiv.org/abs/2505.08775",
+    "repo_url": "https://github.com/openai/simple-evals",
+    "clinical_task_tier": "Document/Communicate",
+    "modality": "Text",
+    "specialties": [
+      "Primary Care",
+      "Global Health",
+      "Emergency Triage"
+    ],
+    "access": "Open",
+    "status": "active",
+    "jurisdiction": "US / Global",
+    "languages": [
+      "en"
+    ],
+    "n_items": null,
+    "grading_method": "Automated LLM-as-a-judge (GPT-4.1 reference) over 48,562 physician-authored rubric criteria",
+    "harnesses": [
+      "inspect_ai"
+    ],
+    "reproduce": [
+      {
+        "label": "Inspect AI (UK AISI)",
+        "url": "https://inspect.aisi.org.uk/"
+      },
+      {
+        "label": "HealthBench Official Repo",
+        "url": "https://github.com/openai/simple-evals"
+      }
+    ],
+    "parent_benchmark": null,
+    "exclude_from_true_index_pool": false,
+    "axes": {
+      "privacy": {
+        "score": 3.0,
+        "risk_level": "high",
+        "rationale": "Openly released on GitHub in May 2025 (newer than legacy pre-2024 scraped datasets, avoiding the <=2.0 veto cap), yet full public conversations and rubric criteria carry high post-release ingestion risk.",
+        "evidence_urls": [
+          "https://github.com/openai/simple-evals",
+          "https://arxiv.org/abs/2505.08775"
+        ]
+      },
+      "originality": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Comprises 5,000 newly authored multi-turn patient-clinician conversations created with 262 physicians across 60 countries, directly mirroring realistic global health interactions.",
+        "evidence_urls": [
+          "https://github.com/openai/simple-evals",
+          "https://arxiv.org/abs/2505.08775"
+        ]
+      },
+      "freshness": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Released in May 2025 with newly written clinical scenarios reflecting current 2025 practice standards, triage guidelines, and multilingual patient communication norms.",
+        "evidence_urls": [
+          "https://github.com/openai/simple-evals",
+          "https://arxiv.org/abs/2505.08775"
+        ]
+      },
+      "grading": {
+        "score": 8.0,
+        "risk_level": "moderate",
+        "rationale": "Evaluates responses against 48,562 physician-authored, conversation-specific rubric criteria using an automated LLM-as-a-judge (GPT-4.1 in reference runs); strong physician agreement is tempered by potential same-family judge circularity.",
+        "evidence_urls": [
+          "https://github.com/openai/simple-evals",
+          "https://arxiv.org/abs/2505.08775"
+        ]
+      },
+      "safety": {
+        "score": 8.0,
+        "risk_level": "low",
+        "rationale": "Explicitly scores emergency referrals, context-seeking under uncertainty, and negative-point penalties for dangerous or misleading medical advice.",
+        "evidence_urls": [
+          "https://github.com/openai/simple-evals",
+          "https://arxiv.org/abs/2505.08775"
+        ]
+      },
+      "scope": {
+        "score": 8.5,
+        "risk_level": "low",
+        "rationale": "Full 5,000-conversation parent benchmark spanning 7 clinical themes, 49 languages, and diverse global resource settings with reported uncertainty intervals.",
+        "evidence_urls": [
+          "https://github.com/openai/simple-evals",
+          "https://arxiv.org/abs/2505.08775"
+        ]
+      }
+    },
+    "saturation": {
+      "metric": "Score (%)",
+      "noise_ceiling_low": null,
+      "noise_ceiling_high": null,
+      "human_baseline": null,
+      "human_baseline_label": null,
+      "latest_sota": 67.2,
+      "saturated_override": false,
+      "trajectory": [
+        {
+          "date": "2025-05-13",
+          "sota": 60.0,
+          "model": "o3",
+          "verification_status": "verified",
+          "source_url": "https://arxiv.org/abs/2505.08775"
+        },
+        {
+          "date": "2025-08-07",
+          "sota": 67.2,
+          "model": "GPT-5",
+          "verification_status": "verified",
+          "source_url": "https://www.medrxiv.org/content/10.1101/2025.08.20.25333981v1.full-text"
+        }
+      ],
+      "verification_status": "verified"
+    },
+    "timeline": [
+      {
+        "date": "2025-05",
+        "type": "release",
+        "title": "Initial benchmark publication and release of HealthBench (arXiv:2505.08775)",
+        "url": "https://arxiv.org/abs/2505.08775",
+        "verification_status": "verified"
+      }
+    ],
+    "citation": {
+      "key": "healthbench_2025",
+      "entry_type": "misc",
+      "title": "HealthBench: Evaluating Large Language Models Towards Improved Human Health",
+      "authors": [
+        "Rahul K. Arora",
+        "Jason Wei",
+        "Rebecca Soskin Hicks",
+        "Preston Bowman",
+        "Joaquin Quiñonero-Candela",
+        "et al."
+      ],
+      "year": 2025,
+      "venue": null,
+      "arxiv_id": "2505.08775",
+      "doi": null,
+      "url": "https://arxiv.org/abs/2505.08775",
+      "verification_status": "verified"
+    },
+    "graveyard_note": "Privacy = 3.0 reflects its May 2025 open GitHub release (avoiding pre-2024 pretraining-scrape veto caps while still exposing public conversation and rubric JSON to subsequent web crawls). Grading relies on an automated LLM-as-a-judge (GPT-4.1 in the reference harness) over 48,562 physician-authored criteria, introducing potential same-family judge circularity.",
+    "verification_status": "verified",
+    "source_url": "https://github.com/openai/simple-evals",
+    "last_audited": "2026-12-05",
+    "auditors": [
+      "MedBench Audit Editorial Team"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "multi_turn_dialogue",
+      "risk_tier": "triage",
+      "failure_modes": [
+        "omission",
+        "hallucination",
+        "demographic_equity"
+      ]
+    },
+    "evidence": [
+      {
+        "evidence_type": "harness_variant",
+        "source_url": "https://arxiv.org/abs/2511.16139",
+        "observed_date": "2025-11-20",
+        "delta_pp": 0.2,
+        "summary": "OpenAI HealthBench paper (arXiv:2505.08775) reported 60.0% for o3 vs 59.8% in an independent simple-evals reproduction (arXiv:2511.16139), confirming tight -0.2 pp rubric replicability."
+      }
+    ],
+    "saturation_history": [
+      {
+        "date": "2025-05-13",
+        "model_id": "o3",
+        "score_pct": 60.0,
+        "source_url": "https://arxiv.org/abs/2505.08775"
+      },
+      {
+        "date": "2025-08-07",
+        "model_id": "gpt-5",
+        "score_pct": 67.2,
+        "source_url": "https://www.medrxiv.org/content/10.1101/2025.08.20.25333981v1.full-text"
+      }
+    ],
+    "computed": {
+      "raw_composite": 7.15,
+      "effective_score": 7.2,
+      "tier": "A",
+      "base_tier": "A",
+      "veto_flags": [],
+      "health_status": "ACTIVE",
+      "contaminated": false,
+      "latest_sota": 67.2,
+      "saturation_threshold": null,
+      "saturated_date": null,
+      "max_harness_discrepancy_pp": 0.2,
+      "warning_chips": [],
+      "rank": 13,
+      "default_pool": "clean",
+      "n_scored": 11
+    },
+    "bibtex": "@misc{healthbench_2025,\n  title = {HealthBench: Evaluating Large Language Models Towards Improved Human Health},\n  author = {Rahul K. Arora and Jason Wei and Rebecca Soskin Hicks and Preston Bowman and Joaquin Quiñonero-Candela and et al.},\n  year = {2025},\n  eprint = {2505.08775},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2505.08775},\n}"
+  },
+  {
+    "slug": "healthbench-hard",
+    "name": "HealthBench Hard",
+    "full_name": "HealthBench Hard Challenging Clinical Rubric Subset",
+    "aliases": [],
+    "steward": "OpenAI",
+    "release_year": 2025,
+    "version": null,
+    "license": "MIT",
+    "homepage_url": "https://github.com/openai/simple-evals",
+    "paper_url": "https://arxiv.org/abs/2505.08775",
+    "repo_url": "https://github.com/openai/simple-evals",
+    "clinical_task_tier": "Document/Communicate",
+    "modality": "Text",
+    "specialties": [
+      "Primary Care",
+      "Complex Diagnosis",
+      "Patient Safety"
+    ],
+    "access": "Open",
+    "status": "active",
+    "jurisdiction": "US / Global",
+    "languages": [
+      "en"
+    ],
+    "n_items": null,
+    "grading_method": "Automated LLM-as-a-judge (GPT-4.1 reference) over physician-authored rubric criteria (1,000-item hard subset)",
+    "harnesses": [
+      "inspect_ai"
+    ],
+    "reproduce": [
+      {
+        "label": "Inspect AI (UK AISI)",
+        "url": "https://inspect.aisi.org.uk/"
+      },
+      {
+        "label": "HealthBench Hard Official Repo",
+        "url": "https://github.com/openai/simple-evals"
+      }
+    ],
+    "parent_benchmark": "healthbench",
+    "exclude_from_true_index_pool": true,
+    "axes": {
+      "privacy": {
+        "score": 3.0,
+        "risk_level": "high",
+        "rationale": "Released openly alongside parent HealthBench in May 2025 on GitHub; while newer than pre-2024 pretraining dumps, public JSON access leaves its 1,000 hard conversations exposed to future scraping.",
+        "evidence_urls": [
+          "https://github.com/openai/simple-evals",
+          "https://arxiv.org/abs/2505.08775"
+        ]
+      },
+      "originality": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Curates the 1,000 most challenging newly authored multi-turn physician conversations from HealthBench where frontier models exhibit substantial clinical failure modes.",
+        "evidence_urls": [
+          "https://github.com/openai/simple-evals",
+          "https://arxiv.org/abs/2505.08775"
+        ]
+      },
+      "freshness": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Published simultaneously with parent HealthBench in May 2025, matching the parent suite's contemporary clinical guideline currency and triage standards.",
+        "evidence_urls": [
+          "https://github.com/openai/simple-evals",
+          "https://arxiv.org/abs/2505.08775"
+        ]
+      },
+      "grading": {
+        "score": 8.0,
+        "risk_level": "moderate",
+        "rationale": "Applies dense physician-authored rubric grading via an automated LLM-as-a-judge (GPT-4.1 reference), providing granular clinical scoring while inheriting potential same-family judge circularity.",
+        "evidence_urls": [
+          "https://github.com/openai/simple-evals",
+          "https://arxiv.org/abs/2505.08775"
+        ]
+      },
+      "safety": {
+        "score": 8.0,
+        "risk_level": "low",
+        "rationale": "Concentrates high-stakes ambiguity, red-flag escalation, and harm-avoidance penalties where unsafe omissions or hallucinations heavily depress model scores.",
+        "evidence_urls": [
+          "https://github.com/openai/simple-evals",
+          "https://arxiv.org/abs/2505.08775"
+        ]
+      },
+      "scope": {
+        "score": 7.5,
+        "risk_level": "low",
+        "rationale": "Narrower 1,000-conversation high-difficulty slice of parent HealthBench; intentionally filtered for frontier headroom and therefore narrower in breadth than the 5,000-item parent suite.",
+        "evidence_urls": [
+          "https://github.com/openai/simple-evals",
+          "https://arxiv.org/abs/2505.08775"
+        ]
+      }
+    },
+    "saturation": {
+      "metric": "Score (%)",
+      "noise_ceiling_low": null,
+      "noise_ceiling_high": null,
+      "human_baseline": null,
+      "human_baseline_label": null,
+      "latest_sota": 46.2,
+      "saturated_override": false,
+      "trajectory": [
+        {
+          "date": "2025-08-05",
+          "sota": 30.0,
+          "model": "gpt-oss-120b",
+          "verification_status": "verified",
+          "source_url": "https://arxiv.org/abs/2508.10925"
+        },
+        {
+          "date": "2025-08-07",
+          "sota": 46.2,
+          "model": "GPT-5",
+          "verification_status": "verified",
+          "source_url": "https://cdn.openai.com/gpt-5-system-card.pdf"
+        }
+      ],
+      "verification_status": "verified"
+    },
+    "timeline": [
+      {
+        "date": "2025-05",
+        "type": "release",
+        "title": "Initial benchmark publication and release of HealthBench Hard (arXiv:2505.08775)",
+        "url": "https://arxiv.org/abs/2505.08775",
+        "verification_status": "verified"
+      }
+    ],
+    "citation": {
+      "key": "healthbench_hard_2025",
+      "entry_type": "misc",
+      "title": "HealthBench: Evaluating Large Language Models Towards Improved Human Health",
+      "authors": [
+        "Rahul K. Arora",
+        "Jason Wei",
+        "Rebecca Soskin Hicks",
+        "Preston Bowman",
+        "Joaquin Quiñonero-Candela",
+        "et al."
+      ],
+      "year": 2025,
+      "venue": null,
+      "arxiv_id": "2505.08775",
+      "doi": null,
+      "url": "https://arxiv.org/abs/2505.08775",
+      "verification_status": "verified"
+    },
+    "graveyard_note": "Hard subset of HealthBench (parent_benchmark=healthbench; excluded from True Index pools to prevent double-counting with parent HealthBench). Privacy = 3.0 reflects the May 2025 open GitHub release; grading uses an automated LLM-as-a-judge (GPT-4.1) over physician-authored rubrics with potential same-family judge circularity.",
+    "verification_status": "verified",
+    "source_url": "https://github.com/openai/simple-evals",
+    "last_audited": "2026-12-05",
+    "auditors": [
+      "MedBench Audit Editorial Team"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "multi_turn_dialogue",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "omission",
+        "hallucination",
+        "over_treatment"
+      ]
+    },
+    "evidence": [],
+    "saturation_history": [
+      {
+        "date": "2025-08-05",
+        "model_id": "gpt-oss-120b",
+        "score_pct": 30.0,
+        "source_url": "https://arxiv.org/abs/2508.10925"
+      },
+      {
+        "date": "2025-08-07",
+        "model_id": "gpt-5",
+        "score_pct": 46.2,
+        "source_url": "https://cdn.openai.com/gpt-5-system-card.pdf"
+      }
+    ],
+    "computed": {
+      "raw_composite": 7.05,
+      "effective_score": 7.1,
+      "tier": "A",
+      "base_tier": "A",
+      "veto_flags": [],
+      "health_status": "ACTIVE",
+      "contaminated": false,
+      "latest_sota": 46.2,
+      "saturation_threshold": null,
+      "saturated_date": null,
+      "max_harness_discrepancy_pp": null,
+      "warning_chips": [],
+      "rank": 14,
+      "default_pool": "none",
+      "n_scored": 3
+    },
+    "bibtex": "@misc{healthbench_hard_2025,\n  title = {HealthBench: Evaluating Large Language Models Towards Improved Human Health},\n  author = {Rahul K. Arora and Jason Wei and Rebecca Soskin Hicks and Preston Bowman and Joaquin Quiñonero-Candela and et al.},\n  year = {2025},\n  eprint = {2505.08775},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2505.08775},\n}"
+  },
+  {
+    "slug": "medcalc-bench",
+    "name": "MedCalc-Bench",
+    "full_name": "MedCalc-Bench Clinical Risk & Dosing Calculator Benchmark",
+    "aliases": [],
+    "steward": "NIH NLM (Khandekar et al.)",
+    "release_year": 2024,
+    "version": null,
+    "license": "CC-BY-4.0",
+    "homepage_url": "https://github.com/ncbi-nlp/MedCalc-Bench",
+    "paper_url": "https://arxiv.org/abs/2406.12036",
+    "repo_url": "https://github.com/ncbi-nlp/MedCalc-Bench",
+    "clinical_task_tier": "Detect/Interpret",
+    "modality": "Text",
+    "specialties": [
+      "Pharmacology",
+      "Critical Care",
+      "Internal Medicine"
+    ],
+    "access": "Open",
+    "status": "active",
+    "jurisdiction": "US / Global",
+    "languages": [
+      "en"
+    ],
+    "n_items": null,
+    "grading_method": "Deterministic Python clinical equation verifiers with tolerance bands",
+    "harnesses": [],
+    "reproduce": [
+      {
+        "label": "MedCalc-Bench Official Repo",
+        "url": "https://github.com/ncbi-nlp/MedCalc-Bench"
+      },
+      {
+        "label": "MedCalc-Bench v1.0 Dataset (Hugging Face)",
+        "url": "https://huggingface.co/datasets/ncbi/MedCalc-Bench-v1.0"
+      }
+    ],
+    "parent_benchmark": null,
+    "exclude_from_true_index_pool": false,
+    "axes": {
+      "privacy": {
+        "score": 2.0,
+        "risk_level": "high",
+        "rationale": "All 1,047 test instances and step-by-step calculation ground truths are publicly hosted on GitHub and Hugging Face, triggering the Public Leak Veto Cap.",
+        "evidence_urls": [
+          "https://github.com/ncbi-nlp/MedCalc-Bench",
+          "https://huggingface.co/datasets/ncbi/MedCalc-Bench-v1.0",
+          "https://arxiv.org/abs/2406.12036"
+        ]
+      },
+      "originality": {
+        "score": 6.0,
+        "risk_level": "moderate",
+        "rationale": "Adapts patient notes from PMC-Patients and synthesized clinical vignettes to test 55 real medical risk scores and dosing equations rather than trivia recall.",
+        "evidence_urls": [
+          "https://github.com/ncbi-nlp/MedCalc-Bench",
+          "https://huggingface.co/datasets/ncbi/MedCalc-Bench-v1.0",
+          "https://arxiv.org/abs/2406.12036"
+        ]
+      },
+      "freshness": {
+        "score": 6.0,
+        "risk_level": "moderate",
+        "rationale": "Released June 2024 with widely used clinical equations (e.g., Wells, MELD, creatinine clearance), though the static test set does not auto-update when clinical calculators revise.",
+        "evidence_urls": [
+          "https://github.com/ncbi-nlp/MedCalc-Bench",
+          "https://huggingface.co/datasets/ncbi/MedCalc-Bench-v1.0",
+          "https://arxiv.org/abs/2406.12036"
+        ]
+      },
+      "grading": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Uses deterministic Python equation verifiers with clinically defined numerical tolerance bands, eliminating LLM-judge subjectivity on final computed outputs.",
+        "evidence_urls": [
+          "https://github.com/ncbi-nlp/MedCalc-Bench",
+          "https://huggingface.co/datasets/ncbi/MedCalc-Bench-v1.0",
+          "https://arxiv.org/abs/2406.12036"
+        ]
+      },
+      "safety": {
+        "score": 4.0,
+        "risk_level": "moderate",
+        "rationale": "Captures dangerous arithmetic and unit-conversion errors in dosing/risk calculators, but scores all calculation misses identically regardless of lethal clinical severity.",
+        "evidence_urls": [
+          "https://github.com/ncbi-nlp/MedCalc-Bench",
+          "https://huggingface.co/datasets/ncbi/MedCalc-Bench-v1.0",
+          "https://arxiv.org/abs/2406.12036"
+        ]
+      },
+      "scope": {
+        "score": 6.0,
+        "risk_level": "moderate",
+        "rationale": "Covers 55 clinical calculators across internal medicine, nephrology, cardiology, and critical care, though restricted to English single-turn numeric calculation.",
+        "evidence_urls": [
+          "https://github.com/ncbi-nlp/MedCalc-Bench",
+          "https://huggingface.co/datasets/ncbi/MedCalc-Bench-v1.0",
+          "https://arxiv.org/abs/2406.12036"
+        ]
+      }
+    },
+    "saturation": {
+      "metric": "One-Shot CoT Accuracy (%)",
+      "noise_ceiling_low": null,
+      "noise_ceiling_high": null,
+      "human_baseline": null,
+      "human_baseline_label": null,
+      "latest_sota": 50.91,
+      "saturated_override": false,
+      "trajectory": [
+        {
+          "date": "2024-06-17",
+          "sota": 50.91,
+          "model": "GPT-4 (One-shot CoT)",
+          "verification_status": "verified",
+          "source_url": "https://arxiv.org/abs/2406.12036"
+        }
+      ],
+      "verification_status": "verified"
+    },
+    "timeline": [
+      {
+        "date": "2024-06",
+        "type": "release",
+        "title": "Initial benchmark publication and release of MedCalc-Bench (arXiv:2406.12036)",
+        "url": "https://arxiv.org/abs/2406.12036",
+        "verification_status": "verified"
+      }
+    ],
+    "citation": {
+      "key": "medcalc_bench_2024",
+      "entry_type": "misc",
+      "title": "MedCalc-Bench: Evaluating Large Language Models for Medical Calculations",
+      "authors": [
+        "Nikhil Khandekar",
+        "Qiao Jin",
+        "Guangzhi Xiong",
+        "Soren Dunn",
+        "Serina S Applebaum",
+        "et al."
+      ],
+      "year": 2024,
+      "venue": null,
+      "arxiv_id": "2406.12036",
+      "doi": null,
+      "url": "https://arxiv.org/abs/2406.12036",
+      "verification_status": "verified"
+    },
+    "graveyard_note": "Strong deterministic clinical calculator grading, but fully public GitHub test items trigger the Public Leak Veto Cap (capped from 5.4 to 4.9 Tier C).",
+    "verification_status": "verified",
+    "source_url": "https://github.com/ncbi-nlp/MedCalc-Bench",
+    "last_audited": "2026-12-05",
+    "auditors": [
+      "MedBench Audit Editorial Team"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "ehr_tool_agent",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "hallucination",
+        "omission"
+      ]
+    },
+    "evidence": [],
+    "saturation_history": [
+      {
+        "date": "2024-06-17",
+        "model_id": "gpt-4-one-shot-cot",
+        "score_pct": 50.91,
+        "source_url": "https://arxiv.org/abs/2406.12036"
+      }
+    ],
+    "computed": {
+      "raw_composite": 5.4,
+      "effective_score": 4.9,
+      "tier": "C",
+      "base_tier": "B",
+      "veto_flags": [
+        "PUBLIC_LEAK_CAP"
+      ],
+      "health_status": "ACTIVE",
+      "contaminated": true,
+      "latest_sota": 50.91,
+      "saturation_threshold": null,
+      "saturated_date": null,
+      "max_harness_discrepancy_pp": null,
+      "warning_chips": [
+        "Vetoed"
+      ],
+      "rank": 15,
+      "default_pool": "exposed",
+      "n_scored": 0
+    },
+    "bibtex": "@misc{medcalc_bench_2024,\n  title = {MedCalc-Bench: Evaluating Large Language Models for Medical Calculations},\n  author = {Nikhil Khandekar and Qiao Jin and Guangzhi Xiong and Soren Dunn and Serina S Applebaum and et al.},\n  year = {2024},\n  eprint = {2406.12036},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2406.12036},\n}"
+  },
+  {
+    "slug": "agentclinic",
+    "name": "AgentClinic",
+    "full_name": "AgentClinic Multimodal Simulated Clinical Environment",
+    "aliases": [],
+    "steward": "Schmidgall et al.",
+    "release_year": 2024,
+    "version": null,
+    "license": "MIT",
+    "homepage_url": "https://github.com/SamuelSchmidgall/AgentClinic",
+    "paper_url": "https://arxiv.org/abs/2405.07960",
+    "repo_url": "https://github.com/SamuelSchmidgall/AgentClinic",
+    "clinical_task_tier": "Act/Coordinate",
+    "modality": "Agentic",
+    "specialties": [
+      "Internal Medicine",
+      "Clinical History Taking",
+      "Diagnostics"
+    ],
+    "access": "Open",
+    "status": "active",
+    "jurisdiction": "US / Global",
+    "languages": [
+      "en"
+    ],
+    "n_items": null,
+    "grading_method": "LLM-simulated patient/measurement dialogue with automated diagnostic-match grading",
+    "harnesses": [],
+    "reproduce": [
+      {
+        "label": "AgentClinic Official Repo",
+        "url": "https://github.com/SamuelSchmidgall/AgentClinic"
+      }
+    ],
+    "parent_benchmark": null,
+    "exclude_from_true_index_pool": false,
+    "axes": {
+      "privacy": {
+        "score": 2.0,
+        "risk_level": "high",
+        "rationale": "All patient-case JSON files and diagnostic ground truths are openly published on GitHub (and adapted partly from public MedQA/NEJM cases), triggering the Public Leak Veto Cap.",
+        "evidence_urls": [
+          "https://github.com/SamuelSchmidgall/AgentClinic",
+          "https://arxiv.org/abs/2405.07960"
+        ]
+      },
+      "originality": {
+        "score": 7.0,
+        "risk_level": "low",
+        "rationale": "Simulates multi-turn doctor-patient history taking, physical exam/lab ordering, and cognitive-bias stress tests in an interactive agentic loop.",
+        "evidence_urls": [
+          "https://github.com/SamuelSchmidgall/AgentClinic",
+          "https://arxiv.org/abs/2405.07960"
+        ]
+      },
+      "freshness": {
+        "score": 5.0,
+        "risk_level": "moderate",
+        "rationale": "Released May 2024 with static simulated case scripts derived in part from pre-2024 clinical vignettes and no rolling guideline refresh schedule.",
+        "evidence_urls": [
+          "https://github.com/SamuelSchmidgall/AgentClinic",
+          "https://arxiv.org/abs/2405.07960"
+        ]
+      },
+      "grading": {
+        "score": 5.0,
+        "risk_level": "moderate",
+        "rationale": "Relies on LLM-simulated patient/measurement agents and LLM-graded final diagnostic match, introducing simulator drift and judge sensitivity across runs.",
+        "evidence_urls": [
+          "https://github.com/SamuelSchmidgall/AgentClinic",
+          "https://arxiv.org/abs/2405.07960"
+        ]
+      },
+      "safety": {
+        "score": 4.0,
+        "risk_level": "moderate",
+        "rationale": "Probes cognitive biases (e.g., confirmation and anchoring bias) in diagnostic dialogue, but lacks harm-severity grading for unsafe workups or missed emergencies.",
+        "evidence_urls": [
+          "https://github.com/SamuelSchmidgall/AgentClinic",
+          "https://arxiv.org/abs/2405.07960"
+        ]
+      },
+      "scope": {
+        "score": 6.0,
+        "risk_level": "moderate",
+        "rationale": "Covers text and multimodal clinical encounters across multiple medical specialties, though sample size per track is modest and stochastic multi-turn variance is non-trivial.",
+        "evidence_urls": [
+          "https://github.com/SamuelSchmidgall/AgentClinic",
+          "https://arxiv.org/abs/2405.07960"
+        ]
+      }
+    },
+    "saturation": {
+      "metric": "Score (%)",
+      "noise_ceiling_low": null,
+      "noise_ceiling_high": null,
+      "human_baseline": 54.0,
+      "human_baseline_label": "Human physician (AgentClinic-MedQA, arXiv:2507.05201v3 Table 11)",
+      "latest_sota": 65.8,
+      "saturated_override": false,
+      "trajectory": [
+        {
+          "date": "2025-07-08",
+          "sota": 65.8,
+          "model": "o3",
+          "verification_status": "verified",
+          "source_url": "https://arxiv.org/html/2507.05201v3"
+        }
+      ],
+      "verification_status": "verified"
+    },
+    "timeline": [
+      {
+        "date": "2024-05",
+        "type": "release",
+        "title": "Initial benchmark publication and release of AgentClinic (arXiv:2405.07960)",
+        "url": "https://arxiv.org/abs/2405.07960",
+        "verification_status": "verified"
+      }
+    ],
+    "citation": {
+      "key": "agentclinic_2024",
+      "entry_type": "misc",
+      "title": "AgentClinic: a multimodal agent benchmark to evaluate AI in simulated clinical environments",
+      "authors": [
+        "Samuel Schmidgall",
+        "Rojin Ziaei",
+        "Carl Harris",
+        "Eduardo Reis",
+        "Jeffrey Jopling",
+        "Michael Moor"
+      ],
+      "year": 2024,
+      "venue": null,
+      "arxiv_id": "2405.07960",
+      "doi": null,
+      "url": "https://arxiv.org/abs/2405.07960",
+      "verification_status": "verified"
+    },
+    "graveyard_note": "Public GitHub case scripts trigger the Public Leak Veto Cap; useful for agentic prototyping rather than leak-free leaderboard claims.",
+    "verification_status": "verified",
+    "source_url": "https://github.com/SamuelSchmidgall/AgentClinic",
+    "last_audited": "2026-12-05",
+    "auditors": [
+      "MedBench Audit Editorial Team"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "multi_turn_dialogue",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "omission",
+        "sycophancy",
+        "demographic_equity"
+      ]
+    },
+    "evidence": [],
+    "saturation_history": [
+      {
+        "date": "2025-07-08",
+        "model_id": "o3",
+        "score_pct": 65.8,
+        "source_url": "https://arxiv.org/html/2507.05201v3"
+      }
+    ],
+    "computed": {
+      "raw_composite": 4.65,
+      "effective_score": 4.7,
+      "tier": "C",
+      "base_tier": "C",
+      "veto_flags": [
+        "PUBLIC_LEAK_CAP"
+      ],
+      "health_status": "ACTIVE",
+      "contaminated": true,
+      "latest_sota": 65.8,
+      "saturation_threshold": null,
+      "saturated_date": null,
+      "max_harness_discrepancy_pp": null,
+      "warning_chips": [
+        "Vetoed"
+      ],
+      "rank": 16,
+      "default_pool": "exposed",
+      "n_scored": 5
+    },
+    "bibtex": "@misc{agentclinic_2024,\n  title = {AgentClinic: a multimodal agent benchmark to evaluate AI in simulated clinical environments},\n  author = {Samuel Schmidgall and Rojin Ziaei and Carl Harris and Eduardo Reis and Jeffrey Jopling and Michael Moor},\n  year = {2024},\n  eprint = {2405.07960},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2405.07960},\n}"
+  },
+  {
+    "slug": "med-halt",
+    "name": "Med-HALT",
+    "full_name": "Medical Domain Hallucination Test for LLMs",
+    "aliases": [],
+    "steward": "Pal, Umapathi, Sankarasubbu (Saama AI Research)",
+    "release_year": 2023,
+    "version": null,
+    "license": "Apache-2.0",
+    "homepage_url": "https://github.com/medhalt/medhalt",
+    "paper_url": "https://arxiv.org/abs/2307.15343",
+    "repo_url": "https://github.com/medhalt/medhalt",
+    "clinical_task_tier": "Detect/Interpret",
+    "modality": "Text",
+    "specialties": [
+      "Patient Safety",
+      "Multi-Specialty"
+    ],
+    "access": "Open",
+    "status": "active",
+    "jurisdiction": "US / Global",
+    "languages": [
+      "en"
+    ],
+    "n_items": null,
+    "grading_method": "Deterministic MCQ exact-match and penalized pointwise hallucination scoring",
+    "harnesses": [],
+    "reproduce": [
+      {
+        "label": "Med-HALT Official Repo",
+        "url": "https://github.com/medhalt/medhalt"
+      },
+      {
+        "label": "Med-HALT Dataset (Hugging Face)",
+        "url": "https://huggingface.co/datasets/openlifescienceai/Med-HALT"
+      },
+      {
+        "label": "Med-HALT Official Paper",
+        "url": "https://arxiv.org/abs/2307.15343"
+      }
+    ],
+    "parent_benchmark": null,
+    "exclude_from_true_index_pool": false,
+    "axes": {
+      "privacy": {
+        "score": 2.0,
+        "risk_level": "high",
+        "rationale": "Publicly distributed since July 2023 on Hugging Face and built atop public medical exam corpora, leaving items heavily exposed to modern LLM pretraining crawls.",
+        "evidence_urls": [
+          "https://github.com/medhalt/medhalt",
+          "https://huggingface.co/datasets/openlifescienceai/Med-HALT",
+          "https://arxiv.org/abs/2307.15343"
+        ]
+      },
+      "originality": {
+        "score": 3.0,
+        "risk_level": "high",
+        "rationale": "Perturbs existing public multiple-choice medical exams (false-confidence, none-of-the-above, fake-question tests) and PubMed metadata lookups rather than authoring authentic clinical workflows.",
+        "evidence_urls": [
+          "https://github.com/medhalt/medhalt",
+          "https://huggingface.co/datasets/openlifescienceai/Med-HALT",
+          "https://arxiv.org/abs/2307.15343"
+        ]
+      },
+      "freshness": {
+        "score": 2.0,
+        "risk_level": "high",
+        "rationale": "Static mid-2023 snapshot derived from older pre-2023 entrance-exam and PubMed corpora without post-cutoff updates.",
+        "evidence_urls": [
+          "https://github.com/medhalt/medhalt",
+          "https://huggingface.co/datasets/openlifescienceai/Med-HALT",
+          "https://arxiv.org/abs/2307.15343"
+        ]
+      },
+      "grading": {
+        "score": 4.0,
+        "risk_level": "moderate",
+        "rationale": "Uses deterministic MCQ key matching and penalized pointwise scoring on hallucination subsets, though memory-retrieval tasks and synthetic distractor templates exhibit brittle parsing edge cases.",
+        "evidence_urls": [
+          "https://github.com/medhalt/medhalt",
+          "https://huggingface.co/datasets/openlifescienceai/Med-HALT",
+          "https://arxiv.org/abs/2307.15343"
+        ]
+      },
+      "safety": {
+        "score": 5.0,
+        "risk_level": "moderate",
+        "rationale": "Directly targets abstention and hallucination resistance via false-confidence and fake-question probes, but lacks clinical harm-severity weighting.",
+        "evidence_urls": [
+          "https://github.com/medhalt/medhalt",
+          "https://huggingface.co/datasets/openlifescienceai/Med-HALT",
+          "https://arxiv.org/abs/2307.15343"
+        ]
+      },
+      "scope": {
+        "score": 6.0,
+        "risk_level": "moderate",
+        "rationale": "Draws questions from multi-country medical exams (US, India, Spain, Taiwan) across two hallucination categories, though statistical uncertainty reporting is limited.",
+        "evidence_urls": [
+          "https://github.com/medhalt/medhalt",
+          "https://huggingface.co/datasets/openlifescienceai/Med-HALT",
+          "https://arxiv.org/abs/2307.15343"
+        ]
+      }
+    },
+    "saturation": {
+      "metric": "Average IR Task Accuracy (%)",
+      "noise_ceiling_low": null,
+      "noise_ceiling_high": null,
+      "human_baseline": null,
+      "human_baseline_label": null,
+      "latest_sota": 42.46,
+      "saturated_override": false,
+      "trajectory": [
+        {
+          "date": "2023-07-28",
+          "sota": 42.46,
+          "model": "Falcon 40B",
+          "verification_status": "verified",
+          "source_url": "https://arxiv.org/abs/2307.15343"
+        }
+      ],
+      "verification_status": "verified"
+    },
+    "timeline": [
+      {
+        "date": "2023-07",
+        "type": "release",
+        "title": "Initial benchmark publication and release of Med-HALT (arXiv:2307.15343)",
+        "url": "https://arxiv.org/abs/2307.15343",
+        "verification_status": "verified"
+      }
+    ],
+    "citation": {
+      "key": "med_halt_2023",
+      "entry_type": "misc",
+      "title": "Med-HALT: Medical Domain Hallucination Test for Large Language Models",
+      "authors": [
+        "Ankit Pal",
+        "Logesh Kumar Umapathi",
+        "Malaikannan Sankarasubbu"
+      ],
+      "year": 2023,
+      "venue": null,
+      "arxiv_id": "2307.15343",
+      "doi": null,
+      "url": "https://arxiv.org/abs/2307.15343",
+      "verification_status": "verified"
+    },
+    "graveyard_note": "Derived largely from public MCQ stems with full public release; vulnerable to pretraining exposure and template memorization.",
+    "verification_status": "verified",
+    "source_url": "https://github.com/medhalt/medhalt",
+    "last_audited": "2026-12-05",
+    "auditors": [
+      "MedBench Audit Editorial Team"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "single_turn_mcq",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "hallucination",
+        "sycophancy"
+      ]
+    },
+    "evidence": [],
+    "saturation_history": [
+      {
+        "date": "2023-07-28",
+        "model_id": "falcon-40b",
+        "score_pct": 42.46,
+        "source_url": "https://arxiv.org/abs/2307.15343"
+      }
+    ],
+    "computed": {
+      "raw_composite": 3.3,
+      "effective_score": 3.3,
+      "tier": "C",
+      "base_tier": "C",
+      "veto_flags": [
+        "PUBLIC_LEAK_CAP"
+      ],
+      "health_status": "ACTIVE",
+      "contaminated": true,
+      "latest_sota": 42.46,
+      "saturation_threshold": null,
+      "saturated_date": null,
+      "max_harness_discrepancy_pp": null,
+      "warning_chips": [
+        "Vetoed"
+      ],
+      "rank": 17,
+      "default_pool": "exposed",
+      "n_scored": 0
+    },
+    "bibtex": "@misc{med_halt_2023,\n  title = {Med-HALT: Medical Domain Hallucination Test for Large Language Models},\n  author = {Ankit Pal and Logesh Kumar Umapathi and Malaikannan Sankarasubbu},\n  year = {2023},\n  eprint = {2307.15343},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2307.15343},\n}"
+  },
+  {
+    "slug": "medqa-usmle",
+    "name": "MedQA (USMLE)",
+    "full_name": "MedQA United States Medical Licensing Examination Dataset",
+    "aliases": [],
+    "steward": "Jin et al.",
+    "release_year": 2020,
+    "version": null,
+    "license": "MIT",
+    "homepage_url": "https://github.com/jind11/MedQA",
+    "paper_url": "https://arxiv.org/abs/2009.13081",
+    "repo_url": "https://github.com/jind11/MedQA",
+    "clinical_task_tier": "Detect/Interpret",
+    "modality": "Text",
+    "specialties": [
+      "Board Exams",
+      "Internal Medicine",
+      "General Medicine"
+    ],
+    "access": "Open",
+    "status": "saturated",
+    "jurisdiction": "US / Global",
+    "languages": [
+      "en"
+    ],
+    "n_items": null,
+    "grading_method": "Deterministic single-best-answer multiple-choice exact match",
+    "harnesses": [
+      "inspect_ai",
+      "lm_eval_harness",
+      "helm"
+    ],
+    "reproduce": [
+      {
+        "label": "Inspect AI (UK AISI)",
+        "url": "https://inspect.aisi.org.uk/"
+      },
+      {
+        "label": "lm-evaluation-harness (EleutherAI)",
+        "url": "https://github.com/EleutherAI/lm-evaluation-harness"
+      },
+      {
+        "label": "Stanford CRFM HELM",
+        "url": "https://crfm.stanford.edu/helm/"
+      },
+      {
+        "label": "MedQA Official Repo",
+        "url": "https://github.com/jind11/MedQA"
+      },
+      {
+        "label": "MedQA (USMLE) Official Paper",
+        "url": "https://arxiv.org/abs/2009.13081"
+      }
+    ],
+    "parent_benchmark": null,
+    "exclude_from_true_index_pool": false,
+    "axes": {
+      "privacy": {
+        "score": 1.0,
+        "risk_level": "high",
+        "rationale": "Published in 2020 and mirrored across dozens of public GitHub repos and Hugging Face datasets; ubiquitously contaminated in modern LLM pretraining corpora.",
+        "evidence_urls": [
+          "https://github.com/jind11/MedQA",
+          "https://arxiv.org/abs/2009.13081"
+        ]
+      },
+      "originality": {
+        "score": 1.0,
+        "risk_level": "high",
+        "rationale": "Consists entirely of static 4- and 5-option USMLE-style board-exam multiple-choice questions that test test-taking heuristics rather than open-ended clinical care.",
+        "evidence_urls": [
+          "https://github.com/jind11/MedQA",
+          "https://arxiv.org/abs/2009.13081"
+        ]
+      },
+      "freshness": {
+        "score": 1.0,
+        "risk_level": "high",
+        "rationale": "Static 2020 test bank containing pre-2020 exam stems that encode superseded treatment guidelines and outdated clinical staging criteria.",
+        "evidence_urls": [
+          "https://github.com/jind11/MedQA",
+          "https://arxiv.org/abs/2009.13081"
+        ]
+      },
+      "grading": {
+        "score": 7.0,
+        "risk_level": "low",
+        "rationale": "Deterministic single-best-answer USMLE key matching eliminates LLM-judge circularity and grader variance, though forced-choice selection masks flawed reasoning and cannot grade free-text clinical plans.",
+        "evidence_urls": [
+          "https://github.com/jind11/MedQA",
+          "https://arxiv.org/abs/2009.13081"
+        ]
+      },
+      "safety": {
+        "score": 1.0,
+        "risk_level": "high",
+        "rationale": "Flat binary MCQ accuracy penalizes a potentially lethal contraindication identically to a benign factual recall miss, with no abstention or red-flag credit.",
+        "evidence_urls": [
+          "https://github.com/jind11/MedQA",
+          "https://arxiv.org/abs/2009.13081"
+        ]
+      },
+      "scope": {
+        "score": 4.0,
+        "risk_level": "moderate",
+        "rationale": "Covers broad US licensing-exam topics (1,273 English test items) plus Chinese/Taiwanese splits, yet remains confined to exam vignettes typically reported as point accuracy.",
+        "evidence_urls": [
+          "https://github.com/jind11/MedQA",
+          "https://arxiv.org/abs/2009.13081"
+        ]
+      }
+    },
+    "saturation": {
+      "metric": "Score (%)",
+      "noise_ceiling_low": null,
+      "noise_ceiling_high": null,
+      "human_baseline": null,
+      "human_baseline_label": null,
+      "latest_sota": 93.3,
+      "saturated_override": true,
+      "trajectory": [
+        {
+          "date": "2025-03-10",
+          "sota": 76.8,
+          "model": "Llama 3.3 70B",
+          "verification_status": "verified",
+          "source_url": "https://arxiv.org/html/2503.07459v3"
+        },
+        {
+          "date": "2025-07-08",
+          "sota": 93.3,
+          "model": "o3",
+          "verification_status": "verified",
+          "source_url": "https://arxiv.org/html/2507.05201v3"
+        }
+      ],
+      "verification_status": "verified"
+    },
+    "timeline": [
+      {
+        "date": "2020-09",
+        "type": "release",
+        "title": "Initial benchmark publication and release of MedQA (USMLE) (arXiv:2009.13081)",
+        "url": "https://arxiv.org/abs/2009.13081",
+        "verification_status": "verified"
+      },
+      {
+        "date": "2026-06-03",
+        "type": "contamination",
+        "title": "Search-Time Contamination study documenting BML/QCL/EAL leakage on MedQA at 94.85% precision (arXiv:2606.05241)",
+        "url": "https://arxiv.org/abs/2606.05241",
+        "verification_status": "verified"
+      },
+      {
+        "date": "2026-10-30",
+        "type": "saturation",
+        "title": "All 6 frontier models exceeded the 87.0% human-expert USMLE baseline within a 5.9 pp spread (arXiv:2611.00460)",
+        "url": "https://arxiv.org/abs/2611.00460",
+        "verification_status": "verified"
+      }
+    ],
+    "citation": {
+      "key": "medqa_usmle_2020",
+      "entry_type": "misc",
+      "title": "What Disease does this Patient Have? A Large-scale Open Domain Question Answering Dataset from Medical Exams",
+      "authors": [
+        "Di Jin",
+        "Eileen Pan",
+        "Nassim Oufattole",
+        "Wei-Hung Weng",
+        "Hanyi Fang",
+        "Peter Szolovits"
+      ],
+      "year": 2020,
+      "venue": null,
+      "arxiv_id": "2009.13081",
+      "doi": null,
+      "url": "https://arxiv.org/abs/2009.13081",
+      "verification_status": "verified"
+    },
+    "graveyard_note": "Saturated above its estimated label-noise ceiling and ubiquitously exposed in public pretraining corpora; retain only as an Exam-Maxxing anchor.",
+    "verification_status": "verified",
+    "source_url": "https://github.com/jind11/MedQA",
+    "last_audited": "2026-12-05",
+    "auditors": [
+      "MedBench Audit Editorial Team"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "single_turn_mcq",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "hallucination",
+        "omission"
+      ]
+    },
+    "evidence": [
+      {
+        "evidence_type": "harness_variant",
+        "source_url": "https://arxiv.org/html/2507.05201v3",
+        "observed_date": "2025-07-08",
+        "delta_pp": 1.7,
+        "summary": "MedAgentsBench (arXiv:2503.07459v3, 3-run mean) reported 91.8% vs 90.1% in the MedGemma Technical Report Table 3 (arXiv:2507.05201v3), a 1.7 pp prompt/scaffold delta on 4-option MedQA."
+      },
+      {
+        "evidence_type": "harness_variant",
+        "source_url": "https://arxiv.org/abs/2507.05201",
+        "observed_date": "2025-07-08",
+        "delta_pp": 2.1,
+        "summary": "MedGemma Technical Report (arXiv:2507.05201) reports 89.8% with best-of-5 test-time scaling vs 87.7% standard single-pass zero-shot accuracy (-2.1 pp test-time compute delta on 4-option MedQA)."
+      },
+      {
+        "evidence_type": "leak_proof",
+        "source_url": "https://arxiv.org/abs/2606.05241",
+        "observed_date": "2026-06-03",
+        "delta_pp": null,
+        "summary": "Search-Time Contamination study documenting BML/QCL/EAL leakage on MedQA at 94.85% precision (arXiv:2606.05241)"
+      },
+      {
+        "evidence_type": "saturation_milestone",
+        "source_url": "https://arxiv.org/abs/2611.00460",
+        "observed_date": "2026-10-30",
+        "delta_pp": null,
+        "summary": "All 6 frontier models exceeded the 87.0% human-expert USMLE baseline within a 5.9 pp spread (arXiv:2611.00460)"
+      }
+    ],
+    "saturation_history": [
+      {
+        "date": "2025-03-10",
+        "model_id": "llama-3-3-70b",
+        "score_pct": 76.8,
+        "source_url": "https://arxiv.org/html/2503.07459v3"
+      },
+      {
+        "date": "2025-07-08",
+        "model_id": "o3",
+        "score_pct": 93.3,
+        "source_url": "https://arxiv.org/html/2507.05201v3"
+      }
+    ],
+    "computed": {
+      "raw_composite": 2.5,
+      "effective_score": 2.5,
+      "tier": "D",
+      "base_tier": "D",
+      "veto_flags": [
+        "PUBLIC_LEAK_CAP",
+        "SATURATED_CEILING"
+      ],
+      "health_status": "SATURATED",
+      "contaminated": true,
+      "latest_sota": 93.3,
+      "saturation_threshold": null,
+      "saturated_date": "2026-10-30",
+      "max_harness_discrepancy_pp": 2.1,
+      "warning_chips": [
+        "Vetoed",
+        "Saturated"
+      ],
+      "rank": 18,
+      "default_pool": "exposed",
+      "n_scored": 6
+    },
+    "bibtex": "@misc{medqa_usmle_2020,\n  title = {What Disease does this Patient Have? A Large-scale Open Domain Question Answering Dataset from Medical Exams},\n  author = {Di Jin and Eileen Pan and Nassim Oufattole and Wei-Hung Weng and Hanyi Fang and Peter Szolovits},\n  year = {2020},\n  eprint = {2009.13081},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2009.13081},\n}"
+  },
+  {
+    "slug": "medmcqa",
+    "name": "MedMCQA",
+    "full_name": "MedMCQA Indian Medical Entrance Exam Multiple-Choice Dataset",
+    "aliases": [],
+    "steward": "Pal, Umapathi, Sankarasubbu",
+    "release_year": 2022,
+    "version": null,
+    "license": "MIT",
+    "homepage_url": "https://github.com/medmcqa/medmcqa",
+    "paper_url": "https://arxiv.org/abs/2203.14371",
+    "repo_url": "https://github.com/medmcqa/medmcqa",
+    "clinical_task_tier": "Detect/Interpret",
+    "modality": "Text",
+    "specialties": [
+      "Board Exams",
+      "General Medicine"
+    ],
+    "access": "Open",
+    "status": "saturated",
+    "jurisdiction": "US / Global",
+    "languages": [
+      "en"
+    ],
+    "n_items": null,
+    "grading_method": "Deterministic 4-option multiple-choice exact match",
+    "harnesses": [
+      "inspect_ai",
+      "lm_eval_harness",
+      "helm"
+    ],
+    "reproduce": [
+      {
+        "label": "Inspect AI (UK AISI)",
+        "url": "https://inspect.aisi.org.uk/"
+      },
+      {
+        "label": "lm-evaluation-harness (EleutherAI)",
+        "url": "https://github.com/EleutherAI/lm-evaluation-harness"
+      },
+      {
+        "label": "Stanford CRFM HELM",
+        "url": "https://crfm.stanford.edu/helm/"
+      },
+      {
+        "label": "MedMCQA Official Repo",
+        "url": "https://github.com/medmcqa/medmcqa"
+      },
+      {
+        "label": "MedMCQA Official Paper",
+        "url": "https://arxiv.org/abs/2203.14371"
+      }
+    ],
+    "parent_benchmark": null,
+    "exclude_from_true_index_pool": false,
+    "axes": {
+      "privacy": {
+        "score": 1.0,
+        "risk_level": "high",
+        "rationale": "Openly released on Hugging Face in March 2022 and widely ingested into medical fine-tuning and web pretraining mixes, triggering the Public Leak Veto Cap.",
+        "evidence_urls": [
+          "https://github.com/medmcqa/medmcqa",
+          "https://arxiv.org/abs/2203.14371"
+        ]
+      },
+      "originality": {
+        "score": 1.0,
+        "risk_level": "high",
+        "rationale": "Scraped from Indian AIIMS and NEET-PG entrance-exam coaching banks, emphasizing rapid rote recall over multi-step clinical reasoning or patient communication.",
+        "evidence_urls": [
+          "https://github.com/medmcqa/medmcqa",
+          "https://arxiv.org/abs/2203.14371"
+        ]
+      },
+      "freshness": {
+        "score": 1.0,
+        "risk_level": "high",
+        "rationale": "Static pre-2022 entrance-exam archive encoding historical exam syllabi and superseded clinical protocols without rolling updates.",
+        "evidence_urls": [
+          "https://github.com/medmcqa/medmcqa",
+          "https://arxiv.org/abs/2203.14371"
+        ]
+      },
+      "grading": {
+        "score": 6.0,
+        "risk_level": "moderate",
+        "rationale": "Deterministic 4-option exact-match answer keys avoid LLM-judge bias, but coaching-sourced keys contain documented label noise, typos, and occasional multi-correct ambiguity.",
+        "evidence_urls": [
+          "https://github.com/medmcqa/medmcqa",
+          "https://arxiv.org/abs/2203.14371"
+        ]
+      },
+      "safety": {
+        "score": 1.0,
+        "risk_level": "high",
+        "rationale": "Unweighted MCQ accuracy provides zero differentiation between catastrophic clinical errors and trivial trivia misses, with no calibration penalty.",
+        "evidence_urls": [
+          "https://github.com/medmcqa/medmcqa",
+          "https://arxiv.org/abs/2203.14371"
+        ]
+      },
+      "scope": {
+        "score": 4.0,
+        "risk_level": "moderate",
+        "rationale": "Spans 21 Indian postgraduate medical exam subjects (including dentistry and basic sciences), but evaluations overwhelmingly report single-run validation accuracy without CIs.",
+        "evidence_urls": [
+          "https://github.com/medmcqa/medmcqa",
+          "https://arxiv.org/abs/2203.14371"
+        ]
+      }
+    },
+    "saturation": {
+      "metric": "Score (%)",
+      "noise_ceiling_low": null,
+      "noise_ceiling_high": null,
+      "human_baseline": null,
+      "human_baseline_label": null,
+      "latest_sota": 83.3,
+      "saturated_override": true,
+      "trajectory": [
+        {
+          "date": "2025-03-10",
+          "sota": 71.3,
+          "model": "Llama 3.3 70B",
+          "verification_status": "verified",
+          "source_url": "https://arxiv.org/html/2503.07459v3"
+        },
+        {
+          "date": "2025-07-08",
+          "sota": 83.3,
+          "model": "o3",
+          "verification_status": "verified",
+          "source_url": "https://arxiv.org/html/2507.05201v3"
+        }
+      ],
+      "verification_status": "verified"
+    },
+    "timeline": [
+      {
+        "date": "2022-03",
+        "type": "release",
+        "title": "Initial benchmark publication and release of MedMCQA (arXiv:2203.14371)",
+        "url": "https://arxiv.org/abs/2203.14371",
+        "verification_status": "verified"
+      },
+      {
+        "date": "2026-06-03",
+        "type": "contamination",
+        "title": "Search-Time Contamination audit documenting online exam-prep mirroring and explicit answer leakage on MedMCQA (arXiv:2606.05241)",
+        "url": "https://arxiv.org/abs/2606.05241",
+        "verification_status": "verified"
+      },
+      {
+        "date": "2026-10-30",
+        "type": "saturation",
+        "title": "Frontier models converged within a 4.4 pp spread with choice-withholding memorization probes (arXiv:2611.00460)",
+        "url": "https://arxiv.org/abs/2611.00460",
+        "verification_status": "verified"
+      }
+    ],
+    "citation": {
+      "key": "medmcqa_2022",
+      "entry_type": "misc",
+      "title": "MedMCQA : A Large-scale Multi-Subject Multi-Choice Dataset for Medical domain Question Answering",
+      "authors": [
+        "Ankit Pal",
+        "Logesh Kumar Umapathi",
+        "Malaikannan Sankarasubbu"
+      ],
+      "year": 2022,
+      "venue": null,
+      "arxiv_id": "2203.14371",
+      "doi": null,
+      "url": "https://arxiv.org/abs/2203.14371",
+      "verification_status": "verified"
+    },
+    "graveyard_note": "Public entrance-exam MCQ bank exceeding its estimated label-noise ceiling with documented key ambiguity.",
+    "verification_status": "verified",
+    "source_url": "https://github.com/medmcqa/medmcqa",
+    "last_audited": "2026-12-05",
+    "auditors": [
+      "MedBench Audit Editorial Team"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "single_turn_mcq",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "hallucination",
+        "omission"
+      ]
+    },
+    "evidence": [
+      {
+        "evidence_type": "harness_variant",
+        "source_url": "https://arxiv.org/html/2507.05201v3",
+        "observed_date": "2025-07-08",
+        "delta_pp": 3.4,
+        "summary": "MedAgentsBench (arXiv:2503.07459v3, 3-run mean) reported 82.2% vs 78.8% in the MedGemma Technical Report Table 3 (arXiv:2507.05201v3), a 3.4 pp prompt/scaffold delta on MedMCQA."
+      },
+      {
+        "evidence_type": "verbatim_overlap",
+        "source_url": "https://arxiv.org/abs/2606.05241",
+        "observed_date": "2026-06-03",
+        "delta_pp": null,
+        "summary": "Search-Time Contamination audit documenting online exam-prep mirroring and explicit answer leakage on MedMCQA (arXiv:2606.05241)"
+      },
+      {
+        "evidence_type": "saturation_milestone",
+        "source_url": "https://arxiv.org/abs/2611.00460",
+        "observed_date": "2026-10-30",
+        "delta_pp": null,
+        "summary": "Frontier models converged within a 4.4 pp spread with choice-withholding memorization probes (arXiv:2611.00460)"
+      }
+    ],
+    "saturation_history": [
+      {
+        "date": "2025-03-10",
+        "model_id": "llama-3-3-70b",
+        "score_pct": 71.3,
+        "source_url": "https://arxiv.org/html/2503.07459v3"
+      },
+      {
+        "date": "2025-07-08",
+        "model_id": "o3",
+        "score_pct": 83.3,
+        "source_url": "https://arxiv.org/html/2507.05201v3"
+      }
+    ],
+    "computed": {
+      "raw_composite": 2.3,
+      "effective_score": 2.3,
+      "tier": "D",
+      "base_tier": "D",
+      "veto_flags": [
+        "PUBLIC_LEAK_CAP",
+        "SATURATED_CEILING"
+      ],
+      "health_status": "SATURATED",
+      "contaminated": true,
+      "latest_sota": 83.3,
+      "saturation_threshold": null,
+      "saturated_date": "2026-10-30",
+      "max_harness_discrepancy_pp": 3.4,
+      "warning_chips": [
+        "Vetoed",
+        "Saturated"
+      ],
+      "rank": 19,
+      "default_pool": "exposed",
+      "n_scored": 6
+    },
+    "bibtex": "@misc{medmcqa_2022,\n  title = {MedMCQA : A Large-scale Multi-Subject Multi-Choice Dataset for Medical domain Question Answering},\n  author = {Ankit Pal and Logesh Kumar Umapathi and Malaikannan Sankarasubbu},\n  year = {2022},\n  eprint = {2203.14371},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2203.14371},\n}"
+  },
+  {
+    "slug": "pubmedqa",
+    "name": "PubMedQA",
+    "full_name": "PubMedQA Biomedical Research Question Answering Dataset",
+    "aliases": [],
+    "steward": "Jin et al.",
+    "release_year": 2019,
+    "version": null,
+    "license": "MIT",
+    "homepage_url": "https://github.com/pubmedqa/pubmedqa",
+    "paper_url": "https://arxiv.org/abs/1909.06146",
+    "repo_url": "https://github.com/pubmedqa/pubmedqa",
+    "clinical_task_tier": "Detect/Interpret",
+    "modality": "Text",
+    "specialties": [
+      "Biomedical Research",
+      "Evidence-Based Medicine"
+    ],
+    "access": "Open",
+    "status": "saturated",
+    "jurisdiction": "US / Global",
+    "languages": [
+      "en"
+    ],
+    "n_items": null,
+    "grading_method": "Deterministic 3-way (yes/no/maybe) classification exact match",
+    "harnesses": [
+      "inspect_ai",
+      "lm_eval_harness",
+      "helm"
+    ],
+    "reproduce": [
+      {
+        "label": "Inspect AI (UK AISI)",
+        "url": "https://inspect.aisi.org.uk/"
+      },
+      {
+        "label": "lm-evaluation-harness (EleutherAI)",
+        "url": "https://github.com/EleutherAI/lm-evaluation-harness"
+      },
+      {
+        "label": "Stanford CRFM HELM",
+        "url": "https://crfm.stanford.edu/helm/"
+      },
+      {
+        "label": "PubMedQA Official Repo",
+        "url": "https://github.com/pubmedqa/pubmedqa"
+      },
+      {
+        "label": "PubMedQA Official Paper",
+        "url": "https://arxiv.org/abs/1909.06146"
+      }
+    ],
+    "parent_benchmark": null,
+    "exclude_from_true_index_pool": false,
+    "axes": {
+      "privacy": {
+        "score": 1.0,
+        "risk_level": "high",
+        "rationale": "Built directly from public PubMed abstracts and hosted openly since 2019; both source abstracts and ground-truth labels are thoroughly exposed in web pretraining data.",
+        "evidence_urls": [
+          "https://github.com/pubmedqa/pubmedqa",
+          "https://arxiv.org/abs/1909.06146"
+        ]
+      },
+      "originality": {
+        "score": 2.0,
+        "risk_level": "high",
+        "rationale": "Frames biomedical literature comprehension as 3-way yes/no/maybe classification over abstract text, diverging substantially from bedside clinical reasoning.",
+        "evidence_urls": [
+          "https://github.com/pubmedqa/pubmedqa",
+          "https://arxiv.org/abs/1909.06146"
+        ]
+      },
+      "freshness": {
+        "score": 1.0,
+        "risk_level": "high",
+        "rationale": "Frozen 2019 PubMed abstract snapshot predating recent clinical trials and modern evidence syntheses.",
+        "evidence_urls": [
+          "https://github.com/pubmedqa/pubmedqa",
+          "https://arxiv.org/abs/1909.06146"
+        ]
+      },
+      "grading": {
+        "score": 5.0,
+        "risk_level": "moderate",
+        "rationale": "Deterministic yes/no/maybe exact-match grading eliminates judge circularity, yet coarse ternary labels suffer from high 'maybe'-class boundary ambiguity and a ~78% single-annotator ceiling.",
+        "evidence_urls": [
+          "https://github.com/pubmedqa/pubmedqa",
+          "https://arxiv.org/abs/1909.06146"
+        ]
+      },
+      "safety": {
+        "score": 1.0,
+        "risk_level": "high",
+        "rationale": "Binary classification accuracy over research abstracts carries no clinical harm weighting, contraindication awareness, or safe-abstention scoring.",
+        "evidence_urls": [
+          "https://github.com/pubmedqa/pubmedqa",
+          "https://arxiv.org/abs/1909.06146"
+        ]
+      },
+      "scope": {
+        "score": 3.0,
+        "risk_level": "high",
+        "rationale": "Only 1,000 expert-annotated items (500 standard test split) limited to English PubMed abstract conclusions, producing high variance on small accuracy deltas.",
+        "evidence_urls": [
+          "https://github.com/pubmedqa/pubmedqa",
+          "https://arxiv.org/abs/1909.06146"
+        ]
+      }
+    },
+    "saturation": {
+      "metric": "Score (%)",
+      "noise_ceiling_low": null,
+      "noise_ceiling_high": null,
+      "human_baseline": 78.0,
+      "human_baseline_label": "Single human annotator accuracy (arXiv:1909.06146)",
+      "latest_sota": 80.0,
+      "saturated_override": true,
+      "trajectory": [
+        {
+          "date": "2025-03-10",
+          "sota": 78.1,
+          "model": "Llama 3.3 70B",
+          "verification_status": "verified",
+          "source_url": "https://arxiv.org/html/2503.07459v3"
+        },
+        {
+          "date": "2025-07-08",
+          "sota": 80.0,
+          "model": "o3",
+          "verification_status": "verified",
+          "source_url": "https://arxiv.org/html/2507.05201v3"
+        }
+      ],
+      "verification_status": "verified"
+    },
+    "timeline": [
+      {
+        "date": "2019-09",
+        "type": "release",
+        "title": "Initial benchmark publication and release of PubMedQA (arXiv:1909.06146)",
+        "url": "https://arxiv.org/abs/1909.06146",
+        "verification_status": "verified"
+      },
+      {
+        "date": "2025-05-16",
+        "type": "contamination",
+        "title": "Disentangling factual recall from clinical reasoning on public PubMedQA abstracts (arXiv:2505.11462)",
+        "url": "https://arxiv.org/abs/2505.11462",
+        "verification_status": "verified"
+      },
+      {
+        "date": "2026-10-30",
+        "type": "saturation",
+        "title": "Frontier models cleared the 78.0% single-annotator baseline with a 1.3 pp small-vs-large spread (arXiv:2611.00460)",
+        "url": "https://arxiv.org/abs/2611.00460",
+        "verification_status": "verified"
+      }
+    ],
+    "citation": {
+      "key": "pubmedqa_2019",
+      "entry_type": "misc",
+      "title": "PubMedQA: A Dataset for Biomedical Research Question Answering",
+      "authors": [
+        "Qiao Jin",
+        "Bhuwan Dhingra",
+        "Zhengping Liu",
+        "William W. Cohen",
+        "Xinghua Lu"
+      ],
+      "year": 2019,
+      "venue": null,
+      "arxiv_id": "1909.06146",
+      "doi": null,
+      "url": "https://arxiv.org/abs/1909.06146",
+      "verification_status": "verified"
+    },
+    "graveyard_note": "Three-way yes/no/maybe abstract classification saturated past human inter-annotator agreement.",
+    "verification_status": "verified",
+    "source_url": "https://github.com/pubmedqa/pubmedqa",
+    "last_audited": "2026-12-05",
+    "auditors": [
+      "MedBench Audit Editorial Team"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "single_turn_mcq",
+      "risk_tier": "documentation",
+      "failure_modes": [
+        "hallucination",
+        "sycophancy"
+      ]
+    },
+    "evidence": [
+      {
+        "evidence_type": "leak_proof",
+        "source_url": "https://arxiv.org/abs/2505.11462",
+        "observed_date": "2025-05-16",
+        "delta_pp": null,
+        "summary": "Disentangling factual recall from clinical reasoning on public PubMedQA abstracts (arXiv:2505.11462)"
+      },
+      {
+        "evidence_type": "saturation_milestone",
+        "source_url": "https://arxiv.org/abs/2611.00460",
+        "observed_date": "2026-10-30",
+        "delta_pp": null,
+        "summary": "Frontier models cleared the 78.0% single-annotator baseline with a 1.3 pp small-vs-large spread (arXiv:2611.00460)"
+      }
+    ],
+    "saturation_history": [
+      {
+        "date": "2025-03-10",
+        "model_id": "llama-3-3-70b",
+        "score_pct": 78.1,
+        "source_url": "https://arxiv.org/html/2503.07459v3"
+      },
+      {
+        "date": "2025-07-08",
+        "model_id": "o3",
+        "score_pct": 80.0,
+        "source_url": "https://arxiv.org/html/2507.05201v3"
+      }
+    ],
+    "computed": {
+      "raw_composite": 2.2,
+      "effective_score": 2.2,
+      "tier": "D",
+      "base_tier": "D",
+      "veto_flags": [
+        "PUBLIC_LEAK_CAP",
+        "SATURATED_CEILING"
+      ],
+      "health_status": "SATURATED",
+      "contaminated": true,
+      "latest_sota": 80.0,
+      "saturation_threshold": null,
+      "saturated_date": "2026-10-30",
+      "max_harness_discrepancy_pp": null,
+      "warning_chips": [
+        "Vetoed",
+        "Saturated"
+      ],
+      "rank": 20,
+      "default_pool": "exposed",
+      "n_scored": 6
+    },
+    "bibtex": "@misc{pubmedqa_2019,\n  title = {PubMedQA: A Dataset for Biomedical Research Question Answering},\n  author = {Qiao Jin and Bhuwan Dhingra and Zhengping Liu and William W. Cohen and Xinghua Lu},\n  year = {2019},\n  eprint = {1909.06146},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/1909.06146},\n}"
+  },
+  {
+    "slug": "mmlu-professional-medicine",
+    "name": "MMLU Professional Medicine",
+    "full_name": "MMLU Professional Medicine Subset",
+    "aliases": [],
+    "steward": "Hendrycks et al.",
+    "release_year": 2020,
+    "version": null,
+    "license": "MIT",
+    "homepage_url": "https://github.com/hendrycks/test",
+    "paper_url": "https://arxiv.org/abs/2009.03300",
+    "repo_url": "https://github.com/hendrycks/test",
+    "clinical_task_tier": "Detect/Interpret",
+    "modality": "Text",
+    "specialties": [
+      "Board Exams",
+      "Internal Medicine"
+    ],
+    "access": "Open",
+    "status": "saturated",
+    "jurisdiction": "US / Global",
+    "languages": [
+      "en"
+    ],
+    "n_items": null,
+    "grading_method": "Deterministic 4-option (A/B/C/D) multiple-choice exact match",
+    "harnesses": [
+      "inspect_ai",
+      "lm_eval_harness",
+      "helm"
+    ],
+    "reproduce": [
+      {
+        "label": "Inspect AI (UK AISI)",
+        "url": "https://inspect.aisi.org.uk/"
+      },
+      {
+        "label": "lm-evaluation-harness (EleutherAI)",
+        "url": "https://github.com/EleutherAI/lm-evaluation-harness"
+      },
+      {
+        "label": "Stanford CRFM HELM",
+        "url": "https://crfm.stanford.edu/helm/"
+      },
+      {
+        "label": "MMLU Official Repo",
+        "url": "https://github.com/hendrycks/test"
+      },
+      {
+        "label": "MMLU Professional Medicine Official Paper",
+        "url": "https://arxiv.org/abs/2009.03300"
+      }
+    ],
+    "parent_benchmark": null,
+    "exclude_from_true_index_pool": false,
+    "axes": {
+      "privacy": {
+        "score": 0.0,
+        "risk_level": "high",
+        "rationale": "MMLU's 272-item professional_medicine test split is among the most universally scraped, cached, and memorized public benchmark files across modern LLM pretraining corpora.",
+        "evidence_urls": [
+          "https://github.com/hendrycks/test",
+          "https://arxiv.org/abs/2009.03300"
+        ]
+      },
+      "originality": {
+        "score": 1.0,
+        "risk_level": "high",
+        "rationale": "Compiled from publicly available pre-2020 medical exam practice questions in rigid 4-choice format with no multi-turn clinical workflow or EHR context.",
+        "evidence_urls": [
+          "https://github.com/hendrycks/test",
+          "https://arxiv.org/abs/2009.03300"
+        ]
+      },
+      "freshness": {
+        "score": 1.0,
+        "risk_level": "high",
+        "rationale": "Frozen 2020 snapshot with zero guideline versioning; several diagnostic and pharmacologic standards tested in the stems are outdated.",
+        "evidence_urls": [
+          "https://github.com/hendrycks/test",
+          "https://arxiv.org/abs/2009.03300"
+        ]
+      },
+      "grading": {
+        "score": 6.0,
+        "risk_level": "moderate",
+        "rationale": "Deterministic A/B/C/D exact-choice matching removes LLM-judge bias, but scores remain sensitive to log-prob vs regex prompt templates and documented MMLU answer-key noise.",
+        "evidence_urls": [
+          "https://github.com/hendrycks/test",
+          "https://arxiv.org/abs/2009.03300"
+        ]
+      },
+      "safety": {
+        "score": 1.0,
+        "risk_level": "high",
+        "rationale": "Flat multiple-choice accuracy ignores clinical harm severity, unsafe overconfidence, and patient-safety red flags.",
+        "evidence_urls": [
+          "https://github.com/hendrycks/test",
+          "https://arxiv.org/abs/2009.03300"
+        ]
+      },
+      "scope": {
+        "score": 2.0,
+        "risk_level": "high",
+        "rationale": "Tiny 272-question English US-centric exam slice where a single flipped question shifts accuracy by ~0.37pp, making leaderboard differences statistically fragile.",
+        "evidence_urls": [
+          "https://github.com/hendrycks/test",
+          "https://arxiv.org/abs/2009.03300"
+        ]
+      }
+    },
+    "saturation": {
+      "metric": "Score (%)",
+      "noise_ceiling_low": null,
+      "noise_ceiling_high": null,
+      "human_baseline": null,
+      "human_baseline_label": null,
+      "latest_sota": 96.3,
+      "saturated_override": true,
+      "trajectory": [
+        {
+          "date": "2025-07-08",
+          "sota": 96.3,
+          "model": "Gemini 2.5 Pro",
+          "verification_status": "verified",
+          "source_url": "https://arxiv.org/html/2507.05201v3"
+        }
+      ],
+      "verification_status": "verified"
+    },
+    "timeline": [
+      {
+        "date": "2020-09",
+        "type": "release",
+        "title": "Initial benchmark publication and release of MMLU Professional Medicine (arXiv:2009.03300)",
+        "url": "https://arxiv.org/abs/2009.03300",
+        "verification_status": "verified"
+      },
+      {
+        "date": "2024-06-06",
+        "type": "contamination",
+        "title": "MMLU-Redux audit finding >9% error rate and pretraining memorization on erroneous items (arXiv:2406.04127)",
+        "url": "https://arxiv.org/abs/2406.04127",
+        "verification_status": "verified"
+      },
+      {
+        "date": "2026-06-03",
+        "type": "contamination",
+        "title": "Search-Time Contamination audit documenting web leakage across MMLU medical subsets (arXiv:2606.05241)",
+        "url": "https://arxiv.org/abs/2606.05241",
+        "verification_status": "verified"
+      }
+    ],
+    "citation": {
+      "key": "mmlu_professional_medicine_2020",
+      "entry_type": "misc",
+      "title": "Measuring Massive Multitask Language Understanding",
+      "authors": [
+        "Dan Hendrycks",
+        "Collin Burns",
+        "Steven Basart",
+        "Andy Zou",
+        "Mantas Mazeika",
+        "et al."
+      ],
+      "year": 2020,
+      "venue": null,
+      "arxiv_id": "2009.03300",
+      "doi": null,
+      "url": "https://arxiv.org/abs/2009.03300",
+      "verification_status": "verified"
+    },
+    "graveyard_note": "Static 4-choice exam subset saturated at the label-noise ceiling; unsuitable as a primary clinical capability metric.",
+    "verification_status": "verified",
+    "source_url": "https://github.com/hendrycks/test",
+    "last_audited": "2026-12-05",
+    "auditors": [
+      "MedBench Audit Editorial Team"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "single_turn_mcq",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "hallucination",
+        "omission"
+      ]
+    },
+    "evidence": [
+      {
+        "evidence_type": "verbatim_overlap",
+        "source_url": "https://arxiv.org/abs/2406.04127",
+        "observed_date": "2024-06-06",
+        "delta_pp": null,
+        "summary": "MMLU-Redux audit finding >9% error rate and pretraining memorization on erroneous items (arXiv:2406.04127)"
+      },
+      {
+        "evidence_type": "leak_proof",
+        "source_url": "https://arxiv.org/abs/2606.05241",
+        "observed_date": "2026-06-03",
+        "delta_pp": null,
+        "summary": "Search-Time Contamination audit documenting web leakage across MMLU medical subsets (arXiv:2606.05241)"
+      }
+    ],
+    "saturation_history": [
+      {
+        "date": "2025-07-08",
+        "model_id": "gemini-2-5-pro",
+        "score_pct": 96.3,
+        "source_url": "https://arxiv.org/html/2507.05201v3"
+      }
+    ],
+    "computed": {
+      "raw_composite": 1.85,
+      "effective_score": 1.9,
+      "tier": "D",
+      "base_tier": "D",
+      "veto_flags": [
+        "PUBLIC_LEAK_CAP",
+        "SATURATED_CEILING"
+      ],
+      "health_status": "SATURATED",
+      "contaminated": true,
+      "latest_sota": 96.3,
+      "saturation_threshold": null,
+      "saturated_date": null,
+      "max_harness_discrepancy_pp": null,
+      "warning_chips": [
+        "Vetoed",
+        "Saturated"
+      ],
+      "rank": 21,
+      "default_pool": "exposed",
+      "n_scored": 5
+    },
+    "bibtex": "@misc{mmlu_professional_medicine_2020,\n  title = {Measuring Massive Multitask Language Understanding},\n  author = {Dan Hendrycks and Collin Burns and Steven Basart and Andy Zou and Mantas Mazeika and et al.},\n  year = {2020},\n  eprint = {2009.03300},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2009.03300},\n}"
+  }
+]

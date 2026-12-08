@@ -1,6 +1,6 @@
 # MedBench Audit
 
-**[Live Observatory](https://medbenchaudit.org/observatory/)** · **[Landing & Rubric](https://medbenchaudit.org/)** · **[Static JSON API](https://medbenchaudit.org/api/)** · **[v1.1.0 Release](https://github.com/MedBenchAudit/medbench-audit/releases/tag/v1.1.0)**
+**[Live Observatory](https://medbenchaudit.org/observatory/)** · **[Landing & Rubric](https://medbenchaudit.org/)** · **[Static JSON API](https://medbenchaudit.org/api/)** · **[API v2 Manifest](https://medbenchaudit.org/api/v2/index.json)** · **[v1.5.0 Release](https://github.com/MedBenchAudit/medbench-audit/releases/tag/v1.5.0)**
 
 **MedBench Audit** is a standalone, zero-backend, open-science web observatory that audits the methodological integrity, leak resistance, clinical realism, and grading validity of medical & clinical AI benchmarks.
 
@@ -8,8 +8,8 @@
 
 ## Architecture
 
-- **Registry (`registry/`):** Human-audited YAML files for 21 active Golden Core medical AI benchmarks (+24 queued backlog suites), 23 representative models (2025 & 2026 cohorts, closed and open-weight, including 4 ranked open-weight models in the Clean Pool), 84 verified score records, and 6 empirical harness discrepancy records.
-- **Engine (`engine/`):** Python 3.11+ Pydantic v2 validator, deterministic 6-axis weighted scorer with veto caps, Clinical True Index v1 & Exam-Maxxing Boost calculator, SVG integrity badge generator, static API/CSV/BibTeX exporter, and open-source/literature monitoring pipelines.
+- **Registry (`registry/`):** Human-audited `schema_version: 2` YAML files for 21 active Golden Core medical AI benchmarks (+24 queued backlog suites), 23 representative models (2025 & 2026 cohorts, closed and open-weight, including 4 ranked open-weight models in the Clean Pool), 84 verified score records, 6 empirical harness discrepancy records, and a machine-readable public dispute ledger (`registry/disputes/`).
+- **Engine (`engine/`):** Python 3.11+ Pydantic v2 (`schema_version: 1` & `2`) validator, deterministic 6-axis weighted scorer with veto caps, Clinical True Index v1 & Exam-Maxxing Boost calculator, SVG integrity badge generator, frozen `/api/v1/` + `/api/v2/` JSON & JSON Schema generators, Parquet/CSV bulk research exports, deterministic `audit-snapshot.lock.json` lockfile builder, and canonical provenance importers (`ingest-receipt`, `ingest-medeval`, `ingest-inspect`).
 - **Frontend (`web/`):** Astro 5 (`output: "static"`) + React 19 interactive islands + Tailwind CSS v4 + Apache ECharts + Fuse.js. Deploys cleanly to Cloudflare Pages (`web/dist`) with zero runtime backend.
 
 ## Quick Start

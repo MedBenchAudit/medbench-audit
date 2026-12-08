@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "engine_version": "1.5.0",
+  "data_as_of": "2026-12-08",
+  "data_status": "verified",
+  "counts": {
+    "benchmarks": 21,
+    "backlog_benchmarks": 24,
+    "models": 23,
+    "score_records": 84,
+    "discrepancies": 6,
+    "disputes": 0
+  },
+  "endpoints": {
+    "benchmarks": "/api/v2/benchmarks.json",
+    "models": "/api/v2/models.json",
+    "scores": "/api/v2/scores.json",
+    "discrepancies": "/api/v2/discrepancies.json",
+    "disputes": "/api/v2/disputes.json",
+    "lockfile": "/api/v2/audit-snapshot.lock.json"
+  },
+  "schemas": {
+    "benchmark": "/api/v2/schema/benchmark.schema.json",
+    "model": "/api/v2/schema/model.schema.json",
+    "score_file": "/api/v2/schema/score-file.schema.json",
+    "dispute": "/api/v2/schema/dispute.schema.json"
+  },
+  "exports": {
+    "benchmarks_csv": "/api/v2/exports/medbench-audit-v2-benchmarks.csv",
+    "scores_csv": "/api/v2/exports/medbench-audit-v2-scores.csv",
+    "scores_parquet": "/api/v2/exports/medbench-audit-v2-scores.parquet"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "benchmark_slug": "sample-bench-v2",
+  "model_id": "sample-model-v2",
+  "primary_metric": "Score (%)",
+  "raw_score": 68.4,
+  "ci": [62.1, 74.5],
+  "n_runs": 3,
+  "evaluated_at": "2026-12-07T18:30:00Z",
+  "source_url": "https://example.org/medeval-report",
+  "notes": "Synthetic medeval-lab JSON summary fixture."
+}
