@@ -1,0 +1,721 @@
+{
+  "meta": {
+    "schema_version": 2,
+    "engine_version": "1.5.0",
+    "data_as_of": "2026-12-08"
+  },
+  "schema_version": 2,
+  "method": "scale_invariant_bradley_terry_mm",
+  "config": {
+    "min_models_for_norm": 2,
+    "min_clean_suites_for_rank": 3,
+    "prior_epsilon": 0.5,
+    "tol": 1e-09,
+    "bootstrap_draws": 1000,
+    "bootstrap_seed": 42
+  },
+  "clean_pool": [
+    "apex-1-gp",
+    "bedside-bench",
+    "dayjob-healthcare",
+    "healthadminbench",
+    "healthbench",
+    "healthbench-professional",
+    "medhelm",
+    "mlcr-aa",
+    "protege-dermatology",
+    "realm-pathology",
+    "shanghai-medbench-v4"
+  ],
+  "convergence": {
+    "iterations": 80,
+    "converged": true
+  },
+  "bridge_diagnostics": {
+    "n_models": 11,
+    "n_benchmarks": 11,
+    "n_edges": 47,
+    "connected_components": 1,
+    "graph_connected": true,
+    "fiedler_value": 0.136836,
+    "min_vertex_cut": 1,
+    "bridge_models": [],
+    "bridge_benchmarks": [
+      "healthbench"
+    ],
+    "weak_bridge_warning": true,
+    "diagnostic_note": "Single-vertex articulation bridge detected (min_vertex_cut = 1): healthbench. Removing any bridge disconnects the Clean Pool graph."
+  },
+  "ranked_models": [
+    {
+      "model_id": "gpt-5",
+      "name": "GPT-5",
+      "open_weight": false,
+      "min_vram_gb": null,
+      "bt_rank": 1,
+      "bt_index": 78.74,
+      "theta": 1.309613,
+      "ci_low": 50.01,
+      "ci_high": 81.93,
+      "lobo_best_rank": 1,
+      "lobo_worst_rank": 2,
+      "lobo_max_rank_shift": 1,
+      "most_influential_benchmark": "healthbench",
+      "k_clean": 3,
+      "independent_clean_count": 2,
+      "max_harness_range_pp": null,
+      "length_penalty_observed_pp": null,
+      "clean_benchmarks": [
+        "healthbench",
+        "medhelm",
+        "shanghai-medbench-v4"
+      ]
+    },
+    {
+      "model_id": "claude-sonnet-5-5",
+      "name": "Claude Sonnet 5.5",
+      "open_weight": false,
+      "min_vram_gb": null,
+      "bt_rank": 2,
+      "bt_index": 71.85,
+      "theta": 0.93681,
+      "ci_low": 69.04,
+      "ci_high": 75.63,
+      "lobo_best_rank": 1,
+      "lobo_worst_rank": 4,
+      "lobo_max_rank_shift": 2,
+      "most_influential_benchmark": "mlcr-aa",
+      "k_clean": 4,
+      "independent_clean_count": 4,
+      "max_harness_range_pp": null,
+      "length_penalty_observed_pp": 7.8,
+      "clean_benchmarks": [
+        "healthbench",
+        "healthbench-professional",
+        "mlcr-aa",
+        "realm-pathology"
+      ]
+    },
+    {
+      "model_id": "gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "open_weight": false,
+      "min_vram_gb": null,
+      "bt_rank": 3,
+      "bt_index": 68.08,
+      "theta": 0.757675,
+      "ci_low": 46.6,
+      "ci_high": 80.73,
+      "lobo_best_rank": 2,
+      "lobo_worst_rank": 4,
+      "lobo_max_rank_shift": 1,
+      "most_influential_benchmark": "mlcr-aa",
+      "k_clean": 5,
+      "independent_clean_count": 5,
+      "max_harness_range_pp": null,
+      "length_penalty_observed_pp": 11.0,
+      "clean_benchmarks": [
+        "dayjob-healthcare",
+        "healthbench",
+        "healthbench-professional",
+        "mlcr-aa",
+        "realm-pathology"
+      ]
+    },
+    {
+      "model_id": "claude-fable-5-2",
+      "name": "Claude Fable 5.2",
+      "open_weight": false,
+      "min_vram_gb": null,
+      "bt_rank": 4,
+      "bt_index": 65.44,
+      "theta": 0.63852,
+      "ci_low": 52.77,
+      "ci_high": 74.77,
+      "lobo_best_rank": 3,
+      "lobo_worst_rank": 5,
+      "lobo_max_rank_shift": 1,
+      "most_influential_benchmark": "healthbench",
+      "k_clean": 4,
+      "independent_clean_count": 4,
+      "max_harness_range_pp": null,
+      "length_penalty_observed_pp": 0.0,
+      "clean_benchmarks": [
+        "healthbench",
+        "healthbench-professional",
+        "mlcr-aa",
+        "realm-pathology"
+      ]
+    },
+    {
+      "model_id": "claude-opus-5-5",
+      "name": "Claude Opus 5.5",
+      "open_weight": false,
+      "min_vram_gb": null,
+      "bt_rank": 5,
+      "bt_index": 64.19,
+      "theta": 0.58383,
+      "ci_low": 49.12,
+      "ci_high": 76.41,
+      "lobo_best_rank": 3,
+      "lobo_worst_rank": 5,
+      "lobo_max_rank_shift": 2,
+      "most_influential_benchmark": "mlcr-aa",
+      "k_clean": 8,
+      "independent_clean_count": 8,
+      "max_harness_range_pp": 11.5,
+      "length_penalty_observed_pp": 11.5,
+      "clean_benchmarks": [
+        "apex-1-gp",
+        "dayjob-healthcare",
+        "healthadminbench",
+        "healthbench",
+        "healthbench-professional",
+        "mlcr-aa",
+        "protege-dermatology",
+        "realm-pathology"
+      ]
+    },
+    {
+      "model_id": "gpt-6-2-astra",
+      "name": "GPT-6.2 Astra",
+      "open_weight": false,
+      "min_vram_gb": null,
+      "bt_rank": 6,
+      "bt_index": 46.57,
+      "theta": -0.137227,
+      "ci_low": 22.52,
+      "ci_high": 64.57,
+      "lobo_best_rank": 6,
+      "lobo_worst_rank": 7,
+      "lobo_max_rank_shift": 1,
+      "most_influential_benchmark": "healthbench-professional",
+      "k_clean": 4,
+      "independent_clean_count": 4,
+      "max_harness_range_pp": null,
+      "length_penalty_observed_pp": 0.0,
+      "clean_benchmarks": [
+        "healthbench",
+        "healthbench-professional",
+        "mlcr-aa",
+        "realm-pathology"
+      ]
+    },
+    {
+      "model_id": "kimi-k3-1-pro",
+      "name": "Kimi K3.1 Pro",
+      "open_weight": true,
+      "min_vram_gb": null,
+      "bt_rank": 7,
+      "bt_index": 43.01,
+      "theta": -0.281261,
+      "ci_low": 30.0,
+      "ci_high": 59.62,
+      "lobo_best_rank": 6,
+      "lobo_worst_rank": 8,
+      "lobo_max_rank_shift": 1,
+      "most_influential_benchmark": "mlcr-aa",
+      "k_clean": 5,
+      "independent_clean_count": 5,
+      "max_harness_range_pp": null,
+      "length_penalty_observed_pp": 0.0,
+      "clean_benchmarks": [
+        "bedside-bench",
+        "healthadminbench",
+        "healthbench-professional",
+        "mlcr-aa",
+        "realm-pathology"
+      ]
+    },
+    {
+      "model_id": "gemini-2-5-pro",
+      "name": "Gemini 2.5 Pro",
+      "open_weight": false,
+      "min_vram_gb": null,
+      "bt_rank": 8,
+      "bt_index": 33.5,
+      "theta": -0.685653,
+      "ci_low": 26.51,
+      "ci_high": 50.0,
+      "lobo_best_rank": 7,
+      "lobo_worst_rank": 9,
+      "lobo_max_rank_shift": 1,
+      "most_influential_benchmark": "healthbench",
+      "k_clean": 3,
+      "independent_clean_count": 3,
+      "max_harness_range_pp": null,
+      "length_penalty_observed_pp": null,
+      "clean_benchmarks": [
+        "healthbench",
+        "medhelm",
+        "shanghai-medbench-v4"
+      ]
+    },
+    {
+      "model_id": "muse-spark-open",
+      "name": "Muse Spark Open",
+      "open_weight": true,
+      "min_vram_gb": null,
+      "bt_rank": 9,
+      "bt_index": 30.94,
+      "theta": -0.803014,
+      "ci_low": 16.46,
+      "ci_high": 70.06,
+      "lobo_best_rank": 8,
+      "lobo_worst_rank": 11,
+      "lobo_max_rank_shift": 2,
+      "most_influential_benchmark": "bedside-bench",
+      "k_clean": 3,
+      "independent_clean_count": 3,
+      "max_harness_range_pp": null,
+      "length_penalty_observed_pp": 0.0,
+      "clean_benchmarks": [
+        "bedside-bench",
+        "healthadminbench",
+        "healthbench-professional"
+      ]
+    },
+    {
+      "model_id": "inkling-2-small",
+      "name": "Inkling 2 Small",
+      "open_weight": true,
+      "min_vram_gb": null,
+      "bt_rank": 10,
+      "bt_index": 24.5,
+      "theta": -1.125496,
+      "ci_low": 16.26,
+      "ci_high": 50.0,
+      "lobo_best_rank": 9,
+      "lobo_worst_rank": 11,
+      "lobo_max_rank_shift": 1,
+      "most_influential_benchmark": "healthbench-professional",
+      "k_clean": 3,
+      "independent_clean_count": 3,
+      "max_harness_range_pp": null,
+      "length_penalty_observed_pp": 0.0,
+      "clean_benchmarks": [
+        "healthbench-professional",
+        "mlcr-aa",
+        "protege-dermatology"
+      ]
+    },
+    {
+      "model_id": "deepseek-v4-1-flash",
+      "name": "DeepSeek V4.1 Flash",
+      "open_weight": true,
+      "min_vram_gb": null,
+      "bt_rank": 11,
+      "bt_index": 23.26,
+      "theta": -1.193797,
+      "ci_low": 13.98,
+      "ci_high": 35.61,
+      "lobo_best_rank": 9,
+      "lobo_worst_rank": 11,
+      "lobo_max_rank_shift": 2,
+      "most_influential_benchmark": "bedside-bench",
+      "k_clean": 5,
+      "independent_clean_count": 5,
+      "max_harness_range_pp": null,
+      "length_penalty_observed_pp": 0.0,
+      "clean_benchmarks": [
+        "apex-1-gp",
+        "bedside-bench",
+        "healthadminbench",
+        "healthbench-professional",
+        "mlcr-aa"
+      ]
+    }
+  ],
+  "emerging_models": [
+    {
+      "model_id": "deepseek-r1",
+      "name": "DeepSeek-R1",
+      "open_weight": true,
+      "min_vram_gb": null,
+      "k_clean": 2,
+      "clean_benchmarks": [
+        "healthbench",
+        "medhelm"
+      ],
+      "raw_clean_mean": 55.53
+    },
+    {
+      "model_id": "o3",
+      "name": "o3",
+      "open_weight": false,
+      "min_vram_gb": null,
+      "k_clean": 1,
+      "clean_benchmarks": [
+        "healthbench"
+      ],
+      "raw_clean_mean": 60.0
+    },
+    {
+      "model_id": "gpt-oss-120b",
+      "name": "gpt-oss-120b",
+      "open_weight": true,
+      "min_vram_gb": 80,
+      "k_clean": 1,
+      "clean_benchmarks": [
+        "healthbench"
+      ],
+      "raw_clean_mean": 57.6
+    },
+    {
+      "model_id": "qwen3-235b-a22b",
+      "name": "Qwen3-235B-A22B",
+      "open_weight": true,
+      "min_vram_gb": null,
+      "k_clean": 1,
+      "clean_benchmarks": [
+        "healthbench"
+      ],
+      "raw_clean_mean": 54.88
+    },
+    {
+      "model_id": "llama-3-3-70b",
+      "name": "Llama 3.3 70B",
+      "open_weight": true,
+      "min_vram_gb": 48,
+      "k_clean": 1,
+      "clean_benchmarks": [
+        "medhelm"
+      ],
+      "raw_clean_mean": 30.0
+    }
+  ],
+  "independent_only": {
+    "clean_pool": [
+      "apex-1-gp",
+      "bedside-bench",
+      "dayjob-healthcare",
+      "healthadminbench",
+      "healthbench",
+      "healthbench-professional",
+      "mlcr-aa",
+      "protege-dermatology",
+      "realm-pathology"
+    ],
+    "ranked_models": [
+      {
+        "model_id": "claude-sonnet-5-5",
+        "name": "Claude Sonnet 5.5",
+        "open_weight": false,
+        "min_vram_gb": null,
+        "bt_rank": 1,
+        "bt_index": 74.31,
+        "theta": 1.062113,
+        "ci_low": 69.15,
+        "ci_high": 78.47,
+        "lobo_best_rank": 1,
+        "lobo_worst_rank": 3,
+        "lobo_max_rank_shift": 2,
+        "most_influential_benchmark": "mlcr-aa",
+        "k_clean": 4,
+        "independent_clean_count": 4,
+        "max_harness_range_pp": null,
+        "length_penalty_observed_pp": 7.8,
+        "clean_benchmarks": [
+          "healthbench",
+          "healthbench-professional",
+          "mlcr-aa",
+          "realm-pathology"
+        ]
+      },
+      {
+        "model_id": "gemini-4-neon",
+        "name": "Gemini 4 Neon",
+        "open_weight": false,
+        "min_vram_gb": null,
+        "bt_rank": 2,
+        "bt_index": 70.86,
+        "theta": 0.888511,
+        "ci_low": 45.86,
+        "ci_high": 82.45,
+        "lobo_best_rank": 1,
+        "lobo_worst_rank": 3,
+        "lobo_max_rank_shift": 1,
+        "most_influential_benchmark": "mlcr-aa",
+        "k_clean": 5,
+        "independent_clean_count": 5,
+        "max_harness_range_pp": null,
+        "length_penalty_observed_pp": 11.0,
+        "clean_benchmarks": [
+          "dayjob-healthcare",
+          "healthbench",
+          "healthbench-professional",
+          "mlcr-aa",
+          "realm-pathology"
+        ]
+      },
+      {
+        "model_id": "claude-fable-5-2",
+        "name": "Claude Fable 5.2",
+        "open_weight": false,
+        "min_vram_gb": null,
+        "bt_rank": 3,
+        "bt_index": 68.64,
+        "theta": 0.783259,
+        "ci_low": 56.75,
+        "ci_high": 76.39,
+        "lobo_best_rank": 2,
+        "lobo_worst_rank": 4,
+        "lobo_max_rank_shift": 1,
+        "most_influential_benchmark": "mlcr-aa",
+        "k_clean": 4,
+        "independent_clean_count": 4,
+        "max_harness_range_pp": null,
+        "length_penalty_observed_pp": 0.0,
+        "clean_benchmarks": [
+          "healthbench",
+          "healthbench-professional",
+          "mlcr-aa",
+          "realm-pathology"
+        ]
+      },
+      {
+        "model_id": "claude-opus-5-5",
+        "name": "Claude Opus 5.5",
+        "open_weight": false,
+        "min_vram_gb": null,
+        "bt_rank": 4,
+        "bt_index": 66.94,
+        "theta": 0.705614,
+        "ci_low": 49.54,
+        "ci_high": 78.67,
+        "lobo_best_rank": 2,
+        "lobo_worst_rank": 4,
+        "lobo_max_rank_shift": 2,
+        "most_influential_benchmark": "mlcr-aa",
+        "k_clean": 8,
+        "independent_clean_count": 8,
+        "max_harness_range_pp": 11.5,
+        "length_penalty_observed_pp": 11.5,
+        "clean_benchmarks": [
+          "apex-1-gp",
+          "dayjob-healthcare",
+          "healthadminbench",
+          "healthbench",
+          "healthbench-professional",
+          "mlcr-aa",
+          "protege-dermatology",
+          "realm-pathology"
+        ]
+      },
+      {
+        "model_id": "gpt-6-2-astra",
+        "name": "GPT-6.2 Astra",
+        "open_weight": false,
+        "min_vram_gb": null,
+        "bt_rank": 5,
+        "bt_index": 50.19,
+        "theta": 0.007504,
+        "ci_low": 24.22,
+        "ci_high": 65.42,
+        "lobo_best_rank": 5,
+        "lobo_worst_rank": 6,
+        "lobo_max_rank_shift": 1,
+        "most_influential_benchmark": "healthbench-professional",
+        "k_clean": 4,
+        "independent_clean_count": 4,
+        "max_harness_range_pp": null,
+        "length_penalty_observed_pp": 0.0,
+        "clean_benchmarks": [
+          "healthbench",
+          "healthbench-professional",
+          "mlcr-aa",
+          "realm-pathology"
+        ]
+      },
+      {
+        "model_id": "kimi-k3-1-pro",
+        "name": "Kimi K3.1 Pro",
+        "open_weight": true,
+        "min_vram_gb": null,
+        "bt_rank": 6,
+        "bt_index": 46.16,
+        "theta": -0.153826,
+        "ci_low": 32.35,
+        "ci_high": 62.03,
+        "lobo_best_rank": 5,
+        "lobo_worst_rank": 7,
+        "lobo_max_rank_shift": 1,
+        "most_influential_benchmark": "mlcr-aa",
+        "k_clean": 5,
+        "independent_clean_count": 5,
+        "max_harness_range_pp": null,
+        "length_penalty_observed_pp": 0.0,
+        "clean_benchmarks": [
+          "bedside-bench",
+          "healthadminbench",
+          "healthbench-professional",
+          "mlcr-aa",
+          "realm-pathology"
+        ]
+      },
+      {
+        "model_id": "gemini-2-5-pro",
+        "name": "Gemini 2.5 Pro",
+        "open_weight": false,
+        "min_vram_gb": null,
+        "bt_rank": 7,
+        "bt_index": 36.69,
+        "theta": -0.545481,
+        "ci_low": 28.2,
+        "ci_high": 50.02,
+        "lobo_best_rank": 6,
+        "lobo_worst_rank": 8,
+        "lobo_max_rank_shift": 1,
+        "most_influential_benchmark": "healthbench",
+        "k_clean": 3,
+        "independent_clean_count": 3,
+        "max_harness_range_pp": null,
+        "length_penalty_observed_pp": null,
+        "clean_benchmarks": [
+          "healthbench",
+          "medhelm",
+          "shanghai-medbench-v4"
+        ]
+      },
+      {
+        "model_id": "muse-spark-open",
+        "name": "Muse Spark Open",
+        "open_weight": true,
+        "min_vram_gb": null,
+        "bt_rank": 8,
+        "bt_index": 33.64,
+        "theta": -0.679444,
+        "ci_low": 17.84,
+        "ci_high": 72.33,
+        "lobo_best_rank": 7,
+        "lobo_worst_rank": 10,
+        "lobo_max_rank_shift": 2,
+        "most_influential_benchmark": "bedside-bench",
+        "k_clean": 3,
+        "independent_clean_count": 3,
+        "max_harness_range_pp": null,
+        "length_penalty_observed_pp": 0.0,
+        "clean_benchmarks": [
+          "bedside-bench",
+          "healthadminbench",
+          "healthbench-professional"
+        ]
+      },
+      {
+        "model_id": "inkling-2-small",
+        "name": "Inkling 2 Small",
+        "open_weight": true,
+        "min_vram_gb": null,
+        "bt_rank": 9,
+        "bt_index": 26.9,
+        "theta": -0.999862,
+        "ci_low": 17.05,
+        "ci_high": 49.99,
+        "lobo_best_rank": 8,
+        "lobo_worst_rank": 10,
+        "lobo_max_rank_shift": 1,
+        "most_influential_benchmark": "healthbench-professional",
+        "k_clean": 3,
+        "independent_clean_count": 3,
+        "max_harness_range_pp": null,
+        "length_penalty_observed_pp": 0.0,
+        "clean_benchmarks": [
+          "healthbench-professional",
+          "mlcr-aa",
+          "protege-dermatology"
+        ]
+      },
+      {
+        "model_id": "deepseek-v4-1-flash",
+        "name": "DeepSeek V4.1 Flash",
+        "open_weight": true,
+        "min_vram_gb": null,
+        "bt_rank": 10,
+        "bt_index": 25.57,
+        "theta": -1.068387,
+        "ci_low": 14.94,
+        "ci_high": 37.86,
+        "lobo_best_rank": 8,
+        "lobo_worst_rank": 10,
+        "lobo_max_rank_shift": 2,
+        "most_influential_benchmark": "bedside-bench",
+        "k_clean": 5,
+        "independent_clean_count": 5,
+        "max_harness_range_pp": null,
+        "length_penalty_observed_pp": 0.0,
+        "clean_benchmarks": [
+          "apex-1-gp",
+          "bedside-bench",
+          "healthadminbench",
+          "healthbench-professional",
+          "mlcr-aa"
+        ]
+      }
+    ],
+    "emerging_models": [
+      {
+        "model_id": "gpt-5",
+        "name": "GPT-5",
+        "open_weight": false,
+        "min_vram_gb": null,
+        "k_clean": 2,
+        "clean_benchmarks": [
+          "medhelm",
+          "shanghai-medbench-v4"
+        ],
+        "raw_clean_mean": 62.6
+      },
+      {
+        "model_id": "deepseek-r1",
+        "name": "DeepSeek-R1",
+        "open_weight": true,
+        "min_vram_gb": null,
+        "k_clean": 2,
+        "clean_benchmarks": [
+          "healthbench",
+          "medhelm"
+        ],
+        "raw_clean_mean": 55.53
+      },
+      {
+        "model_id": "qwen3-235b-a22b",
+        "name": "Qwen3-235B-A22B",
+        "open_weight": true,
+        "min_vram_gb": null,
+        "k_clean": 1,
+        "clean_benchmarks": [
+          "healthbench"
+        ],
+        "raw_clean_mean": 54.88
+      },
+      {
+        "model_id": "llama-3-3-70b",
+        "name": "Llama 3.3 70B",
+        "open_weight": true,
+        "min_vram_gb": 48,
+        "k_clean": 1,
+        "clean_benchmarks": [
+          "medhelm"
+        ],
+        "raw_clean_mean": 30.0
+      }
+    ],
+    "bridge_diagnostics": {
+      "n_models": 10,
+      "n_benchmarks": 11,
+      "n_edges": 44,
+      "connected_components": 1,
+      "graph_connected": true,
+      "fiedler_value": 0.154587,
+      "min_vertex_cut": 1,
+      "bridge_models": [
+        "gemini-2-5-pro"
+      ],
+      "bridge_benchmarks": [
+        "healthbench"
+      ],
+      "weak_bridge_warning": true,
+      "diagnostic_note": "Single-vertex articulation bridge detected (min_vertex_cut = 1): gemini-2-5-pro, healthbench. Removing any bridge disconnects the Clean Pool graph."
+    }
+  }
+}

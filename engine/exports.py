@@ -32,13 +32,21 @@ from engine.scoring import (
     VETO_CAP,
     VETO_THRESHOLD,
     WEIGHTS,
+    BenchmarkStabilityInput,
+    BenchmarkV2View,
     BenchmarkView,
+    ModelV2View,
     ModelView,
+    RegistryV2View,
     RegistryView,
     Scenario,
+    ScoreV2View,
     ScoreView,
     all_scenarios,
     compute_scenario,
+    compute_stability_report,
+    compute_true_index_v2,
+    compute_v1_vs_v2_diff,
     effective_latest_sota,
     find_saturated_date,
     score_benchmark,
@@ -458,6 +466,76 @@ def _v2_score_payload(row: dict[str, Any]) -> dict[str, Any]:
     return {k: v for k, v in row.items() if k not in ("score", "date")}
 
 
+def _build_v2_registry_view(compiled: dict[str, Any]) -> RegistryV2View:
+    bench_views = {
+        b["slug"]: BenchmarkV2View(
+            slug=b["slug"],
+            tier=b["computed"]["tier"],
+            privacy=float(b["axes"]["privacy"]["score"]),
+            health_status=b["computed"]["health_status"],
+            contaminated=bool(b["computed"]["contaminated"]),
+            verification_status=b["verification_status"],
+            exclude_from_true_index_pool=bool(b.get("exclude_from_true_index_pool", False)),
+            parent_benchmark=b.get("parent_benchmark"),
+        )
+        for b in compiled["benchmarks"]
+    }
+    model_views = {
+        m["id"]: ModelV2View(
+            id=m["id"],
+            name=m["name"],
+            open_weight=bool(m["open_weight"]),
+            min_vram_gb=m.get("min_vram_gb"),
+        )
+        for m in compiled["models"]
+    }
+    score_views = [
+        ScoreV2View(
+            model_id=s["model_id"],
+            benchmark_slug=s["benchmark_slug"],
+            raw_score=float(s["raw_score"] if s.get("raw_score") is not None else s["score"]),
+            run_type=s["run_type"],
+            verification_source=s.get(
+                "verification_source",
+                "independent_replication" if s["run_type"] == "independent" else "self_reported",
+            ),
+            evaluated_at=str(s.get("evaluated_at") or s["date"]),
+            n_runs=int(s.get("n_runs", 1)),
+            verification_status=s["verification_status"],
+            length_adjusted_score=(
+                float(s["length_adjusted_score"])
+                if s.get("length_adjusted_score") is not None
+                else None
+            ),
+            harness_range_pp=(
+                float(s["harness_range_pp"]) if s.get("harness_range_pp") is not None else None
+            ),
+        )
+        for s in compiled["scores"]
+    ]
+    return RegistryV2View(benchmarks=bench_views, models=model_views, scores=score_views)
+
+
+def _build_stability_inputs(compiled: dict[str, Any]) -> list[BenchmarkStabilityInput]:
+    return [
+        BenchmarkStabilityInput(
+            slug=b["slug"],
+            name=b["name"],
+            axis_scores={ax: float(b["axes"][ax]["score"]) for ax in WEIGHTS},
+            status=b["status"],
+            latest_sota=b["computed"].get("latest_sota"),
+            noise_ceiling_low=b["saturation"].get("noise_ceiling_low"),
+            max_harness_discrepancy_pp=b["computed"].get("max_harness_discrepancy_pp"),
+            has_contamination_event=any(
+                ev.get("type") == "contamination" for ev in b.get("timeline", [])
+            ),
+            saturated_override=bool(b["saturation"].get("saturated_override", False)),
+            exclude_from_true_index_pool=bool(b.get("exclude_from_true_index_pool", False)),
+        )
+        for b in compiled["benchmarks"]
+    ]
+
+
 def _write_v2_outputs(
     compiled: dict[str, Any],
     web_dir: Path,
@@ -478,6 +556,19 @@ def _write_v2_outputs(
     v2_disputes = list(compiled.get("disputes", []))
     lockfile = build_audit_lockfile(registry_dir, registry, compiled)
 
+    v2_view = _build_v2_registry_view(compiled)
+    true_index_v2 = compute_true_index_v2(v2_view)
+    v1_vs_v2_diff = compute_v1_vs_v2_diff(compiled["true_index_default"], true_index_v2)
+    stability_report = compute_stability_report(_build_stability_inputs(compiled))
+    v2_meta = {
+        "schema_version": 2,
+        "engine_version": engine_ver,
+        "data_as_of": compiled["meta"]["data_as_of"],
+    }
+    true_index_v2 = {"meta": v2_meta, **true_index_v2}
+    v1_vs_v2_diff = {"meta": v2_meta, **v1_vs_v2_diff}
+    stability_report = {"meta": v2_meta, **stability_report}
+
     _write_json(
         v2_dir / "index.json",
         {
@@ -492,6 +583,9 @@ def _write_v2_outputs(
                 "scores": "/api/v2/scores.json",
                 "discrepancies": "/api/v2/discrepancies.json",
                 "disputes": "/api/v2/disputes.json",
+                "true_index": "/api/v2/true_index.json",
+                "v1_vs_v2_diff": "/api/v2/v1_vs_v2_diff.json",
+                "stability": "/api/v2/stability.json",
                 "lockfile": "/api/v2/audit-snapshot.lock.json",
             },
             "schemas": {
@@ -512,6 +606,9 @@ def _write_v2_outputs(
     _write_json(v2_dir / "scores.json", v2_scores)
     _write_json(v2_dir / "discrepancies.json", compiled["discrepancies"])
     _write_json(v2_dir / "disputes.json", v2_disputes)
+    _write_json(v2_dir / "true_index.json", true_index_v2)
+    _write_json(v2_dir / "v1_vs_v2_diff.json", v1_vs_v2_diff)
+    _write_json(v2_dir / "stability.json", stability_report)
     _write_json(v2_dir / "audit-snapshot.lock.json", lockfile)
 
     _write_json(schema_dir / "benchmark.schema.json", BenchmarkV2.model_json_schema())

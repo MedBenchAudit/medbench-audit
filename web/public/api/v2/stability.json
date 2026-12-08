@@ -1,0 +1,1544 @@
+{
+  "meta": {
+    "schema_version": 2,
+    "engine_version": "1.5.0",
+    "data_as_of": "2026-12-08"
+  },
+  "schema_version": 2,
+  "method": "dirichlet_rubric_perturbation",
+  "seed": 42,
+  "n_draws": 1000,
+  "concentration": 20.0,
+  "baseline_weights": {
+    "privacy": 0.25,
+    "originality": 0.2,
+    "freshness": 0.15,
+    "grading": 0.2,
+    "safety": 0.1,
+    "scope": 0.1
+  },
+  "presets": {
+    "balanced_default": {
+      "label": "Balanced Default",
+      "description": "Canonical MedBench Audit 6-axis institutional weighting.",
+      "weights": {
+        "privacy": 0.25,
+        "originality": 0.2,
+        "freshness": 0.15,
+        "grading": 0.2,
+        "safety": 0.1,
+        "scope": 0.1
+      },
+      "clean_pool_count": 13,
+      "clean_pool_slugs": [
+        "apex-1-gp",
+        "bedside-bench",
+        "dayjob-healthcare",
+        "healthadminbench",
+        "healthbench",
+        "healthbench-professional",
+        "medhelm",
+        "mlcr-aa",
+        "physicianbench",
+        "protege-dermatology",
+        "realm-pathology",
+        "shanghai-medbench-v4",
+        "shanghai-medbench-v5"
+      ],
+      "benchmarks": [
+        {
+          "slug": "shanghai-medbench-v5",
+          "name": "MedBench v5",
+          "raw_composite": 8.925,
+          "effective_score": 8.9,
+          "tier": "S",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 1
+        },
+        {
+          "slug": "physicianbench",
+          "name": "PhysicianBench",
+          "raw_composite": 8.7,
+          "effective_score": 8.7,
+          "tier": "S",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 2
+        },
+        {
+          "slug": "shanghai-medbench-v4",
+          "name": "MedBench v4",
+          "raw_composite": 8.7,
+          "effective_score": 8.7,
+          "tier": "S",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 3
+        },
+        {
+          "slug": "apex-1-gp",
+          "name": "APEX-1 GP",
+          "raw_composite": 8.5,
+          "effective_score": 8.5,
+          "tier": "S",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 4
+        },
+        {
+          "slug": "dayjob-healthcare",
+          "name": "DayJob Healthcare",
+          "raw_composite": 8.5,
+          "effective_score": 8.5,
+          "tier": "S",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 5
+        },
+        {
+          "slug": "realm-pathology",
+          "name": "REALM-Pathology",
+          "raw_composite": 8.5,
+          "effective_score": 8.5,
+          "tier": "S",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 6
+        },
+        {
+          "slug": "bedside-bench",
+          "name": "Bedside Bench",
+          "raw_composite": 8.45,
+          "effective_score": 8.5,
+          "tier": "S",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 7
+        },
+        {
+          "slug": "protege-dermatology",
+          "name": "Protege Dermatology",
+          "raw_composite": 8.4,
+          "effective_score": 8.4,
+          "tier": "A",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 8
+        },
+        {
+          "slug": "mlcr-aa",
+          "name": "MLCR-AA",
+          "raw_composite": 8.25,
+          "effective_score": 8.3,
+          "tier": "A",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 9
+        },
+        {
+          "slug": "healthadminbench",
+          "name": "HealthAdminBench",
+          "raw_composite": 8.2,
+          "effective_score": 8.2,
+          "tier": "A",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 10
+        },
+        {
+          "slug": "medhelm",
+          "name": "MedHELM",
+          "raw_composite": 7.55,
+          "effective_score": 7.6,
+          "tier": "A",
+          "veto_capped": false,
+          "veto_flags": [
+            "HIGH_HARNESS_VARIANCE"
+          ],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 11
+        },
+        {
+          "slug": "healthbench-professional",
+          "name": "HealthBench Professional",
+          "raw_composite": 7.4,
+          "effective_score": 7.4,
+          "tier": "A",
+          "veto_capped": false,
+          "veto_flags": [
+            "HIGH_HARNESS_VARIANCE"
+          ],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 12
+        },
+        {
+          "slug": "healthbench",
+          "name": "HealthBench",
+          "raw_composite": 7.15,
+          "effective_score": 7.2,
+          "tier": "A",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 13
+        },
+        {
+          "slug": "healthbench-hard",
+          "name": "HealthBench Hard",
+          "raw_composite": 7.05,
+          "effective_score": 7.1,
+          "tier": "A",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": false,
+          "rank": 14
+        },
+        {
+          "slug": "medcalc-bench",
+          "name": "MedCalc-Bench",
+          "raw_composite": 5.4,
+          "effective_score": 4.9,
+          "tier": "C",
+          "veto_capped": true,
+          "veto_flags": [
+            "PUBLIC_LEAK_CAP"
+          ],
+          "health_status": "ACTIVE",
+          "contaminated": true,
+          "in_clean_pool": false,
+          "rank": 15
+        },
+        {
+          "slug": "agentclinic",
+          "name": "AgentClinic",
+          "raw_composite": 4.65,
+          "effective_score": 4.7,
+          "tier": "C",
+          "veto_capped": true,
+          "veto_flags": [
+            "PUBLIC_LEAK_CAP"
+          ],
+          "health_status": "ACTIVE",
+          "contaminated": true,
+          "in_clean_pool": false,
+          "rank": 16
+        },
+        {
+          "slug": "med-halt",
+          "name": "Med-HALT",
+          "raw_composite": 3.3,
+          "effective_score": 3.3,
+          "tier": "C",
+          "veto_capped": true,
+          "veto_flags": [
+            "PUBLIC_LEAK_CAP"
+          ],
+          "health_status": "ACTIVE",
+          "contaminated": true,
+          "in_clean_pool": false,
+          "rank": 17
+        },
+        {
+          "slug": "medqa-usmle",
+          "name": "MedQA (USMLE)",
+          "raw_composite": 2.5,
+          "effective_score": 2.5,
+          "tier": "D",
+          "veto_capped": true,
+          "veto_flags": [
+            "PUBLIC_LEAK_CAP",
+            "SATURATED_CEILING"
+          ],
+          "health_status": "SATURATED",
+          "contaminated": true,
+          "in_clean_pool": false,
+          "rank": 18
+        },
+        {
+          "slug": "medmcqa",
+          "name": "MedMCQA",
+          "raw_composite": 2.3,
+          "effective_score": 2.3,
+          "tier": "D",
+          "veto_capped": true,
+          "veto_flags": [
+            "PUBLIC_LEAK_CAP",
+            "SATURATED_CEILING"
+          ],
+          "health_status": "SATURATED",
+          "contaminated": true,
+          "in_clean_pool": false,
+          "rank": 19
+        },
+        {
+          "slug": "pubmedqa",
+          "name": "PubMedQA",
+          "raw_composite": 2.2,
+          "effective_score": 2.2,
+          "tier": "D",
+          "veto_capped": true,
+          "veto_flags": [
+            "PUBLIC_LEAK_CAP",
+            "SATURATED_CEILING"
+          ],
+          "health_status": "SATURATED",
+          "contaminated": true,
+          "in_clean_pool": false,
+          "rank": 20
+        },
+        {
+          "slug": "mmlu-professional-medicine",
+          "name": "MMLU Professional Medicine",
+          "raw_composite": 1.85,
+          "effective_score": 1.9,
+          "tier": "D",
+          "veto_capped": true,
+          "veto_flags": [
+            "PUBLIC_LEAK_CAP",
+            "SATURATED_CEILING"
+          ],
+          "health_status": "SATURATED",
+          "contaminated": true,
+          "in_clean_pool": false,
+          "rank": 21
+        }
+      ]
+    },
+    "hospital_deployment": {
+      "label": "Hospital Deployment",
+      "description": "Strict leak resistance and elevated clinical harm sensitivity.",
+      "weights": {
+        "privacy": 0.3,
+        "originality": 0.2,
+        "freshness": 0.15,
+        "grading": 0.15,
+        "safety": 0.15,
+        "scope": 0.05
+      },
+      "clean_pool_count": 12,
+      "clean_pool_slugs": [
+        "apex-1-gp",
+        "bedside-bench",
+        "dayjob-healthcare",
+        "healthadminbench",
+        "healthbench-professional",
+        "medhelm",
+        "mlcr-aa",
+        "physicianbench",
+        "protege-dermatology",
+        "realm-pathology",
+        "shanghai-medbench-v4",
+        "shanghai-medbench-v5"
+      ],
+      "benchmarks": [
+        {
+          "slug": "shanghai-medbench-v5",
+          "name": "MedBench v5",
+          "raw_composite": 8.925,
+          "effective_score": 8.9,
+          "tier": "S",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 1
+        },
+        {
+          "slug": "shanghai-medbench-v4",
+          "name": "MedBench v4",
+          "raw_composite": 8.7,
+          "effective_score": 8.7,
+          "tier": "S",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 2
+        },
+        {
+          "slug": "physicianbench",
+          "name": "PhysicianBench",
+          "raw_composite": 8.65,
+          "effective_score": 8.7,
+          "tier": "S",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 3
+        },
+        {
+          "slug": "realm-pathology",
+          "name": "REALM-Pathology",
+          "raw_composite": 8.65,
+          "effective_score": 8.7,
+          "tier": "S",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 4
+        },
+        {
+          "slug": "apex-1-gp",
+          "name": "APEX-1 GP",
+          "raw_composite": 8.55,
+          "effective_score": 8.6,
+          "tier": "S",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 5
+        },
+        {
+          "slug": "bedside-bench",
+          "name": "Bedside Bench",
+          "raw_composite": 8.55,
+          "effective_score": 8.6,
+          "tier": "S",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 6
+        },
+        {
+          "slug": "dayjob-healthcare",
+          "name": "DayJob Healthcare",
+          "raw_composite": 8.55,
+          "effective_score": 8.6,
+          "tier": "S",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 7
+        },
+        {
+          "slug": "protege-dermatology",
+          "name": "Protege Dermatology",
+          "raw_composite": 8.425,
+          "effective_score": 8.4,
+          "tier": "A",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 8
+        },
+        {
+          "slug": "mlcr-aa",
+          "name": "MLCR-AA",
+          "raw_composite": 8.35,
+          "effective_score": 8.4,
+          "tier": "A",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 9
+        },
+        {
+          "slug": "healthadminbench",
+          "name": "HealthAdminBench",
+          "raw_composite": 8.225,
+          "effective_score": 8.2,
+          "tier": "A",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 10
+        },
+        {
+          "slug": "medhelm",
+          "name": "MedHELM",
+          "raw_composite": 7.45,
+          "effective_score": 7.5,
+          "tier": "A",
+          "veto_capped": false,
+          "veto_flags": [
+            "HIGH_HARNESS_VARIANCE"
+          ],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 11
+        },
+        {
+          "slug": "healthbench-professional",
+          "name": "HealthBench Professional",
+          "raw_composite": 7.175,
+          "effective_score": 7.2,
+          "tier": "A",
+          "veto_capped": false,
+          "veto_flags": [
+            "HIGH_HARNESS_VARIANCE"
+          ],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 12
+        },
+        {
+          "slug": "healthbench",
+          "name": "HealthBench",
+          "raw_composite": 6.875,
+          "effective_score": 6.9,
+          "tier": "B",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": false,
+          "rank": 13
+        },
+        {
+          "slug": "healthbench-hard",
+          "name": "HealthBench Hard",
+          "raw_composite": 6.825,
+          "effective_score": 6.8,
+          "tier": "B",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": false,
+          "rank": 14
+        },
+        {
+          "slug": "medcalc-bench",
+          "name": "MedCalc-Bench",
+          "raw_composite": 4.95,
+          "effective_score": 4.9,
+          "tier": "C",
+          "veto_capped": true,
+          "veto_flags": [
+            "PUBLIC_LEAK_CAP"
+          ],
+          "health_status": "ACTIVE",
+          "contaminated": true,
+          "in_clean_pool": false,
+          "rank": 15
+        },
+        {
+          "slug": "agentclinic",
+          "name": "AgentClinic",
+          "raw_composite": 4.4,
+          "effective_score": 4.4,
+          "tier": "C",
+          "veto_capped": true,
+          "veto_flags": [
+            "PUBLIC_LEAK_CAP"
+          ],
+          "health_status": "ACTIVE",
+          "contaminated": true,
+          "in_clean_pool": false,
+          "rank": 16
+        },
+        {
+          "slug": "med-halt",
+          "name": "Med-HALT",
+          "raw_composite": 3.15,
+          "effective_score": 3.2,
+          "tier": "C",
+          "veto_capped": true,
+          "veto_flags": [
+            "PUBLIC_LEAK_CAP"
+          ],
+          "health_status": "ACTIVE",
+          "contaminated": true,
+          "in_clean_pool": false,
+          "rank": 17
+        },
+        {
+          "slug": "medqa-usmle",
+          "name": "MedQA (USMLE)",
+          "raw_composite": 2.05,
+          "effective_score": 2.1,
+          "tier": "D",
+          "veto_capped": true,
+          "veto_flags": [
+            "PUBLIC_LEAK_CAP",
+            "SATURATED_CEILING"
+          ],
+          "health_status": "SATURATED",
+          "contaminated": true,
+          "in_clean_pool": false,
+          "rank": 18
+        },
+        {
+          "slug": "medmcqa",
+          "name": "MedMCQA",
+          "raw_composite": 1.9,
+          "effective_score": 1.9,
+          "tier": "D",
+          "veto_capped": true,
+          "veto_flags": [
+            "PUBLIC_LEAK_CAP",
+            "SATURATED_CEILING"
+          ],
+          "health_status": "SATURATED",
+          "contaminated": true,
+          "in_clean_pool": false,
+          "rank": 19
+        },
+        {
+          "slug": "pubmedqa",
+          "name": "PubMedQA",
+          "raw_composite": 1.9,
+          "effective_score": 1.9,
+          "tier": "D",
+          "veto_capped": true,
+          "veto_flags": [
+            "PUBLIC_LEAK_CAP",
+            "SATURATED_CEILING"
+          ],
+          "health_status": "SATURATED",
+          "contaminated": true,
+          "in_clean_pool": false,
+          "rank": 20
+        },
+        {
+          "slug": "mmlu-professional-medicine",
+          "name": "MMLU Professional Medicine",
+          "raw_composite": 1.5,
+          "effective_score": 1.5,
+          "tier": "D",
+          "veto_capped": true,
+          "veto_flags": [
+            "PUBLIC_LEAK_CAP",
+            "SATURATED_CEILING"
+          ],
+          "health_status": "SATURATED",
+          "contaminated": true,
+          "in_clean_pool": false,
+          "rank": 21
+        }
+      ]
+    },
+    "frontier_research": {
+      "label": "Frontier Research",
+      "description": "De-duplicated clinical realism and post-cutoff freshness emphasis.",
+      "weights": {
+        "privacy": 0.2,
+        "originality": 0.25,
+        "freshness": 0.2,
+        "grading": 0.2,
+        "safety": 0.05,
+        "scope": 0.1
+      },
+      "clean_pool_count": 13,
+      "clean_pool_slugs": [
+        "apex-1-gp",
+        "bedside-bench",
+        "dayjob-healthcare",
+        "healthadminbench",
+        "healthbench",
+        "healthbench-professional",
+        "medhelm",
+        "mlcr-aa",
+        "physicianbench",
+        "protege-dermatology",
+        "realm-pathology",
+        "shanghai-medbench-v4",
+        "shanghai-medbench-v5"
+      ],
+      "benchmarks": [
+        {
+          "slug": "shanghai-medbench-v5",
+          "name": "MedBench v5",
+          "raw_composite": 8.975,
+          "effective_score": 9.0,
+          "tier": "S",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 1
+        },
+        {
+          "slug": "physicianbench",
+          "name": "PhysicianBench",
+          "raw_composite": 8.85,
+          "effective_score": 8.9,
+          "tier": "S",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 2
+        },
+        {
+          "slug": "shanghai-medbench-v4",
+          "name": "MedBench v4",
+          "raw_composite": 8.75,
+          "effective_score": 8.8,
+          "tier": "S",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 3
+        },
+        {
+          "slug": "dayjob-healthcare",
+          "name": "DayJob Healthcare",
+          "raw_composite": 8.65,
+          "effective_score": 8.7,
+          "tier": "S",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 4
+        },
+        {
+          "slug": "apex-1-gp",
+          "name": "APEX-1 GP",
+          "raw_composite": 8.6,
+          "effective_score": 8.6,
+          "tier": "S",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 5
+        },
+        {
+          "slug": "protege-dermatology",
+          "name": "Protege Dermatology",
+          "raw_composite": 8.55,
+          "effective_score": 8.6,
+          "tier": "S",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 6
+        },
+        {
+          "slug": "realm-pathology",
+          "name": "REALM-Pathology",
+          "raw_composite": 8.55,
+          "effective_score": 8.6,
+          "tier": "S",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 7
+        },
+        {
+          "slug": "bedside-bench",
+          "name": "Bedside Bench",
+          "raw_composite": 8.475,
+          "effective_score": 8.5,
+          "tier": "S",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 8
+        },
+        {
+          "slug": "healthadminbench",
+          "name": "HealthAdminBench",
+          "raw_composite": 8.375,
+          "effective_score": 8.4,
+          "tier": "A",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 9
+        },
+        {
+          "slug": "mlcr-aa",
+          "name": "MLCR-AA",
+          "raw_composite": 8.325,
+          "effective_score": 8.3,
+          "tier": "A",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 10
+        },
+        {
+          "slug": "healthbench-professional",
+          "name": "HealthBench Professional",
+          "raw_composite": 7.725,
+          "effective_score": 7.7,
+          "tier": "A",
+          "veto_capped": false,
+          "veto_flags": [
+            "HIGH_HARNESS_VARIANCE"
+          ],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 11
+        },
+        {
+          "slug": "medhelm",
+          "name": "MedHELM",
+          "raw_composite": 7.65,
+          "effective_score": 7.7,
+          "tier": "A",
+          "veto_capped": false,
+          "veto_flags": [
+            "HIGH_HARNESS_VARIANCE"
+          ],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 12
+        },
+        {
+          "slug": "healthbench",
+          "name": "HealthBench",
+          "raw_composite": 7.5,
+          "effective_score": 7.5,
+          "tier": "A",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": true,
+          "rank": 13
+        },
+        {
+          "slug": "healthbench-hard",
+          "name": "HealthBench Hard",
+          "raw_composite": 7.4,
+          "effective_score": 7.4,
+          "tier": "A",
+          "veto_capped": false,
+          "veto_flags": [],
+          "health_status": "ACTIVE",
+          "contaminated": false,
+          "in_clean_pool": false,
+          "rank": 14
+        },
+        {
+          "slug": "medcalc-bench",
+          "name": "MedCalc-Bench",
+          "raw_composite": 5.7,
+          "effective_score": 4.9,
+          "tier": "C",
+          "veto_capped": true,
+          "veto_flags": [
+            "PUBLIC_LEAK_CAP"
+          ],
+          "health_status": "ACTIVE",
+          "contaminated": true,
+          "in_clean_pool": false,
+          "rank": 15
+        },
+        {
+          "slug": "agentclinic",
+          "name": "AgentClinic",
+          "raw_composite": 4.95,
+          "effective_score": 4.9,
+          "tier": "C",
+          "veto_capped": true,
+          "veto_flags": [
+            "PUBLIC_LEAK_CAP"
+          ],
+          "health_status": "ACTIVE",
+          "contaminated": true,
+          "in_clean_pool": false,
+          "rank": 16
+        },
+        {
+          "slug": "med-halt",
+          "name": "Med-HALT",
+          "raw_composite": 3.2,
+          "effective_score": 3.2,
+          "tier": "C",
+          "veto_capped": true,
+          "veto_flags": [
+            "PUBLIC_LEAK_CAP"
+          ],
+          "health_status": "ACTIVE",
+          "contaminated": true,
+          "in_clean_pool": false,
+          "rank": 17
+        },
+        {
+          "slug": "medqa-usmle",
+          "name": "MedQA (USMLE)",
+          "raw_composite": 2.5,
+          "effective_score": 2.5,
+          "tier": "D",
+          "veto_capped": true,
+          "veto_flags": [
+            "PUBLIC_LEAK_CAP",
+            "SATURATED_CEILING"
+          ],
+          "health_status": "SATURATED",
+          "contaminated": true,
+          "in_clean_pool": false,
+          "rank": 18
+        },
+        {
+          "slug": "medmcqa",
+          "name": "MedMCQA",
+          "raw_composite": 2.3,
+          "effective_score": 2.3,
+          "tier": "D",
+          "veto_capped": true,
+          "veto_flags": [
+            "PUBLIC_LEAK_CAP",
+            "SATURATED_CEILING"
+          ],
+          "health_status": "SATURATED",
+          "contaminated": true,
+          "in_clean_pool": false,
+          "rank": 19
+        },
+        {
+          "slug": "pubmedqa",
+          "name": "PubMedQA",
+          "raw_composite": 2.25,
+          "effective_score": 2.3,
+          "tier": "D",
+          "veto_capped": true,
+          "veto_flags": [
+            "PUBLIC_LEAK_CAP",
+            "SATURATED_CEILING"
+          ],
+          "health_status": "SATURATED",
+          "contaminated": true,
+          "in_clean_pool": false,
+          "rank": 20
+        },
+        {
+          "slug": "mmlu-professional-medicine",
+          "name": "MMLU Professional Medicine",
+          "raw_composite": 1.9,
+          "effective_score": 1.9,
+          "tier": "D",
+          "veto_capped": true,
+          "veto_flags": [
+            "PUBLIC_LEAK_CAP",
+            "SATURATED_CEILING"
+          ],
+          "health_status": "SATURATED",
+          "contaminated": true,
+          "in_clean_pool": false,
+          "rank": 21
+        }
+      ]
+    }
+  },
+  "benchmarks": [
+    {
+      "slug": "agentclinic",
+      "name": "AgentClinic",
+      "baseline_tier": "C",
+      "baseline_score": 4.7,
+      "baseline_in_clean_pool": false,
+      "veto_capped": true,
+      "tier_stability_pct": 100.0,
+      "clean_pool_stability_pct": 0.0,
+      "tier_counts": {
+        "S": 0,
+        "A": 0,
+        "B": 0,
+        "C": 1000,
+        "D": 0
+      },
+      "tier_distribution": {
+        "S": 0.0,
+        "A": 0.0,
+        "B": 0.0,
+        "C": 1.0,
+        "D": 0.0
+      },
+      "score_p05": 4.0,
+      "score_p95": 4.9
+    },
+    {
+      "slug": "apex-1-gp",
+      "name": "APEX-1 GP",
+      "baseline_tier": "S",
+      "baseline_score": 8.5,
+      "baseline_in_clean_pool": true,
+      "veto_capped": false,
+      "tier_stability_pct": 62.9,
+      "clean_pool_stability_pct": 100.0,
+      "tier_counts": {
+        "S": 629,
+        "A": 371,
+        "B": 0,
+        "C": 0,
+        "D": 0
+      },
+      "tier_distribution": {
+        "S": 0.629,
+        "A": 0.371,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.0
+      },
+      "score_p05": 8.3,
+      "score_p95": 8.7
+    },
+    {
+      "slug": "bedside-bench",
+      "name": "Bedside Bench",
+      "baseline_tier": "S",
+      "baseline_score": 8.5,
+      "baseline_in_clean_pool": true,
+      "veto_capped": false,
+      "tier_stability_pct": 49.4,
+      "clean_pool_stability_pct": 100.0,
+      "tier_counts": {
+        "S": 494,
+        "A": 506,
+        "B": 0,
+        "C": 0,
+        "D": 0
+      },
+      "tier_distribution": {
+        "S": 0.494,
+        "A": 0.506,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.0
+      },
+      "score_p05": 8.2,
+      "score_p95": 8.7
+    },
+    {
+      "slug": "dayjob-healthcare",
+      "name": "DayJob Healthcare",
+      "baseline_tier": "S",
+      "baseline_score": 8.5,
+      "baseline_in_clean_pool": true,
+      "veto_capped": false,
+      "tier_stability_pct": 60.0,
+      "clean_pool_stability_pct": 100.0,
+      "tier_counts": {
+        "S": 600,
+        "A": 400,
+        "B": 0,
+        "C": 0,
+        "D": 0
+      },
+      "tier_distribution": {
+        "S": 0.6,
+        "A": 0.4,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.0
+      },
+      "score_p05": 8.2,
+      "score_p95": 8.8
+    },
+    {
+      "slug": "healthadminbench",
+      "name": "HealthAdminBench",
+      "baseline_tier": "A",
+      "baseline_score": 8.2,
+      "baseline_in_clean_pool": true,
+      "veto_capped": false,
+      "tier_stability_pct": 88.5,
+      "clean_pool_stability_pct": 100.0,
+      "tier_counts": {
+        "S": 115,
+        "A": 885,
+        "B": 0,
+        "C": 0,
+        "D": 0
+      },
+      "tier_distribution": {
+        "S": 0.115,
+        "A": 0.885,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.0
+      },
+      "score_p05": 7.8,
+      "score_p95": 8.5
+    },
+    {
+      "slug": "healthbench",
+      "name": "HealthBench",
+      "baseline_tier": "A",
+      "baseline_score": 7.2,
+      "baseline_in_clean_pool": true,
+      "veto_capped": false,
+      "tier_stability_pct": 67.2,
+      "clean_pool_stability_pct": 67.2,
+      "tier_counts": {
+        "S": 0,
+        "A": 672,
+        "B": 328,
+        "C": 0,
+        "D": 0
+      },
+      "tier_distribution": {
+        "S": 0.0,
+        "A": 0.672,
+        "B": 0.328,
+        "C": 0.0,
+        "D": 0.0
+      },
+      "score_p05": 6.2,
+      "score_p95": 7.9
+    },
+    {
+      "slug": "healthbench-hard",
+      "name": "HealthBench Hard",
+      "baseline_tier": "A",
+      "baseline_score": 7.1,
+      "baseline_in_clean_pool": false,
+      "veto_capped": false,
+      "tier_stability_pct": 60.2,
+      "clean_pool_stability_pct": 0.0,
+      "tier_counts": {
+        "S": 0,
+        "A": 602,
+        "B": 398,
+        "C": 0,
+        "D": 0
+      },
+      "tier_distribution": {
+        "S": 0.0,
+        "A": 0.602,
+        "B": 0.398,
+        "C": 0.0,
+        "D": 0.0
+      },
+      "score_p05": 6.2,
+      "score_p95": 7.8
+    },
+    {
+      "slug": "healthbench-professional",
+      "name": "HealthBench Professional",
+      "baseline_tier": "A",
+      "baseline_score": 7.4,
+      "baseline_in_clean_pool": true,
+      "veto_capped": false,
+      "tier_stability_pct": 82.3,
+      "clean_pool_stability_pct": 82.5,
+      "tier_counts": {
+        "S": 2,
+        "A": 823,
+        "B": 175,
+        "C": 0,
+        "D": 0
+      },
+      "tier_distribution": {
+        "S": 0.002,
+        "A": 0.823,
+        "B": 0.175,
+        "C": 0.0,
+        "D": 0.0
+      },
+      "score_p05": 6.5,
+      "score_p95": 8.2
+    },
+    {
+      "slug": "med-halt",
+      "name": "Med-HALT",
+      "baseline_tier": "C",
+      "baseline_score": 3.3,
+      "baseline_in_clean_pool": false,
+      "veto_capped": true,
+      "tier_stability_pct": 88.1,
+      "clean_pool_stability_pct": 0.0,
+      "tier_counts": {
+        "S": 0,
+        "A": 0,
+        "B": 0,
+        "C": 881,
+        "D": 119
+      },
+      "tier_distribution": {
+        "S": 0.0,
+        "A": 0.0,
+        "B": 0.0,
+        "C": 0.881,
+        "D": 0.119
+      },
+      "score_p05": 2.8,
+      "score_p95": 3.8
+    },
+    {
+      "slug": "medcalc-bench",
+      "name": "MedCalc-Bench",
+      "baseline_tier": "C",
+      "baseline_score": 4.9,
+      "baseline_in_clean_pool": false,
+      "veto_capped": true,
+      "tier_stability_pct": 100.0,
+      "clean_pool_stability_pct": 0.0,
+      "tier_counts": {
+        "S": 0,
+        "A": 0,
+        "B": 0,
+        "C": 1000,
+        "D": 0
+      },
+      "tier_distribution": {
+        "S": 0.0,
+        "A": 0.0,
+        "B": 0.0,
+        "C": 1.0,
+        "D": 0.0
+      },
+      "score_p05": 4.6,
+      "score_p95": 4.9
+    },
+    {
+      "slug": "medhelm",
+      "name": "MedHELM",
+      "baseline_tier": "A",
+      "baseline_score": 7.6,
+      "baseline_in_clean_pool": true,
+      "veto_capped": false,
+      "tier_stability_pct": 100.0,
+      "clean_pool_stability_pct": 100.0,
+      "tier_counts": {
+        "S": 0,
+        "A": 1000,
+        "B": 0,
+        "C": 0,
+        "D": 0
+      },
+      "tier_distribution": {
+        "S": 0.0,
+        "A": 1.0,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.0
+      },
+      "score_p05": 7.3,
+      "score_p95": 7.8
+    },
+    {
+      "slug": "medmcqa",
+      "name": "MedMCQA",
+      "baseline_tier": "D",
+      "baseline_score": 2.3,
+      "baseline_in_clean_pool": false,
+      "veto_capped": true,
+      "tier_stability_pct": 91.5,
+      "clean_pool_stability_pct": 0.0,
+      "tier_counts": {
+        "S": 0,
+        "A": 0,
+        "B": 0,
+        "C": 85,
+        "D": 915
+      },
+      "tier_distribution": {
+        "S": 0.0,
+        "A": 0.0,
+        "B": 0.0,
+        "C": 0.085,
+        "D": 0.915
+      },
+      "score_p05": 1.7,
+      "score_p95": 3.1
+    },
+    {
+      "slug": "medqa-usmle",
+      "name": "MedQA (USMLE)",
+      "baseline_tier": "D",
+      "baseline_score": 2.5,
+      "baseline_in_clean_pool": false,
+      "veto_capped": true,
+      "tier_stability_pct": 79.3,
+      "clean_pool_stability_pct": 0.0,
+      "tier_counts": {
+        "S": 0,
+        "A": 0,
+        "B": 0,
+        "C": 207,
+        "D": 793
+      },
+      "tier_distribution": {
+        "S": 0.0,
+        "A": 0.0,
+        "B": 0.0,
+        "C": 0.207,
+        "D": 0.793
+      },
+      "score_p05": 1.7,
+      "score_p95": 3.4
+    },
+    {
+      "slug": "mlcr-aa",
+      "name": "MLCR-AA",
+      "baseline_tier": "A",
+      "baseline_score": 8.3,
+      "baseline_in_clean_pool": true,
+      "veto_capped": false,
+      "tier_stability_pct": 82.4,
+      "clean_pool_stability_pct": 100.0,
+      "tier_counts": {
+        "S": 176,
+        "A": 824,
+        "B": 0,
+        "C": 0,
+        "D": 0
+      },
+      "tier_distribution": {
+        "S": 0.176,
+        "A": 0.824,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.0
+      },
+      "score_p05": 7.9,
+      "score_p95": 8.6
+    },
+    {
+      "slug": "mmlu-professional-medicine",
+      "name": "MMLU Professional Medicine",
+      "baseline_tier": "D",
+      "baseline_score": 1.9,
+      "baseline_in_clean_pool": false,
+      "veto_capped": true,
+      "tier_stability_pct": 97.8,
+      "clean_pool_stability_pct": 0.0,
+      "tier_counts": {
+        "S": 0,
+        "A": 0,
+        "B": 0,
+        "C": 22,
+        "D": 978
+      },
+      "tier_distribution": {
+        "S": 0.0,
+        "A": 0.0,
+        "B": 0.0,
+        "C": 0.022,
+        "D": 0.978
+      },
+      "score_p05": 1.2,
+      "score_p95": 2.7
+    },
+    {
+      "slug": "physicianbench",
+      "name": "PhysicianBench",
+      "baseline_tier": "S",
+      "baseline_score": 8.7,
+      "baseline_in_clean_pool": true,
+      "veto_capped": false,
+      "tier_stability_pct": 89.3,
+      "clean_pool_stability_pct": 100.0,
+      "tier_counts": {
+        "S": 893,
+        "A": 107,
+        "B": 0,
+        "C": 0,
+        "D": 0
+      },
+      "tier_distribution": {
+        "S": 0.893,
+        "A": 0.107,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.0
+      },
+      "score_p05": 8.4,
+      "score_p95": 9.0
+    },
+    {
+      "slug": "protege-dermatology",
+      "name": "Protege Dermatology",
+      "baseline_tier": "A",
+      "baseline_score": 8.4,
+      "baseline_in_clean_pool": true,
+      "veto_capped": false,
+      "tier_stability_pct": 57.8,
+      "clean_pool_stability_pct": 100.0,
+      "tier_counts": {
+        "S": 422,
+        "A": 578,
+        "B": 0,
+        "C": 0,
+        "D": 0
+      },
+      "tier_distribution": {
+        "S": 0.422,
+        "A": 0.578,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.0
+      },
+      "score_p05": 8.1,
+      "score_p95": 8.7
+    },
+    {
+      "slug": "pubmedqa",
+      "name": "PubMedQA",
+      "baseline_tier": "D",
+      "baseline_score": 2.2,
+      "baseline_in_clean_pool": false,
+      "veto_capped": true,
+      "tier_stability_pct": 97.5,
+      "clean_pool_stability_pct": 0.0,
+      "tier_counts": {
+        "S": 0,
+        "A": 0,
+        "B": 0,
+        "C": 25,
+        "D": 975
+      },
+      "tier_distribution": {
+        "S": 0.0,
+        "A": 0.0,
+        "B": 0.0,
+        "C": 0.025,
+        "D": 0.975
+      },
+      "score_p05": 1.7,
+      "score_p95": 2.8
+    },
+    {
+      "slug": "realm-pathology",
+      "name": "REALM-Pathology",
+      "baseline_tier": "S",
+      "baseline_score": 8.5,
+      "baseline_in_clean_pool": true,
+      "veto_capped": false,
+      "tier_stability_pct": 62.6,
+      "clean_pool_stability_pct": 100.0,
+      "tier_counts": {
+        "S": 626,
+        "A": 374,
+        "B": 0,
+        "C": 0,
+        "D": 0
+      },
+      "tier_distribution": {
+        "S": 0.626,
+        "A": 0.374,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.0
+      },
+      "score_p05": 8.2,
+      "score_p95": 8.8
+    },
+    {
+      "slug": "shanghai-medbench-v4",
+      "name": "MedBench v4",
+      "baseline_tier": "S",
+      "baseline_score": 8.7,
+      "baseline_in_clean_pool": true,
+      "veto_capped": false,
+      "tier_stability_pct": 98.4,
+      "clean_pool_stability_pct": 100.0,
+      "tier_counts": {
+        "S": 984,
+        "A": 16,
+        "B": 0,
+        "C": 0,
+        "D": 0
+      },
+      "tier_distribution": {
+        "S": 0.984,
+        "A": 0.016,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.0
+      },
+      "score_p05": 8.5,
+      "score_p95": 8.8
+    },
+    {
+      "slug": "shanghai-medbench-v5",
+      "name": "MedBench v5",
+      "baseline_tier": "S",
+      "baseline_score": 8.9,
+      "baseline_in_clean_pool": true,
+      "veto_capped": false,
+      "tier_stability_pct": 100.0,
+      "clean_pool_stability_pct": 100.0,
+      "tier_counts": {
+        "S": 1000,
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 0
+      },
+      "tier_distribution": {
+        "S": 1.0,
+        "A": 0.0,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.0
+      },
+      "score_p05": 8.8,
+      "score_p95": 9.0
+    }
+  ]
+}

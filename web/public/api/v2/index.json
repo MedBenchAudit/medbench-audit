@@ -17,6 +17,9 @@
     "scores": "/api/v2/scores.json",
     "discrepancies": "/api/v2/discrepancies.json",
     "disputes": "/api/v2/disputes.json",
+    "true_index": "/api/v2/true_index.json",
+    "v1_vs_v2_diff": "/api/v2/v1_vs_v2_diff.json",
+    "stability": "/api/v2/stability.json",
     "lockfile": "/api/v2/audit-snapshot.lock.json"
   },
   "schemas": {

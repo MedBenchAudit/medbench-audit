@@ -136,5 +136,33 @@ def test_v2_api_schemas_parquet_csv_and_deterministic_lockfile(tmp_path: Path) -
     assert len(lock["registry_tree_sha256"]) == 64
     assert len(lock["files"]) == 21 + 23 + 23 + 6  # benchmarks + models + scores + discrepancies
 
+    # Clinical True Index v2, v1_vs_v2_diff & Stability exports registered and deterministic
+    assert {"true_index", "v1_vs_v2_diff", "stability"} <= set(idx["endpoints"].keys())
+    for fname in ("true_index.json", "v1_vs_v2_diff.json", "stability.json"):
+        b1 = (out1 / "public" / "api" / "v2" / fname).read_bytes()
+        b2 = (out2 / "public" / "api" / "v2" / fname).read_bytes()
+        assert b1 == b2, f"Non-deterministic v2 payload: {fname}"
+
+    ti_v2 = json.loads((v2 / "true_index.json").read_text(encoding="utf-8"))
+    assert ti_v2["schema_version"] == 2
+    assert ti_v2["convergence"]["converged"] is True
+    assert len(ti_v2["ranked_models"]) >= 10
+    assert {"fiedler_value", "min_vertex_cut", "weak_bridge_warning"} <= set(
+        ti_v2["bridge_diagnostics"].keys()
+    )
+
+    diff_v2 = json.loads((v2 / "v1_vs_v2_diff.json").read_text(encoding="utf-8"))
+    assert diff_v2["n_overlap"] >= 10
+    assert diff_v2["spearman_rho"] is not None
+    assert diff_v2["kendall_tau_b"] is not None
+
+    stab_v2 = json.loads((v2 / "stability.json").read_text(encoding="utf-8"))
+    assert set(stab_v2["presets"].keys()) == {
+        "balanced_default",
+        "hospital_deployment",
+        "frontier_research",
+    }
+    assert len(stab_v2["benchmarks"]) == 21
+
     headers = (out1 / "public" / "_headers").read_text(encoding="utf-8")
     assert "/api/v2/*" in headers
