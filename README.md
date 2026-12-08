@@ -1,6 +1,6 @@
 # MedBench Audit
 
-**[Live Observatory](https://medbenchaudit.org/observatory/)** · **[Landing & Rubric](https://medbenchaudit.org/)** · **[Static JSON API](https://medbenchaudit.org/api/)** · **[API v2 Manifest](https://medbenchaudit.org/api/v2/index.json)** · **[v1.5.0 Release](https://github.com/MedBenchAudit/medbench-audit/releases/tag/v1.5.0)**
+**[Live Observatory](https://medbenchaudit.org/observatory/)** · **[Compare & Pareto](https://medbenchaudit.org/compare/)** · **[Static JSON API](https://medbenchaudit.org/api/)** · **[API v2 Manifest](https://medbenchaudit.org/api/v2/index.json)** · **[Methodology Preprint](docs/methodology-v2-preprint.md)** · **[v2.0.0 Release](https://github.com/MedBenchAudit/medbench-audit/releases/tag/v2.0.0)**
 
 **MedBench Audit** is a standalone, zero-backend, open-science web observatory that audits the methodological integrity, leak resistance, clinical realism, and grading validity of medical & clinical AI benchmarks.
 

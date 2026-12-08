@@ -8,8 +8,27 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write
 
 jobs:
+  integrity-patrol:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install engine
+        run: pip install -e "."
+
+      - name: Run link-rot and freshness patrol
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/integrity_patrol.py --repo "${{ github.repository }}" --upsert-issue
+
   weekly-sync:
     runs-on: ubuntu-latest
     steps:

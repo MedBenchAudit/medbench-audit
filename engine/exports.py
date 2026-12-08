@@ -395,7 +395,7 @@ def _engine_version() -> str:
     try:
         return importlib.metadata.version("medbench-audit")
     except importlib.metadata.PackageNotFoundError:
-        return "1.5.0"
+        return "2.0.0"
 
 
 def _resolve_git_commit(cwd: Path | None) -> str:
