@@ -1,0 +1,291 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "MedBench Audit Open Data Warehouse API (v3)",
+    "version": "2.0.1",
+    "description": "Static $0/mo clinical AI benchmark integrity star-schema warehouse, psychometric power diagnostics, and procurement decision payloads.",
+    "license": {
+      "name": "CC-BY-4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://medbenchaudit.org"
+    }
+  ],
+  "paths": {
+    "/api/v3/index.json": {
+      "get": {
+        "summary": "v3 Warehouse & API Manifest",
+        "responses": {
+          "200": {
+            "description": "Static artifact served over CDN (application/json).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/psychometrics.json": {
+      "get": {
+        "summary": "Statistical Power, Contamination & PCA Diagnostics",
+        "responses": {
+          "200": {
+            "description": "Static artifact served over CDN (application/json).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/decision_inputs.json": {
+      "get": {
+        "summary": "Procurement TOPSIS Candidates & Win Probabilities",
+        "responses": {
+          "200": {
+            "description": "Static artifact served over CDN (application/json).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/dq_report.json": {
+      "get": {
+        "summary": "Warehouse Data Quality & FK Integrity Report",
+        "responses": {
+          "200": {
+            "description": "Static artifact served over CDN (application/json).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/snapshot_diff.json": {
+      "get": {
+        "summary": "Deterministic Diff vs Baseline Release",
+        "responses": {
+          "200": {
+            "description": "Static artifact served over CDN (application/json).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/openapi.json": {
+      "get": {
+        "summary": "OpenAPI 3.1.0 Specification",
+        "responses": {
+          "200": {
+            "description": "Static artifact served over CDN (application/json).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/warehouse/dim_models.parquet": {
+      "get": {
+        "summary": "Apache Parquet table: dim_models",
+        "responses": {
+          "200": {
+            "description": "Static artifact served over CDN (application/vnd.apache.parquet).",
+            "content": {
+              "application/vnd.apache.parquet": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/warehouse/dim_models.csv": {
+      "get": {
+        "summary": "RFC 4180 CSV table: dim_models",
+        "responses": {
+          "200": {
+            "description": "Static artifact served over CDN (text/csv).",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/warehouse/dim_benchmarks.parquet": {
+      "get": {
+        "summary": "Apache Parquet table: dim_benchmarks",
+        "responses": {
+          "200": {
+            "description": "Static artifact served over CDN (application/vnd.apache.parquet).",
+            "content": {
+              "application/vnd.apache.parquet": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/warehouse/dim_benchmarks.csv": {
+      "get": {
+        "summary": "RFC 4180 CSV table: dim_benchmarks",
+        "responses": {
+          "200": {
+            "description": "Static artifact served over CDN (text/csv).",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/warehouse/fact_scores.parquet": {
+      "get": {
+        "summary": "Apache Parquet table: fact_scores",
+        "responses": {
+          "200": {
+            "description": "Static artifact served over CDN (application/vnd.apache.parquet).",
+            "content": {
+              "application/vnd.apache.parquet": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/warehouse/fact_scores.csv": {
+      "get": {
+        "summary": "RFC 4180 CSV table: fact_scores",
+        "responses": {
+          "200": {
+            "description": "Static artifact served over CDN (text/csv).",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/warehouse/fact_claims_vs_replications.parquet": {
+      "get": {
+        "summary": "Apache Parquet table: fact_claims_vs_replications",
+        "responses": {
+          "200": {
+            "description": "Static artifact served over CDN (application/vnd.apache.parquet).",
+            "content": {
+              "application/vnd.apache.parquet": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/warehouse/fact_claims_vs_replications.csv": {
+      "get": {
+        "summary": "RFC 4180 CSV table: fact_claims_vs_replications",
+        "responses": {
+          "200": {
+            "description": "Static artifact served over CDN (text/csv).",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/warehouse/fact_failure_modes.parquet": {
+      "get": {
+        "summary": "Apache Parquet table: fact_failure_modes",
+        "responses": {
+          "200": {
+            "description": "Static artifact served over CDN (application/vnd.apache.parquet).",
+            "content": {
+              "application/vnd.apache.parquet": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/warehouse/fact_failure_modes.csv": {
+      "get": {
+        "summary": "RFC 4180 CSV table: fact_failure_modes",
+        "responses": {
+          "200": {
+            "description": "Static artifact served over CDN (text/csv).",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

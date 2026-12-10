@@ -1,0 +1,13 @@
+model_id,benchmark_slug,failure_class,rate_pct,sample_size_n,source_url
+claude-opus-4-6,physicianbench,critical_omission,34.42,100,https://arxiv.org/abs/2605.02240
+claude-opus-4-6,physicianbench,execution_tool_gap,11.88,100,https://arxiv.org/abs/2605.02240
+deepseek-v4-pro,physicianbench,critical_omission,47.4,100,https://arxiv.org/abs/2605.02240
+deepseek-v4-pro,physicianbench,execution_tool_gap,12.44,100,https://arxiv.org/abs/2605.02240
+gemini-3-1-pro,physicianbench,critical_omission,47.09,100,https://arxiv.org/abs/2605.02240
+gemini-3-1-pro,physicianbench,execution_tool_gap,18.52,100,https://arxiv.org/abs/2605.02240
+gemini-3-flash,clinhallu,critical_omission,4.0,7031,https://arxiv.org/abs/2606.14697
+gemini-3-flash,clinhallu,grounding_fabrication,25.8,7031,https://arxiv.org/abs/2606.14697
+gpt-5-4,physicianbench,critical_omission,33.33,100,https://arxiv.org/abs/2605.02240
+gpt-5-4,physicianbench,execution_tool_gap,14.89,100,https://arxiv.org/abs/2605.02240
+gpt-5-5,physicianbench,critical_omission,22.82,100,https://arxiv.org/abs/2605.02240
+gpt-5-5,physicianbench,execution_tool_gap,10.42,100,https://arxiv.org/abs/2605.02240

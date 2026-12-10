@@ -1,0 +1,292 @@
+version: 2
+sources:
+- name: medbench_audit_v3
+  description: MedBench Audit v3.0 Star-Schema Parquet Data Warehouse
+  tables:
+  - name: dim_models
+    columns:
+    - name: model_id
+      description: Canonical model slug identifier.
+      tests:
+      - not_null
+      - unique
+    - name: model_name
+      description: Human-readable model display name.
+      tests:
+      - not_null
+    - name: provider
+      description: Model developer / provider organization.
+      tests:
+      - not_null
+    - name: cohort
+      description: Evaluation cohort (2025-baseline or 2026-frontier).
+      tests:
+      - not_null
+    - name: release_date
+      description: ISO release date or month.
+      tests:
+      - not_null
+    - name: open_weight
+      description: Whether weights are publicly downloadable.
+      tests:
+      - not_null
+    - name: license_spdx
+      description: Standardized license identifier.
+    - name: hipaa_baa_posture
+      description: HIPAA BAA availability posture.
+      tests:
+      - not_null
+    - name: deployment_tier
+      description: Legacy v2 hosting footprint tier.
+    - name: input_cost_per_1m_usd
+      description: API input list price per 1M tokens.
+    - name: output_cost_per_1m_usd
+      description: API output list price per 1M tokens.
+    - name: context_window
+      description: Verified context window length in tokens.
+    - name: params_total_b
+      description: Total model parameters in billions.
+    - name: params_active_b
+      description: Active parameters per forward pass (billions).
+    - name: vision_capable
+      description: Supports multimodal image/PDF inputs.
+      tests:
+      - not_null
+    - name: tool_calling_capable
+      description: Supports structured function/tool calling.
+      tests:
+      - not_null
+    - name: min_ram_gb_quantized
+      description: Minimum quantized RAM/VRAM footprint (GB).
+    - name: min_vram_gb_bf16
+      description: Minimum BF16 VRAM footprint (GB).
+    - name: recommended_gpu_count
+      description: Recommended GPU count for self-hosting.
+    - name: throughput_tok_per_sec
+      description: Measured output throughput (tok/s).
+    - name: deployment_profile
+      description: v3 deployment profile classification.
+    - name: effective_from
+      description: Validity window start date (YYYY-MM-DD).
+    - name: effective_to
+      description: Validity window end date (YYYY-MM-DD).
+  - name: dim_benchmarks
+    columns:
+    - name: benchmark_slug
+      description: Active benchmark slug identifier.
+      tests:
+      - not_null
+      - unique
+    - name: benchmark_name
+      description: Benchmark display name.
+      tests:
+      - not_null
+    - name: tier
+      description: Computed integrity audit tier (S, A, B, C, D).
+      tests:
+      - not_null
+    - name: effective_score
+      description: Weighted 6-axis score after veto caps.
+      tests:
+      - not_null
+    - name: clean_pool
+      description: Included in Clean Pool v2.
+      tests:
+      - not_null
+    - name: modality
+      description: Construct modality taxonomy.
+      tests:
+      - not_null
+    - name: risk_tier
+      description: Clinical decision risk tier.
+    - name: physician_baseline_pct
+      description: Published clinician baseline score (%).
+    - name: specialties
+      description: Comma-separated clinical specialties.
+      tests:
+      - not_null
+    - name: chai_pillars
+      description: Comma-separated CHAI assurance pillars.
+      tests:
+      - not_null
+    - name: sample_size_n
+      description: Benchmark evaluation sample size N.
+    - name: public_release_date
+      description: Public benchmark release date (YYYY-MM-DD).
+    - name: fhir_native
+      description: Uses live or bundle HL7 FHIR execution.
+      tests:
+      - not_null
+    - name: sql_execution
+      description: Requires SQL/database execution.
+      tests:
+      - not_null
+    - name: execution_fidelity
+      description: Rubric Axis 7 execution fidelity (0-10).
+    - name: replication_integrity
+      description: Rubric Axis 8 replication integrity (0-10).
+    - name: mde_80_pp
+      description: Two-sided 80%-power Minimum Detectable Effect (pp).
+    - name: power_tier
+      description: Statistical power tier from MDE at N.
+  - name: fact_scores
+    columns:
+    - name: model_id
+      description: Foreign key referencing dim_models.model_id.
+      tests:
+      - not_null
+      - relationships:
+          to: source('medbench_audit_v3', 'dim_models')
+          field: model_id
+    - name: benchmark_slug
+      description: Foreign key referencing dim_benchmarks.benchmark_slug.
+      tests:
+      - not_null
+      - relationships:
+          to: source('medbench_audit_v3', 'dim_benchmarks')
+          field: benchmark_slug
+    - name: raw_score
+      description: Primary unadjusted benchmark score (0-100).
+      tests:
+      - not_null
+    - name: length_adjusted_score
+      description: Length/verbosity-adjusted score (0-100).
+    - name: wilson_ci_low
+      description: Exact Wilson 95% CI lower bound (0-100).
+    - name: wilson_ci_high
+      description: Exact Wilson 95% CI upper bound (0-100).
+    - name: sample_size_n
+      description: Sample size N for this score evaluation.
+    - name: n_runs
+      description: Number of repeated evaluation runs.
+      tests:
+      - not_null
+    - name: pass_at_1
+      description: Single-attempt pass@1 rate (%).
+    - name: pass_k_reliability
+      description: All-k-attempts Pass^k reliability (%).
+    - name: pass_k_value
+      description: Reliability horizon k (>= 2).
+    - name: harness_range_pp
+      description: Observed cross-harness range (pp).
+    - name: evidence_tier
+      description: Evidence tier (A, B, C, or D).
+    - name: verification_source
+      description: Primary verification class.
+      tests:
+      - not_null
+    - name: evaluator_org
+      description: Independent evaluating organization.
+    - name: evaluated_at
+      description: Evaluation date (ISO-8601).
+      tests:
+      - not_null
+    - name: contamination_window
+      description: Prospective vs. retrospective timing.
+      tests:
+      - not_null
+    - name: reasoning_tokens_median
+      description: Median reasoning tokens per task.
+    - name: answer_tokens_median
+      description: Median visible answer tokens per task.
+    - name: latency_sec_median
+      description: Median task latency in seconds.
+    - name: cost_per_task_usd
+      description: Measured USD cost per task.
+    - name: cost_per_correct_decision_usd
+      description: Effective USD per correct task.
+    - name: protocol_reasoning_effort
+      description: EvalProtocol reasoning effort setting.
+    - name: protocol_temperature
+      description: EvalProtocol sampling temperature.
+    - name: protocol_thinking_enabled
+      description: EvalProtocol thinking mode flag.
+    - name: protocol_quantization
+      description: EvalProtocol weight quantization.
+    - name: protocol_scaffold_type
+      description: EvalProtocol interaction scaffold.
+    - name: protocol_judge_model_id
+      description: EvalProtocol LLM judge model ID.
+  - name: fact_claims_vs_replications
+    columns:
+    - name: record_id
+      description: Unique claim-vs-replication identifier.
+      tests:
+      - not_null
+      - unique
+    - name: model_id
+      description: Foreign key referencing dim_models.model_id.
+      tests:
+      - not_null
+      - relationships:
+          to: source('medbench_audit_v3', 'dim_models')
+          field: model_id
+    - name: benchmark_slug
+      description: Foreign key referencing dim_benchmarks.benchmark_slug.
+      tests:
+      - not_null
+      - relationships:
+          to: source('medbench_audit_v3', 'dim_benchmarks')
+          field: benchmark_slug
+    - name: self_reported_score
+      description: Vendor or primary-card claimed score (%).
+      tests:
+      - not_null
+    - name: independent_score
+      description: Independent replication score (%).
+      tests:
+      - not_null
+    - name: replication_gap_pp
+      description: independent_score - self_reported_score (pp).
+      tests:
+      - not_null
+    - name: severe_divergence_flag
+      description: True when |replication_gap_pp| >= 10.0.
+      tests:
+      - not_null
+    - name: self_report_url
+      description: Primary URL for claimed score.
+      tests:
+      - not_null
+    - name: independent_url
+      description: Primary URL for independent replication.
+      tests:
+      - not_null
+    - name: self_report_protocol
+      description: JSON-serialized claim EvalProtocol.
+    - name: independent_protocol
+      description: JSON-serialized independent EvalProtocol.
+    - name: notes
+      description: Methodological summary of replication delta.
+  - name: fact_failure_modes
+    columns:
+    - name: model_id
+      description: Foreign key referencing dim_models.model_id.
+      tests:
+      - not_null
+      - relationships:
+          to: source('medbench_audit_v3', 'dim_models')
+          field: model_id
+    - name: benchmark_slug
+      description: Foreign key referencing dim_benchmarks.benchmark_slug.
+      tests:
+      - not_null
+      - relationships:
+          to: source('medbench_audit_v3', 'dim_benchmarks')
+          field: benchmark_slug
+    - name: failure_class
+      description: ClinicalFailureClass enum identifier.
+      tests:
+      - not_null
+    - name: rate_pct
+      description: Observed failure incidence rate (0-100%).
+      tests:
+      - not_null
+    - name: sample_size_n
+      description: Denominator sample size N.
+      tests:
+      - not_null
+    - name: source_url
+      description: Primary evidence URL.
+      tests:
+      - not_null

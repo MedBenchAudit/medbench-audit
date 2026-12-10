@@ -1,0 +1,156 @@
+{
+  "schema_version": 3,
+  "engine_version": "2.0.1",
+  "generated_at": "2026-12-10",
+  "registry_tree_sha256": "69d4ff9f8e922c3fe568dfd621ab31d5f263ea4eac74189013cf23eabfe83931",
+  "dq_passed": true,
+  "table_row_counts": {
+    "dim_models": 66,
+    "dim_benchmarks": 34,
+    "fact_scores": 373,
+    "fact_claims_vs_replications": 8,
+    "fact_failure_modes": 12
+  },
+  "foreign_key_checks": {
+    "fact_scores.model_id -> dim_models.model_id": {
+      "passed": true,
+      "violations": 0,
+      "missing_keys": []
+    },
+    "fact_scores.benchmark_slug -> dim_benchmarks.benchmark_slug": {
+      "passed": true,
+      "violations": 0,
+      "missing_keys": []
+    },
+    "fact_claims_vs_replications.model_id -> dim_models.model_id": {
+      "passed": true,
+      "violations": 0,
+      "missing_keys": []
+    },
+    "fact_claims_vs_replications.benchmark_slug -> dim_benchmarks.benchmark_slug": {
+      "passed": true,
+      "violations": 0,
+      "missing_keys": []
+    },
+    "fact_failure_modes.model_id -> dim_models.model_id": {
+      "passed": true,
+      "violations": 0,
+      "missing_keys": []
+    },
+    "fact_failure_modes.benchmark_slug -> dim_benchmarks.benchmark_slug": {
+      "passed": true,
+      "violations": 0,
+      "missing_keys": []
+    }
+  },
+  "evidence_tier_distribution": {
+    "A": 104,
+    "B": 242,
+    "C": 25,
+    "D": 2
+  },
+  "contamination_window_distribution": {
+    "prospective": 175,
+    "retrospective": 198,
+    "unknown": 0
+  },
+  "column_completeness_pct": {
+    "dim_models": {
+      "model_id": 100.0,
+      "model_name": 100.0,
+      "provider": 100.0,
+      "cohort": 100.0,
+      "release_date": 100.0,
+      "open_weight": 100.0,
+      "license_spdx": 93.94,
+      "hipaa_baa_posture": 100.0,
+      "deployment_tier": 100.0,
+      "input_cost_per_1m_usd": 68.18,
+      "output_cost_per_1m_usd": 68.18,
+      "context_window": 0.0,
+      "params_total_b": 39.39,
+      "params_active_b": 25.76,
+      "vision_capable": 100.0,
+      "tool_calling_capable": 100.0,
+      "min_ram_gb_quantized": 39.39,
+      "min_vram_gb_bf16": 39.39,
+      "recommended_gpu_count": 39.39,
+      "throughput_tok_per_sec": 0.0,
+      "deployment_profile": 100.0,
+      "effective_from": 100.0,
+      "effective_to": 0.0
+    },
+    "dim_benchmarks": {
+      "benchmark_slug": 100.0,
+      "benchmark_name": 100.0,
+      "tier": 100.0,
+      "effective_score": 100.0,
+      "clean_pool": 100.0,
+      "modality": 100.0,
+      "risk_tier": 100.0,
+      "physician_baseline_pct": 8.82,
+      "specialties": 100.0,
+      "chai_pillars": 100.0,
+      "sample_size_n": 79.41,
+      "public_release_date": 100.0,
+      "fhir_native": 100.0,
+      "sql_execution": 100.0,
+      "execution_fidelity": 100.0,
+      "replication_integrity": 100.0,
+      "mde_80_pp": 79.41,
+      "power_tier": 79.41
+    },
+    "fact_scores": {
+      "model_id": 100.0,
+      "benchmark_slug": 100.0,
+      "raw_score": 100.0,
+      "length_adjusted_score": 9.12,
+      "wilson_ci_low": 91.69,
+      "wilson_ci_high": 91.69,
+      "sample_size_n": 91.69,
+      "n_runs": 100.0,
+      "pass_at_1": 6.17,
+      "pass_k_reliability": 1.34,
+      "pass_k_value": 1.34,
+      "harness_range_pp": 4.83,
+      "evidence_tier": 100.0,
+      "verification_source": 100.0,
+      "evaluator_org": 98.93,
+      "evaluated_at": 100.0,
+      "contamination_window": 100.0,
+      "reasoning_tokens_median": 15.55,
+      "answer_tokens_median": 22.25,
+      "latency_sec_median": 34.58,
+      "cost_per_task_usd": 43.43,
+      "cost_per_correct_decision_usd": 43.43,
+      "protocol_reasoning_effort": 10.72,
+      "protocol_temperature": 13.94,
+      "protocol_thinking_enabled": 0.0,
+      "protocol_quantization": 0.0,
+      "protocol_scaffold_type": 54.42,
+      "protocol_judge_model_id": 0.0
+    },
+    "fact_claims_vs_replications": {
+      "record_id": 100.0,
+      "model_id": 100.0,
+      "benchmark_slug": 100.0,
+      "self_reported_score": 100.0,
+      "independent_score": 100.0,
+      "replication_gap_pp": 100.0,
+      "severe_divergence_flag": 100.0,
+      "self_report_url": 100.0,
+      "independent_url": 100.0,
+      "self_report_protocol": 100.0,
+      "independent_protocol": 100.0,
+      "notes": 100.0
+    },
+    "fact_failure_modes": {
+      "model_id": 100.0,
+      "benchmark_slug": 100.0,
+      "failure_class": 100.0,
+      "rate_pct": 100.0,
+      "sample_size_n": 100.0,
+      "source_url": 100.0
+    }
+  }
+}

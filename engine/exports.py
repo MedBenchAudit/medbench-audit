@@ -16,6 +16,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from engine.badges import render_badge
+from engine.exports_v3 import write_v3_outputs
 from engine.schemas import Benchmark, Citation, Registry, find_unverified
 from engine.schemas_v2 import BenchmarkV2, DisputeRecord, ModelV2, ScoreFileV2
 from engine.scoring import (
@@ -549,7 +550,7 @@ def _write_v2_outputs(
     *,
     registry: Registry | None = None,
     registry_dir: Path | None = None,
-) -> None:
+) -> tuple[dict[str, Any], dict[str, Any]]:
     v2_dir = web_dir / "public" / "api" / "v2"
     v2_dir.mkdir(parents=True, exist_ok=True)
     schema_dir = v2_dir / "schema"
@@ -773,6 +774,7 @@ def _write_v2_outputs(
         exports_v2_dir=exports_v2_dir,
         engine_ver=engine_ver,
     )
+    return true_index_v2, lockfile
 
 
 def _col_doc(
@@ -1145,7 +1147,17 @@ def write_outputs(
     _write_json(api_dir / "stats.json", compiled["stats"])
     _write_json(api_dir / "true_index.json", scenarios_bundle)
     _write_json(api_dir / "true_index_scenarios.json", scenarios_bundle)
-    _write_v2_outputs(compiled, web_dir, registry=registry, registry_dir=registry_dir)
+    true_index_v2, lockfile = _write_v2_outputs(
+        compiled, web_dir, registry=registry, registry_dir=registry_dir
+    )
+    write_v3_outputs(
+        compiled,
+        web_dir,
+        registry=registry,
+        registry_dir=registry_dir,
+        true_index_v2=true_index_v2,
+        lockfile=lockfile,
+    )
 
     cards_dir = api_dir / "benchmarks"
     cards_dir.mkdir(parents=True, exist_ok=True)
@@ -1294,6 +1306,10 @@ def write_outputs(
             "  Access-Control-Allow-Origin: *",
             "",
             "/api/v2/*",
+            "  Cache-Control: public, max-age=300, stale-while-revalidate=3600",
+            "  Access-Control-Allow-Origin: *",
+            "",
+            "/api/v3/*",
             "  Cache-Control: public, max-age=300, stale-while-revalidate=3600",
             "  Access-Control-Allow-Origin: *",
             "",

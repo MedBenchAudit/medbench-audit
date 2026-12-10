@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "engine_version": "2.0.1",
+  "data_as_of": "2026-12-10",
+  "zenodo_doi": "10.5281/zenodo.25037361",
+  "registry_tree_sha256": "69d4ff9f8e922c3fe568dfd621ab31d5f263ea4eac74189013cf23eabfe83931",
+  "counts": {
+    "dim_models": 66,
+    "dim_benchmarks": 34,
+    "fact_scores": 373,
+    "fact_claims_vs_replications": 8,
+    "fact_failure_modes": 12
+  },
+  "endpoints": {
+    "index": "/api/v3/index.json",
+    "psychometrics": "/api/v3/psychometrics.json",
+    "decision_inputs": "/api/v3/decision_inputs.json",
+    "dq_report": "/api/v3/dq_report.json",
+    "snapshot_diff": "/api/v3/snapshot_diff.json",
+    "openapi": "/api/v3/openapi.json"
+  },
+  "warehouse_parquet": {
+    "dim_models": "/api/v3/warehouse/dim_models.parquet",
+    "dim_benchmarks": "/api/v3/warehouse/dim_benchmarks.parquet",
+    "fact_scores": "/api/v3/warehouse/fact_scores.parquet",
+    "fact_claims_vs_replications": "/api/v3/warehouse/fact_claims_vs_replications.parquet",
+    "fact_failure_modes": "/api/v3/warehouse/fact_failure_modes.parquet"
+  },
+  "warehouse_csv": {
+    "dim_models": "/api/v3/warehouse/dim_models.csv",
+    "dim_benchmarks": "/api/v3/warehouse/dim_benchmarks.csv",
+    "fact_scores": "/api/v3/warehouse/fact_scores.csv",
+    "fact_claims_vs_replications": "/api/v3/warehouse/fact_claims_vs_replications.csv",
+    "fact_failure_modes": "/api/v3/warehouse/fact_failure_modes.csv"
+  },
+  "manifests": {
+    "dbt_sources": "/api/v3/manifests/dbt_sources.yml",
+    "duckdb_init": "/api/v3/manifests/duckdb_init.sql",
+    "snowflake_ddl": "/api/v3/manifests/snowflake_ddl.sql",
+    "bigquery_ddl": "/api/v3/manifests/bigquery_ddl.sql"
+  }
+}
