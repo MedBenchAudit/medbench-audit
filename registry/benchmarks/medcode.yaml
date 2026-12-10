@@ -135,3 +135,15 @@ source_url: https://www.vals.ai/benchmarks/medcode
 last_audited: '2026-12-08'
 auditors:
 - MedBench Audit Editorial Team
+v3:
+  sample_size_n: 165
+  public_release_date: '2026-12-03'
+  fhir_native: false
+  sql_execution: false
+  rubric_v3:
+    execution_fidelity: 6.5
+    replication_integrity: 9.0
+    execution_rationale: 165 private patient encounters requiring deterministic ICD-10-CM billable diagnosis
+      code extraction.
+    replication_rationale: Continuously evaluated by independent benchmark provider Vals AI across 110+
+      models with standard errors and token logs.

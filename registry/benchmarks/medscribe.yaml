@@ -135,3 +135,15 @@ source_url: https://www.vals.ai/benchmarks/medscribe
 last_audited: '2026-12-08'
 auditors:
 - MedBench Audit Editorial Team
+v3:
+  sample_size_n: 80
+  public_release_date: '2026-12-03'
+  fhir_native: false
+  sql_execution: false
+  rubric_v3:
+    execution_fidelity: 6.0
+    replication_integrity: 9.0
+    execution_rationale: 80 private clinical encounters evaluating de-identified SOAP note synthesis against
+      physician-authored rubrics.
+    replication_rationale: Independent Vals AI harness publishes accuracy, stderr, reasoning/answer tokens,
+      and latency across 112+ models.

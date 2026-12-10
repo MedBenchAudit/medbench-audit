@@ -1,0 +1,117 @@
+# MedBench Audit — Verified evaluation score records for gpt-5-5
+schema_version: 2
+model_id: gpt-5-5
+records:
+- benchmark_slug: medscribe
+  raw_score: 86.87
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Rubric Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: 1.93
+  evaluator_org: Vals AI
+  latency_sec_median: 132.76
+  cost_per_task_usd: 0.143
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medscribe
+  notes: Vals AI medscribe leaderboard (platform, accuracy=86.87%).
+  evidence_tier: B
+  sample_size_n: 80
+  reasoning_tokens_median: 5030
+  answer_tokens_median: 2063
+  eval_protocol:
+    scaffold_type: single_turn
+- benchmark_slug: medcode
+  raw_score: 49.1
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Coding Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: 2.19
+  evaluator_org: Vals AI
+  latency_sec_median: 159.55
+  cost_per_task_usd: 0.1608
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medcode
+  notes: Vals AI medcode leaderboard (platform, accuracy=49.1%).
+  evidence_tier: B
+  sample_size_n: 165
+  reasoning_tokens_median: 7188
+  answer_tokens_median: 69
+  eval_protocol:
+    scaffold_type: single_turn
+- benchmark_slug: physicianbench
+  raw_score: 46.3
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Pass@1 (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: other
+  evaluated_at: '2026-05-04'
+  n_runs: 3
+  ci_low: null
+  ci_high: null
+  stderr: 1.2
+  evaluator_org: Stanford HealthRex
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2605.02240
+  notes: 'PhysicianBench Table 2 (arXiv:2605.02240): Pass@1=46.3% (SE 1.2), Pass^3=28.0%, avg 41.9 turns.
+    Failure modes weighted by Table 4 Action Execution (output gap) and Clinical Reasoning shares * (1
+    - Pass@1).'
+  evidence_tier: A
+  sample_size_n: 100
+  pass_at_1: 46.3
+  pass_k_reliability: 28.0
+  pass_k_value: 3
+  eval_protocol:
+    scaffold_type: fhir_agent
+    max_turns: 42
+  failure_modes:
+    rates:
+      execution_tool_gap: 0.1042
+      critical_omission: 0.2282
+    counts: {}
+    sample_size_n: 100
+    source_url: https://arxiv.org/abs/2605.02240
+- benchmark_slug: patientagentbench
+  raw_score: 84.4
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Aggregate Score (0-100%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: other
+  evaluated_at: '2026-07-28'
+  n_runs: 1
+  ci_low: 84.0
+  ci_high: 84.8
+  stderr: null
+  evaluator_org: Amazon Science
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2607.25485
+  notes: PatientAgentBench Table 5 aggregate rubric score (4.22/5.00 = 84.4%, 95% CI 84.0-84.8%, N=1,200).
+  evidence_tier: B
+  sample_size_n: 1200
+  eval_protocol:
+    scaffold_type: multi_turn

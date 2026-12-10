@@ -23,3 +23,15 @@ output_cost_per_1m_usd: null
 hipaa_baa_posture: self_host_only
 deployment_tier: open_weights_single_gpu
 license_spdx: HAI-DEF-Terms
+v3:
+  params_total_b: 25.8
+  params_active_b: 4.0
+  min_ram_gb_quantized: 24.0
+  min_vram_gb_bf16: 80.0
+  recommended_gpu_count: 1
+  vision_capable: true
+  tool_calling_capable: true
+  deployment_profile: single_gpu_hospital
+  throughput_tok_per_sec: null
+  effective_from: '2026-12-01'
+  effective_to: null

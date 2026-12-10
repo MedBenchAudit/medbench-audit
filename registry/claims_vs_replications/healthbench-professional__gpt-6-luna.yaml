@@ -1,0 +1,13 @@
+# MedBench Audit — Verified claim vs. replication pair (gpt-6-luna / healthbench-professional)
+model_id: gpt-6-luna
+benchmark_slug: healthbench-professional
+self_reported_score: 65.5
+independent_score: 59.75
+self_report_url: https://healthbenchprofessional.com/models/gpt-6-luna-anthropic-run
+independent_url: https://inclusionmed.ai/
+self_report_protocol:
+  reasoning_effort: high
+  scaffold_type: single_turn
+independent_protocol:
+  reasoning_effort: high
+  scaffold_type: single_turn

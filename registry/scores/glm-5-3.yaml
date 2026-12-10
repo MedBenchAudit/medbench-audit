@@ -6,7 +6,7 @@ records:
   raw_score: 88.81
   length_adjusted_score: null
   harness_range_pp: null
-  metric: Accuracy (%)
+  metric: Rubric Accuracy (%)
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
@@ -14,19 +14,24 @@ records:
   n_runs: 1
   ci_low: 84.89
   ci_high: 92.73
-  stderr: 1.999
+  stderr: 2.0
   evaluator_org: Vals AI
-  latency_sec_median: 108.8
+  latency_sec_median: 121.93
   cost_per_task_usd: 0.0572
   provenance_sha256: null
   verification_status: verified
   source_url: https://www.vals.ai/benchmarks/medscribe
-  notes: Vals AI Medscribe leaderboard (88.81%, stderr=1.999).
+  notes: Vals AI medscribe leaderboard (platform, accuracy=88.81%).
+  evidence_tier: B
+  sample_size_n: 80
+  answer_tokens_median: 11084
+  eval_protocol:
+    scaffold_type: single_turn
 - benchmark_slug: medcode
   raw_score: 42.86
   length_adjusted_score: null
   harness_range_pp: null
-  metric: Accuracy (%)
+  metric: Coding Accuracy (%)
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
@@ -34,14 +39,19 @@ records:
   n_runs: 1
   ci_low: 38.72
   ci_high: 47.0
-  stderr: 2.111
+  stderr: 2.11
   evaluator_org: Vals AI
-  latency_sec_median: 161.0
+  latency_sec_median: 169.01
   cost_per_task_usd: 0.0819
   provenance_sha256: null
   verification_status: verified
   source_url: https://www.vals.ai/benchmarks/medcode
-  notes: Vals AI Medcode leaderboard (42.86%, stderr=2.111).
+  notes: Vals AI medcode leaderboard (platform, accuracy=42.86%).
+  evidence_tier: B
+  sample_size_n: 165
+  answer_tokens_median: 15399
+  eval_protocol:
+    scaffold_type: single_turn
 - benchmark_slug: whbench
   raw_score: 79.92
   length_adjusted_score: null
@@ -62,11 +72,13 @@ records:
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/whbench
   notes: Align AI WHBench via Fireworks SII (score 79.92%, harm rate 6.4%, 3 runs).
+  evidence_tier: A
+  sample_size_n: 47
 - benchmark_slug: rcm-bench-1
   raw_score: 88.3
   length_adjusted_score: null
   harness_range_pp: null
-  metric: Task Pass Rate (%)
+  metric: Overall Score (%)
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
@@ -81,7 +93,9 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
-  notes: Commure RCM-Bench-1 via Fireworks SII (88.30% pass rate across 97 tasks × 3 runs).
+  notes: Fireworks SII RCM-Bench-1 verified score (88.3%) over 97 tasks x 3 runs (Baseten).
+  evidence_tier: A
+  sample_size_n: 97
 - benchmark_slug: realm-pathology
   raw_score: 72.82
   length_adjusted_score: null
@@ -102,6 +116,8 @@ records:
   verification_status: verified
   source_url: https://www.micro1.ai/benchmark/realm-pathology
   notes: micro1 REALM-Pathology mean reward (72.82% across 50 pathology tasks × 3 rollouts).
+  evidence_tier: A
+  sample_size_n: 50
 - benchmark_slug: bedside-bench
   raw_score: 86.9
   length_adjusted_score: null
@@ -122,6 +138,8 @@ records:
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/bedside-bench
   notes: Doximity Bedside Bench macro mean (86.90%) on Fireworks SII.
+  evidence_tier: A
+  sample_size_n: 500
 - benchmark_slug: healthbench-professional
   raw_score: 48.73
   length_adjusted_score: 48.73
@@ -142,6 +160,8 @@ records:
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/healthbench-professional
   notes: Fireworks SII HealthBench Professional (48.73% length-adjusted across 525 cases × 8 attempts).
+  evidence_tier: A
+  sample_size_n: 525
 - benchmark_slug: apex-1-gp
   raw_score: 63.2
   length_adjusted_score: null
@@ -162,3 +182,56 @@ records:
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner
   notes: Mercor APEX-1 General Practitioner (63.20%, 100 cases × 4 runs) on Fireworks SII.
+  evidence_tier: A
+  sample_size_n: 100
+- benchmark_slug: chi-bench
+  raw_score: 24.0
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Task Pass Rate (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: InclusionMed
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://inclusionmed.ai/
+  notes: InclusionMed independent CHI-Bench run (Claude Code 2.1.123, effort=high, N=75).
+  evidence_tier: B
+  sample_size_n: 75
+  eval_protocol:
+    reasoning_effort: high
+    scaffold_type: tool_loop
+- benchmark_slug: physicianbench
+  raw_score: 32.0
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Pass@1 (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: InclusionMed
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://inclusionmed.ai/
+  notes: InclusionMed independent PhysicianBench evaluation (N=100, harness=Official EHR Agent).
+  evidence_tier: B
+  sample_size_n: 100
+  pass_at_1: 32.0
+  eval_protocol:
+    reasoning_effort: high
+    scaffold_type: fhir_agent

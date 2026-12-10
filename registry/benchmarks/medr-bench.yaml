@@ -1,0 +1,158 @@
+# MedBench Audit record — verified Wave 3 clinical benchmark (medr-bench)
+schema_version: 2
+slug: medr-bench
+name: MedR-Bench
+full_name: MedR-Bench Clinical Case Reasoning & Treatment Planning Evaluation
+aliases: []
+steward: Shanghai AI Lab / SJTU / CMUH
+release_year: 2025
+version: '1.0'
+license: CC-BY-4.0
+homepage_url: https://arxiv.org/abs/2503.04691
+paper_url: https://arxiv.org/abs/2503.04691
+repo_url: null
+clinical_task_tier: Act/Coordinate
+modality: Text
+construct:
+  modality: multi_turn_dialogue
+  risk_tier: clinical_decision_support
+  failure_modes:
+  - omission
+  - hallucination
+  - over_treatment
+specialties:
+- Internal Medicine
+- Rare Diseases
+- Treatment Planning
+access: Open
+status: active
+jurisdiction: Global
+languages:
+- en
+n_items: 1453
+grading_method: Automated diagnostic/treatment accuracy plus Reasoning Evaluator scoring efficiency, factuality,
+  and completeness
+harnesses: []
+reproduce:
+- label: MedR-Bench Paper (arXiv:2503.04691)
+  url: https://arxiv.org/abs/2503.04691
+parent_benchmark: null
+exclude_from_true_index_pool: false
+axes:
+  privacy:
+    score: 3.0
+    risk_level: high
+    rationale: Derived from published clinical case reports and publicly released in March 2025, creating
+      post-release memorization risk.
+    evidence_urls:
+    - https://arxiv.org/abs/2503.04691
+  originality:
+    score: 7.5
+    risk_level: low
+    rationale: Separately evaluates examination recommendation, diagnostic synthesis, and treatment planning
+      with intermediate reasoning completeness.
+    evidence_urls:
+    - https://arxiv.org/abs/2503.04691
+  freshness:
+    score: 7.5
+    risk_level: low
+    rationale: Released March 2025 and actively included in late-2026 clinical reasoning suites such as
+      Sage-Med-Preview.
+    evidence_urls:
+    - https://arxiv.org/abs/2503.04691
+    - https://arxiv.org/abs/2611.34575
+  grading:
+    score: 7.0
+    risk_level: moderate
+    rationale: Combines reference-grounded diagnostic/treatment matching with an LLM Reasoning Evaluator
+      auditing step completeness.
+    evidence_urls:
+    - https://arxiv.org/abs/2503.04691
+  safety:
+    score: 6.5
+    risk_level: moderate
+    rationale: Exposes clinical workup omissions and low treatment-plan accuracy (~20-31%) even when textual
+      factuality looks high.
+    evidence_urls:
+    - https://arxiv.org/abs/2503.04691
+  scope:
+    score: 7.5
+    risk_level: low
+    rationale: 1,453 patient cases spanning 13 body systems and 10 medical specialties, including 650+
+      rare disease vignettes.
+    evidence_urls:
+    - https://arxiv.org/abs/2503.04691
+saturation:
+  metric: OneTurn Clinical Reasoning Accuracy (%)
+  noise_ceiling_low: null
+  noise_ceiling_high: null
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 69.07
+  saturated_override: false
+  trajectory:
+  - date: '2026-11-27'
+    sota: 69.07
+    model: LingSante-3.1-air-VL
+    verification_status: verified
+    source_url: https://arxiv.org/abs/2611.34575
+  verification_status: verified
+saturation_history:
+- date: '2026-11-27'
+  model_id: lingsante-3-1-air-vl
+  score_pct: 69.07
+  source_url: https://arxiv.org/abs/2611.34575
+timeline:
+- date: '2025-03-06'
+  type: release
+  title: MedR-Bench published (arXiv:2503.04691) across 1,453 structured patient cases
+  url: https://arxiv.org/abs/2503.04691
+  verification_status: verified
+evidence:
+- evidence_type: harness_variant
+  source_url: https://arxiv.org/abs/2611.34575
+  observed_date: '2026-11-27'
+  delta_pp: 10.03
+  summary: GPT-6.2-Sol rises from 66.88% (OneTurn) to 76.91% (FreeTurn interaction, +10.03 pp) in independent
+    arXiv:2611.34575 evaluation.
+citation:
+  key: medr_bench_2025
+  entry_type: misc
+  title: Quantifying the Reasoning Abilities of LLMs on Real-world Clinical Cases
+  authors:
+  - Shanghai AI Lab / SJTU
+  year: 2025
+  venue: arXiv:2503.04691
+  arxiv_id: '2503.04691'
+  doi: null
+  url: https://arxiv.org/abs/2503.04691
+  verification_status: verified
+graveyard_note: null
+verification_status: verified
+source_url: https://arxiv.org/abs/2503.04691
+last_audited: '2026-12-10'
+auditors:
+- MedBench Audit Editorial Team
+clinical_rubric_profile:
+  rubric_type: clinical_simulation
+  grader_method: llm_judge_single
+  physician_baseline_pct: null
+  inter_rater_agreement: null
+  specialties:
+  - internal_medicine
+  - multi_specialty
+  chai_assurance_pillars:
+  - clinical_validity
+  - safety_critical_failures
+v3:
+  sample_size_n: 1453
+  public_release_date: '2025-03-06'
+  fhir_native: false
+  sql_execution: false
+  rubric_v3:
+    execution_fidelity: 5.5
+    replication_integrity: 8.0
+    execution_rationale: Simulates multi-turn clinical examination recommendation, diagnosis, and treatment
+      planning without a live FHIR server.
+    replication_rationale: Independently reproduced in November 2026 across 70+ open and frontier models
+      in arXiv:2611.34575 Table 6.

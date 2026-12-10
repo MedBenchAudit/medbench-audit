@@ -1,0 +1,112 @@
+# MedBench Audit — Verified evaluation score records for gemini-3-flash
+schema_version: 2
+model_id: gemini-3-flash
+records:
+- benchmark_slug: medscribe
+  raw_score: 69.92
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Rubric Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: 1.9
+  evaluator_org: Vals AI
+  latency_sec_median: 23.49
+  cost_per_task_usd: 0.0144
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medscribe
+  notes: Vals AI medscribe leaderboard (platform, accuracy=69.92%).
+  evidence_tier: B
+  sample_size_n: 80
+  reasoning_tokens_median: 1943
+  answer_tokens_median: 1751
+  eval_protocol:
+    scaffold_type: single_turn
+- benchmark_slug: medcode
+  raw_score: 55.92
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Coding Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: 2.11
+  evaluator_org: Vals AI
+  latency_sec_median: 44.15
+  cost_per_task_usd: 0.0062
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medcode
+  notes: Vals AI medcode leaderboard (platform, accuracy=55.92%).
+  evidence_tier: B
+  sample_size_n: 165
+  reasoning_tokens_median: null
+  answer_tokens_median: 137
+  eval_protocol:
+    scaffold_type: single_turn
+- benchmark_slug: patientagentbench
+  raw_score: 75.6
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Aggregate Score (0-100%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: other
+  evaluated_at: '2026-07-28'
+  n_runs: 1
+  ci_low: 75.2
+  ci_high: 76.2
+  stderr: null
+  evaluator_org: Amazon Science
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2607.25485
+  notes: PatientAgentBench Table 5 aggregate rubric score (3.78/5.00 = 75.6%, 95% CI 75.2-76.2%, N=1,200).
+  evidence_tier: B
+  sample_size_n: 1200
+  eval_protocol:
+    scaffold_type: multi_turn
+- benchmark_slug: clinhallu
+  raw_score: 80.1
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Macro Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: other
+  evaluated_at: '2026-06-12'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Alibaba DAMO Academy
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2606.14697
+  notes: 'ClinHallu Table 14 (arXiv:2606.14697): AVG Acc=80.1%, H^V=25.8% (grounding_fabrication), H^K=4.0%
+    (critical_omission), H^R=2.3%.'
+  evidence_tier: B
+  sample_size_n: 7031
+  eval_protocol:
+    scaffold_type: single_turn
+  failure_modes:
+    rates:
+      grounding_fabrication: 0.258
+      critical_omission: 0.04
+    counts: {}
+    sample_size_n: 7031
+    source_url: https://arxiv.org/abs/2606.14697

@@ -173,6 +173,18 @@
       "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench"
     }
   ],
+  "v3": {
+    "sample_size_n": 500,
+    "public_release_date": "2026-09-01",
+    "fhir_native": false,
+    "sql_execution": false,
+    "rubric_v3": {
+      "execution_fidelity": 5.0,
+      "replication_integrity": 8.0,
+      "execution_rationale": "Held-out inpatient consultation vignettes using LLM-as-a-judge rubric verification across 500 tasks.",
+      "replication_rationale": "Independently benchmarked across open and proprietary models by Fireworks SII with multi-run variance."
+    }
+  },
   "computed": {
     "raw_composite": 8.45,
     "effective_score": 8.5,
@@ -186,7 +198,7 @@
     "saturated_date": null,
     "max_harness_discrepancy_pp": null,
     "warning_chips": [],
-    "rank": 11,
+    "rank": 12,
     "default_pool": "clean",
     "n_scored": 9
   },

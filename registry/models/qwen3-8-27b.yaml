@@ -23,3 +23,15 @@ verification_status: verified
 source_url: https://huggingface.co/Qwen/Qwen3.8-27B
 notes: Alibaba Qwen3.8-27B Apache-2.0 dense model (27.8B safetensors) verified on Hugging Face and Vals
   AI MedScribe/MedCode.
+v3:
+  params_total_b: 27.8
+  params_active_b: 27.8
+  min_ram_gb_quantized: 24.0
+  min_vram_gb_bf16: 64.0
+  recommended_gpu_count: 1
+  vision_capable: false
+  tool_calling_capable: true
+  deployment_profile: single_gpu_hospital
+  throughput_tok_per_sec: null
+  effective_from: '2026-08-05'
+  effective_to: null

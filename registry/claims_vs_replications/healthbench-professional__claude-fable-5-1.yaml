@@ -1,0 +1,13 @@
+# MedBench Audit — Verified claim vs. replication pair (claude-fable-5-1 / healthbench-professional)
+model_id: claude-fable-5-1
+benchmark_slug: healthbench-professional
+self_reported_score: 62.1
+independent_score: 57.8
+self_report_url: https://healthbenchprofessional.com/models/claude-fable-5.1
+independent_url: https://inclusionmed.ai/
+self_report_protocol:
+  reasoning_effort: high
+  scaffold_type: single_turn
+independent_protocol:
+  reasoning_effort: high
+  scaffold_type: single_turn

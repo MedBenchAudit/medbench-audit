@@ -162,3 +162,15 @@ clinical_rubric_profile:
   chai_assurance_pillars:
   - clinical_validity
   - safety_critical_failures
+v3:
+  sample_size_n: 50
+  public_release_date: '2026-09-01'
+  fhir_native: false
+  sql_execution: false
+  rubric_v3:
+    execution_fidelity: 6.5
+    replication_integrity: 8.5
+    execution_rationale: 50 specialist surgical pathology workflows evaluated across microscopic interpretation
+      and structured reporting rubrics.
+    replication_rationale: Independent Fireworks SII and micro1 replication runs with narrow multi-run
+      intervals.

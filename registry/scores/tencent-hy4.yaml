@@ -1,0 +1,56 @@
+# MedBench Audit — Verified evaluation score records for tencent-hy4
+schema_version: 2
+model_id: tencent-hy4
+records:
+- benchmark_slug: medscribe
+  raw_score: 83.6
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Rubric Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: 2.06
+  evaluator_org: Vals AI
+  latency_sec_median: 349.62
+  cost_per_task_usd: 0.0532
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medscribe
+  notes: Vals AI medscribe leaderboard (platform, accuracy=83.6%).
+  evidence_tier: B
+  sample_size_n: 80
+  reasoning_tokens_median: 17393
+  answer_tokens_median: 2274
+  eval_protocol:
+    scaffold_type: single_turn
+- benchmark_slug: medcode
+  raw_score: 43.25
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Coding Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: 2.13
+  evaluator_org: Vals AI
+  latency_sec_median: 399.28
+  cost_per_task_usd: 0.0621
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medcode
+  notes: Vals AI medcode leaderboard (platform, accuracy=43.25%).
+  evidence_tier: B
+  sample_size_n: 165
+  reasoning_tokens_median: 21404
+  answer_tokens_median: 68
+  eval_protocol:
+    scaffold_type: single_turn

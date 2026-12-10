@@ -1,0 +1,37 @@
+# MedBench Audit — Verified Wave 3 model (LingSante-3.1-air-VL)
+schema_version: 2
+id: lingsante-3-1-air-vl
+name: LingSante-3.1-air-VL
+developer: Ant Group / inclusionAI
+open_weight: true
+license: MIT
+parameter_count_b: 124.0
+vram_gb: null
+vram_basis: 124B total / 5.5B active multimodal MoE (124.8B safetensors)
+input_modalities:
+- text
+- image
+release_date: '2026-11-19'
+homepage_url: https://huggingface.co/inclusionAI/LingSante-3.1-air-VL
+cohort: 2026-frontier
+input_cost_per_1m_usd: 0.12
+output_cost_per_1m_usd: 0.36
+hipaa_baa_posture: self_host_only
+deployment_tier: open_weights_enterprise_gpu
+license_spdx: MIT
+verification_status: verified
+source_url: https://huggingface.co/inclusionAI/LingSante-3.1-air-VL
+notes: Multimodal open-weight medical MoE (124B-A5.5B, MIT) verified on HF, OpenRouter ($0.12/$0.36),
+  and arXiv:2611.34575.
+v3:
+  params_total_b: 124.0
+  params_active_b: 5.5
+  min_ram_gb_quantized: 80.0
+  min_vram_gb_bf16: 256.0
+  recommended_gpu_count: 4
+  throughput_tok_per_sec: null
+  vision_capable: true
+  tool_calling_capable: true
+  deployment_profile: cluster_self_host
+  effective_from: '2026-11-19'
+  effective_to: null

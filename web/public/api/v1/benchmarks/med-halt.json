@@ -186,6 +186,18 @@
       "source_url": "https://arxiv.org/abs/2307.15343"
     }
   ],
+  "v3": {
+    "sample_size_n": null,
+    "public_release_date": "2023-07-28",
+    "fhir_native": false,
+    "sql_execution": false,
+    "rubric_v3": {
+      "execution_fidelity": 2.0,
+      "replication_integrity": 6.5,
+      "execution_rationale": "Static single-turn hallucination stress-test prompts derived from legacy MCQ items.",
+      "replication_rationale": "Publicly reproducible legacy codebase lacking contemporary length or prompt-sensitivity controls."
+    }
+  },
   "computed": {
     "raw_composite": 3.3,
     "effective_score": 3.3,
@@ -203,7 +215,7 @@
     "warning_chips": [
       "Vetoed"
     ],
-    "rank": 22,
+    "rank": 30,
     "default_pool": "exposed",
     "n_scored": 0
   },

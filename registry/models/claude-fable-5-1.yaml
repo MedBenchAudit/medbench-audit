@@ -23,3 +23,15 @@ verification_status: verified
 source_url: https://www.vals.ai/models/anthropic_claude-fable-5-1
 notes: Anthropic Claude Fable 5.1 verified across Vals AI MedScribe/MedCode and Fireworks SII Healthcare
   ($10/$50 per 1M tokens).
+v3:
+  params_total_b: null
+  params_active_b: null
+  min_ram_gb_quantized: null
+  min_vram_gb_bf16: null
+  recommended_gpu_count: null
+  throughput_tok_per_sec: null
+  vision_capable: true
+  tool_calling_capable: true
+  deployment_profile: api_baa
+  effective_from: '2026-10-01'
+  effective_to: null

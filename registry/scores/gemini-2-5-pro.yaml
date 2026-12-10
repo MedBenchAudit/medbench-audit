@@ -23,6 +23,8 @@ records:
   evaluator_org: Google
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: C
+  sample_size_n: null
 - benchmark_slug: healthbench
   raw_score: 49.72
   length_adjusted_score: null
@@ -43,6 +45,8 @@ records:
   evaluator_org: null
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: B
+  sample_size_n: 5000
 - benchmark_slug: medhelm
   raw_score: 51.9
   length_adjusted_score: null
@@ -63,6 +67,8 @@ records:
   evaluator_org: Stanford HAI
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: B
+  sample_size_n: null
 - benchmark_slug: medmcqa
   raw_score: 81.1
   length_adjusted_score: null
@@ -83,6 +89,8 @@ records:
   evaluator_org: Google
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: C
+  sample_size_n: null
 - benchmark_slug: medqa-usmle
   raw_score: 92.6
   length_adjusted_score: null
@@ -103,6 +111,8 @@ records:
   evaluator_org: Google
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: C
+  sample_size_n: 1273
 - benchmark_slug: mmlu-professional-medicine
   raw_score: 96.3
   length_adjusted_score: null
@@ -124,6 +134,8 @@ records:
   evaluator_org: Google
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: C
+  sample_size_n: 272
 - benchmark_slug: pubmedqa
   raw_score: 75.8
   length_adjusted_score: null
@@ -144,6 +156,8 @@ records:
   evaluator_org: Google
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: C
+  sample_size_n: 1000
 - benchmark_slug: shanghai-medbench-v4
   raw_score: 53.5
   length_adjusted_score: null
@@ -165,11 +179,13 @@ records:
   evaluator_org: Academic Paper
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: B
+  sample_size_n: null
 - benchmark_slug: medscribe
   raw_score: 73.55
   length_adjusted_score: null
   harness_range_pp: null
-  metric: Accuracy (%)
+  metric: Rubric Accuracy (%)
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
@@ -179,17 +195,23 @@ records:
   ci_high: 77.29
   stderr: 1.91
   evaluator_org: Vals AI
-  latency_sec_median: 34.8
+  latency_sec_median: 35.91
   cost_per_task_usd: 0.0464
   provenance_sha256: null
   verification_status: verified
   source_url: https://www.vals.ai/benchmarks/medscribe
-  notes: Vals AI Medscribe leaderboard (73.55%, stderr=1.91).
+  notes: Vals AI medscribe leaderboard (platform, accuracy=73.55%).
+  evidence_tier: B
+  sample_size_n: 80
+  reasoning_tokens_median: 2255
+  answer_tokens_median: 1559
+  eval_protocol:
+    scaffold_type: single_turn
 - benchmark_slug: medcode
   raw_score: 50.59
   length_adjusted_score: null
   harness_range_pp: null
-  metric: Accuracy (%)
+  metric: Coding Accuracy (%)
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
@@ -197,11 +219,16 @@ records:
   n_runs: 1
   ci_low: 46.45
   ci_high: 54.73
-  stderr: 2.113
+  stderr: 2.11
   evaluator_org: Vals AI
-  latency_sec_median: 27.2
+  latency_sec_median: 27.41
   cost_per_task_usd: 0.0154
   provenance_sha256: null
   verification_status: verified
   source_url: https://www.vals.ai/benchmarks/medcode
-  notes: Vals AI Medcode leaderboard (50.59%, stderr=2.113).
+  notes: Vals AI medcode leaderboard (platform, accuracy=50.59%).
+  evidence_tier: B
+  sample_size_n: 165
+  answer_tokens_median: 95
+  eval_protocol:
+    scaffold_type: single_turn

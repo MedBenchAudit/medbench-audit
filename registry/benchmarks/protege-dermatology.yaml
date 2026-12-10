@@ -144,3 +144,15 @@ clinical_rubric_profile:
   chai_assurance_pillars:
   - clinical_validity
   - bias_and_equity
+v3:
+  sample_size_n: 504
+  public_release_date: '2026-11-01'
+  fhir_native: false
+  sql_execution: false
+  rubric_v3:
+    execution_fidelity: 6.0
+    replication_integrity: 8.5
+    execution_rationale: 504 multimodal clinical dermatology images paired with case histories evaluated
+      against specialist-certified criteria.
+    replication_rationale: Held-out Fireworks SII suite reporting 3 independent runs and bootstrap bounds
+      per evaluated model.

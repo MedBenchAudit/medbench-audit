@@ -1,0 +1,36 @@
+# MedBench Audit — Verified Wave 3 model (Inkling 2 Mini)
+schema_version: 2
+id: inkling-2-mini
+name: Inkling 2 Mini
+developer: Thinking Machines Lab
+open_weight: false
+license: Proprietary API
+parameter_count_b: null
+vram_gb: null
+vram_basis: null
+input_modalities:
+- text
+- image
+release_date: '2026-11-21'
+homepage_url: https://openrouter.ai/thinkingmachines/inkling-2-mini
+cohort: 2026-frontier
+input_cost_per_1m_usd: 0.06
+output_cost_per_1m_usd: 0.24
+hipaa_baa_posture: unknown
+deployment_tier: api_only
+license_spdx: Proprietary
+verification_status: verified
+source_url: https://openrouter.ai/thinkingmachines/inkling-2-mini
+notes: Thinking Machines Inkling 2 Mini ($0.06/$0.24 per 1M) verified on OpenRouter and Vals MedScribe/MedCode.
+v3:
+  params_total_b: null
+  params_active_b: null
+  min_ram_gb_quantized: null
+  min_vram_gb_bf16: null
+  recommended_gpu_count: null
+  throughput_tok_per_sec: null
+  vision_capable: true
+  tool_calling_capable: true
+  deployment_profile: api_non_baa
+  effective_from: '2026-11-21'
+  effective_to: null

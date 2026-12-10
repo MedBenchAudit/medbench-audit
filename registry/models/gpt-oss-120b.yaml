@@ -1,3 +1,4 @@
+# MedBench Audit model
 schema_version: 2
 id: gpt-oss-120b
 name: gpt-oss-120b
@@ -20,3 +21,15 @@ output_cost_per_1m_usd: null
 hipaa_baa_posture: self_host_only
 deployment_tier: open_weights_single_gpu
 license_spdx: Apache-2.0
+v3:
+  params_total_b: 117.0
+  params_active_b: 5.1
+  min_ram_gb_quantized: 80.0
+  min_vram_gb_bf16: 240.0
+  recommended_gpu_count: 1
+  vision_capable: false
+  tool_calling_capable: true
+  deployment_profile: single_gpu_hospital
+  throughput_tok_per_sec: null
+  effective_from: '2025-08-01'
+  effective_to: null

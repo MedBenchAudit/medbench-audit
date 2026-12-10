@@ -152,3 +152,15 @@ clinical_rubric_profile:
   chai_assurance_pillars:
   - usability_and_latency
   - safety_critical_failures
+v3:
+  sample_size_n: 135
+  public_release_date: '2026-04-10'
+  fhir_native: false
+  sql_execution: false
+  rubric_v3:
+    execution_fidelity: 9.0
+    replication_integrity: 8.5
+    execution_rationale: Computer-use agent execution in realistic scheduling, insurance, and hospital
+      admin software with deterministic UI state checks.
+    replication_rationale: Independently reproduced across 3-run Fireworks SII evaluations revealing stark
+      31 pp scaffold/protocol gaps.

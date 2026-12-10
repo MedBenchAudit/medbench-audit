@@ -29,7 +29,7 @@ status: active
 jurisdiction: US / Global
 languages:
 - en
-n_items: null
+n_items: 5000
 grading_method: Automated LLM-as-a-judge (GPT-4.1 reference) over 48,562 physician-authored rubric criteria
 harnesses:
 - inspect_ai
@@ -169,3 +169,15 @@ clinical_rubric_profile:
   - clinical_validity
   - safety_critical_failures
   - bias_and_equity
+v3:
+  sample_size_n: 5000
+  public_release_date: '2025-05-13'
+  fhir_native: false
+  sql_execution: false
+  rubric_v3:
+    execution_fidelity: 5.5
+    replication_integrity: 8.5
+    execution_rationale: 5,000 multi-turn healthcare dialogues graded against 48,562 physician-authored
+      rubric items without live EHR tools.
+    replication_rationale: Widely replicated by Artificial Analysis, Inspect AI, and academic papers with
+      transparent judge documentation.

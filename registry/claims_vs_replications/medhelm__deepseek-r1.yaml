@@ -1,0 +1,11 @@
+# MedBench Audit — Verified claim vs. replication pair (deepseek-r1 / medhelm)
+model_id: deepseek-r1
+benchmark_slug: medhelm
+self_reported_score: 66.0
+independent_score: 56.5
+self_report_url: https://arxiv.org/abs/2505.23802
+independent_url: https://crfm.stanford.edu/helm/medhelm/latest/
+self_report_protocol:
+  scaffold_type: single_turn
+independent_protocol:
+  scaffold_type: single_turn

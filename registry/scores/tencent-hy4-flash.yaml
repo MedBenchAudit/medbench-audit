@@ -1,0 +1,26 @@
+# MedBench Audit — Verified evaluation score records for tencent-hy4-flash
+schema_version: 2
+model_id: tencent-hy4-flash
+records:
+- benchmark_slug: rcm-bench-1
+  raw_score: 85.96
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-10-15'
+  n_runs: 3
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Fireworks SII
+  latency_sec_median: null
+  cost_per_task_usd: 0.0015
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
+  notes: Fireworks SII RCM-Bench-1 verified score (85.96%) over 97 tasks x 3 runs (Fireworks).
+  evidence_tier: A
+  sample_size_n: 97

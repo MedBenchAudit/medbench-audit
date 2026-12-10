@@ -22,3 +22,54 @@ records:
   evaluator_org: null
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: B
+  sample_size_n: 5000
+- benchmark_slug: patientagentbench
+  raw_score: 68.0
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Aggregate Score (0-100%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: other
+  evaluated_at: '2026-07-28'
+  n_runs: 1
+  ci_low: 67.6
+  ci_high: 68.6
+  stderr: null
+  evaluator_org: Amazon Science
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2607.25485
+  notes: PatientAgentBench Table 5 aggregate rubric score (3.4/5.00 = 68.0%, 95% CI 67.6-68.6%, N=1,200).
+  evidence_tier: B
+  sample_size_n: 1200
+  eval_protocol:
+    scaffold_type: multi_turn
+- benchmark_slug: agentehr
+  raw_score: 24.48
+  length_adjusted_score: null
+  harness_range_pp: 9.13
+  metric: Macro Task Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: other
+  evaluated_at: '2026-01-20'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Shanghai AI Lab
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2601.13918
+  notes: AgentEHR Table 15 MIMIC-IV-Common 6-task average with RetroSum evolved MCP memory (24.48%, range
+    9.13 pp across methods).
+  evidence_tier: B
+  sample_size_n: 3248
+  eval_protocol:
+    scaffold_type: tool_loop

@@ -22,3 +22,15 @@ license_spdx: Proprietary
 verification_status: verified
 source_url: https://www.vals.ai/models/anthropic_claude-haiku-5-5
 notes: Anthropic Claude Haiku 5.5 ($0.10/$0.50 base <100k rate) verified across Vals AI and Commure RCM-Bench-1.
+v3:
+  params_total_b: null
+  params_active_b: null
+  min_ram_gb_quantized: null
+  min_vram_gb_bf16: null
+  recommended_gpu_count: null
+  throughput_tok_per_sec: null
+  vision_capable: true
+  tool_calling_capable: true
+  deployment_profile: api_baa
+  effective_from: '2026-10-01'
+  effective_to: null

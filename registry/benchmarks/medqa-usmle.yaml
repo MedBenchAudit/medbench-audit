@@ -28,7 +28,7 @@ status: saturated
 jurisdiction: US / Global
 languages:
 - en
-n_items: null
+n_items: 1273
 grading_method: Deterministic single-best-answer multiple-choice exact match
 harnesses:
 - inspect_ai
@@ -200,3 +200,15 @@ clinical_rubric_profile:
   - general_medicine
   chai_assurance_pillars:
   - clinical_validity
+v3:
+  sample_size_n: 1273
+  public_release_date: '2020-09-28'
+  fhir_native: false
+  sql_execution: false
+  rubric_v3:
+    execution_fidelity: 1.5
+    replication_integrity: 6.0
+    execution_rationale: Static 1,273 USMLE multiple-choice test items with zero interactive workflow
+      grounding.
+    replication_rationale: Extensive independent replications exist alongside documented web contamination
+      and test-time compute inflation.

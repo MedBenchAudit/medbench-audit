@@ -29,7 +29,7 @@ status: active
 jurisdiction: US / Global
 languages:
 - en
-n_items: null
+n_items: 1000
 grading_method: Automated LLM-as-a-judge (GPT-4.1 reference) over physician-authored rubric criteria (1,000-item
   hard subset)
 harnesses:
@@ -164,3 +164,15 @@ clinical_rubric_profile:
   - clinical_validity
   - safety_critical_failures
   - bias_and_equity
+v3:
+  sample_size_n: 1000
+  public_release_date: '2025-05-13'
+  fhir_native: false
+  sql_execution: false
+  rubric_v3:
+    execution_fidelity: 5.5
+    replication_integrity: 8.0
+    execution_rationale: Hardest 1,000 multi-turn clinical dialogues from HealthBench without executable
+      EHR tool loops.
+    replication_rationale: Publicly open subset replicated independently, with score sensitivity tracked
+      alongside full HealthBench.

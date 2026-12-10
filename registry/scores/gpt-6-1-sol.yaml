@@ -6,7 +6,7 @@ records:
   raw_score: 86.45
   length_adjusted_score: null
   harness_range_pp: null
-  metric: Accuracy (%)
+  metric: Rubric Accuracy (%)
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
@@ -14,19 +14,25 @@ records:
   n_runs: 1
   ci_low: 82.73
   ci_high: 90.17
-  stderr: 1.898
+  stderr: 1.9
   evaluator_org: Vals AI
-  latency_sec_median: 158.4
+  latency_sec_median: 169.62
   cost_per_task_usd: 0.1009
   provenance_sha256: null
   verification_status: verified
   source_url: https://www.vals.ai/benchmarks/medscribe
-  notes: Vals AI Medscribe leaderboard (86.45%, stderr=1.898).
+  notes: Vals AI medscribe leaderboard (platform, accuracy=86.45%).
+  evidence_tier: B
+  sample_size_n: 80
+  reasoning_tokens_median: 7393
+  answer_tokens_median: 1599
+  eval_protocol:
+    scaffold_type: single_turn
 - benchmark_slug: medcode
   raw_score: 48.84
   length_adjusted_score: null
   harness_range_pp: null
-  metric: Accuracy (%)
+  metric: Coding Accuracy (%)
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
@@ -36,12 +42,18 @@ records:
   ci_high: 53.0
   stderr: 2.12
   evaluator_org: Vals AI
-  latency_sec_median: 97.1
+  latency_sec_median: 115.34
   cost_per_task_usd: 0.0847
   provenance_sha256: null
   verification_status: verified
   source_url: https://www.vals.ai/benchmarks/medcode
-  notes: Vals AI Medcode leaderboard (48.84%, stderr=2.12).
+  notes: Vals AI medcode leaderboard (platform, accuracy=48.84%).
+  evidence_tier: B
+  sample_size_n: 165
+  reasoning_tokens_median: 5682
+  answer_tokens_median: 79
+  eval_protocol:
+    scaffold_type: single_turn
 - benchmark_slug: whbench
   raw_score: 72.13
   length_adjusted_score: null
@@ -62,6 +74,8 @@ records:
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/whbench
   notes: Align AI WHBench via Fireworks SII (score 72.13%, harm rate 32.6%, 3 runs).
+  evidence_tier: A
+  sample_size_n: 47
 - benchmark_slug: disease-odyssey
   raw_score: 73.31
   length_adjusted_score: null
@@ -82,11 +96,13 @@ records:
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/disease-odyssey
   notes: Protege Disease Odyssey free-response accuracy (73.31%; MCQ=95.83%) on Fireworks SII.
+  evidence_tier: A
+  sample_size_n: 256
 - benchmark_slug: rcm-bench-1
   raw_score: 87.37
   length_adjusted_score: null
   harness_range_pp: null
-  metric: Task Pass Rate (%)
+  metric: Overall Score (%)
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
@@ -101,7 +117,9 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
-  notes: Commure RCM-Bench-1 via Fireworks SII (87.37% pass rate across 97 tasks × 3 runs).
+  notes: Fireworks SII RCM-Bench-1 verified score (87.37%) over 97 tasks x 3 runs (OpenAI).
+  evidence_tier: A
+  sample_size_n: 97
 - benchmark_slug: healthadminbench
   raw_score: 43.7
   length_adjusted_score: null
@@ -122,6 +140,8 @@ records:
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthadminbench
   notes: HealthAdminBench strict task success rate (43.70%, 135 tasks × 3 runs).
+  evidence_tier: A
+  sample_size_n: 135
 - benchmark_slug: apex-1-gp
   raw_score: 60.61
   length_adjusted_score: null
@@ -142,6 +162,8 @@ records:
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner
   notes: Mercor APEX-1 General Practitioner (60.61%, 100 cases × 4 runs) on Fireworks SII.
+  evidence_tier: A
+  sample_size_n: 100
 - benchmark_slug: protege-dermatology
   raw_score: 14.95
   length_adjusted_score: null
@@ -162,3 +184,81 @@ records:
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology
   notes: Protege Dermatology image-only free-response accuracy (14.95%).
+  evidence_tier: A
+  sample_size_n: 504
+- benchmark_slug: chi-bench
+  raw_score: 14.22
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Task Pass Rate (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: InclusionMed
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://inclusionmed.ai/
+  notes: InclusionMed independent CHI-Bench run (Codex CLI 0.128.0, effort=high, N=75).
+  evidence_tier: B
+  sample_size_n: 75
+  eval_protocol:
+    reasoning_effort: high
+    scaffold_type: tool_loop
+- benchmark_slug: physicianbench
+  raw_score: 40.0
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Pass@1 (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: InclusionMed
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://inclusionmed.ai/
+  notes: InclusionMed independent PhysicianBench evaluation (N=100, harness=Official EHR Agent).
+  evidence_tier: B
+  sample_size_n: 100
+  pass_at_1: 40.0
+  eval_protocol:
+    reasoning_effort: high
+    scaffold_type: fhir_agent
+- benchmark_slug: healthbench-professional
+  raw_score: 63.36
+  length_adjusted_score: 63.36
+  harness_range_pp: null
+  metric: Length-Adjusted Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: InclusionMed
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://inclusionmed.ai/
+  notes: InclusionMed independent HealthBench Professional run (63.36%, N=525).
+  evidence_tier: B
+  sample_size_n: 525
+  eval_protocol:
+    reasoning_effort: high
+    scaffold_type: single_turn

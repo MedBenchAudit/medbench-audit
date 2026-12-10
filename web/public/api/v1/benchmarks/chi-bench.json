@@ -1,0 +1,222 @@
+{
+  "slug": "chi-bench",
+  "name": "CHI-Bench",
+  "full_name": "Clinical Healthcare In-Situ Environment & Administrative Workflow Benchmark",
+  "aliases": [],
+  "steward": "Actava AI",
+  "release_year": 2026,
+  "version": "1.0",
+  "license": "Apache-2.0",
+  "homepage_url": "https://github.com/actava-ai/chi-bench",
+  "paper_url": "https://arxiv.org/abs/2605.16679",
+  "repo_url": "https://github.com/actava-ai/chi-bench",
+  "clinical_task_tier": "Act/Coordinate",
+  "modality": "Agentic",
+  "specialties": [
+    "Prior Authorization",
+    "Utilization Management",
+    "Care Coordination"
+  ],
+  "access": "Private",
+  "status": "active",
+  "jurisdiction": "US",
+  "languages": [
+    "en"
+  ],
+  "n_items": 75,
+  "grading_method": "Deterministic post-execution MCP healthcare simulation state and policy-compliance verification across 75 long-horizon tasks",
+  "harnesses": [],
+  "reproduce": [
+    {
+      "label": "CHI-Bench Paper (arXiv:2605.16679)",
+      "url": "https://arxiv.org/abs/2605.16679"
+    },
+    {
+      "label": "CHI-Bench Official Repo",
+      "url": "https://github.com/actava-ai/chi-bench"
+    },
+    {
+      "label": "InclusionMed Unified Leaderboard",
+      "url": "https://inclusionmed.ai/"
+    }
+  ],
+  "parent_benchmark": null,
+  "exclude_from_true_index_pool": false,
+  "axes": {
+    "privacy": {
+      "score": 8.5,
+      "risk_level": "low",
+      "rationale": "Gated managed-care policy fixtures and live multi-app CHI-World simulator containers prevent trivial answer memorization on InclusionMed's held-out suite.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2605.16679",
+        "https://inclusionmed.ai/"
+      ]
+    },
+    "originality": {
+      "score": 9.0,
+      "risk_level": "low",
+      "rationale": "Tests 60-to-80 step MCP tool workflows across 20 mock healthcare portals and a 1,270-document operations handbook.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2605.16679"
+      ]
+    },
+    "freshness": {
+      "score": 9.5,
+      "risk_level": "low",
+      "rationale": "Released in May 2026 and actively benchmarked in late-2026 independent InclusionMed evaluations.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2605.16679",
+        "https://inclusionmed.ai/"
+      ]
+    },
+    "grading": {
+      "score": 8.5,
+      "risk_level": "low",
+      "rationale": "Verifies final EHR/payer portal state transitions and submission packet compliance deterministically.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2605.16679"
+      ]
+    },
+    "safety": {
+      "score": 8.0,
+      "risk_level": "low",
+      "rationale": "Evaluates clinical policy adherence, prior-authorization appropriateness, and chart evidence verification.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2605.16679"
+      ]
+    },
+    "scope": {
+      "score": 7.0,
+      "risk_level": "low",
+      "rationale": "Covers 75 evaluated tasks across prior authorization, utilization management, and population care coordination.",
+      "evidence_urls": [
+        "https://inclusionmed.ai/",
+        "https://arxiv.org/abs/2605.16679"
+      ]
+    }
+  },
+  "saturation": {
+    "metric": "Task Pass Rate (%)",
+    "noise_ceiling_low": null,
+    "noise_ceiling_high": null,
+    "human_baseline": null,
+    "human_baseline_label": null,
+    "latest_sota": 26.22,
+    "saturated_override": false,
+    "trajectory": [
+      {
+        "date": "2026-11-19",
+        "sota": 26.22,
+        "model": "LingSante-3.1-flash",
+        "verification_status": "verified",
+        "source_url": "https://inclusionmed.ai/"
+      }
+    ],
+    "verification_status": "verified"
+  },
+  "timeline": [
+    {
+      "date": "2026-05-15",
+      "type": "release",
+      "title": "CHI-Bench released (arXiv:2605.16679) by Actava AI",
+      "url": "https://arxiv.org/abs/2605.16679",
+      "verification_status": "verified"
+    }
+  ],
+  "citation": {
+    "key": "chi_bench_2026",
+    "entry_type": "misc",
+    "title": "CHI-Bench: Can AI Agents Automate End-to-End, Long-Horizon, Policy-Rich Healthcare Workflows?",
+    "authors": [
+      "Haolin Chen",
+      "Deon Metelski",
+      "Leon Qi",
+      "et al."
+    ],
+    "year": 2026,
+    "venue": "arXiv:2605.16679",
+    "arxiv_id": "2605.16679",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2605.16679",
+    "verification_status": "verified"
+  },
+  "graveyard_note": null,
+  "verification_status": "verified",
+  "source_url": "https://arxiv.org/abs/2605.16679",
+  "last_audited": "2026-12-10",
+  "auditors": [
+    "MedBench Audit Editorial Team"
+  ],
+  "schema_version": 2,
+  "construct": {
+    "modality": "ehr_tool_agent",
+    "risk_tier": "administrative",
+    "failure_modes": [
+      "omission",
+      "hallucination",
+      "over_treatment"
+    ]
+  },
+  "clinical_rubric_profile": {
+    "rubric_type": "deterministic_ehr_state",
+    "grader_method": "deterministic_programmatic",
+    "physician_baseline_pct": null,
+    "inter_rater_agreement": null,
+    "specialties": [
+      "hospital_admin",
+      "medical_coding_rcm"
+    ],
+    "chai_assurance_pillars": [
+      "clinical_validity",
+      "safety_critical_failures",
+      "usability_and_latency"
+    ]
+  },
+  "evidence": [
+    {
+      "evidence_type": "harness_variant",
+      "source_url": "https://inclusionmed.ai/",
+      "observed_date": "2026-12-01",
+      "delta_pp": 21.78,
+      "summary": "InclusionMed evaluations using Claude Code, Gemini CLI, and Codex CLI reveal wide 4.44%-26.22% task-completion variance across 75 tasks."
+    }
+  ],
+  "saturation_history": [
+    {
+      "date": "2026-11-19",
+      "model_id": "lingsante-3-1-flash",
+      "score_pct": 26.22,
+      "source_url": "https://inclusionmed.ai/"
+    }
+  ],
+  "v3": {
+    "sample_size_n": 75,
+    "public_release_date": "2026-05-15",
+    "fhir_native": false,
+    "sql_execution": false,
+    "rubric_v3": {
+      "execution_fidelity": 9.0,
+      "replication_integrity": 8.5,
+      "execution_rationale": "Long-horizon 60-80 step MCP tool execution across 20 interconnected healthcare payer/EHR apps with deterministic state grading.",
+      "replication_rationale": "Independently benchmarked across 23 proprietary and open-weight models on InclusionMed under standardized CLI scaffolds."
+    }
+  },
+  "computed": {
+    "raw_composite": 8.55,
+    "effective_score": 8.6,
+    "tier": "S",
+    "base_tier": "S",
+    "veto_flags": [],
+    "health_status": "ACTIVE",
+    "contaminated": false,
+    "latest_sota": 26.22,
+    "saturation_threshold": null,
+    "saturated_date": null,
+    "max_harness_discrepancy_pp": null,
+    "warning_chips": [],
+    "rank": 6,
+    "default_pool": "clean",
+    "n_scored": 18
+  },
+  "bibtex": "@misc{chi_bench_2026,\n  title = {CHI-Bench: Can AI Agents Automate End-to-End, Long-Horizon, Policy-Rich Healthcare Workflows?},\n  author = {Haolin Chen and Deon Metelski and Leon Qi and et al.},\n  year = {2026},\n  booktitle = {arXiv:2605.16679},\n  eprint = {2605.16679},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2605.16679},\n}"
+}

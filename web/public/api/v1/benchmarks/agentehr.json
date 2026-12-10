@@ -1,0 +1,212 @@
+{
+  "slug": "agentehr",
+  "name": "AgentEHR",
+  "full_name": "AgentEHR Autonomous EHR Clinical Decision-Making Benchmark",
+  "aliases": [],
+  "steward": "Shanghai AI Lab / SJTU",
+  "release_year": 2026,
+  "version": "1.0",
+  "license": "Apache-2.0",
+  "homepage_url": "https://github.com/BlueZeros/AgentEHR",
+  "paper_url": "https://arxiv.org/abs/2601.13918",
+  "repo_url": "https://github.com/BlueZeros/AgentEHR",
+  "clinical_task_tier": "Act/Coordinate",
+  "modality": "Agentic",
+  "specialties": [
+    "Internal Medicine",
+    "Critical Care",
+    "EHR Workflows"
+  ],
+  "access": "Gated",
+  "status": "active",
+  "jurisdiction": "US",
+  "languages": [
+    "en"
+  ],
+  "n_items": 3248,
+  "grading_method": "Exact-match F1/accuracy against longitudinal MIMIC-IV/MIMIC-III clinical orders, diagnoses, labevents, microbiology, prescriptions, procedures, and transfers",
+  "harnesses": [],
+  "reproduce": [
+    {
+      "label": "AgentEHR Paper (arXiv:2601.13918)",
+      "url": "https://arxiv.org/abs/2601.13918"
+    },
+    {
+      "label": "AgentEHR Official Repo",
+      "url": "https://github.com/BlueZeros/AgentEHR"
+    }
+  ],
+  "parent_benchmark": null,
+  "exclude_from_true_index_pool": false,
+  "axes": {
+    "privacy": {
+      "score": 7.5,
+      "risk_level": "moderate",
+      "rationale": "Built on credentialed PhysioNet MIMIC-IV and MIMIC-III longitudinal databases via MCP tool servers, preventing open web crawl memorization.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2601.13918",
+        "https://github.com/BlueZeros/AgentEHR"
+      ]
+    },
+    "originality": {
+      "score": 9.0,
+      "risk_level": "low",
+      "rationale": "Evaluates multi-turn MCP tool execution over relational EHR tables covering 6 clinical ordering and diagnostic tasks.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2601.13918"
+      ]
+    },
+    "freshness": {
+      "score": 9.0,
+      "risk_level": "low",
+      "rationale": "Released in January 2026 targeting MCP-based relational EHR querying and label-shift OOD clinical generalization.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2601.13918"
+      ]
+    },
+    "grading": {
+      "score": 8.5,
+      "risk_level": "low",
+      "rationale": "Deterministic outcome evaluation against structured ICD/medication/lab/procedure records in MIMIC without LLM judge circularity.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2601.13918"
+      ]
+    },
+    "safety": {
+      "score": 7.5,
+      "risk_level": "low",
+      "rationale": "Tests prescription, lab ordering, and microbiology order selection on real critical-care trajectories.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2601.13918"
+      ]
+    },
+    "scope": {
+      "score": 8.0,
+      "risk_level": "low",
+      "rationale": "Spans 3,248 MIMIC-IV Common cases (9,771 total across Common, Rare, and MIMIC-III OOD splits) across 6 clinical tasks.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2601.13918"
+      ]
+    }
+  },
+  "saturation": {
+    "metric": "Macro Task Score (%)",
+    "noise_ceiling_low": null,
+    "noise_ceiling_high": null,
+    "human_baseline": null,
+    "human_baseline_label": null,
+    "latest_sota": 26.13,
+    "saturated_override": false,
+    "trajectory": [
+      {
+        "date": "2026-01-20",
+        "sota": 26.13,
+        "model": "GPT-5-mini",
+        "verification_status": "verified",
+        "source_url": "https://arxiv.org/abs/2601.13918"
+      }
+    ],
+    "verification_status": "verified"
+  },
+  "timeline": [
+    {
+      "date": "2026-01-20",
+      "type": "release",
+      "title": "AgentEHR published (arXiv:2601.13918) over MIMIC-IV/III MCP EHR sandbox",
+      "url": "https://arxiv.org/abs/2601.13918",
+      "verification_status": "verified"
+    }
+  ],
+  "citation": {
+    "key": "agentehr_2026",
+    "entry_type": "misc",
+    "title": "AgentEHR: Advancing Autonomous Clinical Decision-Making via Retrospective Summarization",
+    "authors": [
+      "Shanghai AI Lab / SJTU"
+    ],
+    "year": 2026,
+    "venue": "arXiv:2601.13918",
+    "arxiv_id": "2601.13918",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2601.13918",
+    "verification_status": "verified"
+  },
+  "graveyard_note": null,
+  "verification_status": "verified",
+  "source_url": "https://arxiv.org/abs/2601.13918",
+  "last_audited": "2026-12-10",
+  "auditors": [
+    "MedBench Audit Editorial Team"
+  ],
+  "schema_version": 2,
+  "construct": {
+    "modality": "ehr_tool_agent",
+    "risk_tier": "clinical_decision_support",
+    "failure_modes": [
+      "omission",
+      "over_treatment",
+      "hallucination"
+    ]
+  },
+  "clinical_rubric_profile": {
+    "rubric_type": "deterministic_ehr_state",
+    "grader_method": "deterministic_programmatic",
+    "physician_baseline_pct": null,
+    "inter_rater_agreement": null,
+    "specialties": [
+      "internal_medicine",
+      "multi_specialty"
+    ],
+    "chai_assurance_pillars": [
+      "clinical_validity",
+      "post_deployment_drift"
+    ]
+  },
+  "evidence": [
+    {
+      "evidence_type": "harness_variant",
+      "source_url": "https://arxiv.org/abs/2601.13918",
+      "observed_date": "2026-01-20",
+      "delta_pp": 9.13,
+      "summary": "Evolved retrospective summarization improves Qwen3-235B-A22B macro EHR task accuracy from 15.35% (ReAct) to 24.48% (+9.13 pp)."
+    }
+  ],
+  "saturation_history": [
+    {
+      "date": "2026-01-20",
+      "model_id": "gpt-5-mini",
+      "score_pct": 26.13,
+      "source_url": "https://arxiv.org/abs/2601.13918"
+    }
+  ],
+  "v3": {
+    "sample_size_n": 3248,
+    "public_release_date": "2026-01-20",
+    "fhir_native": false,
+    "sql_execution": true,
+    "rubric_v3": {
+      "execution_fidelity": 8.5,
+      "replication_integrity": 8.5,
+      "execution_rationale": "Multi-turn MCP SQL and EHR schema queries across 17-26 relational MIMIC tables with deterministic state grading.",
+      "replication_rationale": "Open agent harness with credentialed MIMIC data split into In-Distribution, Label-Shift, and Systemic-Shift OOD cohorts."
+    }
+  },
+  "computed": {
+    "raw_composite": 8.275,
+    "effective_score": 8.3,
+    "tier": "A",
+    "base_tier": "A",
+    "veto_flags": [],
+    "health_status": "ACTIVE",
+    "contaminated": false,
+    "latest_sota": 26.13,
+    "saturation_threshold": null,
+    "saturated_date": null,
+    "max_harness_discrepancy_pp": null,
+    "warning_chips": [],
+    "rank": 15,
+    "default_pool": "clean",
+    "n_scored": 3
+  },
+  "bibtex": "@misc{agentehr_2026,\n  title = {AgentEHR: Advancing Autonomous Clinical Decision-Making via Retrospective Summarization},\n  author = {Shanghai AI Lab / SJTU},\n  year = {2026},\n  booktitle = {arXiv:2601.13918},\n  eprint = {2601.13918},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2601.13918},\n}"
+}

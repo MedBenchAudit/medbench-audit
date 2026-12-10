@@ -1,0 +1,80 @@
+# MedBench Audit — Verified evaluation score records for o4-mini
+schema_version: 2
+model_id: o4-mini
+records:
+- benchmark_slug: medscribe
+  raw_score: 69.14
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Rubric Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: 1.96
+  evaluator_org: Vals AI
+  latency_sec_median: 81.96
+  cost_per_task_usd: 0.0406
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medscribe
+  notes: Vals AI medscribe leaderboard (platform, accuracy=69.14%).
+  evidence_tier: B
+  sample_size_n: 80
+  reasoning_tokens_median: 6600
+  answer_tokens_median: 1404
+  eval_protocol:
+    scaffold_type: single_turn
+- benchmark_slug: medcode
+  raw_score: 33.79
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Coding Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: 2.02
+  evaluator_org: Vals AI
+  latency_sec_median: 21.06
+  cost_per_task_usd: 0.0176
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medcode
+  notes: Vals AI medcode leaderboard (platform, accuracy=33.79%).
+  evidence_tier: B
+  sample_size_n: 165
+  reasoning_tokens_median: null
+  answer_tokens_median: 1288
+  eval_protocol:
+    scaffold_type: single_turn
+- benchmark_slug: fhir-agentbench
+  raw_score: 50.0
+  length_adjusted_score: null
+  harness_range_pp: 30.0
+  metric: Multi-Turn Answer Correctness (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: other
+  evaluated_at: '2025-09-12'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: KAIST / Verily / MIT
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2509.19319
+  notes: FHIR-AgentBench Table 1 Multi-turn+Retriever+Code answer correctness (50.0%, N=2,931).
+  evidence_tier: B
+  sample_size_n: 2931
+  eval_protocol:
+    scaffold_type: fhir_agent

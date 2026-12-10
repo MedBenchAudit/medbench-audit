@@ -142,3 +142,15 @@ clinical_rubric_profile:
   - clinical_validity
   - safety_critical_failures
   - usability_and_latency
+v3:
+  sample_size_n: 50
+  public_release_date: '2026-10-01'
+  fhir_native: false
+  sql_execution: false
+  rubric_v3:
+    execution_fidelity: 7.5
+    replication_integrity: 8.0
+    execution_rationale: Simulates multi-step healthcare file triage and premature-request handling over
+      sandboxed artifact workspaces.
+    replication_rationale: Peer-reviewed Oct 2026 benchmark independently executed across frontier labs
+      with deterministic rubric checks.

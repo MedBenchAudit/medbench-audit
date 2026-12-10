@@ -1,0 +1,35 @@
+# MedBench Audit — Verified Wave 3 model (Qwen3-32B)
+schema_version: 2
+id: qwen3-32b
+name: Qwen3-32B
+developer: Alibaba Qwen
+open_weight: true
+license: Apache-2.0
+parameter_count_b: 32.0
+vram_gb: 24.0
+vram_basis: 32B dense weights fit 24 GB quantized or single 80 GB BF16 hospital GPU
+input_modalities:
+- text
+release_date: '2025-04-28'
+homepage_url: https://huggingface.co/Qwen/Qwen3-32B
+cohort: 2025-baseline
+input_cost_per_1m_usd: 0.08
+output_cost_per_1m_usd: 0.28
+hipaa_baa_posture: self_host_only
+deployment_tier: open_weights_single_gpu
+license_spdx: Apache-2.0
+verification_status: verified
+source_url: https://huggingface.co/Qwen/Qwen3-32B
+notes: Open-weight Apache-2.0 32B dense reasoning model evaluated on FHIR-AgentBench and OpenRouter ($0.08/$0.28).
+v3:
+  params_total_b: 32.0
+  params_active_b: 32.0
+  min_ram_gb_quantized: 24.0
+  min_vram_gb_bf16: 64.0
+  recommended_gpu_count: 1
+  throughput_tok_per_sec: null
+  vision_capable: false
+  tool_calling_capable: true
+  deployment_profile: single_gpu_hospital
+  effective_from: '2025-04-28'
+  effective_to: null

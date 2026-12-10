@@ -1,0 +1,158 @@
+# MedBench Audit record — verified Wave 3 clinical benchmark (medxpertqa-text)
+schema_version: 2
+slug: medxpertqa-text
+name: MedXpertQA (Text)
+full_name: MedXpertQA Expert-Level Text Clinical Reasoning
+aliases: []
+steward: Tsinghua University
+release_year: 2025
+version: '1.0'
+license: MIT
+homepage_url: https://medxpertqa.github.io/
+paper_url: https://arxiv.org/abs/2501.18362
+repo_url: https://github.com/TsinghuaC3I/MedXpertQA
+clinical_task_tier: Detect/Interpret
+modality: Text
+construct:
+  modality: single_turn_mcq
+  risk_tier: clinical_decision_support
+  failure_modes:
+  - omission
+  - hallucination
+specialties:
+- Multi-Specialty
+- Specialist Reasoning
+access: Open
+status: active
+jurisdiction: US / Global
+languages:
+- en
+n_items: 2450
+grading_method: Automated 10-option exact-match accuracy across augmented board-level clinical vignettes
+harnesses: []
+reproduce:
+- label: MedXpertQA Portal
+  url: https://medxpertqa.github.io/
+- label: MedXpertQA Paper (arXiv:2501.18362)
+  url: https://arxiv.org/abs/2501.18362
+- label: MedXpertQA Official Repo
+  url: https://github.com/TsinghuaC3I/MedXpertQA
+parent_benchmark: null
+exclude_from_true_index_pool: false
+axes:
+  privacy:
+    score: 3.0
+    risk_level: high
+    rationale: Publicly released benchmark items and answer keys on GitHub and Hugging Face carry high
+      post-release web contamination risk.
+    evidence_urls:
+    - https://arxiv.org/abs/2501.18362
+    - https://github.com/TsinghuaC3I/MedXpertQA
+  originality:
+    score: 5.5
+    risk_level: moderate
+    rationale: Applies 10-option augmentation and expert clinician filtering over specialty board items,
+      yet remains static multiple choice.
+    evidence_urls:
+    - https://arxiv.org/abs/2501.18362
+  freshness:
+    score: 8.0
+    risk_level: low
+    rationale: Released in January 2025 with harder 10-option distractor filtering that still separates
+      late-2026 models (31% to 72%).
+    evidence_urls:
+    - https://arxiv.org/abs/2501.18362
+    - https://arxiv.org/abs/2611.34575
+  grading:
+    score: 7.0
+    risk_level: moderate
+    rationale: Deterministic regex/choice matching eliminates judge subjectivity on 10-option MCQs, though
+      MCQ format cannot assess open care workflows.
+    evidence_urls:
+    - https://arxiv.org/abs/2501.18362
+  safety:
+    score: 3.0
+    risk_level: high
+    rationale: Flat multiple-choice accuracy weights benign and hazardous distractors identically without
+      harm-severity weighting.
+    evidence_urls:
+    - https://arxiv.org/abs/2501.18362
+  scope:
+    score: 7.0
+    risk_level: low
+    rationale: 2,450 text questions covering 17 medical specialties and 11 body systems.
+    evidence_urls:
+    - https://arxiv.org/abs/2501.18362
+saturation:
+  metric: Accuracy (%)
+  noise_ceiling_low: null
+  noise_ceiling_high: null
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 72.3
+  saturated_override: false
+  trajectory:
+  - date: '2026-11-27'
+    sota: 72.3
+    model: GPT-6.2-Sol
+    verification_status: verified
+    source_url: https://arxiv.org/abs/2611.34575
+  verification_status: verified
+saturation_history:
+- date: '2026-11-27'
+  model_id: gpt-6-2-sol
+  score_pct: 72.3
+  source_url: https://arxiv.org/abs/2611.34575
+timeline:
+- date: '2025-01-30'
+  type: release
+  title: MedXpertQA (arXiv:2501.18362) published by Tsinghua C3I with 2,450 expert Text questions
+  url: https://arxiv.org/abs/2501.18362
+  verification_status: verified
+evidence:
+- evidence_type: saturation_milestone
+  source_url: https://arxiv.org/abs/2611.34575
+  observed_date: '2026-11-27'
+  delta_pp: null
+  summary: Independent Nov 2026 audit (arXiv:2611.34575) spans 34.1% (MedGemma-27B) to 72.3% (GPT-6.2-Sol)
+    without ceiling saturation.
+citation:
+  key: medxpertqa_text_2025
+  entry_type: misc
+  title: 'MedXpertQA: Benchmarking Expert-Level Medical Reasoning and Understanding'
+  authors:
+  - Yuxin Zuo
+  - et al.
+  year: 2025
+  venue: arXiv:2501.18362
+  arxiv_id: '2501.18362'
+  doi: null
+  url: https://arxiv.org/abs/2501.18362
+  verification_status: verified
+graveyard_note: null
+verification_status: verified
+source_url: https://arxiv.org/abs/2501.18362
+last_audited: '2026-12-10'
+auditors:
+- MedBench Audit Editorial Team
+clinical_rubric_profile:
+  rubric_type: board_exam_mcq
+  grader_method: deterministic_programmatic
+  physician_baseline_pct: null
+  inter_rater_agreement: null
+  specialties:
+  - multi_specialty
+  chai_assurance_pillars:
+  - clinical_validity
+v3:
+  sample_size_n: 2450
+  public_release_date: '2025-01-30'
+  fhir_native: false
+  sql_execution: false
+  rubric_v3:
+    execution_fidelity: 2.0
+    replication_integrity: 8.0
+    execution_rationale: Static single-turn 10-option multiple-choice exam without multi-turn or clinical
+      tool execution.
+    replication_rationale: Openly replicated across 70+ medical and general models in independent 2026
+      evaluations.

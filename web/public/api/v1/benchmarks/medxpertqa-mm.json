@@ -1,0 +1,217 @@
+{
+  "slug": "medxpertqa-mm",
+  "name": "MedXpertQA (MM)",
+  "full_name": "MedXpertQA Multimodal Expert Clinical Reasoning",
+  "aliases": [],
+  "steward": "Tsinghua University",
+  "release_year": 2025,
+  "version": "1.0",
+  "license": "MIT",
+  "homepage_url": "https://medxpertqa.github.io/",
+  "paper_url": "https://arxiv.org/abs/2501.18362",
+  "repo_url": "https://github.com/TsinghuaC3I/MedXpertQA",
+  "clinical_task_tier": "Detect/Interpret",
+  "modality": "Multimodal",
+  "specialties": [
+    "Radiology",
+    "Pathology",
+    "Multi-Specialty"
+  ],
+  "access": "Open",
+  "status": "active",
+  "jurisdiction": "US / Global",
+  "languages": [
+    "en"
+  ],
+  "n_items": 2000,
+  "grading_method": "Automated 5-option multimodal exact-match accuracy across paired medical images and patient records",
+  "harnesses": [],
+  "reproduce": [
+    {
+      "label": "MedXpertQA Portal",
+      "url": "https://medxpertqa.github.io/"
+    },
+    {
+      "label": "MedXpertQA Paper (arXiv:2501.18362)",
+      "url": "https://arxiv.org/abs/2501.18362"
+    },
+    {
+      "label": "MedXpertQA Official Repo",
+      "url": "https://github.com/TsinghuaC3I/MedXpertQA"
+    }
+  ],
+  "parent_benchmark": null,
+  "exclude_from_true_index_pool": false,
+  "axes": {
+    "privacy": {
+      "score": 3.0,
+      "risk_level": "high",
+      "rationale": "Public multimodal benchmark released openly on GitHub and Hugging Face in 2025 with web ingestion exposure.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2501.18362",
+        "https://github.com/TsinghuaC3I/MedXpertQA"
+      ]
+    },
+    "originality": {
+      "score": 6.0,
+      "risk_level": "moderate",
+      "rationale": "Pairs 2,852 multi-domain diagnostic images with patient records and exam results beyond single-image VQA.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2501.18362"
+      ]
+    },
+    "freshness": {
+      "score": 8.0,
+      "risk_level": "low",
+      "rationale": "Released in January 2025 and actively benchmarking 2026 vision-language medical models (21% to 61%).",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2501.18362",
+        "https://arxiv.org/abs/2611.34575"
+      ]
+    },
+    "grading": {
+      "score": 7.0,
+      "risk_level": "moderate",
+      "rationale": "Exact-match multiple-choice grading avoids judge variance, though bounded by static choice selection.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2501.18362"
+      ]
+    },
+    "safety": {
+      "score": 3.0,
+      "risk_level": "high",
+      "rationale": "Unweighted accuracy over static options does not stratify diagnostic miss severity.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2501.18362"
+      ]
+    },
+    "scope": {
+      "score": 7.0,
+      "risk_level": "low",
+      "rationale": "2,000 multimodal questions featuring 2,852 diverse diagnostic images across 17 specialties and 11 body systems.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2501.18362"
+      ]
+    }
+  },
+  "saturation": {
+    "metric": "Accuracy (%)",
+    "noise_ceiling_low": null,
+    "noise_ceiling_high": null,
+    "human_baseline": null,
+    "human_baseline_label": null,
+    "latest_sota": 61.31,
+    "saturated_override": false,
+    "trajectory": [
+      {
+        "date": "2026-11-27",
+        "sota": 61.31,
+        "model": "GPT-6.2-Sol",
+        "verification_status": "verified",
+        "source_url": "https://arxiv.org/abs/2611.34575"
+      }
+    ],
+    "verification_status": "verified"
+  },
+  "timeline": [
+    {
+      "date": "2025-01-30",
+      "type": "release",
+      "title": "MedXpertQA MM subset (2,000 multimodal items) published in arXiv:2501.18362",
+      "url": "https://arxiv.org/abs/2501.18362",
+      "verification_status": "verified"
+    }
+  ],
+  "citation": {
+    "key": "medxpertqa_mm_2025",
+    "entry_type": "misc",
+    "title": "MedXpertQA: Benchmarking Expert-Level Medical Reasoning and Understanding",
+    "authors": [
+      "Yuxin Zuo",
+      "et al."
+    ],
+    "year": 2025,
+    "venue": "arXiv:2501.18362",
+    "arxiv_id": "2501.18362",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2501.18362",
+    "verification_status": "verified"
+  },
+  "graveyard_note": null,
+  "verification_status": "verified",
+  "source_url": "https://arxiv.org/abs/2501.18362",
+  "last_audited": "2026-12-10",
+  "auditors": [
+    "MedBench Audit Editorial Team"
+  ],
+  "schema_version": 2,
+  "construct": {
+    "modality": "multimodal_imaging",
+    "risk_tier": "clinical_decision_support",
+    "failure_modes": [
+      "omission",
+      "hallucination"
+    ]
+  },
+  "clinical_rubric_profile": {
+    "rubric_type": "board_exam_mcq",
+    "grader_method": "deterministic_programmatic",
+    "physician_baseline_pct": null,
+    "inter_rater_agreement": null,
+    "specialties": [
+      "radiology",
+      "pathology",
+      "multi_specialty"
+    ],
+    "chai_assurance_pillars": [
+      "clinical_validity"
+    ]
+  },
+  "evidence": [
+    {
+      "evidence_type": "saturation_milestone",
+      "source_url": "https://arxiv.org/abs/2611.34575",
+      "observed_date": "2026-11-27",
+      "delta_pp": null,
+      "summary": "November 2026 multimodal comparison spans 21.47% (MedGemma-27B) to 61.31% (GPT-6.2-Sol), preserving wide headroom."
+    }
+  ],
+  "saturation_history": [
+    {
+      "date": "2026-11-27",
+      "model_id": "gpt-6-2-sol",
+      "score_pct": 61.31,
+      "source_url": "https://arxiv.org/abs/2611.34575"
+    }
+  ],
+  "v3": {
+    "sample_size_n": 2000,
+    "public_release_date": "2025-01-30",
+    "fhir_native": false,
+    "sql_execution": false,
+    "rubric_v3": {
+      "execution_fidelity": 2.5,
+      "replication_integrity": 8.0,
+      "execution_rationale": "Static single-turn multimodal MCQ integrating 2,852 clinical images with vignette labs and histories.",
+      "replication_rationale": "Broadly replicated across 70+ open and frontier MLLMs with uniform decoding in arXiv:2611.34575."
+    }
+  },
+  "computed": {
+    "raw_composite": 5.55,
+    "effective_score": 5.6,
+    "tier": "B",
+    "base_tier": "B",
+    "veto_flags": [],
+    "health_status": "ACTIVE",
+    "contaminated": false,
+    "latest_sota": 61.31,
+    "saturation_threshold": null,
+    "saturated_date": null,
+    "max_harness_discrepancy_pp": null,
+    "warning_chips": [],
+    "rank": 26,
+    "default_pool": "none",
+    "n_scored": 7
+  },
+  "bibtex": "@misc{medxpertqa_mm_2025,\n  title = {MedXpertQA: Benchmarking Expert-Level Medical Reasoning and Understanding},\n  author = {Yuxin Zuo and et al.},\n  year = {2025},\n  booktitle = {arXiv:2501.18362},\n  eprint = {2501.18362},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2501.18362},\n}"
+}

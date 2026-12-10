@@ -174,3 +174,15 @@ clinical_rubric_profile:
   - safety_critical_failures
   - bias_and_equity
   - post_deployment_drift
+v3:
+  sample_size_n: null
+  public_release_date: '2025-05-26'
+  fhir_native: false
+  sql_execution: false
+  rubric_v3:
+    execution_fidelity: 6.0
+    replication_integrity: 9.0
+    execution_rationale: Composite holistic EHR and clinical NLP suite covering documentation, triage,
+      and chart abstraction via Stanford HELM.
+    replication_rationale: Stanford CRFM reference implementation tracks cohort shifts openly with full
+      run-level reproducibility logs.

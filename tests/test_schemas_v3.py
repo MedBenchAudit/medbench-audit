@@ -3,10 +3,14 @@
 from __future__ import annotations
 
 import datetime
+from pathlib import Path
 
 import pytest
+import yaml
 from pydantic import ValidationError
 
+from engine import cli
+from engine.schemas import RegistryError, find_v3_coverage_gaps, load_registry
 from engine.schemas_v3 import (
     BenchmarkV3Extension,
     ClaimVsReplicationRecord,
@@ -244,3 +248,60 @@ def test_model_and_benchmark_v3_extensions_and_json_schemas() -> None:
     ):
         schema = cls.model_json_schema()
         assert "properties" in schema and "title" in schema
+
+
+def test_live_registry_v3_and_claims_loading(tmp_path: Path) -> None:
+    repo_reg = Path(__file__).resolve().parents[1] / "registry"
+    reg = load_registry(repo_reg)
+    assert find_v3_coverage_gaps(reg) == []
+    assert len(reg.claims_vs_replications) >= 5
+    assert cli.main(["--registry", str(repo_reg), "validate", "--strict", "--require-v3"]) == 0
+
+    # Isolated copy testing missing v3 gaps and invalid claims_vs_replications rejection
+    from tests.test_schemas import _benchmark_dict, _model_dict
+
+    for d in ("benchmarks", "models", "scores", "claims_vs_replications"):
+        (tmp_path / d).mkdir()
+
+    b = _benchmark_dict(slug="b-one")
+    (tmp_path / "benchmarks" / "b-one.yaml").write_text(
+        yaml.safe_dump(b, sort_keys=False), encoding="utf-8"
+    )
+    m = _model_dict(id="m-one")
+    (tmp_path / "models" / "m-one.yaml").write_text(
+        yaml.safe_dump(m, sort_keys=False), encoding="utf-8"
+    )
+    assert cli.main(["--registry", str(tmp_path), "validate", "--require-v3"]) == 1
+
+    bad_claim = {
+        "model_id": "missing-model",
+        "benchmark_slug": "missing-bench",
+        "self_reported_score": 80.0,
+        "independent_score": 65.0,
+        "self_report_url": "https://example.org/self",
+        "independent_url": "https://example.org/indep",
+    }
+    (tmp_path / "claims_vs_replications" / "missing-bench__missing-model.yaml").write_text(
+        yaml.safe_dump(bad_claim, sort_keys=False), encoding="utf-8"
+    )
+    with pytest.raises(RegistryError):
+        load_registry(tmp_path)
+
+    # Duplicate claim pair rejection
+    valid_claim = {
+        "model_id": "m-one",
+        "benchmark_slug": "b-one",
+        "self_reported_score": 80.0,
+        "independent_score": 65.0,
+        "self_report_url": "https://example.org/self",
+        "independent_url": "https://example.org/indep",
+    }
+    (tmp_path / "claims_vs_replications" / "missing-bench__missing-model.yaml").unlink()
+    (tmp_path / "claims_vs_replications" / "c1.yaml").write_text(
+        yaml.safe_dump(valid_claim, sort_keys=False), encoding="utf-8"
+    )
+    (tmp_path / "claims_vs_replications" / "c2.yaml").write_text(
+        yaml.safe_dump(valid_claim, sort_keys=False), encoding="utf-8"
+    )
+    with pytest.raises(RegistryError):
+        load_registry(tmp_path)

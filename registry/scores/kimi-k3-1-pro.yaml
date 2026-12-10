@@ -23,6 +23,8 @@ records:
   evaluator_org: Artificial Analysis
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: B
+  sample_size_n: null
 - benchmark_slug: healthbench-professional
   raw_score: 57.56
   length_adjusted_score: 57.56
@@ -44,6 +46,8 @@ records:
   evaluator_org: Fireworks SII
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: A
+  sample_size_n: 525
 - benchmark_slug: healthadminbench
   raw_score: 40.25
   length_adjusted_score: null
@@ -65,6 +69,8 @@ records:
   evaluator_org: Fireworks SII
   latency_sec_median: 742.93
   cost_per_task_usd: 0.7915
+  evidence_tier: A
+  sample_size_n: 135
 - benchmark_slug: realm-pathology
   raw_score: 73.3
   length_adjusted_score: null
@@ -86,6 +92,8 @@ records:
   evaluator_org: micro1
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: A
+  sample_size_n: 50
 - benchmark_slug: bedside-bench
   raw_score: 91.46
   length_adjusted_score: null
@@ -107,6 +115,8 @@ records:
   evaluator_org: Fireworks SII
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: A
+  sample_size_n: 500
 - benchmark_slug: whbench
   raw_score: 79.79
   length_adjusted_score: null
@@ -127,3 +137,56 @@ records:
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/whbench
   notes: Align AI WHBench via Fireworks SII (score 79.79%, harm rate 14.9%, 3 runs).
+  evidence_tier: A
+  sample_size_n: 47
+- benchmark_slug: chi-bench
+  raw_score: 20.44
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Task Pass Rate (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: InclusionMed
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://inclusionmed.ai/
+  notes: InclusionMed independent CHI-Bench run (Claude Code 2.1.123, effort=high, N=75).
+  evidence_tier: B
+  sample_size_n: 75
+  eval_protocol:
+    reasoning_effort: high
+    scaffold_type: tool_loop
+- benchmark_slug: physicianbench
+  raw_score: 41.0
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Pass@1 (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: InclusionMed
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://inclusionmed.ai/
+  notes: InclusionMed independent PhysicianBench evaluation (N=100, harness=Official EHR Agent).
+  evidence_tier: B
+  sample_size_n: 100
+  pass_at_1: 41.0
+  eval_protocol:
+    reasoning_effort: high
+    scaffold_type: fhir_agent

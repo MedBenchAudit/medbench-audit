@@ -23,6 +23,8 @@ records:
   evaluator_org: Artificial Analysis
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: B
+  sample_size_n: 5000
 - benchmark_slug: healthbench-professional
   raw_score: 70.8
   length_adjusted_score: 63.0
@@ -44,6 +46,8 @@ records:
   evaluator_org: Artificial Analysis
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: B
+  sample_size_n: 525
 - benchmark_slug: mlcr-aa
   raw_score: 41.7
   length_adjusted_score: null
@@ -65,6 +69,8 @@ records:
   evaluator_org: Artificial Analysis
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: B
+  sample_size_n: null
 - benchmark_slug: realm-pathology
   raw_score: 77.3
   length_adjusted_score: null
@@ -85,11 +91,13 @@ records:
   evaluator_org: micro1
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: A
+  sample_size_n: 50
 - benchmark_slug: medscribe
   raw_score: 91.1
   length_adjusted_score: null
   harness_range_pp: null
-  metric: Accuracy (%)
+  metric: Rubric Accuracy (%)
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
@@ -99,17 +107,23 @@ records:
   ci_high: 94.94
   stderr: 1.96
   evaluator_org: Vals AI
-  latency_sec_median: 315.3
+  latency_sec_median: 306.81
   cost_per_task_usd: 0.5086
   provenance_sha256: null
   verification_status: verified
   source_url: https://www.vals.ai/benchmarks/medscribe
-  notes: Vals AI Medscribe leaderboard (91.1%, stderr=1.96).
+  notes: Vals AI medscribe leaderboard (platform, accuracy=91.1%).
+  evidence_tier: B
+  sample_size_n: 80
+  reasoning_tokens_median: 44314
+  answer_tokens_median: 4587
+  eval_protocol:
+    scaffold_type: single_turn
 - benchmark_slug: medcode
   raw_score: 52.92
   length_adjusted_score: null
   harness_range_pp: null
-  metric: Accuracy (%)
+  metric: Coding Accuracy (%)
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
@@ -117,19 +131,25 @@ records:
   n_runs: 1
   ci_low: 48.77
   ci_high: 57.07
-  stderr: 2.119
+  stderr: 2.12
   evaluator_org: Vals AI
-  latency_sec_median: 218.6
+  latency_sec_median: 239.17
   cost_per_task_usd: 0.3916
   provenance_sha256: null
   verification_status: verified
   source_url: https://www.vals.ai/benchmarks/medcode
-  notes: Vals AI Medcode leaderboard (52.92%, stderr=2.119).
+  notes: Vals AI medcode leaderboard (platform, accuracy=52.92%).
+  evidence_tier: B
+  sample_size_n: 165
+  reasoning_tokens_median: 34599
+  answer_tokens_median: 287
+  eval_protocol:
+    scaffold_type: single_turn
 - benchmark_slug: rcm-bench-1
   raw_score: 91.05
   length_adjusted_score: null
   harness_range_pp: null
-  metric: Task Pass Rate (%)
+  metric: Overall Score (%)
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
@@ -144,4 +164,6 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
-  notes: Commure RCM-Bench-1 via Fireworks SII (91.05% pass rate across 97 tasks × 3 runs).
+  notes: Fireworks SII RCM-Bench-1 verified score (91.05%) over 97 tasks x 3 runs (Anthropic).
+  evidence_tier: A
+  sample_size_n: 97

@@ -1,3 +1,4 @@
+# MedBench Audit model
 schema_version: 2
 id: qwen3-235b-a22b
 name: Qwen3-235B-A22B
@@ -20,3 +21,15 @@ output_cost_per_1m_usd: null
 hipaa_baa_posture: self_host_only
 deployment_tier: open_weights_enterprise_gpu
 license_spdx: Apache-2.0
+v3:
+  params_total_b: 235.0
+  params_active_b: 22.0
+  min_ram_gb_quantized: 128.0
+  min_vram_gb_bf16: 480.0
+  recommended_gpu_count: 8
+  vision_capable: false
+  tool_calling_capable: true
+  deployment_profile: cluster_self_host
+  throughput_tok_per_sec: null
+  effective_from: '2025-04-01'
+  effective_to: null

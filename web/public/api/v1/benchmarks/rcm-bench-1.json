@@ -167,6 +167,18 @@
       "source_url": "https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1"
     }
   ],
+  "v3": {
+    "sample_size_n": 97,
+    "public_release_date": "2026-10-15",
+    "fhir_native": false,
+    "sql_execution": false,
+    "rubric_v3": {
+      "execution_fidelity": 7.5,
+      "replication_integrity": 9.0,
+      "execution_rationale": "97 real-world hospital revenue-cycle coding and payer denial tasks with deterministic rule/key scoring.",
+      "replication_rationale": "Independent Fireworks SII benchmark across 28 frontier and open-weight models with token and cost provenance."
+    }
+  },
   "computed": {
     "raw_composite": 8.525,
     "effective_score": 8.5,
@@ -180,9 +192,9 @@
     "saturated_date": null,
     "max_harness_discrepancy_pp": null,
     "warning_chips": [],
-    "rank": 6,
+    "rank": 7,
     "default_pool": "clean",
-    "n_scored": 14
+    "n_scored": 24
   },
   "bibtex": "@misc{commure_rcm_bench_1_2026,\n  title = {RCM-Bench-1: Healthcare Revenue Cycle Management Agent Benchmark},\n  author = {Commure Engineering and Fireworks AI},\n  year = {2026},\n  booktitle = {Fireworks Specialized Intelligence Index},\n  url = {https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1},\n}"
 }

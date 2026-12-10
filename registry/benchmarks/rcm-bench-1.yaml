@@ -132,3 +132,15 @@ source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healt
 last_audited: '2026-12-08'
 auditors:
 - MedBench Audit Editorial Team
+v3:
+  sample_size_n: 97
+  public_release_date: '2026-10-15'
+  fhir_native: false
+  sql_execution: false
+  rubric_v3:
+    execution_fidelity: 7.5
+    replication_integrity: 9.0
+    execution_rationale: 97 real-world hospital revenue-cycle coding and payer denial tasks with deterministic
+      rule/key scoring.
+    replication_rationale: Independent Fireworks SII benchmark across 28 frontier and open-weight models
+      with token and cost provenance.

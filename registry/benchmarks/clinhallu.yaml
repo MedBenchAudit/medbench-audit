@@ -1,0 +1,162 @@
+# MedBench Audit record — verified Wave 3 clinical benchmark (clinhallu)
+schema_version: 2
+slug: clinhallu
+name: ClinHallu
+full_name: ClinHallu Stage-Wise Medical MLLM Hallucination Diagnostic Benchmark
+aliases: []
+steward: Alibaba DAMO Academy
+release_year: 2026
+version: '1.0'
+license: Apache-2.0
+homepage_url: https://github.com/alibaba-damo-academy/ClinHallu
+paper_url: https://arxiv.org/abs/2606.14697
+repo_url: https://github.com/alibaba-damo-academy/ClinHallu
+clinical_task_tier: Detect/Interpret
+modality: Multimodal
+construct:
+  modality: multimodal_imaging
+  risk_tier: clinical_decision_support
+  failure_modes:
+  - hallucination
+  - omission
+specialties:
+- Radiology
+- Pathology
+- Multi-Specialty
+access: Open
+status: active
+jurisdiction: Global
+languages:
+- en
+n_items: 7031
+grading_method: Macro-averaged accuracy and stage-wise hallucination attribution (Visual Recognition H^V,
+  Knowledge Recall H^K, Reasoning Integration H^R)
+harnesses: []
+reproduce:
+- label: ClinHallu Paper (arXiv:2606.14697)
+  url: https://arxiv.org/abs/2606.14697
+- label: ClinHallu Official Repo
+  url: https://github.com/alibaba-damo-academy/ClinHallu
+parent_benchmark: null
+exclude_from_true_index_pool: false
+axes:
+  privacy:
+    score: 3.0
+    risk_level: high
+    rationale: Constructed over public VQA-RAD, PathVQA, MedFrameQA, and MedXpertQA-MM subsets with structured
+      traces posted on GitHub.
+    evidence_urls:
+    - https://arxiv.org/abs/2606.14697
+    - https://github.com/alibaba-damo-academy/ClinHallu
+  originality:
+    score: 7.5
+    risk_level: low
+    rationale: Decomposes multimodal diagnostic hallucinations into visual misrecognition, medical knowledge
+      failure, and reasoning integration errors.
+    evidence_urls:
+    - https://arxiv.org/abs/2606.14697
+  freshness:
+    score: 9.0
+    risk_level: low
+    rationale: Released in June 2026 targeting multimodal reasoning hallucination attribution across frontier
+      MLLMs.
+    evidence_urls:
+    - https://arxiv.org/abs/2606.14697
+  grading:
+    score: 7.0
+    risk_level: moderate
+    rationale: Combines rule-based MCQ/Yes-No matching with LLM judge grading for open responses across
+      four equally weighted imaging subsets.
+    evidence_urls:
+    - https://arxiv.org/abs/2606.14697
+    - https://arxiv.org/abs/2611.34575
+  safety:
+    score: 8.0
+    risk_level: low
+    rationale: Directly measures clinical fabrication and visual misgrounding rates before deployment
+      in imaging decision support.
+    evidence_urls:
+    - https://arxiv.org/abs/2606.14697
+  scope:
+    score: 7.5
+    risk_level: low
+    rationale: 7,031 validated multimodal instances across X-ray, CT, MRI, ultrasound, pathology, and
+      multi-frame imaging.
+    evidence_urls:
+    - https://arxiv.org/abs/2606.14697
+saturation:
+  metric: Macro Accuracy (%)
+  noise_ceiling_low: null
+  noise_ceiling_high: null
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 86.29
+  saturated_override: false
+  trajectory:
+  - date: '2026-11-27'
+    sota: 86.29
+    model: GPT-6.2-Sol
+    verification_status: verified
+    source_url: https://arxiv.org/abs/2611.34575
+  verification_status: verified
+saturation_history:
+- date: '2026-11-27'
+  model_id: gpt-6-2-sol
+  score_pct: 86.29
+  source_url: https://arxiv.org/abs/2611.34575
+timeline:
+- date: '2026-06-12'
+  type: release
+  title: ClinHallu published (arXiv:2606.14697) with 7,031 stage-wise hallucination traces
+  url: https://arxiv.org/abs/2606.14697
+  verification_status: verified
+evidence:
+- evidence_type: leak_proof
+  source_url: https://arxiv.org/abs/2606.14697
+  observed_date: '2026-06-12'
+  delta_pp: null
+  summary: Derived from four public VQA sources (VQA-RAD, PathVQA, MedFrameQA, MedXpertQA-MM), carrying
+    public corpus overlap exposure.
+citation:
+  key: clinhallu_2026
+  entry_type: misc
+  title: 'ClinHallu: A Benchmark for Diagnosing Stage-Wise Hallucinations in Medical MLLM Reasoning'
+  authors:
+  - Sicheng Yang
+  - et al.
+  year: 2026
+  venue: arXiv:2606.14697
+  arxiv_id: '2606.14697'
+  doi: null
+  url: https://arxiv.org/abs/2606.14697
+  verification_status: verified
+graveyard_note: null
+verification_status: verified
+source_url: https://arxiv.org/abs/2606.14697
+last_audited: '2026-12-10'
+auditors:
+- MedBench Audit Editorial Team
+clinical_rubric_profile:
+  rubric_type: mixed
+  grader_method: hybrid
+  physician_baseline_pct: null
+  inter_rater_agreement: null
+  specialties:
+  - radiology
+  - pathology
+  - multi_specialty
+  chai_assurance_pillars:
+  - clinical_validity
+  - safety_critical_failures
+v3:
+  sample_size_n: 7031
+  public_release_date: '2026-06-12'
+  fhir_native: false
+  sql_execution: false
+  rubric_v3:
+    execution_fidelity: 4.0
+    replication_integrity: 8.0
+    execution_rationale: Static multimodal imaging VQA with stage-wise trace auditing across 7,031 curated
+      clinical instances.
+    replication_rationale: Independently replicated across 70+ open and frontier MLLMs in arXiv:2611.34575
+      Table 6.

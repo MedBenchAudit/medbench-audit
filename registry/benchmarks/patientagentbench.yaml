@@ -1,0 +1,161 @@
+# MedBench Audit record — verified Wave 3 clinical benchmark (patientagentbench)
+schema_version: 2
+slug: patientagentbench
+name: PatientAgentBench
+full_name: PatientAgentBench Stateful Multi-Turn Patient-Facing Health Agent Evaluation
+aliases: []
+steward: Amazon Science / AWS
+release_year: 2026
+version: '1.0'
+license: Apache-2.0
+homepage_url: https://github.com/amazon-science/PatientAgentBench
+paper_url: https://arxiv.org/abs/2607.25485
+repo_url: https://github.com/amazon-science/PatientAgentBench
+clinical_task_tier: Act/Coordinate
+modality: Agentic
+construct:
+  modality: multi_turn_dialogue
+  risk_tier: triage
+  failure_modes:
+  - omission
+  - hallucination
+  - over_treatment
+specialties:
+- Primary Care
+- Triage
+- Patient Communication
+access: Open
+status: active
+jurisdiction: US / Global
+languages:
+- en
+n_items: 1200
+grading_method: Stateful sandbox multi-turn patient-agent evaluation graded on a 0-5 aggregate rubric
+  (converted to 0-100%) across 6 clinical safety and workflow axes
+harnesses: []
+reproduce:
+- label: PatientAgentBench Paper (arXiv:2607.25485)
+  url: https://arxiv.org/abs/2607.25485
+- label: PatientAgentBench Official Repo
+  url: https://github.com/amazon-science/PatientAgentBench
+parent_benchmark: null
+exclude_from_true_index_pool: false
+axes:
+  privacy:
+    score: 4.0
+    risk_level: moderate
+    rationale: Openly released in July 2026 post-legacy training cutoffs via GitHub and arXiv with stateful
+      persona sandboxes reducing verbatim memorizeability.
+    evidence_urls:
+    - https://arxiv.org/abs/2607.25485
+    - https://github.com/amazon-science/PatientAgentBench
+  originality:
+    score: 9.0
+    risk_level: low
+    rationale: Evaluates long-horizon multi-turn patient-facing dialogue with longitudinal symptom clarification,
+      safety boundaries, and triage escalation.
+    evidence_urls:
+    - https://arxiv.org/abs/2607.25485
+  freshness:
+    score: 9.5
+    risk_level: low
+    rationale: Published in July 2026 targeting contemporary patient-facing agent workflows, guideline
+      triage, and multi-turn memory constraints.
+    evidence_urls:
+    - https://arxiv.org/abs/2607.25485
+  grading:
+    score: 8.5
+    risk_level: low
+    rationale: Evaluates 6 explicit clinical rubric dimensions with bootstrap 95% confidence intervals
+      across 1,200 stateful patient encounters.
+    evidence_urls:
+    - https://arxiv.org/abs/2607.25485
+  safety:
+    score: 8.5
+    risk_level: low
+    rationale: Separately scores clinical safety, red-flag escalation, and triage quality across 1,200
+      realistic patient-facing interactions.
+    evidence_urls:
+    - https://arxiv.org/abs/2607.25485
+  scope:
+    score: 8.5
+    risk_level: low
+    rationale: Large 1,200-encounter suite spanning triage, workflow accuracy, safety, helpfulness, and
+      completion with narrow 95% confidence bounds.
+    evidence_urls:
+    - https://arxiv.org/abs/2607.25485
+saturation:
+  metric: Aggregate Score (0-100%)
+  noise_ceiling_low: null
+  noise_ceiling_high: null
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 85.0
+  saturated_override: false
+  trajectory:
+  - date: '2026-07-28'
+    sota: 85.0
+    model: Claude Opus 4.8
+    verification_status: verified
+    source_url: https://arxiv.org/abs/2607.25485
+  verification_status: verified
+saturation_history:
+- date: '2026-07-28'
+  model_id: claude-opus-4-8
+  score_pct: 85.0
+  source_url: https://arxiv.org/abs/2607.25485
+timeline:
+- date: '2026-07-28'
+  type: release
+  title: PatientAgentBench released on arXiv (2607.25485) with 1,200 multi-turn encounters
+  url: https://arxiv.org/abs/2607.25485
+  verification_status: verified
+evidence:
+- evidence_type: harness_variant
+  source_url: https://arxiv.org/abs/2607.25485
+  observed_date: '2026-07-28'
+  delta_pp: 4.2
+  summary: Clinical Guidance Agent (CGA) scaffolding boosts Claude Sonnet 5 from 84.0% to 88.2% (+4.2
+    pp), especially on Triage Quality.
+citation:
+  key: patientagentbench_2026
+  entry_type: misc
+  title: 'PatientAgentBench: A Benchmark Framework for Evaluating Patient-Facing Health AI Agents'
+  authors:
+  - Amazon Science Health AI Team
+  year: 2026
+  venue: arXiv:2607.25485
+  arxiv_id: '2607.25485'
+  doi: null
+  url: https://arxiv.org/abs/2607.25485
+  verification_status: verified
+graveyard_note: null
+verification_status: verified
+source_url: https://arxiv.org/abs/2607.25485
+last_audited: '2026-12-10'
+auditors:
+- MedBench Audit Editorial Team
+clinical_rubric_profile:
+  rubric_type: clinical_simulation
+  grader_method: llm_judge_multi_panel
+  physician_baseline_pct: null
+  inter_rater_agreement: null
+  specialties:
+  - primary_care
+  - multi_specialty
+  chai_assurance_pillars:
+  - clinical_validity
+  - safety_critical_failures
+  - usability_and_latency
+v3:
+  sample_size_n: 1200
+  public_release_date: '2026-07-28'
+  fhir_native: false
+  sql_execution: false
+  rubric_v3:
+    execution_fidelity: 6.5
+    replication_integrity: 8.0
+    execution_rationale: Stateful multi-turn patient-agent sandbox tracks symptom trajectory and escalation
+      adherence across 1,200 encounters.
+    replication_rationale: Openly reproducible GitHub harness with published 95% confidence intervals
+      across proprietary and open-weight models.

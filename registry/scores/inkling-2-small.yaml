@@ -22,6 +22,8 @@ records:
   evaluator_org: Fireworks SII
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: B
+  sample_size_n: 525
 - benchmark_slug: mlcr-aa
   raw_score: 20.6
   length_adjusted_score: null
@@ -43,6 +45,8 @@ records:
   evaluator_org: Artificial Analysis
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: B
+  sample_size_n: null
 - benchmark_slug: protege-dermatology
   raw_score: 14.22
   length_adjusted_score: null
@@ -64,11 +68,13 @@ records:
   evaluator_org: Fireworks SII
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: A
+  sample_size_n: 504
 - benchmark_slug: medscribe
   raw_score: 90.16
   length_adjusted_score: null
   harness_range_pp: null
-  metric: Accuracy (%)
+  metric: Rubric Accuracy (%)
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
@@ -76,19 +82,24 @@ records:
   n_runs: 1
   ci_low: 86.4
   ci_high: 93.92
-  stderr: 1.919
+  stderr: 1.92
   evaluator_org: Vals AI
-  latency_sec_median: 79.1
+  latency_sec_median: 84.06
   cost_per_task_usd: 0.0132
   provenance_sha256: null
   verification_status: verified
   source_url: https://www.vals.ai/benchmarks/medscribe
-  notes: Vals AI Medscribe leaderboard (90.16%, stderr=1.919).
+  notes: Vals AI medscribe leaderboard (platform, accuracy=90.16%).
+  evidence_tier: B
+  sample_size_n: 80
+  answer_tokens_median: 11602
+  eval_protocol:
+    scaffold_type: single_turn
 - benchmark_slug: medcode
   raw_score: 44.07
   length_adjusted_score: null
   harness_range_pp: null
-  metric: Accuracy (%)
+  metric: Coding Accuracy (%)
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
@@ -96,14 +107,19 @@ records:
   n_runs: 1
   ci_low: 39.94
   ci_high: 48.2
-  stderr: 2.108
+  stderr: 2.11
   evaluator_org: Vals AI
-  latency_sec_median: 160.7
+  latency_sec_median: 178.43
   cost_per_task_usd: 0.0256
   provenance_sha256: null
   verification_status: verified
   source_url: https://www.vals.ai/benchmarks/medcode
-  notes: Vals AI Medcode leaderboard (44.07%, stderr=2.108).
+  notes: Vals AI medcode leaderboard (platform, accuracy=44.07%).
+  evidence_tier: B
+  sample_size_n: 165
+  answer_tokens_median: 22079
+  eval_protocol:
+    scaffold_type: single_turn
 - benchmark_slug: disease-odyssey
   raw_score: 55.6
   length_adjusted_score: null
@@ -124,3 +140,5 @@ records:
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/disease-odyssey
   notes: Protege Disease Odyssey free-response accuracy (55.60%; MCQ=86.59%) on Fireworks SII.
+  evidence_tier: A
+  sample_size_n: 256

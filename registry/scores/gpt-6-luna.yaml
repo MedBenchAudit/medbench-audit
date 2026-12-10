@@ -1,0 +1,154 @@
+# MedBench Audit — Verified evaluation score records for gpt-6-luna
+schema_version: 2
+model_id: gpt-6-luna
+records:
+- benchmark_slug: medscribe
+  raw_score: 83.71
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Rubric Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: 1.95
+  evaluator_org: Vals AI
+  latency_sec_median: 169.61
+  cost_per_task_usd: 0.0096
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medscribe
+  notes: Vals AI medscribe leaderboard (platform, accuracy=83.71%).
+  evidence_tier: B
+  sample_size_n: 80
+  reasoning_tokens_median: 16594
+  answer_tokens_median: 1422
+  eval_protocol:
+    scaffold_type: single_turn
+- benchmark_slug: medcode
+  raw_score: 44.69
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Coding Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: 2.3
+  evaluator_org: Vals AI
+  latency_sec_median: 108.77
+  cost_per_task_usd: 0.0073
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medcode
+  notes: Vals AI medcode leaderboard (platform, accuracy=44.69%).
+  evidence_tier: B
+  sample_size_n: 165
+  reasoning_tokens_median: 11876
+  answer_tokens_median: 59
+  eval_protocol:
+    scaffold_type: single_turn
+- benchmark_slug: rcm-bench-1
+  raw_score: 85.81
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-10-15'
+  n_runs: 3
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Fireworks SII
+  latency_sec_median: null
+  cost_per_task_usd: 0.0019
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
+  notes: Fireworks SII RCM-Bench-1 verified score (85.81%) over 97 tasks x 3 runs (OpenAI).
+  evidence_tier: A
+  sample_size_n: 97
+- benchmark_slug: chi-bench
+  raw_score: 4.44
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Task Pass Rate (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: InclusionMed
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://inclusionmed.ai/
+  notes: InclusionMed independent CHI-Bench run (Codex CLI 0.128.0, effort=high, N=75).
+  evidence_tier: B
+  sample_size_n: 75
+  eval_protocol:
+    reasoning_effort: high
+    scaffold_type: tool_loop
+- benchmark_slug: physicianbench
+  raw_score: 25.0
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Pass@1 (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: InclusionMed
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://inclusionmed.ai/
+  notes: InclusionMed independent PhysicianBench evaluation (N=100, harness=Official EHR Agent).
+  evidence_tier: B
+  sample_size_n: 100
+  pass_at_1: 25.0
+  eval_protocol:
+    reasoning_effort: high
+    scaffold_type: fhir_agent
+- benchmark_slug: healthbench-professional
+  raw_score: 59.75
+  length_adjusted_score: 59.75
+  harness_range_pp: null
+  metric: Length-Adjusted Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: InclusionMed
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://inclusionmed.ai/
+  notes: InclusionMed independent HealthBench Professional run (59.75%, N=525).
+  evidence_tier: B
+  sample_size_n: 525
+  eval_protocol:
+    reasoning_effort: high
+    scaffold_type: single_turn

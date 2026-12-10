@@ -178,6 +178,18 @@
       "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner"
     }
   ],
+  "v3": {
+    "sample_size_n": 100,
+    "public_release_date": "2026-10-01",
+    "fhir_native": false,
+    "sql_execution": false,
+    "rubric_v3": {
+      "execution_fidelity": 5.5,
+      "replication_integrity": 8.5,
+      "execution_rationale": "Multi-document general-practice workflows scored via case-specific clinical rubrics without EHR state mutation.",
+      "replication_rationale": "Multi-run Fireworks SII independent replications (4 runs per model) with published 95% confidence bounds."
+    }
+  },
   "computed": {
     "raw_composite": 8.5,
     "effective_score": 8.5,
@@ -191,7 +203,7 @@
     "saturated_date": null,
     "max_harness_discrepancy_pp": null,
     "warning_chips": [],
-    "rank": 8,
+    "rank": 9,
     "default_pool": "clean",
     "n_scored": 9
   },

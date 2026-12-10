@@ -22,3 +22,15 @@ output_cost_per_1m_usd: 1.2
 hipaa_baa_posture: self_host_only
 deployment_tier: open_weights_enterprise_gpu
 license_spdx: MIT
+v3:
+  params_total_b: 552.0
+  params_active_b: null
+  min_ram_gb_quantized: 320.0
+  min_vram_gb_bf16: 1104.0
+  recommended_gpu_count: 8
+  vision_capable: false
+  tool_calling_capable: true
+  deployment_profile: cluster_self_host
+  throughput_tok_per_sec: null
+  effective_from: '2026-09-10'
+  effective_to: null

@@ -1,0 +1,37 @@
+# MedBench Audit — Verified Wave 3 model (GPT-5.4)
+schema_version: 2
+id: gpt-5-4
+name: GPT-5.4
+developer: OpenAI
+open_weight: false
+license: Proprietary API
+parameter_count_b: null
+vram_gb: null
+vram_basis: null
+input_modalities:
+- text
+- image
+release_date: '2026-03-05'
+homepage_url: https://openrouter.ai/openai/gpt-5.4
+cohort: 2026-frontier
+input_cost_per_1m_usd: 2.5
+output_cost_per_1m_usd: 15.0
+hipaa_baa_posture: enterprise_api
+deployment_tier: api_only
+license_spdx: Proprietary
+verification_status: verified
+source_url: https://openrouter.ai/openai/gpt-5.4
+notes: OpenAI GPT-5.4 ($2.50/$15 per 1M) verified on PatientAgentBench (83.2%), PhysicianBench (27.7%),
+  and arXiv:2611.34575.
+v3:
+  params_total_b: null
+  params_active_b: null
+  min_ram_gb_quantized: null
+  min_vram_gb_bf16: null
+  recommended_gpu_count: null
+  throughput_tok_per_sec: null
+  vision_capable: true
+  tool_calling_capable: true
+  deployment_profile: api_baa
+  effective_from: '2026-03-05'
+  effective_to: null

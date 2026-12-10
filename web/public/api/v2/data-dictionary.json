@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "engine_version": "2.0.1",
-  "data_as_of": "2026-12-08",
+  "data_as_of": "2026-12-10",
   "datasets": {
     "analytical": [
       {
@@ -224,6 +224,13 @@
         "description": "Canonical primary score on AgentClinic (agentclinic)."
       },
       {
+        "name": "agentehr",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on AgentEHR (agentehr)."
+      },
+      {
         "name": "apex-1-gp",
         "type": "float64",
         "unit": "percent (0-100)",
@@ -238,6 +245,20 @@
         "description": "Canonical primary score on Bedside Bench (bedside-bench)."
       },
       {
+        "name": "chi-bench",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on CHI-Bench (chi-bench)."
+      },
+      {
+        "name": "clinhallu",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on ClinHallu (clinhallu)."
+      },
+      {
         "name": "dayjob-healthcare",
         "type": "float64",
         "unit": "percent (0-100)",
@@ -250,6 +271,13 @@
         "unit": "percent (0-100)",
         "nullable": true,
         "description": "Canonical primary score on Disease Odyssey (disease-odyssey)."
+      },
+      {
+        "name": "fhir-agentbench",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on FHIR-AgentBench (fhir-agentbench)."
       },
       {
         "name": "healthadminbench",
@@ -322,11 +350,32 @@
         "description": "Canonical primary score on MedQA (USMLE) (medqa-usmle)."
       },
       {
+        "name": "medr-bench",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on MedR-Bench (medr-bench)."
+      },
+      {
         "name": "medscribe",
         "type": "float64",
         "unit": "percent (0-100)",
         "nullable": true,
         "description": "Canonical primary score on MedScribe (medscribe)."
+      },
+      {
+        "name": "medxpertqa-mm",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on MedXpertQA (MM) (medxpertqa-mm)."
+      },
+      {
+        "name": "medxpertqa-text",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on MedXpertQA (Text) (medxpertqa-text)."
       },
       {
         "name": "mlcr-aa",
@@ -341,6 +390,13 @@
         "unit": "percent (0-100)",
         "nullable": true,
         "description": "Canonical primary score on MMLU Professional Medicine (mmlu-professional-medicine)."
+      },
+      {
+        "name": "patientagentbench",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on PatientAgentBench (patientagentbench)."
       },
       {
         "name": "physicianbench",

@@ -1,0 +1,37 @@
+# MedBench Audit — Verified Wave 3 model (Hy4 Flash)
+schema_version: 2
+id: tencent-hy4-flash
+name: Hy4 Flash
+developer: Tencent
+open_weight: true
+license: Tencent Hy License
+parameter_count_b: 220.0
+vram_gb: null
+vram_basis: 220B total (incl. 63.5B Engram) / 11.7B active multimodal MoE
+input_modalities:
+- text
+- image
+release_date: '2026-11-16'
+homepage_url: https://huggingface.co/tencent/Hy4-flash
+cohort: 2026-frontier
+input_cost_per_1m_usd: 0.07
+output_cost_per_1m_usd: 0.281
+hipaa_baa_posture: self_host_only
+deployment_tier: open_weights_enterprise_gpu
+license_spdx: Tencent-Hy-License
+verification_status: verified
+source_url: https://huggingface.co/tencent/Hy4-flash
+notes: Tencent Hy4 Flash (220B total, 12B active) evaluated on Fireworks RCM-Bench-1 (85.96%) and OpenRouter
+  ($0.07/$0.281).
+v3:
+  params_total_b: 220.0
+  params_active_b: 11.7
+  min_ram_gb_quantized: 128.0
+  min_vram_gb_bf16: 440.0
+  recommended_gpu_count: 8
+  throughput_tok_per_sec: null
+  vision_capable: true
+  tool_calling_capable: true
+  deployment_profile: cluster_self_host
+  effective_from: '2026-11-16'
+  effective_to: null

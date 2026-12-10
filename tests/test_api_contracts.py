@@ -34,22 +34,22 @@ def test_frozen_v1_api_contracts(tmp_path: Path) -> None:
         assert (v1 / fname).exists(), f"Missing frozen v1 artifact: {fname}"
 
     idx = json.loads((v1 / "index.json").read_text(encoding="utf-8"))
-    assert idx["meta"]["counts"]["benchmarks"] == 26
-    assert idx["meta"]["counts"]["models"] == 39
-    assert idx["meta"]["counts"]["score_records"] == 200
+    assert idx["meta"]["counts"]["benchmarks"] == 34
+    assert idx["meta"]["counts"]["models"] == 66
+    assert idx["meta"]["counts"]["score_records"] == 373
     assert {"benchmarks", "models", "scores", "stats", "true_index", "true_index_scenarios"} <= set(
         idx["endpoints"].keys()
     )
 
     models_v1 = json.loads((v1 / "models.json").read_text(encoding="utf-8"))
-    assert len(models_v1) == 39
+    assert len(models_v1) == 66
     for m in models_v1:
         assert {"id", "name", "developer", "open_weight", "params_b", "min_vram_gb"} <= set(
             m.keys()
         )
 
     scores_v1 = json.loads((v1 / "scores.json").read_text(encoding="utf-8"))
-    assert len(scores_v1) == 200
+    assert len(scores_v1) == 373
     for s in scores_v1:
         assert {"model_id", "benchmark_slug", "score", "date", "run_type", "harness"} <= set(
             s.keys()
@@ -76,23 +76,23 @@ def test_v2_api_schemas_parquet_csv_and_deterministic_lockfile(tmp_path: Path) -
     v2 = out1 / "public" / "api" / "v2"
     idx = json.loads((v2 / "index.json").read_text(encoding="utf-8"))
     assert idx["schema_version"] == 2
-    assert idx["counts"]["benchmarks"] == 26
-    assert idx["counts"]["score_records"] == 200
+    assert idx["counts"]["benchmarks"] == 34
+    assert idx["counts"]["score_records"] == 373
 
     # Validate v2 endpoints strictly against schema_version 2 Pydantic models
     benchmarks_v2 = json.loads((v2 / "benchmarks.json").read_text(encoding="utf-8"))
-    assert len(benchmarks_v2) == 26
+    assert len(benchmarks_v2) == 34
     for b in benchmarks_v2:
         stripped = {k: v for k, v in b.items() if k not in ("computed", "bibtex")}
         BenchmarkV2.model_validate(stripped)
 
     models_v2 = json.loads((v2 / "models.json").read_text(encoding="utf-8"))
-    assert len(models_v2) == 39
+    assert len(models_v2) == 66
     for m in models_v2:
         ModelV2.model_validate(m)
 
     scores_v2 = json.loads((v2 / "scores.json").read_text(encoding="utf-8"))
-    assert len(scores_v2) == 200
+    assert len(scores_v2) == 373
     for s in scores_v2:
         stripped = {k: v for k, v in s.items() if k != "model_id"}
         ScoreRecordV2.model_validate(stripped)
@@ -114,7 +114,7 @@ def test_v2_api_schemas_parquet_csv_and_deterministic_lockfile(tmp_path: Path) -
     # Bulk CSV & Parquet round-trip checks
     with (v2 / "exports" / "medbench-audit-v2-benchmarks.csv").open(encoding="utf-8") as fh:
         b_rows = list(csv.DictReader(fh))
-    assert len(b_rows) == 26
+    assert len(b_rows) == 34
     assert all(r["construct_modality"] and r["construct_risk_tier"] for r in b_rows)
     assert {
         "rubric_type",
@@ -125,10 +125,10 @@ def test_v2_api_schemas_parquet_csv_and_deterministic_lockfile(tmp_path: Path) -
 
     with (v2 / "exports" / "medbench-audit-v2-scores.csv").open(encoding="utf-8") as fh:
         s_rows = list(csv.DictReader(fh))
-    assert len(s_rows) == 200
+    assert len(s_rows) == 373
 
     pq_table = pq.read_table(v2 / "exports" / "medbench-audit-v2-scores.parquet")
-    assert pq_table.num_rows == 200
+    assert pq_table.num_rows == 373
     assert "raw_score" in pq_table.column_names
     assert "verification_source" in pq_table.column_names
     assert {"evaluator_org", "latency_sec_median", "cost_per_task_usd"} <= set(
@@ -143,7 +143,8 @@ def test_v2_api_schemas_parquet_csv_and_deterministic_lockfile(tmp_path: Path) -
     lock = json.loads(lock1_bytes.decode("utf-8"))
     assert lock["schema_version"] == 2
     assert len(lock["registry_tree_sha256"]) == 64
-    assert len(lock["files"]) == 26 + 39 + 39 + 6  # benchmarks + models + scores + discrepancies
+    # benchmarks + models + scores + discrepancies + claims_vs_replications
+    assert len(lock["files"]) == 34 + 66 + 66 + 6 + 8
 
     # Clinical True Index v2, v1_vs_v2_diff & Stability exports registered and deterministic
     assert {"true_index", "v1_vs_v2_diff", "stability", "data_dictionary"} <= set(
@@ -159,10 +160,10 @@ def test_v2_api_schemas_parquet_csv_and_deterministic_lockfile(tmp_path: Path) -
     # Pre-joined analytical CSV & Parquet checks
     with (v2 / "exports" / "medbench-audit-v2-analytical.csv").open(encoding="utf-8") as fh:
         an_rows = list(csv.DictReader(fh))
-    assert len(an_rows) == 200
+    assert len(an_rows) == 373
     assert len(an_rows[0]) == 27
     an_pq = pq.read_table(v2 / "exports" / "medbench-audit-v2-analytical.parquet")
-    assert an_pq.num_rows == 200
+    assert an_pq.num_rows == 373
     assert len(an_pq.column_names) == 27
     assert {
         "model_id",
@@ -178,11 +179,11 @@ def test_v2_api_schemas_parquet_csv_and_deterministic_lockfile(tmp_path: Path) -
     # Wide-pivot matrix CSV & Parquet checks
     with (v2 / "exports" / "medbench-audit-v2-matrix.csv").open(encoding="utf-8") as fh:
         mat_rows = list(csv.DictReader(fh))
-    assert len(mat_rows) == 39
-    assert len(mat_rows[0]) == 3 + 26
+    assert len(mat_rows) == 66
+    assert len(mat_rows[0]) == 3 + 34
     mat_pq = pq.read_table(v2 / "exports" / "medbench-audit-v2-matrix.parquet")
-    assert mat_pq.num_rows == 39
-    assert len(mat_pq.column_names) == 3 + 26
+    assert mat_pq.num_rows == 66
+    assert len(mat_pq.column_names) == 3 + 34
 
     # Machine-readable data dictionary matches exported column names
     data_dict = json.loads((v2 / "data-dictionary.json").read_text(encoding="utf-8"))
@@ -220,7 +221,7 @@ def test_v2_api_schemas_parquet_csv_and_deterministic_lockfile(tmp_path: Path) -
         "hospital_deployment",
         "frontier_research",
     }
-    assert len(stab_v2["benchmarks"]) == 26
+    assert len(stab_v2["benchmarks"]) == 34
 
     headers = (out1 / "public" / "_headers").read_text(encoding="utf-8")
     assert "/api/v2/*" in headers

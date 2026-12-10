@@ -1,0 +1,37 @@
+# MedBench Audit — Verified Wave 3 model (Sage-Med-Preview)
+schema_version: 2
+id: sage-med-preview
+name: Sage-Med-Preview
+developer: Shanghai AI Laboratory
+open_weight: true
+license: Apache-2.0
+parameter_count_b: 35.0
+vram_gb: 80.0
+vram_basis: Single NVIDIA H200 BF16 deployment recipe verified in HF model card
+input_modalities:
+- text
+- image
+release_date: '2026-11-27'
+homepage_url: https://huggingface.co/internlm/Sage-Med-Preview
+cohort: 2026-frontier
+input_cost_per_1m_usd: null
+output_cost_per_1m_usd: null
+hipaa_baa_posture: self_host_only
+deployment_tier: open_weights_single_gpu
+license_spdx: Apache-2.0
+verification_status: verified
+source_url: https://arxiv.org/abs/2611.34575
+notes: Medical multimodal MoE (35B total, 3B active) running on single H200 BF16; benchmarked across 77
+  models in arXiv:2611.34575.
+v3:
+  params_total_b: 35.0
+  params_active_b: 3.0
+  min_ram_gb_quantized: 24.0
+  min_vram_gb_bf16: 80.0
+  recommended_gpu_count: 1
+  throughput_tok_per_sec: null
+  vision_capable: true
+  tool_calling_capable: true
+  deployment_profile: single_gpu_hospital
+  effective_from: '2026-11-27'
+  effective_to: null

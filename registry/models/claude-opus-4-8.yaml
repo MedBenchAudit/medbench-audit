@@ -1,0 +1,37 @@
+# MedBench Audit — Verified Wave 3 model (Claude Opus 4.8)
+schema_version: 2
+id: claude-opus-4-8
+name: Claude Opus 4.8
+developer: Anthropic
+open_weight: false
+license: Proprietary API
+parameter_count_b: null
+vram_gb: null
+vram_basis: null
+input_modalities:
+- text
+- image
+release_date: '2026-05-27'
+homepage_url: https://openrouter.ai/anthropic/claude-opus-4.8
+cohort: 2026-frontier
+input_cost_per_1m_usd: 5.0
+output_cost_per_1m_usd: 25.0
+hipaa_baa_posture: enterprise_api
+deployment_tier: api_only
+license_spdx: Proprietary
+verification_status: verified
+source_url: https://openrouter.ai/anthropic/claude-opus-4.8
+notes: 'Anthropic Claude Opus 4.8 ($5/$25 per 1M), #1 in PatientAgentBench (85.0%) and HealthBench Pro
+  (55.8%).'
+v3:
+  params_total_b: null
+  params_active_b: null
+  min_ram_gb_quantized: null
+  min_vram_gb_bf16: null
+  recommended_gpu_count: null
+  throughput_tok_per_sec: null
+  vision_capable: true
+  tool_calling_capable: true
+  deployment_profile: api_baa
+  effective_from: '2026-05-27'
+  effective_to: null

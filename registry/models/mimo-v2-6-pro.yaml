@@ -1,0 +1,37 @@
+# MedBench Audit — Verified Wave 3 model (MiMo-V2.6-Pro)
+schema_version: 2
+id: mimo-v2-6-pro
+name: MiMo-V2.6-Pro
+developer: Xiaomi
+open_weight: true
+license: MIT
+parameter_count_b: 1024.0
+vram_gb: null
+vram_basis: 1.024T total parameters verified via Hugging Face safetensors metadata
+input_modalities:
+- text
+- image
+release_date: '2026-09-21'
+homepage_url: https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL
+cohort: 2026-frontier
+input_cost_per_1m_usd: 0.435
+output_cost_per_1m_usd: 0.87
+hipaa_baa_posture: self_host_only
+deployment_tier: open_weights_enterprise_gpu
+license_spdx: MIT
+verification_status: verified
+source_url: https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL
+notes: Open-weight MIT flagship from Xiaomi (1.02T total params) verified across InclusionMed (PhysBench
+  33%, CHI 16.44%) and Vals.
+v3:
+  params_total_b: 1024.0
+  params_active_b: null
+  min_ram_gb_quantized: 512.0
+  min_vram_gb_bf16: 2048.0
+  recommended_gpu_count: 8
+  throughput_tok_per_sec: null
+  vision_capable: true
+  tool_calling_capable: true
+  deployment_profile: cluster_self_host
+  effective_from: '2026-09-21'
+  effective_to: null

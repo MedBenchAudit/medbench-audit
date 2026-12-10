@@ -22,6 +22,8 @@ records:
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/whbench
   notes: Align AI WHBench via Fireworks SII (score 80.44%, harm rate 9.9%, 3 runs).
+  evidence_tier: A
+  sample_size_n: 47
 - benchmark_slug: disease-odyssey
   raw_score: 42.58
   length_adjusted_score: null
@@ -42,11 +44,13 @@ records:
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/disease-odyssey
   notes: Protege Disease Odyssey free-response accuracy (42.58%; MCQ=79.04%) on Fireworks SII.
+  evidence_tier: A
+  sample_size_n: 256
 - benchmark_slug: rcm-bench-1
   raw_score: 90.38
   length_adjusted_score: null
   harness_range_pp: null
-  metric: Task Pass Rate (%)
+  metric: Overall Score (%)
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
@@ -61,7 +65,9 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
-  notes: Commure RCM-Bench-1 via Fireworks SII (90.38% pass rate across 97 tasks × 3 runs).
+  notes: Fireworks SII RCM-Bench-1 verified score (90.38%) over 97 tasks x 3 runs (Google Vertex).
+  evidence_tier: A
+  sample_size_n: 97
 - benchmark_slug: realm-pathology
   raw_score: 75.17
   length_adjusted_score: null
@@ -82,6 +88,8 @@ records:
   verification_status: verified
   source_url: https://www.micro1.ai/benchmark/realm-pathology
   notes: micro1 REALM-Pathology mean reward (75.17% across 50 pathology tasks × 3 rollouts).
+  evidence_tier: A
+  sample_size_n: 50
 - benchmark_slug: protege-dermatology
   raw_score: 28.64
   length_adjusted_score: null
@@ -102,3 +110,5 @@ records:
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology
   notes: Protege Dermatology image-only free-response accuracy (28.64%).
+  evidence_tier: A
+  sample_size_n: 504

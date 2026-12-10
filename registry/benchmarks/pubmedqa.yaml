@@ -27,7 +27,7 @@ status: saturated
 jurisdiction: US / Global
 languages:
 - en
-n_items: null
+n_items: 1000
 grading_method: Deterministic 3-way (yes/no/maybe) classification exact match
 harnesses:
 - inspect_ai
@@ -182,3 +182,15 @@ clinical_rubric_profile:
   - general_medicine
   chai_assurance_pillars:
   - clinical_validity
+v3:
+  sample_size_n: 1000
+  public_release_date: '2019-09-13'
+  fhir_native: false
+  sql_execution: false
+  rubric_v3:
+    execution_fidelity: 1.5
+    replication_integrity: 6.0
+    execution_rationale: 1,000 yes/no/maybe biomedical abstract classification questions with no clinical
+      workflow execution.
+    replication_rationale: Saturated and widely replicated over 2019-2025; sensitive to context-inclusion
+      and prompt framing.

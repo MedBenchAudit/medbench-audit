@@ -23,3 +23,15 @@ verification_status: verified
 source_url: https://huggingface.co/moonshotai/Kimi-K3
 notes: Moonshot AI Kimi K3 open-weight multimodal MoE (2.78T safetensors total) verified on Hugging Face,
   Vals AI, and Fireworks SII.
+v3:
+  params_total_b: 2779.9
+  params_active_b: null
+  min_ram_gb_quantized: 1400.0
+  min_vram_gb_bf16: 5560.0
+  recommended_gpu_count: 16
+  vision_capable: true
+  tool_calling_capable: true
+  deployment_profile: cluster_self_host
+  throughput_tok_per_sec: null
+  effective_from: '2026-06-13'
+  effective_to: null

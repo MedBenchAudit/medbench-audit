@@ -23,6 +23,8 @@ records:
   evaluator_org: Google
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: B
+  sample_size_n: null
 - benchmark_slug: healthbench
   raw_score: 54.56
   length_adjusted_score: null
@@ -43,6 +45,8 @@ records:
   evaluator_org: null
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: B
+  sample_size_n: 5000
 - benchmark_slug: medhelm
   raw_score: 56.5
   length_adjusted_score: null
@@ -64,6 +68,8 @@ records:
   evaluator_org: Stanford HAI
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: B
+  sample_size_n: null
 - benchmark_slug: medmcqa
   raw_score: 78.8
   length_adjusted_score: null
@@ -84,6 +90,8 @@ records:
   evaluator_org: Google
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: B
+  sample_size_n: null
 - benchmark_slug: medqa-usmle
   raw_score: 90.1
   length_adjusted_score: null
@@ -104,6 +112,8 @@ records:
   evaluator_org: Google
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: B
+  sample_size_n: 1273
 - benchmark_slug: mmlu-professional-medicine
   raw_score: 95.6
   length_adjusted_score: null
@@ -125,6 +135,8 @@ records:
   evaluator_org: Google
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: B
+  sample_size_n: 272
 - benchmark_slug: pubmedqa
   raw_score: 77.2
   length_adjusted_score: null
@@ -145,3 +157,5 @@ records:
   evaluator_org: Google
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: B
+  sample_size_n: 1000

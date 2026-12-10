@@ -1,0 +1,56 @@
+# MedBench Audit — Verified evaluation score records for ling-3-0-flash-sante
+schema_version: 2
+model_id: ling-3-0-flash-sante
+records:
+- benchmark_slug: medscribe
+  raw_score: 80.9
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Rubric Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: 2.04
+  evaluator_org: Vals AI
+  latency_sec_median: 12.12
+  cost_per_task_usd: 0.0014
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medscribe
+  notes: Vals AI medscribe leaderboard (platform, accuracy=80.9%).
+  evidence_tier: B
+  sample_size_n: 80
+  reasoning_tokens_median: null
+  answer_tokens_median: 4397
+  eval_protocol:
+    scaffold_type: single_turn
+- benchmark_slug: medcode
+  raw_score: 32.27
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Coding Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: 1.91
+  evaluator_org: Vals AI
+  latency_sec_median: 9.65
+  cost_per_task_usd: 0.0016
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medcode
+  notes: Vals AI medcode leaderboard (platform, accuracy=32.27%).
+  evidence_tier: B
+  sample_size_n: 165
+  reasoning_tokens_median: null
+  answer_tokens_median: 3431
+  eval_protocol:
+    scaffold_type: single_turn

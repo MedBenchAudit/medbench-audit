@@ -171,6 +171,18 @@
       "source_url": "https://arxiv.org/abs/2606.24155"
     }
   ],
+  "v3": {
+    "sample_size_n": null,
+    "public_release_date": "2026-06-23",
+    "fhir_native": false,
+    "sql_execution": false,
+    "rubric_v3": {
+      "execution_fidelity": 7.0,
+      "replication_integrity": 7.5,
+      "execution_rationale": "Process-visible multimodal clinical evaluation tracking atomic skills and hallucination triggers.",
+      "replication_rationale": "Private portal leaderboard prevents train leakage; external independent replications remain sparse."
+    }
+  },
   "computed": {
     "raw_composite": 8.925,
     "effective_score": 8.9,

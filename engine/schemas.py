@@ -12,6 +12,7 @@ import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
 if TYPE_CHECKING:
+    from engine._v3_types import ClaimVsReplicationRecord
     from engine.schemas_v2 import BenchmarkV2, DisputeRecord, ModelV2, ScoreRecordV2
 
 VerificationStatus = Literal["verified", "needs_verification"]
@@ -426,6 +427,7 @@ class Registry:
     raw: dict[Path, Any]
     backlog_benchmarks: dict[str, Benchmark | BenchmarkV2] = field(default_factory=dict)
     disputes: list[DisputeRecord] = field(default_factory=list)
+    claims_vs_replications: list[ClaimVsReplicationRecord] = field(default_factory=list)
 
 
 class RegistryError(Exception):
@@ -444,7 +446,8 @@ def _is_v2(data: Any) -> bool:
 
 
 def load_registry(root: Path) -> Registry:
-    """Load and cross-validate v1/v2 benchmarks, models, scores, discrepancies, and disputes."""
+    """Load and cross-validate benchmarks, models, scores, discrepancies, disputes, and claims."""
+    from engine._v3_types import ClaimVsReplicationRecord
     from engine.schemas_v2 import BenchmarkV2, DisputeRecord, ModelV2, ScoreFileV2
 
     errors: list[str] = []
@@ -453,6 +456,7 @@ def load_registry(root: Path) -> Registry:
     scores: list[tuple[str, ScoreRecord | ScoreRecordV2]] = []
     discrepancies: list[Discrepancy] = []
     disputes: list[DisputeRecord] = []
+    claims_vs_replications: list[ClaimVsReplicationRecord] = []
     raw: dict[Path, Any] = {}
 
     bench_dir = root / "benchmarks"
@@ -600,6 +604,29 @@ def load_registry(root: Path) -> Registry:
                 errors.append(f"{path}: unknown target_slug '{dispute.target_slug}'")
             disputes.append(dispute)
 
+    claims_dir = root / "claims_vs_replications"
+    seen_claim_pairs: set[tuple[str, str]] = set()
+    if claims_dir.exists():
+        for path in sorted(claims_dir.glob("*.yaml")):
+            try:
+                data = _load_yaml_file(path)
+                raw[path] = data
+                claim = ClaimVsReplicationRecord.model_validate(data)
+            except (yaml.YAMLError, ValidationError) as exc:
+                errors.append(f"{path}: {exc}")
+                continue
+            pair = (claim.model_id, claim.benchmark_slug)
+            if pair in seen_claim_pairs:
+                errors.append(
+                    f"{path}: duplicate claim pair ({claim.model_id}, {claim.benchmark_slug})"
+                )
+            seen_claim_pairs.add(pair)
+            if claim.model_id not in models:
+                errors.append(f"{path}: unknown model_id '{claim.model_id}'")
+            if claim.benchmark_slug not in benchmarks:
+                errors.append(f"{path}: unknown benchmark_slug '{claim.benchmark_slug}'")
+            claims_vs_replications.append(claim)
+
     if errors:
         raise RegistryError(errors)
 
@@ -611,6 +638,7 @@ def load_registry(root: Path) -> Registry:
         raw=raw,
         backlog_benchmarks=backlog_benchmarks,
         disputes=disputes,
+        claims_vs_replications=claims_vs_replications,
     )
 
 
@@ -646,6 +674,25 @@ def find_v2_schema_gaps(registry: Registry) -> list[str]:
             data = registry.raw[path]
             if not _is_v2(data):
                 gaps.append(f"{path.as_posix()} (missing schema_version: 2)")
+    return gaps
+
+
+def find_v3_coverage_gaps(registry: Registry) -> list[str]:
+    """Return active benchmarks/models missing v3 extensions or empty replication ledger."""
+    gaps: list[str] = []
+    for slug in sorted(registry.benchmarks):
+        bench = registry.benchmarks[slug]
+        v3_ext = getattr(bench, "v3", None)
+        if v3_ext is None:
+            gaps.append(f"benchmarks/{slug}.yaml (missing v3 extension)")
+        elif getattr(v3_ext, "rubric_v3", None) is None:
+            gaps.append(f"benchmarks/{slug}.yaml (missing v3.rubric_v3 axes 7-8)")
+    for mid in sorted(registry.models):
+        model = registry.models[mid]
+        if getattr(model, "v3", None) is None:
+            gaps.append(f"models/{mid}.yaml (missing v3 extension)")
+    if not registry.claims_vs_replications:
+        gaps.append("claims_vs_replications/ (no claim-vs-replication records found)")
     return gaps
 
 

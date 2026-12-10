@@ -1,0 +1,56 @@
+# MedBench Audit — Verified evaluation score records for inkling-2-mini
+schema_version: 2
+model_id: inkling-2-mini
+records:
+- benchmark_slug: medscribe
+  raw_score: 86.37
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Rubric Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: 1.86
+  evaluator_org: Vals AI
+  latency_sec_median: 59.09
+  cost_per_task_usd: 0.0045
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medscribe
+  notes: Vals AI medscribe leaderboard (platform, accuracy=86.37%).
+  evidence_tier: B
+  sample_size_n: 80
+  reasoning_tokens_median: null
+  answer_tokens_median: 7470
+  eval_protocol:
+    scaffold_type: single_turn
+- benchmark_slug: medcode
+  raw_score: 25.71
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Coding Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: 1.9
+  evaluator_org: Vals AI
+  latency_sec_median: 73.75
+  cost_per_task_usd: 0.0068
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medcode
+  notes: Vals AI medcode leaderboard (platform, accuracy=25.71%).
+  evidence_tier: B
+  sample_size_n: 165
+  reasoning_tokens_median: null
+  answer_tokens_median: 10183
+  eval_protocol:
+    scaffold_type: single_turn

@@ -429,7 +429,14 @@ def build_audit_lockfile(
 ) -> dict[str, Any]:
     """Build deterministic audit-snapshot.lock.json payload across registry YAML files."""
     files: dict[str, str] = {}
-    subdirs = ("benchmarks", "models", "scores", "discrepancies", "disputes")
+    subdirs = (
+        "benchmarks",
+        "models",
+        "scores",
+        "discrepancies",
+        "disputes",
+        "claims_vs_replications",
+    )
     if registry_dir is not None and registry_dir.exists():
         for sub in subdirs:
             sub_path = registry_dir / sub

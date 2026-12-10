@@ -1,0 +1,37 @@
+# MedBench Audit — Verified Wave 3 model (Gemini 3.1 Pro)
+schema_version: 2
+id: gemini-3-1-pro
+name: Gemini 3.1 Pro
+developer: Google
+open_weight: false
+license: Proprietary API
+parameter_count_b: null
+vram_gb: null
+vram_basis: null
+input_modalities:
+- text
+- image
+release_date: '2026-02-19'
+homepage_url: https://openrouter.ai/google/gemini-3.1-pro-preview
+cohort: 2026-frontier
+input_cost_per_1m_usd: 2.0
+output_cost_per_1m_usd: 12.0
+hipaa_baa_posture: enterprise_api
+deployment_tier: api_only
+license_spdx: Proprietary
+verification_status: verified
+source_url: https://openrouter.ai/google/gemini-3.1-pro-preview
+notes: Google Gemini 3.1 Pro ($2/$12 per 1M) verified on PatientAgentBench (74.2%), PhysicianBench (6.0%),
+  and Vals.
+v3:
+  params_total_b: null
+  params_active_b: null
+  min_ram_gb_quantized: null
+  min_vram_gb_bf16: null
+  recommended_gpu_count: null
+  throughput_tok_per_sec: null
+  vision_capable: true
+  tool_calling_capable: true
+  deployment_profile: api_baa
+  effective_from: '2026-02-19'
+  effective_to: null

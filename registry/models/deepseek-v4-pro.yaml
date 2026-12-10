@@ -22,3 +22,15 @@ verification_status: verified
 source_url: https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro
 notes: DeepSeek V4 Pro (0813) MIT open-weight MoE (1.60T safetensors / 49B active) verified on Hugging
   Face, Vals AI, and Fireworks SII.
+v3:
+  params_total_b: 1598.8
+  params_active_b: null
+  min_ram_gb_quantized: 800.0
+  min_vram_gb_bf16: 3200.0
+  recommended_gpu_count: 16
+  vision_capable: false
+  tool_calling_capable: true
+  deployment_profile: cluster_self_host
+  throughput_tok_per_sec: null
+  effective_from: '2026-04-22'
+  effective_to: null

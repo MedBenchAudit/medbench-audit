@@ -4,24 +4,32 @@ rank,slug,name,steward,release_year,clinical_task_tier,modality,access,health_st
 3,physicianbench,PhysicianBench,Stanford HealthRex / HAI,2026,Act/Coordinate,Agentic,Gated,ACTIVE,S,8.7,8.7,7.5,9.5,9.5,9.5,8.5,7.5,,verified
 4,shanghai-medbench-v4,MedBench v4,Shanghai AI Laboratory,2025,Act/Coordinate,Text,Private,ACTIVE,S,8.7,8.7,9.0,9.0,9.0,8.0,8.0,9.0,,verified
 5,medcode,MedCode,Vals AI & Protege,2026,Act/Coordinate,Text,Private,ACTIVE,S,8.6,8.575,9.0,8.5,9.5,9.0,6.0,8.0,,verified
-6,rcm-bench-1,RCM-Bench-1,Commure,2026,Act/Coordinate,Agentic,Private,ACTIVE,S,8.5,8.525,9.0,8.5,9.5,9.0,6.0,7.5,,verified
-7,whbench,WHBench,Align AI,2026,Detect/Interpret,Text,Private,ACTIVE,S,8.5,8.525,9.0,8.5,9.5,8.0,9.0,6.5,,verified
-8,apex-1-gp,APEX-1 GP,Mercor,2026,Detect/Interpret,Text,Private,ACTIVE,S,8.5,8.5,8.5,9.0,9.5,8.0,8.0,7.5,,verified
-9,dayjob-healthcare,DayJob Healthcare,Surge AI,2026,Act/Coordinate,Agentic,Private,ACTIVE,S,8.5,8.5,8.5,9.5,9.5,8.0,7.5,7.0,,verified
-10,realm-pathology,REALM-Pathology,micro1,2026,Detect/Interpret,Agentic,Private,ACTIVE,S,8.5,8.5,8.5,9.0,9.5,8.0,9.0,6.5,,verified
-11,bedside-bench,Bedside Bench,Doximity,2026,Document/Communicate,Text,Private,ACTIVE,S,8.5,8.45,8.5,8.5,9.5,7.5,9.0,8.0,,verified
-12,medscribe,MedScribe,Vals AI & Protege,2026,Document/Communicate,Text,Private,ACTIVE,A,8.4,8.425,9.0,8.5,9.5,7.5,7.5,8.0,,verified
-13,protege-dermatology,Protege Dermatology,Protege,2026,Detect/Interpret,Multimodal,Private,ACTIVE,A,8.4,8.4,8.5,9.0,9.5,8.5,7.0,6.5,,verified
-14,mlcr-aa,MLCR-AA,Wisedocs & Artificial Analysis,2026,Act/Coordinate,Text,Private,ACTIVE,A,8.3,8.25,9.0,9.0,9.0,6.5,7.5,8.0,,verified
-15,healthadminbench,HealthAdminBench,Stanford HAI / Kinetic Systems,2026,Act/Coordinate,Agentic,Private,ACTIVE,A,8.2,8.2,8.5,9.0,9.5,7.5,6.5,7.0,,verified
-16,medhelm,MedHELM,Stanford CRFM,2025,Document/Communicate,Text,Gated,ACTIVE,A,7.6,7.55,7.0,8.0,8.0,7.0,7.0,9.0,HIGH_HARNESS_VARIANCE,verified
-17,healthbench-professional,HealthBench Professional,OpenAI,2026,Document/Communicate,Text,Open,ACTIVE,A,7.4,7.4,3.5,9.0,9.5,8.0,8.5,8.5,HIGH_HARNESS_VARIANCE,verified
-18,healthbench,HealthBench,OpenAI,2025,Document/Communicate,Text,Open,ACTIVE,A,7.2,7.15,3.0,9.0,9.0,8.0,8.0,8.5,,verified
-19,healthbench-hard,HealthBench Hard,OpenAI,2025,Document/Communicate,Text,Open,ACTIVE,A,7.1,7.05,3.0,9.0,9.0,8.0,8.0,7.5,,verified
-20,medcalc-bench,MedCalc-Bench,NIH NLM (Khandekar et al.),2024,Detect/Interpret,Text,Open,ACTIVE,C,4.9,5.4,2.0,6.0,6.0,9.0,4.0,6.0,PUBLIC_LEAK_CAP,verified
-21,agentclinic,AgentClinic,Schmidgall et al.,2024,Act/Coordinate,Agentic,Open,ACTIVE,C,4.7,4.65,2.0,7.0,5.0,5.0,4.0,6.0,PUBLIC_LEAK_CAP,verified
-22,med-halt,Med-HALT,"Pal, Umapathi, Sankarasubbu (Saama AI Research)",2023,Detect/Interpret,Text,Open,ACTIVE,C,3.3,3.3,2.0,3.0,2.0,4.0,5.0,6.0,PUBLIC_LEAK_CAP,verified
-23,medqa-usmle,MedQA (USMLE),Jin et al.,2020,Detect/Interpret,Text,Open,SATURATED,D,2.5,2.5,1.0,1.0,1.0,7.0,1.0,4.0,PUBLIC_LEAK_CAP|SATURATED_CEILING,verified
-24,medmcqa,MedMCQA,"Pal, Umapathi, Sankarasubbu",2022,Detect/Interpret,Text,Open,SATURATED,D,2.3,2.3,1.0,1.0,1.0,6.0,1.0,4.0,PUBLIC_LEAK_CAP|SATURATED_CEILING,verified
-25,pubmedqa,PubMedQA,Jin et al.,2019,Detect/Interpret,Text,Open,SATURATED,D,2.2,2.2,1.0,2.0,1.0,5.0,1.0,3.0,PUBLIC_LEAK_CAP|SATURATED_CEILING,verified
-26,mmlu-professional-medicine,MMLU Professional Medicine,Hendrycks et al.,2020,Detect/Interpret,Text,Open,SATURATED,D,1.9,1.85,0.0,1.0,1.0,6.0,1.0,2.0,PUBLIC_LEAK_CAP|SATURATED_CEILING,verified
+6,chi-bench,CHI-Bench,Actava AI,2026,Act/Coordinate,Agentic,Private,ACTIVE,S,8.6,8.55,8.5,9.0,9.5,8.5,8.0,7.0,,verified
+7,rcm-bench-1,RCM-Bench-1,Commure,2026,Act/Coordinate,Agentic,Private,ACTIVE,S,8.5,8.525,9.0,8.5,9.5,9.0,6.0,7.5,,verified
+8,whbench,WHBench,Align AI,2026,Detect/Interpret,Text,Private,ACTIVE,S,8.5,8.525,9.0,8.5,9.5,8.0,9.0,6.5,,verified
+9,apex-1-gp,APEX-1 GP,Mercor,2026,Detect/Interpret,Text,Private,ACTIVE,S,8.5,8.5,8.5,9.0,9.5,8.0,8.0,7.5,,verified
+10,dayjob-healthcare,DayJob Healthcare,Surge AI,2026,Act/Coordinate,Agentic,Private,ACTIVE,S,8.5,8.5,8.5,9.5,9.5,8.0,7.5,7.0,,verified
+11,realm-pathology,REALM-Pathology,micro1,2026,Detect/Interpret,Agentic,Private,ACTIVE,S,8.5,8.5,8.5,9.0,9.5,8.0,9.0,6.5,,verified
+12,bedside-bench,Bedside Bench,Doximity,2026,Document/Communicate,Text,Private,ACTIVE,S,8.5,8.45,8.5,8.5,9.5,7.5,9.0,8.0,,verified
+13,medscribe,MedScribe,Vals AI & Protege,2026,Document/Communicate,Text,Private,ACTIVE,A,8.4,8.425,9.0,8.5,9.5,7.5,7.5,8.0,,verified
+14,protege-dermatology,Protege Dermatology,Protege,2026,Detect/Interpret,Multimodal,Private,ACTIVE,A,8.4,8.4,8.5,9.0,9.5,8.5,7.0,6.5,,verified
+15,agentehr,AgentEHR,Shanghai AI Lab / SJTU,2026,Act/Coordinate,Agentic,Gated,ACTIVE,A,8.3,8.275,7.5,9.0,9.0,8.5,7.5,8.0,,verified
+16,mlcr-aa,MLCR-AA,Wisedocs & Artificial Analysis,2026,Act/Coordinate,Text,Private,ACTIVE,A,8.3,8.25,9.0,9.0,9.0,6.5,7.5,8.0,,verified
+17,healthadminbench,HealthAdminBench,Stanford HAI / Kinetic Systems,2026,Act/Coordinate,Agentic,Private,ACTIVE,A,8.2,8.2,8.5,9.0,9.5,7.5,6.5,7.0,,verified
+18,patientagentbench,PatientAgentBench,Amazon Science / AWS,2026,Act/Coordinate,Agentic,Open,ACTIVE,A,7.6,7.625,4.0,9.0,9.5,8.5,8.5,8.5,,verified
+19,medhelm,MedHELM,Stanford CRFM,2025,Document/Communicate,Text,Gated,ACTIVE,A,7.6,7.55,7.0,8.0,8.0,7.0,7.0,9.0,HIGH_HARNESS_VARIANCE,verified
+20,healthbench-professional,HealthBench Professional,OpenAI,2026,Document/Communicate,Text,Open,ACTIVE,A,7.4,7.4,3.5,9.0,9.5,8.0,8.5,8.5,HIGH_HARNESS_VARIANCE,verified
+21,healthbench,HealthBench,OpenAI,2025,Document/Communicate,Text,Open,ACTIVE,A,7.2,7.15,3.0,9.0,9.0,8.0,8.0,8.5,,verified
+22,healthbench-hard,HealthBench Hard,OpenAI,2025,Document/Communicate,Text,Open,ACTIVE,A,7.1,7.05,3.0,9.0,9.0,8.0,8.0,7.5,,verified
+23,fhir-agentbench,FHIR-AgentBench,KAIST / Verily / MIT,2025,Act/Coordinate,Agentic,Gated,ACTIVE,B,6.9,6.875,4.0,8.5,8.5,7.5,6.5,7.5,,verified
+24,clinhallu,ClinHallu,Alibaba DAMO Academy,2026,Detect/Interpret,Multimodal,Open,ACTIVE,B,6.6,6.55,3.0,7.5,9.0,7.0,8.0,7.5,,verified
+25,medr-bench,MedR-Bench,Shanghai AI Lab / SJTU / CMUH,2025,Act/Coordinate,Text,Open,ACTIVE,B,6.2,6.175,3.0,7.5,7.5,7.0,6.5,7.5,,verified
+26,medxpertqa-mm,MedXpertQA (MM),Tsinghua University,2025,Detect/Interpret,Multimodal,Open,ACTIVE,B,5.6,5.55,3.0,6.0,8.0,7.0,3.0,7.0,,verified
+27,medxpertqa-text,MedXpertQA (Text),Tsinghua University,2025,Detect/Interpret,Text,Open,ACTIVE,B,5.5,5.45,3.0,5.5,8.0,7.0,3.0,7.0,,verified
+28,medcalc-bench,MedCalc-Bench,NIH NLM (Khandekar et al.),2024,Detect/Interpret,Text,Open,ACTIVE,C,4.9,5.4,2.0,6.0,6.0,9.0,4.0,6.0,PUBLIC_LEAK_CAP,verified
+29,agentclinic,AgentClinic,Schmidgall et al.,2024,Act/Coordinate,Agentic,Open,ACTIVE,C,4.7,4.65,2.0,7.0,5.0,5.0,4.0,6.0,PUBLIC_LEAK_CAP,verified
+30,med-halt,Med-HALT,"Pal, Umapathi, Sankarasubbu (Saama AI Research)",2023,Detect/Interpret,Text,Open,ACTIVE,C,3.3,3.3,2.0,3.0,2.0,4.0,5.0,6.0,PUBLIC_LEAK_CAP,verified
+31,medqa-usmle,MedQA (USMLE),Jin et al.,2020,Detect/Interpret,Text,Open,SATURATED,D,2.5,2.5,1.0,1.0,1.0,7.0,1.0,4.0,PUBLIC_LEAK_CAP|SATURATED_CEILING,verified
+32,medmcqa,MedMCQA,"Pal, Umapathi, Sankarasubbu",2022,Detect/Interpret,Text,Open,SATURATED,D,2.3,2.3,1.0,1.0,1.0,6.0,1.0,4.0,PUBLIC_LEAK_CAP|SATURATED_CEILING,verified
+33,pubmedqa,PubMedQA,Jin et al.,2019,Detect/Interpret,Text,Open,SATURATED,D,2.2,2.2,1.0,2.0,1.0,5.0,1.0,3.0,PUBLIC_LEAK_CAP|SATURATED_CEILING,verified
+34,mmlu-professional-medicine,MMLU Professional Medicine,Hendrycks et al.,2020,Detect/Interpret,Text,Open,SATURATED,D,1.9,1.85,0.0,1.0,1.0,6.0,1.0,2.0,PUBLIC_LEAK_CAP|SATURATED_CEILING,verified

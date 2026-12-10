@@ -1,0 +1,290 @@
+# MedBench Audit — Verified evaluation score records for claude-opus-4-6
+schema_version: 2
+model_id: claude-opus-4-6
+records:
+- benchmark_slug: medscribe
+  raw_score: 86.74
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Rubric Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: 1.94
+  evaluator_org: Vals AI
+  latency_sec_median: 54.32
+  cost_per_task_usd: 0.1151
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medscribe
+  notes: Vals AI medscribe leaderboard (platform, accuracy=86.74%).
+  evidence_tier: B
+  sample_size_n: 80
+  reasoning_tokens_median: 0
+  answer_tokens_median: 2877
+  eval_protocol:
+    scaffold_type: single_turn
+- benchmark_slug: medcode
+  raw_score: 48.24
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Coding Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: 2.05
+  evaluator_org: Vals AI
+  latency_sec_median: 4.06
+  cost_per_task_usd: 0.0062
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medcode
+  notes: Vals AI medcode leaderboard (platform, accuracy=48.24%).
+  evidence_tier: B
+  sample_size_n: 165
+  reasoning_tokens_median: 0
+  answer_tokens_median: 109
+  eval_protocol:
+    scaffold_type: single_turn
+- benchmark_slug: rcm-bench-1
+  raw_score: 87.85
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-10-15'
+  n_runs: 3
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Fireworks SII
+  latency_sec_median: null
+  cost_per_task_usd: 0.0829
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
+  notes: Fireworks SII RCM-Bench-1 verified score (87.85%) over 97 tasks x 3 runs (AWS Bedrock).
+  evidence_tier: A
+  sample_size_n: 97
+- benchmark_slug: physicianbench
+  raw_score: 31.7
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Pass@1 (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: other
+  evaluated_at: '2026-05-04'
+  n_runs: 3
+  ci_low: null
+  ci_high: null
+  stderr: 2.3
+  evaluator_org: Stanford HealthRex
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2605.02240
+  notes: 'PhysicianBench Table 2 (arXiv:2605.02240): Pass@1=31.7% (SE 2.3), Pass^3=18.0%, avg 25.2 turns.
+    Failure modes weighted by Table 4 Action Execution (output gap) and Clinical Reasoning shares * (1
+    - Pass@1).'
+  evidence_tier: A
+  sample_size_n: 100
+  pass_at_1: 31.7
+  pass_k_reliability: 18.0
+  pass_k_value: 3
+  eval_protocol:
+    scaffold_type: fhir_agent
+    max_turns: 25
+  failure_modes:
+    rates:
+      execution_tool_gap: 0.1188
+      critical_omission: 0.3442
+    counts: {}
+    sample_size_n: 100
+    source_url: https://arxiv.org/abs/2605.02240
+- benchmark_slug: medxpertqa-text
+  raw_score: 67.51
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: other
+  evaluated_at: '2026-11-27'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Shanghai AI Lab (Sage-Med Audit)
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2611.34575
+  notes: arXiv:2611.34575 Table 4 unified evaluation (temp=0.01, top_p=1e-4, score=67.51%).
+  evidence_tier: B
+  sample_size_n: 2450
+  eval_protocol:
+    temperature: 0.01
+    scaffold_type: single_turn
+- benchmark_slug: medxpertqa-mm
+  raw_score: 45.43
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: other
+  evaluated_at: '2026-11-27'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Shanghai AI Lab (Sage-Med Audit)
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2611.34575
+  notes: arXiv:2611.34575 Table 4 unified evaluation (temp=0.01, top_p=1e-4, score=45.43%).
+  evidence_tier: B
+  sample_size_n: 2000
+  eval_protocol:
+    temperature: 0.01
+    scaffold_type: single_turn
+- benchmark_slug: pubmedqa
+  raw_score: 63.6
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: other
+  evaluated_at: '2026-11-27'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Shanghai AI Lab (Sage-Med Audit)
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2611.34575
+  notes: arXiv:2611.34575 Table 5 unified clinical exam evaluation (63.6%).
+  evidence_tier: B
+  sample_size_n: 1000
+  eval_protocol:
+    temperature: 0.01
+    scaffold_type: single_turn
+- benchmark_slug: medqa-usmle
+  raw_score: 92.22
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: other
+  evaluated_at: '2026-11-27'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Shanghai AI Lab (Sage-Med Audit)
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2611.34575
+  notes: arXiv:2611.34575 Table 5 unified clinical exam evaluation (92.22%).
+  evidence_tier: B
+  sample_size_n: 1273
+  eval_protocol:
+    temperature: 0.01
+    scaffold_type: single_turn
+- benchmark_slug: medmcqa
+  raw_score: 87.77
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: other
+  evaluated_at: '2026-11-27'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Shanghai AI Lab (Sage-Med Audit)
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2611.34575
+  notes: arXiv:2611.34575 Table 5 unified clinical exam evaluation (87.77%).
+  evidence_tier: B
+  sample_size_n: null
+  eval_protocol:
+    temperature: 0.01
+    scaffold_type: single_turn
+- benchmark_slug: healthbench
+  raw_score: 46.7
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Rubric Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: other
+  evaluated_at: '2026-11-27'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Shanghai AI Lab (Sage-Med Audit)
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2611.34575
+  notes: arXiv:2611.34575 Table 6 independent HealthBench evaluation (46.7%).
+  evidence_tier: B
+  sample_size_n: 5000
+  eval_protocol:
+    temperature: 0.01
+    scaffold_type: multi_turn
+- benchmark_slug: clinhallu
+  raw_score: 76.2
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Macro Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: other
+  evaluated_at: '2026-11-27'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Shanghai AI Lab (Sage-Med Audit)
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2611.34575
+  notes: arXiv:2611.34575 Table 6 ClinHallu macro accuracy across 7,031 items (76.2%).
+  evidence_tier: B
+  sample_size_n: 7031
+  eval_protocol:
+    temperature: 0.01
+    scaffold_type: single_turn

@@ -23,6 +23,8 @@ records:
   evaluator_org: Fireworks SII
   latency_sec_median: null
   cost_per_task_usd: 0.0176
+  evidence_tier: B
+  sample_size_n: 525
 - benchmark_slug: healthadminbench
   raw_score: 16.79
   length_adjusted_score: null
@@ -44,6 +46,8 @@ records:
   evaluator_org: Fireworks SII
   latency_sec_median: 808.49
   cost_per_task_usd: 2.0852
+  evidence_tier: A
+  sample_size_n: 135
 - benchmark_slug: bedside-bench
   raw_score: 94.3
   length_adjusted_score: null
@@ -65,11 +69,13 @@ records:
   evaluator_org: Fireworks SII
   latency_sec_median: 78.7
   cost_per_task_usd: 0.0168
+  evidence_tier: A
+  sample_size_n: 500
 - benchmark_slug: medscribe
   raw_score: 85.9
   length_adjusted_score: null
   harness_range_pp: null
-  metric: Accuracy (%)
+  metric: Rubric Accuracy (%)
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
@@ -77,19 +83,24 @@ records:
   n_runs: 1
   ci_low: 82.28
   ci_high: 89.52
-  stderr: 1.847
+  stderr: 1.85
   evaluator_org: Vals AI
-  latency_sec_median: 189.0
+  latency_sec_median: 191.47
   cost_per_task_usd: 0.0077
   provenance_sha256: null
   verification_status: verified
   source_url: https://www.vals.ai/benchmarks/medscribe
-  notes: Vals AI Medscribe leaderboard (85.9%, stderr=1.847).
+  notes: Vals AI medscribe leaderboard (platform, accuracy=85.9%).
+  evidence_tier: B
+  sample_size_n: 80
+  answer_tokens_median: 11262
+  eval_protocol:
+    scaffold_type: single_turn
 - benchmark_slug: medcode
   raw_score: 51.31
   length_adjusted_score: null
   harness_range_pp: null
-  metric: Accuracy (%)
+  metric: Coding Accuracy (%)
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
@@ -97,14 +108,19 @@ records:
   n_runs: 1
   ci_low: 46.91
   ci_high: 55.71
-  stderr: 2.244
+  stderr: 2.24
   evaluator_org: Vals AI
-  latency_sec_median: 119.1
+  latency_sec_median: 123.09
   cost_per_task_usd: 0.0053
   provenance_sha256: null
   verification_status: verified
   source_url: https://www.vals.ai/benchmarks/medcode
-  notes: Vals AI Medcode leaderboard (51.31%, stderr=2.244).
+  notes: Vals AI medcode leaderboard (platform, accuracy=51.31%).
+  evidence_tier: B
+  sample_size_n: 165
+  answer_tokens_median: 7356
+  eval_protocol:
+    scaffold_type: single_turn
 - benchmark_slug: whbench
   raw_score: 84.81
   length_adjusted_score: null
@@ -125,3 +141,5 @@ records:
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/whbench
   notes: Align AI WHBench via Fireworks SII (score 84.81%, harm rate 2.1%, 3 runs).
+  evidence_tier: A
+  sample_size_n: 47

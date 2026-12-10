@@ -22,3 +22,15 @@ license_spdx: Proprietary
 verification_status: verified
 source_url: https://fireworks.ai/specialized-intelligence-index/healthcare
 notes: Google Gemini 4 Carbon verified on Fireworks SII Healthcare ($4/$20 per 1M tokens via Google Vertex).
+v3:
+  params_total_b: null
+  params_active_b: null
+  min_ram_gb_quantized: null
+  min_vram_gb_bf16: null
+  recommended_gpu_count: null
+  throughput_tok_per_sec: null
+  vision_capable: true
+  tool_calling_capable: true
+  deployment_profile: api_baa
+  effective_from: '2026-10-01'
+  effective_to: null

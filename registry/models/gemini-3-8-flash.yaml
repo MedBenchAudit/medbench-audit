@@ -1,0 +1,37 @@
+# MedBench Audit — Verified Wave 3 model (Gemini 3.8 Flash)
+schema_version: 2
+id: gemini-3-8-flash
+name: Gemini 3.8 Flash
+developer: Google
+open_weight: false
+license: Proprietary API
+parameter_count_b: null
+vram_gb: null
+vram_basis: null
+input_modalities:
+- text
+- image
+release_date: '2026-09-02'
+homepage_url: https://openrouter.ai/google/gemini-3.8-flash
+cohort: 2026-frontier
+input_cost_per_1m_usd: 0.825
+output_cost_per_1m_usd: 4.125
+hipaa_baa_posture: enterprise_api
+deployment_tier: api_only
+license_spdx: Proprietary
+verification_status: verified
+source_url: https://openrouter.ai/google/gemini-3.8-flash
+notes: Google Gemini 3.8 Flash ($0.825/$4.125 per 1M) verified on InclusionMed (37.68 overall), RCM-Bench-1
+  (90.23%), and Vals.
+v3:
+  params_total_b: null
+  params_active_b: null
+  min_ram_gb_quantized: null
+  min_vram_gb_bf16: null
+  recommended_gpu_count: null
+  throughput_tok_per_sec: null
+  vision_capable: true
+  tool_calling_capable: true
+  deployment_profile: api_baa
+  effective_from: '2026-09-02'
+  effective_to: null

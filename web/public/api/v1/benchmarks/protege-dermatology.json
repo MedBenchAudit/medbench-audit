@@ -175,6 +175,18 @@
       "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology"
     }
   ],
+  "v3": {
+    "sample_size_n": 504,
+    "public_release_date": "2026-11-01",
+    "fhir_native": false,
+    "sql_execution": false,
+    "rubric_v3": {
+      "execution_fidelity": 6.0,
+      "replication_integrity": 8.5,
+      "execution_rationale": "504 multimodal clinical dermatology images paired with case histories evaluated against specialist-certified criteria.",
+      "replication_rationale": "Held-out Fireworks SII suite reporting 3 independent runs and bootstrap bounds per evaluated model."
+    }
+  },
   "computed": {
     "raw_composite": 8.4,
     "effective_score": 8.4,
@@ -188,7 +200,7 @@
     "saturated_date": null,
     "max_harness_discrepancy_pp": null,
     "warning_chips": [],
-    "rank": 13,
+    "rank": 14,
     "default_pool": "clean",
     "n_scored": 6
   },

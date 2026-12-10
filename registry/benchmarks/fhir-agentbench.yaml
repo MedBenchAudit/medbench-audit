@@ -1,0 +1,161 @@
+# MedBench Audit record — verified Wave 3 clinical benchmark (fhir-agentbench)
+schema_version: 2
+slug: fhir-agentbench
+name: FHIR-AgentBench
+full_name: FHIR-AgentBench Interoperable HL7 FHIR EHR Question Answering & Agentic Retrieval
+aliases: []
+steward: KAIST / Verily / MIT
+release_year: 2025
+version: '1.0'
+license: CC-BY-4.0
+homepage_url: https://arxiv.org/abs/2509.19319
+paper_url: https://arxiv.org/abs/2509.19319
+repo_url: null
+clinical_task_tier: Act/Coordinate
+modality: Agentic
+construct:
+  modality: ehr_tool_agent
+  risk_tier: clinical_decision_support
+  failure_modes:
+  - omission
+  - hallucination
+specialties:
+- EHR Workflows
+- Clinical Data Retrieval
+- General Medicine
+access: Gated
+status: active
+jurisdiction: US
+languages:
+- en
+n_items: 2931
+grading_method: Answer correctness evaluated via calibrated LLM judge (97% human physician-audited agreement
+  on 500 samples) plus FHIR resource precision/recall
+harnesses: []
+reproduce:
+- label: FHIR-AgentBench Paper (arXiv:2509.19319)
+  url: https://arxiv.org/abs/2509.19319
+parent_benchmark: null
+exclude_from_true_index_pool: false
+axes:
+  privacy:
+    score: 4.0
+    risk_level: moderate
+    rationale: Grounds 2,931 real-world patient chart questions in standardized HL7 FHIR R4 bundles derived
+      from de-identified clinical data.
+    evidence_urls:
+    - https://arxiv.org/abs/2509.19319
+  originality:
+    score: 8.5
+    risk_level: low
+    rationale: Compares single-turn query generation, retrieval, and multi-turn Python code execution
+      over nested FHIR resource graphs.
+    evidence_urls:
+    - https://arxiv.org/abs/2509.19319
+  freshness:
+    score: 8.5
+    risk_level: low
+    rationale: Published in September 2025 evaluating 2025 tool-calling and FHIR R4 interoperability workflows.
+    evidence_urls:
+    - https://arxiv.org/abs/2509.19319
+  grading:
+    score: 7.5
+    risk_level: low
+    rationale: Audited 500-sample manual review confirms 97% evaluator agreement for clinical free-text
+      answer correctness alongside exact resource recall.
+    evidence_urls:
+    - https://arxiv.org/abs/2509.19319
+  safety:
+    score: 6.5
+    risk_level: moderate
+    rationale: Measures factual grounding against interoperable patient records to limit fabricated lab
+      or medication assertions.
+    evidence_urls:
+    - https://arxiv.org/abs/2509.19319
+  scope:
+    score: 7.5
+    risk_level: low
+    rationale: 2,931 clinically grounded FHIR queries spanning Condition, Observation, MedicationRequest,
+      Procedure, and Encounter schemas.
+    evidence_urls:
+    - https://arxiv.org/abs/2509.19319
+saturation:
+  metric: Multi-Turn Answer Correctness (%)
+  noise_ceiling_low: null
+  noise_ceiling_high: null
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 50.0
+  saturated_override: false
+  trajectory:
+  - date: '2025-09-12'
+    sota: 50.0
+    model: o4-mini
+    verification_status: verified
+    source_url: https://arxiv.org/abs/2509.19319
+  verification_status: verified
+saturation_history:
+- date: '2025-09-12'
+  model_id: o4-mini
+  score_pct: 50.0
+  source_url: https://arxiv.org/abs/2509.19319
+timeline:
+- date: '2025-09-12'
+  type: release
+  title: FHIR-AgentBench released (arXiv:2509.19319) with 2,931 HL7 FHIR R4 clinical questions
+  url: https://arxiv.org/abs/2509.19319
+  verification_status: verified
+evidence:
+- evidence_type: harness_variant
+  source_url: https://arxiv.org/abs/2509.19319
+  observed_date: '2025-09-12'
+  delta_pp: 30.0
+  summary: o4-mini answer correctness jumps from 20.0% (multi-turn retriever) to 50.0% (+30.0 pp) when
+    granted multi-turn retriever + Python code execution.
+citation:
+  key: fhir_agentbench_2025
+  entry_type: misc
+  title: 'FHIR-AgentBench: Benchmarking LLM Agents for Realistic Interoperable EHR Question Answering'
+  authors:
+  - G. Lee
+  - E. Bach
+  - E. Yang
+  - T. Pollard
+  - A. Johnson
+  - E. Choi
+  - J. H. Lee
+  - et al.
+  year: 2025
+  venue: arXiv:2509.19319
+  arxiv_id: '2509.19319'
+  doi: null
+  url: https://arxiv.org/abs/2509.19319
+  verification_status: verified
+graveyard_note: null
+verification_status: verified
+source_url: https://arxiv.org/abs/2509.19319
+last_audited: '2026-12-10'
+auditors:
+- MedBench Audit Editorial Team
+clinical_rubric_profile:
+  rubric_type: deterministic_ehr_state
+  grader_method: hybrid
+  physician_baseline_pct: null
+  inter_rater_agreement: 97% evaluator-human agreement on 500 sampled items
+  specialties:
+  - multi_specialty
+  chai_assurance_pillars:
+  - clinical_validity
+  - usability_and_latency
+v3:
+  sample_size_n: 2931
+  public_release_date: '2025-09-12'
+  fhir_native: true
+  sql_execution: false
+  rubric_v3:
+    execution_fidelity: 8.0
+    replication_integrity: 7.5
+    execution_rationale: Requires multi-turn HL7 FHIR R4 bundle retrieval and programmatic Python execution
+      over 2,931 interoperable patient cases.
+    replication_rationale: Published peer-reviewed methodology reporting huge +17 to +30 pp scaffold sensitivity
+      across single-turn and code agents.

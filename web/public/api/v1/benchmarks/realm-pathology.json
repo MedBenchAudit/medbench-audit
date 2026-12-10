@@ -197,6 +197,18 @@
       "source_url": "https://www.micro1.ai/benchmark/realm-pathology"
     }
   ],
+  "v3": {
+    "sample_size_n": 50,
+    "public_release_date": "2026-09-01",
+    "fhir_native": false,
+    "sql_execution": false,
+    "rubric_v3": {
+      "execution_fidelity": 6.5,
+      "replication_integrity": 8.5,
+      "execution_rationale": "50 specialist surgical pathology workflows evaluated across microscopic interpretation and structured reporting rubrics.",
+      "replication_rationale": "Independent Fireworks SII and micro1 replication runs with narrow multi-run intervals."
+    }
+  },
   "computed": {
     "raw_composite": 8.5,
     "effective_score": 8.5,
@@ -210,7 +222,7 @@
     "saturated_date": null,
     "max_harness_discrepancy_pp": null,
     "warning_chips": [],
-    "rank": 10,
+    "rank": 11,
     "default_pool": "clean",
     "n_scored": 16
   },

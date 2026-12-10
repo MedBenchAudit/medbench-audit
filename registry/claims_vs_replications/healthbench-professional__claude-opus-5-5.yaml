@@ -1,0 +1,12 @@
+# MedBench Audit — Verified claim vs. replication pair (claude-opus-5-5 / healthbench-professional)
+model_id: claude-opus-5-5
+benchmark_slug: healthbench-professional
+self_reported_score: 71.4
+independent_score: 60.72
+self_report_url: https://arxiv.org/abs/2604.27470
+independent_url: https://inclusionmed.ai/
+self_report_protocol:
+  scaffold_type: single_turn
+independent_protocol:
+  reasoning_effort: high
+  scaffold_type: single_turn

@@ -22,6 +22,8 @@ records:
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/whbench
   notes: Align AI WHBench via Fireworks SII (score 85.27%, harm rate 1.4%, 3 runs).
+  evidence_tier: A
+  sample_size_n: 47
 - benchmark_slug: realm-pathology
   raw_score: 76.36
   length_adjusted_score: null
@@ -42,6 +44,8 @@ records:
   verification_status: verified
   source_url: https://www.micro1.ai/benchmark/realm-pathology
   notes: micro1 REALM-Pathology mean reward (76.36% across 50 pathology tasks × 3 rollouts).
+  evidence_tier: A
+  sample_size_n: 50
 - benchmark_slug: healthadminbench
   raw_score: 36.3
   length_adjusted_score: null
@@ -62,3 +66,5 @@ records:
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthadminbench
   notes: HealthAdminBench strict task success rate (36.30%, 135 tasks × 3 runs).
+  evidence_tier: A
+  sample_size_n: 135

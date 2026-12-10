@@ -1,0 +1,36 @@
+# MedBench Audit — Verified Wave 3 model (Ling-3.0-flash-Sante)
+schema_version: 2
+id: ling-3-0-flash-sante
+name: Ling-3.0-flash-Sante
+developer: Ant Group / inclusionAI
+open_weight: true
+license: MIT
+parameter_count_b: 124.0
+vram_gb: null
+vram_basis: 124B total / 5.1B active MoE deployed on 4x141GB H200 or 8x80GB GPUs per model card
+input_modalities:
+- text
+release_date: '2026-10-19'
+homepage_url: https://huggingface.co/inclusionAI/Ling-3.0-flash-Sante
+cohort: 2026-frontier
+input_cost_per_1m_usd: null
+output_cost_per_1m_usd: null
+hipaa_baa_posture: self_host_only
+deployment_tier: open_weights_enterprise_gpu
+license_spdx: MIT
+verification_status: verified
+source_url: https://huggingface.co/inclusionAI/Ling-3.0-flash-Sante
+notes: Open-weight medical MoE (124B total, 5.1B active, 256K context, MIT) evaluated on Vals MedScribe
+  & MedCode.
+v3:
+  params_total_b: 124.0
+  params_active_b: 5.1
+  min_ram_gb_quantized: 80.0
+  min_vram_gb_bf16: 256.0
+  recommended_gpu_count: 4
+  throughput_tok_per_sec: null
+  vision_capable: false
+  tool_calling_capable: true
+  deployment_profile: cluster_self_host
+  effective_from: '2026-10-19'
+  effective_to: null

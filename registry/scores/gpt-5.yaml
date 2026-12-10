@@ -22,6 +22,8 @@ records:
   evaluator_org: null
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: C
+  sample_size_n: 5000
 - benchmark_slug: healthbench-hard
   raw_score: 46.2
   length_adjusted_score: null
@@ -42,6 +44,8 @@ records:
   evaluator_org: OpenAI
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: D
+  sample_size_n: 1000
 - benchmark_slug: medhelm
   raw_score: 70.3
   length_adjusted_score: null
@@ -62,6 +66,8 @@ records:
   evaluator_org: Stanford HAI
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: B
+  sample_size_n: null
 - benchmark_slug: shanghai-medbench-v4
   raw_score: 54.9
   length_adjusted_score: null
@@ -82,11 +88,13 @@ records:
   evaluator_org: Academic Paper
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: B
+  sample_size_n: null
 - benchmark_slug: medscribe
   raw_score: 83.65
   length_adjusted_score: null
   harness_range_pp: null
-  metric: Accuracy (%)
+  metric: Rubric Accuracy (%)
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
@@ -94,19 +102,25 @@ records:
   n_runs: 1
   ci_low: 79.86
   ci_high: 87.44
-  stderr: 1.936
+  stderr: 1.94
   evaluator_org: Vals AI
-  latency_sec_median: 194.4
+  latency_sec_median: 184.54
   cost_per_task_usd: 0.1015
   provenance_sha256: null
   verification_status: verified
   source_url: https://www.vals.ai/benchmarks/medscribe
-  notes: Vals AI Medscribe leaderboard (83.65%, stderr=1.936).
+  notes: Vals AI medscribe leaderboard (platform, accuracy=83.65%).
+  evidence_tier: B
+  sample_size_n: 80
+  reasoning_tokens_median: 7996
+  answer_tokens_median: 1571
+  eval_protocol:
+    scaffold_type: single_turn
 - benchmark_slug: medcode
   raw_score: 49.63
   length_adjusted_score: null
   harness_range_pp: null
-  metric: Accuracy (%)
+  metric: Coding Accuracy (%)
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
@@ -114,11 +128,16 @@ records:
   n_runs: 1
   ci_low: 45.52
   ci_high: 53.74
-  stderr: 2.098
+  stderr: 2.1
   evaluator_org: Vals AI
-  latency_sec_median: 54.9
+  latency_sec_median: 58.27
   cost_per_task_usd: 0.0459
   provenance_sha256: null
   verification_status: verified
   source_url: https://www.vals.ai/benchmarks/medcode
-  notes: Vals AI Medcode leaderboard (49.63%, stderr=2.098).
+  notes: Vals AI medcode leaderboard (platform, accuracy=49.63%).
+  evidence_tier: B
+  sample_size_n: 165
+  answer_tokens_median: 3229
+  eval_protocol:
+    scaffold_type: single_turn

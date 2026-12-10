@@ -1,5 +1,174 @@
 {
   "$defs": {
+    "EvalProtocol": {
+      "additionalProperties": false,
+      "description": "Structured inference & harness protocol attached to a v3 evaluation record.",
+      "properties": {
+        "reasoning_effort": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reasoning Effort"
+        },
+        "temperature": {
+          "anyOf": [
+            {
+              "maximum": 2.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Temperature"
+        },
+        "top_p": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "maximum": 1.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Top P"
+        },
+        "thinking_enabled": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Thinking Enabled"
+        },
+        "quantization": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quantization"
+        },
+        "scaffold_type": {
+          "anyOf": [
+            {
+              "enum": [
+                "single_turn",
+                "multi_turn",
+                "tool_loop",
+                "python_sandbox",
+                "fhir_agent"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scaffold Type"
+        },
+        "max_turns": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Turns"
+        },
+        "judge_model_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Judge Model Id"
+        }
+      },
+      "title": "EvalProtocol",
+      "type": "object"
+    },
+    "FailureModeBreakdown": {
+      "additionalProperties": false,
+      "description": "Structured failure rates or counts across the 5 clinical failure classes.",
+      "properties": {
+        "rates": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "propertyNames": {
+            "enum": [
+              "commission_harm",
+              "critical_omission",
+              "execution_tool_gap",
+              "calibration_hedging",
+              "grounding_fabrication"
+            ]
+          },
+          "title": "Rates",
+          "type": "object"
+        },
+        "counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "propertyNames": {
+            "enum": [
+              "commission_harm",
+              "critical_omission",
+              "execution_tool_gap",
+              "calibration_hedging",
+              "grounding_fabrication"
+            ]
+          },
+          "title": "Counts",
+          "type": "object"
+        },
+        "sample_size_n": {
+          "minimum": 1,
+          "title": "Sample Size N",
+          "type": "integer"
+        },
+        "source_url": {
+          "title": "Source Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sample_size_n",
+        "source_url"
+      ],
+      "title": "FailureModeBreakdown",
+      "type": "object"
+    },
     "ScoreRecordV2": {
       "additionalProperties": false,
       "description": "Schema version 2 score measurement separating raw and length-adjusted scores.",
@@ -201,6 +370,126 @@
           ],
           "default": null,
           "title": "Notes"
+        },
+        "evidence_tier": {
+          "anyOf": [
+            {
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Tier"
+        },
+        "sample_size_n": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sample Size N"
+        },
+        "pass_at_1": {
+          "anyOf": [
+            {
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pass At 1"
+        },
+        "pass_k_reliability": {
+          "anyOf": [
+            {
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pass K Reliability"
+        },
+        "pass_k_value": {
+          "anyOf": [
+            {
+              "minimum": 2,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pass K Value"
+        },
+        "reasoning_tokens_median": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reasoning Tokens Median"
+        },
+        "answer_tokens_median": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Answer Tokens Median"
+        },
+        "eval_protocol": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvalProtocol"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "failure_modes": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FailureModeBreakdown"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [

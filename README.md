@@ -10,7 +10,7 @@
 
 ## Architecture
 
-- **Registry (`registry/`):** Human-audited `schema_version: 2` YAML files for 26 active Golden Core medical AI benchmarks (+21 queued backlog suites), 39 representative models (2025 & 2026 cohorts, closed and open-weight, including 7 ranked open-weight models in the Clean Pool), 200 verified score records, 6 empirical harness discrepancy records, and a machine-readable public dispute ledger (`registry/disputes/`).
+- **Registry (`registry/`):** Human-audited `schema_version: 2` YAML files (with `v3` hardware/psychometric extensions) for 34 active Golden Core medical AI benchmarks (+19 queued backlog suites), 66 representative models (2025 & 2026 cohorts, closed and open-weight, including 12 ranked open-weight models in the Clean Pool), 373 verified score records, 6 empirical harness discrepancy records, 8 claim-vs-replication records (`registry/claims_vs_replications/`), and a machine-readable public dispute ledger (`registry/disputes/`).
 - **Engine (`engine/`):** Python 3.11+ Pydantic v2 (`schema_version: 1` & `2`) validator, deterministic 6-axis weighted scorer with veto caps, Clinical True Index v1 & Exam-Maxxing Boost calculator, SVG integrity badge generator, frozen `/api/v1/` + `/api/v2/` JSON & JSON Schema generators, Parquet/CSV bulk research exports, deterministic `audit-snapshot.lock.json` lockfile builder, and canonical provenance importers (`ingest-receipt`, `ingest-medeval`, `ingest-inspect`).
 - **Frontend (`web/`):** Astro 5 (`output: "static"`) + React 19 interactive islands + Tailwind CSS v4 + Apache ECharts + Fuse.js. Deploys cleanly to Cloudflare Pages (`web/dist`) with zero runtime backend.
 

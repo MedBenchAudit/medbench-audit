@@ -179,6 +179,18 @@
       "source_url": "https://arxiv.org/abs/2604.27470"
     }
   ],
+  "v3": {
+    "sample_size_n": 525,
+    "public_release_date": "2026-04-30",
+    "fhir_native": false,
+    "sql_execution": false,
+    "rubric_v3": {
+      "execution_fidelity": 6.0,
+      "replication_integrity": 8.5,
+      "execution_rationale": "525 clinician-workflow conversations scored with explicit length-penalized rubrics against a 43.7% physician baseline.",
+      "replication_rationale": "Independently replicated across Fireworks SII, Artificial Analysis, InclusionMed, and OpenAI reference runs."
+    }
+  },
   "computed": {
     "raw_composite": 7.4,
     "effective_score": 7.4,
@@ -196,9 +208,9 @@
     "warning_chips": [
       "High Variance"
     ],
-    "rank": 17,
+    "rank": 20,
     "default_pool": "clean",
-    "n_scored": 15
+    "n_scored": 29
   },
   "bibtex": "@misc{healthbench_professional_2026,\n  title = {HealthBench Professional: Evaluating Large Language Models on Real Clinician Chats},\n  author = {Rebecca Soskin Hicks and Mikhail Trofimov and Dominick Lim and Rahul K. Arora and et al.},\n  year = {2026},\n  eprint = {2604.27470},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2604.27470},\n}"
 }

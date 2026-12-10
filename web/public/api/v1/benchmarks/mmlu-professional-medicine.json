@@ -22,7 +22,7 @@
   "languages": [
     "en"
   ],
-  "n_items": null,
+  "n_items": 272,
   "grading_method": "Deterministic 4-option (A/B/C/D) multiple-choice exact match",
   "harnesses": [
     "inspect_ai",
@@ -222,6 +222,18 @@
       "source_url": "https://arxiv.org/html/2507.05201v3"
     }
   ],
+  "v3": {
+    "sample_size_n": 272,
+    "public_release_date": "2020-09-07",
+    "fhir_native": false,
+    "sql_execution": false,
+    "rubric_v3": {
+      "execution_fidelity": 1.5,
+      "replication_integrity": 5.5,
+      "execution_rationale": "272 static pre-2021 multiple-choice exam questions with documented answer-key memorization.",
+      "replication_rationale": "Replicated in legacy harnesses; high pretraining leakage weakens discriminative validity."
+    }
+  },
   "computed": {
     "raw_composite": 1.85,
     "effective_score": 1.9,
@@ -241,7 +253,7 @@
       "Vetoed",
       "Saturated"
     ],
-    "rank": 26,
+    "rank": 34,
     "default_pool": "exposed",
     "n_scored": 5
   },

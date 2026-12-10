@@ -182,6 +182,18 @@
       "source_url": "https://arxiv.org/abs/2605.02240"
     }
   ],
+  "v3": {
+    "sample_size_n": 100,
+    "public_release_date": "2026-05-04",
+    "fhir_native": true,
+    "sql_execution": false,
+    "rubric_v3": {
+      "execution_fidelity": 9.5,
+      "replication_integrity": 9.0,
+      "execution_rationale": "100 long-horizon consultation tasks executed against a live HAPI HL7 FHIR R4 server with Pass^3 deterministic state verification.",
+      "replication_rationale": "Stanford HealthRex primary paper and independent InclusionMed EHR agent runs publish transparent Pass@1 and Pass^3 results."
+    }
+  },
   "computed": {
     "raw_composite": 8.7,
     "effective_score": 8.7,
@@ -197,7 +209,7 @@
     "warning_chips": [],
     "rank": 3,
     "default_pool": "clean",
-    "n_scored": 0
+    "n_scored": 22
   },
   "bibtex": "@misc{physicianbench_2026,\n  title = {PhysicianBench: Evaluating LLM Agents in Real-World EHR Environments},\n  author = {Ruoqi Liu and Imran Q. Mohiuddin and Austin J. Schoeffler and Kavita Renduchintala and et al.},\n  year = {2026},\n  eprint = {2605.02240},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2605.02240},\n}"
 }

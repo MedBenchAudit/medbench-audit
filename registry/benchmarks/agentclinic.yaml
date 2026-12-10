@@ -147,3 +147,15 @@ clinical_rubric_profile:
   - clinical_validity
   - safety_critical_failures
   - usability_and_latency
+v3:
+  sample_size_n: null
+  public_release_date: '2024-05-13'
+  fhir_native: false
+  sql_execution: false
+  rubric_v3:
+    execution_fidelity: 6.0
+    replication_integrity: 7.5
+    execution_rationale: Multi-turn LLM patient and measurement dialogue loop testing diagnostic inquiry
+      without live FHIR servers.
+    replication_rationale: Open GitHub codebase replicated across peer papers, tempered by patient/judge
+      simulator drift.

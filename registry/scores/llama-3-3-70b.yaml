@@ -22,6 +22,8 @@ records:
   evaluator_org: Stanford HAI
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: B
+  sample_size_n: null
 - benchmark_slug: medmcqa
   raw_score: 71.3
   length_adjusted_score: null
@@ -42,6 +44,8 @@ records:
   evaluator_org: Academic Paper
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: B
+  sample_size_n: null
 - benchmark_slug: medqa-usmle
   raw_score: 76.8
   length_adjusted_score: null
@@ -62,6 +66,8 @@ records:
   evaluator_org: Academic Paper
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: B
+  sample_size_n: 1273
 - benchmark_slug: pubmedqa
   raw_score: 78.1
   length_adjusted_score: null
@@ -82,3 +88,29 @@ records:
   evaluator_org: Academic Paper
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: B
+  sample_size_n: 1000
+- benchmark_slug: fhir-agentbench
+  raw_score: 46.0
+  length_adjusted_score: null
+  harness_range_pp: 29.0
+  metric: Multi-Turn Answer Correctness (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: other
+  evaluated_at: '2025-09-12'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: KAIST / Verily / MIT
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2509.19319
+  notes: FHIR-AgentBench Table 1 Multi-turn+Retriever+Code answer correctness (46.0%, N=2,931).
+  evidence_tier: B
+  sample_size_n: 2931
+  eval_protocol:
+    scaffold_type: fhir_agent

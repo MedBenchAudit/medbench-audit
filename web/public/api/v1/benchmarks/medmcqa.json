@@ -239,6 +239,18 @@
       "source_url": "https://arxiv.org/html/2507.05201v3"
     }
   ],
+  "v3": {
+    "sample_size_n": null,
+    "public_release_date": "2022-03-27",
+    "fhir_native": false,
+    "sql_execution": false,
+    "rubric_v3": {
+      "execution_fidelity": 1.5,
+      "replication_integrity": 6.5,
+      "execution_rationale": "Static 4-option Indian medical entrance MCQs with zero clinical tool or dialogue interaction.",
+      "replication_rationale": "Ubiquitously replicated but heavily exposed to pretraining ingestion and prompt-formatting variance."
+    }
+  },
   "computed": {
     "raw_composite": 2.3,
     "effective_score": 2.3,
@@ -258,9 +270,9 @@
       "Vetoed",
       "Saturated"
     ],
-    "rank": 24,
+    "rank": 32,
     "default_pool": "exposed",
-    "n_scored": 6
+    "n_scored": 12
   },
   "bibtex": "@misc{medmcqa_2022,\n  title = {MedMCQA : A Large-scale Multi-Subject Multi-Choice Dataset for Medical domain Question Answering},\n  author = {Ankit Pal and Logesh Kumar Umapathi and Malaikannan Sankarasubbu},\n  year = {2022},\n  eprint = {2203.14371},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2203.14371},\n}"
 }

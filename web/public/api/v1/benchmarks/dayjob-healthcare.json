@@ -170,6 +170,18 @@
       "source_url": "https://arxiv.org/abs/2610.01306"
     }
   ],
+  "v3": {
+    "sample_size_n": 50,
+    "public_release_date": "2026-10-01",
+    "fhir_native": false,
+    "sql_execution": false,
+    "rubric_v3": {
+      "execution_fidelity": 7.5,
+      "replication_integrity": 8.0,
+      "execution_rationale": "Simulates multi-step healthcare file triage and premature-request handling over sandboxed artifact workspaces.",
+      "replication_rationale": "Peer-reviewed Oct 2026 benchmark independently executed across frontier labs with deterministic rubric checks."
+    }
+  },
   "computed": {
     "raw_composite": 8.5,
     "effective_score": 8.5,
@@ -183,7 +195,7 @@
     "saturated_date": null,
     "max_harness_discrepancy_pp": null,
     "warning_chips": [],
-    "rank": 9,
+    "rank": 10,
     "default_pool": "clean",
     "n_scored": 2
   },

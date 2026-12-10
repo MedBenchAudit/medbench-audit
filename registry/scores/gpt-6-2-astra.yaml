@@ -23,6 +23,8 @@ records:
   evaluator_org: Artificial Analysis
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: B
+  sample_size_n: 5000
 - benchmark_slug: healthbench-professional
   raw_score: 67.1
   length_adjusted_score: 67.1
@@ -44,6 +46,8 @@ records:
   evaluator_org: OpenAI
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: B
+  sample_size_n: 525
 - benchmark_slug: mlcr-aa
   raw_score: 39.4
   length_adjusted_score: null
@@ -65,6 +69,8 @@ records:
   evaluator_org: Artificial Analysis
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: B
+  sample_size_n: null
 - benchmark_slug: realm-pathology
   raw_score: 71.6
   length_adjusted_score: null
@@ -85,11 +91,13 @@ records:
   evaluator_org: micro1
   latency_sec_median: null
   cost_per_task_usd: null
+  evidence_tier: A
+  sample_size_n: 50
 - benchmark_slug: rcm-bench-1
   raw_score: 84.14
   length_adjusted_score: null
   harness_range_pp: null
-  metric: Task Pass Rate (%)
+  metric: Overall Score (%)
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
@@ -104,4 +112,6 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
-  notes: Commure RCM-Bench-1 via Fireworks SII (84.14% pass rate across 97 tasks × 3 runs).
+  notes: Fireworks SII RCM-Bench-1 verified score (84.14%) over 97 tasks x 3 runs (OpenAI).
+  evidence_tier: A
+  sample_size_n: 97

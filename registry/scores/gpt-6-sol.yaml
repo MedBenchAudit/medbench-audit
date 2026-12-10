@@ -1,0 +1,100 @@
+# MedBench Audit — Verified evaluation score records for gpt-6-sol
+schema_version: 2
+model_id: gpt-6-sol
+records:
+- benchmark_slug: medscribe
+  raw_score: 82.03
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Rubric Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: 1.94
+  evaluator_org: Vals AI
+  latency_sec_median: 81.14
+  cost_per_task_usd: 0.0831
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medscribe
+  notes: Vals AI medscribe leaderboard (platform, accuracy=82.03%).
+  evidence_tier: B
+  sample_size_n: 80
+  reasoning_tokens_median: 6079
+  answer_tokens_median: 1128
+  eval_protocol:
+    scaffold_type: single_turn
+- benchmark_slug: medcode
+  raw_score: 47.07
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Coding Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: 2.12
+  evaluator_org: Vals AI
+  latency_sec_median: 62.71
+  cost_per_task_usd: 0.0858
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medcode
+  notes: Vals AI medcode leaderboard (platform, accuracy=47.07%).
+  evidence_tier: B
+  sample_size_n: 165
+  reasoning_tokens_median: 5804
+  answer_tokens_median: 67
+  eval_protocol:
+    scaffold_type: single_turn
+- benchmark_slug: rcm-bench-1
+  raw_score: 81.53
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-10-15'
+  n_runs: 3
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Fireworks SII
+  latency_sec_median: null
+  cost_per_task_usd: 0.0305
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
+  notes: Fireworks SII RCM-Bench-1 verified score (81.53%) over 97 tasks x 3 runs (OpenAI).
+  evidence_tier: A
+  sample_size_n: 97
+- benchmark_slug: healthbench-professional
+  raw_score: 60.8
+  length_adjusted_score: 60.8
+  harness_range_pp: null
+  metric: Length-Adjusted Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: HealthBench Professional Tracker
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://healthbenchprofessional.com/models/gpt-6-sol
+  notes: HealthBench Professional verified score (60.8%) from primary tracker.
+  evidence_tier: B
+  sample_size_n: 525

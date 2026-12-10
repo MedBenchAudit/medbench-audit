@@ -1,3 +1,4 @@
+# MedBench Audit model
 schema_version: 2
 id: o3
 name: o3
@@ -21,3 +22,15 @@ output_cost_per_1m_usd: 8.0
 hipaa_baa_posture: enterprise_api
 deployment_tier: api_only
 license_spdx: Proprietary
+v3:
+  params_total_b: null
+  params_active_b: null
+  min_ram_gb_quantized: null
+  min_vram_gb_bf16: null
+  recommended_gpu_count: null
+  throughput_tok_per_sec: null
+  vision_capable: true
+  tool_calling_capable: true
+  deployment_profile: api_baa
+  effective_from: '2025-04-01'
+  effective_to: null

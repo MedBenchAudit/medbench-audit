@@ -27,7 +27,7 @@ status: saturated
 jurisdiction: US / Global
 languages:
 - en
-n_items: null
+n_items: 272
 grading_method: Deterministic 4-option (A/B/C/D) multiple-choice exact match
 harnesses:
 - inspect_ai
@@ -173,3 +173,15 @@ clinical_rubric_profile:
   - general_medicine
   chai_assurance_pillars:
   - clinical_validity
+v3:
+  sample_size_n: 272
+  public_release_date: '2020-09-07'
+  fhir_native: false
+  sql_execution: false
+  rubric_v3:
+    execution_fidelity: 1.5
+    replication_integrity: 5.5
+    execution_rationale: 272 static pre-2021 multiple-choice exam questions with documented answer-key
+      memorization.
+    replication_rationale: Replicated in legacy harnesses; high pretraining leakage weakens discriminative
+      validity.

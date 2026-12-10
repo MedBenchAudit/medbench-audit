@@ -23,7 +23,7 @@
   "languages": [
     "en"
   ],
-  "n_items": null,
+  "n_items": 5000,
   "grading_method": "Automated LLM-as-a-judge (GPT-4.1 reference) over 48,562 physician-authored rubric criteria",
   "harnesses": [
     "inspect_ai"
@@ -205,6 +205,18 @@
       "source_url": "https://www.medrxiv.org/content/10.1101/2025.08.20.25333981v1.full-text"
     }
   ],
+  "v3": {
+    "sample_size_n": 5000,
+    "public_release_date": "2025-05-13",
+    "fhir_native": false,
+    "sql_execution": false,
+    "rubric_v3": {
+      "execution_fidelity": 5.5,
+      "replication_integrity": 8.5,
+      "execution_rationale": "5,000 multi-turn healthcare dialogues graded against 48,562 physician-authored rubric items without live EHR tools.",
+      "replication_rationale": "Widely replicated by Artificial Analysis, Inspect AI, and academic papers with transparent judge documentation."
+    }
+  },
   "computed": {
     "raw_composite": 7.15,
     "effective_score": 7.2,
@@ -218,9 +230,9 @@
     "saturated_date": null,
     "max_harness_discrepancy_pp": 0.2,
     "warning_chips": [],
-    "rank": 18,
+    "rank": 21,
     "default_pool": "clean",
-    "n_scored": 11
+    "n_scored": 18
   },
   "bibtex": "@misc{healthbench_2025,\n  title = {HealthBench: Evaluating Large Language Models Towards Improved Human Health},\n  author = {Rahul K. Arora and Jason Wei and Rebecca Soskin Hicks and Preston Bowman and Joaquin Quiñonero-Candela and et al.},\n  year = {2025},\n  eprint = {2505.08775},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2505.08775},\n}"
 }

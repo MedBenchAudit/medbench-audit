@@ -22,7 +22,13 @@ from engine.ingest import (
     ingest_receipt_file,
 )
 from engine.probe_metadata import probe_missing_metadata
-from engine.schemas import RegistryError, find_unverified, find_v2_schema_gaps, load_registry
+from engine.schemas import (
+    RegistryError,
+    find_unverified,
+    find_v2_schema_gaps,
+    find_v3_coverage_gaps,
+    load_registry,
+)
 from engine.signoff import generate_signoff
 from engine.strict_gaps import generate_strict_gaps_report
 from engine.verify_citations import verify_citations
@@ -36,6 +42,7 @@ def _cmd_validate(
     strict: bool,
     report_path: Path | None = None,
     require_v2: bool = False,
+    require_v3: bool = False,
 ) -> int:
     try:
         reg = load_registry(registry_dir)
@@ -51,7 +58,16 @@ def _cmd_validate(
     print(
         f"OK: {len(reg.benchmarks)} benchmarks{backlog_note}, {len(reg.models)} models, "
         f"{len(reg.scores)} score records, {len(reg.discrepancies)} discrepancies, "
-        f"{len(reg.disputes)} disputes"
+        f"{len(reg.disputes)} disputes, {len(reg.claims_vs_replications)} claims-vs-replications"
+    )
+    v3_benches = sum(1 for b in reg.benchmarks.values() if getattr(b, "v3", None) is not None)
+    v3_models = sum(1 for m in reg.models.values() if getattr(m, "v3", None) is not None)
+    v3_scores = sum(1 for _, s in reg.scores if getattr(s, "evidence_tier", None) is not None)
+    print(
+        f"V3 COVERAGE: benchmarks={v3_benches}/{len(reg.benchmarks)}, "
+        f"models={v3_models}/{len(reg.models)}, "
+        f"scores_with_tier={v3_scores}/{len(reg.scores)}, "
+        f"claims_vs_replications={len(reg.claims_vs_replications)}"
     )
     has_any_v2 = any(
         isinstance(d, dict) and d.get("schema_version") == 2 for d in reg.raw.values()
@@ -65,6 +81,19 @@ def _cmd_validate(
             )
             for item in v2_gaps[:50]:
                 print(f"  - {item}", file=sys.stderr)
+            return 1
+
+    if require_v3:
+        v3_gaps = find_v3_coverage_gaps(reg)
+        if v3_gaps:
+            print(
+                f"SCHEMA V3 FAILED: {len(v3_gaps)} v3 coverage gap(s):",
+                file=sys.stderr,
+            )
+            for item in v3_gaps[:50]:
+                print(f"  - {item}", file=sys.stderr)
+            if len(v3_gaps) > 50:
+                print(f"  ... and {len(v3_gaps) - 50} more", file=sys.stderr)
             return 1
 
     if strict:
@@ -303,6 +332,11 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Fail if any active benchmark, model, or score file lacks schema_version: 2",
     )
+    p_val.add_argument(
+        "--require-v3",
+        action="store_true",
+        help="Fail if active benchmarks/models lack v3 metadata or claims_vs_replications is empty",
+    )
 
     sub.add_parser("build", help="Compile registry into JSON, CSV, BibTeX, and SVG badges")
 
@@ -407,6 +441,7 @@ def main(argv: list[str] | None = None) -> int:
             strict=args.strict,
             report_path=args.report,
             require_v2=args.require_v2,
+            require_v3=args.require_v3,
         )
     if args.command == "build":
         return _cmd_build(args.registry, args.web_dir)

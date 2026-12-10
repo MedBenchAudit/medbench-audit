@@ -147,3 +147,15 @@ clinical_rubric_profile:
   chai_assurance_pillars:
   - clinical_validity
   - safety_critical_failures
+v3:
+  sample_size_n: 100
+  public_release_date: '2026-10-01'
+  fhir_native: false
+  sql_execution: false
+  rubric_v3:
+    execution_fidelity: 5.5
+    replication_integrity: 8.5
+    execution_rationale: Multi-document general-practice workflows scored via case-specific clinical rubrics
+      without EHR state mutation.
+    replication_rationale: Multi-run Fireworks SII independent replications (4 runs per model) with published
+      95% confidence bounds.

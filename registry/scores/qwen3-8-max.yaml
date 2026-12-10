@@ -6,7 +6,7 @@ records:
   raw_score: 84.95
   length_adjusted_score: null
   harness_range_pp: null
-  metric: Accuracy (%)
+  metric: Rubric Accuracy (%)
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
@@ -14,19 +14,25 @@ records:
   n_runs: 1
   ci_low: 81.03
   ci_high: 88.87
-  stderr: 1.999
+  stderr: 2.0
   evaluator_org: Vals AI
-  latency_sec_median: 252.1
+  latency_sec_median: 251.26
   cost_per_task_usd: 0.0896
   provenance_sha256: null
   verification_status: verified
   source_url: https://www.vals.ai/benchmarks/medscribe
-  notes: Vals AI Medscribe leaderboard (84.95%, stderr=1.999).
+  notes: Vals AI medscribe leaderboard (platform, accuracy=84.95%).
+  evidence_tier: B
+  sample_size_n: 80
+  reasoning_tokens_median: 10679
+  answer_tokens_median: 2060
+  eval_protocol:
+    scaffold_type: single_turn
 - benchmark_slug: medcode
   raw_score: 40.67
   length_adjusted_score: null
   harness_range_pp: null
-  metric: Accuracy (%)
+  metric: Coding Accuracy (%)
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
@@ -34,11 +40,93 @@ records:
   n_runs: 1
   ci_low: 36.69
   ci_high: 44.65
-  stderr: 2.029
+  stderr: 2.03
   evaluator_org: Vals AI
-  latency_sec_median: 376.9
+  latency_sec_median: 378.02
   cost_per_task_usd: 0.1208
   provenance_sha256: null
   verification_status: verified
   source_url: https://www.vals.ai/benchmarks/medcode
-  notes: Vals AI Medcode leaderboard (40.67%, stderr=2.029).
+  notes: Vals AI medcode leaderboard (platform, accuracy=40.67%).
+  evidence_tier: B
+  sample_size_n: 165
+  reasoning_tokens_median: 16315
+  answer_tokens_median: 76
+  eval_protocol:
+    scaffold_type: single_turn
+- benchmark_slug: chi-bench
+  raw_score: 12.89
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Task Pass Rate (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: InclusionMed
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://inclusionmed.ai/
+  notes: InclusionMed independent CHI-Bench run (Claude Code 2.1.123, effort=xhigh, N=75).
+  evidence_tier: B
+  sample_size_n: 75
+  eval_protocol:
+    reasoning_effort: xhigh
+    scaffold_type: tool_loop
+- benchmark_slug: physicianbench
+  raw_score: 53.0
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Pass@1 (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: InclusionMed
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://inclusionmed.ai/
+  notes: InclusionMed independent PhysicianBench evaluation (N=100, harness=Official EHR Agent).
+  evidence_tier: B
+  sample_size_n: 100
+  pass_at_1: 53.0
+  eval_protocol:
+    reasoning_effort: xhigh
+    scaffold_type: fhir_agent
+- benchmark_slug: healthbench-professional
+  raw_score: 39.17
+  length_adjusted_score: 39.17
+  harness_range_pp: null
+  metric: Length-Adjusted Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: InclusionMed
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://inclusionmed.ai/
+  notes: InclusionMed independent HealthBench Professional run (39.17%, N=525).
+  evidence_tier: B
+  sample_size_n: 525
+  eval_protocol:
+    reasoning_effort: xhigh
+    scaffold_type: single_turn

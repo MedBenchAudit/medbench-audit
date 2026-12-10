@@ -189,3 +189,15 @@ clinical_rubric_profile:
   - general_medicine
   chai_assurance_pillars:
   - clinical_validity
+v3:
+  sample_size_n: null
+  public_release_date: '2022-03-27'
+  fhir_native: false
+  sql_execution: false
+  rubric_v3:
+    execution_fidelity: 1.5
+    replication_integrity: 6.5
+    execution_rationale: Static 4-option Indian medical entrance MCQs with zero clinical tool or dialogue
+      interaction.
+    replication_rationale: Ubiquitously replicated but heavily exposed to pretraining ingestion and prompt-formatting
+      variance.

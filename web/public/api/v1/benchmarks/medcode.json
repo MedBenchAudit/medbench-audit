@@ -168,6 +168,18 @@
       "source_url": "https://www.vals.ai/benchmarks/medcode"
     }
   ],
+  "v3": {
+    "sample_size_n": 165,
+    "public_release_date": "2026-12-03",
+    "fhir_native": false,
+    "sql_execution": false,
+    "rubric_v3": {
+      "execution_fidelity": 6.5,
+      "replication_integrity": 9.0,
+      "execution_rationale": "165 private patient encounters requiring deterministic ICD-10-CM billable diagnosis code extraction.",
+      "replication_rationale": "Continuously evaluated by independent benchmark provider Vals AI across 110+ models with standard errors and token logs."
+    }
+  },
   "computed": {
     "raw_composite": 8.575,
     "effective_score": 8.6,
@@ -183,7 +195,7 @@
     "warning_chips": [],
     "rank": 5,
     "default_pool": "clean",
-    "n_scored": 23
+    "n_scored": 42
   },
   "bibtex": "@misc{vals_medcode_2026,\n  title = {MedCode: ICD-10-CM Medical Billing and Coding Benchmark},\n  author = {Vals AI and Protege and Pranav Rajpurkar},\n  year = {2026},\n  booktitle = {Vals AI Healthcare Benchmarks},\n  url = {https://www.vals.ai/benchmarks/medcode},\n}"
 }

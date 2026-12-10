@@ -1,0 +1,13 @@
+# MedBench Audit — Verified claim vs. replication pair (gemini-4-neon / healthbench-professional)
+model_id: gemini-4-neon
+benchmark_slug: healthbench-professional
+self_reported_score: 75.1
+independent_score: 64.1
+self_report_url: https://artificialanalysis.ai/evaluations/mlcr-aa
+independent_url: https://artificialanalysis.ai/evaluations/mlcr-aa
+self_report_protocol:
+  reasoning_effort: high
+  scaffold_type: single_turn
+independent_protocol:
+  reasoning_effort: high
+  scaffold_type: single_turn

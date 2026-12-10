@@ -1,0 +1,26 @@
+# MedBench Audit — Verified evaluation score records for qwen4-max
+schema_version: 2
+model_id: qwen4-max
+records:
+- benchmark_slug: healthbench-professional
+  raw_score: 60.0
+  length_adjusted_score: 60.0
+  harness_range_pp: null
+  metric: Length-Adjusted Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: HealthBench Professional Tracker
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://healthbenchprofessional.com/models/qwen4-max
+  notes: HealthBench Professional verified score (60.0%) from primary tracker.
+  evidence_tier: B
+  sample_size_n: 525

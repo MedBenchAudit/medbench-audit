@@ -167,6 +167,18 @@
       "source_url": "https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/disease-odyssey"
     }
   ],
+  "v3": {
+    "sample_size_n": 256,
+    "public_release_date": "2026-12-05",
+    "fhir_native": false,
+    "sql_execution": false,
+    "rubric_v3": {
+      "execution_fidelity": 6.0,
+      "replication_integrity": 8.5,
+      "execution_rationale": "Simulated longitudinal diagnostic journey across 256 multi-stage clinical episodes without live EHR APIs.",
+      "replication_rationale": "Fireworks SII private test set with multi-run independent evaluation and confidence bounds."
+    }
+  },
   "computed": {
     "raw_composite": 8.725,
     "effective_score": 8.7,

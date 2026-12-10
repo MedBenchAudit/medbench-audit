@@ -8,6 +8,13 @@ from typing import Literal
 
 from pydantic import Field, field_validator, model_validator
 
+from engine._v3_types import (
+    BenchmarkV3Extension,
+    EvalProtocol,
+    EvidenceTier,
+    FailureModeBreakdown,
+    ModelV3Extension,
+)
 from engine.schemas import (
     _SLUG_RE,
     Benchmark,
@@ -223,6 +230,7 @@ with warnings.catch_warnings():
         clinical_rubric_profile: ClinicalRubricProfile | None = None
         evidence: list[EvidenceRecord] = Field(default_factory=list)
         saturation_history: list[SaturationPoint] = Field(default_factory=list)
+        v3: BenchmarkV3Extension | None = None
 
 
 class ModelV2(StrictModel):
@@ -249,6 +257,7 @@ class ModelV2(StrictModel):
     verification_status: VerificationStatus
     source_url: str
     notes: str | None = None
+    v3: ModelV3Extension | None = None
 
     @field_validator("id")
     @classmethod
@@ -313,6 +322,21 @@ class ScoreRecordV2(StrictModel):
     verification_status: VerificationStatus
     source_url: str
     notes: str | None = None
+    evidence_tier: EvidenceTier | None = None
+    sample_size_n: int | None = Field(default=None, ge=1)
+    pass_at_1: float | None = Field(default=None, ge=0.0, le=100.0)
+    pass_k_reliability: float | None = Field(default=None, ge=0.0, le=100.0)
+    pass_k_value: int | None = Field(default=None, ge=2)
+    reasoning_tokens_median: int | None = Field(default=None, ge=0)
+    answer_tokens_median: int | None = Field(default=None, ge=0)
+    eval_protocol: EvalProtocol | None = None
+    failure_modes: FailureModeBreakdown | None = None
+
+    @model_validator(mode="after")
+    def _check_pass_k_contract(self) -> ScoreRecordV2:
+        if self.pass_k_reliability is not None and self.pass_k_value is None:
+            raise ValueError("pass_k_value (>= 2) is required when pass_k_reliability is provided")
+        return self
 
     @field_validator("source_url")
     @classmethod

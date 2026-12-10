@@ -141,3 +141,15 @@ clinical_rubric_profile:
   chai_assurance_pillars:
   - clinical_validity
   - post_deployment_drift
+v3:
+  sample_size_n: null
+  public_release_date: '2026-08-01'
+  fhir_native: false
+  sql_execution: false
+  rubric_v3:
+    execution_fidelity: 6.0
+    replication_integrity: 8.5
+    execution_rationale: Long-context clinical record synthesis and completeness evaluation over private
+      longitudinal medical charts.
+    replication_rationale: Independent Artificial Analysis + WiseDocs panel calibration separating raw
+      completeness from pass-rate accuracy.

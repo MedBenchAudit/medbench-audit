@@ -28,7 +28,7 @@ status: active
 jurisdiction: US / Global
 languages:
 - en
-n_items: null
+n_items: 1047
 grading_method: Deterministic Python clinical equation verifiers with tolerance bands
 harnesses: []
 reproduce:
@@ -153,3 +153,15 @@ clinical_rubric_profile:
   chai_assurance_pillars:
   - clinical_validity
   - safety_critical_failures
+v3:
+  sample_size_n: 1047
+  public_release_date: '2024-06-17'
+  fhir_native: false
+  sql_execution: false
+  rubric_v3:
+    execution_fidelity: 4.5
+    replication_integrity: 7.5
+    execution_rationale: Exact numeric tolerance verification on 1,047 medical calculation tasks with
+      optional Python/tool calculation.
+    replication_rationale: Audited in follow-up replication studies uncovering open-book formula bugs
+      and +49.5 pp calculator tool deltas.

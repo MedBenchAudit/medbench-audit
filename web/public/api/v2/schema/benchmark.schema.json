@@ -74,6 +74,61 @@
       "title": "AxisAssessment",
       "type": "object"
     },
+    "BenchmarkV3Extension": {
+      "additionalProperties": false,
+      "description": "Additive v3 benchmark metadata capturing release date, tool execution, and axes 7-8.",
+      "properties": {
+        "sample_size_n": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sample Size N"
+        },
+        "public_release_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Public Release Date"
+        },
+        "fhir_native": {
+          "default": false,
+          "title": "Fhir Native",
+          "type": "boolean"
+        },
+        "sql_execution": {
+          "default": false,
+          "title": "Sql Execution",
+          "type": "boolean"
+        },
+        "rubric_v3": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RubricV3Axes"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "BenchmarkV3Extension",
+      "type": "object"
+    },
     "Citation": {
       "additionalProperties": false,
       "properties": {
@@ -387,6 +442,42 @@
         "url"
       ],
       "title": "ReproduceLink",
+      "type": "object"
+    },
+    "RubricV3Axes": {
+      "additionalProperties": false,
+      "description": "Axes 7 and 8 extending the 6-axis integrity rubric for v3 workflows.",
+      "properties": {
+        "execution_fidelity": {
+          "maximum": 10.0,
+          "minimum": 0.0,
+          "title": "Execution Fidelity",
+          "type": "number"
+        },
+        "replication_integrity": {
+          "maximum": 10.0,
+          "minimum": 0.0,
+          "title": "Replication Integrity",
+          "type": "number"
+        },
+        "execution_rationale": {
+          "minLength": 15,
+          "title": "Execution Rationale",
+          "type": "string"
+        },
+        "replication_rationale": {
+          "minLength": 15,
+          "title": "Replication Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "execution_fidelity",
+        "replication_integrity",
+        "execution_rationale",
+        "replication_rationale"
+      ],
+      "title": "RubricV3Axes",
       "type": "object"
     },
     "Saturation": {
@@ -883,6 +974,17 @@
       },
       "title": "Saturation History",
       "type": "array"
+    },
+    "v3": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BenchmarkV3Extension"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     }
   },
   "required": [

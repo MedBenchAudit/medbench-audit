@@ -1,0 +1,36 @@
+# MedBench Audit — Verified Wave 3 model (LingSante-3.1-flash)
+schema_version: 2
+id: lingsante-3-1-flash
+name: LingSante-3.1-flash
+developer: Ant Group / inclusionAI
+open_weight: true
+license: MIT
+parameter_count_b: 560.0
+vram_gb: null
+vram_basis: 560B total / 25B active MoE requires multi-GPU cluster inference
+input_modalities:
+- text
+release_date: '2026-11-19'
+homepage_url: https://huggingface.co/inclusionAI/LingSante-3.1-flash
+cohort: 2026-frontier
+input_cost_per_1m_usd: null
+output_cost_per_1m_usd: null
+hipaa_baa_posture: self_host_only
+deployment_tier: open_weights_enterprise_gpu
+license_spdx: MIT
+verification_status: verified
+source_url: https://huggingface.co/inclusionAI/LingSante-3.1-flash
+notes: Open-weight medical MoE flagship (560B total, 25B active, 1M context, MIT) verified on Hugging
+  Face and InclusionMed.
+v3:
+  params_total_b: 560.0
+  params_active_b: 25.0
+  min_ram_gb_quantized: 320.0
+  min_vram_gb_bf16: 1120.0
+  recommended_gpu_count: 8
+  throughput_tok_per_sec: null
+  vision_capable: false
+  tool_calling_capable: true
+  deployment_profile: cluster_self_host
+  effective_from: '2026-11-19'
+  effective_to: null

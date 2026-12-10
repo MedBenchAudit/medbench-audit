@@ -149,3 +149,15 @@ clinical_rubric_profile:
   - clinical_validity
   - safety_critical_failures
   - usability_and_latency
+v3:
+  sample_size_n: 100
+  public_release_date: '2026-05-04'
+  fhir_native: true
+  sql_execution: false
+  rubric_v3:
+    execution_fidelity: 9.5
+    replication_integrity: 9.0
+    execution_rationale: 100 long-horizon consultation tasks executed against a live HAPI HL7 FHIR R4
+      server with Pass^3 deterministic state verification.
+    replication_rationale: Stanford HealthRex primary paper and independent InclusionMed EHR agent runs
+      publish transparent Pass@1 and Pass^3 results.

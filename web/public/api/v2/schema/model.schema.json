@@ -1,4 +1,142 @@
 {
+  "$defs": {
+    "ModelV3Extension": {
+      "additionalProperties": false,
+      "description": "Additive v3 model capabilities, deployment profile, and effective validity window.",
+      "properties": {
+        "params_total_b": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Params Total B"
+        },
+        "params_active_b": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Params Active B"
+        },
+        "min_ram_gb_quantized": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Ram Gb Quantized"
+        },
+        "min_vram_gb_bf16": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Vram Gb Bf16"
+        },
+        "recommended_gpu_count": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recommended Gpu Count"
+        },
+        "throughput_tok_per_sec": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Throughput Tok Per Sec"
+        },
+        "vision_capable": {
+          "default": false,
+          "title": "Vision Capable",
+          "type": "boolean"
+        },
+        "tool_calling_capable": {
+          "default": false,
+          "title": "Tool Calling Capable",
+          "type": "boolean"
+        },
+        "deployment_profile": {
+          "enum": [
+            "edge_local",
+            "single_gpu_hospital",
+            "cluster_self_host",
+            "api_baa",
+            "api_non_baa"
+          ],
+          "title": "Deployment Profile",
+          "type": "string"
+        },
+        "effective_from": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective From"
+        },
+        "effective_to": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective To"
+        }
+      },
+      "required": [
+        "deployment_profile"
+      ],
+      "title": "ModelV3Extension",
+      "type": "object"
+    }
+  },
   "additionalProperties": false,
   "description": "Schema version 2 model metadata record with unified vram_gb and parameter_count_b.",
   "properties": {
@@ -186,6 +324,17 @@
       ],
       "default": null,
       "title": "Notes"
+    },
+    "v3": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ModelV3Extension"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     }
   },
   "required": [
