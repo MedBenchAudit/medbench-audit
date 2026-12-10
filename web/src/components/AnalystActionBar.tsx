@@ -1,5 +1,16 @@
 import { useState } from 'react';
-import { Check, ChevronDown, ChevronUp, Copy, Database, Download, Quote } from 'lucide-react';
+import {
+  BookOpen,
+  Check,
+  ChevronDown,
+  ChevronUp,
+  Copy,
+  Database,
+  Download,
+  Quote,
+} from 'lucide-react';
+import type { PublicationDqSummary, PublicationModelRow } from '../lib/types';
+import PublicationExportModal from './PublicationExportModal';
 
 export interface AnalystCsvColumn {
   key: string;
@@ -14,11 +25,31 @@ interface AnalystActionBarProps {
   dataAsOf: string;
   treeSha256: string;
   compact?: boolean;
+  publicationModels?: PublicationModelRow[];
+  activeBenchmarkSlugs?: string[];
+  filterSummary?: string;
+  dqSummary?: PublicationDqSummary;
 }
 
-const DUCKDB_SNIPPET =
+const V3_DUCKDB_SNIPPET = [
+  "-- Load all 5 star-schema tables directly from MedBench Audit v3",
+  "SELECT s.model_id, m.open_weight, ROUND(AVG(s.raw_score), 2) AS clean_mean, COUNT(*) AS n_clean",
+  "FROM read_parquet('https://medbenchaudit.org/api/v3/warehouse/fact_scores.parquet') s",
+  "JOIN read_parquet('https://medbenchaudit.org/api/v3/warehouse/dim_models.parquet') m USING (model_id)",
+  "JOIN read_parquet('https://medbenchaudit.org/api/v3/warehouse/dim_benchmarks.parquet') b USING (benchmark_slug)",
+  "WHERE b.clean_pool = TRUE GROUP BY 1, 2 ORDER BY clean_mean DESC LIMIT 20;",
+].join('\n');
+
+const V3_PYTHON_SNIPPET = [
+  'import pandas as pd',
+  "scores = pd.read_parquet('https://medbenchaudit.org/api/v3/warehouse/fact_scores.parquet')",
+  "models = pd.read_parquet('https://medbenchaudit.org/api/v3/warehouse/dim_models.parquet')",
+  'print(scores.shape, models.shape)',
+].join('\n');
+
+const V2_DUCKDB_SNIPPET =
   "SELECT * FROM read_parquet('https://medbenchaudit.org/api/v2/exports/medbench-audit-v2-analytical.parquet') LIMIT 20;";
-const PYTHON_SNIPPET =
+const V2_PYTHON_SNIPPET =
   "import pandas as pd\ndf = pd.read_parquet('https://medbenchaudit.org/api/v2/exports/medbench-audit-v2-analytical.parquet')\nprint(df.shape, df.columns.tolist())";
 
 function escapeCsvCell(value: unknown): string {
@@ -49,11 +80,20 @@ export default function AnalystActionBar({
   dataAsOf,
   treeSha256,
   compact = false,
+  publicationModels,
+  activeBenchmarkSlugs = [],
+  filterSummary,
+  dqSummary,
 }: AnalystActionBarProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [pubModalOpen, setPubModalOpen] = useState(false);
+  const [notebookApiTab, setNotebookApiTab] = useState<'v3' | 'v2'>('v3');
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  const citation = `MedBench Audit v2.0.1 · DOI: 10.5281/zenodo.25037361 · Snapshot ${dataAsOf} · Tree SHA-256: ${treeSha256.slice(0, 12)} · https://medbenchaudit.org`;
+  const engineVer = dqSummary?.engineVersion ?? '2.0.1';
+  const citation = `MedBench Audit v${engineVer} · DOI: 10.5281/zenodo.25037361 · Snapshot ${dataAsOf} · Tree SHA-256: ${treeSha256.slice(0, 12)} · https://medbenchaudit.org`;
+
+  const canOpenPubKit = Boolean(publicationModels && dqSummary);
 
   const handleCopy = async (id: string, text: string) => {
     try {
@@ -80,6 +120,9 @@ export default function AnalystActionBar({
     URL.revokeObjectURL(url);
   };
 
+  const duckdbSnippet = notebookApiTab === 'v3' ? V3_DUCKDB_SNIPPET : V2_DUCKDB_SNIPPET;
+  const pythonSnippet = notebookApiTab === 'v3' ? V3_PYTHON_SNIPPET : V2_PYTHON_SNIPPET;
+
   return (
     <div className="space-y-2">
       <div
@@ -98,6 +141,18 @@ export default function AnalystActionBar({
             <Download className="h-3.5 w-3.5" />
             Download Filtered CSV ({rows.length} {rowLabel})
           </button>
+
+          {canOpenPubKit && (
+            <button
+              type="button"
+              data-testid="open-publication-kit"
+              onClick={() => setPubModalOpen(true)}
+              className="tactile inline-flex items-center gap-1.5 rounded-xl border border-[#99F6E4] bg-[#E6F7F5] px-3 py-1.5 font-semibold text-[#076E64] hover:border-[#0A8A7E] dark:border-[#2EE6C5]/40 dark:bg-teal-950/60 dark:text-[#2EE6C5] dark:hover:border-[#2EE6C5]"
+            >
+              <BookOpen className="h-3.5 w-3.5" />
+              Cite &amp; Export for Papers
+            </button>
+          )}
 
           <button
             type="button"
@@ -141,6 +196,40 @@ export default function AnalystActionBar({
           data-testid="notebook-drawer"
           className="grid gap-3 rounded-2xl border border-[#DCE5E6] bg-[#F5F8F8] p-4 dark:border-white/10 dark:bg-[#070F16] lg:grid-cols-2"
         >
+          <div className="flex flex-wrap items-center justify-between gap-2 lg:col-span-2">
+            <div className="surface-inset inline-flex items-center rounded-xl p-0.5 text-[11px]">
+              <button
+                type="button"
+                onClick={() => setNotebookApiTab('v3')}
+                className={`rounded-lg px-2.5 py-1 font-semibold ${
+                  notebookApiTab === 'v3'
+                    ? 'bg-white text-[#076E64] shadow-xs dark:bg-[#132230] dark:text-[#2EE6C5]'
+                    : 'text-[#3D515C] dark:text-slate-400'
+                }`}
+              >
+                v3 Star-Schema Warehouse
+              </button>
+              <button
+                type="button"
+                onClick={() => setNotebookApiTab('v2')}
+                className={`rounded-lg px-2.5 py-1 font-semibold ${
+                  notebookApiTab === 'v2'
+                    ? 'bg-white text-[#076E64] shadow-xs dark:bg-[#132230] dark:text-[#2EE6C5]'
+                    : 'text-[#3D515C] dark:text-slate-400'
+                }`}
+              >
+                v2 Flat Analytical Export
+              </button>
+            </div>
+
+            <a
+              href="/api/v3/manifests/duckdb_init.sql"
+              className="text-[11px] font-semibold text-[#076E64] hover:underline dark:text-[#2EE6C5]"
+            >
+              Download full duckdb_init.sql ↓
+            </a>
+          </div>
+
           <div className="space-y-1.5 rounded-xl border border-[#DCE5E6] bg-white p-3 dark:border-white/10 dark:bg-[#0C1620]">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-bold tracking-wide text-[#076E64] uppercase dark:text-[#2EE6C5]">
@@ -148,7 +237,7 @@ export default function AnalystActionBar({
               </span>
               <button
                 type="button"
-                onClick={() => void handleCopy('duckdb', DUCKDB_SNIPPET)}
+                onClick={() => void handleCopy('duckdb', duckdbSnippet)}
                 className="inline-flex items-center gap-1 rounded-md border border-[#DCE5E6] px-2 py-0.5 text-[11px] font-medium text-[#3D515C] hover:text-[#08131A] dark:border-white/15 dark:text-slate-300"
               >
                 {copiedId === 'duckdb' ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
@@ -156,7 +245,7 @@ export default function AnalystActionBar({
               </button>
             </div>
             <pre className="overflow-x-auto font-mono text-[11px] leading-relaxed text-[#08131A] dark:text-slate-200">
-              <code>{DUCKDB_SNIPPET}</code>
+              <code>{duckdbSnippet}</code>
             </pre>
           </div>
 
@@ -167,7 +256,7 @@ export default function AnalystActionBar({
               </span>
               <button
                 type="button"
-                onClick={() => void handleCopy('pandas', PYTHON_SNIPPET)}
+                onClick={() => void handleCopy('pandas', pythonSnippet)}
                 className="inline-flex items-center gap-1 rounded-md border border-[#DCE5E6] px-2 py-0.5 text-[11px] font-medium text-[#3D515C] hover:text-[#08131A] dark:border-white/15 dark:text-slate-300"
               >
                 {copiedId === 'pandas' ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
@@ -175,38 +264,57 @@ export default function AnalystActionBar({
               </button>
             </div>
             <pre className="overflow-x-auto font-mono text-[11px] leading-relaxed text-[#08131A] dark:text-slate-200">
-              <code>{PYTHON_SNIPPET}</code>
+              <code>{pythonSnippet}</code>
             </pre>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#3D515C] lg:col-span-2 dark:text-slate-300">
             <span className="font-semibold">Direct Artifacts:</span>
             <a
+              href="/api/v3/warehouse/fact_scores.parquet"
+              className="font-medium text-[#076E64] hover:underline dark:text-[#2EE6C5]"
+            >
+              v3 fact_scores.parquet ↓
+            </a>
+            <a
+              href="/api/v3/manifests/duckdb_init.sql"
+              className="font-medium text-[#076E64] hover:underline dark:text-[#2EE6C5]"
+            >
+              duckdb_init.sql ↓
+            </a>
+            <a
               href="/api/v2/exports/medbench-audit-v2-analytical.parquet"
               className="font-medium text-[#076E64] hover:underline dark:text-[#2EE6C5]"
             >
-              analytical.parquet ↓
+              v2 analytical.parquet ↓
             </a>
             <a
               href="/api/v2/exports/medbench-audit-v2-matrix.parquet"
               className="font-medium text-[#076E64] hover:underline dark:text-[#2EE6C5]"
             >
-              matrix.parquet ↓
-            </a>
-            <a
-              href="/api/v2/exports/medbench-audit-v2-matrix.csv"
-              className="font-medium text-[#076E64] hover:underline dark:text-[#2EE6C5]"
-            >
-              matrix.csv ↓
+              v2 matrix.parquet ↓
             </a>
             <a
               href="/api/v2/data-dictionary.json"
               className="font-medium text-[#076E64] hover:underline dark:text-[#2EE6C5]"
             >
-              data-dictionary.json ↗
+              v2 data-dictionary.json ↗
             </a>
           </div>
         </div>
+      )}
+
+      {canOpenPubKit && publicationModels && dqSummary && (
+        <PublicationExportModal
+          open={pubModalOpen}
+          onClose={() => setPubModalOpen(false)}
+          publicationModels={publicationModels}
+          activeBenchmarkSlugs={activeBenchmarkSlugs}
+          filterSummary={filterSummary}
+          dataAsOf={dataAsOf}
+          treeSha256={treeSha256}
+          dqSummary={dqSummary}
+        />
       )}
     </div>
   );

@@ -13,11 +13,15 @@ import { useTheme } from '../lib/theme';
 import { readParams, writeParams } from '../lib/urlState';
 import type {
   ModelEntry,
+  ModelV2Entry,
+  PublicationDqSummary,
+  PublicationModelRow,
   RankedModelV2,
   ScenarioResult,
   TrueIndexV2Report,
   V1VsV2DiffReport,
 } from '../lib/types';
+import AnalystActionBar from './AnalystActionBar';
 import EChart from './EChart';
 
 interface TrueIndexSectionProps {
@@ -25,7 +29,11 @@ interface TrueIndexSectionProps {
   trueIndexV2: TrueIndexV2Report;
   v1VsV2Diff: V1VsV2DiffReport;
   models: ModelEntry[];
+  modelsV2?: ModelV2Entry[];
   benchmarkNames: Record<string, string>;
+  dataAsOf?: string;
+  treeSha256?: string;
+  dqSummary?: PublicationDqSummary;
 }
 
 function PillSwitch({
@@ -147,7 +155,11 @@ export default function TrueIndexSection({
   trueIndexV2,
   v1VsV2Diff,
   models,
+  modelsV2 = [],
   benchmarkNames,
+  dataAsOf = '2026-12-10',
+  treeSha256 = '000000000000',
+  dqSummary,
 }: TrueIndexSectionProps) {
   const { isDark } = useTheme();
   const [independentOnly, setIndependentOnly] = useState(false);
@@ -712,6 +724,55 @@ export default function TrueIndexSection({
           </table>
         </div>
       )}
+
+      <AnalystActionBar
+        compact={true}
+        filename={`medbench-audit-true-index-${independentOnly ? 'indep' : 'all'}.csv`}
+        rowLabel="ranked models"
+        dataAsOf={dataAsOf}
+        treeSha256={treeSha256}
+        activeBenchmarkSlugs={activePoolView.clean_pool}
+        filterSummary={`${independentOnly ? 'Independent Replication Only' : 'All Clean Pool'}${openWeightOn ? ', Open-Weight' : ''}${cohortFilter !== 'all' ? `, ${cohortFilter}` : ''}`}
+        dqSummary={dqSummary}
+        publicationModels={filteredRanked.map((rm): PublicationModelRow => {
+          const mv2 = modelsV2.find((m) => m.id === rm.model_id);
+          return {
+            model_id: rm.model_id,
+            name: rm.name,
+            bt_rank: rm.bt_rank,
+            bt_index: rm.bt_index,
+            ci_low: rm.ci_low,
+            ci_high: rm.ci_high,
+            k_clean: rm.k_clean,
+            open_weight: rm.open_weight,
+            input_cost_per_1m_usd: mv2?.input_cost_per_1m_usd ?? null,
+            output_cost_per_1m_usd: mv2?.output_cost_per_1m_usd ?? null,
+            license_spdx: mv2?.license_spdx ?? null,
+          };
+        })}
+        columns={[
+          { key: 'bt_rank', label: 'bt_rank' },
+          { key: 'model_id', label: 'model_id' },
+          { key: 'name', label: 'name' },
+          { key: 'bt_index', label: 'bt_index' },
+          { key: 'ci_low', label: 'ci_low' },
+          { key: 'ci_high', label: 'ci_high' },
+          { key: 'k_clean', label: 'k_clean' },
+          { key: 'independent_clean_count', label: 'independent_clean_count' },
+          { key: 'open_weight', label: 'open_weight' },
+        ]}
+        rows={filteredRanked.map((rm) => ({
+          bt_rank: rm.bt_rank,
+          model_id: rm.model_id,
+          name: rm.name,
+          bt_index: rm.bt_index,
+          ci_low: rm.ci_low,
+          ci_high: rm.ci_high,
+          k_clean: rm.k_clean,
+          independent_clean_count: rm.independent_clean_count,
+          open_weight: rm.open_weight,
+        }))}
+      />
 
       {/* Emerging / Partial-Coverage Shelf (1-2 Clean Suites) */}
       {filteredEmerging.length > 0 && (

@@ -932,6 +932,209 @@ def _build_snapshot_diff(
     }
 
 
+def _escape_bibtex(text: str) -> str:
+    """Escape BibTeX special characters cleanly without double-escaping."""
+    out: list[str] = []
+    escaped = False
+    for ch in text:
+        if escaped:
+            out.append(ch)
+            escaped = False
+            continue
+        if ch == "\\":
+            out.append(ch)
+            escaped = True
+            continue
+        if ch in {"&", "%", "_", "#"}:
+            out.append(f"\\{ch}")
+        elif ch in {"{", "}"}:
+            out.append(f"\\{ch}")
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
+def _format_bibtex_authors(authors: list[str], fallback_name: str) -> str:
+    cleaned = [a.strip() for a in authors if a and a.strip()]
+    if not cleaned:
+        return f"{{{_escape_bibtex(fallback_name)} Authors}}"
+    formatted: list[str] = []
+    for a in cleaned:
+        if a.lower() in {"et al.", "et al"}:
+            formatted.append("others")
+        elif " " not in a or any(
+            kw in a.lower()
+            for kw in ("team", "labs", "research", "group", "ai", "vals", "commure", "stanford")
+        ):
+            formatted.append(f"{{{_escape_bibtex(a)}}}")
+        else:
+            formatted.append(_escape_bibtex(a))
+    return " and ".join(formatted)
+
+
+def _build_claims_vs_replications_payload(
+    *,
+    registry: Registry | None,
+    fact_claims_rows: list[dict[str, Any]],
+    model_rows: list[dict[str, Any]],
+    bench_rows: list[dict[str, Any]],
+    data_as_of: str,
+    engine_ver: str,
+) -> dict[str, Any]:
+    _ = registry
+    model_names = {str(r["model_id"]): str(r["model_name"]) for r in model_rows}
+    bench_names = {str(r["benchmark_slug"]): str(r["benchmark_name"]) for r in bench_rows}
+
+    records: list[dict[str, Any]] = []
+    for row in fact_claims_rows:
+        mid = str(row["model_id"])
+        slug = str(row["benchmark_slug"])
+        sr_proto = (
+            json.loads(str(row["self_report_protocol"]))
+            if row.get("self_report_protocol")
+            else None
+        )
+        ind_proto = (
+            json.loads(str(row["independent_protocol"]))
+            if row.get("independent_protocol")
+            else None
+        )
+        records.append(
+            {
+                "record_id": str(row["record_id"]),
+                "model_id": mid,
+                "model_name": model_names.get(mid, mid),
+                "benchmark_slug": slug,
+                "benchmark_name": bench_names.get(slug, slug),
+                "self_reported_score": float(row["self_reported_score"]),
+                "independent_score": float(row["independent_score"]),
+                "replication_gap_pp": float(row["replication_gap_pp"]),
+                "severe_divergence_flag": bool(row["severe_divergence_flag"]),
+                "self_report_url": str(row["self_report_url"]),
+                "independent_url": str(row["independent_url"]),
+                "self_report_protocol": sr_proto,
+                "independent_protocol": ind_proto,
+                "notes": row.get("notes"),
+            }
+        )
+
+    records.sort(
+        key=lambda item: (-abs(float(item["replication_gap_pp"])), str(item["record_id"]))
+    )
+    severe_count = sum(1 for item in records if item["severe_divergence_flag"])
+
+    return {
+        "schema_version": 3,
+        "engine_version": engine_ver,
+        "data_as_of": data_as_of,
+        "count": len(records),
+        "severe_divergence_count": severe_count,
+        "records": records,
+    }
+
+
+def _build_bibtex_catalog_payload(
+    *,
+    compiled: dict[str, Any],
+    lockfile: dict[str, Any] | None,
+    engine_ver: str,
+) -> dict[str, Any]:
+    tree_sha = str((lockfile or {}).get("registry_tree_sha256", "unknown"))
+    short_sha = tree_sha[:12] if tree_sha != "unknown" else "unknown"
+    medbench_title = (
+        "MedBench Audit: Independent Integrity Auditing & Scale-Invariant Evaluation "
+        "of Clinical AI Benchmarks"
+    )
+    medbench_key = "malhotra2026medbenchaudit"
+    medbench_bibtex = "\n".join(
+        [
+            f"@software{{{medbench_key},",
+            "  author       = {Malhotra, Chetanya},",
+            f"  title        = {{{_escape_bibtex(medbench_title)}}},",
+            "  year         = {2026},",
+            f"  version      = {{v{engine_ver}}},",
+            "  publisher    = {Zenodo},",
+            f"  doi          = {{{_ZENODO_DOI}}},",
+            f"  url          = {{{_SITE_ORIGIN}}},",
+            f"  note         = {{Registry Tree SHA-256: {short_sha}}}",
+            "}",
+        ]
+    )
+
+    benchmarks: dict[str, dict[str, Any]] = {}
+    for b in sorted(compiled["benchmarks"], key=lambda item: str(item["slug"])):
+        slug = str(b["slug"])
+        bname = str(b["name"])
+        cit = b.get("citation") or {}
+        cite_key = str(cit.get("key") or slug.replace("-", "_"))
+        raw_entry_type = str(cit.get("entry_type") or "misc")
+        venue = cit.get("venue")
+        if raw_entry_type == "article" and not venue:
+            entry_type = "misc"
+        elif raw_entry_type == "inproceedings" and not venue:
+            entry_type = "misc"
+        else:
+            entry_type = raw_entry_type
+
+        title = str(cit.get("title") or b.get("full_name") or bname)
+        year = int(cit.get("year") or b.get("release_year") or 2026)
+        primary_url = str(
+            cit.get("url") or b.get("paper_url") or b.get("homepage_url") or _SITE_ORIGIN
+        )
+        authors = list(cit.get("authors") or [])
+        author_str = _format_bibtex_authors(authors, bname)
+
+        lines = [
+            f"@{entry_type}{{{cite_key},",
+            f"  title        = {{{_escape_bibtex(title)}}},",
+            f"  author       = {{{author_str}}},",
+            f"  year         = {{{year}}},",
+        ]
+        if venue:
+            venue_field = "journal" if entry_type == "article" else (
+                "booktitle" if entry_type == "inproceedings" else "howpublished"
+            )
+            lines.append(f"  {venue_field:<12} = {{{_escape_bibtex(str(venue))}}},")
+        else:
+            lines.append(f"  howpublished = {{\\url{{{primary_url}}}}},")
+        if cit.get("arxiv_id"):
+            lines.append(f"  eprint       = {{{cit['arxiv_id']}}},")
+            lines.append("  archivePrefix = {arXiv},")
+        if cit.get("doi"):
+            lines.append(f"  doi          = {{{cit['doi']}}},")
+        lines.append(f"  url          = {{{primary_url}}}")
+        lines.append("}")
+
+        benchmarks[slug] = {
+            "cite_key": cite_key,
+            "benchmark_slug": slug,
+            "benchmark_name": bname,
+            "title": title,
+            "year": year,
+            "url": primary_url,
+            "bibtex": "\n".join(lines),
+        }
+
+    return {
+        "schema_version": 3,
+        "engine_version": engine_ver,
+        "data_as_of": compiled["meta"]["data_as_of"],
+        "zenodo_doi": _ZENODO_DOI,
+        "registry_tree_sha256": tree_sha,
+        "medbench_audit": {
+            "cite_key": medbench_key,
+            "title": medbench_title,
+            "year": 2026,
+            "doi": _ZENODO_DOI,
+            "url": _SITE_ORIGIN,
+            "version": f"v{engine_ver}",
+            "registry_tree_sha256": tree_sha,
+            "bibtex": medbench_bibtex,
+        },
+        "benchmarks": benchmarks,
+    }
+
+
 def _build_openapi_spec(engine_ver: str) -> dict[str, Any]:
     paths: dict[str, Any] = {}
     endpoints = [
@@ -954,6 +1157,16 @@ def _build_openapi_spec(engine_ver: str) -> dict[str, Any]:
         (
             "/api/v3/snapshot_diff.json",
             "Deterministic Diff vs Baseline Release",
+            "application/json",
+        ),
+        (
+            "/api/v3/claims_vs_replications.json",
+            "Verified Vendor Claim vs Independent Replication Deltas",
+            "application/json",
+        ),
+        (
+            "/api/v3/bibtex_catalog.json",
+            "Machine-Generated BibTeX Catalog for Active Benchmarks",
             "application/json",
         ),
         ("/api/v3/openapi.json", "OpenAPI 3.1.0 Specification", "application/json"),
@@ -1188,6 +1401,19 @@ def write_v3_outputs(
         data_as_of=compiled["meta"]["data_as_of"],
         engine_ver=engine_ver,
     )
+    claims_vs_replications = _build_claims_vs_replications_payload(
+        registry=registry,
+        fact_claims_rows=fact_claims_rows,
+        model_rows=model_rows,
+        bench_rows=bench_rows,
+        data_as_of=compiled["meta"]["data_as_of"],
+        engine_ver=engine_ver,
+    )
+    bibtex_catalog = _build_bibtex_catalog_payload(
+        compiled=compiled,
+        lockfile=lockfile,
+        engine_ver=engine_ver,
+    )
     openapi_spec = _build_openapi_spec(engine_ver)
     _write_manifests(manifests_dir, table_specs)
 
@@ -1204,6 +1430,8 @@ def write_v3_outputs(
             "decision_inputs": "/api/v3/decision_inputs.json",
             "dq_report": "/api/v3/dq_report.json",
             "snapshot_diff": "/api/v3/snapshot_diff.json",
+            "claims_vs_replications": "/api/v3/claims_vs_replications.json",
+            "bibtex_catalog": "/api/v3/bibtex_catalog.json",
             "openapi": "/api/v3/openapi.json",
         },
         "warehouse_parquet": {
@@ -1225,5 +1453,7 @@ def write_v3_outputs(
     _write_json(v3_dir / "decision_inputs.json", decision_inputs)
     _write_json(v3_dir / "dq_report.json", dq_report)
     _write_json(v3_dir / "snapshot_diff.json", snapshot_diff)
+    _write_json(v3_dir / "claims_vs_replications.json", claims_vs_replications)
+    _write_json(v3_dir / "bibtex_catalog.json", bibtex_catalog)
     _write_json(v3_dir / "openapi.json", openapi_spec)
     return index_payload

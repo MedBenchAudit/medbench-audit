@@ -24,10 +24,14 @@ import type {
   ClinicalRiskTier,
   HealthStatus,
   Modality,
+  ModelV2Entry,
   PolicyPresetKey,
+  PublicationDqSummary,
+  PublicationModelRow,
   StabilityReportV2,
   TaskTier,
   Tier,
+  TrueIndexV2Report,
 } from '../lib/types';
 import CompareModal from './CompareModal';
 import AnalystActionBar from './AnalystActionBar';
@@ -37,6 +41,9 @@ interface ObservatoryMatrixProps {
   stability?: StabilityReportV2;
   dataAsOf?: string;
   treeSha256?: string;
+  trueIndexV2?: TrueIndexV2Report;
+  modelsV2?: ModelV2Entry[];
+  dqSummary?: PublicationDqSummary;
 }
 
 type SortField = 'rank' | 'name' | 'task' | 'modality' | 'composite' | 'stability';
@@ -95,6 +102,9 @@ export default function ObservatoryMatrix({
   stability,
   dataAsOf = '2026-12-08',
   treeSha256 = '000000000000',
+  trueIndexV2,
+  modelsV2 = [],
+  dqSummary,
 }: ObservatoryMatrixProps) {
   const [query, setQuery] = useState('');
   const [tiers, setTiers] = useState<Tier[]>([]);
@@ -781,6 +791,29 @@ export default function ObservatoryMatrix({
         rowLabel="filtered suites"
         dataAsOf={dataAsOf}
         treeSha256={treeSha256}
+        activeBenchmarkSlugs={filtered.map((b) => b.slug)}
+        filterSummary={`Preset: ${presetKey}, ${filtered.length} suites`}
+        dqSummary={dqSummary}
+        publicationModels={
+          trueIndexV2
+            ? trueIndexV2.ranked_models.map((rm): PublicationModelRow => {
+                const mv2 = modelsV2.find((m) => m.id === rm.model_id);
+                return {
+                  model_id: rm.model_id,
+                  name: rm.name,
+                  bt_rank: rm.bt_rank,
+                  bt_index: rm.bt_index,
+                  ci_low: rm.ci_low,
+                  ci_high: rm.ci_high,
+                  k_clean: rm.k_clean,
+                  open_weight: rm.open_weight,
+                  input_cost_per_1m_usd: mv2?.input_cost_per_1m_usd ?? null,
+                  output_cost_per_1m_usd: mv2?.output_cost_per_1m_usd ?? null,
+                  license_spdx: mv2?.license_spdx ?? null,
+                };
+              })
+            : undefined
+        }
         columns={[
           { key: 'rank', label: 'rank' },
           { key: 'slug', label: 'slug' },

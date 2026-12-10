@@ -1,19 +1,33 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity,
+  AlertTriangle,
   ArrowRight,
   Check,
   Compass,
   Copy,
   Database,
+  ExternalLink,
   Flame,
+  Scale,
   ShieldAlert,
   ShieldCheck,
   SlidersHorizontal,
 } from 'lucide-react';
 import { AXIS_META, TIER_STYLES } from '../lib/config';
 import { useTheme } from '../lib/theme';
-import type { AxisKey, BenchmarkEntry, CompiledData } from '../lib/types';
+import type { AxisKey, CompiledData, HealthStatus, Tier } from '../lib/types';
+
+export interface RubricSpecimenBench {
+  slug: string;
+  name: string;
+  computed: {
+    effective_score: number;
+    tier: Tier;
+    health_status: HealthStatus;
+  };
+  axes: Record<AxisKey, { score: number; rationale: string }>;
+}
 
 export interface IllusionBarItem {
   slug: string;
@@ -36,13 +50,58 @@ export interface SpotlightItem {
   tone: 'amber' | 'rose' | 'teal';
 }
 
+export interface FrontierCardItem {
+  key: string;
+  roleLabel: string;
+  modelId: string;
+  modelName: string;
+  provider: string;
+  primaryMetric: string;
+  metricSub: string;
+  metaLine: string;
+  href: string;
+  tone: 'teal' | 'emerald' | 'sky' | 'amber';
+}
+
+export interface ClaimReplicationAlertItem {
+  recordId: string;
+  modelId: string;
+  modelName: string;
+  benchmarkSlug: string;
+  benchmarkName: string;
+  selfReportedScore: number;
+  independentScore: number;
+  replicationGapPp: number;
+  severeDivergence: boolean;
+  selfReportUrl: string;
+  independentUrl: string;
+  notes: string | null;
+}
+
+export interface RigorMetricsSummary {
+  engineVersion: string;
+  dataAsOf: string;
+  zenodoDoi: string;
+  nBenchmarks: number;
+  nModels: number;
+  nScores: number;
+  tierAbCount: number;
+  tierAbPct: number;
+  prospectiveCount: number;
+  retrospectiveCount: number;
+  minVertexCut: number;
+}
+
 interface LandingGatewayProps {
   stats: CompiledData['stats'];
   backlogCount: number;
   scoreRecordsCount: number;
   graveyardCount: number;
-  medhelm: BenchmarkEntry;
-  medqa: BenchmarkEntry;
+  rigorMetrics: RigorMetricsSummary;
+  frontierCards: FrontierCardItem[];
+  claimAlerts: ClaimReplicationAlertItem[];
+  medhelm: RubricSpecimenBench;
+  medqa: RubricSpecimenBench;
   illusionBars: IllusionBarItem[];
   spotlights: SpotlightItem[];
   trueIndexSample: { name: string; rawMean: number; trueIndex: number; gapPp: number };
@@ -63,6 +122,13 @@ const AXIS_INFO: Record<
   AxisKey,
   { key: AxisKey; label: string; short: string; weight: number; vetoEligible: boolean }
 >;
+
+const FRONTIER_ACCENT: Record<FrontierCardItem['tone'], string> = {
+  teal: 'text-[#076E64] dark:text-[#2EE6C5]',
+  emerald: 'text-[#059669] dark:text-emerald-400',
+  sky: 'text-[#2563EB] dark:text-sky-400',
+  amber: 'text-[#D97706] dark:text-amber-400',
+};
 
 function useReducedMotion(): boolean {
   const [reduced, setReduced] = useState(false);
@@ -135,8 +201,8 @@ function HexRubricComparison({
   onSelectAxis,
   isDark,
 }: {
-  medhelm: BenchmarkEntry;
-  medqa: BenchmarkEntry;
+  medhelm: RubricSpecimenBench;
+  medqa: RubricSpecimenBench;
   activeAxis: AxisKey;
   onSelectAxis: (k: AxisKey) => void;
   isDark: boolean;
@@ -151,7 +217,7 @@ function HexRubricComparison({
     return [cx + maxR * frac * Math.cos(angle), cy + maxR * frac * Math.sin(angle)] as const;
   };
 
-  const toPath = (bench: BenchmarkEntry) =>
+  const toPath = (bench: RubricSpecimenBench) =>
     AXIS_KEYS.map((k, idx) => pt(idx, bench.axes[k].score / 10))
       .map((p, idx) => `${idx === 0 ? 'M' : 'L'}${p[0].toFixed(1)},${p[1].toFixed(1)}`)
       .join(' ') + ' Z';
@@ -166,7 +232,7 @@ function HexRubricComparison({
       viewBox="0 0 320 296"
       className="mx-auto w-full max-w-[330px]"
       role="img"
-      aria-label="6-axis integrity profile comparing MedHELM versus MedQA-USMLE"
+      aria-label={`6-axis integrity profile comparing ${medhelm.name} versus ${medqa.name}`}
     >
       {rings.map((r) => {
         const d =
@@ -253,6 +319,9 @@ export default function LandingGateway({
   backlogCount,
   scoreRecordsCount,
   graveyardCount,
+  rigorMetrics,
+  frontierCards,
+  claimAlerts,
   medhelm,
   medqa,
   illusionBars,
@@ -263,18 +332,12 @@ export default function LandingGateway({
   const { isDark } = useTheme();
   const reducedMotion = useReducedMotion();
 
-  // Subtle magnetic CTA radial spotlight
   const ctaRef = useRef<HTMLAnchorElement | null>(null);
   const [ctaGlow, setCtaGlow] = useState({ x: 50, y: 50, active: false });
-
-  // Exam-Maxxing Illusion visualizer state (0 = Vendor Leaderboard Hype, 100 = Clinical Reality)
   const [realityBlend, setRealityBlend] = useState<number>(15);
-
-  // Interactive 6-axis rubric preview
   const [activeAxis, setActiveAxis] = useState<AxisKey>('privacy');
   const [copiedBib, setCopiedBib] = useState(false);
 
-  // Subtle ambient telemetry canvas backdrop
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -348,8 +411,7 @@ export default function LandingGateway({
 
   const illusionSummary = useMemo(() => {
     const t = realityBlend / 100;
-    const blendedHeadline =
-      trueIndexSample.rawMean * (1 - t) + trueIndexSample.trueIndex * t;
+    const blendedHeadline = trueIndexSample.rawMean * (1 - t) + trueIndexSample.trueIndex * t;
     const modeLabel =
       t < 0.35
         ? 'Vendor Hype View (Exposed Exams Weighted Heavily)'
@@ -388,7 +450,6 @@ export default function LandingGateway({
           className="pointer-events-none absolute inset-0 h-full w-full"
         />
 
-        {/* Ambient ECG Waveform + Rotating Concentric 6-Axis Geometry */}
         <svg
           aria-hidden="true"
           viewBox="0 0 1200 420"
@@ -413,7 +474,8 @@ export default function LandingGateway({
                 <span className="anim-pulse-ring absolute inline-flex h-full w-full rounded-full bg-[#0A8A7E] dark:bg-[#2EE6C5]" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-[#0A8A7E] dark:bg-[#2EE6C5]" />
               </span>
-              VERIFIED v1.1.0 · {stats.n_benchmarks} Audited Clinical Suites · {scoreRecordsCount} Verified Measurements
+              VERIFIED v{rigorMetrics.engineVersion} · {rigorMetrics.nBenchmarks} Audited Suites ·{' '}
+              {rigorMetrics.nScores} Primary-Source Scores
             </div>
 
             <h1 className="hero-stagger-2 font-display text-4xl leading-[1.06] font-extrabold tracking-tight text-[#08131A] sm:text-5xl lg:text-[3.4rem] dark:text-white">
@@ -448,6 +510,13 @@ export default function LandingGateway({
               </a>
 
               <a
+                href="/compare/"
+                className="tactile inline-flex items-center gap-1.5 rounded-xl border border-[#DCE5E6] bg-white/90 px-4 py-3 text-xs font-semibold text-[#08131A] no-underline hover:border-[#0A8A7E] hover:text-[#076E64] dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-200 dark:hover:border-[#2EE6C5] dark:hover:text-[#2EE6C5]"
+              >
+                <Scale className="h-3.5 w-3.5" />
+                Compare &amp; Pareto
+              </a>
+              <a
                 href="/picker/"
                 className="tactile inline-flex items-center gap-1.5 rounded-xl border border-[#DCE5E6] bg-white/90 px-4 py-3 text-xs font-semibold text-[#08131A] no-underline hover:border-[#0A8A7E] hover:text-[#076E64] dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-200 dark:hover:border-[#2EE6C5] dark:hover:text-[#2EE6C5]"
               >
@@ -459,14 +528,14 @@ export default function LandingGateway({
                 className="tactile inline-flex items-center gap-1.5 rounded-xl border border-[#DCE5E6] bg-white/90 px-4 py-3 text-xs font-semibold text-[#08131A] no-underline hover:border-[#D97706] hover:text-[#D97706] dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-200 dark:hover:border-amber-400 dark:hover:text-amber-300"
               >
                 <Flame className="h-3.5 w-3.5" />
-                Saturation Graveyard
+                Graveyard ({graveyardCount})
               </a>
               <a
                 href="/api/"
                 className="tactile inline-flex items-center gap-1.5 rounded-xl border border-[#DCE5E6] bg-white/90 px-4 py-3 text-xs font-semibold text-[#08131A] no-underline hover:border-[#2563EB] hover:text-[#2563EB] dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-200 dark:hover:border-sky-400 dark:hover:text-sky-300"
               >
                 <Database className="h-3.5 w-3.5" />
-                Open JSON API
+                Open JSON &amp; Parquet API
               </a>
             </div>
           </div>
@@ -538,7 +607,7 @@ export default function LandingGateway({
                   <div className="tnum font-display text-2xl font-extrabold text-[#076E64] dark:text-[#2EE6C5]">
                     {stats.median_exam_maxxing_gap_pp !== null
                       ? `+${stats.median_exam_maxxing_gap_pp.toFixed(1)}pp`
-                      : '+26.8pp'}
+                      : 'Pending'}
                   </div>
                   <div className="text-[11px] font-medium text-[#3D515C] dark:text-slate-300">
                     Cohort-median inflation
@@ -552,7 +621,9 @@ export default function LandingGateway({
                   className="surface-inset rounded-xl p-2.5 no-underline hover:border-[#0A8A7E] dark:hover:border-[#2EE6C5]"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-[#076E64] dark:text-[#2EE6C5]">MedHELM</span>
+                    <span className="truncate font-bold text-[#076E64] dark:text-[#2EE6C5]">
+                      {medhelm.name}
+                    </span>
                     <span className="tnum rounded bg-[#E6F7F5] px-1.5 py-0.5 text-[10px] font-bold text-[#076E64] dark:bg-teal-950/70 dark:text-[#2EE6C5]">
                       {medhelm.computed.effective_score.toFixed(1)} · Tier {medhelm.computed.tier}
                     </span>
@@ -566,13 +637,15 @@ export default function LandingGateway({
                   className="surface-inset rounded-xl p-2.5 no-underline hover:border-[#DC2626] dark:hover:border-rose-400"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-[#DC2626] dark:text-rose-400">MedQA</span>
+                    <span className="truncate font-bold text-[#DC2626] dark:text-rose-400">
+                      {medqa.name}
+                    </span>
                     <span className="tnum rounded bg-[#FEF2F2] px-1.5 py-0.5 text-[10px] font-bold text-[#DC2626] dark:bg-rose-950/70 dark:text-rose-300">
                       {medqa.computed.effective_score.toFixed(1)} · Tier {medqa.computed.tier}
                     </span>
                   </div>
                   <p className="mt-1 text-[11px] text-[#5A6F7B] dark:text-slate-400">
-                    Public Leak Cap · Saturated
+                    Public Leak Cap · {medqa.computed.health_status}
                   </p>
                 </a>
               </div>
@@ -581,50 +654,237 @@ export default function LandingGateway({
         </div>
       </section>
 
-      {/* 2. Animated Count-Up Telemetry Strip */}
+      {/* 2. Live Rigor & Warehouse Strip */}
       <section
         data-testid="telemetry-strip"
-        aria-label="Observatory verified inventory"
-        className="border-b border-[#DCE5E6] bg-white/80 backdrop-blur-md dark:border-white/10 dark:bg-[#091018]/90"
+        aria-label="Observatory verified inventory and data quality metrics"
+        className="border-b border-[#DCE5E6] bg-white/85 backdrop-blur-md dark:border-white/10 dark:bg-[#091018]/90"
       >
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 py-6 lg:grid-cols-4">
-          <div className="rounded-2xl border border-[#DCE5E6]/80 bg-[#F5F8F8]/70 p-4 dark:border-white/10 dark:bg-[#0C1620]/70">
-            <div className="text-xs font-medium text-[#5A6F7B] dark:text-slate-400">Audited Clinical Suites</div>
-            <div className="mt-1 font-display text-3xl font-extrabold text-[#08131A] dark:text-white">
-              <CountUpNumber target={stats.n_benchmarks} reducedMotion={reducedMotion} />
+        <div className="mx-auto max-w-7xl space-y-3 px-4 py-6">
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <div className="rounded-2xl border border-[#DCE5E6]/80 bg-[#F5F8F8]/70 p-4 dark:border-white/10 dark:bg-[#0C1620]/70">
+              <div className="text-xs font-medium text-[#5A6F7B] dark:text-slate-400">
+                Audited Clinical Suites
+              </div>
+              <div className="mt-1 font-display text-3xl font-extrabold text-[#08131A] dark:text-white">
+                <CountUpNumber target={rigorMetrics.nBenchmarks} reducedMotion={reducedMotion} />
+              </div>
+              <div className="tnum text-[11px] text-[#076E64] dark:text-[#2EE6C5]">
+                +{backlogCount} queued backlog · min_vertex_cut={rigorMetrics.minVertexCut}
+              </div>
             </div>
-            <div className="text-[11px] text-[#076E64] dark:text-[#2EE6C5]">+{backlogCount} queued backlog</div>
+
+            <div className="rounded-2xl border border-[#DCE5E6]/80 bg-[#F5F8F8]/70 p-4 dark:border-white/10 dark:bg-[#0C1620]/70">
+              <div className="text-xs font-medium text-[#5A6F7B] dark:text-slate-400">
+                Tracked Models
+              </div>
+              <div className="mt-1 font-display text-3xl font-extrabold text-[#08131A] dark:text-white">
+                <CountUpNumber target={rigorMetrics.nModels} reducedMotion={reducedMotion} />
+              </div>
+              <div className="tnum text-[11px] text-[#3D515C] dark:text-slate-400">
+                {stats.n_open_weight} open-weight · 2025 &amp; 2026 cohorts
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-[#DCE5E6]/80 bg-[#F5F8F8]/70 p-4 dark:border-white/10 dark:bg-[#0C1620]/70">
+              <div className="text-xs font-medium text-[#5A6F7B] dark:text-slate-400">
+                Primary-Source Scores
+              </div>
+              <div className="mt-1 font-display text-3xl font-extrabold text-[#0A8A7E] dark:text-[#2EE6C5]">
+                <CountUpNumber target={scoreRecordsCount} reducedMotion={reducedMotion} />
+              </div>
+              <div className="tnum text-[11px] text-[#3D515C] dark:text-slate-400">
+                Tier A+B independent: {rigorMetrics.tierAbCount} / {rigorMetrics.nScores} (
+                {rigorMetrics.tierAbPct.toFixed(1)}%)
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-[#DCE5E6]/80 bg-[#F5F8F8]/70 p-4 dark:border-white/10 dark:bg-[#0C1620]/70">
+              <div className="text-xs font-medium text-[#5A6F7B] dark:text-slate-400">
+                Contamination Timing Split
+              </div>
+              <div className="tnum mt-1 font-display text-2xl font-extrabold text-[#08131A] sm:text-3xl dark:text-white">
+                {rigorMetrics.prospectiveCount} / {rigorMetrics.retrospectiveCount}
+              </div>
+              <div className="tnum text-[11px] text-[#3D515C] dark:text-slate-400">
+                Prospective vs. retrospective · {graveyardCount} saturated
+              </div>
+            </div>
           </div>
 
-          <div className="rounded-2xl border border-[#DCE5E6]/80 bg-[#F5F8F8]/70 p-4 dark:border-white/10 dark:bg-[#0C1620]/70">
-            <div className="text-xs font-medium text-[#5A6F7B] dark:text-slate-400">Tracked Frontier Models</div>
-            <div className="mt-1 font-display text-3xl font-extrabold text-[#08131A] dark:text-white">
-              <CountUpNumber target={stats.n_models} reducedMotion={reducedMotion} />
-            </div>
-            <div className="text-[11px] text-[#3D515C] dark:text-slate-400">
-              {stats.n_open_weight} open-weight · 2025 &amp; 2026 cohorts
-            </div>
-          </div>
-
-          <div className="rounded-2xl border border-[#DCE5E6]/80 bg-[#F5F8F8]/70 p-4 dark:border-white/10 dark:bg-[#0C1620]/70">
-            <div className="text-xs font-medium text-[#5A6F7B] dark:text-slate-400">Primary-Source Scores</div>
-            <div className="mt-1 font-display text-3xl font-extrabold text-[#0A8A7E] dark:text-[#2EE6C5]">
-              <CountUpNumber target={scoreRecordsCount} reducedMotion={reducedMotion} />
-            </div>
-            <div className="text-[11px] text-[#3D515C] dark:text-slate-400">0 unverified gaps (`--strict`)</div>
-          </div>
-
-          <div className="rounded-2xl border border-[#DCE5E6]/80 bg-[#F5F8F8]/70 p-4 dark:border-white/10 dark:bg-[#0C1620]/70">
-            <div className="text-xs font-medium text-[#5A6F7B] dark:text-slate-400">Saturated Exam Graveyards</div>
-            <div className="mt-1 font-display text-3xl font-extrabold text-[#D97706] dark:text-amber-400">
-              <CountUpNumber target={graveyardCount} reducedMotion={reducedMotion} />
-            </div>
-            <div className="text-[11px] text-[#3D515C] dark:text-slate-400">Quarantined from Clean Pool</div>
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5A6F7B] dark:text-slate-400">
+            <span className="tnum">
+              Zero unverified placeholders (<code className="font-mono">--strict</code>) · Bipartite Clean Pool{' '}
+              <code className="font-mono">min_vertex_cut = {rigorMetrics.minVertexCut}</code> · Snapshot{' '}
+              {rigorMetrics.dataAsOf}
+            </span>
+            <a
+              href={`https://doi.org/${rigorMetrics.zenodoDoi}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="landing-zenodo-doi-badge"
+              className="tnum inline-flex items-center gap-1.5 rounded-full border border-[#99F6E4] bg-[#E6F7F5] px-3 py-1 font-semibold text-[#076E64] no-underline hover:bg-[#D1F2ED] dark:border-[#2EE6C5]/35 dark:bg-teal-950/60 dark:text-[#2EE6C5] dark:hover:bg-teal-950"
+            >
+              DOI: {rigorMetrics.zenodoDoi}
+              <ExternalLink className="h-3 w-3" />
+            </a>
           </div>
         </div>
       </section>
 
       <div className="mx-auto max-w-7xl space-y-16 px-4 py-14">
+        {/* 2B. Live Data-Bound Frontier Leaders Strip */}
+        <section data-testid="frontier-strip" className="scroll-reveal space-y-5">
+          <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+            <div>
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#0A8A7E] uppercase dark:text-[#2EE6C5]">
+                <Scale className="h-3.5 w-3.5" />
+                Live Clinical True Index v2 &amp; Warehouse Snapshot
+              </div>
+              <h2 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-[#08131A] sm:text-3xl dark:text-white">
+                Current Clinical AI Frontier Leaders
+              </h2>
+              <p className="mt-1 max-w-3xl text-sm text-[#3D515C] dark:text-slate-400">
+                Dynamically computed at build time from Clean Pool Bradley-Terry calibration, Tier A/B independent verification, API pricing, and local RAM/VRAM specifications.
+              </p>
+            </div>
+            <a
+              href="/compare/"
+              className="text-xs font-bold text-[#076E64] hover:underline dark:text-[#2EE6C5]"
+            >
+              Compare All {rigorMetrics.nModels} Models →
+            </a>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {frontierCards.map((card) => (
+              <a
+                key={card.key}
+                href={card.href}
+                data-testid={`frontier-card-${card.key}`}
+                className="bento-card flex flex-col justify-between gap-3 rounded-2xl p-5 no-underline"
+              >
+                <div className="space-y-1.5">
+                  <div className="text-[11px] font-bold tracking-wide text-[#5A6F7B] uppercase dark:text-slate-400">
+                    {card.roleLabel}
+                  </div>
+                  <div className="font-display text-lg font-extrabold text-[#08131A] dark:text-white">
+                    {card.modelName}
+                  </div>
+                  <div className="text-xs font-medium text-[#3D515C] dark:text-slate-400">
+                    {card.provider}
+                  </div>
+                </div>
+
+                <div className="space-y-1 border-t border-[#DCE5E6]/80 pt-3 dark:border-white/10">
+                  <div
+                    className={`tnum font-display text-2xl font-extrabold ${FRONTIER_ACCENT[card.tone]}`}
+                  >
+                    {card.primaryMetric}
+                  </div>
+                  <div className="tnum text-xs font-medium text-[#3D515C] dark:text-slate-300">
+                    {card.metricSub}
+                  </div>
+                  <div className="text-[11px] text-[#5A6F7B] dark:text-slate-400">
+                    {card.metaLine}
+                  </div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        {/* 2C. Live Claim-vs-Replication Audit Callout */}
+        {claimAlerts.length > 0 && (
+          <section data-testid="claim-replication-alerts" className="scroll-reveal space-y-4">
+            <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+              <div>
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#DC2626] uppercase dark:text-rose-400">
+                  <AlertTriangle className="h-3.5 w-3.5" />
+                  Verified Claim-vs-Replication Divergences (|Δ| ≥ 10 pp)
+                </div>
+                <h2 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-[#08131A] sm:text-3xl dark:text-white">
+                  Self-Reported Scores vs. Independent Replication
+                </h2>
+              </div>
+              <a
+                href="/api/v3/claims_vs_replications.json"
+                className="text-xs font-bold text-[#076E64] hover:underline dark:text-[#2EE6C5]"
+              >
+                Inspect All Verified Replications JSON →
+              </a>
+            </div>
+
+            <div className="grid gap-4 md:grid-cols-2">
+              {claimAlerts.map((alert) => (
+                <div
+                  key={alert.recordId}
+                  data-testid={`claim-alert-${alert.recordId}`}
+                  className="glass-card flex flex-col justify-between gap-4 rounded-2xl border-[#FECACA] bg-[#FEF2F2]/60 p-5 dark:border-rose-500/35 dark:bg-rose-950/25"
+                >
+                  <div className="space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <a
+                        href={`/benchmarks/${alert.benchmarkSlug}/`}
+                        className="text-xs font-bold text-[#076E64] hover:underline dark:text-[#2EE6C5]"
+                      >
+                        {alert.benchmarkName} (<code className="font-mono">{alert.benchmarkSlug}</code>)
+                      </a>
+                      <span className="tnum rounded-full border border-[#FECACA] bg-white px-2.5 py-0.5 text-[11px] font-bold text-[#DC2626] dark:border-rose-500/40 dark:bg-rose-950/80 dark:text-rose-300">
+                        {alert.replicationGapPp.toFixed(1)} pp gap
+                      </span>
+                    </div>
+
+                    <h3 className="font-display text-lg font-bold text-[#08131A] dark:text-white">
+                      {alert.modelName}{' '}
+                      <span className="font-mono text-xs font-normal text-[#5A6F7B] dark:text-slate-400">
+                        ({alert.modelId})
+                      </span>
+                    </h3>
+
+                    <div className="tnum flex flex-wrap items-center gap-3 text-sm font-semibold">
+                      <span className="text-[#5A6F7B] dark:text-slate-300">
+                        Claimed: <strong className="text-[#08131A] dark:text-white">{alert.selfReportedScore.toFixed(1)}%</strong>
+                      </span>
+                      <span aria-hidden="true" className="text-[#5A6F7B]">
+                        →
+                      </span>
+                      <span className="text-[#DC2626] dark:text-rose-400">
+                        Independent: <strong>{alert.independentScore.toFixed(2)}%</strong>
+                      </span>
+                    </div>
+
+                    {alert.notes && (
+                      <p className="text-xs leading-relaxed text-[#3D515C] dark:text-slate-300">
+                        {alert.notes}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-4 border-t border-[#FECACA]/70 pt-3 text-xs font-semibold dark:border-rose-500/20">
+                    <a
+                      href={alert.selfReportUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[#3D515C] hover:text-[#08131A] dark:text-slate-300 dark:hover:text-white"
+                    >
+                      Self-Report Source <ExternalLink className="h-3 w-3" />
+                    </a>
+                    <a
+                      href={alert.independentUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[#076E64] hover:underline dark:text-[#2EE6C5]"
+                    >
+                      Independent Replication <ExternalLink className="h-3 w-3" />
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* 3. Interactive "Exam-Maxxing Illusion" Split Visualizer */}
         <section data-testid="exam-illusion-section" className="scroll-reveal space-y-6">
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
@@ -726,8 +986,7 @@ export default function LandingGateway({
                 Static MCQ exams (<code className="font-mono">MedQA</code>,{' '}
                 <code className="font-mono">MedMCQA</code>,{' '}
                 <code className="font-mono">MMLU-Pro-Med</code>) reward surface memorization above{' '}
-                <span className="tnum font-bold">80–96%</span>. On held-out EHR workflows and multi-turn clinician rubrics, performance drops below{' '}
-                <span className="tnum font-bold">55%</span>.
+                <span className="tnum font-bold">80–96%</span>. On held-out EHR workflows and multi-turn clinician rubrics, performance drops sharply.
               </div>
             </div>
 
@@ -848,10 +1107,10 @@ export default function LandingGateway({
                     </div>
                     <div className="tnum shrink-0 text-right text-xs">
                       <div className="font-bold text-[#076E64] dark:text-[#2EE6C5]">
-                        MedHELM {hScore.toFixed(1)}
+                        {medhelm.name} {hScore.toFixed(1)}
                       </div>
                       <div className="font-semibold text-[#DC2626] dark:text-rose-400">
-                        MedQA {qScore.toFixed(1)}
+                        {medqa.name} {qScore.toFixed(1)}
                       </div>
                     </div>
                   </button>
@@ -873,13 +1132,15 @@ export default function LandingGateway({
                   className={`tnum inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-bold ${TIER_STYLES[medhelm.computed.tier].bg} ${TIER_STYLES[medhelm.computed.tier].fg} ${TIER_STYLES[medhelm.computed.tier].border}`}
                 >
                   <ShieldCheck className="h-3.5 w-3.5" />
-                  MedHELM: {medhelm.computed.effective_score.toFixed(1)} · Tier {medhelm.computed.tier}
+                  {medhelm.name}: {medhelm.computed.effective_score.toFixed(1)} · Tier{' '}
+                  {medhelm.computed.tier}
                 </span>
                 <span
                   className={`tnum inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-bold ${TIER_STYLES[medqa.computed.tier].bg} ${TIER_STYLES[medqa.computed.tier].fg} ${TIER_STYLES[medqa.computed.tier].border}`}
                 >
                   <ShieldAlert className="h-3.5 w-3.5" />
-                  MedQA: {medqa.computed.effective_score.toFixed(1)} · PUBLIC LEAK CAP · SATURATED
+                  {medqa.name}: {medqa.computed.effective_score.toFixed(1)} ·{' '}
+                  {medqa.computed.health_status}
                 </span>
               </div>
             </div>
@@ -904,7 +1165,7 @@ export default function LandingGateway({
           <div className="grid gap-5 md:grid-cols-3">
             {spotlights.map((sp) => (
               <a
-                key={sp.slug + sp.badge}
+                key={sp.slug + sp.modelName}
                 href={`/benchmarks/${sp.slug}/`}
                 className="bento-card flex flex-col justify-between gap-4 rounded-2xl p-5 no-underline"
               >
@@ -941,21 +1202,27 @@ export default function LandingGateway({
           <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
             <div className="space-y-3 lg:col-span-6">
               <p className="text-xs font-bold tracking-wider text-[#0A8A7E] uppercase dark:text-[#2EE6C5]">
-                Open Science · Zero Backend · CC-BY-4.0 Data
+                Open Science · Zero Backend · CC-BY-4.0 Data · DOI {rigorMetrics.zenodoDoi}
               </p>
               <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#08131A] sm:text-3xl dark:text-white">
-                Explore all {stats.n_benchmarks} Benchmark Audits &amp; Live Clinical True Index v1
+                Explore all {rigorMetrics.nBenchmarks} Benchmark Audits &amp; Clinical True Index v2
               </h2>
               <p className="text-sm leading-relaxed text-[#3D515C] dark:text-slate-300">
-                Filter across 80 difficulty-adjusted scenarios, detect bipartite evaluation gaps, compare 3 benchmarks side-by-side, or consume static JSON/CSV endpoints directly in CI.
+                Compare {rigorMetrics.nModels} models on quality vs. cost Pareto frontiers, audit Dirichlet tier stability across policy presets, or query {rigorMetrics.nScores} scores via DuckDB Parquet endpoints.
               </p>
-              <div className="pt-1">
+              <div className="flex flex-wrap gap-2.5 pt-1">
                 <a
                   href="/observatory/"
                   className="tactile inline-flex items-center gap-2 rounded-xl bg-[#0A8A7E] px-5 py-3 text-sm font-bold text-white no-underline hover:bg-[#076E64] dark:bg-[#2EE6C5] dark:text-[#061319] dark:hover:bg-[#67F3DA]"
                 >
                   <span>Enter the Observatory</span>
                   <ArrowRight className="h-4 w-4" />
+                </a>
+                <a
+                  href="/compare/"
+                  className="tactile inline-flex items-center gap-2 rounded-xl border border-[#DCE5E6] bg-white px-4 py-3 text-sm font-semibold text-[#08131A] no-underline hover:border-[#0A8A7E] dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-200 dark:hover:border-[#2EE6C5]"
+                >
+                  <span>Model Compare</span>
                 </a>
               </div>
             </div>

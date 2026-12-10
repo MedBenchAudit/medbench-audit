@@ -1,150 +1,326 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LandingGateway, {
+  type ClaimReplicationAlertItem,
+  type FrontierCardItem,
   type IllusionBarItem,
+  type RigorMetricsSummary,
+  type RubricSpecimenBench,
   type SpotlightItem,
 } from '../components/LandingGateway';
 import { compiled } from '../lib/data';
+import { trueIndexV2 } from '../lib/v2Data';
+import {
+  bibtexCatalogV3,
+  claimsVsReplicationsV3,
+  decisionInputsV3,
+  dqReportV3,
+  v3Index,
+} from '../lib/v3Data';
 
-const { stats, meta, benchmarks, scores, graveyard, true_index_default, discrepancies } = compiled;
+const { stats, benchmarks, models, scores, graveyard, true_index_default, discrepancies } =
+  compiled;
 const graveyardCount = graveyard.filter((g) => g.health_status === 'SATURATED').length;
-const medhelm = benchmarks.find((b) => b.slug === 'medhelm') ?? benchmarks[0];
-const medqa = benchmarks.find((b) => b.slug === 'medqa-usmle') ?? benchmarks[benchmarks.length - 1];
+const benchBySlug = new Map(benchmarks.map((b) => [b.slug, b]));
+const modelById = new Map(models.map((m) => [m.id, m]));
 
-const scoreMap = new Map<string, number>();
+const medhelm =
+  benchmarks.find((b) => b.slug === 'medhelm') ??
+  benchmarks.find((b) => !b.exclude_from_true_index_pool) ??
+  benchmarks[0];
+const medqa =
+  benchmarks.find((b) => b.slug === 'medqa-usmle') ?? benchmarks[benchmarks.length - 1];
+
+// 1. Live Rigor & Warehouse Metrics (strictly bound to dq_report.json, index.json, true_index.json)
+const nBenchmarks = dqReportV3.table_row_counts.dim_benchmarks ?? stats.n_benchmarks;
+const nModels = dqReportV3.table_row_counts.dim_models ?? stats.n_models;
+const nScores = dqReportV3.table_row_counts.fact_scores ?? compiled.meta.counts.score_records;
+const tierAbCount =
+  (dqReportV3.evidence_tier_distribution.A ?? 0) +
+  (dqReportV3.evidence_tier_distribution.B ?? 0);
+const tierAbPct = nScores > 0 ? Number(((tierAbCount / nScores) * 100).toFixed(1)) : 0;
+
+const rigorMetrics: RigorMetricsSummary = {
+  engineVersion: v3Index.engine_version,
+  dataAsOf: dqReportV3.generated_at,
+  zenodoDoi: v3Index.zenodo_doi,
+  nBenchmarks,
+  nModels,
+  nScores,
+  tierAbCount,
+  tierAbPct,
+  prospectiveCount: dqReportV3.contamination_window_distribution.prospective,
+  retrospectiveCount: dqReportV3.contamination_window_distribution.retrospective,
+  minVertexCut: trueIndexV2.bridge_diagnostics.min_vertex_cut,
+};
+
+// 2. Live Frontier Strip (4 Data-Bound Cards from /api/v2/true_index.json & /api/v3/decision_inputs.json)
+const candidates = decisionInputsV3.candidates;
+const candidateById = new Map(candidates.map((c) => [c.model_id, c]));
+
+const topOverallRanked = trueIndexV2.ranked_models[0];
+const topOpenRankedCandidates = candidates
+  .filter(
+    (c) =>
+      c.open_weight &&
+      c.bt_index !== null &&
+      (c.evidence_tier_a_b_score_count ?? 0) >= 3,
+  )
+  .sort((a, b) => (b.bt_index ?? 0) - (a.bt_index ?? 0));
+const fallbackOpenRanked = candidates
+  .filter((c) => c.open_weight && c.bt_index !== null)
+  .sort((a, b) => (b.bt_index ?? 0) - (a.bt_index ?? 0));
+const topOpenWeight = topOpenRankedCandidates[0] ?? fallbackOpenRanked[0];
+
+const topCostFrontier = candidates
+  .filter(
+    (c) =>
+      c.bt_index !== null &&
+      c.blended_cost_per_1m_usd !== null &&
+      c.blended_cost_per_1m_usd <= 2.5,
+  )
+  .sort((a, b) => (b.bt_index ?? 0) - (a.bt_index ?? 0))[0];
+
+const topEdgeCandidate = candidates
+  .filter(
+    (c) =>
+      c.deployment_profile === 'edge_local' ||
+      (c.min_ram_gb_quantized !== null && c.min_ram_gb_quantized <= 16),
+  )
+  .sort((a, b) => {
+    const btDiff = (b.bt_index ?? -1) - (a.bt_index ?? -1);
+    if (btDiff !== 0) return btDiff;
+    const meanDiff =
+      (b.independent_only_clean_mean ?? -1) - (a.independent_only_clean_mean ?? -1);
+    if (meanDiff !== 0) return meanDiff;
+    return (a.min_ram_gb_quantized ?? 999) - (b.min_ram_gb_quantized ?? 999);
+  })[0];
+
+const frontierCards: FrontierCardItem[] = [];
+
+if (topOverallRanked) {
+  const cand = candidateById.get(topOverallRanked.model_id);
+  frontierCards.push({
+    key: 'top-overall',
+    roleLabel: '#1 Clinical True Index Frontier',
+    modelId: topOverallRanked.model_id,
+    modelName: topOverallRanked.name,
+    provider: cand?.provider ?? 'Tracked Provider',
+    primaryMetric: `${topOverallRanked.bt_index.toFixed(1)} BT`,
+    metricSub: `95% CI [${topOverallRanked.ci_low.toFixed(1)}, ${topOverallRanked.ci_high.toFixed(1)}] · k=${topOverallRanked.k_clean}`,
+    metaLine: `${topOverallRanked.open_weight ? 'Open Weight' : 'Proprietary API'} · Tier ${cand?.evidence_tier ?? 'A'} evidence`,
+    href: `/observatory/#true-index-heading`,
+    tone: 'teal',
+  });
+}
+
+if (topOpenWeight) {
+  frontierCards.push({
+    key: 'top-open-weight',
+    roleLabel: '#1 Independent-Verified Open-Weight',
+    modelId: topOpenWeight.model_id,
+    modelName: topOpenWeight.model_name,
+    provider: topOpenWeight.provider,
+    primaryMetric:
+      topOpenWeight.bt_index !== null ? `${topOpenWeight.bt_index.toFixed(1)} BT` : 'Ranked',
+    metricSub: `k=${topOpenWeight.k_clean} clean · ${topOpenWeight.evidence_tier_a_b_score_count} Tier A/B scores`,
+    metaLine: `${topOpenWeight.deployment_profile ?? 'self_host'} · ${topOpenWeight.license_spdx ?? 'Open License'}`,
+    href: `/compare/`,
+    tone: 'emerald',
+  });
+}
+
+if (topCostFrontier) {
+  frontierCards.push({
+    key: 'top-cost-frontier',
+    roleLabel: '#1 Cost-Frontier Model (≤ $2.50/1M)',
+    modelId: topCostFrontier.model_id,
+    modelName: topCostFrontier.model_name,
+    provider: topCostFrontier.provider,
+    primaryMetric:
+      topCostFrontier.bt_index !== null
+        ? `${topCostFrontier.bt_index.toFixed(1)} BT`
+        : 'Priced',
+    metricSub: `$${topCostFrontier.input_cost_per_1m_usd?.toFixed(2) ?? '—'} in / $${topCostFrontier.output_cost_per_1m_usd?.toFixed(2) ?? '—'} out per 1M`,
+    metaLine: `Blended $${topCostFrontier.blended_cost_per_1m_usd?.toFixed(2) ?? '—'}/1M · ${topCostFrontier.hipaa_baa_posture}`,
+    href: `/compare/`,
+    tone: 'sky',
+  });
+}
+
+if (topEdgeCandidate) {
+  const edgeMetric =
+    topEdgeCandidate.min_ram_gb_quantized !== null
+      ? `${topEdgeCandidate.min_ram_gb_quantized} GB RAM`
+      : topEdgeCandidate.min_vram_gb_bf16 !== null
+        ? `${topEdgeCandidate.min_vram_gb_bf16} GB BF16`
+        : 'Edge Local';
+  frontierCards.push({
+    key: 'edge-medical',
+    roleLabel: 'Edge / Low-VRAM Medical Option',
+    modelId: topEdgeCandidate.model_id,
+    modelName: topEdgeCandidate.model_name,
+    provider: topEdgeCandidate.provider,
+    primaryMetric: edgeMetric,
+    metricSub: `${topEdgeCandidate.min_vram_gb_bf16 !== null ? `${topEdgeCandidate.min_vram_gb_bf16} GB BF16 · ` : ''}${topEdgeCandidate.deployment_profile ?? 'edge_local'}`,
+    metaLine: `License: ${topEdgeCandidate.license_spdx ?? 'Open Weights'} · ${topEdgeCandidate.vision_capable ? 'Multimodal' : 'Text'}`,
+    href: `/compare/`,
+    tone: 'amber',
+  });
+}
+
+// 3. Live Claim-vs-Replication Alerts (strictly from /api/v3/claims_vs_replications.json)
+const severeClaims = claimsVsReplicationsV3.records.filter((r) => r.severe_divergence_flag);
+const claimAlerts: ClaimReplicationAlertItem[] = (
+  severeClaims.length > 0 ? severeClaims : claimsVsReplicationsV3.records.slice(0, 2)
+).map((r) => ({
+  recordId: r.record_id,
+  modelId: r.model_id,
+  modelName: r.model_name,
+  benchmarkSlug: r.benchmark_slug,
+  benchmarkName: r.benchmark_name,
+  selfReportedScore: r.self_reported_score,
+  independentScore: r.independent_score,
+  replicationGapPp: r.replication_gap_pp,
+  severeDivergence: r.severe_divergence_flag,
+  selfReportUrl: r.self_report_url,
+  independentUrl: r.independent_url,
+  notes: r.notes,
+}));
+
+// 4. Dynamic Exam-Maxxing Illusion Specimen (zero hardcoded model names or scores)
+const exposedSet = new Set(true_index_default.exposed_pool);
+const cleanSet = new Set(true_index_default.clean_pool);
+const scoresByModel = new Map<string, Array<{ slug: string; score: number }>>();
 for (const rec of scores) {
   const mid = String(rec.model_id ?? '');
   const slug = String(rec.benchmark_slug ?? '');
   const val = Number(rec.score);
-  if (mid && slug && !Number.isNaN(val)) {
-    scoreMap.set(`${mid}__${slug}`, val);
-  }
+  if (!mid || !slug || Number.isNaN(val)) continue;
+  const list = scoresByModel.get(mid) ?? [];
+  list.push({ slug, score: val });
+  scoresByModel.set(mid, list);
 }
 
-const geminiRow =
-  true_index_default.models.find((m) => m.model_id === 'gemini-2-5-pro') ??
-  true_index_default.models[0];
+const illusionCandidates = true_index_default.models
+  .filter((m) => m.exam_maxxing_boost_pp !== null)
+  .map((m) => {
+    const entries = scoresByModel.get(m.model_id) ?? [];
+    const exp = entries.filter((e) => exposedSet.has(e.slug)).sort((a, b) => b.score - a.score);
+    const cln = entries.filter((e) => cleanSet.has(e.slug)).sort((a, b) => a.score - b.score);
+    const cohort = modelById.get(m.model_id)?.cohort ?? '2025-baseline';
+    return { row: m, exp, cln, cohort };
+  })
+  .filter((c) => c.exp.length >= 2 && c.cln.length >= 3)
+  .sort((a, b) => {
+    const cDiff =
+      Number(b.cohort === '2026-frontier') - Number(a.cohort === '2026-frontier');
+    if (cDiff !== 0) return cDiff;
+    const gapDiff =
+      (b.row.exam_maxxing_boost_pp ?? 0) - (a.row.exam_maxxing_boost_pp ?? 0);
+    if (gapDiff !== 0) return gapDiff;
+    return b.exp.length + b.cln.length - (a.exp.length + a.cln.length);
+  });
 
-const illusionBars: IllusionBarItem[] = [
-  {
-    slug: 'mmlu-professional-medicine',
-    label: 'MMLU-Pro Medicine',
-    score: scoreMap.get('gemini-2-5-pro__mmlu-professional-medicine') ?? 96.3,
-    pool: 'exposed',
-    detail: 'Pretraining-exposed 4-choice MCQ',
-  },
-  {
-    slug: 'medqa-usmle',
-    label: 'MedQA (USMLE)',
-    score: scoreMap.get('gemini-2-5-pro__medqa-usmle') ?? 92.6,
-    pool: 'exposed',
-    detail: 'Public leak veto · Saturated',
-  },
-  {
-    slug: 'medmcqa',
-    label: 'MedMCQA',
-    score: scoreMap.get('gemini-2-5-pro__medmcqa') ?? 81.1,
-    pool: 'exposed',
-    detail: 'Indian PG recall · Saturated',
-  },
-  {
-    slug: 'medhelm',
-    label: 'Stanford MedHELM',
-    score: scoreMap.get('gemini-2-5-pro__medhelm') ?? 51.9,
-    pool: 'clean',
-    detail: '37 real EHR & clinical scenarios',
-  },
-  {
-    slug: 'healthbench',
-    label: 'OpenAI HealthBench',
-    score: scoreMap.get('gemini-2-5-pro__healthbench') ?? 49.7,
-    pool: 'clean',
-    detail: 'Multi-turn clinician rubric eval',
-  },
-  {
-    slug: 'shanghai-medbench-v4',
-    label: 'MedBench v4',
-    score: scoreMap.get('gemini-2-5-pro__shanghai-medbench-v4') ?? 53.5,
-    pool: 'clean',
-    detail: 'Private held-out Chinese clinical suite',
-  },
-];
+const illusionPicked = illusionCandidates[0];
+const illusionBars: IllusionBarItem[] = illusionPicked
+  ? [
+      ...illusionPicked.exp.slice(0, 3).map((e) => {
+        const b = benchBySlug.get(e.slug);
+        return {
+          slug: e.slug,
+          label: b?.name ?? e.slug,
+          score: e.score,
+          pool: 'exposed' as const,
+          detail: b
+            ? `Tier ${b.computed.tier} · ${b.computed.health_status}`
+            : 'Exposed MCQ',
+        };
+      }),
+      ...illusionPicked.cln.slice(0, 3).map((e) => {
+        const b = benchBySlug.get(e.slug);
+        return {
+          slug: e.slug,
+          label: b?.name ?? e.slug,
+          score: e.score,
+          pool: 'clean' as const,
+          detail: b ? `${b.clinical_task_tier} · Clean Pool` : 'Clean Workflow',
+        };
+      }),
+    ]
+  : [];
 
-const hbDisc = discrepancies.find((d) => d.id === 'healthbench-professional__claude-opus-5-5');
-const mhDisc = discrepancies.find((d) => d.id === 'medhelm__deepseek-r1');
+const trueIndexSample = {
+  name: illusionPicked?.row.name ?? topOverallRanked?.name ?? 'Top Evaluated Model',
+  rawMean: illusionPicked?.row.raw_unfiltered_mean ?? 0,
+  trueIndex: illusionPicked?.row.adjusted_index ?? 0,
+  gapPp: illusionPicked?.row.exam_maxxing_boost_pp ?? 0,
+};
 
-const spotlights: SpotlightItem[] = [
-  {
-    slug: 'healthbench-professional',
-    benchmarkName: 'HealthBench Professional',
-    modelName: 'Claude Opus 5.5',
-    badge: 'Verbosity Penalty',
-    headline: 'Verbosity penalty flips headline score by -11.5 pp',
-    summary:
-      'Raw rubric quality reached 71.4%, but averaging 5,931 characters triggered the -1.47 pp / 500-char verbosity penalty down to 59.9%.',
-    vendorScore: hbDisc?.vendor_score ?? 71.4,
-    independentScore: hbDisc?.independent_score ?? 59.9,
-    deltaLabel: '-11.5 pp verbosity',
-    tone: 'amber',
-  },
-  {
-    slug: 'medhelm',
-    benchmarkName: 'Stanford MedHELM',
-    modelName: 'DeepSeek R1',
-    badge: 'Cohort Expansion',
-    headline: 'Expanded EHR scenario cohort shifts DeepSeek R1 by -9.5 pp',
-    summary:
-      'Moving from the May 2025 v1 paper subset (66.0% win rate) to the expanded v4.0.0 37-scenario suite lowered win rate to 56.5%.',
-    vendorScore: mhDisc?.vendor_score ?? 66.0,
-    independentScore: mhDisc?.independent_score ?? 56.5,
-    deltaLabel: '-9.5 pp cohort shift',
-    tone: 'teal',
-  },
-  {
-    slug: 'healthadminbench',
-    benchmarkName: 'HealthAdminBench',
-    modelName: 'Claude Opus 4.6',
-    badge: 'Scaffold Swing',
-    headline: 'Accessibility-tree vs screenshot harness swings score +37.1 pp',
-    summary:
-      'Under standardized screenshot-only computer-use evaluation Claude Opus 4.6 scores 14.8%, versus 51.9% when granted DOM accessibility trees.',
-    vendorScore: 51.9,
-    independentScore: 14.8,
-    deltaLabel: '+37.1 pp scaffold gap',
-    tone: 'rose',
-  },
-];
+// 5. Dynamic Verified Discrepancy Spotlights (sorted by |delta_pp| desc)
+const spotlights: SpotlightItem[] = [...discrepancies]
+  .sort((a, b) => Math.abs(b.delta_pp) - Math.abs(a.delta_pp))
+  .slice(0, 3)
+  .map((d, idx) => {
+    const bName = benchBySlug.get(d.benchmark_slug)?.name ?? d.benchmark_slug;
+    const mName = modelById.get(d.model_id)?.name ?? d.model_id;
+    const signedDelta = `${d.independent_score - d.vendor_score >= 0 ? '+' : ''}${(d.independent_score - d.vendor_score).toFixed(1)} pp`;
+    const tone: SpotlightItem['tone'] =
+      idx === 0 ? 'rose' : idx === 1 ? 'amber' : 'teal';
+    return {
+      slug: d.benchmark_slug,
+      benchmarkName: bName,
+      modelName: mName,
+      badge: `Harness Variance`,
+      headline: `${mName} shifts ${signedDelta} on ${bName}`,
+      summary: d.scaffold_notes,
+      vendorScore: d.vendor_score,
+      independentScore: d.independent_score,
+      deltaLabel: `${signedDelta} delta`,
+      tone,
+    };
+  });
 
-const citationBibtex = `@misc{medbenchaudit2026,
-  title = {MedBench Audit: Open-Science Meta-Evaluation Observatory for Clinical AI Benchmarks},
-  author = {{MedBench Audit Contributors}},
-  year = {2026},
-  url = {https://medbenchaudit.org},
-  note = {CC-BY-4.0 Registry, 17 Audited Suites, Verified v1.0.0}
-}`;
+const toSpecimenBench = (b: (typeof benchmarks)[number]): RubricSpecimenBench => ({
+  slug: b.slug,
+  name: b.name,
+  computed: {
+    effective_score: b.computed.effective_score,
+    tier: b.computed.tier,
+    health_status: b.computed.health_status,
+  },
+  axes: {
+    privacy: { score: b.axes.privacy.score, rationale: b.axes.privacy.rationale },
+    originality: { score: b.axes.originality.score, rationale: b.axes.originality.rationale },
+    freshness: { score: b.axes.freshness.score, rationale: b.axes.freshness.rationale },
+    grading: { score: b.axes.grading.score, rationale: b.axes.grading.rationale },
+    safety: { score: b.axes.safety.score, rationale: b.axes.safety.rationale },
+    scope: { score: b.axes.scope.score, rationale: b.axes.scope.rationale },
+  },
+});
+
+const citationBibtex = bibtexCatalogV3.medbench_audit.bibtex;
 ---
 
 <BaseLayout
   title="MedBench Audit — Clinical AI Benchmark Integrity Observatory"
-  description="Open-science meta-evaluation observatory auditing 17 clinical AI benchmarks to expose exam-maxxing, public leakage, and saturation."
+  description={`Open-science clinical AI benchmark observatory auditing ${nBenchmarks} benchmarks, ${nModels} models, and ${nScores} primary-source scores with Bradley-Terry calibration.`}
   fullBleed={true}
 >
   <LandingGateway
     client:load
     stats={stats}
-    backlogCount={meta.counts.backlog_benchmarks}
-    scoreRecordsCount={meta.counts.score_records}
+    backlogCount={compiled.meta.counts.backlog_benchmarks}
+    scoreRecordsCount={nScores}
     graveyardCount={graveyardCount}
-    medhelm={medhelm}
-    medqa={medqa}
+    rigorMetrics={rigorMetrics}
+    frontierCards={frontierCards}
+    claimAlerts={claimAlerts}
+    medhelm={toSpecimenBench(medhelm)}
+    medqa={toSpecimenBench(medqa)}
     illusionBars={illusionBars}
     spotlights={spotlights}
-    trueIndexSample={{
-      name: 'Gemini 2.5 Pro',
-      rawMean: geminiRow?.raw_unfiltered_mean ?? 74.9,
-      trueIndex: geminiRow?.adjusted_index ?? 44.4,
-      gapPp: geminiRow?.exam_maxxing_boost_pp ?? 29.1,
-    }}
+    trueIndexSample={trueIndexSample}
     citationBibtex={citationBibtex}
   />
 </BaseLayout>

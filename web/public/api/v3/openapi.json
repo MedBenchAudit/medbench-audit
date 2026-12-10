@@ -100,6 +100,40 @@
         }
       }
     },
+    "/api/v3/claims_vs_replications.json": {
+      "get": {
+        "summary": "Verified Vendor Claim vs Independent Replication Deltas",
+        "responses": {
+          "200": {
+            "description": "Static artifact served over CDN (application/json).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/bibtex_catalog.json": {
+      "get": {
+        "summary": "Machine-Generated BibTeX Catalog for Active Benchmarks",
+        "responses": {
+          "200": {
+            "description": "Static artifact served over CDN (application/json).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v3/openapi.json": {
       "get": {
         "summary": "OpenAPI 3.1.0 Specification",

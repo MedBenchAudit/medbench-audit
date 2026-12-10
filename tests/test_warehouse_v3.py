@@ -156,6 +156,8 @@ def test_v3_star_schema_warehouse_psychometrics_dq_and_manifests(tmp_path: Path)
         "decision_inputs.json",
         "dq_report.json",
         "snapshot_diff.json",
+        "claims_vs_replications.json",
+        "bibtex_catalog.json",
         "openapi.json",
     ):
         assert (v3 / fname).read_bytes() == (v3_2 / fname).read_bytes()

@@ -5,6 +5,8 @@ import ParetoScatterSvg, { buildParetoPoint } from './ParetoScatterSvg';
 import type {
   BenchmarkEntry,
   ModelV2Entry,
+  PublicationDqSummary,
+  PublicationModelRow,
   ScenarioResult,
   ScoreV2Entry,
   TrueIndexV2Report,
@@ -18,6 +20,7 @@ interface ModelCompareWorkbenchProps {
   defaultScenario: ScenarioResult;
   dataAsOf: string;
   treeSha256: string;
+  dqSummary?: PublicationDqSummary;
 }
 
 interface SpecialtySliceDef {
@@ -101,6 +104,7 @@ export default function ModelCompareWorkbench({
   defaultScenario,
   dataAsOf,
   treeSha256,
+  dqSummary,
 }: ModelCompareWorkbenchProps) {
   const rankedList = trueIndexV2.ranked_models;
   const fallbackA = rankedList.find((m) => m.model_id === 'claude-fable-5-1')?.model_id ?? rankedList[0]?.model_id ?? '';
@@ -536,6 +540,22 @@ export default function ModelCompareWorkbench({
           rowLabel="filtered ranked models"
           dataAsOf={dataAsOf}
           treeSha256={treeSha256}
+          activeBenchmarkSlugs={sliceData.matchingBenches.map((b) => b.slug)}
+          filterSummary={`Compare Pareto${hipaaOnly ? ', HIPAA BAA' : ''}${vram80Only ? ', Open-Weight <=80GB' : ''}, Slice: ${sliceData.def.label}`}
+          dqSummary={dqSummary}
+          publicationModels={paretoPoints.map((p): PublicationModelRow => ({
+            model_id: p.model_id,
+            name: p.name,
+            bt_rank: p.bt_rank,
+            bt_index: p.bt_index,
+            ci_low: p.ci_low,
+            ci_high: p.ci_high,
+            k_clean: p.k_clean,
+            open_weight: p.open_weight,
+            input_cost_per_1m_usd: p.input_cost_per_1m_usd,
+            output_cost_per_1m_usd: p.output_cost_per_1m_usd,
+            license_spdx: modelById.get(p.model_id)?.license_spdx ?? null,
+          }))}
           columns={[
             { key: 'bt_rank', label: 'bt_rank' },
             { key: 'model_id', label: 'model_id' },

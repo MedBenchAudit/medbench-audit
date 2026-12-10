@@ -9,6 +9,9 @@ import {
   scoresV2,
   trueIndexV2,
 } from '../../lib/v2Data';
+import { buildPublicationDqSummary } from '../../lib/v3Data';
+
+const dqSummary = buildPublicationDqSummary();
 ---
 
 <BaseLayout
@@ -24,5 +27,6 @@ import {
     defaultScenario={compiled.true_index_default}
     dataAsOf={compiled.meta.data_as_of}
     treeSha256={auditLockfileV2.registry_tree_sha256}
+    dqSummary={dqSummary}
   />
 </BaseLayout>

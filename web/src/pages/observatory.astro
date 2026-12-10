@@ -4,9 +4,18 @@ import ObservatoryMatrix from '../components/ObservatoryMatrix';
 import TrueIndexSection from '../components/TrueIndexSection';
 import AuditQueue from '../components/AuditQueue';
 import { compiled } from '../lib/data';
-import { auditLockfileV2, benchmarksV2, stabilityV2, trueIndexV2, v1VsV2Diff } from '../lib/v2Data';
+import {
+  auditLockfileV2,
+  benchmarksV2,
+  modelsV2,
+  stabilityV2,
+  trueIndexV2,
+  v1VsV2Diff,
+} from '../lib/v2Data';
+import { buildPublicationDqSummary } from '../lib/v3Data';
 
 const { stats, meta, backlog_benchmarks, models, true_index_default } = compiled;
+const dqSummary = buildPublicationDqSummary();
 const tierSaCount = stats.tier_counts.S + stats.tier_counts.A;
 const tierSaPct = `${(stats.tier_sa_share * 100).toFixed(1)}%`;
 const medianGap =
@@ -125,6 +134,9 @@ const benchmarkNames = Object.fromEntries(benchmarksV2.map((b) => [b.slug, b.nam
       stability={stabilityV2}
       dataAsOf={meta.data_as_of}
       treeSha256={auditLockfileV2.registry_tree_sha256}
+      trueIndexV2={trueIndexV2}
+      modelsV2={modelsV2}
+      dqSummary={dqSummary}
     />
 
     <TrueIndexSection
@@ -133,7 +145,11 @@ const benchmarkNames = Object.fromEntries(benchmarksV2.map((b) => [b.slug, b.nam
       trueIndexV2={trueIndexV2}
       v1VsV2Diff={v1VsV2Diff}
       models={models}
+      modelsV2={modelsV2}
       benchmarkNames={benchmarkNames}
+      dataAsOf={meta.data_as_of}
+      treeSha256={auditLockfileV2.registry_tree_sha256}
+      dqSummary={dqSummary}
     />
 
     <AuditQueue items={backlog_benchmarks} />

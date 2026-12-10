@@ -17,6 +17,8 @@
     "decision_inputs": "/api/v3/decision_inputs.json",
     "dq_report": "/api/v3/dq_report.json",
     "snapshot_diff": "/api/v3/snapshot_diff.json",
+    "claims_vs_replications": "/api/v3/claims_vs_replications.json",
+    "bibtex_catalog": "/api/v3/bibtex_catalog.json",
     "openapi": "/api/v3/openapi.json"
   },
   "warehouse_parquet": {

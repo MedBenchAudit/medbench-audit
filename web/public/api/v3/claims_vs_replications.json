@@ -1,0 +1,177 @@
+{
+  "schema_version": 3,
+  "engine_version": "2.0.1",
+  "data_as_of": "2026-12-10",
+  "count": 8,
+  "severe_divergence_count": 2,
+  "records": [
+    {
+      "record_id": "healthbench-professional__gemini-4-neon",
+      "model_id": "gemini-4-neon",
+      "model_name": "Gemini 4 Neon",
+      "benchmark_slug": "healthbench-professional",
+      "benchmark_name": "HealthBench Professional",
+      "self_reported_score": 75.1,
+      "independent_score": 64.1,
+      "replication_gap_pp": -11.0,
+      "severe_divergence_flag": true,
+      "self_report_url": "https://artificialanalysis.ai/evaluations/mlcr-aa",
+      "independent_url": "https://artificialanalysis.ai/evaluations/mlcr-aa",
+      "self_report_protocol": {
+        "reasoning_effort": "high",
+        "scaffold_type": "single_turn"
+      },
+      "independent_protocol": {
+        "reasoning_effort": "high",
+        "scaffold_type": "single_turn"
+      },
+      "notes": "Independent vs claimed delta: -11.00 pp (severe >= 10 pp divergence)"
+    },
+    {
+      "record_id": "healthbench-professional__claude-opus-5-5",
+      "model_id": "claude-opus-5-5",
+      "model_name": "Claude Opus 5.5",
+      "benchmark_slug": "healthbench-professional",
+      "benchmark_name": "HealthBench Professional",
+      "self_reported_score": 71.4,
+      "independent_score": 60.72,
+      "replication_gap_pp": -10.68,
+      "severe_divergence_flag": true,
+      "self_report_url": "https://arxiv.org/abs/2604.27470",
+      "independent_url": "https://inclusionmed.ai/",
+      "self_report_protocol": {
+        "scaffold_type": "single_turn"
+      },
+      "independent_protocol": {
+        "reasoning_effort": "high",
+        "scaffold_type": "single_turn"
+      },
+      "notes": "Independent vs claimed delta: -10.68 pp (severe >= 10 pp divergence)"
+    },
+    {
+      "record_id": "medhelm__deepseek-r1",
+      "model_id": "deepseek-r1",
+      "model_name": "DeepSeek-R1",
+      "benchmark_slug": "medhelm",
+      "benchmark_name": "MedHELM",
+      "self_reported_score": 66.0,
+      "independent_score": 56.5,
+      "replication_gap_pp": -9.5,
+      "severe_divergence_flag": false,
+      "self_report_url": "https://arxiv.org/abs/2505.23802",
+      "independent_url": "https://crfm.stanford.edu/helm/medhelm/latest/",
+      "self_report_protocol": {
+        "scaffold_type": "single_turn"
+      },
+      "independent_protocol": {
+        "scaffold_type": "single_turn"
+      },
+      "notes": "Independent vs claimed delta: -9.50 pp"
+    },
+    {
+      "record_id": "healthbench-professional__gpt-6-2-astra",
+      "model_id": "gpt-6-2-astra",
+      "model_name": "GPT-6.2 Astra",
+      "benchmark_slug": "healthbench-professional",
+      "benchmark_name": "HealthBench Professional",
+      "self_reported_score": 74.4,
+      "independent_score": 67.1,
+      "replication_gap_pp": -7.3,
+      "severe_divergence_flag": false,
+      "self_report_url": "https://healthbenchprofessional.com/models/gpt-6.2-astra-healthcare-configuration",
+      "independent_url": "https://arxiv.org/abs/2604.27470",
+      "self_report_protocol": {
+        "reasoning_effort": "high",
+        "scaffold_type": "single_turn"
+      },
+      "independent_protocol": {
+        "scaffold_type": "single_turn"
+      },
+      "notes": "Independent vs claimed delta: -7.30 pp"
+    },
+    {
+      "record_id": "healthbench-professional__gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "model_name": "GPT-6 Luna",
+      "benchmark_slug": "healthbench-professional",
+      "benchmark_name": "HealthBench Professional",
+      "self_reported_score": 65.5,
+      "independent_score": 59.75,
+      "replication_gap_pp": -5.75,
+      "severe_divergence_flag": false,
+      "self_report_url": "https://healthbenchprofessional.com/models/gpt-6-luna-anthropic-run",
+      "independent_url": "https://inclusionmed.ai/",
+      "self_report_protocol": {
+        "reasoning_effort": "high",
+        "scaffold_type": "single_turn"
+      },
+      "independent_protocol": {
+        "reasoning_effort": "high",
+        "scaffold_type": "single_turn"
+      },
+      "notes": "Independent vs claimed delta: -5.75 pp"
+    },
+    {
+      "record_id": "healthbench-professional__claude-fable-5-1",
+      "model_id": "claude-fable-5-1",
+      "model_name": "Claude Fable 5.1",
+      "benchmark_slug": "healthbench-professional",
+      "benchmark_name": "HealthBench Professional",
+      "self_reported_score": 62.1,
+      "independent_score": 57.8,
+      "replication_gap_pp": -4.3,
+      "severe_divergence_flag": false,
+      "self_report_url": "https://healthbenchprofessional.com/models/claude-fable-5.1",
+      "independent_url": "https://inclusionmed.ai/",
+      "self_report_protocol": {
+        "reasoning_effort": "high",
+        "scaffold_type": "single_turn"
+      },
+      "independent_protocol": {
+        "reasoning_effort": "high",
+        "scaffold_type": "single_turn"
+      },
+      "notes": "Independent vs claimed delta: -4.30 pp"
+    },
+    {
+      "record_id": "medqa-usmle__medgemma-27b",
+      "model_id": "medgemma-27b",
+      "model_name": "MedGemma 27B",
+      "benchmark_slug": "medqa-usmle",
+      "benchmark_name": "MedQA (USMLE)",
+      "self_reported_score": 89.8,
+      "independent_score": 87.7,
+      "replication_gap_pp": -2.1,
+      "severe_divergence_flag": false,
+      "self_report_url": "https://arxiv.org/html/2507.05201",
+      "independent_url": "https://arxiv.org/html/2507.05201",
+      "self_report_protocol": {
+        "scaffold_type": "multi_turn"
+      },
+      "independent_protocol": {
+        "scaffold_type": "single_turn"
+      },
+      "notes": "Independent vs claimed delta: -2.10 pp"
+    },
+    {
+      "record_id": "medqa-usmle__deepseek-r1",
+      "model_id": "deepseek-r1",
+      "model_name": "DeepSeek-R1",
+      "benchmark_slug": "medqa-usmle",
+      "benchmark_name": "MedQA (USMLE)",
+      "self_reported_score": 91.8,
+      "independent_score": 90.1,
+      "replication_gap_pp": -1.7,
+      "severe_divergence_flag": false,
+      "self_report_url": "https://arxiv.org/html/2503.07459v3",
+      "independent_url": "https://arxiv.org/html/2507.05201v3",
+      "self_report_protocol": {
+        "scaffold_type": "multi_turn"
+      },
+      "independent_protocol": {
+        "scaffold_type": "single_turn"
+      },
+      "notes": "Independent vs claimed delta: -1.70 pp"
+    }
+  ]
+}

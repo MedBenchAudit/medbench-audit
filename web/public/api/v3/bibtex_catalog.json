@@ -1,0 +1,325 @@
+{
+  "schema_version": 3,
+  "engine_version": "2.0.1",
+  "data_as_of": "2026-12-10",
+  "zenodo_doi": "10.5281/zenodo.25037361",
+  "registry_tree_sha256": "69d4ff9f8e922c3fe568dfd621ab31d5f263ea4eac74189013cf23eabfe83931",
+  "medbench_audit": {
+    "cite_key": "malhotra2026medbenchaudit",
+    "title": "MedBench Audit: Independent Integrity Auditing & Scale-Invariant Evaluation of Clinical AI Benchmarks",
+    "year": 2026,
+    "doi": "10.5281/zenodo.25037361",
+    "url": "https://medbenchaudit.org",
+    "version": "v2.0.1",
+    "registry_tree_sha256": "69d4ff9f8e922c3fe568dfd621ab31d5f263ea4eac74189013cf23eabfe83931",
+    "bibtex": "@software{malhotra2026medbenchaudit,\n  author       = {Malhotra, Chetanya},\n  title        = {MedBench Audit: Independent Integrity Auditing \\& Scale-Invariant Evaluation of Clinical AI Benchmarks},\n  year         = {2026},\n  version      = {v2.0.1},\n  publisher    = {Zenodo},\n  doi          = {10.5281/zenodo.25037361},\n  url          = {https://medbenchaudit.org},\n  note         = {Registry Tree SHA-256: 69d4ff9f8e92}\n}"
+  },
+  "benchmarks": {
+    "agentclinic": {
+      "cite_key": "agentclinic_2024",
+      "benchmark_slug": "agentclinic",
+      "benchmark_name": "AgentClinic",
+      "title": "AgentClinic: a multimodal agent benchmark to evaluate AI in simulated clinical environments",
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2405.07960",
+      "bibtex": "@misc{agentclinic_2024,\n  title        = {AgentClinic: a multimodal agent benchmark to evaluate AI in simulated clinical environments},\n  author       = {Samuel Schmidgall and Rojin Ziaei and Carl Harris and Eduardo Reis and Jeffrey Jopling and Michael Moor},\n  year         = {2024},\n  howpublished = {\\url{https://arxiv.org/abs/2405.07960}},\n  eprint       = {2405.07960},\n  archivePrefix = {arXiv},\n  url          = {https://arxiv.org/abs/2405.07960}\n}"
+    },
+    "agentehr": {
+      "cite_key": "agentehr_2026",
+      "benchmark_slug": "agentehr",
+      "benchmark_name": "AgentEHR",
+      "title": "AgentEHR: Advancing Autonomous Clinical Decision-Making via Retrospective Summarization",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2601.13918",
+      "bibtex": "@misc{agentehr_2026,\n  title        = {AgentEHR: Advancing Autonomous Clinical Decision-Making via Retrospective Summarization},\n  author       = {{Shanghai AI Lab / SJTU}},\n  year         = {2026},\n  howpublished = {arXiv:2601.13918},\n  eprint       = {2601.13918},\n  archivePrefix = {arXiv},\n  url          = {https://arxiv.org/abs/2601.13918}\n}"
+    },
+    "apex-1-gp": {
+      "cite_key": "apex_1_gp_2026",
+      "benchmark_slug": "apex-1-gp",
+      "benchmark_name": "APEX-1 GP",
+      "title": "APEX-1: General Practitioner (MD) Clinical Benchmark",
+      "year": 2026,
+      "url": "https://www.mercor.com/apex/methodology/",
+      "bibtex": "@misc{apex_1_gp_2026,\n  title        = {APEX-1: General Practitioner (MD) Clinical Benchmark},\n  author       = {{Mercor Research Team}},\n  year         = {2026},\n  howpublished = {\\url{https://www.mercor.com/apex/methodology/}},\n  url          = {https://www.mercor.com/apex/methodology/}\n}"
+    },
+    "bedside-bench": {
+      "cite_key": "bedside_bench_2026",
+      "benchmark_slug": "bedside-bench",
+      "benchmark_name": "Bedside Bench",
+      "title": "Bedside Bench: Evaluating Clinical Reasoning and Safety Across 500 Physician-Authored Cases",
+      "year": 2026,
+      "url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench",
+      "bibtex": "@misc{bedside_bench_2026,\n  title        = {Bedside Bench: Evaluating Clinical Reasoning and Safety Across 500 Physician-Authored Cases},\n  author       = {{Doximity Clinical AI Team}},\n  year         = {2026},\n  howpublished = {\\url{https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench}},\n  url          = {https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench}\n}"
+    },
+    "chi-bench": {
+      "cite_key": "chi_bench_2026",
+      "benchmark_slug": "chi-bench",
+      "benchmark_name": "CHI-Bench",
+      "title": "CHI-Bench: Can AI Agents Automate End-to-End, Long-Horizon, Policy-Rich Healthcare Workflows?",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2605.16679",
+      "bibtex": "@misc{chi_bench_2026,\n  title        = {CHI-Bench: Can AI Agents Automate End-to-End, Long-Horizon, Policy-Rich Healthcare Workflows?},\n  author       = {Haolin Chen and Deon Metelski and Leon Qi and others},\n  year         = {2026},\n  howpublished = {arXiv:2605.16679},\n  eprint       = {2605.16679},\n  archivePrefix = {arXiv},\n  url          = {https://arxiv.org/abs/2605.16679}\n}"
+    },
+    "clinhallu": {
+      "cite_key": "clinhallu_2026",
+      "benchmark_slug": "clinhallu",
+      "benchmark_name": "ClinHallu",
+      "title": "ClinHallu: A Benchmark for Diagnosing Stage-Wise Hallucinations in Medical MLLM Reasoning",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2606.14697",
+      "bibtex": "@misc{clinhallu_2026,\n  title        = {ClinHallu: A Benchmark for Diagnosing Stage-Wise Hallucinations in Medical MLLM Reasoning},\n  author       = {Sicheng Yang and others},\n  year         = {2026},\n  howpublished = {arXiv:2606.14697},\n  eprint       = {2606.14697},\n  archivePrefix = {arXiv},\n  url          = {https://arxiv.org/abs/2606.14697}\n}"
+    },
+    "dayjob-healthcare": {
+      "cite_key": "dayjob_healthcare_2026",
+      "benchmark_slug": "dayjob-healthcare",
+      "benchmark_name": "DayJob Healthcare",
+      "title": "DAYJOB: A Benchmark for Long-Horizon Professional Work",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2610.01306",
+      "bibtex": "@misc{dayjob_healthcare_2026,\n  title        = {DAYJOB: A Benchmark for Long-Horizon Professional Work},\n  author       = {Stephanie Finley and Liudas Panavas and Thomas Mikkelson and Cam Hinton and others},\n  year         = {2026},\n  howpublished = {\\url{https://arxiv.org/abs/2610.01306}},\n  eprint       = {2610.01306},\n  archivePrefix = {arXiv},\n  url          = {https://arxiv.org/abs/2610.01306}\n}"
+    },
+    "disease-odyssey": {
+      "cite_key": "protege_disease_odyssey_2026",
+      "benchmark_slug": "disease-odyssey",
+      "benchmark_name": "Disease Odyssey",
+      "title": "Disease Odyssey: Longitudinal Multi-Visit Diagnostic Reasoning Benchmark",
+      "year": 2026,
+      "url": "https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/disease-odyssey",
+      "bibtex": "@misc{protege_disease_odyssey_2026,\n  title        = {Disease Odyssey: Longitudinal Multi-Visit Diagnostic Reasoning Benchmark},\n  author       = {{Protege Team} and {Fireworks AI}},\n  year         = {2026},\n  howpublished = {Fireworks Specialized Intelligence Index},\n  url          = {https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/disease-odyssey}\n}"
+    },
+    "fhir-agentbench": {
+      "cite_key": "fhir_agentbench_2025",
+      "benchmark_slug": "fhir-agentbench",
+      "benchmark_name": "FHIR-AgentBench",
+      "title": "FHIR-AgentBench: Benchmarking LLM Agents for Realistic Interoperable EHR Question Answering",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2509.19319",
+      "bibtex": "@misc{fhir_agentbench_2025,\n  title        = {FHIR-AgentBench: Benchmarking LLM Agents for Realistic Interoperable EHR Question Answering},\n  author       = {G. Lee and E. Bach and E. Yang and T. Pollard and A. Johnson and E. Choi and J. H. Lee and others},\n  year         = {2025},\n  howpublished = {arXiv:2509.19319},\n  eprint       = {2509.19319},\n  archivePrefix = {arXiv},\n  url          = {https://arxiv.org/abs/2509.19319}\n}"
+    },
+    "healthadminbench": {
+      "cite_key": "healthadminbench_2026",
+      "benchmark_slug": "healthadminbench",
+      "benchmark_name": "HealthAdminBench",
+      "title": "HealthAdminBench: Evaluating Computer-Use Agents on Healthcare Administration Tasks",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2604.09937",
+      "bibtex": "@misc{healthadminbench_2026,\n  title        = {HealthAdminBench: Evaluating Computer-Use Agents on Healthcare Administration Tasks},\n  author       = {Suhana Bedi and Ryan Welch and Ethan Steinberg and Michael Wornow and others},\n  year         = {2026},\n  howpublished = {\\url{https://arxiv.org/abs/2604.09937}},\n  eprint       = {2604.09937},\n  archivePrefix = {arXiv},\n  url          = {https://arxiv.org/abs/2604.09937}\n}"
+    },
+    "healthbench": {
+      "cite_key": "healthbench_2025",
+      "benchmark_slug": "healthbench",
+      "benchmark_name": "HealthBench",
+      "title": "HealthBench: Evaluating Large Language Models Towards Improved Human Health",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2505.08775",
+      "bibtex": "@misc{healthbench_2025,\n  title        = {HealthBench: Evaluating Large Language Models Towards Improved Human Health},\n  author       = {Rahul K. Arora and Jason Wei and Rebecca Soskin Hicks and Preston Bowman and Joaquin Quiñonero-Candela and others},\n  year         = {2025},\n  howpublished = {\\url{https://arxiv.org/abs/2505.08775}},\n  eprint       = {2505.08775},\n  archivePrefix = {arXiv},\n  url          = {https://arxiv.org/abs/2505.08775}\n}"
+    },
+    "healthbench-hard": {
+      "cite_key": "healthbench_hard_2025",
+      "benchmark_slug": "healthbench-hard",
+      "benchmark_name": "HealthBench Hard",
+      "title": "HealthBench: Evaluating Large Language Models Towards Improved Human Health",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2505.08775",
+      "bibtex": "@misc{healthbench_hard_2025,\n  title        = {HealthBench: Evaluating Large Language Models Towards Improved Human Health},\n  author       = {Rahul K. Arora and Jason Wei and Rebecca Soskin Hicks and Preston Bowman and Joaquin Quiñonero-Candela and others},\n  year         = {2025},\n  howpublished = {\\url{https://arxiv.org/abs/2505.08775}},\n  eprint       = {2505.08775},\n  archivePrefix = {arXiv},\n  url          = {https://arxiv.org/abs/2505.08775}\n}"
+    },
+    "healthbench-professional": {
+      "cite_key": "healthbench_professional_2026",
+      "benchmark_slug": "healthbench-professional",
+      "benchmark_name": "HealthBench Professional",
+      "title": "HealthBench Professional: Evaluating Large Language Models on Real Clinician Chats",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2604.27470",
+      "bibtex": "@misc{healthbench_professional_2026,\n  title        = {HealthBench Professional: Evaluating Large Language Models on Real Clinician Chats},\n  author       = {Rebecca Soskin Hicks and {Mikhail Trofimov} and Dominick Lim and Rahul K. Arora and others},\n  year         = {2026},\n  howpublished = {\\url{https://arxiv.org/abs/2604.27470}},\n  eprint       = {2604.27470},\n  archivePrefix = {arXiv},\n  url          = {https://arxiv.org/abs/2604.27470}\n}"
+    },
+    "med-halt": {
+      "cite_key": "med_halt_2023",
+      "benchmark_slug": "med-halt",
+      "benchmark_name": "Med-HALT",
+      "title": "Med-HALT: Medical Domain Hallucination Test for Large Language Models",
+      "year": 2023,
+      "url": "https://arxiv.org/abs/2307.15343",
+      "bibtex": "@misc{med_halt_2023,\n  title        = {Med-HALT: Medical Domain Hallucination Test for Large Language Models},\n  author       = {Ankit Pal and Logesh Kumar Umapathi and {Malaikannan Sankarasubbu}},\n  year         = {2023},\n  howpublished = {\\url{https://arxiv.org/abs/2307.15343}},\n  eprint       = {2307.15343},\n  archivePrefix = {arXiv},\n  url          = {https://arxiv.org/abs/2307.15343}\n}"
+    },
+    "medcalc-bench": {
+      "cite_key": "medcalc_bench_2024",
+      "benchmark_slug": "medcalc-bench",
+      "benchmark_name": "MedCalc-Bench",
+      "title": "MedCalc-Bench: Evaluating Large Language Models for Medical Calculations",
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2406.12036",
+      "bibtex": "@misc{medcalc_bench_2024,\n  title        = {MedCalc-Bench: Evaluating Large Language Models for Medical Calculations},\n  author       = {Nikhil Khandekar and Qiao Jin and Guangzhi Xiong and Soren Dunn and Serina S Applebaum and others},\n  year         = {2024},\n  howpublished = {\\url{https://arxiv.org/abs/2406.12036}},\n  eprint       = {2406.12036},\n  archivePrefix = {arXiv},\n  url          = {https://arxiv.org/abs/2406.12036}\n}"
+    },
+    "medcode": {
+      "cite_key": "vals_medcode_2026",
+      "benchmark_slug": "medcode",
+      "benchmark_name": "MedCode",
+      "title": "MedCode: ICD-10-CM Medical Billing and Coding Benchmark",
+      "year": 2026,
+      "url": "https://www.vals.ai/benchmarks/medcode",
+      "bibtex": "@misc{vals_medcode_2026,\n  title        = {MedCode: ICD-10-CM Medical Billing and Coding Benchmark},\n  author       = {{Vals AI} and {Protege} and Pranav Rajpurkar},\n  year         = {2026},\n  howpublished = {Vals AI Healthcare Benchmarks},\n  url          = {https://www.vals.ai/benchmarks/medcode}\n}"
+    },
+    "medhelm": {
+      "cite_key": "medhelm_2025",
+      "benchmark_slug": "medhelm",
+      "benchmark_name": "MedHELM",
+      "title": "MedHELM: Holistic Evaluation of Large Language Models for Medical Tasks",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2505.23802",
+      "bibtex": "@misc{medhelm_2025,\n  title        = {MedHELM: Holistic Evaluation of Large Language Models for Medical Tasks},\n  author       = {Suhana Bedi and Hejie Cui and Miguel Fuentes and Alyssa Unell and Michael Wornow and others},\n  year         = {2025},\n  howpublished = {\\url{https://arxiv.org/abs/2505.23802}},\n  eprint       = {2505.23802},\n  archivePrefix = {arXiv},\n  url          = {https://arxiv.org/abs/2505.23802}\n}"
+    },
+    "medmcqa": {
+      "cite_key": "medmcqa_2022",
+      "benchmark_slug": "medmcqa",
+      "benchmark_name": "MedMCQA",
+      "title": "MedMCQA : A Large-scale Multi-Subject Multi-Choice Dataset for Medical domain Question Answering",
+      "year": 2022,
+      "url": "https://arxiv.org/abs/2203.14371",
+      "bibtex": "@misc{medmcqa_2022,\n  title        = {MedMCQA : A Large-scale Multi-Subject Multi-Choice Dataset for Medical domain Question Answering},\n  author       = {Ankit Pal and Logesh Kumar Umapathi and {Malaikannan Sankarasubbu}},\n  year         = {2022},\n  howpublished = {\\url{https://arxiv.org/abs/2203.14371}},\n  eprint       = {2203.14371},\n  archivePrefix = {arXiv},\n  url          = {https://arxiv.org/abs/2203.14371}\n}"
+    },
+    "medqa-usmle": {
+      "cite_key": "medqa_usmle_2020",
+      "benchmark_slug": "medqa-usmle",
+      "benchmark_name": "MedQA (USMLE)",
+      "title": "What Disease does this Patient Have? A Large-scale Open Domain Question Answering Dataset from Medical Exams",
+      "year": 2020,
+      "url": "https://arxiv.org/abs/2009.13081",
+      "bibtex": "@misc{medqa_usmle_2020,\n  title        = {What Disease does this Patient Have? A Large-scale Open Domain Question Answering Dataset from Medical Exams},\n  author       = {Di Jin and Eileen Pan and Nassim Oufattole and Wei-Hung Weng and Hanyi Fang and Peter Szolovits},\n  year         = {2020},\n  howpublished = {\\url{https://arxiv.org/abs/2009.13081}},\n  eprint       = {2009.13081},\n  archivePrefix = {arXiv},\n  url          = {https://arxiv.org/abs/2009.13081}\n}"
+    },
+    "medr-bench": {
+      "cite_key": "medr_bench_2025",
+      "benchmark_slug": "medr-bench",
+      "benchmark_name": "MedR-Bench",
+      "title": "Quantifying the Reasoning Abilities of LLMs on Real-world Clinical Cases",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2503.04691",
+      "bibtex": "@misc{medr_bench_2025,\n  title        = {Quantifying the Reasoning Abilities of LLMs on Real-world Clinical Cases},\n  author       = {{Shanghai AI Lab / SJTU}},\n  year         = {2025},\n  howpublished = {arXiv:2503.04691},\n  eprint       = {2503.04691},\n  archivePrefix = {arXiv},\n  url          = {https://arxiv.org/abs/2503.04691}\n}"
+    },
+    "medscribe": {
+      "cite_key": "vals_medscribe_2026",
+      "benchmark_slug": "medscribe",
+      "benchmark_name": "MedScribe",
+      "title": "MedScribe: Clinical SOAP Note Documentation Benchmark",
+      "year": 2026,
+      "url": "https://www.vals.ai/benchmarks/medscribe",
+      "bibtex": "@misc{vals_medscribe_2026,\n  title        = {MedScribe: Clinical SOAP Note Documentation Benchmark},\n  author       = {{Vals AI} and {Protege} and Pranav Rajpurkar},\n  year         = {2026},\n  howpublished = {Vals AI Healthcare Benchmarks},\n  url          = {https://www.vals.ai/benchmarks/medscribe}\n}"
+    },
+    "medxpertqa-mm": {
+      "cite_key": "medxpertqa_mm_2025",
+      "benchmark_slug": "medxpertqa-mm",
+      "benchmark_name": "MedXpertQA (MM)",
+      "title": "MedXpertQA: Benchmarking Expert-Level Medical Reasoning and Understanding",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2501.18362",
+      "bibtex": "@misc{medxpertqa_mm_2025,\n  title        = {MedXpertQA: Benchmarking Expert-Level Medical Reasoning and Understanding},\n  author       = {Yuxin Zuo and others},\n  year         = {2025},\n  howpublished = {arXiv:2501.18362},\n  eprint       = {2501.18362},\n  archivePrefix = {arXiv},\n  url          = {https://arxiv.org/abs/2501.18362}\n}"
+    },
+    "medxpertqa-text": {
+      "cite_key": "medxpertqa_text_2025",
+      "benchmark_slug": "medxpertqa-text",
+      "benchmark_name": "MedXpertQA (Text)",
+      "title": "MedXpertQA: Benchmarking Expert-Level Medical Reasoning and Understanding",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2501.18362",
+      "bibtex": "@misc{medxpertqa_text_2025,\n  title        = {MedXpertQA: Benchmarking Expert-Level Medical Reasoning and Understanding},\n  author       = {Yuxin Zuo and others},\n  year         = {2025},\n  howpublished = {arXiv:2501.18362},\n  eprint       = {2501.18362},\n  archivePrefix = {arXiv},\n  url          = {https://arxiv.org/abs/2501.18362}\n}"
+    },
+    "mlcr-aa": {
+      "cite_key": "mlcr_aa_2026",
+      "benchmark_slug": "mlcr-aa",
+      "benchmark_name": "MLCR-AA",
+      "title": "Medical Long Context Reasoning (MLCR-AA) — v1.1 Judge Calibration",
+      "year": 2026,
+      "url": "https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning",
+      "bibtex": "@misc{mlcr_aa_2026,\n  title        = {Medical Long Context Reasoning (MLCR-AA) — v1.1 Judge Calibration},\n  author       = {{Wisedocs Research} and Artificial Analysis},\n  year         = {2026},\n  howpublished = {\\url{https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning}},\n  url          = {https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning}\n}"
+    },
+    "mmlu-professional-medicine": {
+      "cite_key": "mmlu_professional_medicine_2020",
+      "benchmark_slug": "mmlu-professional-medicine",
+      "benchmark_name": "MMLU Professional Medicine",
+      "title": "Measuring Massive Multitask Language Understanding",
+      "year": 2020,
+      "url": "https://arxiv.org/abs/2009.03300",
+      "bibtex": "@misc{mmlu_professional_medicine_2020,\n  title        = {Measuring Massive Multitask Language Understanding},\n  author       = {Dan Hendrycks and Collin Burns and Steven Basart and Andy Zou and Mantas Mazeika and others},\n  year         = {2020},\n  howpublished = {\\url{https://arxiv.org/abs/2009.03300}},\n  eprint       = {2009.03300},\n  archivePrefix = {arXiv},\n  url          = {https://arxiv.org/abs/2009.03300}\n}"
+    },
+    "patientagentbench": {
+      "cite_key": "patientagentbench_2026",
+      "benchmark_slug": "patientagentbench",
+      "benchmark_name": "PatientAgentBench",
+      "title": "PatientAgentBench: A Benchmark Framework for Evaluating Patient-Facing Health AI Agents",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2607.25485",
+      "bibtex": "@misc{patientagentbench_2026,\n  title        = {PatientAgentBench: A Benchmark Framework for Evaluating Patient-Facing Health AI Agents},\n  author       = {{Amazon Science Health AI Team}},\n  year         = {2026},\n  howpublished = {arXiv:2607.25485},\n  eprint       = {2607.25485},\n  archivePrefix = {arXiv},\n  url          = {https://arxiv.org/abs/2607.25485}\n}"
+    },
+    "physicianbench": {
+      "cite_key": "physicianbench_2026",
+      "benchmark_slug": "physicianbench",
+      "benchmark_name": "PhysicianBench",
+      "title": "PhysicianBench: Evaluating LLM Agents in Real-World EHR Environments",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2605.02240",
+      "bibtex": "@misc{physicianbench_2026,\n  title        = {PhysicianBench: Evaluating LLM Agents in Real-World EHR Environments},\n  author       = {Ruoqi Liu and Imran Q. Mohiuddin and Austin J. Schoeffler and Kavita Renduchintala and others},\n  year         = {2026},\n  howpublished = {\\url{https://arxiv.org/abs/2605.02240}},\n  eprint       = {2605.02240},\n  archivePrefix = {arXiv},\n  url          = {https://arxiv.org/abs/2605.02240}\n}"
+    },
+    "protege-dermatology": {
+      "cite_key": "protege_dermatology_2026",
+      "benchmark_slug": "protege-dermatology",
+      "benchmark_name": "Protege Dermatology",
+      "title": "Protege Dermatology: Multimodal Free-Response Diagnostic Evaluation",
+      "year": 2026,
+      "url": "https://www.withprotege.ai/",
+      "bibtex": "@misc{protege_dermatology_2026,\n  title        = {Protege Dermatology: Multimodal Free-Response Diagnostic Evaluation},\n  author       = {{Protege Clinical Data Team}},\n  year         = {2026},\n  howpublished = {\\url{https://www.withprotege.ai/}},\n  url          = {https://www.withprotege.ai/}\n}"
+    },
+    "pubmedqa": {
+      "cite_key": "pubmedqa_2019",
+      "benchmark_slug": "pubmedqa",
+      "benchmark_name": "PubMedQA",
+      "title": "PubMedQA: A Dataset for Biomedical Research Question Answering",
+      "year": 2019,
+      "url": "https://arxiv.org/abs/1909.06146",
+      "bibtex": "@misc{pubmedqa_2019,\n  title        = {PubMedQA: A Dataset for Biomedical Research Question Answering},\n  author       = {Qiao Jin and Bhuwan Dhingra and Zhengping Liu and William W. Cohen and Xinghua Lu},\n  year         = {2019},\n  howpublished = {\\url{https://arxiv.org/abs/1909.06146}},\n  eprint       = {1909.06146},\n  archivePrefix = {arXiv},\n  url          = {https://arxiv.org/abs/1909.06146}\n}"
+    },
+    "rcm-bench-1": {
+      "cite_key": "commure_rcm_bench_1_2026",
+      "benchmark_slug": "rcm-bench-1",
+      "benchmark_name": "RCM-Bench-1",
+      "title": "RCM-Bench-1: Healthcare Revenue Cycle Management Agent Benchmark",
+      "year": 2026,
+      "url": "https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1",
+      "bibtex": "@misc{commure_rcm_bench_1_2026,\n  title        = {RCM-Bench-1: Healthcare Revenue Cycle Management Agent Benchmark},\n  author       = {{Commure Engineering} and {Fireworks AI}},\n  year         = {2026},\n  howpublished = {Fireworks Specialized Intelligence Index},\n  url          = {https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1}\n}"
+    },
+    "realm-pathology": {
+      "cite_key": "realm_pathology_2026",
+      "benchmark_slug": "realm-pathology",
+      "benchmark_name": "REALM-Pathology",
+      "title": "RealmPathology: Evaluating Frontier AI Models on Anatomic Pathology Report Synthesis",
+      "year": 2026,
+      "url": "https://www.micro1.ai/benchmark/realm-pathology",
+      "bibtex": "@misc{realm_pathology_2026,\n  title        = {RealmPathology: Evaluating Frontier AI Models on Anatomic Pathology Report Synthesis},\n  author       = {{micro1 Research Team}},\n  year         = {2026},\n  howpublished = {\\url{https://www.micro1.ai/benchmark/realm-pathology}},\n  url          = {https://www.micro1.ai/benchmark/realm-pathology}\n}"
+    },
+    "shanghai-medbench-v4": {
+      "cite_key": "shanghai_medbench_v4_2025",
+      "benchmark_slug": "shanghai-medbench-v4",
+      "benchmark_name": "MedBench v4",
+      "title": "MedBench v4: A Robust and Scalable Benchmark for Evaluating Chinese Medical Language Models, Multimodal Models, and Intelligent Agents",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2511.14439",
+      "bibtex": "@misc{shanghai_medbench_v4_2025,\n  title        = {MedBench v4: A Robust and Scalable Benchmark for Evaluating Chinese Medical Language Models, Multimodal Models, and Intelligent Agents},\n  author       = {Jinru Ding and Lu Lu and Chao Ding and Mouxiao Bian and Jiayuan Chen and others},\n  year         = {2025},\n  howpublished = {\\url{https://arxiv.org/abs/2511.14439}},\n  eprint       = {2511.14439},\n  archivePrefix = {arXiv},\n  url          = {https://arxiv.org/abs/2511.14439}\n}"
+    },
+    "shanghai-medbench-v5": {
+      "cite_key": "shanghai_medbench_v5_2026",
+      "benchmark_slug": "shanghai-medbench-v5",
+      "benchmark_name": "MedBench v5",
+      "title": "MedBench v5: A Dynamic, Process-Oriented, and Hallucination-Aware Benchmark for Clinical Multimodal Models",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2606.24155",
+      "bibtex": "@misc{shanghai_medbench_v5_2026,\n  title        = {MedBench v5: A Dynamic, Process-Oriented, and Hallucination-Aware Benchmark for Clinical Multimodal Models},\n  author       = {Jinru Ding and Chuchu Jiang and Lu Lu and Wenrao Pang and others},\n  year         = {2026},\n  howpublished = {\\url{https://arxiv.org/abs/2606.24155}},\n  eprint       = {2606.24155},\n  archivePrefix = {arXiv},\n  url          = {https://arxiv.org/abs/2606.24155}\n}"
+    },
+    "whbench": {
+      "cite_key": "alignai_whbench_2026",
+      "benchmark_slug": "whbench",
+      "benchmark_name": "WHBench",
+      "title": "WHBench: Evaluating Clinical AI Safety and Accuracy in Women's Health",
+      "year": 2026,
+      "url": "https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/whbench",
+      "bibtex": "@misc{alignai_whbench_2026,\n  title        = {WHBench: Evaluating Clinical AI Safety and Accuracy in Women's Health},\n  author       = {{Align AI Team} and {Fireworks AI}},\n  year         = {2026},\n  howpublished = {Fireworks Specialized Intelligence Index},\n  url          = {https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/whbench}\n}"
+    }
+  }
+}

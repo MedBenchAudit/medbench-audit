@@ -1,0 +1,114 @@
+"""Fast Phase 4 guardrails: zero hardcoded homepage models + v3 claims & BibTeX catalogs."""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+import yaml
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+V3_DIR = REPO_ROOT / "web" / "public" / "api" / "v3"
+
+_LEGACY_MODEL_PATTERNS = [
+    re.compile(r"Gemini 2\.5", re.IGNORECASE),
+    re.compile(r"gemini-2-5-pro", re.IGNORECASE),
+    re.compile(r"GPT-4o", re.IGNORECASE),
+    re.compile(r"GPT-4\.5", re.IGNORECASE),
+    re.compile(r"Claude 3\.5", re.IGNORECASE),
+    re.compile(r"Claude 3\.7", re.IGNORECASE),
+    re.compile(r"Med-PaLM", re.IGNORECASE),
+]
+
+
+def _has_balanced_braces(text: str) -> bool:
+    depth = 0
+    escaped = False
+    for ch in text:
+        if escaped:
+            escaped = False
+            continue
+        if ch == "\\":
+            escaped = True
+            continue
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth < 0:
+                return False
+    return depth == 0
+
+
+def test_homepage_zero_hardcoded_legacy_models() -> None:
+    targets = [
+        REPO_ROOT / "web" / "src" / "pages" / "index.astro",
+        REPO_ROOT / "web" / "src" / "components" / "LandingGateway.tsx",
+    ]
+    for path in targets:
+        content = path.read_text(encoding="utf-8")
+        for pat in _LEGACY_MODEL_PATTERNS:
+            matches = pat.findall(content)
+            assert not matches, f"Hardcoded legacy model pattern {pat.pattern!r} found in {path}"
+
+
+def test_v3_claims_vs_replications_json() -> None:
+    idx = json.loads((V3_DIR / "index.json").read_text(encoding="utf-8"))
+    openapi = json.loads((V3_DIR / "openapi.json").read_text(encoding="utf-8"))
+    assert idx["endpoints"]["claims_vs_replications"] == "/api/v3/claims_vs_replications.json"
+    assert "/api/v3/claims_vs_replications.json" in openapi["paths"]
+
+    payload = json.loads((V3_DIR / "claims_vs_replications.json").read_text(encoding="utf-8"))
+    assert payload["schema_version"] == 3
+    records = payload["records"]
+    assert payload["count"] == len(records) == 8
+
+    abs_gaps = [abs(float(r["replication_gap_pp"])) for r in records]
+    assert abs_gaps == sorted(abs_gaps, reverse=True)
+    severe_count = sum(1 for r in records if r["severe_divergence_flag"])
+    assert payload["severe_divergence_count"] == severe_count >= 1
+
+    for rec in records:
+        assert rec["self_report_url"].startswith("https://")
+        assert rec["independent_url"].startswith("https://")
+        assert rec["model_name"] and rec["benchmark_name"]
+
+
+def test_v3_bibtex_catalog_json() -> None:
+    idx = json.loads((V3_DIR / "index.json").read_text(encoding="utf-8"))
+    openapi = json.loads((V3_DIR / "openapi.json").read_text(encoding="utf-8"))
+    assert idx["endpoints"]["bibtex_catalog"] == "/api/v3/bibtex_catalog.json"
+    assert "/api/v3/bibtex_catalog.json" in openapi["paths"]
+
+    payload = json.loads((V3_DIR / "bibtex_catalog.json").read_text(encoding="utf-8"))
+    assert payload["schema_version"] == 3
+    mb = payload["medbench_audit"]
+    assert mb["doi"] == "10.5281/zenodo.25037361"
+    assert mb["url"] == "https://medbenchaudit.org"
+    assert "10.5281/zenodo.25037361" in mb["bibtex"]
+    assert _has_balanced_braces(mb["bibtex"])
+
+    benches = payload["benchmarks"]
+    assert len(benches) == 34
+
+    benchmarks_v2 = json.loads(
+        (REPO_ROOT / "web" / "public" / "api" / "v2" / "benchmarks.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    expected_slugs = {b["slug"] for b in benchmarks_v2}
+    assert set(benches.keys()) == expected_slugs
+
+    for slug, entry in benches.items():
+        assert entry["benchmark_slug"] == slug
+        assert entry["cite_key"]
+        assert entry["bibtex"].startswith("@")
+        assert _has_balanced_braces(entry["bibtex"]), f"Unbalanced BibTeX braces for {slug}"
+
+
+def test_citation_cff_valid_with_zenodo_doi() -> None:
+    cff_path = REPO_ROOT / "CITATION.cff"
+    doc = yaml.safe_load(cff_path.read_text(encoding="utf-8"))
+    assert doc["doi"] == "10.5281/zenodo.25037361"
+    assert doc["url"] == "https://medbenchaudit.org"

@@ -582,3 +582,155 @@ export interface AuditLockfileV2 {
   registry_tree_sha256: string;
   files: Record<string, string>;
 }
+
+export interface DecisionCandidateV3 {
+  model_id: string;
+  model_name: string;
+  provider: string;
+  cohort: string;
+  open_weight: boolean;
+  bt_rank: number | null;
+  bt_index: number | null;
+  ci_low: number | null;
+  ci_high: number | null;
+  k_clean: number;
+  evidence_tier: 'A' | 'B' | 'C' | 'D' | null;
+  evidence_tier_a_b_score_count: number;
+  independent_only_clean_mean: number | null;
+  safety_mean: number | null;
+  input_cost_per_1m_usd: number | null;
+  output_cost_per_1m_usd: number | null;
+  blended_cost_per_1m_usd: number | null;
+  reasoning_tokens_median: number | null;
+  answer_tokens_median: number | null;
+  cost_per_task_median_usd: number | null;
+  latency_sec_median: number | null;
+  throughput_tok_per_sec: number | null;
+  hipaa_baa_posture: HipaaBaaPosture;
+  vision_capable: boolean;
+  tool_calling_capable: boolean;
+  vram_gb: number | null;
+  min_ram_gb_quantized: number | null;
+  min_vram_gb_bf16: number | null;
+  recommended_gpu_count: number | null;
+  deployment_profile: string | null;
+  deployment_tier: DeploymentTier | null;
+  license_spdx: string | null;
+}
+
+export interface DecisionInputsV3 {
+  schema_version: number;
+  engine_version: string;
+  data_as_of: string;
+  baselines: {
+    top_overall_model_id: string | null;
+    top_open_weight_model_id: string | null;
+  };
+  candidates: DecisionCandidateV3[];
+}
+
+export interface DqReportV3 {
+  schema_version: number;
+  engine_version: string;
+  generated_at: string;
+  registry_tree_sha256: string;
+  dq_passed: boolean;
+  table_row_counts: Record<string, number>;
+  evidence_tier_distribution: Record<'A' | 'B' | 'C' | 'D', number>;
+  contamination_window_distribution: {
+    prospective: number;
+    retrospective: number;
+    unknown: number;
+  };
+}
+
+export interface ClaimVsReplicationItemV3 {
+  record_id: string;
+  model_id: string;
+  model_name: string;
+  benchmark_slug: string;
+  benchmark_name: string;
+  self_reported_score: number;
+  independent_score: number;
+  replication_gap_pp: number;
+  severe_divergence_flag: boolean;
+  self_report_url: string;
+  independent_url: string;
+  self_report_protocol: Record<string, unknown> | null;
+  independent_protocol: Record<string, unknown> | null;
+  notes: string | null;
+}
+
+export interface ClaimsVsReplicationsV3 {
+  schema_version: number;
+  engine_version: string;
+  data_as_of: string;
+  count: number;
+  severe_divergence_count: number;
+  records: ClaimVsReplicationItemV3[];
+}
+
+export interface BibtexBenchmarkEntryV3 {
+  cite_key: string;
+  benchmark_slug: string;
+  benchmark_name: string;
+  title: string;
+  year: number;
+  url: string;
+  bibtex: string;
+}
+
+export interface BibtexCatalogV3 {
+  schema_version: number;
+  engine_version: string;
+  data_as_of: string;
+  zenodo_doi: string;
+  registry_tree_sha256: string;
+  medbench_audit: {
+    cite_key: string;
+    title: string;
+    year: number;
+    doi: string;
+    url: string;
+    version: string;
+    registry_tree_sha256: string;
+    bibtex: string;
+  };
+  benchmarks: Record<string, BibtexBenchmarkEntryV3>;
+}
+
+export interface V3IndexManifest {
+  schema_version: number;
+  engine_version: string;
+  data_as_of: string;
+  zenodo_doi: string;
+  registry_tree_sha256: string;
+  counts: Record<string, number>;
+  endpoints: Record<string, string>;
+  warehouse_parquet: Record<string, string>;
+  warehouse_csv: Record<string, string>;
+  manifests: Record<string, string>;
+}
+
+export interface PublicationModelRow {
+  model_id: string;
+  name: string;
+  bt_rank: number | null;
+  bt_index: number;
+  ci_low: number;
+  ci_high: number;
+  k_clean: number;
+  open_weight: boolean;
+  input_cost_per_1m_usd: number | null;
+  output_cost_per_1m_usd: number | null;
+  license_spdx: string | null;
+}
+
+export interface PublicationDqSummary {
+  engineVersion: string;
+  nBenchmarks: number;
+  nModels: number;
+  nScores: number;
+  tierAbCount: number;
+  tierAbPct: number;
+}
