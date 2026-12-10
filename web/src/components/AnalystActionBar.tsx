@@ -53,7 +53,7 @@ export default function AnalystActionBar({
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  const citation = `MedBench Audit v2.0.0 · Snapshot ${dataAsOf} · Tree SHA-256: ${treeSha256.slice(0, 12)} · https://medbenchaudit.org`;
+  const citation = `MedBench Audit v2.0.1 · Snapshot ${dataAsOf} · Tree SHA-256: ${treeSha256.slice(0, 12)} · https://medbenchaudit.org`;
 
   const handleCopy = async (id: string, text: string) => {
     try {

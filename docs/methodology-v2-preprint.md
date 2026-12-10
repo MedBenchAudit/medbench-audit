@@ -1,6 +1,6 @@
 # MedBench Audit v2.0: A Zero-Backend, Scale-Invariant Framework for Clinical AI Benchmark Auditing, Bridge Diagnostics, and Enterprise Governance
 
-**Release:** `v2.0.0` (`schema_version: 2`, Snapshot Date `2026-12-08`)  
+**Release:** `v2.0.1` (`schema_version: 2`, Snapshot Date `2026-12-08`)  
 **Repository:** [https://github.com/MedBenchAudit/medbench-audit](https://github.com/MedBenchAudit/medbench-audit)  
 **Live Observatory & Static API:** [https://medbenchaudit.org](https://medbenchaudit.org) · [`/api/v2/index.json`](https://medbenchaudit.org/api/v2/index.json)
 

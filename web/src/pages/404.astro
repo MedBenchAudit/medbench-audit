@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="404 — Page Not Found — MedBench Audit"
+  description="The requested route does not exist on MedBench Audit."
+  noindex={true}
+>
+  <section class="mx-auto my-12 max-w-xl rounded-2xl border border-[#DCE5E6] bg-white/90 p-8 text-center shadow-sm dark:border-white/10 dark:bg-[#0C1620]/90">
+    <div class="tnum inline-flex rounded-full border border-[#FDE68A] bg-[#FFFBEB] px-3 py-1 text-xs font-bold text-[#D97706] dark:border-amber-500/35 dark:bg-amber-950/60 dark:text-amber-300">
+      HTTP 404 · Not Found
+    </div>
+    <h1 class="mt-4 font-display text-3xl font-extrabold tracking-tight text-[#08131A] dark:text-white">
+      Route Not Found
+    </h1>
+    <p class="mt-2 text-sm text-[#3D515C] dark:text-slate-400">
+      This path does not match any active benchmark dossier, static API asset, or observatory view.
+    </p>
+    <div class="mt-6 flex flex-wrap justify-center gap-3 text-xs font-semibold">
+      <a
+        href="/"
+        class="rounded-xl bg-[#0A8A7E] px-4 py-2 text-white no-underline hover:bg-[#076E64] dark:bg-[#2EE6C5] dark:text-[#041214]"
+      >
+        Return Home
+      </a>
+      <a
+        href="/observatory/"
+        class="rounded-xl border border-[#DCE5E6] bg-[#F5F8F8] px-4 py-2 text-[#08131A] no-underline hover:border-[#0A8A7E] dark:border-white/15 dark:bg-[#070F16] dark:text-slate-200"
+      >
+        Open Observatory
+      </a>
+    </div>
+  </section>
+</BaseLayout>

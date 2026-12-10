@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "MedBench Audit: Independent Integrity Auditing & Scale-Invariant Evaluation of Clinical AI Benchmarks"
+message: "If you use MedBench Audit data, Parquet exports, or statistical diagnostics in research or institutional evaluation, please cite this release."
+type: software
+version: "2.0.1"
+date-released: "2026-12-10"
+authors:
+  - family-names: "Malhotra"
+    given-names: "Chetanya"
+repository-code: "https://github.com/MedBenchAudit/medbench-audit"
+url: "https://medbenchaudit.org"
+license: MIT
+keywords:
+  - clinical-ai
+  - medical-benchmarks
+  - llm-evaluation
+  - bradley-terry
+  - benchmark-contamination
+  - healthcare-ai

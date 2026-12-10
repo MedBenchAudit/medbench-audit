@@ -10,12 +10,14 @@ interface Props {
   title: string;
   description?: string;
   fullBleed?: boolean;
+  noindex?: boolean;
 }
 
 const {
   title,
   description = 'Open-science meta-evaluation observatory auditing the methodological integrity of medical & clinical AI benchmarks.',
   fullBleed = false,
+  noindex = false,
 } = Astro.props;
 const currentPath = Astro.url.pathname;
 const canonicalOrigin = (Astro.site?.toString() ?? SITE_URL).replace(/\/$/, '');
@@ -59,7 +61,7 @@ const paletteItems: PaletteBenchmarkItem[] = compiled.benchmarks.map((b) => ({
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
-    {unverifiedCount > 0 && <meta name="robots" content="noindex, nofollow" />}
+    {(unverifiedCount > 0 || noindex) && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -111,7 +113,7 @@ const paletteItems: PaletteBenchmarkItem[] = compiled.benchmarks.map((b) => ({
       <Navbar client:load currentPath={currentPath} />
       <CommandPalette client:load benchmarks={paletteItems} />
       <main
-        data-pagefind-body
+        data-pagefind-body={noindex ? undefined : true}
         class={fullBleed ? 'w-full flex-1' : 'mx-auto w-full max-w-7xl flex-1 px-4 py-8'}
       >
         <slot />
