@@ -4,6 +4,14 @@ message: "If you use MedBench Audit data, Parquet exports, or statistical diagno
 type: software
 version: "2.0.1"
 date-released: "2026-12-10"
+doi: "10.5281/zenodo.25037361"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25037361"
+    description: "Zenodo archival DOI for v2.0.1"
+  - type: doi
+    value: "10.5281/zenodo.25037360"
+    description: "Evergreen Zenodo Concept DOI resolving to all versions"
 authors:
   - family-names: "Malhotra"
     given-names: "Chetanya"

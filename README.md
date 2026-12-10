@@ -1,5 +1,7 @@
 # MedBench Audit
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25037360.svg)](https://doi.org/10.5281/zenodo.25037360)
+
 **[Live Observatory](https://medbenchaudit.org/observatory/)** · **[Compare & Pareto](https://medbenchaudit.org/compare/)** · **[Static JSON API](https://medbenchaudit.org/api/)** · **[API v2 Manifest](https://medbenchaudit.org/api/v2/index.json)** · **[Methodology Preprint](docs/methodology-v2-preprint.md)** · **[v2.0.1 Release](https://github.com/MedBenchAudit/medbench-audit/releases/tag/v2.0.1)**
 
 **MedBench Audit** is a standalone, zero-backend, open-science web observatory that audits the methodological integrity, leak resistance, clinical realism, and grading validity of medical & clinical AI benchmarks.
@@ -46,6 +48,24 @@ npm run build
 - `PUBLIC_REPO_URL`: Set to your repository URL (defaults to `https://github.com/MedBenchAudit/medbench-audit`) so "Dispute This Audit" links target your fork.
 - `PUBLIC_SITE_URL`: Set to your deployed origin (defaults to `https://medbenchaudit.org`) for canonical URLs and embeddable SVG badge Markdown.
 - `PUBLIC_SHOW_DRAFT_INDICATORS`: Set to `"false"` to hide amber `Unverified Draft` pills (defaults to `"true"`).
+
+## How to Cite
+
+If you use MedBench Audit data, Parquet exports, or statistical diagnostics in research or institutional evaluation, please cite the `v2.0.1` archival release (or evergreen Concept DOI `10.5281/zenodo.25037360`):
+
+> Malhotra, C. (2026). *MedBench Audit v2.0.1: Clinical AI Benchmark Integrity Registry & Statistical Engine* (v2.0.1). Zenodo. https://doi.org/10.5281/zenodo.25037361
+
+```bibtex
+@software{malhotra2026medbenchaudit,
+  author       = {Malhotra, Chetanya},
+  title        = {MedBench Audit: Independent Integrity Auditing \& Scale-Invariant Evaluation of Clinical AI Benchmarks},
+  year         = {2026},
+  version      = {v2.0.1},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25037361},
+  url          = {https://medbenchaudit.org}
+}
+```
 
 ## Licenses
 

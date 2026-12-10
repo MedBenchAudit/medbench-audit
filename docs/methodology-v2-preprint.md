@@ -1,6 +1,7 @@
 # MedBench Audit v2.0: A Zero-Backend, Scale-Invariant Framework for Clinical AI Benchmark Auditing, Bridge Diagnostics, and Enterprise Governance
 
 **Release:** `v2.0.1` (`schema_version: 2`, Snapshot Date `2026-12-08`)  
+**Archive DOI (`v2.0.1`):** [https://doi.org/10.5281/zenodo.25037361](https://doi.org/10.5281/zenodo.25037361) · **Concept DOI (All Versions):** [https://doi.org/10.5281/zenodo.25037360](https://doi.org/10.5281/zenodo.25037360)  
 **Repository:** [https://github.com/MedBenchAudit/medbench-audit](https://github.com/MedBenchAudit/medbench-audit)  
 **Live Observatory & Static API:** [https://medbenchaudit.org](https://medbenchaudit.org) · [`/api/v2/index.json`](https://medbenchaudit.org/api/v2/index.json)
 
@@ -158,3 +159,23 @@ Researchers can import verifiable external evaluations into `registry/scores/` v
 2. **Sparsity Outside the Core Overlap:** While the `24 × 16` Clean Pool matrix is `2`-vertex-connected (`150` edges), individual models and niche specialties vary in evaluation density, motivating our explicit missingness heatmap on `/compare/` and bootstrap CIs.
 3. **Vendor vs. Independent Attribution:** Where third-party evaluations are unavailable for a newly added frontier checkpoint, self-reported scores are tagged explicitly (`verification_source` / `run_type`) and cross-checked cleanly via `independent_only` Bradley-Terry estimation (`23` ranked models, `min_vertex_cut = 2`).
 4. **Evaluator Heterogeneity Across Private Suites:** Private held-out suites (`Vals AI`, `Fireworks SII`, `Stanford CRFM`) maintain differing prompt scaffolding and grading judges; `Clinical True Index v2` calibrates within-benchmark relative comparisons rather than harmonizing judge prompts across organizations.
+
+---
+
+## Citation
+
+**Archive DOI (`v2.0.1`):** [https://doi.org/10.5281/zenodo.25037361](https://doi.org/10.5281/zenodo.25037361) · **Concept DOI (All Versions):** [https://doi.org/10.5281/zenodo.25037360](https://doi.org/10.5281/zenodo.25037360)
+
+> Malhotra, C. (2026). *MedBench Audit v2.0.1: Clinical AI Benchmark Integrity Registry & Statistical Engine* (v2.0.1). Zenodo. https://doi.org/10.5281/zenodo.25037361
+
+```bibtex
+@software{malhotra2026medbenchaudit,
+  author       = {Malhotra, Chetanya},
+  title        = {MedBench Audit: Independent Integrity Auditing \& Scale-Invariant Evaluation of Clinical AI Benchmarks},
+  year         = {2026},
+  version      = {v2.0.1},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25037361},
+  url          = {https://medbenchaudit.org}
+}
+```
