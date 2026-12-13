@@ -9,6 +9,7 @@ export interface ParetoLabelInput {
   x: number;
   y: number;
   priority?: number;
+  preferRight?: boolean;
 }
 
 export interface ParetoLayoutBounds {
@@ -16,6 +17,13 @@ export interface ParetoLayoutBounds {
   maxX: number;
   minY: number;
   maxY: number;
+}
+
+export interface ParetoObstacleBox {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
 }
 
 export interface ParetoPlacedLabel {
@@ -40,6 +48,7 @@ export function solveParetoLabelLayout(
   points: ParetoLabelInput[],
   bounds: ParetoLayoutBounds,
   allDots: Array<{ x: number; y: number }> = [],
+  obstacles: ParetoObstacleBox[] = [],
 ): ParetoPlacedLabel[] {
-  return solveLayoutJs(points, bounds, allDots) as ParetoPlacedLabel[];
+  return solveLayoutJs(points, bounds, allDots, obstacles) as ParetoPlacedLabel[];
 }

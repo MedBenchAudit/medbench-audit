@@ -275,7 +275,7 @@ export default function ApiExplorer({
             <button
               type="button"
               onClick={() => handleCopy('active-curl', `curl -s ${fullActiveUrl}`)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#0D9488] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-teal-400"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#0D9488] sm:min-h-[36px] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-teal-400"
             >
               {copiedId === 'active-curl' ? (
                 <Check className="h-3.5 w-3.5 text-emerald-500" />
@@ -288,7 +288,7 @@ export default function ApiExplorer({
             <button
               type="button"
               onClick={() => handleCopy('active-url', fullActiveUrl)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#0D9488] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-teal-400"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#0D9488] sm:min-h-[36px] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-teal-400"
             >
               {copiedId === 'active-url' ? (
                 <Check className="h-3.5 w-3.5 text-emerald-500" />
@@ -302,7 +302,7 @@ export default function ApiExplorer({
               href={activePath}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0D9488] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#0F766E]"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#0D9488] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#0F766E] sm:min-h-[36px]"
             >
               Open raw
               <ExternalLink className="h-3.5 w-3.5" />
@@ -355,7 +355,7 @@ export default function ApiExplorer({
                       <FileJson className="h-4 w-4 text-[#0D9488] dark:text-teal-400" />
                       {ep.title}
                     </span>
-                    <span className="rounded-md bg-[#F1F5F9] px-2 py-0.5 text-[10px] font-semibold text-[#475569] dark:bg-slate-800 dark:text-slate-300">
+                    <span className="rounded-md bg-[#F1F5F9] px-2 py-0.5 text-xs font-semibold text-[#475569] dark:bg-slate-800 dark:text-slate-300">
                       {ep.badge}
                     </span>
                   </div>
@@ -418,7 +418,7 @@ export default function ApiExplorer({
                     )}
                     {ep.title}
                   </span>
-                  <span className="rounded-md bg-[#F1F5F9] px-2 py-0.5 text-[10px] font-semibold text-[#475569] dark:bg-slate-800 dark:text-slate-300">
+                  <span className="rounded-md bg-[#F1F5F9] px-2 py-0.5 text-xs font-semibold text-[#475569] dark:bg-slate-800 dark:text-slate-300">
                     {ep.badge}
                   </span>
                 </div>
@@ -518,20 +518,20 @@ export default function ApiExplorer({
                         <button
                           type="button"
                           onClick={() => loadEndpoint(jsonPath, `${b.name} Audit Card JSON`, true)}
-                          className="rounded-lg bg-[#F0FDFA] px-2.5 py-1 font-semibold text-[#0F766E] transition-colors hover:bg-[#CCFBF1] dark:bg-teal-950/60 dark:text-teal-300 dark:hover:bg-teal-900/60"
+                          className="inline-flex min-h-[40px] items-center rounded-lg bg-[#F0FDFA] px-3 py-1.5 font-semibold text-[#0F766E] transition-colors hover:bg-[#CCFBF1] sm:min-h-[36px] dark:bg-teal-950/60 dark:text-teal-300 dark:hover:bg-teal-900/60"
                         >
                           Preview JSON
                         </button>
                         <button
                           type="button"
                           onClick={() => handleCopy(`badge-${b.slug}`, badgeMd)}
-                          className="rounded-lg border border-[#E2E8F0] px-2.5 py-1 font-medium text-[#475569] transition-colors hover:border-[#0D9488] hover:text-[#0F172A] dark:border-slate-700 dark:text-slate-300 dark:hover:border-teal-400 dark:hover:text-white"
+                          className="inline-flex min-h-[40px] items-center rounded-lg border border-[#E2E8F0] px-3 py-1.5 font-medium text-[#475569] transition-colors hover:border-[#0D9488] hover:text-[#0F172A] sm:min-h-[36px] dark:border-slate-700 dark:text-slate-300 dark:hover:border-teal-400 dark:hover:text-white"
                         >
                           {copiedId === `badge-${b.slug}` ? 'Copied MD' : 'Badge MD'}
                         </button>
                         <a
                           href={`/benchmarks/${b.slug}/`}
-                          className="rounded-lg border border-[#E2E8F0] px-2.5 py-1 font-medium text-[#0F766E] transition-colors hover:border-[#0D9488] dark:border-slate-700 dark:text-teal-300 dark:hover:border-teal-400"
+                          className="inline-flex min-h-[40px] items-center rounded-lg border border-[#E2E8F0] px-3 py-1.5 font-medium text-[#0F766E] transition-colors hover:border-[#0D9488] sm:min-h-[36px] dark:border-slate-700 dark:text-teal-300 dark:hover:border-teal-400"
                         >
                           Dossier ↗
                         </a>

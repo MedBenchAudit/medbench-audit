@@ -179,7 +179,7 @@ export default function BenchmarkPicker({ benchmarks }: BenchmarkPickerProps) {
             id="picker-focus"
             value={focus}
             onChange={(e) => setFocus(e.target.value)}
-            className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-xs text-[#0F172A] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+            className="min-h-[40px] w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-xs text-[#0F172A] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
           >
             <option value="Any">Any Clinical Area</option>
             <optgroup label="Clinical Task Tiers">
@@ -207,7 +207,7 @@ export default function BenchmarkPicker({ benchmarks }: BenchmarkPickerProps) {
                 key={m}
                 type="button"
                 onClick={() => setModality(m)}
-                className={`rounded-xl border px-2.5 py-1.5 font-medium transition-colors ${
+                className={`min-h-[40px] rounded-xl border px-2.5 py-1.5 font-medium transition-colors ${
                   modality === m
                     ? 'border-[#0D9488] bg-[#F0FDFA] text-[#0F766E] dark:border-teal-500/50 dark:bg-teal-950/60 dark:text-teal-300'
                     : 'border-[#E2E8F0] bg-white text-[#475569] hover:bg-[#F8FAFC] dark:border-slate-700/80 dark:bg-slate-900/70 dark:text-slate-300'
@@ -220,12 +220,12 @@ export default function BenchmarkPicker({ benchmarks }: BenchmarkPickerProps) {
         </div>
 
         <div className="space-y-2.5 border-t border-[#F1F5F9] pt-3 text-xs dark:border-slate-800">
-          <label className="flex cursor-pointer items-start gap-2.5">
+          <label className="flex min-h-[40px] cursor-pointer items-start gap-2.5 py-1">
             <input
               type="checkbox"
               checked={requireLowLeak}
               onChange={(e) => setRequireLowLeak(e.target.checked)}
-              className="mt-0.5 accent-[#0D9488]"
+              className="mt-0.5 h-4 w-4 shrink-0 accent-[#0D9488]"
             />
             <span>
               <strong className="block text-[#0F172A] dark:text-slate-100">
@@ -237,12 +237,12 @@ export default function BenchmarkPicker({ benchmarks }: BenchmarkPickerProps) {
             </span>
           </label>
 
-          <label className="flex cursor-pointer items-start gap-2.5">
+          <label className="flex min-h-[40px] cursor-pointer items-start gap-2.5 py-1">
             <input
               type="checkbox"
               checked={avoidUncalibratedJudge}
               onChange={(e) => setAvoidUncalibratedJudge(e.target.checked)}
-              className="mt-0.5 accent-[#0D9488]"
+              className="mt-0.5 h-4 w-4 shrink-0 accent-[#0D9488]"
             />
             <span>
               <strong className="block text-[#0F172A] dark:text-slate-100">
@@ -254,12 +254,12 @@ export default function BenchmarkPicker({ benchmarks }: BenchmarkPickerProps) {
             </span>
           </label>
 
-          <label className="flex cursor-pointer items-start gap-2.5">
+          <label className="flex min-h-[40px] cursor-pointer items-start gap-2.5 py-1">
             <input
               type="checkbox"
               checked={requireOpenHarness}
               onChange={(e) => setRequireOpenHarness(e.target.checked)}
-              className="mt-0.5 accent-[#0D9488]"
+              className="mt-0.5 h-4 w-4 shrink-0 accent-[#0D9488]"
             />
             <span>
               <strong className="block text-[#0F172A] dark:text-slate-100">

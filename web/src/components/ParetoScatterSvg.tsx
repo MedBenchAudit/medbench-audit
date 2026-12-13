@@ -140,7 +140,7 @@ export default function ParetoScatterSvg({
     return {
       selfHostPoints: selfHost.map((p, idx) => ({
         point: p,
-        x: selfHostX0 + 28 + (idx % 2) * 58,
+        x: selfHostX0 + 44 + (idx % 2) * 58,
         y: toY(p.bt_index),
       })),
       paidPoints: paid.map((p) => ({
@@ -181,6 +181,7 @@ export default function ParetoScatterSvg({
         x,
         y,
         priority: selectedIds.includes(point.model_id) || hoveredId === point.model_id ? 3 : 1,
+        preferRight: true,
       })),
       ...paidPoints
         .filter(
@@ -201,10 +202,15 @@ export default function ParetoScatterSvg({
       ...selfHostPoints.map(({ x, y }) => ({ x, y })),
       ...paidPoints.map(({ x, y }) => ({ x, y })),
     ];
+    const obstacles = [
+      { left: selfHostX0, top: padTop, right: selfHostX1, bottom: padTop + 38 },
+      { left: 0, top: 0, right: selfHostX0 + 10, bottom: height },
+    ];
     return solveParetoLabelLayout(
       labelInputs,
-      { minX: 48, maxX: width - 12, minY: 16, maxY: height - padBottom - 4 },
+      { minX: selfHostX0 + 12, maxX: width - 12, minY: 16, maxY: height - padBottom - 4 },
       allDots,
+      obstacles,
     );
   }, [selfHostPoints, paidPoints, frontierIds, selectedIds, hoveredId]);
 
@@ -218,13 +224,14 @@ export default function ParetoScatterSvg({
 
   return (
     <div className="space-y-3">
-      <div className="w-full overflow-x-auto">
-        <svg
-          viewBox={`0 0 ${width} ${height}`}
-          role="img"
-          aria-label="Clinical True Index v2 quality versus blended API cost Pareto frontier"
-          className="block h-auto w-full max-w-full"
-        >
+      <div className="w-full max-w-full overflow-x-auto pb-2">
+        <div className="min-w-[680px] sm:min-w-0">
+          <svg
+            viewBox={`0 0 ${width} ${height}`}
+            role="img"
+            aria-label="Clinical True Index v2 quality versus blended API cost Pareto frontier"
+            className="block h-auto w-full max-w-full"
+          >
           {/* Self-Hostable Lane */}
           <rect
             x={selfHostX0}
@@ -359,7 +366,6 @@ export default function ParetoScatterSvg({
           {paidPoints.map(({ point, x, y }) => {
             const isFrontier = frontierIds.has(point.model_id);
             const isSelected = selectedIds.includes(point.model_id);
-            const isHovered = hoveredId === point.model_id;
             return (
               <g
                 key={point.model_id}
@@ -409,8 +415,12 @@ export default function ParetoScatterSvg({
               </text>
             </g>
           ))}
-        </svg>
+          </svg>
+        </div>
       </div>
+      <p className="mt-1 text-xs text-[#5A6F7B] sm:hidden dark:text-slate-400">
+        Swipe chart horizontally to inspect all models
+      </p>
 
       <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#5A6F7B] dark:text-slate-400">
         <div className="flex flex-wrap items-center gap-4">

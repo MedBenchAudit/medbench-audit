@@ -67,7 +67,7 @@ export default function AuditQueue({ items }: AuditQueueProps) {
                     )}
                     <a
                       href="/methodology/#governance"
-                      className="shrink-0 rounded-full border border-[#FDE68A] bg-[#FFFBEB] px-2 py-0.5 text-[10px] font-semibold text-[#D97706] no-underline hover:opacity-80 dark:border-amber-500/35 dark:bg-amber-950/60 dark:text-amber-300"
+                      className="shrink-0 rounded-full border border-[#FDE68A] bg-[#FFFBEB] px-2 py-0.5 text-xs font-semibold text-[#D97706] no-underline hover:opacity-80 dark:border-amber-500/35 dark:bg-amber-950/60 dark:text-amber-300"
                     >
                       Queued · Backlog
                     </a>
@@ -89,13 +89,13 @@ export default function AuditQueue({ items }: AuditQueueProps) {
                   <div className="flex items-center gap-1.5">
                     <a
                       href={`/observatory/?modality=${encodeURIComponent(b.modality)}#matrix-heading`}
-                      className="rounded-md bg-white px-2 py-0.5 text-[10px] font-medium text-[#3D515C] no-underline ring-1 ring-[#DCE5E6] hover:text-[#08131A] dark:bg-[#0C1620] dark:text-slate-300 dark:ring-white/10 dark:hover:text-white"
+                      className="rounded-md bg-white px-2 py-0.5 text-xs font-medium text-[#3D515C] no-underline ring-1 ring-[#DCE5E6] hover:text-[#08131A] dark:bg-[#0C1620] dark:text-slate-300 dark:ring-white/10 dark:hover:text-white"
                     >
                       {b.modality}
                     </a>
                     <a
                       href={`/observatory/?access=${encodeURIComponent(b.access)}#matrix-heading`}
-                      className="rounded-md bg-white px-2 py-0.5 text-[10px] font-medium text-[#3D515C] no-underline ring-1 ring-[#DCE5E6] hover:text-[#08131A] dark:bg-[#0C1620] dark:text-slate-300 dark:ring-white/10 dark:hover:text-white"
+                      className="rounded-md bg-white px-2 py-0.5 text-xs font-medium text-[#3D515C] no-underline ring-1 ring-[#DCE5E6] hover:text-[#08131A] dark:bg-[#0C1620] dark:text-slate-300 dark:ring-white/10 dark:hover:text-white"
                     >
                       {b.access}
                     </a>

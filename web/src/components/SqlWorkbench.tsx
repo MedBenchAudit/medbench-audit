@@ -460,7 +460,7 @@ export default function SqlWorkbench({
         </aside>
 
         {/* SQL Editor & Results (above the fold on mobile, right on desktop) */}
-        <div className="order-1 space-y-4 lg:order-2 lg:col-span-8">
+        <div id="sql-editor" className="order-1 scroll-mt-24 space-y-4 lg:order-2 lg:col-span-8">
           <div className="glass-card space-y-3 rounded-2xl p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="inline-flex items-center gap-2 text-xs">
@@ -482,10 +482,16 @@ export default function SqlWorkbench({
                   type="button"
                   disabled={status !== 'ready' || running}
                   onClick={() => void executeSql(sql)}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#0A8A7E] px-3 py-1.5 text-white hover:bg-[#076E64] disabled:opacity-45 dark:bg-[#2EE6C5] dark:text-[#061319]"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#0A8A7E] px-3 py-1.5 text-white hover:bg-[#076E64] disabled:opacity-60 sm:min-h-[34px] dark:bg-[#2EE6C5] dark:text-[#061319]"
                 >
                   <Play className="h-3.5 w-3.5" />
-                  {running ? 'Running...' : 'Run Query (Ctrl+Enter)'}
+                  {status === 'loading'
+                    ? statusMsg.includes('Mounting')
+                      ? 'Mounting 5 tables…'
+                      : 'Loading DuckDB…'
+                    : running
+                      ? 'Running…'
+                      : 'Run Query (Ctrl+Enter)'}
                 </button>
                 <button
                   type="button"

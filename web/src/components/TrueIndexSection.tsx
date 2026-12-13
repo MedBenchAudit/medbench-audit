@@ -804,7 +804,7 @@ function TrueIndexSectionInner({
                           {r.name}
                         </span>
                         {r.open_weight && (
-                          <span className="inline-flex items-center gap-1 rounded bg-[#EFF6FF] px-1.5 py-0.5 text-[10px] font-semibold text-[#2563EB] dark:bg-sky-950/70 dark:text-sky-300">
+                          <span className="inline-flex items-center gap-1 rounded bg-[#EFF6FF] px-1.5 py-0.5 text-xs font-semibold text-[#2563EB] dark:bg-sky-950/70 dark:text-sky-300">
                             <Cpu className="h-2.5 w-2.5" />
                             Open
                           </span>
@@ -819,7 +819,7 @@ function TrueIndexSectionInner({
                       <div className="tnum text-sm font-extrabold text-[#08131A] dark:text-white">
                         {r.bt_index.toFixed(2)}
                       </div>
-                      <div className="tnum text-[10px] text-[#5A6F7B] dark:text-slate-400">
+                      <div className="tnum text-xs text-[#5A6F7B] dark:text-slate-400">
                         θ = {r.theta >= 0 ? '+' : ''}
                         {r.theta.toFixed(3)}
                       </div>
@@ -849,7 +849,7 @@ function TrueIndexSectionInner({
                         Rank #{r.lobo_best_rank}–#{r.lobo_worst_rank}
                       </div>
                       {r.most_influential_benchmark && (
-                        <div className="text-[10px] text-[#5A6F7B] dark:text-slate-400">
+                        <div className="text-xs text-[#5A6F7B] dark:text-slate-400">
                           Top driver:{' '}
                           <a
                             href={`/benchmarks/${r.most_influential_benchmark}/`}
@@ -863,12 +863,12 @@ function TrueIndexSectionInner({
                     <td className="px-3 py-3.5">
                       <div className="flex flex-wrap gap-1">
                         {hasHarnessVar && (
-                          <span className="tnum rounded-full border border-[#FDE68A] bg-[#FFFBEB] px-2 py-0.5 text-[10px] font-semibold text-[#B45309] dark:border-amber-500/40 dark:bg-amber-950/60 dark:text-amber-300">
+                          <span className="tnum rounded-full border border-[#FDE68A] bg-[#FFFBEB] px-2 py-0.5 text-xs font-semibold text-[#B45309] dark:border-amber-500/40 dark:bg-amber-950/60 dark:text-amber-300">
                             Harness Δ {r.max_harness_range_pp?.toFixed(1)}pp
                           </span>
                         )}
                         {hasLenPenalty && (
-                          <span className="tnum rounded-full border border-[#FECACA] bg-[#FEF2F2] px-2 py-0.5 text-[10px] font-semibold text-[#DC2626] dark:border-rose-500/40 dark:bg-rose-950/60 dark:text-rose-300">
+                          <span className="tnum rounded-full border border-[#FECACA] bg-[#FEF2F2] px-2 py-0.5 text-xs font-semibold text-[#DC2626] dark:border-rose-500/40 dark:bg-rose-950/60 dark:text-rose-300">
                             Verbosity −{r.length_penalty_observed_pp?.toFixed(1)}pp
                           </span>
                         )}
@@ -881,7 +881,7 @@ function TrueIndexSectionInner({
                       <div className="tnum font-semibold text-[#08131A] dark:text-slate-200">
                         {r.k_clean} clean
                       </div>
-                      <div className="tnum text-[10px] text-[#5A6F7B] dark:text-slate-400">
+                      <div className="tnum text-xs text-[#5A6F7B] dark:text-slate-400">
                         {r.independent_clean_count} indep.
                       </div>
                       <button
@@ -890,7 +890,7 @@ function TrueIndexSectionInner({
                           setGovModelId(r.model_id);
                           setGovCopied(false);
                         }}
-                        className="mt-1 rounded border border-[#DCE5E6] px-2 py-0.5 text-[10px] font-semibold text-[#076E64] hover:bg-[#E6F7F5] dark:border-white/15 dark:text-[#2EE6C5] dark:hover:bg-teal-950/50"
+                        className="mt-1 inline-flex min-h-[36px] items-center rounded border border-[#DCE5E6] px-2.5 py-1 text-xs font-semibold text-[#076E64] hover:bg-[#E6F7F5] sm:min-h-[32px] dark:border-white/15 dark:text-[#2EE6C5] dark:hover:bg-teal-950/50"
                       >
                         Governance Card
                       </button>
@@ -1050,7 +1050,7 @@ function TrueIndexSectionInner({
                           {pm.name}
                         </span>
                         {pm.open_weight && (
-                          <span className="inline-flex items-center rounded bg-[#EFF6FF] px-1.5 py-0.5 text-[10px] font-semibold text-[#2563EB] dark:bg-sky-950/70 dark:text-sky-300">
+                          <span className="inline-flex items-center rounded bg-[#EFF6FF] px-1.5 py-0.5 text-xs font-semibold text-[#2563EB] dark:bg-sky-950/70 dark:text-sky-300">
                             Open
                           </span>
                         )}

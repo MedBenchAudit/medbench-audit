@@ -2,6 +2,12 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+}
+
 @theme {
   --color-canvas: #F8FAFC;
   --color-card: #FFFFFF;

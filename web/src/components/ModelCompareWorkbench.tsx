@@ -545,8 +545,8 @@ function ModelCompareWorkbenchInner({
                         <span className="inline-flex items-center gap-1">
                           {m.vram_gb !== null ? `${m.vram_gb} GB VRAM` : 'Open weights'}
                           {m.vram_gb !== null && m.vram_gb <= 80 && (
-                            <span className="rounded bg-[#ECFDF5] px-1.5 py-0.5 text-[10px] font-bold text-[#059669] dark:bg-emerald-950/60 dark:text-emerald-300">
-                              &lt;= 80 GB
+                            <span className="rounded bg-[#ECFDF5] px-1.5 py-0.5 text-xs font-bold text-[#059669] dark:bg-emerald-950/60 dark:text-emerald-300">
+                              ≤ 80 GB
                             </span>
                           )}
                         </span>
@@ -624,7 +624,7 @@ function ModelCompareWorkbenchInner({
                             </span>
                           )}
                           {(rec.harness_range_pp !== null || rec.length_adjusted_score !== null) && (
-                            <div className="text-[10px] text-[#5A6F7B] dark:text-slate-400">
+                            <div className="text-xs text-[#5A6F7B] sm:text-[11px] dark:text-slate-400">
                               {rec.length_adjusted_score !== null
                                 ? `Len-adj: ${rec.length_adjusted_score.toFixed(1)}%`
                                 : ''}
@@ -645,7 +645,7 @@ function ModelCompareWorkbenchInner({
       </section>
 
       {/* 2. Quality vs Cost Pareto Frontier + Analyst Action Bar */}
-      <section className="glass-card space-y-5 rounded-2xl p-5 sm:p-6">
+      <section id="pareto-frontier" className="glass-card scroll-mt-24 space-y-5 rounded-2xl p-5 sm:p-6">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="font-display text-xl font-bold text-[#08131A] dark:text-white">
@@ -659,7 +659,7 @@ function ModelCompareWorkbenchInner({
             <button
               type="button"
               onClick={() => setHipaaOnly((v) => !v)}
-              className={`tactile inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 font-semibold ${
+              className={`tactile inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 py-1.5 font-semibold sm:min-h-[34px] ${
                 hipaaOnly
                   ? 'border-[#0A8A7E] bg-[#0A8A7E] text-white dark:border-[#2EE6C5] dark:bg-[#2EE6C5] dark:text-[#041214]'
                   : 'border-[#DCE5E6] bg-white text-[#3D515C] dark:border-white/15 dark:bg-[#070F16] dark:text-slate-300'
@@ -671,14 +671,14 @@ function ModelCompareWorkbenchInner({
             <button
               type="button"
               onClick={() => setVram80Only((v) => !v)}
-              className={`tactile inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 font-semibold ${
+              className={`tactile inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 py-1.5 font-semibold sm:min-h-[34px] ${
                 vram80Only
                   ? 'border-[#0A8A7E] bg-[#0A8A7E] text-white dark:border-[#2EE6C5] dark:bg-[#2EE6C5] dark:text-[#041214]'
                   : 'border-[#DCE5E6] bg-white text-[#3D515C] dark:border-white/15 dark:bg-[#070F16] dark:text-slate-300'
               }`}
             >
               <Cpu className="h-3.5 w-3.5" />
-              Open-Weight &lt;= 80 GB VRAM
+              Open-Weight ≤ 80 GB VRAM
             </button>
           </div>
         </div>
@@ -695,7 +695,7 @@ function ModelCompareWorkbenchInner({
           dataAsOf={dataAsOf}
           treeSha256={treeSha256}
           activeBenchmarkSlugs={sliceData.matchingBenches.map((b) => b.slug)}
-          filterSummary={`Compare Pareto${hipaaOnly ? ', HIPAA BAA' : ''}${vram80Only ? ', Open-Weight <=80GB' : ''}, Slice: ${sliceData.def.label}`}
+          filterSummary={`Compare Pareto${hipaaOnly ? ', HIPAA BAA' : ''}${vram80Only ? ', Open-Weight ≤ 80 GB' : ''}, Slice: ${sliceData.def.label}`}
           dqSummary={dqSummary}
           publicationModels={paretoPoints.map((p): PublicationModelRow => ({
             model_id: p.model_id,

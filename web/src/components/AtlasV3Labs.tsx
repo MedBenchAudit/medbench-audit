@@ -246,7 +246,7 @@ export default function AtlasV3Labs({ benchmarkNames }: AtlasV3LabsProps) {
               key={item.id}
               type="button"
               onClick={() => setTab(item.id)}
-              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-colors ${
+              className={`inline-flex min-h-[36px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-colors ${
                 active
                   ? 'bg-[#0F766E] text-white'
                   : 'bg-[#F1F5F9] text-[#475569] hover:bg-[#E2E8F0] dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'

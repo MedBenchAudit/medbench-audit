@@ -729,7 +729,7 @@ export default function DecideWorkbench({ dataAsOf, treeSha256 }: DecideWorkbenc
                     onChange={(e) =>
                       setMaxVram(e.target.value === 'any' ? null : Number(e.target.value))
                     }
-                    className="w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                    className="min-h-[40px] w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-xs sm:min-h-[36px] dark:border-slate-700 dark:bg-slate-900 dark:text-white"
                   >
                     <option value="any">Any (API + Self-Host)</option>
                     <option value="8">≤ 8 GB Edge</option>
@@ -747,7 +747,7 @@ export default function DecideWorkbench({ dataAsOf, treeSha256 }: DecideWorkbenc
                     onChange={(e) =>
                       setParadigmFilter(e.target.value as 'all' | ModelParadigm)
                     }
-                    className="w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                    className="min-h-[40px] w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-xs sm:min-h-[36px] dark:border-slate-700 dark:bg-slate-900 dark:text-white"
                   >
                     <option value="all">All Paradigms</option>
                     <option value="generative_llm">Generative LLMs</option>
@@ -858,7 +858,7 @@ export default function DecideWorkbench({ dataAsOf, treeSha256 }: DecideWorkbenc
                                 {c?.model_name ?? r.model_id}
                               </span>
                               <span
-                                className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                                className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
                                   isSys1
                                     ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300'
                                     : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
@@ -867,7 +867,7 @@ export default function DecideWorkbench({ dataAsOf, treeSha256 }: DecideWorkbenc
                                 {isSys1 ? 'System One' : 'LLM'}
                               </span>
                             </div>
-                            <div className="text-[10px] text-[#64748B] dark:text-slate-400">
+                            <div className="text-xs text-[#64748B] dark:text-slate-400">
                               {c?.provider} · Tier {c?.evidence_tier ?? '—'}
                             </div>
                           </td>
@@ -924,7 +924,7 @@ export default function DecideWorkbench({ dataAsOf, treeSha256 }: DecideWorkbenc
                       {ex.reasons.map((rsn) => (
                         <span
                           key={rsn}
-                          className="rounded bg-rose-50 px-1.5 py-0.5 font-mono text-[10px] text-rose-700 dark:bg-rose-950/60 dark:text-rose-300"
+                          className="rounded bg-rose-50 px-1.5 py-0.5 font-mono text-xs text-rose-700 dark:bg-rose-950/60 dark:text-rose-300"
                         >
                           {rsn}
                         </span>

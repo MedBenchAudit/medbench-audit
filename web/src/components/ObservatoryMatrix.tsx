@@ -608,7 +608,7 @@ function ObservatoryMatrixInner({
                       type="button"
                       data-testid={`preset-${key}`}
                       onClick={() => selectPreset(key)}
-                      className={`tactile rounded-lg px-3 py-1.5 font-semibold transition-colors ${
+                      className={`tactile min-h-[40px] rounded-lg px-3 py-1.5 font-semibold transition-colors sm:min-h-[36px] ${
                         isSel
                           ? 'bg-white text-[#076E64] shadow-xs dark:bg-[#132230] dark:text-[#2EE6C5]'
                           : 'text-[#3D515C] hover:text-[#08131A] dark:text-slate-400 dark:hover:text-white'
@@ -625,7 +625,7 @@ function ObservatoryMatrixInner({
                 data-testid="toggle-custom-weights"
                 aria-expanded={customDrawerOpen}
                 onClick={() => setCustomDrawerOpen((prev) => !prev)}
-                className={`tactile inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold ${
+                className={`tactile inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold sm:min-h-[36px] ${
                   customDrawerOpen || customActive
                     ? 'border-[#0A8A7E]/50 bg-[#E6F7F5] text-[#076E64] dark:border-[#2EE6C5]/40 dark:bg-teal-950/60 dark:text-[#2EE6C5]'
                     : 'border-[#DCE5E6] bg-white text-[#3D515C] hover:border-[#B8C8CA] dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-300'
@@ -898,7 +898,7 @@ function ObservatoryMatrixInner({
                 key={cr.key}
                 type="button"
                 onClick={() => setConstructRisks((prev) => toggleInList(prev, cr.key))}
-                className={`rounded-full border px-2.5 py-0.5 font-medium transition-colors ${chipClass(
+                className={`min-h-[40px] rounded-full border px-3 py-2 font-medium transition-colors sm:min-h-[32px] sm:py-1 ${chipClass(
                   constructRisks.includes(cr.key),
                 )}`}
               >
@@ -1108,7 +1108,7 @@ function ObservatoryMatrixInner({
                     <div className="flex items-center gap-1.5">
                       <a
                         href={`/benchmarks/${b.slug}/`}
-                        className="text-sm font-semibold text-[#0F172A] transition-colors hover:text-[#0D9488] dark:text-white dark:hover:text-teal-300"
+                        className="inline-flex min-h-[36px] items-center text-sm font-semibold text-[#0F172A] transition-colors hover:text-[#0D9488] sm:min-h-0 dark:text-white dark:hover:text-teal-300"
                       >
                         {b.name}
                       </a>

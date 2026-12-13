@@ -78,10 +78,10 @@ export default function DataHubInteractive({
   };
 
   return (
-    <div className="space-y-10">
+    <div className="min-w-0 max-w-full space-y-10 overflow-x-hidden">
       {/* 1. Data Quality & Snapshot Diff Strip */}
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="bento-card rounded-2xl p-4">
+      <section className="grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="bento-card min-w-0 rounded-2xl p-4">
           <div className="text-xs font-medium text-[#5A6F7B] dark:text-slate-400">
             Warehouse DQ Gate
           </div>
@@ -93,7 +93,7 @@ export default function DataHubInteractive({
           </div>
         </div>
 
-        <div className="bento-card rounded-2xl p-4">
+        <div className="bento-card min-w-0 rounded-2xl p-4">
           <div className="text-xs font-medium text-[#5A6F7B] dark:text-slate-400">
             Star-Schema Volume
           </div>
@@ -106,7 +106,7 @@ export default function DataHubInteractive({
           </div>
         </div>
 
-        <div className="bento-card rounded-2xl p-4">
+        <div className="bento-card min-w-0 rounded-2xl p-4">
           <div className="text-xs font-medium text-[#5A6F7B] dark:text-slate-400">
             Delta vs v{snapshotDiff.baseline_version}
           </div>
@@ -118,7 +118,7 @@ export default function DataHubInteractive({
           </div>
         </div>
 
-        <div className="bento-card rounded-2xl p-4">
+        <div className="bento-card min-w-0 rounded-2xl p-4">
           <div className="text-xs font-medium text-[#5A6F7B] dark:text-slate-400">
             Evergreen Archive DOI
           </div>
@@ -126,19 +126,19 @@ export default function DataHubInteractive({
             href="https://doi.org/10.5281/zenodo.25037360"
             target="_blank"
             rel="noopener noreferrer"
-            className="tnum mt-1 inline-flex items-center gap-1 font-display text-base font-extrabold text-[#076E64] hover:underline dark:text-[#2EE6C5]"
+            className="tnum mt-1 inline-flex max-w-full items-center gap-1 break-all font-display text-base font-extrabold text-[#076E64] hover:underline dark:text-[#2EE6C5]"
           >
             10.5281/zenodo.25037360
-            <ExternalLink className="h-3.5 w-3.5" />
+            <ExternalLink className="h-3.5 w-3.5 shrink-0" />
           </a>
-          <div className="text-[11px] text-[#3D515C] dark:text-slate-400">
+          <div className="break-words text-xs text-[#3D515C] sm:text-[11px] dark:text-slate-400">
             CC-BY-4.0 · Live v{v3Index.live_build_version ?? v3Index.engine_version} · Archive v{v3Index.latest_zenodo_archive?.version ?? '2.1.0'} ({v3Index.latest_zenodo_archive?.version_doi ?? '10.5281/zenodo.25146446'}) · Tree {v3Index.registry_tree_sha256.slice(0, 12)}
           </div>
         </div>
       </section>
 
       {dqReport.column_completeness?.fact_scores && (
-        <section data-testid="schema-fill-rate-disclosure" className="glass-card rounded-2xl p-4 text-xs">
+        <section data-testid="schema-fill-rate-disclosure" className="glass-card min-w-0 rounded-2xl p-4 text-xs">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <span className="font-bold text-[#08131A] dark:text-white">
               Schema Fill-Rate Disclosure (
@@ -210,9 +210,9 @@ export default function DataHubInteractive({
           </div>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid min-w-0 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {tables.map((t) => (
-            <div key={t.name} className="glass-card flex flex-col justify-between gap-3 rounded-2xl p-4">
+            <div key={t.name} className="glass-card flex min-w-0 flex-col justify-between gap-3 rounded-2xl p-4">
               <div className="space-y-1">
                 <div className="flex items-center justify-between gap-2">
                   <code className="font-mono text-sm font-bold text-[#076E64] dark:text-[#2EE6C5]">
@@ -244,7 +244,7 @@ export default function DataHubInteractive({
       </section>
 
       {/* 3. DuckDB / dbt / Snowflake / BigQuery Manifests */}
-      <section className="glass-card space-y-3 rounded-2xl p-5">
+      <section className="glass-card min-w-0 space-y-3 rounded-2xl p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="font-display text-lg font-extrabold text-[#08131A] dark:text-white">
@@ -309,7 +309,7 @@ export default function DataHubInteractive({
             </button>
           </div>
         </div>
-        <pre className="overflow-x-auto rounded-xl bg-[#0B1218] p-3.5 text-xs leading-relaxed text-slate-200">
+        <pre className="w-full max-w-full overflow-x-auto rounded-xl bg-[#0B1218] p-3.5 text-xs leading-relaxed text-slate-200">
           {DUCKDB_SNIPPET}
         </pre>
       </section>
@@ -323,9 +323,9 @@ export default function DataHubInteractive({
           </h2>
         </div>
 
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid min-w-0 gap-4 lg:grid-cols-2">
           {/* Upgrade Regressions */}
-          <div className="glass-card space-y-3 rounded-2xl p-5">
+          <div className="glass-card min-w-0 space-y-3 rounded-2xl p-5">
             <div className="flex items-center justify-between gap-2">
               <h3 className="text-sm font-bold text-[#08131A] dark:text-white">
                 Lineage Upgrade Regressions ({upgradeRegressions.regression_count} /{' '}
@@ -359,7 +359,7 @@ export default function DataHubInteractive({
           </div>
 
           {/* Judge-Provider Exposure */}
-          <div className="glass-card space-y-3 rounded-2xl p-5">
+          <div className="glass-card min-w-0 space-y-3 rounded-2xl p-5">
             <div className="flex items-center justify-between gap-2">
               <h3 className="text-sm font-bold text-[#08131A] dark:text-white">
                 Judge-Provider Conflict Exposure (
@@ -395,7 +395,7 @@ export default function DataHubInteractive({
           </div>
 
           {/* Workflow Open-vs-Closed Gaps */}
-          <div className="glass-card space-y-3 rounded-2xl p-5">
+          <div className="glass-card min-w-0 space-y-3 rounded-2xl p-5">
             <div className="flex items-center justify-between gap-2">
               <h3 className="text-sm font-bold text-[#08131A] dark:text-white">
                 Workflow Open-vs-Closed Cliffs (6 Domains)
@@ -427,7 +427,7 @@ export default function DataHubInteractive({
           </div>
 
           {/* Field White-Space Coverage Gaps */}
-          <div className="glass-card space-y-3 rounded-2xl p-5">
+          <div className="glass-card min-w-0 space-y-3 rounded-2xl p-5">
             <div className="flex items-center justify-between gap-2">
               <h3 className="text-sm font-bold text-[#08131A] dark:text-white">
                 Field White-Space Coverage Gaps ({coverageGaps.white_space_gaps.length})
@@ -446,7 +446,7 @@ export default function DataHubInteractive({
                   className="flex items-center justify-between gap-2 rounded-lg bg-[#FFFBEB]/80 px-3 py-2 dark:bg-amber-950/30"
                 >
                   <span className="text-[#08131A] dark:text-slate-200">{g.summary}</span>
-                  <span className="shrink-0 rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold uppercase text-[#B45309] dark:text-amber-300">
+                  <span className="shrink-0 rounded bg-amber-500/20 px-1.5 py-0.5 text-xs font-bold uppercase text-[#B45309] dark:text-amber-300">
                     {g.severity}
                   </span>
                 </div>

@@ -386,7 +386,7 @@ function SensitivityAtlasInner({
             type="button"
             data-testid="axis-filter-all"
             onClick={() => setSelectedAxis('all')}
-            className={`tactile rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
+            className={`tactile min-h-[36px] rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
               selectedAxis === 'all'
                 ? 'border-[#0A8A7E] bg-[#E6F7F5] text-[#076E64] dark:border-[#2EE6C5]/50 dark:bg-teal-950/60 dark:text-[#2EE6C5]'
                 : 'border-[#DCE5E6] bg-white text-[#3D515C] hover:border-[#B8C8CA] dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-300'
@@ -402,7 +402,7 @@ function SensitivityAtlasInner({
                 type="button"
                 data-testid={`axis-filter-${ax.key}`}
                 onClick={() => setSelectedAxis(ax.key)}
-                className={`tactile inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                className={`tactile inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
                   active
                     ? 'border-[#0A8A7E] bg-[#E6F7F5] text-[#076E64] dark:border-[#2EE6C5]/50 dark:bg-teal-950/60 dark:text-[#2EE6C5]'
                     : 'border-[#DCE5E6] bg-white text-[#3D515C] hover:border-[#B8C8CA] dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-300'

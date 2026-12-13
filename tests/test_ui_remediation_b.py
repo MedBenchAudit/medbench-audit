@@ -86,9 +86,10 @@ const toY = (bt) =>
 const selfPts = selfHost.map((p, idx) => ({
   id: p.model_id,
   label: formatModelDisplayName(p.name, p.model_id),
-  x: selfHostX0 + 28 + (idx % 2) * 58,
+  x: selfHostX0 + 44 + (idx % 2) * 58,
   y: toY(p.bt_index),
   priority: 1,
+  preferRight: true,
 }));
 const paidPts = paid.map((p) => ({
   id: p.model_id,
@@ -100,8 +101,12 @@ const paidPts = paid.map((p) => ({
 }));
 const labelInputs = [...selfPts, ...paidPts.filter((p) => p.isFrontier)];
 const allDots = [...selfPts, ...paidPts].map(({ x, y }) => ({ x, y }));
-const bounds = { minX: 48, maxX: width - 12, minY: 16, maxY: height - padBottom - 4 };
-const placed = solveParetoLabelLayout(labelInputs, bounds, allDots);
+const obstacles = [
+  { left: selfHostX0, top: padTop, right: 192, bottom: padTop + 38 },
+  { left: 0, top: 0, right: selfHostX0 + 10, bottom: height },
+];
+const bounds = { minX: selfHostX0 + 12, maxX: width - 12, minY: 16, maxY: height - padBottom - 4 };
+const placed = solveParetoLabelLayout(labelInputs, bounds, allDots, obstacles);
 
 let overlaps = 0;
 for (let i = 0; i < placed.length; i++) {
@@ -109,6 +114,15 @@ for (let i = 0; i < placed.length; i++) {
     const a = placed[i].box, b = placed[j].box;
     if (!(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom)) {
       overlaps++;
+    }
+  }
+}
+let obstacleOverlaps = 0;
+for (const lbl of placed) {
+  const a = lbl.box;
+  for (const b of obstacles) {
+    if (!(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom)) {
+      obstacleOverlaps++;
     }
   }
 }
@@ -125,7 +139,9 @@ for (const lbl of placed) {
   }
 }
 const rawSlugs = points.filter((p) => /^[a-z0-9]+(?:-[a-z0-9]+)+$/.test(p.name)).map((p) => p.name);
-console.log(JSON.stringify({ totalLabels: placed.length, overlaps, clips, rawSlugs }));
+console.log(
+  JSON.stringify({ totalLabels: placed.length, overlaps, obstacleOverlaps, clips, rawSlugs })
+);
 """
     proc = subprocess.run(
         ["node", "--input-type=module", "-e", script],
@@ -137,6 +153,7 @@ console.log(JSON.stringify({ totalLabels: placed.length, overlaps, clips, rawSlu
     res = json.loads(proc.stdout.strip())
     assert res["totalLabels"] >= 10
     assert res["overlaps"] == 0, f"Pareto label overlaps detected: {res}"
+    assert res["obstacleOverlaps"] == 0, f"Pareto obstacle overlaps detected: {res}"
     assert res["clips"] == 0, f"Pareto label viewport clips detected: {res}"
     assert res["rawSlugs"] == [], f"Raw lowercase slugs detected: {res['rawSlugs']}"
 
@@ -158,12 +175,18 @@ def test_built_headings_no_backticks_and_route_consistency() -> None:
             visible = html.unescape(re.sub(r"<[^>]+>", "", match))
             assert "`" not in visible, f"Literal backtick in heading on {route}: {visible!r}"
 
-    decide_html = (WEB_DIST / "decide" / "index.html").read_text(encoding="utf-8")
-    decide_visible = re.sub(r"<script[\s\S]*?</script>", "", decide_html, flags=re.IGNORECASE)
-    decide_visible = re.sub(r"<style[\s\S]*?</style>", "", decide_visible, flags=re.IGNORECASE)
-    decide_visible = html.unescape(re.sub(r"<[^>]+>", " ", decide_visible))
-    assert "->" not in decide_visible, "Raw ASCII '->' in /decide/ visible text"
-    assert "<=" not in decide_visible, "Raw ASCII '<=' in /decide/ visible text"
+    for route in ("decide/index.html", "compare/index.html"):
+        page_html = (WEB_DIST / route).read_text(encoding="utf-8")
+        visible = re.sub(r"<script[\s\S]*?</script>", "", page_html, flags=re.IGNORECASE)
+        visible = re.sub(r"<style[\s\S]*?</style>", "", visible, flags=re.IGNORECASE)
+        visible = html.unescape(re.sub(r"<[^>]+>", " ", visible))
+        assert "->" not in visible, f"Raw ASCII '->' in {route} visible text"
+        assert "<=" not in visible, f"Raw ASCII '<=' in {route} visible text"
+
+    css_files = list((WEB_DIST / "_astro").glob("*.css"))
+    assert css_files and any(
+        "scroll-padding-top" in f.read_text(encoding="utf-8") for f in css_files
+    )
 
     meth_html = (WEB_DIST / "methodology" / "index.html").read_text(encoding="utf-8")
     assert "Clinical True Index v2 (Bradley-Terry)" in meth_html

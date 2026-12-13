@@ -46,9 +46,9 @@ function boxesOverlap(a, b, pad = 2) {
 
 /**
  * Deterministic 2D label collision & viewport-clamping solver for Pareto scatter plots.
- * Ensures zero bounding-box overlaps and zero clips outside `bounds`.
+ * Ensures zero bounding-box overlaps, zero obstacle overlaps, and zero clips outside `bounds`.
  */
-export function solveParetoLabelLayout(points, bounds, allDots = []) {
+export function solveParetoLabelLayout(points, bounds, allDots = [], obstacles = []) {
   const placedBoxes = [];
   const results = [];
 
@@ -73,11 +73,17 @@ export function solveParetoLabelLayout(points, bounds, allDots = []) {
 
     for (const dy of dyOffsets) {
       for (const dx of dxOffsets) {
-        const anchors = [
-          { anchor: 'start', rawLeft: pt.x + dx, rawY: pt.y + dy - 4 },
-          { anchor: 'end', rawLeft: pt.x - dx - width, rawY: pt.y + dy - 4 },
-          { anchor: 'middle', rawLeft: pt.x - width / 2, rawY: pt.y + dy - 12 },
-        ];
+        const anchors = pt.preferRight
+          ? [
+              { anchor: 'start', rawLeft: pt.x + dx, rawY: pt.y + dy - 4 },
+              { anchor: 'middle', rawLeft: pt.x - width / 2, rawY: pt.y + dy - 12 },
+              { anchor: 'end', rawLeft: pt.x - dx - width, rawY: pt.y + dy - 4 },
+            ]
+          : [
+              { anchor: 'start', rawLeft: pt.x + dx, rawY: pt.y + dy - 4 },
+              { anchor: 'end', rawLeft: pt.x - dx - width, rawY: pt.y + dy - 4 },
+              { anchor: 'middle', rawLeft: pt.x - width / 2, rawY: pt.y + dy - 12 },
+            ];
 
         for (const cand of anchors) {
           const clampedLeft = Math.max(bounds.minX, Math.min(bounds.maxX - width, cand.rawLeft));
@@ -93,6 +99,13 @@ export function solveParetoLabelLayout(points, bounds, allDots = []) {
           for (const prev of placedBoxes) {
             if (boxesOverlap(box, prev, 2)) {
               overlapCount += 1;
+            }
+          }
+
+          let obstacleOverlapCount = 0;
+          for (const obs of obstacles) {
+            if (boxesOverlap(box, obs, 2)) {
+              obstacleOverlapCount += 1;
             }
           }
 
@@ -128,7 +141,8 @@ export function solveParetoLabelLayout(points, bounds, allDots = []) {
           const centerX = (box.left + box.right) / 2;
           const centerY = (box.top + box.bottom) / 2;
           const dist = Math.hypot(centerX - pt.x, centerY - pt.y);
-          const score = overlapCount * 10000 + dotOverlapCount * 400 + dist;
+          const score =
+            (overlapCount + obstacleOverlapCount) * 10000 + dotOverlapCount * 400 + dist;
 
           if (score < bestScore) {
             bestScore = score;
@@ -146,7 +160,12 @@ export function solveParetoLabelLayout(points, bounds, allDots = []) {
               anchorCenterY: Number(centerY.toFixed(1)),
             };
           }
-          if (overlapCount === 0 && dotOverlapCount === 0 && dist <= 20) {
+          if (
+            overlapCount === 0 &&
+            obstacleOverlapCount === 0 &&
+            dotOverlapCount === 0 &&
+            dist <= 20
+          ) {
             break;
           }
         }
