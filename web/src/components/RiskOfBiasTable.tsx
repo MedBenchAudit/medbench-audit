@@ -56,7 +56,7 @@ export default function RiskOfBiasTable({ axes }: RiskOfBiasTableProps) {
                   <span className="tnum text-[11px] text-[#64748B] dark:text-slate-400">
                     ({(ax.weight * 100).toFixed(0)}%)
                   </span>
-                  <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${rs.badge}`}>
+                  <span className={`rounded-full px-2 py-0.5 text-xs font-semibold sm:text-[11px] ${rs.badge}`}>
                     {rs.label}
                   </span>
                 </div>
@@ -68,7 +68,7 @@ export default function RiskOfBiasTable({ axes }: RiskOfBiasTableProps) {
                     u === 'TODO_VERIFY' ? (
                       <span
                         key={`todo-${idx}`}
-                        className="rounded border border-[#FDE68A] bg-[#FFFBEB] px-2 py-0.5 text-[10px] font-medium text-[#D97706] dark:border-amber-500/35 dark:bg-amber-950/60 dark:text-amber-300"
+                        className="rounded border border-[#FDE68A] bg-[#FFFBEB] px-2 py-0.5 text-xs font-medium text-[#D97706] sm:text-[11px] dark:border-amber-500/35 dark:bg-amber-950/60 dark:text-amber-300"
                       >
                         Evidence pending verification
                       </span>
@@ -78,7 +78,7 @@ export default function RiskOfBiasTable({ axes }: RiskOfBiasTableProps) {
                         href={u}
                         target="_blank"
                         rel="noreferrer"
-                        className="rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 text-[10px] font-medium text-[#0F766E] transition-colors hover:border-[#0D9488] hover:underline dark:border-slate-700 dark:bg-slate-800/80 dark:text-teal-300 dark:hover:border-teal-400"
+                        className="rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 text-xs font-medium text-[#0F766E] transition-colors hover:border-[#0D9488] hover:underline sm:text-[11px] dark:border-slate-700 dark:bg-slate-800/80 dark:text-teal-300 dark:hover:border-teal-400"
                       >
                         {hostnameFor(u)} ↗
                       </a>

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { formatModelDisplayName, solveParetoLabelLayout } from '../lib/paretoLabelLayout';
 import type { HipaaBaaPosture, RankedModelV2 } from '../lib/types';
 
 export interface ParetoModelPoint {
@@ -41,7 +42,7 @@ export function buildParetoPoint(
 
   return {
     model_id: ranked.model_id,
-    name: ranked.name,
+    name: formatModelDisplayName(ranked.name, ranked.model_id),
     bt_rank: ranked.bt_rank,
     bt_index: ranked.bt_index,
     ci_low: ranked.ci_low,
@@ -64,9 +65,9 @@ export default function ParetoScatterSvg({
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
   const width = 880;
-  const height = 430;
+  const height = 450;
   const padTop = 30;
-  const padBottom = 52;
+  const padBottom = 56;
   const selfHostX0 = 62;
   const selfHostX1 = 192;
   const plotX0 = 224;
@@ -172,6 +173,41 @@ export default function ParetoScatterSvg({
     [points, hoveredId],
   );
 
+  const placedLabels = useMemo(() => {
+    const labelInputs = [
+      ...selfHostPoints.map(({ point, x, y }) => ({
+        id: point.model_id,
+        label: formatModelDisplayName(point.name, point.model_id),
+        x,
+        y,
+        priority: selectedIds.includes(point.model_id) || hoveredId === point.model_id ? 3 : 1,
+      })),
+      ...paidPoints
+        .filter(
+          ({ point }) =>
+            frontierIds.has(point.model_id) ||
+            selectedIds.includes(point.model_id) ||
+            hoveredId === point.model_id,
+        )
+        .map(({ point, x, y }) => ({
+          id: point.model_id,
+          label: formatModelDisplayName(point.name, point.model_id),
+          x,
+          y,
+          priority: selectedIds.includes(point.model_id) || hoveredId === point.model_id ? 3 : 2,
+        })),
+    ];
+    const allDots = [
+      ...selfHostPoints.map(({ x, y }) => ({ x, y })),
+      ...paidPoints.map(({ x, y }) => ({ x, y })),
+    ];
+    return solveParetoLabelLayout(
+      labelInputs,
+      { minX: 48, maxX: width - 12, minY: 16, maxY: height - padBottom - 4 },
+      allDots,
+    );
+  }, [selfHostPoints, paidPoints, frontierIds, selectedIds, hoveredId]);
+
   if (points.length === 0) {
     return (
       <div className="rounded-xl border border-dashed border-[#DCE5E6] p-8 text-center text-xs text-[#5A6F7B] dark:border-white/15 dark:text-slate-400">
@@ -187,7 +223,7 @@ export default function ParetoScatterSvg({
           viewBox={`0 0 ${width} ${height}`}
           role="img"
           aria-label="Clinical True Index v2 quality versus blended API cost Pareto frontier"
-          className="h-auto w-full min-w-[680px]"
+          className="block h-auto w-full max-w-full"
         >
           {/* Self-Hostable Lane */}
           <rect
@@ -210,7 +246,7 @@ export default function ParetoScatterSvg({
             x={(selfHostX0 + selfHostX1) / 2}
             y={padTop + 28}
             textAnchor="middle"
-            className="fill-[#076E64] text-[9px] font-medium dark:fill-emerald-400/80"
+            className="fill-[#076E64] text-[11px] font-medium dark:fill-emerald-400/80"
           >
             (Open Weights · No API Fee)
           </text>
@@ -315,14 +351,6 @@ export default function ParetoScatterSvg({
                       : 'fill-[#10B981] stroke-white stroke-1.5 dark:fill-emerald-400 dark:stroke-[#060C12]'
                   }
                 />
-                <text
-                  x={x}
-                  y={y - 10}
-                  textAnchor="middle"
-                  className="fill-[#08131A] text-[9.5px] font-semibold dark:fill-slate-200"
-                >
-                  {point.name.length > 16 ? point.model_id : point.name}
-                </text>
               </g>
             );
           })}
@@ -352,18 +380,35 @@ export default function ParetoScatterSvg({
                         : 'fill-[#64748B] stroke-white stroke-1.5 dark:fill-slate-400 dark:stroke-[#060C12]'
                   }
                 />
-                {(isFrontier || isSelected || isHovered) && (
-                  <text
-                    x={x + 8}
-                    y={y - 6}
-                    className="fill-[#08131A] text-[10px] font-bold dark:fill-white"
-                  >
-                    {point.name}
-                  </text>
-                )}
               </g>
             );
           })}
+
+          {/* Collision-Solved, Viewport-Clamped Labels */}
+          {placedLabels.map((lbl) => (
+            <g key={`lbl-${lbl.id}`} className="pointer-events-none">
+              {lbl.needsLeader && (
+                <line
+                  x1={lbl.dotX}
+                  y1={lbl.dotY}
+                  x2={lbl.anchorCenterX}
+                  y2={lbl.anchorCenterY}
+                  stroke="currentColor"
+                  strokeWidth={1}
+                  opacity={0.45}
+                  className="text-[#64748B] dark:text-slate-400"
+                />
+              )}
+              <text
+                x={lbl.x}
+                y={lbl.y}
+                textAnchor={lbl.textAnchor}
+                className="fill-[#08131A] text-[11px] font-semibold dark:fill-slate-100"
+              >
+                {lbl.label}
+              </text>
+            </g>
+          ))}
         </svg>
       </div>
 

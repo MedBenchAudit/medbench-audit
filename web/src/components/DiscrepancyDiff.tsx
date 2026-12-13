@@ -64,7 +64,7 @@ export default function DiscrepancyDiff({ discrepancies, modelNames }: Discrepan
                 {modelNames[d.model_id] ?? d.model_id}
               </div>
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="rounded-full border border-[#CBD5E1] bg-[#F8FAFC] px-2 py-0.5 text-[10px] font-semibold text-[#334155] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                <span className="rounded-full border border-[#CBD5E1] bg-[#F8FAFC] px-2 py-0.5 text-xs font-semibold text-[#334155] sm:text-[11px] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
                   {meta.badge}
                 </span>
                 <span
@@ -78,7 +78,7 @@ export default function DiscrepancyDiff({ discrepancies, modelNames }: Discrepan
                   {d.delta_pp.toFixed(1)}pp · {highDelta ? 'Major shift (≥5.0 pp)' : 'Minor diff (<5.0 pp)'}
                 </span>
                 {SHOW_DRAFTS && d.verification_status === 'needs_verification' && (
-                  <span className="rounded bg-[#FFFBEB] px-1.5 py-0.5 text-[10px] font-medium text-[#D97706] dark:bg-amber-950/60 dark:text-amber-300">
+                  <span className="rounded bg-[#FFFBEB] px-1.5 py-0.5 text-xs font-medium text-[#D97706] sm:text-[11px] dark:bg-amber-950/60 dark:text-amber-300">
                     Draft
                   </span>
                 )}
@@ -122,7 +122,7 @@ export default function DiscrepancyDiff({ discrepancies, modelNames }: Discrepan
             <p className="mt-3 leading-relaxed text-[#475569] dark:text-slate-400">
               {d.scaffold_notes}
             </p>
-            <p className="tnum mt-2 text-[10px] text-[#94A3B8] dark:text-slate-500">
+            <p className="tnum mt-2 text-xs text-[#94A3B8] sm:text-[11px] dark:text-slate-500">
               Logged {d.date}
             </p>
           </div>

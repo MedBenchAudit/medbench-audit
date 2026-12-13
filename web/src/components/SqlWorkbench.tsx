@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import {
   STARTER_QUERIES,
+  STATIC_TABLE_SCHEMAS,
   WAREHOUSE_TABLES,
   type StarterQuery,
   type WorkbenchPersona,
@@ -85,7 +86,7 @@ export default function SqlWorkbench({
   const [columns, setColumns] = useState<string[]>([]);
   const [rows, setRows] = useState<Array<Record<string, unknown>>>([]);
   const [elapsedMs, setElapsedMs] = useState<number | null>(null);
-  const [schemas, setSchemas] = useState<Record<string, SchemaCol[]>>({});
+  const [schemas, setSchemas] = useState<Record<string, SchemaCol[]>>(STATIC_TABLE_SCHEMAS);
   const [openTables, setOpenTables] = useState<Record<string, boolean>>({
     fact_scores: true,
     dim_benchmarks: true,
@@ -93,7 +94,9 @@ export default function SqlWorkbench({
     fact_claims_vs_replications: false,
     fact_failure_modes: false,
   });
-  const [schemaOpen, setSchemaOpen] = useState(true);
+  const [schemaOpen, setSchemaOpen] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : false,
+  );
   const [copiedSql, setCopiedSql] = useState(false);
   const [sharedUrl, setSharedUrl] = useState(false);
 
@@ -334,19 +337,25 @@ export default function SqlWorkbench({
       </div>
 
       <div className="grid gap-6 lg:grid-cols-12">
-        {/* Schema Explorer Sidebar */}
-        <aside className="space-y-4 lg:col-span-4">
+        {/* Schema Explorer Sidebar (rendered below SQL editor on mobile, left on desktop) */}
+        <aside className="order-2 space-y-4 lg:order-1 lg:col-span-4">
           <div className="glass-card rounded-2xl p-4">
             <button
               type="button"
+              aria-expanded={schemaOpen}
               onClick={() => setSchemaOpen((p) => !p)}
-              className="flex w-full items-center justify-between text-left"
+              className="flex min-h-[44px] w-full items-center justify-between text-left lg:min-h-0"
             >
               <span className="inline-flex items-center gap-2 text-sm font-bold text-[#08131A] dark:text-white">
+                {schemaOpen ? (
+                  <ChevronDown className="h-4 w-4 text-[#0A8A7E] dark:text-[#2EE6C5]" />
+                ) : (
+                  <ChevronRight className="h-4 w-4 text-[#0A8A7E] dark:text-[#2EE6C5]" />
+                )}
                 <Database className="h-4 w-4 text-[#0A8A7E] dark:text-[#2EE6C5]" />
                 Schema Explorer
               </span>
-              <span className="rounded-full bg-[#ECFDF5] px-2 py-0.5 text-[11px] font-bold text-[#059669] dark:bg-emerald-950/60 dark:text-emerald-300">
+              <span className="rounded-full bg-[#ECFDF5] px-2 py-0.5 text-xs font-bold text-[#059669] sm:text-[11px] dark:bg-emerald-950/60 dark:text-emerald-300">
                 {dqPassed ? 'DQ PASSED' : 'CHECK'}
               </span>
             </button>
@@ -356,6 +365,7 @@ export default function SqlWorkbench({
                 {WAREHOUSE_TABLES.map((tname) => {
                   const isOpen = !!openTables[tname];
                   const cols = schemas[tname] ?? [];
+                  const showCols = isOpen && cols.length > 0;
                   return (
                     <div
                       key={tname}
@@ -364,12 +374,13 @@ export default function SqlWorkbench({
                       <div className="flex items-center justify-between px-3 py-2 text-xs">
                         <button
                           type="button"
+                          aria-expanded={showCols}
                           onClick={() =>
                             setOpenTables((prev) => ({ ...prev, [tname]: !prev[tname] }))
                           }
-                          className="inline-flex items-center gap-1.5 font-mono font-bold text-[#08131A] dark:text-slate-100"
+                          className="inline-flex min-h-[36px] items-center gap-1.5 font-mono font-bold text-[#08131A] dark:text-slate-100"
                         >
-                          {isOpen ? (
+                          {showCols ? (
                             <ChevronDown className="h-3.5 w-3.5" />
                           ) : (
                             <ChevronRight className="h-3.5 w-3.5" />
@@ -377,32 +388,32 @@ export default function SqlWorkbench({
                           {tname}
                         </button>
                         <div className="flex items-center gap-1.5">
-                          <span className="tnum text-[11px] text-[#5A6F7B] dark:text-slate-400">
+                          <span className="tnum text-xs text-[#5A6F7B] sm:text-[11px] dark:text-slate-400">
                             {tableCounts[tname] ?? 0} rows
                           </span>
                           <button
                             type="button"
                             onClick={() => insertToken(tname)}
                             title={`Insert ${tname}`}
-                            className="rounded bg-white px-1.5 py-0.5 text-[10px] font-semibold text-[#076E64] shadow-2xs dark:bg-[#132230] dark:text-[#2EE6C5]"
+                            className="min-h-[32px] min-w-[32px] rounded bg-white px-2 py-0.5 text-xs font-semibold text-[#076E64] shadow-2xs sm:min-h-0 sm:min-w-0 sm:px-1.5 sm:text-[11px] dark:bg-[#132230] dark:text-[#2EE6C5]"
                           >
                             +
                           </button>
                         </div>
                       </div>
-                      {isOpen && cols.length > 0 && (
-                        <div className="max-h-44 space-y-0.5 overflow-y-auto border-t border-[#DCE5E6]/70 px-3 py-2 dark:border-white/10">
+                      {showCols && (
+                        <div className="space-y-0.5 border-t border-[#DCE5E6]/70 px-3 py-2 dark:border-white/10">
                           {cols.map((c) => (
                             <button
                               key={c.name}
                               type="button"
                               onClick={() => insertToken(c.name)}
-                              className="flex w-full items-center justify-between rounded px-1.5 py-0.5 text-left text-[11px] hover:bg-white dark:hover:bg-[#132230]"
+                              className="flex w-full items-center justify-between rounded px-1.5 py-0.5 text-left text-xs sm:text-[11px] hover:bg-white dark:hover:bg-[#132230]"
                             >
                               <span className="font-mono text-[#08131A] dark:text-slate-200">
                                 {c.name}
                               </span>
-                              <span className="font-mono text-[10px] text-[#5A6F7B] dark:text-slate-400">
+                              <span className="font-mono text-xs text-[#5A6F7B] sm:text-[11px] dark:text-slate-400">
                                 {c.type}
                               </span>
                             </button>
@@ -448,8 +459,8 @@ export default function SqlWorkbench({
           </div>
         </aside>
 
-        {/* SQL Editor & Results */}
-        <div className="space-y-4 lg:col-span-8">
+        {/* SQL Editor & Results (above the fold on mobile, right on desktop) */}
+        <div className="order-1 space-y-4 lg:order-2 lg:col-span-8">
           <div className="glass-card space-y-3 rounded-2xl p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="inline-flex items-center gap-2 text-xs">

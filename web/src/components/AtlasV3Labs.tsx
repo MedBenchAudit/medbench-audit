@@ -325,7 +325,13 @@ export default function AtlasV3Labs({ benchmarkNames }: AtlasV3LabsProps) {
               )}
 
               <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-[11px] text-amber-900 dark:border-amber-500/35 dark:bg-amber-950/40 dark:text-amber-200">
-                <strong>Full-Matrix PCA Suppressed (`latent_factor_pca`):</strong>{' '}
+                <strong>
+                  Full-Matrix PCA Suppressed (
+                  <code className="rounded bg-amber-200/60 px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-amber-900/50">
+                    latent_factor_pca
+                  </code>
+                  ):
+                </strong>{' '}
                 {psy.latent_factor_pca.reason ??
                   `Status: ${psy.latent_factor_pca.pca_status} (${(psy.latent_factor_pca.imputed_cell_fraction * 100).toFixed(1)}% missingness > 30% gate).`}
               </div>
@@ -404,7 +410,11 @@ export default function AtlasV3Labs({ benchmarkNames }: AtlasV3LabsProps) {
           <div className="grid gap-6 lg:grid-cols-12">
             <div className="glass-card overflow-x-auto rounded-2xl p-5 text-xs lg:col-span-7">
               <h3 className="mb-2 text-sm font-bold text-[#0F172A] dark:text-white">
-                Binomial Statistical Power Leaderboard (`metric_family === binomial_proportion`)
+                Binomial Statistical Power Leaderboard (
+                <code className="rounded bg-slate-200/70 px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-slate-800/80">
+                  metric_family === "binomial_proportion"
+                </code>
+                )
               </h3>
               <table className="w-full border-collapse text-left">
                 <thead>
@@ -468,7 +478,7 @@ export default function AtlasV3Labs({ benchmarkNames }: AtlasV3LabsProps) {
                     >
                       {b.benchmark_name}
                     </a>
-                    <span className="rounded-full bg-slate-200 px-2 py-0.5 font-mono text-[10px] text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                    <span className="rounded-full bg-slate-200 px-2 py-0.5 font-mono text-xs text-slate-700 sm:text-[11px] dark:bg-slate-800 dark:text-slate-300">
                       {b.metric_family}
                     </span>
                   </div>
@@ -539,7 +549,7 @@ export default function AtlasV3Labs({ benchmarkNames }: AtlasV3LabsProps) {
                       <div className="font-semibold text-[#0F172A] dark:text-white">
                         {c.model_name}
                       </div>
-                      <div className="text-[10px] text-[#64748B] dark:text-slate-400">
+                      <div className="text-xs text-[#64748B] sm:text-[11px] dark:text-slate-400">
                         {c.provider} · {c.open_weight ? `${c.license_spdx ?? 'Open'}` : 'API'} ·{' '}
                         {c.decision_primitives.join('/')}
                       </div>
@@ -594,7 +604,7 @@ export default function AtlasV3Labs({ benchmarkNames }: AtlasV3LabsProps) {
                   >
                     {cl.model_name} · {cl.benchmark_name}
                   </a>
-                  <span className="rounded-full border border-[#CBD5E1] bg-[#F8FAFC] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#334155] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                  <span className="rounded-full border border-[#CBD5E1] bg-[#F8FAFC] px-2 py-0.5 font-mono text-xs font-semibold text-[#334155] sm:text-[11px] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
                     {cl.variance_class ? VARIANCE_LABELS[cl.variance_class] : 'unclassified'}
                   </span>
                 </div>

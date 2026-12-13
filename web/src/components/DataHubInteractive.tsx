@@ -141,10 +141,18 @@ export default function DataHubInteractive({
         <section data-testid="schema-fill-rate-disclosure" className="glass-card rounded-2xl p-4 text-xs">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <span className="font-bold text-[#08131A] dark:text-white">
-              Schema Fill-Rate Disclosure (`fact_scores`, N = {dqReport.table_row_counts.fact_scores ?? 0})
+              Schema Fill-Rate Disclosure (
+              <code className="rounded bg-slate-200/70 px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-slate-800/80">
+                fact_scores
+              </code>
+              , N = {dqReport.table_row_counts.fact_scores ?? 0})
             </span>
-            <span className="text-[11px] text-[#5A6F7B] dark:text-slate-400">
-              Sparse instrumentation columns remain explicit `null` when unpublished by primary sources.
+            <span className="text-xs text-[#5A6F7B] sm:text-[11px] dark:text-slate-400">
+              Sparse instrumentation columns remain explicit{' '}
+              <code className="rounded bg-slate-200/70 px-1 py-0.5 font-mono text-[0.9em] dark:bg-slate-800/80">
+                null
+              </code>{' '}
+              when unpublished by primary sources.
             </span>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -219,13 +227,13 @@ export default function DataHubInteractive({
               <div className="flex gap-2 text-xs font-semibold">
                 <a
                   href={`/api/v3/warehouse/${t.name}.parquet`}
-                  className="rounded-lg bg-[#0A8A7E] px-3 py-1.5 text-white no-underline hover:bg-[#076E64] dark:bg-[#2EE6C5] dark:text-[#061319]"
+                  className="inline-flex min-h-[44px] items-center rounded-lg bg-[#0A8A7E] px-3 py-1.5 text-white no-underline hover:bg-[#076E64] sm:min-h-[34px] dark:bg-[#2EE6C5] dark:text-[#061319]"
                 >
                   .parquet
                 </a>
                 <a
                   href={`/api/v3/warehouse/${t.name}.csv`}
-                  className="rounded-lg border border-[#DCE5E6] px-3 py-1.5 text-[#08131A] no-underline hover:border-[#0A8A7E] dark:border-white/15 dark:text-slate-200"
+                  className="inline-flex min-h-[44px] items-center rounded-lg border border-[#DCE5E6] px-3 py-1.5 text-[#08131A] no-underline hover:border-[#0A8A7E] sm:min-h-[34px] dark:border-white/15 dark:text-slate-200"
                 >
                   .csv
                 </a>

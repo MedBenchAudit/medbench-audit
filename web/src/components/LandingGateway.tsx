@@ -532,7 +532,7 @@ export default function LandingGateway({
                 Graveyard ({graveyardCount})
               </a>
               <a
-                href="/api/"
+                href="/data/"
                 className="tactile inline-flex items-center gap-1.5 rounded-xl border border-[#DCE5E6] bg-white/90 px-4 py-3 text-xs font-semibold text-[#08131A] no-underline hover:border-[#2563EB] hover:text-[#2563EB] dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-200 dark:hover:border-sky-400 dark:hover:text-sky-300"
               >
                 <Database className="h-3.5 w-3.5" />

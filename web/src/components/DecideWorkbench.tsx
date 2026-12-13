@@ -88,7 +88,7 @@ const PRESETS: Record<
   },
   edge_clinic: {
     label: 'Low-Resource / Edge Clinic',
-    description: 'Open-weight models fitting <= 24 GB single GPU with low inference cost.',
+    description: 'Open-weight models fitting ≤ 24 GB single GPU with low inference cost.',
     hipaa: true,
     vision: false,
     tools: false,
@@ -178,7 +178,7 @@ const CASCADE_PRESETS: CascadePreset[] = [
     tier2CostPerTask: 0.00083,
     defaultEsc: 0.2,
     defaultSel: 0.624,
-    note: 'Verified JYMS 2026 MedQA: Apache-2.0 Clef 27B achieves 0.0% P=1.0 overconfidence and lifts 84.8% -> 93.0% on 20% referral.',
+    note: 'Verified JYMS 2026 MedQA: Apache-2.0 Clef 27B achieves 0.0% P=1.0 overconfidence and lifts 84.8% → 93.0% on 20% referral.',
   },
   {
     id: 'jyms_luna_kormed',
@@ -191,11 +191,11 @@ const CASCADE_PRESETS: CascadePreset[] = [
     tier2CostPerTask: 0.000906,
     defaultEsc: 0.2,
     defaultSel: 0.912,
-    note: 'Verified JYMS 2026 KorMedMCQA (N=435): 91.2% error capture lifts 92.0% -> 98.2% at $0.266/1k vs $0.906/1k Sol alone.',
+    note: 'Verified JYMS 2026 KorMedMCQA (N=435): 91.2% error capture lifts 92.0% → 98.2% at $0.266/1k vs $0.906/1k Sol alone.',
   },
   {
     id: 'edge_to_cloud',
-    label: 'Edge-to-Cloud Cascade (MedGemma 2 E4B -> Gemini 4 Neon)',
+    label: 'Edge-to-Cloud Cascade (MedGemma 2 E4B → Gemini 4 Neon)',
     tier1Id: 'medgemma-2-e4b',
     tier2Id: 'gemini-4-neon',
     tier1Acc: 61.5,
@@ -210,7 +210,7 @@ const CASCADE_PRESETS: CascadePreset[] = [
 
 const GPU_PROFILES = [
   { id: 'api', label: 'Hosted API (Pay-per-Token)', gpuCount: null, hourlyUsd: null },
-  { id: 'edge_8gb', label: 'Self-Host Edge GPU (<= 8 GB · $0.35/hr)', gpuCount: 1, hourlyUsd: 0.35 },
+  { id: 'edge_8gb', label: 'Self-Host Edge GPU (≤ 8 GB · $0.35/hr)', gpuCount: 1, hourlyUsd: 0.35 },
   { id: 'single_80gb', label: 'Self-Host 1x 80 GB H100/A100 ($2.80/hr)', gpuCount: 1, hourlyUsd: 2.8 },
   { id: 'quad_h200', label: 'Self-Host 4x 141 GB H200 ($14.00/hr)', gpuCount: 4, hourlyUsd: 14.0 },
 ] as const;
@@ -540,7 +540,7 @@ export default function DecideWorkbench({ dataAsOf, treeSha256 }: DecideWorkbenc
         modelId: e.model_id,
         reasons: e.reasons,
       })),
-      cascadeSummary: `${tier1Cand?.model_name ?? tier1Id} -> ${tier2Cand?.model_name ?? tier2Id} @ ${(escRate * 100).toFixed(0)}% escalation: ${selectedCascadePoint.blended_accuracy_pct.toFixed(1)}% blended accuracy (${selectedCascadePoint.cost_savings_vs_tier2_pct?.toFixed(1) ?? '0.0'}% cost savings vs Tier-2 alone).`,
+      cascadeSummary: `${tier1Cand?.model_name ?? tier1Id} → ${tier2Cand?.model_name ?? tier2Id} @ ${(escRate * 100).toFixed(0)}% escalation: ${selectedCascadePoint.blended_accuracy_pct.toFixed(1)}% blended accuracy (${selectedCascadePoint.cost_savings_vs_tier2_pct?.toFixed(1) ?? '0.0'}% cost savings vs Tier-2 alone).`,
       tcoSummary: tcoRows
         .map(
           (row) =>
@@ -636,10 +636,10 @@ export default function DecideWorkbench({ dataAsOf, treeSha256 }: DecideWorkbenc
       )}
 
       {/* Tab Switcher */}
-      <div className="flex flex-wrap gap-2 border-b border-[#E2E8F0] pb-3 dark:border-slate-800">
+      <div className="flex w-full gap-2 overflow-x-auto border-b border-[#E2E8F0] pb-3 dark:border-slate-800">
         {[
           { id: 'topsis' as const, label: '1. Fixed-Ideal TOPSIS Selector', icon: ShieldCheck },
-          { id: 'cascade' as const, label: '2. System One -> System Two Cascade', icon: GitBranch },
+          { id: 'cascade' as const, label: '2. System One → System Two Cascade', icon: GitBranch },
           { id: 'tco' as const, label: '3. Expected Clinical Net Benefit TCO', icon: Layers },
         ].map((t) => {
           const Icon = t.icon;
@@ -649,7 +649,7 @@ export default function DecideWorkbench({ dataAsOf, treeSha256 }: DecideWorkbenc
               key={t.id}
               type="button"
               onClick={() => setActiveTab(t.id)}
-              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-colors ${
+              className={`inline-flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-4 py-2 text-xs font-bold transition-colors ${
                 active
                   ? 'bg-[#0F766E] text-white'
                   : 'bg-[#F1F5F9] text-[#475569] hover:bg-[#E2E8F0] dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
@@ -708,7 +708,7 @@ export default function DecideWorkbench({ dataAsOf, treeSha256 }: DecideWorkbenc
                     type="button"
                     aria-pressed={g.active}
                     onClick={g.toggle}
-                    className={`rounded-full border px-3 py-1 font-semibold transition-colors ${
+                    className={`min-h-[44px] sm:min-h-[36px] rounded-full border px-3.5 py-2 sm:py-1.5 font-semibold transition-colors ${
                       g.active
                         ? 'border-[#0F766E] bg-[#0F766E] text-white'
                         : 'border-[#CBD5E1] bg-white text-[#475569] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'
@@ -732,9 +732,9 @@ export default function DecideWorkbench({ dataAsOf, treeSha256 }: DecideWorkbenc
                     className="w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-900 dark:text-white"
                   >
                     <option value="any">Any (API + Self-Host)</option>
-                    <option value="8">&lt;= 8 GB Edge</option>
-                    <option value="24">&lt;= 24 GB Single GPU</option>
-                    <option value="80">&lt;= 80 GB Single GPU</option>
+                    <option value="8">≤ 8 GB Edge</option>
+                    <option value="24">≤ 24 GB Single GPU</option>
+                    <option value="80">≤ 80 GB Single GPU</option>
                   </select>
                 </label>
 

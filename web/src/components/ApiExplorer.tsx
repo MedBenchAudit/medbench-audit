@@ -323,7 +323,19 @@ export default function ApiExplorer({
         <div className="flex items-center gap-2">
           <Database className="h-4 w-4 text-[#0D9488] dark:text-teal-400" />
           <h2 className="text-lg font-bold text-[#0F172A] dark:text-white">
-            Core JSON Endpoints (`/api/v1/`)
+            Core JSON Endpoints (
+            <code className="rounded bg-slate-200/70 px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-slate-800/80">
+              /api/v1/
+            </code>
+            {' · '}
+            <code className="rounded bg-slate-200/70 px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-slate-800/80">
+              /api/v2/
+            </code>
+            {' · '}
+            <code className="rounded bg-slate-200/70 px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-slate-800/80">
+              /api/v3/
+            </code>
+            )
           </h2>
         </div>
 
@@ -360,7 +372,7 @@ export default function ApiExplorer({
                     type="button"
                     data-testid={`api-preview-${ep.id}`}
                     onClick={() => loadEndpoint(ep.path, ep.title, true)}
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#F0FDFA] px-3 py-1.5 text-xs font-semibold text-[#0F766E] transition-colors hover:bg-[#CCFBF1] dark:bg-teal-950/60 dark:text-teal-300 dark:hover:bg-teal-900/60"
+                    className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#F0FDFA] px-3 py-1.5 text-xs font-semibold text-[#0F766E] transition-colors hover:bg-[#CCFBF1] sm:min-h-[34px] dark:bg-teal-950/60 dark:text-teal-300 dark:hover:bg-teal-900/60"
                   >
                     <Code2 className="h-3.5 w-3.5" />
                     Preview
@@ -369,7 +381,7 @@ export default function ApiExplorer({
                     href={ep.path}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] px-2.5 py-1.5 text-xs font-medium text-[#475569] transition-colors hover:border-[#0D9488] hover:text-[#0F172A] dark:border-slate-700 dark:text-slate-300 dark:hover:border-teal-400 dark:hover:text-white"
+                    className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-[#E2E8F0] px-3 py-1.5 text-xs font-medium text-[#475569] transition-colors hover:border-[#0D9488] hover:text-[#0F172A] sm:min-h-[34px] dark:border-slate-700 dark:text-slate-300 dark:hover:border-teal-400 dark:hover:text-white"
                   >
                     Raw ↗
                   </a>
@@ -385,7 +397,11 @@ export default function ApiExplorer({
         <div className="flex items-center gap-2">
           <Download className="h-4 w-4 text-[#0D9488] dark:text-teal-400" />
           <h2 className="text-lg font-bold text-[#0F172A] dark:text-white">
-            Bulk CSV &amp; BibTeX Exports (`/exports/`)
+            Bulk CSV &amp; BibTeX Exports (
+            <code className="rounded bg-slate-200/70 px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-slate-800/80">
+              /exports/
+            </code>
+            )
           </h2>
         </div>
 
@@ -418,7 +434,7 @@ export default function ApiExplorer({
                 <button
                   type="button"
                   onClick={() => loadEndpoint(ep.path, ep.title, true)}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#0D9488] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-teal-400"
+                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#0D9488] sm:min-h-[34px] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-teal-400"
                 >
                   Preview
                 </button>

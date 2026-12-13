@@ -7,7 +7,7 @@ import { compiled } from '../lib/data';
 
 <BaseLayout
   title="Methodology & Governance — MedBench Audit"
-  description="Transparent 6-axis clinical benchmark integrity rubric, veto caps, Clinical True Index v1 math, and conflict-of-interest policy."
+  description="Transparent 8-axis clinical benchmark integrity rubric, veto caps, Clinical True Index v2 (Bradley-Terry) math, and conflict-of-interest policy."
 >
   <article class="mx-auto max-w-4xl space-y-10">
     <header class="space-y-3">
@@ -121,9 +121,10 @@ import { compiled } from '../lib/data';
 
     <section id="true-index-math" class="glass-card space-y-4 rounded-2xl p-6 text-xs leading-relaxed text-[#475569] dark:text-slate-300">
       <h2 class="text-lg font-bold text-[#0F172A] dark:text-white">
-        3. Clinical True Index v1 &amp; Exam-Maxxing Math
+        3. Clinical True Index v2 (Bradley-Terry) &amp; Metric-Quarantined Exam-Maxxing
       </h2>
       <ul class="list-disc space-y-1.5 pl-5">
+        <li><strong>Scale-Invariant Bradley-Terry (v2):</strong> Clinical True Index v2 supersedes v1 residual difficulty weighting by estimating latent model ability via regularized pairwise Bradley-Terry Minorization-Maximization (prior <code>ε = 0.5</code>) with 1,000 stratified bootstrap draws (<code>seed = 42</code>) and bipartite Fiedler bridge diagnostics (<code>v1</code> endpoints remain frozen at <code>/api/v1/</code>).</li>
         <li><strong>Disjoint Pools:</strong> Clean Pool contains Tier S/A benchmarks (excluding saturated/retired and contaminated suites by default). Exposed Pool contains Tier C/D or <code>privacy ≤ 2.0</code> benchmarks not already in Clean.</li>
         <li><strong>Minimum Coverage Floor:</strong> Models must cover ≥3 Clean Pool benchmarks to earn a ranked True Index score; otherwise they appear in <em>Insufficient Coverage</em>.</li>
         <li><strong>Difficulty Adjustment:</strong> For each benchmark <em>b</em>, we compute mean μ<sub>b</sub> and σ<sub>b</sub> = max(std<sub>b</sub>, 5.0), and global clean mean μ̄<sub>clean</sub>. Each score is residual-aligned: <code>Adjusted = clamp(Score - (μ_b - μ̄_clean), 0, 100)</code>, then averaged with tier weights (S = 1.25, A = 1.0) and 1,000-resample deterministic bootstrap 95% CIs.</li>

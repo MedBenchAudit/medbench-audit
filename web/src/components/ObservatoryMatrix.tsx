@@ -740,12 +740,12 @@ function ObservatoryMatrixInner({
             <option value="name">Sort: Name</option>
           </select>
 
-          <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#DCE5E6] bg-white px-3 py-2 text-xs font-medium text-[#08131A] dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-200">
+          <label className="inline-flex min-h-[44px] sm:min-h-[34px] cursor-pointer items-center gap-2 rounded-xl border border-[#DCE5E6] bg-white px-3 py-2 text-xs font-medium text-[#08131A] dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-200">
             <input
               type="checkbox"
               checked={verifiedOnly}
               onChange={(e) => setVerifiedOnly(e.target.checked)}
-              className="accent-[#0A8A7E] dark:accent-[#2EE6C5]"
+              className="h-4 w-4 accent-[#0A8A7E] dark:accent-[#2EE6C5]"
             />
             Verified only
           </label>
@@ -781,7 +781,7 @@ function ObservatoryMatrixInner({
                 key={dm.key}
                 type="button"
                 onClick={() => setDomains((prev) => toggleInList(prev, dm.key))}
-                className={`rounded-full border px-2.5 py-0.5 font-medium transition-colors ${chipClass(
+                className={`min-h-[40px] sm:min-h-[32px] rounded-full border px-3 py-2 sm:py-1 font-medium transition-colors ${chipClass(
                   domains.includes(dm.key),
                 )}`}
               >
@@ -799,7 +799,7 @@ function ObservatoryMatrixInner({
                   key={t}
                   type="button"
                   onClick={() => setTiers((prev) => toggleInList(prev, t))}
-                  className={`rounded-full border px-2.5 py-0.5 font-semibold transition-colors ${
+                  className={`min-h-[40px] sm:min-h-[32px] rounded-full border px-3 py-2 sm:py-1 font-semibold transition-colors ${
                     active
                       ? `${TIER_STYLES[t].bg} ${TIER_STYLES[t].fg} ${TIER_STYLES[t].border}`
                       : 'border-[#E2E8F0] bg-white text-[#475569] hover:bg-[#F8FAFC] dark:border-slate-700/80 dark:bg-slate-900/70 dark:text-slate-300'
@@ -818,7 +818,7 @@ function ObservatoryMatrixInner({
                 key={tk}
                 type="button"
                 onClick={() => setTasks((prev) => toggleInList(prev, tk))}
-                className={`rounded-full border px-2.5 py-0.5 font-medium transition-colors ${chipClass(
+                className={`min-h-[40px] sm:min-h-[32px] rounded-full border px-3 py-2 sm:py-1 font-medium transition-colors ${chipClass(
                   tasks.includes(tk),
                 )}`}
               >
@@ -834,7 +834,7 @@ function ObservatoryMatrixInner({
                 key={m}
                 type="button"
                 onClick={() => setModalities((prev) => toggleInList(prev, m))}
-                className={`rounded-full border px-2.5 py-0.5 font-medium transition-colors ${chipClass(
+                className={`min-h-[40px] sm:min-h-[32px] rounded-full border px-3 py-2 sm:py-1 font-medium transition-colors ${chipClass(
                   modalities.includes(m),
                 )}`}
               >
@@ -850,7 +850,7 @@ function ObservatoryMatrixInner({
                 key={a}
                 type="button"
                 onClick={() => setAccesses((prev) => toggleInList(prev, a))}
-                className={`rounded-full border px-2.5 py-0.5 font-medium transition-colors ${chipClass(
+                className={`min-h-[40px] sm:min-h-[32px] rounded-full border px-3 py-2 sm:py-1 font-medium transition-colors ${chipClass(
                   accesses.includes(a),
                 )}`}
               >
@@ -866,7 +866,7 @@ function ObservatoryMatrixInner({
                 key={h}
                 type="button"
                 onClick={() => setHealths((prev) => toggleInList(prev, h))}
-                className={`rounded-full border px-2.5 py-0.5 font-medium transition-colors ${chipClass(
+                className={`min-h-[40px] sm:min-h-[32px] rounded-full border px-3 py-2 sm:py-1 font-medium transition-colors ${chipClass(
                   healths.includes(h),
                 )}`}
               >
@@ -882,7 +882,7 @@ function ObservatoryMatrixInner({
                 key={cm.key}
                 type="button"
                 onClick={() => setConstructMods((prev) => toggleInList(prev, cm.key))}
-                className={`rounded-full border px-2.5 py-0.5 font-medium transition-colors ${chipClass(
+                className={`min-h-[40px] sm:min-h-[32px] rounded-full border px-3 py-2 sm:py-1 font-medium transition-colors ${chipClass(
                   constructMods.includes(cm.key),
                 )}`}
               >
@@ -1080,24 +1080,26 @@ function ObservatoryMatrixInner({
                   data-slug={b.slug}
                   className="transition-colors hover:bg-[#F5F8F8] dark:hover:bg-white/[0.03]"
                 >
-                  <td className="px-3 py-3.5 text-center">
-                    <input
-                      type="checkbox"
-                      data-testid="compare-checkbox"
-                      checked={isChecked}
-                      disabled={disableCheck}
-                      aria-label={`Select ${b.name} for comparison`}
-                      onChange={() =>
-                        setCompareSlugs((prev) =>
-                          prev.includes(b.slug)
-                            ? prev.filter((s) => s !== b.slug)
-                            : prev.length < 5
-                              ? [...prev, b.slug]
-                              : prev,
-                        )
-                      }
-                      className="h-4 w-4 cursor-pointer rounded accent-[#0D9488] disabled:cursor-not-allowed disabled:opacity-40"
-                    />
+                  <td className="px-2 py-2 text-center">
+                    <label className="inline-flex min-h-[44px] sm:min-h-[32px] cursor-pointer items-center justify-center px-2">
+                      <input
+                        type="checkbox"
+                        data-testid="compare-checkbox"
+                        checked={isChecked}
+                        disabled={disableCheck}
+                        aria-label={`Select ${b.name} for comparison`}
+                        onChange={() =>
+                          setCompareSlugs((prev) =>
+                            prev.includes(b.slug)
+                              ? prev.filter((s) => s !== b.slug)
+                              : prev.length < 5
+                                ? [...prev, b.slug]
+                                : prev,
+                          )
+                        }
+                        className="h-4 w-4 cursor-pointer rounded accent-[#0D9488] disabled:cursor-not-allowed disabled:opacity-40"
+                      />
+                    </label>
                   </td>
                   <td className="tnum px-2 py-3.5 font-semibold text-[#64748B] dark:text-slate-400">
                     {String(activeRank).padStart(2, '0')}
@@ -1172,7 +1174,7 @@ function ObservatoryMatrixInner({
                           >
                             {stabRow.tier_stability_pct.toFixed(1)}%
                           </span>
-                          <div className="tnum text-[10px] text-[#5A6F7B] dark:text-slate-400">
+                          <div className="tnum text-xs text-[#5A6F7B] sm:text-[11px] dark:text-slate-400">
                             {stabRow.score_p05.toFixed(1)}–{stabRow.score_p95.toFixed(1)}
                           </div>
                         </div>
@@ -1204,7 +1206,7 @@ function ObservatoryMatrixInner({
                             title={`${ax.label}: ${score.toFixed(1)}/10 (${axisData.risk_level} risk)`}
                             className="space-y-1"
                           >
-                            <div className="flex items-center justify-between text-[10px] leading-none">
+                            <div className="flex items-center justify-between text-xs sm:text-[11px] leading-none">
                               <span className="text-[#64748B] dark:text-slate-400">
                                 {ax.short.slice(0, 2)}
                               </span>
@@ -1232,7 +1234,7 @@ function ObservatoryMatrixInner({
                           <a
                             key={chip}
                             href={chip === 'Saturated' || chip === 'Retired' ? '/graveyard/' : `/benchmarks/${b.slug}/`}
-                            className={`rounded-full px-2 py-0.5 text-[10px] font-semibold no-underline transition-opacity hover:opacity-80 ${
+                            className={`rounded-full px-2 py-0.5 text-xs font-semibold no-underline transition-opacity hover:opacity-80 sm:text-[11px] ${
                               chip === 'Vetoed' || chip === 'Retired'
                                 ? 'bg-[#FEF2F2] text-[#DC2626] dark:bg-rose-950/70 dark:text-rose-300'
                                 : 'bg-[#FFFBEB] text-[#D97706] dark:bg-amber-950/70 dark:text-amber-300'
