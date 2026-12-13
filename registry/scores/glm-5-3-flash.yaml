@@ -5,27 +5,28 @@ records:
   raw_score: 88.94
   length_adjusted_score: null
   harness_range_pp: null
-  metric: Rubric Accuracy (%)
+  metric: Accuracy (%)
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
-  evaluated_at: '2026-12-03'
+  evaluated_at: '2026-12-09'
   n_runs: 1
-  ci_low: 85.2
-  ci_high: 92.68
-  stderr: 1.91
+  ci_low: null
+  ci_high: null
+  stderr: 1.907
   evaluator_org: Vals AI
+  inference_provider: vals_ai
   latency_sec_median: 86.98
-  cost_per_task_usd: 0.0022
+  cost_per_task_usd: 0.002235
+  tokens_per_task_median: 13533
+  reasoning_tokens_median: null
+  answer_tokens_median: 7224
   provenance_sha256: null
   verification_status: verified
   source_url: https://www.vals.ai/benchmarks/medscribe
-  notes: Vals AI medscribe leaderboard (platform, accuracy=88.94%).
+  notes: Vals AI medscribe verified leaderboard run (88.94%).
   evidence_tier: B
   sample_size_n: 80
-  answer_tokens_median: 7224
-  eval_protocol:
-    scaffold_type: single_turn
 - benchmark_slug: healthadminbench
   raw_score: 41.98
   length_adjusted_score: null
@@ -124,6 +125,7 @@ records:
   eval_protocol:
     reasoning_effort: high
     scaffold_type: single_turn
+    judge_model_id: gpt-4.1
 - benchmark_slug: meddm-bench
   raw_score: 72.43
   length_adjusted_score: null

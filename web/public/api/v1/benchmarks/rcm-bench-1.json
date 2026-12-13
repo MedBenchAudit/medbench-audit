@@ -178,7 +178,17 @@
       "replication_integrity": 9.0,
       "execution_rationale": "97 real-world hospital revenue-cycle coding and payer denial tasks with deterministic rule/key scoring.",
       "replication_rationale": "Independent Fireworks SII benchmark across 28 frontier and open-weight models with token and cost provenance."
-    }
+    },
+    "clinical_domain": "documentation_billing_ops",
+    "languages": [
+      "en"
+    ],
+    "geographic_region": "us_centric",
+    "regulatory_risk_tier": "admin_low_risk",
+    "clinician_baseline_type": "none",
+    "has_demographic_subgroups": false,
+    "has_adversarial_sycophancy": false,
+    "pediatric_included": false
   },
   "computed": {
     "raw_composite": 8.525,
@@ -193,7 +203,7 @@
     "saturated_date": null,
     "max_harness_discrepancy_pp": null,
     "warning_chips": [],
-    "rank": 7,
+    "rank": 8,
     "default_pool": "clean",
     "n_scored": 24
   },

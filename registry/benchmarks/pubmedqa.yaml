@@ -194,3 +194,12 @@ v3:
     replication_rationale: Saturated and widely replicated over 2019-2025; sensitive to context-inclusion
       and prompt framing.
   metric_family: binomial_proportion
+  clinical_domain: static_exam_baseline
+  languages:
+  - en
+  geographic_region: global_multiregion
+  regulatory_risk_tier: admin_low_risk
+  clinician_baseline_type: unassisted_specialist
+  has_demographic_subgroups: false
+  has_adversarial_sycophancy: false
+  pediatric_included: false

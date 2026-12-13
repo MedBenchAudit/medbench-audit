@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime
+import re
 from typing import Literal
 
 from pydantic import Field, field_validator, model_validator
@@ -42,6 +43,43 @@ ScaffoldType = Literal[
 ]
 ModelParadigm = Literal["generative_llm", "decision_classifier", "hybrid_router"]
 DecisionPrimitive = Literal["choice", "score", "noul", "bbox", "number", "span"]
+ClinicalDomain = Literal[
+    "clinical_reasoning_diagnosis",
+    "documentation_billing_ops",
+    "agentic_ehr_fhir",
+    "safety_ethics_hallucination",
+    "multimodal_specialty",
+    "static_exam_baseline",
+]
+GeographicRegion = Literal[
+    "us_centric",
+    "europe",
+    "east_asia",
+    "global_multiregion",
+    "low_resource_global_south",
+    "synthetic_unspecified",
+]
+RegulatoryRiskTier = Literal[
+    "admin_low_risk",
+    "clinical_decision_support",
+    "autonomous_order_high_risk",
+]
+ClinicianBaselineType = Literal[
+    "unassisted_specialist",
+    "unassisted_generalist",
+    "clinician_plus_ai",
+    "consensus_panel",
+    "none",
+]
+SnapshotPinning = Literal[
+    "immutable_weights",
+    "pinned_api_snapshot",
+    "mutable_alias",
+    "unknown",
+]
+LifecycleStatus = Literal["active", "preview", "deprecated"]
+
+_ISO_639_1_RE = re.compile(r"^[a-z]{2}$")
 
 
 class EvalProtocol(StrictModel):
@@ -179,6 +217,21 @@ class ModelV3Extension(HardwareSizingProfile):
     decision_primitives: list[DecisionPrimitive] | None = None
     output_tokens_free: bool = False
     aa_decision_index_v2_1: float | None = Field(default=None, ge=0.0, le=100.0)
+    model_family: str | None = None
+    supersedes_model_id: str | None = None
+    zdr_available: bool | None = None
+    snapshot_pinning: SnapshotPinning = "unknown"
+    lifecycle_status: LifecycleStatus = "active"
+    cost_per_1m_tasks_usd: float | None = Field(default=None, ge=0.0)
+    latency_ms_median: float | None = Field(default=None, gt=0.0)
+    aa_symmetry_score: float | None = Field(default=None, ge=0.0, le=100.0)
+
+    @field_validator("supersedes_model_id")
+    @classmethod
+    def _check_supersedes_slug(cls, v: str | None) -> str | None:
+        if v is not None and not _SLUG_RE.match(v):
+            raise ValueError(f"Invalid supersedes_model_id '{v}'; expected ^[a-z0-9-]+$")
+        return v
 
     @field_validator("decision_primitives")
     @classmethod
@@ -219,6 +272,28 @@ class BenchmarkV3Extension(StrictModel):
     sql_execution: bool = False
     metric_family: MetricFamily | None = None
     rubric_v3: RubricV3Axes | None = None
+    clinical_domain: ClinicalDomain | None = None
+    languages: list[str] | None = None
+    geographic_region: GeographicRegion | None = None
+    regulatory_risk_tier: RegulatoryRiskTier | None = None
+    clinician_baseline_type: ClinicianBaselineType = "none"
+    has_demographic_subgroups: bool = False
+    has_adversarial_sycophancy: bool = False
+    pediatric_included: bool = False
+
+    @field_validator("languages")
+    @classmethod
+    def _check_languages(cls, langs: list[str] | None) -> list[str] | None:
+        if langs is None:
+            return None
+        if not langs:
+            raise ValueError("languages must not be empty when provided")
+        for code in langs:
+            if not _ISO_639_1_RE.match(code):
+                raise ValueError(f"Invalid ISO-639-1 language code '{code}'; expected ^[a-z]{{2}}$")
+        if len(langs) != len(set(langs)):
+            raise ValueError("languages must not contain duplicates")
+        return langs
 
     @field_validator("public_release_date", mode="before")
     @classmethod

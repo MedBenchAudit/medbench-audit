@@ -201,3 +201,12 @@ v3:
     replication_rationale: Ubiquitously replicated but heavily exposed to pretraining ingestion and prompt-formatting
       variance.
   metric_family: binomial_proportion
+  clinical_domain: static_exam_baseline
+  languages:
+  - en
+  geographic_region: low_resource_global_south
+  regulatory_risk_tier: clinical_decision_support
+  clinician_baseline_type: none
+  has_demographic_subgroups: false
+  has_adversarial_sycophancy: false
+  pediatric_included: false

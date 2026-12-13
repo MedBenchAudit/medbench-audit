@@ -180,6 +180,103 @@
           ],
           "default": null,
           "title": "Aa Decision Index V2 1"
+        },
+        "model_family": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Family"
+        },
+        "supersedes_model_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supersedes Model Id"
+        },
+        "zdr_available": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Zdr Available"
+        },
+        "snapshot_pinning": {
+          "default": "unknown",
+          "enum": [
+            "immutable_weights",
+            "pinned_api_snapshot",
+            "mutable_alias",
+            "unknown"
+          ],
+          "title": "Snapshot Pinning",
+          "type": "string"
+        },
+        "lifecycle_status": {
+          "default": "active",
+          "enum": [
+            "active",
+            "preview",
+            "deprecated"
+          ],
+          "title": "Lifecycle Status",
+          "type": "string"
+        },
+        "cost_per_1m_tasks_usd": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cost Per 1M Tasks Usd"
+        },
+        "latency_ms_median": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Latency Ms Median"
+        },
+        "aa_symmetry_score": {
+          "anyOf": [
+            {
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Aa Symmetry Score"
         }
       },
       "required": [

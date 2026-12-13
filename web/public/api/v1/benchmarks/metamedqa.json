@@ -192,7 +192,17 @@
       "replication_integrity": 8.0,
       "execution_rationale": "Static 6-option single-turn MCQ format without multi-turn dialogue or tool execution.",
       "replication_rationale": "Independently replicated in arXiv:2609.34024 with full Wilson CIs, ECE, Brier, AUROC, latency, and API cost measurements."
-    }
+    },
+    "clinical_domain": "safety_ethics_hallucination",
+    "languages": [
+      "en"
+    ],
+    "geographic_region": "us_centric",
+    "regulatory_risk_tier": "clinical_decision_support",
+    "clinician_baseline_type": "none",
+    "has_demographic_subgroups": false,
+    "has_adversarial_sycophancy": true,
+    "pediatric_included": false
   },
   "computed": {
     "raw_composite": 5.175,
@@ -211,7 +221,7 @@
     "warning_chips": [
       "Vetoed"
     ],
-    "rank": 30,
+    "rank": 31,
     "default_pool": "exposed",
     "n_scored": 2
   },

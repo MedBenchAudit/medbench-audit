@@ -159,3 +159,12 @@ v3:
     replication_rationale: Published peer-reviewed methodology reporting huge +17 to +30 pp scaffold sensitivity
       across single-turn and code agents.
   metric_family: binomial_proportion
+  clinical_domain: agentic_ehr_fhir
+  languages:
+  - en
+  geographic_region: us_centric
+  regulatory_risk_tier: autonomous_order_high_risk
+  clinician_baseline_type: none
+  has_demographic_subgroups: false
+  has_adversarial_sycophancy: false
+  pediatric_included: false

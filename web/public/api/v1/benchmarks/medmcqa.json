@@ -250,7 +250,17 @@
       "replication_integrity": 6.5,
       "execution_rationale": "Static 4-option Indian medical entrance MCQs with zero clinical tool or dialogue interaction.",
       "replication_rationale": "Ubiquitously replicated but heavily exposed to pretraining ingestion and prompt-formatting variance."
-    }
+    },
+    "clinical_domain": "static_exam_baseline",
+    "languages": [
+      "en"
+    ],
+    "geographic_region": "low_resource_global_south",
+    "regulatory_risk_tier": "clinical_decision_support",
+    "clinician_baseline_type": "none",
+    "has_demographic_subgroups": false,
+    "has_adversarial_sycophancy": false,
+    "pediatric_included": false
   },
   "computed": {
     "raw_composite": 2.3,
@@ -271,7 +281,7 @@
       "Vetoed",
       "Saturated"
     ],
-    "rank": 35,
+    "rank": 36,
     "default_pool": "exposed",
     "n_scored": 12
   },

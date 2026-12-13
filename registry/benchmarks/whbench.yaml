@@ -148,3 +148,12 @@ v3:
     replication_rationale: Independent Fireworks SII benchmark across 2026 frontier and open models with
       transparent 95% CIs.
   metric_family: rubric_score
+  clinical_domain: multimodal_specialty
+  languages:
+  - en
+  geographic_region: global_multiregion
+  regulatory_risk_tier: clinical_decision_support
+  clinician_baseline_type: none
+  has_demographic_subgroups: true
+  has_adversarial_sycophancy: false
+  pediatric_included: false

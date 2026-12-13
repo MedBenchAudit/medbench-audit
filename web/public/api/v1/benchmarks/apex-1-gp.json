@@ -189,7 +189,17 @@
       "replication_integrity": 8.5,
       "execution_rationale": "Multi-document general-practice workflows scored via case-specific clinical rubrics without EHR state mutation.",
       "replication_rationale": "Multi-run Fireworks SII independent replications (4 runs per model) with published 95% confidence bounds."
-    }
+    },
+    "clinical_domain": "clinical_reasoning_diagnosis",
+    "languages": [
+      "en"
+    ],
+    "geographic_region": "us_centric",
+    "regulatory_risk_tier": "clinical_decision_support",
+    "clinician_baseline_type": "unassisted_generalist",
+    "has_demographic_subgroups": false,
+    "has_adversarial_sycophancy": false,
+    "pediatric_included": true
   },
   "computed": {
     "raw_composite": 8.5,
@@ -204,7 +214,7 @@
     "saturated_date": null,
     "max_harness_discrepancy_pp": null,
     "warning_chips": [],
-    "rank": 9,
+    "rank": 10,
     "default_pool": "clean",
     "n_scored": 9
   },

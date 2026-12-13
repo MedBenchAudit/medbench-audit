@@ -1,0 +1,43 @@
+schema_version: 2
+id: fastino-glide-v1-3
+name: Fastino GLiDE v1.3
+developer: Fastino Labs
+open_weight: false
+license: Proprietary API
+parameter_count_b: null
+vram_gb: null
+vram_basis: null
+input_modalities:
+- text
+- image
+release_date: '2026-12-01'
+homepage_url: https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index
+cohort: 2026-frontier
+input_cost_per_1m_usd: null
+output_cost_per_1m_usd: 0.0
+hipaa_baa_posture: unknown
+deployment_tier: api_only
+license_spdx: Proprietary
+verification_status: verified
+source_url: https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index
+notes: 'Fastino GLiDE v1.3 verified on Artificial Analysis Decision Index v2.1 (Dec 2026): Index 79.14,
+  AA-Symmetry 92.89.'
+v3:
+  vision_capable: true
+  tool_calling_capable: false
+  deployment_profile: api_non_baa
+  effective_from: '2026-12-01'
+  effective_to: null
+  model_paradigm: decision_classifier
+  decision_primitives:
+  - choice
+  - score
+  - noul
+  output_tokens_free: true
+  aa_decision_index_v2_1: 79.14
+  aa_symmetry_score: 92.89
+  model_family: fastino-glide
+  supersedes_model_id: fastino-glide-1-2
+  zdr_available: false
+  snapshot_pinning: pinned_api_snapshot
+  lifecycle_status: active

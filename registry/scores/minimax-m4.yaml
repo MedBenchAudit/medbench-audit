@@ -1,0 +1,78 @@
+schema_version: 2
+model_id: minimax-m4
+records:
+- benchmark_slug: medscribe
+  raw_score: 88.65
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-09'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: 1.925
+  evaluator_org: Vals AI
+  inference_provider: vals_ai
+  latency_sec_median: 378.17
+  cost_per_task_usd: 0.100363
+  tokens_per_task_median: 37682
+  reasoning_tokens_median: 29450
+  answer_tokens_median: 2023
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medscribe
+  notes: Vals AI medscribe verified leaderboard run (88.65%).
+  evidence_tier: B
+  sample_size_n: 80
+- benchmark_slug: medcode
+  raw_score: 46.7
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Vals AI
+  inference_provider: vals_ai
+  latency_sec_median: null
+  cost_per_task_usd: null
+  tokens_per_task_median: null
+  reasoning_tokens_median: null
+  answer_tokens_median: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medcode
+  notes: Vals AI medcode verified leaderboard run (46.70%).
+  evidence_tier: B
+  sample_size_n: 165
+- benchmark_slug: mlcr-aa
+  raw_score: 33.89
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Pass Rate (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-02'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Artificial Analysis
+  inference_provider: artificial_analysis
+  latency_sec_median: 60.93
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
+  notes: Artificial Analysis MLCR-AA verified Pass Rate (33.9%).
+  evidence_tier: B
+  sample_size_n: null

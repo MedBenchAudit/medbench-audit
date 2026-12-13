@@ -82,6 +82,34 @@ sources:
       - not_null
     - name: aa_decision_index_v2_1
       description: Artificial Analysis Decision Index v2.1 score (0-100).
+    - name: model_segment
+      description: UI/analytical model segment classification.
+      tests:
+      - not_null
+    - name: ranking_status
+      description: Clean Pool ranking or classifier/emerging status.
+      tests:
+      - not_null
+    - name: model_family
+      description: Canonical model lineage family identifier.
+    - name: supersedes_model_id
+      description: Prior model_id superseded by this release.
+    - name: zdr_available
+      description: Zero Data Retention (ZDR) availability posture.
+    - name: snapshot_pinning
+      description: API/weight snapshot immutability posture.
+      tests:
+      - not_null
+    - name: lifecycle_status
+      description: Model lifecycle status (active, preview, deprecated).
+      tests:
+      - not_null
+    - name: cost_per_1m_tasks_usd
+      description: Task-priced cost per 1M decision tasks (USD).
+    - name: latency_ms_median
+      description: Median decision latency in milliseconds.
+    - name: aa_symmetry_score
+      description: Artificial Analysis AA-Symmetry invariance score (0-100).
   - name: dim_benchmarks
     columns:
     - name: benchmark_slug
@@ -147,6 +175,36 @@ sources:
       description: Two-sided 80%-power Minimum Detectable Effect (pp).
     - name: power_tier
       description: Statistical power tier from MDE at N.
+    - name: clinical_domain
+      description: Canonical clinical workflow domain.
+    - name: languages
+      description: Comma-separated ISO-639-1 language codes.
+      tests:
+      - not_null
+    - name: geographic_region
+      description: Canonical geographic validation region.
+    - name: regulatory_risk_tier
+      description: Canonical regulatory risk tier.
+    - name: clinician_baseline_type
+      description: Human clinician comparator baseline type.
+      tests:
+      - not_null
+    - name: has_demographic_subgroups
+      description: Reports disaggregated demographic equity subgroups.
+      tests:
+      - not_null
+    - name: has_adversarial_sycophancy
+      description: Tests adversarial sycophancy or pushback.
+      tests:
+      - not_null
+    - name: pediatric_included
+      description: Includes pediatric or adolescent clinical scenarios.
+      tests:
+      - not_null
+    - name: retirement_status
+      description: Saturation/discrimination status classification.
+      tests:
+      - not_null
   - name: fact_scores
     columns:
     - name: model_id
@@ -243,6 +301,12 @@ sources:
       description: Answer instability (%) under MCQ option-order permutation.
     - name: referral_20pct_error_capture_pct
       description: Share (%) of total errors captured in the least-confident 20% bracket.
+    - name: judge_same_provider_flag
+      description: True if LLM judge shares provider with evaluated model, False if cross-provider.
+    - name: tokens_per_task_median
+      description: Median total tokens per task.
+    - name: inference_provider
+      description: Evaluating harness or inference provider tag.
   - name: fact_claims_vs_replications
     columns:
     - name: record_id

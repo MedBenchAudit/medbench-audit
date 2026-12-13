@@ -1,0 +1,34 @@
+schema_version: 2
+id: muse-spark-1-2
+name: Muse Spark 1.2
+developer: Meta
+open_weight: false
+license: Proprietary API
+parameter_count_b: null
+vram_gb: null
+vram_basis: null
+input_modalities:
+- text
+- image
+release_date: '2026-11-15'
+homepage_url: https://www.vals.ai/models/meta_muse_spark_1_2
+cohort: 2026-frontier
+input_cost_per_1m_usd: 1.25
+output_cost_per_1m_usd: 4.25
+hipaa_baa_posture: unknown
+deployment_tier: api_only
+license_spdx: Proprietary
+verification_status: verified
+source_url: https://www.vals.ai/benchmarks/medscribe
+notes: Meta Muse Spark 1.2 ($1.25/$4.25 per 1M tokens) verified on Vals AI MedScribe (90.06%) and MedCode
+  (49.35%).
+v3:
+  vision_capable: true
+  tool_calling_capable: true
+  deployment_profile: api_non_baa
+  effective_from: '2026-11-15'
+  effective_to: null
+  model_family: muse-spark
+  zdr_available: false
+  snapshot_pinning: pinned_api_snapshot
+  lifecycle_status: active

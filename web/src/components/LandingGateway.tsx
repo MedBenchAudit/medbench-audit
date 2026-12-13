@@ -94,6 +94,18 @@ export interface RigorMetricsSummary {
   minVertexCut: number;
 }
 
+export interface ForensicsHomeSummary {
+  judgeExposurePct: number;
+  judgeSameCount: number;
+  judgeTotalCount: number;
+  regressionCount: number;
+  regressionPairCount: number;
+  topRegressionLabel: string | null;
+  topWorkflowDomain: string | null;
+  whiteSpaceGapCount: number;
+  topWhiteSpaceLabel: string | null;
+}
+
 interface LandingGatewayProps {
   stats: CompiledData['stats'];
   backlogCount: number;
@@ -108,6 +120,7 @@ interface LandingGatewayProps {
   spotlights: SpotlightItem[];
   trueIndexSample: { name: string; rawMean: number; trueIndex: number; gapPp: number };
   citationBibtex: string;
+  forensicsSummary: ForensicsHomeSummary;
 }
 
 const AXIS_KEYS: AxisKey[] = ['privacy', 'originality', 'grading', 'freshness', 'safety', 'scope'];
@@ -178,58 +191,6 @@ function useReducedMotion(): boolean {
     return () => mq.removeEventListener('change', update);
   }, []);
   return reduced;
-}
-
-function CountUpNumber({
-  target,
-  suffix = '',
-  reducedMotion,
-}: {
-  target: number;
-  suffix?: string;
-  reducedMotion: boolean;
-}) {
-  const [val, setVal] = useState(target);
-  const elRef = useRef<HTMLSpanElement | null>(null);
-  const animatedRef = useRef(false);
-
-  useEffect(() => {
-    if (reducedMotion || animatedRef.current) {
-      setVal(target);
-      return;
-    }
-    const el = elRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') {
-      setVal(target);
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (!entries[0]?.isIntersecting || animatedRef.current) return;
-        animatedRef.current = true;
-        const start = performance.now();
-        const duration = 680;
-        const tick = (now: number) => {
-          const t = Math.min(1, (now - start) / duration);
-          const eased = 1 - Math.pow(1 - t, 3);
-          setVal(Math.round(target * eased));
-          if (t < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-        io.disconnect();
-      },
-      { threshold: 0.25 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [target, reducedMotion]);
-
-  return (
-    <span ref={elRef} className="tnum">
-      {val}
-      {suffix}
-    </span>
-  );
 }
 
 function HexRubricComparison({
@@ -366,6 +327,7 @@ export default function LandingGateway({
   spotlights,
   trueIndexSample,
   citationBibtex,
+  forensicsSummary,
 }: LandingGatewayProps) {
   const { isDark } = useTheme();
   const reducedMotion = useReducedMotion();
@@ -705,7 +667,9 @@ export default function LandingGateway({
                 Audited Clinical Suites
               </div>
               <div className="mt-1 font-display text-3xl font-extrabold text-[#08131A] dark:text-white">
-                <CountUpNumber target={rigorMetrics.nBenchmarks} reducedMotion={reducedMotion} />
+                <span data-testid="hero-kpi-benchmarks" className="tnum">
+                  {rigorMetrics.nBenchmarks}
+                </span>
               </div>
               <div className="tnum text-[11px] text-[#076E64] dark:text-[#2EE6C5]">
                 +{backlogCount} queued backlog · min_vertex_cut={rigorMetrics.minVertexCut}
@@ -717,7 +681,9 @@ export default function LandingGateway({
                 Tracked Models
               </div>
               <div className="mt-1 font-display text-3xl font-extrabold text-[#08131A] dark:text-white">
-                <CountUpNumber target={rigorMetrics.nModels} reducedMotion={reducedMotion} />
+                <span data-testid="hero-kpi-models" className="tnum">
+                  {rigorMetrics.nModels}
+                </span>
               </div>
               <div className="tnum text-[11px] text-[#3D515C] dark:text-slate-400">
                 {stats.n_open_weight} open-weight · 2025 &amp; 2026 cohorts
@@ -729,7 +695,9 @@ export default function LandingGateway({
                 Primary-Source Scores
               </div>
               <div className="mt-1 font-display text-3xl font-extrabold text-[#0A8A7E] dark:text-[#2EE6C5]">
-                <CountUpNumber target={scoreRecordsCount} reducedMotion={reducedMotion} />
+                <span data-testid="hero-kpi-scores" className="tnum">
+                  {scoreRecordsCount}
+                </span>
               </div>
               <div className="tnum text-[11px] text-[#3D515C] dark:text-slate-400">
                 Tier A+B independent: {rigorMetrics.tierAbCount} / {rigorMetrics.nScores} (
@@ -784,6 +752,168 @@ export default function LandingGateway({
       </section>
 
       <div className="mx-auto max-w-7xl space-y-16 px-4 py-14">
+        {/* 2A. 3-Persona Analytical Entry Router + Live Forensics Strip */}
+        <section data-testid="persona-router" className="space-y-5">
+          <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+            <div>
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#0A8A7E] uppercase dark:text-[#2EE6C5]">
+                <Compass className="h-3.5 w-3.5" />
+                Choose Your Analytical Lens
+              </div>
+              <h2 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-[#08131A] sm:text-3xl dark:text-white">
+                Built for Clinical Researchers, Data Analysts &amp; ML Engineers
+              </h2>
+            </div>
+            <a
+              href="/data/"
+              className="text-xs font-bold text-[#076E64] hover:underline dark:text-[#2EE6C5]"
+            >
+              Open Star-Schema Data &amp; Forensics Hub →
+            </a>
+          </div>
+
+          <div className="grid gap-4 lg:grid-cols-3">
+            <div className="bento-card flex flex-col justify-between gap-4 rounded-2xl p-5">
+              <div className="space-y-2">
+                <span className="inline-flex rounded-full border border-[#99F6E4] bg-[#E6F7F5] px-2.5 py-0.5 text-[11px] font-bold text-[#076E64] dark:border-[#2EE6C5]/35 dark:bg-teal-950/60 dark:text-[#2EE6C5]">
+                  Clinical &amp; Academic Researchers
+                </span>
+                <h3 className="font-display text-lg font-extrabold text-[#08131A] dark:text-white">
+                  Methodological Integrity &amp; Psychometrics
+                </h3>
+                <p className="text-xs leading-relaxed text-[#3D515C] dark:text-slate-400">
+                  Audit 8-axis rubric dossiers, independent Tier A+B evidence, dense-core PCA, and field white-space coverage gaps.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2 text-xs font-semibold">
+                <a
+                  href="/observatory/?lens=researcher&tier=AB"
+                  className="rounded-lg bg-[#0A8A7E] px-3 py-1.5 text-white no-underline hover:bg-[#076E64] dark:bg-[#2EE6C5] dark:text-[#061319]"
+                >
+                  Observatory (Tier A+B) →
+                </a>
+                <a
+                  href="/atlas/"
+                  className="rounded-lg border border-[#DCE5E6] px-3 py-1.5 text-[#08131A] no-underline hover:border-[#0A8A7E] dark:border-white/15 dark:text-slate-200"
+                >
+                  Psychometrics &amp; Gaps
+                </a>
+              </div>
+            </div>
+
+            <div className="bento-card flex flex-col justify-between gap-4 rounded-2xl p-5">
+              <div className="space-y-2">
+                <span className="inline-flex rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 text-[11px] font-bold text-sky-800 dark:border-sky-500/35 dark:bg-sky-950/60 dark:text-sky-300">
+                  Healthcare Data Analysts
+                </span>
+                <h3 className="font-display text-lg font-extrabold text-[#08131A] dark:text-white">
+                  Workflow Cliffs, Judge Bias &amp; Parquet
+                </h3>
+                <p className="text-xs leading-relaxed text-[#3D515C] dark:text-slate-400">
+                  Compare models head-to-head on Pareto cost-vs-accuracy frontiers, inspect open-vs-closed gaps, and export CSV/Parquet.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2 text-xs font-semibold">
+                <a
+                  href="/compare/?lens=analyst"
+                  className="rounded-lg bg-[#2563EB] px-3 py-1.5 text-white no-underline hover:bg-[#1D4ED8] dark:bg-sky-400 dark:text-[#061319]"
+                >
+                  Compare &amp; Pareto →
+                </a>
+                <a
+                  href="/data/#forensics"
+                  className="rounded-lg border border-[#DCE5E6] px-3 py-1.5 text-[#08131A] no-underline hover:border-sky-500 dark:border-white/15 dark:text-slate-200"
+                >
+                  Forensics &amp; Parquet
+                </a>
+              </div>
+            </div>
+
+            <div className="bento-card flex flex-col justify-between gap-4 rounded-2xl p-5">
+              <div className="space-y-2">
+                <span className="inline-flex rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[11px] font-bold text-amber-800 dark:border-amber-500/35 dark:bg-amber-950/60 dark:text-amber-300">
+                  Data &amp; ML Engineers
+                </span>
+                <h3 className="font-display text-lg font-extrabold text-[#08131A] dark:text-white">
+                  TOPSIS Sizing, Cascades &amp; DuckDB/dbt
+                </h3>
+                <p className="text-xs leading-relaxed text-[#3D515C] dark:text-slate-400">
+                  Simulate System One → LLM cascades, check upgrade regressions and HIPAA/ZDR/VRAM constraints, and query Parquet via SQL.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2 text-xs font-semibold">
+                <a
+                  href="/decide/?lens=engineer"
+                  className="rounded-lg bg-[#08131A] px-3 py-1.5 text-white no-underline hover:bg-[#132230] dark:bg-white dark:text-[#08131A]"
+                >
+                  Decision Engine →
+                </a>
+                <a
+                  href="/data/"
+                  className="rounded-lg border border-[#DCE5E6] px-3 py-1.5 text-[#08131A] no-underline hover:border-amber-500 dark:border-white/15 dark:text-slate-200"
+                >
+                  DuckDB / dbt / DDL
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Live Forensics Strip */}
+          <div
+            data-testid="live-forensics-strip"
+            className="grid gap-3 rounded-2xl border border-[#DCE5E6] bg-[#F5F8F8]/80 p-4 sm:grid-cols-2 lg:grid-cols-4 dark:border-white/10 dark:bg-[#0C1620]/80"
+          >
+            <a href="/data/#forensics" className="space-y-0.5 no-underline">
+              <div className="text-[11px] font-bold tracking-wide text-[#5A6F7B] uppercase dark:text-slate-400">
+                Judge-Provider Exposure
+              </div>
+              <div className="tnum font-display text-lg font-extrabold text-[#08131A] dark:text-white">
+                {forensicsSummary.judgeExposurePct.toFixed(1)}% ({forensicsSummary.judgeSameCount}/
+                {forensicsSummary.judgeTotalCount})
+              </div>
+              <div className="text-[11px] text-[#076E64] dark:text-[#2EE6C5]">
+                Same-provider LLM-judged runs
+              </div>
+            </a>
+
+            <a href="/data/#forensics" className="space-y-0.5 no-underline">
+              <div className="text-[11px] font-bold tracking-wide text-[#5A6F7B] uppercase dark:text-slate-400">
+                Upgrade Regressions
+              </div>
+              <div className="tnum font-display text-lg font-extrabold text-[#DC2626] dark:text-rose-400">
+                {forensicsSummary.regressionCount} / {forensicsSummary.regressionPairCount} pairs
+              </div>
+              <div className="truncate text-[11px] text-[#3D515C] dark:text-slate-400">
+                {forensicsSummary.topRegressionLabel ?? 'Lineage score regressions ≥ 1.0 pp'}
+              </div>
+            </a>
+
+            <a href="/data/#forensics" className="space-y-0.5 no-underline">
+              <div className="text-[11px] font-bold tracking-wide text-[#5A6F7B] uppercase dark:text-slate-400">
+                Open vs. Closed Cliff
+              </div>
+              <div className="tnum font-display text-lg font-extrabold text-[#08131A] dark:text-white">
+                Domain-Stratified
+              </div>
+              <div className="truncate text-[11px] text-[#3D515C] dark:text-slate-400">
+                {forensicsSummary.topWorkflowDomain ?? 'Proprietary vs open-weight medians'}
+              </div>
+            </a>
+
+            <a href="/atlas/" className="space-y-0.5 no-underline">
+              <div className="text-[11px] font-bold tracking-wide text-[#5A6F7B] uppercase dark:text-slate-400">
+                Field White-Space Gaps
+              </div>
+              <div className="tnum font-display text-lg font-extrabold text-[#D97706] dark:text-amber-400">
+                {forensicsSummary.whiteSpaceGapCount} Blind Spots
+              </div>
+              <div className="truncate text-[11px] text-[#3D515C] dark:text-slate-400">
+                {forensicsSummary.topWhiteSpaceLabel ?? 'Region, risk-tier & equity gaps'}
+              </div>
+            </a>
+          </div>
+        </section>
+
         {/* 2B. Live Data-Bound Frontier Leaders Strip */}
         <section data-testid="frontier-strip" className="scroll-reveal space-y-5">
           <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">

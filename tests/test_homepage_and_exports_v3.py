@@ -104,7 +104,7 @@ def test_v3_bibtex_catalog_json() -> None:
     assert _has_balanced_braces(mb["bibtex"])
 
     benches = payload["benchmarks"]
-    assert len(benches) == 37
+    assert len(benches) == 38
 
     benchmarks_v2 = json.loads(
         (REPO_ROOT / "web" / "public" / "api" / "v2" / "benchmarks.json").read_text(
@@ -137,22 +137,42 @@ def test_discrepancy_ui_never_prints_vendor_reported_as_independent() -> None:
 
 
 def test_built_dist_zero_legacy_strings_and_zenodo_doi() -> None:
+    landing_tsx = (REPO_ROOT / "web" / "src" / "components" / "LandingGateway.tsx").read_text(
+        encoding="utf-8"
+    )
+    assert "CountUpNumber" not in landing_tsx
+
     dist_dir = REPO_ROOT / "web" / "dist"
     if not (dist_dir / "index.html").exists():
         return
     idx_html = (dist_dir / "index.html").read_text(encoding="utf-8")
     for pat in _LEGACY_MODEL_PATTERNS:
         assert not pat.findall(idx_html), f"Legacy string {pat.pattern!r} in dist/index.html"
+    assert re.search(r'data-testid="hero-kpi-benchmarks"[^>]*>38<', idx_html)
+    assert re.search(r'data-testid="hero-kpi-models"[^>]*>105<', idx_html)
+    assert re.search(r'data-testid="hero-kpi-scores"[^>]*>527<', idx_html)
+
     for route in (
         "index.html",
         "observatory/index.html",
         "compare/index.html",
         "decide/index.html",
         "atlas/index.html",
+        "data/index.html",
     ):
         assert (dist_dir / route).exists(), f"Missing built route {route}"
         html_text = (dist_dir / route).read_text(encoding="utf-8")
         assert "10.5281/zenodo.25037360" in html_text, f"Zenodo DOI missing in {route}"
+
+    data_html = (dist_dir / "data" / "index.html").read_text(encoding="utf-8")
+    ld_matches = re.findall(
+        r'<script type="application/ld\+json"[^>]*>(.*?)</script>', data_html, re.S
+    )
+    assert ld_matches, "Missing schema.org/Dataset JSON-LD on /data/"
+    ld_obj = json.loads(ld_matches[0])
+    assert ld_obj["@type"] == "Dataset"
+    assert ld_obj["identifier"] == "https://doi.org/10.5281/zenodo.25037360"
+
     for slug in (
         "physicianbench",
         "healthbench-professional",
@@ -167,3 +187,51 @@ def test_built_dist_zero_legacy_strings_and_zenodo_doi() -> None:
         assert "Single-Rater Audit" in dossier_html
         assert "10.5281/zenodo.25037360" in dossier_html
         assert "8-Axis Integrity Rubric Anatomy" in dossier_html
+        d_ld = re.findall(
+            r'<script type="application/ld\+json"[^>]*>(.*?)</script>', dossier_html, re.S
+        )
+        assert d_ld and json.loads(d_ld[0])["@type"] == "Dataset"
+
+
+def test_v3_warehouse_canonical_sort_and_governance_coverage() -> None:
+    import pyarrow.parquet as pq
+
+    wh = V3_DIR / "warehouse"
+    db = pq.read_table(wh / "dim_benchmarks.parquet").to_pydict()
+    assert len(db["benchmark_slug"]) == 38
+    assert all(db["clinical_domain"])
+    assert all(db["languages"])
+    assert all(db["geographic_region"])
+    assert all(db["regulatory_risk_tier"])
+
+    tier_ord = {"S": 0, "A": 1, "B": 2, "C": 3, "D": 4}
+    b_keys = [
+        (
+            -int(bool(db["clean_pool"][i])),
+            tier_ord[db["tier"][i]],
+            -float(db["effective_score"][i]),
+            -(db["sample_size_n"][i] or 0),
+            db["benchmark_slug"][i],
+        )
+        for i in range(len(db["benchmark_slug"]))
+    ]
+    assert b_keys == sorted(b_keys)
+
+    dm = pq.read_table(wh / "dim_models.parquet").to_pydict()
+    assert len(dm["model_id"]) == 105
+    assert all(dm["model_segment"])
+    assert all(dm["ranking_status"])
+
+    fs = pq.read_table(wh / "fact_scores.parquet").to_pydict()
+    assert len(fs["model_id"]) == 527
+    ev_ord = {"A": 0, "B": 1, "C": 2, "D": 3}
+    s_keys = [
+        (
+            fs["benchmark_slug"][i],
+            -float(fs["raw_score"][i]),
+            ev_ord.get(fs["evidence_tier"][i], 9),
+            fs["model_id"][i],
+        )
+        for i in range(len(fs["model_id"]))
+    ]
+    assert s_keys == sorted(s_keys)

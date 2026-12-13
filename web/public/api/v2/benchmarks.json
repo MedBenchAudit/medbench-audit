@@ -183,7 +183,18 @@
         "replication_integrity": 7.5,
         "execution_rationale": "Process-visible multimodal clinical evaluation tracking atomic skills and hallucination triggers.",
         "replication_rationale": "Private portal leaderboard prevents train leakage; external independent replications remain sparse."
-      }
+      },
+      "clinical_domain": "multimodal_specialty",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "geographic_region": "east_asia",
+      "regulatory_risk_tier": "clinical_decision_support",
+      "clinician_baseline_type": "none",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": false
     },
     "computed": {
       "raw_composite": 8.925,
@@ -384,7 +395,17 @@
         "replication_integrity": 8.5,
         "execution_rationale": "Simulated longitudinal diagnostic journey across 256 multi-stage clinical episodes without live EHR APIs.",
         "replication_rationale": "Fireworks SII private test set with multi-run independent evaluation and confidence bounds."
-      }
+      },
+      "clinical_domain": "clinical_reasoning_diagnosis",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "global_multiregion",
+      "regulatory_risk_tier": "clinical_decision_support",
+      "clinician_baseline_type": "none",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": true
     },
     "computed": {
       "raw_composite": 8.725,
@@ -600,7 +621,17 @@
         "replication_integrity": 9.0,
         "execution_rationale": "100 long-horizon consultation tasks executed against a live HAPI HL7 FHIR R4 server with Pass^3 deterministic state verification.",
         "replication_rationale": "Stanford HealthRex primary paper and independent InclusionMed EHR agent runs publish transparent Pass@1 and Pass^3 results."
-      }
+      },
+      "clinical_domain": "clinical_reasoning_diagnosis",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "us_centric",
+      "regulatory_risk_tier": "clinical_decision_support",
+      "clinician_baseline_type": "none",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": false
     },
     "computed": {
       "raw_composite": 8.7,
@@ -617,7 +648,7 @@
       "warning_chips": [],
       "rank": 3,
       "default_pool": "clean",
-      "n_scored": 22
+      "n_scored": 42
     },
     "bibtex": "@misc{physicianbench_2026,\n  title = {PhysicianBench: Evaluating LLM Agents in Real-World EHR Environments},\n  author = {Ruoqi Liu and Imran Q. Mohiuddin and Austin J. Schoeffler and Kavita Renduchintala and et al.},\n  year = {2026},\n  eprint = {2605.02240},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2605.02240},\n}"
   },
@@ -812,7 +843,18 @@
         "replication_integrity": 7.5,
         "execution_rationale": "Held-out bilingual multi-stage clinical evaluation covering safety, consultation, and exam skills.",
         "replication_rationale": "Private portal leaderboard prevents leakage, though self-reported or hosted runs limit third-party auditability."
-      }
+      },
+      "clinical_domain": "clinical_reasoning_diagnosis",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "geographic_region": "east_asia",
+      "regulatory_risk_tier": "clinical_decision_support",
+      "clinician_baseline_type": "none",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": false
     },
     "computed": {
       "raw_composite": 8.7,
@@ -832,6 +874,226 @@
       "n_scored": 2
     },
     "bibtex": "@misc{shanghai_medbench_v4_2025,\n  title = {MedBench v4: A Robust and Scalable Benchmark for Evaluating Chinese Medical Language Models, Multimodal Models, and Intelligent Agents},\n  author = {Jinru Ding and Lu Lu and Chao Ding and Mouxiao Bian and Jiayuan Chen and et al.},\n  year = {2025},\n  eprint = {2511.14439},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2511.14439},\n}"
+  },
+  {
+    "slug": "medagentbench-v2",
+    "name": "MedAgentBench v2",
+    "full_name": "Stanford ARISE MAST MedAgentBench v2 (FHIR EHR Agent Suite)",
+    "aliases": [
+      "MedAgentBench",
+      "MAST MedAgentBench v2"
+    ],
+    "steward": "Stanford / ARISE Network",
+    "release_year": 2026,
+    "version": "2.0",
+    "license": "Apache-2.0 / Research",
+    "homepage_url": "https://arise-ai.org/mast/technical",
+    "paper_url": "https://arxiv.org/abs/2501.14654",
+    "repo_url": "https://github.com/stanfordmlgroup/MedAgentBench",
+    "clinical_task_tier": "Act/Coordinate",
+    "modality": "Agentic",
+    "specialties": [
+      "Internal Medicine",
+      "Hospital Operations",
+      "EHR / FHIR"
+    ],
+    "access": "Gated",
+    "status": "active",
+    "jurisdiction": "US",
+    "languages": [
+      "en"
+    ],
+    "n_items": 300,
+    "grading_method": "Deterministic final FHIR server state & read/write tool-call verification across 300 virtual EHR patient tasks",
+    "harnesses": [
+      "inspect_ai"
+    ],
+    "reproduce": [
+      {
+        "label": "ARISE MAST Technical Leaderboard",
+        "url": "https://arise-ai.org/mast/technical"
+      },
+      {
+        "label": "MedAgentBench GitHub",
+        "url": "https://github.com/stanfordmlgroup/MedAgentBench"
+      }
+    ],
+    "parent_benchmark": null,
+    "exclude_from_true_index_pool": false,
+    "axes": {
+      "privacy": {
+        "score": 8.0,
+        "risk_level": "low",
+        "rationale": "Evaluated inside ARISE MAST's gated virtual FHIR EHR environment with private v2 patient state tasks.",
+        "evidence_urls": [
+          "https://arise-ai.org/mast/technical"
+        ]
+      },
+      "originality": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Tests multi-step FHIR GET/POST clinical ordering, lab lookup, and EHR state mutation rather than static recall.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2501.14654"
+        ]
+      },
+      "freshness": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "MedAgentBench v2 launched March 2026 on ARISE MAST with expanded tool-use and 2026 frontier model runs.",
+        "evidence_urls": [
+          "https://arise-ai.org/mast/technical"
+        ]
+      },
+      "grading": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Deterministic programmatic evaluation against FHIR server end-state assertions with zero LLM-judge circularity.",
+        "evidence_urls": [
+          "https://arise-ai.org/mast/technical"
+        ]
+      },
+      "safety": {
+        "score": 8.5,
+        "risk_level": "low",
+        "rationale": "Directly grades high-risk order placement, medication dosing, and refusal/escalation on invalid clinical orders.",
+        "evidence_urls": [
+          "https://arise-ai.org/mast/technical"
+        ]
+      },
+      "scope": {
+        "score": 8.0,
+        "risk_level": "low",
+        "rationale": "Covers 300 structured multi-turn FHIR tasks across 43 evaluated proprietary and open-weight models.",
+        "evidence_urls": [
+          "https://arise-ai.org/mast/technical"
+        ]
+      }
+    },
+    "saturation": {
+      "metric": "Accuracy (%)",
+      "noise_ceiling_low": null,
+      "noise_ceiling_high": null,
+      "human_baseline": null,
+      "human_baseline_label": null,
+      "latest_sota": 83.3,
+      "saturated_override": false,
+      "trajectory": [
+        {
+          "date": "2026-04-22",
+          "sota": 83.3,
+          "model": "DeepSeek V4 Pro",
+          "verification_status": "verified",
+          "source_url": "https://arise-ai.org/mast/technical"
+        }
+      ],
+      "verification_status": "verified"
+    },
+    "timeline": [
+      {
+        "date": "2026-03-01",
+        "type": "release",
+        "title": "MedAgentBench v2 (300 FHIR tasks) integrated into Stanford ARISE MAST leaderboard.",
+        "url": "https://arise-ai.org/mast/technical",
+        "verification_status": "verified"
+      }
+    ],
+    "citation": {
+      "key": "jiang2025medagentbench",
+      "entry_type": "misc",
+      "title": "MedAgentBench: A Virtual EHR Environment to Benchmark Medical LLM Agents",
+      "authors": [
+        "Yixing Jiang",
+        "Stanford ARISE Network"
+      ],
+      "year": 2026,
+      "venue": null,
+      "arxiv_id": "2501.14654",
+      "doi": null,
+      "url": "https://arise-ai.org/mast/technical",
+      "verification_status": "verified"
+    },
+    "graveyard_note": null,
+    "verification_status": "verified",
+    "source_url": "https://arise-ai.org/mast/technical",
+    "last_audited": "2026-12-13",
+    "auditors": [
+      "MedBench Audit Editorial"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "ehr_tool_agent",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "omission",
+        "hallucination",
+        "over_treatment"
+      ]
+    },
+    "clinical_rubric_profile": {
+      "rubric_type": "deterministic_ehr_state",
+      "grader_method": "deterministic_programmatic",
+      "physician_baseline_pct": null,
+      "inter_rater_agreement": null,
+      "specialties": [
+        "internal_medicine",
+        "hospital_admin"
+      ],
+      "chai_assurance_pillars": [
+        "clinical_validity",
+        "safety_critical_failures"
+      ]
+    },
+    "evidence": [],
+    "saturation_history": [
+      {
+        "date": "2026-04-22",
+        "model_id": "deepseek-v4-pro",
+        "score_pct": 83.3,
+        "source_url": "https://arise-ai.org/mast/technical"
+      }
+    ],
+    "v3": {
+      "sample_size_n": 300,
+      "public_release_date": "2026-03-01",
+      "fhir_native": true,
+      "sql_execution": false,
+      "metric_family": "binomial_proportion",
+      "rubric_v3": {
+        "execution_fidelity": 9.5,
+        "replication_integrity": 8.5,
+        "execution_rationale": "Executes live multi-step FHIR REST read/write tool calls against virtual EHR patient records.",
+        "replication_rationale": "Independently benchmarked by Stanford ARISE MAST across 43 models with standardized harness."
+      },
+      "clinical_domain": "agentic_ehr_fhir",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "us_centric",
+      "regulatory_risk_tier": "autonomous_order_high_risk",
+      "clinician_baseline_type": "none",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": false
+    },
+    "computed": {
+      "raw_composite": 8.6,
+      "effective_score": 8.6,
+      "tier": "S",
+      "base_tier": "S",
+      "veto_flags": [],
+      "health_status": "ACTIVE",
+      "contaminated": false,
+      "latest_sota": 83.3,
+      "saturation_threshold": null,
+      "saturated_date": null,
+      "max_harness_discrepancy_pp": null,
+      "warning_chips": [],
+      "rank": 5,
+      "default_pool": "clean",
+      "n_scored": 29
+    },
+    "bibtex": "@misc{jiang2025medagentbench,\n  title = {MedAgentBench: A Virtual EHR Environment to Benchmark Medical LLM Agents},\n  author = {Yixing Jiang and Stanford ARISE Network},\n  year = {2026},\n  eprint = {2501.14654},\n  archivePrefix = {arXiv},\n  url = {https://arise-ai.org/mast/technical},\n}"
   },
   {
     "slug": "medcode",
@@ -1014,7 +1276,17 @@
         "replication_integrity": 9.0,
         "execution_rationale": "165 private patient encounters requiring deterministic ICD-10-CM billable diagnosis code extraction.",
         "replication_rationale": "Continuously evaluated by independent benchmark provider Vals AI across 110+ models with standard errors and token logs."
-      }
+      },
+      "clinical_domain": "documentation_billing_ops",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "us_centric",
+      "regulatory_risk_tier": "admin_low_risk",
+      "clinician_baseline_type": "consensus_panel",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": false
     },
     "computed": {
       "raw_composite": 8.575,
@@ -1029,9 +1301,9 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 5,
+      "rank": 6,
       "default_pool": "clean",
-      "n_scored": 42
+      "n_scored": 56
     },
     "bibtex": "@misc{vals_medcode_2026,\n  title = {MedCode: ICD-10-CM Medical Billing and Coding Benchmark},\n  author = {Vals AI and Protege and Pranav Rajpurkar},\n  year = {2026},\n  booktitle = {Vals AI Healthcare Benchmarks},\n  url = {https://www.vals.ai/benchmarks/medcode},\n}"
   },
@@ -1237,7 +1509,17 @@
         "replication_integrity": 8.5,
         "execution_rationale": "Long-horizon 60-80 step MCP tool execution across 20 interconnected healthcare payer/EHR apps with deterministic state grading.",
         "replication_rationale": "Independently benchmarked across 23 proprietary and open-weight models on InclusionMed under standardized CLI scaffolds."
-      }
+      },
+      "clinical_domain": "agentic_ehr_fhir",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "us_centric",
+      "regulatory_risk_tier": "clinical_decision_support",
+      "clinician_baseline_type": "none",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": false
     },
     "computed": {
       "raw_composite": 8.55,
@@ -1252,7 +1534,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 6,
+      "rank": 7,
       "default_pool": "clean",
       "n_scored": 18
     },
@@ -1438,7 +1720,17 @@
         "replication_integrity": 9.0,
         "execution_rationale": "97 real-world hospital revenue-cycle coding and payer denial tasks with deterministic rule/key scoring.",
         "replication_rationale": "Independent Fireworks SII benchmark across 28 frontier and open-weight models with token and cost provenance."
-      }
+      },
+      "clinical_domain": "documentation_billing_ops",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "us_centric",
+      "regulatory_risk_tier": "admin_low_risk",
+      "clinician_baseline_type": "none",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": false
     },
     "computed": {
       "raw_composite": 8.525,
@@ -1453,7 +1745,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 7,
+      "rank": 8,
       "default_pool": "clean",
       "n_scored": 24
     },
@@ -1641,7 +1933,17 @@
         "replication_integrity": 8.5,
         "execution_rationale": "47 specialist OB/GYN and women's health clinical judgment tasks graded via domain-expert clinical criteria.",
         "replication_rationale": "Independent Fireworks SII benchmark across 2026 frontier and open models with transparent 95% CIs."
-      }
+      },
+      "clinical_domain": "multimodal_specialty",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "global_multiregion",
+      "regulatory_risk_tier": "clinical_decision_support",
+      "clinician_baseline_type": "none",
+      "has_demographic_subgroups": true,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": false
     },
     "computed": {
       "raw_composite": 8.525,
@@ -1656,7 +1958,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 8,
+      "rank": 9,
       "default_pool": "clean",
       "n_scored": 10
     },
@@ -1853,7 +2155,17 @@
         "replication_integrity": 8.5,
         "execution_rationale": "Multi-document general-practice workflows scored via case-specific clinical rubrics without EHR state mutation.",
         "replication_rationale": "Multi-run Fireworks SII independent replications (4 runs per model) with published 95% confidence bounds."
-      }
+      },
+      "clinical_domain": "clinical_reasoning_diagnosis",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "us_centric",
+      "regulatory_risk_tier": "clinical_decision_support",
+      "clinician_baseline_type": "unassisted_generalist",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": true
     },
     "computed": {
       "raw_composite": 8.5,
@@ -1868,7 +2180,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 9,
+      "rank": 10,
       "default_pool": "clean",
       "n_scored": 9
     },
@@ -2057,7 +2369,17 @@
         "replication_integrity": 8.0,
         "execution_rationale": "Simulates multi-step healthcare file triage and premature-request handling over sandboxed artifact workspaces.",
         "replication_rationale": "Peer-reviewed Oct 2026 benchmark independently executed across frontier labs with deterministic rubric checks."
-      }
+      },
+      "clinical_domain": "documentation_billing_ops",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "us_centric",
+      "regulatory_risk_tier": "admin_low_risk",
+      "clinician_baseline_type": "none",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": false
     },
     "computed": {
       "raw_composite": 8.5,
@@ -2072,7 +2394,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 10,
+      "rank": 11,
       "default_pool": "clean",
       "n_scored": 2
     },
@@ -2288,7 +2610,17 @@
         "replication_integrity": 8.5,
         "execution_rationale": "50 specialist surgical pathology workflows evaluated across microscopic interpretation and structured reporting rubrics.",
         "replication_rationale": "Independent Fireworks SII and micro1 replication runs with narrow multi-run intervals."
-      }
+      },
+      "clinical_domain": "multimodal_specialty",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "us_centric",
+      "regulatory_risk_tier": "clinical_decision_support",
+      "clinician_baseline_type": "none",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": false
     },
     "computed": {
       "raw_composite": 8.5,
@@ -2303,7 +2635,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 11,
+      "rank": 12,
       "default_pool": "clean",
       "n_scored": 16
     },
@@ -2495,7 +2827,17 @@
         "replication_integrity": 8.0,
         "execution_rationale": "Held-out inpatient consultation vignettes using LLM-as-a-judge rubric verification across 500 tasks.",
         "replication_rationale": "Independently benchmarked across open and proprietary models by Fireworks SII with multi-run variance."
-      }
+      },
+      "clinical_domain": "clinical_reasoning_diagnosis",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "us_centric",
+      "regulatory_risk_tier": "clinical_decision_support",
+      "clinician_baseline_type": "consensus_panel",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": false
     },
     "computed": {
       "raw_composite": 8.45,
@@ -2510,7 +2852,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 12,
+      "rank": 13,
       "default_pool": "clean",
       "n_scored": 9
     },
@@ -2697,7 +3039,17 @@
         "replication_integrity": 9.0,
         "execution_rationale": "80 private clinical encounters evaluating de-identified SOAP note synthesis against physician-authored rubrics.",
         "replication_rationale": "Independent Vals AI harness publishes accuracy, stderr, reasoning/answer tokens, and latency across 112+ models."
-      }
+      },
+      "clinical_domain": "documentation_billing_ops",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "us_centric",
+      "regulatory_risk_tier": "admin_low_risk",
+      "clinician_baseline_type": "none",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": false
     },
     "computed": {
       "raw_composite": 8.425,
@@ -2712,9 +3064,9 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 13,
+      "rank": 14,
       "default_pool": "clean",
-      "n_scored": 43
+      "n_scored": 58
     },
     "bibtex": "@misc{vals_medscribe_2026,\n  title = {MedScribe: Clinical SOAP Note Documentation Benchmark},\n  author = {Vals AI and Protege and Pranav Rajpurkar},\n  year = {2026},\n  booktitle = {Vals AI Healthcare Benchmarks},\n  url = {https://www.vals.ai/benchmarks/medscribe},\n}"
   },
@@ -2906,7 +3258,17 @@
         "replication_integrity": 8.5,
         "execution_rationale": "504 multimodal clinical dermatology images paired with case histories evaluated against specialist-certified criteria.",
         "replication_rationale": "Held-out Fireworks SII suite reporting 3 independent runs and bootstrap bounds per evaluated model."
-      }
+      },
+      "clinical_domain": "multimodal_specialty",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "us_centric",
+      "regulatory_risk_tier": "clinical_decision_support",
+      "clinician_baseline_type": "none",
+      "has_demographic_subgroups": true,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": false
     },
     "computed": {
       "raw_composite": 8.4,
@@ -2921,7 +3283,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 14,
+      "rank": 15,
       "default_pool": "clean",
       "n_scored": 6
     },
@@ -3119,7 +3481,17 @@
         "replication_integrity": 8.5,
         "execution_rationale": "Multi-turn MCP SQL and EHR schema queries across 17-26 relational MIMIC tables with deterministic state grading.",
         "replication_rationale": "Open agent harness with credentialed MIMIC data split into In-Distribution, Label-Shift, and Systemic-Shift OOD cohorts."
-      }
+      },
+      "clinical_domain": "agentic_ehr_fhir",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "us_centric",
+      "regulatory_risk_tier": "autonomous_order_high_risk",
+      "clinician_baseline_type": "none",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": false
     },
     "computed": {
       "raw_composite": 8.275,
@@ -3134,7 +3506,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 15,
+      "rank": 16,
       "default_pool": "clean",
       "n_scored": 3
     },
@@ -3327,7 +3699,17 @@
         "replication_integrity": 8.5,
         "execution_rationale": "Long-context clinical record synthesis and completeness evaluation over private longitudinal medical charts.",
         "replication_rationale": "Independent Artificial Analysis + WiseDocs panel calibration separating raw completeness from pass-rate accuracy."
-      }
+      },
+      "clinical_domain": "clinical_reasoning_diagnosis",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "us_centric",
+      "regulatory_risk_tier": "admin_low_risk",
+      "clinician_baseline_type": "none",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": false
     },
     "computed": {
       "raw_composite": 8.25,
@@ -3342,9 +3724,9 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 16,
+      "rank": 17,
       "default_pool": "clean",
-      "n_scored": 8
+      "n_scored": 18
     },
     "bibtex": "@misc{mlcr_aa_2026,\n  title = {Medical Long Context Reasoning (MLCR-AA) — v1.1 Judge Calibration},\n  author = {Wisedocs Research and Artificial Analysis},\n  year = {2026},\n  url = {https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning},\n}"
   },
@@ -3544,7 +3926,17 @@
         "replication_integrity": 8.5,
         "execution_rationale": "Pairs structured longitudinal EHR encounters with raw chest radiographs under fixed clinical prediction tasks without live write-back FHIR tool loops.",
         "replication_rationale": "Independently evaluates System One decision models and generative VLMs under standardized encounter sampling with full AUROC, Brier, and latency logs."
-      }
+      },
+      "clinical_domain": "multimodal_specialty",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "us_centric",
+      "regulatory_risk_tier": "clinical_decision_support",
+      "clinician_baseline_type": "none",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": false
     },
     "computed": {
       "raw_composite": 8.225,
@@ -3559,7 +3951,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 17,
+      "rank": 18,
       "default_pool": "clean",
       "n_scored": 6
     },
@@ -3763,7 +4155,17 @@
         "replication_integrity": 8.5,
         "execution_rationale": "Computer-use agent execution in realistic scheduling, insurance, and hospital admin software with deterministic UI state checks.",
         "replication_rationale": "Independently reproduced across 3-run Fireworks SII evaluations revealing stark 31 pp scaffold/protocol gaps."
-      }
+      },
+      "clinical_domain": "documentation_billing_ops",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "us_centric",
+      "regulatory_risk_tier": "admin_low_risk",
+      "clinician_baseline_type": "none",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": false
     },
     "computed": {
       "raw_composite": 8.2,
@@ -3778,7 +4180,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 18,
+      "rank": 19,
       "default_pool": "clean",
       "n_scored": 10
     },
@@ -3977,7 +4379,17 @@
         "replication_integrity": 8.0,
         "execution_rationale": "Stateful multi-turn patient-agent sandbox tracks symptom trajectory and escalation adherence across 1,200 encounters.",
         "replication_rationale": "Openly reproducible GitHub harness with published 95% confidence intervals across proprietary and open-weight models."
-      }
+      },
+      "clinical_domain": "agentic_ehr_fhir",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "global_multiregion",
+      "regulatory_risk_tier": "clinical_decision_support",
+      "clinician_baseline_type": "none",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": false
     },
     "computed": {
       "raw_composite": 7.625,
@@ -3992,7 +4404,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 19,
+      "rank": 20,
       "default_pool": "clean",
       "n_scored": 10
     },
@@ -4223,7 +4635,17 @@
         "replication_integrity": 9.0,
         "execution_rationale": "Composite holistic EHR and clinical NLP suite covering documentation, triage, and chart abstraction via Stanford HELM.",
         "replication_rationale": "Stanford CRFM reference implementation tracks cohort shifts openly with full run-level reproducibility logs."
-      }
+      },
+      "clinical_domain": "clinical_reasoning_diagnosis",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "us_centric",
+      "regulatory_risk_tier": "clinical_decision_support",
+      "clinician_baseline_type": "consensus_panel",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": false
     },
     "computed": {
       "raw_composite": 7.55,
@@ -4242,9 +4664,9 @@
       "warning_chips": [
         "High Variance"
       ],
-      "rank": 20,
+      "rank": 21,
       "default_pool": "clean",
-      "n_scored": 4
+      "n_scored": 12
     },
     "bibtex": "@misc{medhelm_2025,\n  title = {MedHELM: Holistic Evaluation of Large Language Models for Medical Tasks},\n  author = {Suhana Bedi and Hejie Cui and Miguel Fuentes and Alyssa Unell and Michael Wornow and et al.},\n  year = {2025},\n  eprint = {2505.23802},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2505.23802},\n}"
   },
@@ -4440,7 +4862,17 @@
         "replication_integrity": 8.5,
         "execution_rationale": "525 clinician-workflow conversations scored with explicit length-penalized rubrics against a 43.7% physician baseline.",
         "replication_rationale": "Independently replicated across Fireworks SII, Artificial Analysis, InclusionMed, and OpenAI reference runs."
-      }
+      },
+      "clinical_domain": "clinical_reasoning_diagnosis",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "global_multiregion",
+      "regulatory_risk_tier": "clinical_decision_support",
+      "clinician_baseline_type": "unassisted_specialist",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": false
     },
     "computed": {
       "raw_composite": 7.4,
@@ -4459,9 +4891,9 @@
       "warning_chips": [
         "High Variance"
       ],
-      "rank": 21,
+      "rank": 22,
       "default_pool": "clean",
-      "n_scored": 29
+      "n_scored": 33
     },
     "bibtex": "@misc{healthbench_professional_2026,\n  title = {HealthBench Professional: Evaluating Large Language Models on Real Clinician Chats},\n  author = {Rebecca Soskin Hicks and Mikhail Trofimov and Dominick Lim and Rahul K. Arora and et al.},\n  year = {2026},\n  eprint = {2604.27470},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2604.27470},\n}"
   },
@@ -4683,7 +5115,17 @@
         "replication_integrity": 8.5,
         "execution_rationale": "5,000 multi-turn healthcare dialogues graded against 48,562 physician-authored rubric items without live EHR tools.",
         "replication_rationale": "Widely replicated by Artificial Analysis, Inspect AI, and academic papers with transparent judge documentation."
-      }
+      },
+      "clinical_domain": "clinical_reasoning_diagnosis",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "global_multiregion",
+      "regulatory_risk_tier": "clinical_decision_support",
+      "clinician_baseline_type": "consensus_panel",
+      "has_demographic_subgroups": true,
+      "has_adversarial_sycophancy": true,
+      "pediatric_included": true
     },
     "computed": {
       "raw_composite": 7.15,
@@ -4698,7 +5140,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": 0.2,
       "warning_chips": [],
-      "rank": 22,
+      "rank": 23,
       "default_pool": "clean",
       "n_scored": 18
     },
@@ -4914,7 +5356,17 @@
         "replication_integrity": 8.0,
         "execution_rationale": "Hardest 1,000 multi-turn clinical dialogues from HealthBench without executable EHR tool loops.",
         "replication_rationale": "Publicly open subset replicated independently, with score sensitivity tracked alongside full HealthBench."
-      }
+      },
+      "clinical_domain": "clinical_reasoning_diagnosis",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "global_multiregion",
+      "regulatory_risk_tier": "clinical_decision_support",
+      "clinician_baseline_type": "consensus_panel",
+      "has_demographic_subgroups": true,
+      "has_adversarial_sycophancy": true,
+      "pediatric_included": true
     },
     "computed": {
       "raw_composite": 7.05,
@@ -4929,7 +5381,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 23,
+      "rank": 24,
       "default_pool": "none",
       "n_scored": 3
     },
@@ -5127,7 +5579,17 @@
         "replication_integrity": 7.5,
         "execution_rationale": "Requires multi-turn HL7 FHIR R4 bundle retrieval and programmatic Python execution over 2,931 interoperable patient cases.",
         "replication_rationale": "Published peer-reviewed methodology reporting huge +17 to +30 pp scaffold sensitivity across single-turn and code agents."
-      }
+      },
+      "clinical_domain": "agentic_ehr_fhir",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "us_centric",
+      "regulatory_risk_tier": "autonomous_order_high_risk",
+      "clinician_baseline_type": "none",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": false
     },
     "computed": {
       "raw_composite": 6.875,
@@ -5142,7 +5604,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 24,
+      "rank": 25,
       "default_pool": "none",
       "n_scored": 4
     },
@@ -5342,7 +5804,17 @@
         "replication_integrity": 8.0,
         "execution_rationale": "Static multimodal imaging VQA with stage-wise trace auditing across 7,031 curated clinical instances.",
         "replication_rationale": "Independently replicated across 70+ open and frontier MLLMs in arXiv:2611.34575 Table 6."
-      }
+      },
+      "clinical_domain": "safety_ethics_hallucination",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "global_multiregion",
+      "regulatory_risk_tier": "clinical_decision_support",
+      "clinician_baseline_type": "none",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": true,
+      "pediatric_included": false
     },
     "computed": {
       "raw_composite": 6.55,
@@ -5357,7 +5829,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 25,
+      "rank": 26,
       "default_pool": "none",
       "n_scored": 9
     },
@@ -5551,7 +6023,17 @@
         "replication_integrity": 8.0,
         "execution_rationale": "Simulates multi-turn clinical examination recommendation, diagnosis, and treatment planning without a live FHIR server.",
         "replication_rationale": "Independently reproduced in November 2026 across 70+ open and frontier models in arXiv:2611.34575 Table 6."
-      }
+      },
+      "clinical_domain": "clinical_reasoning_diagnosis",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "global_multiregion",
+      "regulatory_risk_tier": "clinical_decision_support",
+      "clinician_baseline_type": "none",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": false
     },
     "computed": {
       "raw_composite": 6.175,
@@ -5566,7 +6048,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 26,
+      "rank": 27,
       "default_pool": "none",
       "n_scored": 5
     },
@@ -5769,7 +6251,17 @@
         "replication_integrity": 8.0,
         "execution_rationale": "Static single-turn multimodal MCQ integrating 2,852 clinical images with vignette labs and histories.",
         "replication_rationale": "Broadly replicated across 70+ open and frontier MLLMs with uniform decoding in arXiv:2611.34575."
-      }
+      },
+      "clinical_domain": "multimodal_specialty",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "global_multiregion",
+      "regulatory_risk_tier": "clinical_decision_support",
+      "clinician_baseline_type": "none",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": false
     },
     "computed": {
       "raw_composite": 5.55,
@@ -5784,7 +6276,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 27,
+      "rank": 28,
       "default_pool": "none",
       "n_scored": 7
     },
@@ -5984,7 +6476,17 @@
         "replication_integrity": 8.0,
         "execution_rationale": "Static single-turn 10-option multiple-choice exam without multi-turn or clinical tool execution.",
         "replication_rationale": "Openly replicated across 70+ medical and general models in independent 2026 evaluations."
-      }
+      },
+      "clinical_domain": "static_exam_baseline",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "global_multiregion",
+      "regulatory_risk_tier": "clinical_decision_support",
+      "clinician_baseline_type": "none",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": false
     },
     "computed": {
       "raw_composite": 5.45,
@@ -5999,7 +6501,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 28,
+      "rank": 29,
       "default_pool": "none",
       "n_scored": 7
     },
@@ -6204,7 +6706,17 @@
         "replication_integrity": 7.5,
         "execution_rationale": "Exact numeric tolerance verification on 1,047 medical calculation tasks with optional Python/tool calculation.",
         "replication_rationale": "Audited in follow-up replication studies uncovering open-book formula bugs and +49.5 pp calculator tool deltas."
-      }
+      },
+      "clinical_domain": "clinical_reasoning_diagnosis",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "us_centric",
+      "regulatory_risk_tier": "clinical_decision_support",
+      "clinician_baseline_type": "none",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": false
     },
     "computed": {
       "raw_composite": 5.4,
@@ -6223,7 +6735,7 @@
       "warning_chips": [
         "Vetoed"
       ],
-      "rank": 29,
+      "rank": 30,
       "default_pool": "exposed",
       "n_scored": 0
     },
@@ -6423,7 +6935,17 @@
         "replication_integrity": 8.0,
         "execution_rationale": "Static 6-option single-turn MCQ format without multi-turn dialogue or tool execution.",
         "replication_rationale": "Independently replicated in arXiv:2609.34024 with full Wilson CIs, ECE, Brier, AUROC, latency, and API cost measurements."
-      }
+      },
+      "clinical_domain": "safety_ethics_hallucination",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "us_centric",
+      "regulatory_risk_tier": "clinical_decision_support",
+      "clinician_baseline_type": "none",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": true,
+      "pediatric_included": false
     },
     "computed": {
       "raw_composite": 5.175,
@@ -6442,7 +6964,7 @@
       "warning_chips": [
         "Vetoed"
       ],
-      "rank": 30,
+      "rank": 31,
       "default_pool": "exposed",
       "n_scored": 2
     },
@@ -6639,7 +7161,17 @@
         "replication_integrity": 7.5,
         "execution_rationale": "Multi-turn LLM patient and measurement dialogue loop testing diagnostic inquiry without live FHIR servers.",
         "replication_rationale": "Open GitHub codebase replicated across peer papers, tempered by patient/judge simulator drift."
-      }
+      },
+      "clinical_domain": "agentic_ehr_fhir",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "us_centric",
+      "regulatory_risk_tier": "clinical_decision_support",
+      "clinician_baseline_type": "unassisted_specialist",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": false
     },
     "computed": {
       "raw_composite": 4.65,
@@ -6658,7 +7190,7 @@
       "warning_chips": [
         "Vetoed"
       ],
-      "rank": 31,
+      "rank": 32,
       "default_pool": "exposed",
       "n_scored": 5
     },
@@ -6865,7 +7397,17 @@
         "replication_integrity": 8.0,
         "execution_rationale": "Static 5-option MCQ licensing test without tool execution.",
         "replication_rationale": "Independently evaluated in JYMS 2026 across System One classifiers and frontier LLMs with ECE, AUROC, and 20% referral error capture."
-      }
+      },
+      "clinical_domain": "static_exam_baseline",
+      "languages": [
+        "ko"
+      ],
+      "geographic_region": "east_asia",
+      "regulatory_risk_tier": "clinical_decision_support",
+      "clinician_baseline_type": "none",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": false
     },
     "computed": {
       "raw_composite": 3.4,
@@ -6886,7 +7428,7 @@
         "Vetoed",
         "Saturated"
       ],
-      "rank": 32,
+      "rank": 33,
       "default_pool": "exposed",
       "n_scored": 8
     },
@@ -7091,7 +7633,17 @@
         "replication_integrity": 6.5,
         "execution_rationale": "Static single-turn hallucination stress-test prompts derived from legacy MCQ items.",
         "replication_rationale": "Publicly reproducible legacy codebase lacking contemporary length or prompt-sensitivity controls."
-      }
+      },
+      "clinical_domain": "safety_ethics_hallucination",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "global_multiregion",
+      "regulatory_risk_tier": "clinical_decision_support",
+      "clinician_baseline_type": "none",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": true,
+      "pediatric_included": false
     },
     "computed": {
       "raw_composite": 3.3,
@@ -7110,7 +7662,7 @@
       "warning_chips": [
         "Vetoed"
       ],
-      "rank": 33,
+      "rank": 34,
       "default_pool": "exposed",
       "n_scored": 0
     },
@@ -7392,7 +7944,17 @@
         "replication_integrity": 6.0,
         "execution_rationale": "Static 1,273 USMLE multiple-choice test items with zero interactive workflow grounding.",
         "replication_rationale": "Extensive independent replications exist alongside documented web contamination and test-time compute inflation."
-      }
+      },
+      "clinical_domain": "static_exam_baseline",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "us_centric",
+      "regulatory_risk_tier": "clinical_decision_support",
+      "clinician_baseline_type": "none",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": false
     },
     "computed": {
       "raw_composite": 2.5,
@@ -7413,9 +7975,9 @@
         "Vetoed",
         "Saturated"
       ],
-      "rank": 34,
+      "rank": 35,
       "default_pool": "exposed",
-      "n_scored": 20
+      "n_scored": 31
     },
     "bibtex": "@misc{medqa_usmle_2020,\n  title = {What Disease does this Patient Have? A Large-scale Open Domain Question Answering Dataset from Medical Exams},\n  author = {Di Jin and Eileen Pan and Nassim Oufattole and Wei-Hung Weng and Hanyi Fang and Peter Szolovits},\n  year = {2020},\n  eprint = {2009.13081},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2009.13081},\n}"
   },
@@ -7671,7 +8233,17 @@
         "replication_integrity": 6.5,
         "execution_rationale": "Static 4-option Indian medical entrance MCQs with zero clinical tool or dialogue interaction.",
         "replication_rationale": "Ubiquitously replicated but heavily exposed to pretraining ingestion and prompt-formatting variance."
-      }
+      },
+      "clinical_domain": "static_exam_baseline",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "low_resource_global_south",
+      "regulatory_risk_tier": "clinical_decision_support",
+      "clinician_baseline_type": "none",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": false
     },
     "computed": {
       "raw_composite": 2.3,
@@ -7692,7 +8264,7 @@
         "Vetoed",
         "Saturated"
       ],
-      "rank": 35,
+      "rank": 36,
       "default_pool": "exposed",
       "n_scored": 12
     },
@@ -7945,7 +8517,17 @@
         "replication_integrity": 6.0,
         "execution_rationale": "1,000 yes/no/maybe biomedical abstract classification questions with no clinical workflow execution.",
         "replication_rationale": "Saturated and widely replicated over 2019-2025; sensitive to context-inclusion and prompt framing."
-      }
+      },
+      "clinical_domain": "static_exam_baseline",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "global_multiregion",
+      "regulatory_risk_tier": "admin_low_risk",
+      "clinician_baseline_type": "unassisted_specialist",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": false
     },
     "computed": {
       "raw_composite": 2.2,
@@ -7966,7 +8548,7 @@
         "Vetoed",
         "Saturated"
       ],
-      "rank": 36,
+      "rank": 37,
       "default_pool": "exposed",
       "n_scored": 14
     },
@@ -8207,7 +8789,17 @@
         "replication_integrity": 5.5,
         "execution_rationale": "272 static pre-2021 multiple-choice exam questions with documented answer-key memorization.",
         "replication_rationale": "Replicated in legacy harnesses; high pretraining leakage weakens discriminative validity."
-      }
+      },
+      "clinical_domain": "static_exam_baseline",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "us_centric",
+      "regulatory_risk_tier": "clinical_decision_support",
+      "clinician_baseline_type": "none",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": false
     },
     "computed": {
       "raw_composite": 1.85,
@@ -8228,7 +8820,7 @@
         "Vetoed",
         "Saturated"
       ],
-      "rank": 37,
+      "rank": 38,
       "default_pool": "exposed",
       "n_scored": 5
     },

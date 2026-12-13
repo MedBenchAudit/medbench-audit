@@ -39,3 +39,7 @@ v3:
   - score
   output_tokens_free: true
   aa_decision_index_v2_1: 62.07
+  model_family: microsoft-decision
+  zdr_available: true
+  snapshot_pinning: pinned_api_snapshot
+  lifecycle_status: active

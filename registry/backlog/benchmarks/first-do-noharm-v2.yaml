@@ -1,0 +1,100 @@
+schema_version: 2
+slug: first-do-noharm-v2
+name: First Do NOHARM v2
+full_name: Stanford–Harvard First Do NOHARM v2 eConsult Safety Suite
+aliases:
+- First Do NOHARM v2
+steward: Stanford / Harvard ARISE
+release_year: 2026
+version: '1.0'
+license: Research / Restricted
+homepage_url: https://arise-ai.org/mast/technical
+paper_url: https://arise-ai.org/mast/technical
+repo_url: null
+clinical_task_tier: Act/Coordinate
+modality: Text
+construct:
+  modality: clinical_documentation
+  risk_tier: clinical_decision_support
+  failure_modes:
+  - omission
+  - hallucination
+specialties:
+- Primary Care
+- Internal Medicine
+access: Gated
+status: active
+jurisdiction: US
+languages:
+- en
+n_items: null
+grading_method: Evaluates clinical errors of omission and commission across primary-care-to-specialist
+  eConsults.
+harnesses: []
+reproduce:
+- label: First Do NOHARM v2
+  url: https://arise-ai.org/mast/technical
+axes:
+  privacy:
+    score: 7.0
+    risk_level: moderate
+    rationale: Queued for full 8-axis audit from Stanford / Harvard ARISE primary documentation.
+    evidence_urls:
+    - https://arise-ai.org/mast/technical
+  originality:
+    score: 8.0
+    risk_level: low
+    rationale: 'Real-world clinical construct: Evaluates clinical errors of omission and commission across
+      primary-care-to-specialist eConsults.'
+    evidence_urls:
+    - https://arise-ai.org/mast/technical
+  freshness:
+    score: 8.5
+    risk_level: low
+    rationale: Contemporary 2026 clinical evaluation dataset in active backlog queue.
+    evidence_urls:
+    - https://arise-ai.org/mast/technical
+  grading:
+    score: 7.5
+    risk_level: moderate
+    rationale: Pending full grading rubric and inter-rater audit in upcoming wave.
+    evidence_urls:
+    - https://arise-ai.org/mast/technical
+  safety:
+    score: 8.0
+    risk_level: low
+    rationale: Directly targets clinical safety, omission, or equity failure modes.
+    evidence_urls:
+    - https://arise-ai.org/mast/technical
+  scope:
+    score: 7.5
+    risk_level: moderate
+    rationale: Pending full item-count and subgroup stratification verification.
+    evidence_urls:
+    - https://arise-ai.org/mast/technical
+saturation:
+  metric: Score (%)
+  noise_ceiling_low: null
+  noise_ceiling_high: null
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: null
+  saturated_override: false
+  trajectory: []
+  verification_status: verified
+timeline: []
+evidence: []
+citation:
+  key: first_do_noharm_v2_2026
+  entry_type: misc
+  title: Stanford–Harvard First Do NOHARM v2 eConsult Safety Suite
+  authors:
+  - Stanford / Harvard ARISE
+  year: 2026
+  url: https://arise-ai.org/mast/technical
+  verification_status: verified
+verification_status: verified
+source_url: https://arise-ai.org/mast/technical
+last_audited: '2026-12-13'
+auditors:
+- MedBench Audit Editorial

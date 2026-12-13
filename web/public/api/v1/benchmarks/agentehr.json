@@ -190,7 +190,17 @@
       "replication_integrity": 8.5,
       "execution_rationale": "Multi-turn MCP SQL and EHR schema queries across 17-26 relational MIMIC tables with deterministic state grading.",
       "replication_rationale": "Open agent harness with credentialed MIMIC data split into In-Distribution, Label-Shift, and Systemic-Shift OOD cohorts."
-    }
+    },
+    "clinical_domain": "agentic_ehr_fhir",
+    "languages": [
+      "en"
+    ],
+    "geographic_region": "us_centric",
+    "regulatory_risk_tier": "autonomous_order_high_risk",
+    "clinician_baseline_type": "none",
+    "has_demographic_subgroups": false,
+    "has_adversarial_sycophancy": false,
+    "pediatric_included": false
   },
   "computed": {
     "raw_composite": 8.275,
@@ -205,7 +215,7 @@
     "saturated_date": null,
     "max_harness_discrepancy_pp": null,
     "warning_chips": [],
-    "rank": 15,
+    "rank": 16,
     "default_pool": "clean",
     "n_scored": 3
   },

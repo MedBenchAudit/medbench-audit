@@ -223,7 +223,17 @@
       "replication_integrity": 9.0,
       "execution_rationale": "Composite holistic EHR and clinical NLP suite covering documentation, triage, and chart abstraction via Stanford HELM.",
       "replication_rationale": "Stanford CRFM reference implementation tracks cohort shifts openly with full run-level reproducibility logs."
-    }
+    },
+    "clinical_domain": "clinical_reasoning_diagnosis",
+    "languages": [
+      "en"
+    ],
+    "geographic_region": "us_centric",
+    "regulatory_risk_tier": "clinical_decision_support",
+    "clinician_baseline_type": "consensus_panel",
+    "has_demographic_subgroups": false,
+    "has_adversarial_sycophancy": false,
+    "pediatric_included": false
   },
   "computed": {
     "raw_composite": 7.55,
@@ -242,9 +252,9 @@
     "warning_chips": [
       "High Variance"
     ],
-    "rank": 20,
+    "rank": 21,
     "default_pool": "clean",
-    "n_scored": 4
+    "n_scored": 12
   },
   "bibtex": "@misc{medhelm_2025,\n  title = {MedHELM: Holistic Evaluation of Large Language Models for Medical Tasks},\n  author = {Suhana Bedi and Hejie Cui and Miguel Fuentes and Alyssa Unell and Michael Wornow and et al.},\n  year = {2025},\n  eprint = {2505.23802},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2505.23802},\n}"
 }

@@ -1,0 +1,33 @@
+schema_version: 2
+id: kimi-k2-5
+name: Kimi K2.5
+developer: Moonshot AI
+open_weight: true
+license: Open Weights (MIT / Apache-2.0)
+parameter_count_b: null
+vram_gb: 80
+vram_basis: Cluster / enterprise GPU open-weight deployment
+input_modalities:
+- text
+release_date: '2026-01-27'
+homepage_url: https://www.vals.ai/models/kimi_kimi-k2.5-thinking
+cohort: 2026-frontier
+input_cost_per_1m_usd: 0.6
+output_cost_per_1m_usd: 2.5
+hipaa_baa_posture: self_host_only
+deployment_tier: open_weights_enterprise_gpu
+license_spdx: MIT
+verification_status: verified
+source_url: https://www.vals.ai/models/kimi_kimi-k2.5-thinking
+notes: Kimi K2.5 (Moonshot AI) verified across Vals AI and/or Stanford ARISE MAST clinical leaderboards.
+v3:
+  vision_capable: false
+  tool_calling_capable: true
+  deployment_profile: cluster_self_host
+  effective_from: '2026-01-27'
+  effective_to: null
+  model_family: kimi-k
+  supersedes_model_id: null
+  zdr_available: true
+  snapshot_pinning: immutable_weights
+  lifecycle_status: active

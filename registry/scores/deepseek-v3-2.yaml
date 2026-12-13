@@ -1,0 +1,45 @@
+schema_version: 2
+model_id: deepseek-v3-2
+records:
+- benchmark_slug: medagentbench-v2
+  raw_score: 59.0
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-04-22'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Stanford ARISE MAST
+  inference_provider: arise_mast
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://arise-ai.org/mast/technical
+  notes: Stanford ARISE MAST MedAgentBench v2 verified accuracy (59.0%).
+  evidence_tier: B
+  sample_size_n: 300
+- benchmark_slug: physicianbench
+  raw_score: 7.0
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Pass@1 (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-06-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Stanford ARISE MAST
+  inference_provider: arise_mast
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://arise-ai.org/mast/technical
+  notes: Stanford ARISE MAST PhysicianBench verified Pass@1 (7.0%).
+  evidence_tier: B
+  sample_size_n: 100

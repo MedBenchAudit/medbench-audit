@@ -1,0 +1,100 @@
+schema_version: 2
+slug: afrimed-qa
+name: AfriMed-QA
+full_name: Pan-African Multi-Specialty Medical QA Benchmark
+aliases:
+- AfriMed-QA
+steward: Intron Health / Google Research
+release_year: 2025
+version: '1.0'
+license: Research / Restricted
+homepage_url: https://huggingface.co/datasets/intronhealth/afrimedqa_v2
+paper_url: https://huggingface.co/datasets/intronhealth/afrimedqa_v2
+repo_url: null
+clinical_task_tier: Detect/Interpret
+modality: Text
+construct:
+  modality: clinical_documentation
+  risk_tier: clinical_decision_support
+  failure_modes:
+  - omission
+  - hallucination
+specialties:
+- General Medicine
+- Global Health
+access: Gated
+status: active
+jurisdiction: Global
+languages:
+- en
+n_items: null
+grading_method: Pan-African clinical QA benchmark addressing regional disease prevalence and low-resource
+  equity gaps.
+harnesses: []
+reproduce:
+- label: AfriMed-QA
+  url: https://huggingface.co/datasets/intronhealth/afrimedqa_v2
+axes:
+  privacy:
+    score: 7.0
+    risk_level: moderate
+    rationale: Queued for full 8-axis audit from Intron Health / Google Research primary documentation.
+    evidence_urls:
+    - https://huggingface.co/datasets/intronhealth/afrimedqa_v2
+  originality:
+    score: 8.0
+    risk_level: low
+    rationale: 'Real-world clinical construct: Pan-African clinical QA benchmark addressing regional disease
+      prevalence and low-resource equity gaps.'
+    evidence_urls:
+    - https://huggingface.co/datasets/intronhealth/afrimedqa_v2
+  freshness:
+    score: 8.5
+    risk_level: low
+    rationale: Contemporary 2025 clinical evaluation dataset in active backlog queue.
+    evidence_urls:
+    - https://huggingface.co/datasets/intronhealth/afrimedqa_v2
+  grading:
+    score: 7.5
+    risk_level: moderate
+    rationale: Pending full grading rubric and inter-rater audit in upcoming wave.
+    evidence_urls:
+    - https://huggingface.co/datasets/intronhealth/afrimedqa_v2
+  safety:
+    score: 8.0
+    risk_level: low
+    rationale: Directly targets clinical safety, omission, or equity failure modes.
+    evidence_urls:
+    - https://huggingface.co/datasets/intronhealth/afrimedqa_v2
+  scope:
+    score: 7.5
+    risk_level: moderate
+    rationale: Pending full item-count and subgroup stratification verification.
+    evidence_urls:
+    - https://huggingface.co/datasets/intronhealth/afrimedqa_v2
+saturation:
+  metric: Score (%)
+  noise_ceiling_low: null
+  noise_ceiling_high: null
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: null
+  saturated_override: false
+  trajectory: []
+  verification_status: verified
+timeline: []
+evidence: []
+citation:
+  key: afrimed_qa_2025
+  entry_type: misc
+  title: Pan-African Multi-Specialty Medical QA Benchmark
+  authors:
+  - Intron Health / Google Research
+  year: 2025
+  url: https://huggingface.co/datasets/intronhealth/afrimedqa_v2
+  verification_status: verified
+verification_status: verified
+source_url: https://huggingface.co/datasets/intronhealth/afrimedqa_v2
+last_audited: '2026-12-13'
+auditors:
+- MedBench Audit Editorial

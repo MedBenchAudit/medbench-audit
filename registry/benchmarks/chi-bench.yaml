@@ -164,3 +164,12 @@ v3:
     replication_rationale: Independently benchmarked across 23 proprietary and open-weight models on InclusionMed
       under standardized CLI scaffolds.
   metric_family: binomial_proportion
+  clinical_domain: agentic_ehr_fhir
+  languages:
+  - en
+  geographic_region: us_centric
+  regulatory_risk_tier: clinical_decision_support
+  clinician_baseline_type: none
+  has_demographic_subgroups: false
+  has_adversarial_sycophancy: false
+  pediatric_included: false

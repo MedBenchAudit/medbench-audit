@@ -1,4 +1,3 @@
-# MedBench Audit model
 schema_version: 2
 id: gemma-3-27b
 name: Gemma 3 27B
@@ -34,3 +33,7 @@ v3:
   throughput_tok_per_sec: null
   effective_from: '2025-03-01'
   effective_to: null
+  model_family: gemma-3
+  zdr_available: true
+  snapshot_pinning: immutable_weights
+  lifecycle_status: active

@@ -1,4 +1,3 @@
-# MedBench Audit — Verified Wave 3 model (Ling-3.0-flash-Sante)
 schema_version: 2
 id: ling-3-0-flash-sante
 name: Ling-3.0-flash-Sante
@@ -34,3 +33,7 @@ v3:
   deployment_profile: cluster_self_host
   effective_from: '2026-10-19'
   effective_to: null
+  model_family: ling-3
+  zdr_available: true
+  snapshot_pinning: immutable_weights
+  lifecycle_status: active

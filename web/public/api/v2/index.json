@@ -4,10 +4,10 @@
   "data_as_of": "2026-12-13",
   "data_status": "verified",
   "counts": {
-    "benchmarks": 37,
-    "backlog_benchmarks": 19,
-    "models": 80,
-    "score_records": 399,
+    "benchmarks": 38,
+    "backlog_benchmarks": 25,
+    "models": 105,
+    "score_records": 527,
     "discrepancies": 6,
     "disputes": 0
   },

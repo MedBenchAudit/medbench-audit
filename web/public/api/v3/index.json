@@ -3,11 +3,11 @@
   "engine_version": "2.1.0",
   "data_as_of": "2026-12-13",
   "zenodo_doi": "10.5281/zenodo.25037360",
-  "registry_tree_sha256": "4a6e0e08bb72dc57cbf9507df70e2cc71c916dcbe2afdd19e50a8c4566239ecb",
+  "registry_tree_sha256": "d0449ab71d608c4feb6f8c7a3cb8138e52a887600115ab14539b8a54aa1a28d7",
   "counts": {
-    "dim_models": 80,
-    "dim_benchmarks": 37,
-    "fact_scores": 399,
+    "dim_models": 105,
+    "dim_benchmarks": 38,
+    "fact_scores": 527,
     "fact_claims_vs_replications": 8,
     "fact_failure_modes": 12
   },
@@ -20,6 +20,11 @@
     "snapshot_diff": "/api/v3/snapshot_diff.json",
     "claims_vs_replications": "/api/v3/claims_vs_replications.json",
     "bibtex_catalog": "/api/v3/bibtex_catalog.json",
+    "judge_bias_audit": "/api/v3/judge_bias_audit.json",
+    "upgrade_regressions": "/api/v3/upgrade_regressions.json",
+    "workflow_open_vs_closed_gaps": "/api/v3/workflow_open_vs_closed_gaps.json",
+    "coverage_gaps": "/api/v3/coverage_gaps.json",
+    "frontier_velocity": "/api/v3/frontier_velocity.json",
     "openapi": "/api/v3/openapi.json"
   },
   "warehouse_parquet": {

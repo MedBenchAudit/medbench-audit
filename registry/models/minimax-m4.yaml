@@ -1,0 +1,32 @@
+schema_version: 2
+id: minimax-m4
+name: MiniMax-M4
+developer: MiniMax
+open_weight: true
+license: MIT
+parameter_count_b: null
+vram_gb: 80
+vram_basis: Open-weight flagship verified on Vals AI MedScribe and Artificial Analysis MLCR-AA
+input_modalities:
+- text
+release_date: '2026-11-01'
+homepage_url: https://www.vals.ai/benchmarks/medscribe
+cohort: 2026-frontier
+input_cost_per_1m_usd: 0.8
+output_cost_per_1m_usd: 3.1
+hipaa_baa_posture: self_host_only
+deployment_tier: open_weights_enterprise_gpu
+license_spdx: MIT
+verification_status: verified
+source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
+notes: MiniMax-M4 ($0.80/$3.10 per 1M tokens) verified on Vals AI MedScribe (88.65%) and AA MLCR-AA.
+v3:
+  vision_capable: false
+  tool_calling_capable: true
+  deployment_profile: cluster_self_host
+  effective_from: '2026-11-01'
+  effective_to: null
+  model_family: minimax-m4
+  zdr_available: true
+  snapshot_pinning: immutable_weights
+  lifecycle_status: active

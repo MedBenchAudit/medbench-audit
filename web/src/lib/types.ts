@@ -119,6 +119,14 @@ export interface ComputedBenchmark {
   n_scored: number;
 }
 
+export type ClinicalDomain =
+  | 'clinical_reasoning_diagnosis'
+  | 'documentation_billing_ops'
+  | 'agentic_ehr_fhir'
+  | 'safety_ethics_hallucination'
+  | 'multimodal_specialty'
+  | 'static_exam_baseline';
+
 export interface BenchmarkEntry {
   slug: string;
   name: string;
@@ -149,6 +157,14 @@ export interface BenchmarkEntry {
     public_release_date?: string | null;
     fhir_native?: boolean;
     sql_execution?: boolean;
+    clinical_domain?: ClinicalDomain | null;
+    languages?: string[] | null;
+    geographic_region?: string | null;
+    regulatory_risk_tier?: string | null;
+    clinician_baseline_type?: string;
+    has_demographic_subgroups?: boolean;
+    has_adversarial_sycophancy?: boolean;
+    pediatric_included?: boolean;
     rubric_v3?: {
       execution_fidelity: number;
       replication_integrity: number;
@@ -651,6 +667,14 @@ export interface DecisionCandidateV3 {
   decision_primitives?: string[] | null;
   output_tokens_free?: boolean;
   aa_decision_index_v2_1?: number | null;
+  aa_symmetry_score?: number | null;
+  model_segment?: string;
+  ranking_status?: string;
+  model_family?: string | null;
+  supersedes_model_id?: string | null;
+  zdr_available?: boolean | null;
+  snapshot_pinning?: string;
+  lifecycle_status?: string;
 }
 
 export interface BootstrapWinRowV3 {
@@ -849,4 +873,137 @@ export interface PublicationDqSummary {
   nScores: number;
   tierAbCount: number;
   tierAbPct: number;
+}
+
+export interface JudgeBiasAuditV3 {
+  schema_version: number;
+  engine_version: string;
+  data_as_of: string;
+  global_summary: {
+    total_scores: number;
+    llm_judged_count: number;
+    same_provider_count: number;
+    cross_provider_count: number;
+    same_provider_exposure_pct: number;
+  };
+  by_benchmark: Array<{
+    benchmark_slug: string;
+    benchmark_name: string;
+    judge_providers: string[];
+    llm_judged_count: number;
+    same_provider_count: number;
+    cross_provider_count: number;
+    same_provider_exposure_pct: number;
+    same_provider_mean: number | null;
+    cross_provider_mean: number | null;
+    mean_delta_pp: number | null;
+  }>;
+}
+
+export interface UpgradeRegressionRowV3 {
+  new_model_id: string;
+  new_model_name: string;
+  old_model_id: string;
+  old_model_name: string;
+  model_family: string | null;
+  benchmark_slug: string;
+  benchmark_name: string;
+  metric_family: string | null;
+  old_score: number;
+  new_score: number;
+  score_delta_pp: number;
+  tokens_ratio: number | null;
+  latency_ratio: number | null;
+  cost_ratio: number | null;
+  regression_flag: boolean;
+  token_bloat_flag: boolean;
+}
+
+export interface UpgradeRegressionsV3 {
+  schema_version: number;
+  engine_version: string;
+  data_as_of: string;
+  pair_count: number;
+  regression_count: number;
+  token_bloat_count: number;
+  comparisons: UpgradeRegressionRowV3[];
+}
+
+export interface WorkflowOpenClosedGapsV3 {
+  schema_version: number;
+  engine_version: string;
+  data_as_of: string;
+  domains: Array<{
+    clinical_domain: ClinicalDomain | string;
+    n_benchmarks: number;
+    n_paired_benchmarks: number;
+    median_gap_pp: number | null;
+    open_weight_parity_count: number;
+    benchmarks: Array<{
+      benchmark_slug: string;
+      benchmark_name: string;
+      metric_family: string | null;
+      best_proprietary: { model_id: string; model_name: string; score: number } | null;
+      best_open_weight: { model_id: string; model_name: string; score: number } | null;
+      gap_pp: number | null;
+      mde_80_pp: number | null;
+      exceeds_binomial_mde: boolean | null;
+    }>;
+  }>;
+}
+
+export interface CoverageGapsV3 {
+  schema_version: number;
+  engine_version: string;
+  data_as_of: string;
+  total_active_benchmarks: number;
+  domain_by_region: Record<string, Record<string, number>>;
+  domain_by_risk: Record<string, Record<string, number>>;
+  equity_counts: {
+    has_demographic_subgroups: number;
+    has_adversarial_sycophancy: number;
+    pediatric_included: number;
+    non_english_count: number;
+    english_only_count: number;
+  };
+  white_space_gaps: Array<{
+    gap_id: string;
+    category: string;
+    severity: string;
+    clinical_domain: string;
+    dimension: string;
+    active_count: number;
+    summary: string;
+  }>;
+}
+
+export interface FrontierVelocityV3 {
+  schema_version: number;
+  engine_version: string;
+  data_as_of: string;
+  benchmarks: Array<{
+    benchmark_slug: string;
+    benchmark_name: string;
+    proprietary_sota_latest: number | null;
+    open_weight_sota_latest: number | null;
+    proprietary_velocity_pp_per_quarter: number | null;
+    open_weight_velocity_pp_per_quarter: number | null;
+  }>;
+}
+
+export interface SnapshotDiffV3 {
+  schema_version: number;
+  engine_version: string;
+  data_as_of: string;
+  baseline_version: string;
+  benchmarks_added: string[];
+  models_added: string[];
+  score_delta: number;
+  open_weight_ranked_delta: number;
+  claims_vs_replications_added: number;
+  min_vertex_cut_delta: number;
+  totals: {
+    baseline: Record<string, number>;
+    current: Record<string, number>;
+  };
 }

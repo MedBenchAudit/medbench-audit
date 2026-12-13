@@ -151,6 +151,91 @@
         }
       }
     },
+    "/api/v3/judge_bias_audit.json": {
+      "get": {
+        "summary": "LLM-Judge Same-Provider Conflict Exposure Audit",
+        "responses": {
+          "200": {
+            "description": "Static artifact served over CDN (application/json).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/upgrade_regressions.json": {
+      "get": {
+        "summary": "Model Lineage Upgrade Regressions & Token Bloat Ratios",
+        "responses": {
+          "200": {
+            "description": "Static artifact served over CDN (application/json).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/workflow_open_vs_closed_gaps.json": {
+      "get": {
+        "summary": "Best Proprietary vs Open-Weight Gaps by Clinical Workflow Domain",
+        "responses": {
+          "200": {
+            "description": "Static artifact served over CDN (application/json).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/coverage_gaps.json": {
+      "get": {
+        "summary": "Field White-Space Coverage Gaps Across Region, Risk Tier & Equity",
+        "responses": {
+          "200": {
+            "description": "Static artifact served over CDN (application/json).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/frontier_velocity.json": {
+      "get": {
+        "summary": "Chronological Frontier SOTA Envelopes & Quarterly Velocity",
+        "responses": {
+          "200": {
+            "description": "Static artifact served over CDN (application/json).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v3/openapi.json": {
       "get": {
         "summary": "OpenAPI 3.1.0 Specification",

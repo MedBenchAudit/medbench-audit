@@ -216,7 +216,17 @@
       "replication_integrity": 8.5,
       "execution_rationale": "5,000 multi-turn healthcare dialogues graded against 48,562 physician-authored rubric items without live EHR tools.",
       "replication_rationale": "Widely replicated by Artificial Analysis, Inspect AI, and academic papers with transparent judge documentation."
-    }
+    },
+    "clinical_domain": "clinical_reasoning_diagnosis",
+    "languages": [
+      "en"
+    ],
+    "geographic_region": "global_multiregion",
+    "regulatory_risk_tier": "clinical_decision_support",
+    "clinician_baseline_type": "consensus_panel",
+    "has_demographic_subgroups": true,
+    "has_adversarial_sycophancy": true,
+    "pediatric_included": true
   },
   "computed": {
     "raw_composite": 7.15,
@@ -231,7 +241,7 @@
     "saturated_date": null,
     "max_harness_discrepancy_pp": 0.2,
     "warning_chips": [],
-    "rank": 22,
+    "rank": 23,
     "default_pool": "clean",
     "n_scored": 18
   },

@@ -1,4 +1,3 @@
-# MedBench Audit — Verified evaluation score records for claude-fable-5-2
 schema_version: 2
 model_id: claude-fable-5-2
 records:
@@ -25,6 +24,8 @@ records:
   cost_per_task_usd: null
   evidence_tier: B
   sample_size_n: 5000
+  eval_protocol:
+    judge_model_id: gpt-4.1
 - benchmark_slug: healthbench-professional
   raw_score: 68.1
   length_adjusted_score: 68.1
@@ -48,27 +49,29 @@ records:
   cost_per_task_usd: null
   evidence_tier: B
   sample_size_n: 525
+  eval_protocol:
+    judge_model_id: gpt-4.1
 - benchmark_slug: mlcr-aa
-  raw_score: 43.9
+  raw_score: 43.89
   length_adjusted_score: null
   harness_range_pp: null
   metric: Pass Rate (%)
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
-  evaluated_at: '2026-12-05'
+  evaluated_at: '2026-12-02'
   n_runs: 1
   ci_low: null
   ci_high: null
   stderr: null
+  evaluator_org: Artificial Analysis
+  inference_provider: artificial_analysis
+  latency_sec_median: 117.96
+  cost_per_task_usd: null
   provenance_sha256: null
   verification_status: verified
   source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
-  notes: 'MLCR-AA Pass Rate (43.9%) — #1 overall on Artificial Analysis private held-out medical record
-    benchmark (Dec 2026 snapshot).'
-  evaluator_org: Artificial Analysis
-  latency_sec_median: null
-  cost_per_task_usd: null
+  notes: Artificial Analysis MLCR-AA verified Pass Rate (43.9%).
   evidence_tier: B
   sample_size_n: null
 - benchmark_slug: realm-pathology
@@ -93,3 +96,27 @@ records:
   cost_per_task_usd: null
   evidence_tier: A
   sample_size_n: 50
+- benchmark_slug: healthbench-professional
+  raw_score: 71.1
+  length_adjusted_score: 67.66
+  harness_range_pp: null
+  metric: Length-Adjusted Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-05'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Artificial Analysis
+  inference_provider: artificial_analysis
+  eval_protocol:
+    judge_model_id: gpt-4.1
+    scaffold_type: single_turn
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://artificialanalysis.ai/evaluations/healthbench
+  notes: Artificial Analysis HealthBench Professional run (raw 71.1%, length-adjusted 67.66%).
+  evidence_tier: B
+  sample_size_n: 525

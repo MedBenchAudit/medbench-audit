@@ -156,3 +156,12 @@ v3:
     replication_rationale: Held-out Fireworks SII suite reporting 3 independent runs and bootstrap bounds
       per evaluated model.
   metric_family: binomial_proportion
+  clinical_domain: multimodal_specialty
+  languages:
+  - en
+  geographic_region: us_centric
+  regulatory_risk_tier: clinical_decision_support
+  clinician_baseline_type: none
+  has_demographic_subgroups: true
+  has_adversarial_sycophancy: false
+  pediatric_included: false

@@ -1,4 +1,3 @@
-# MedBench Audit model
 schema_version: 2
 id: o3
 name: o3
@@ -34,3 +33,7 @@ v3:
   deployment_profile: api_baa
   effective_from: '2025-04-01'
   effective_to: null
+  model_family: o3
+  zdr_available: true
+  snapshot_pinning: pinned_api_snapshot
+  lifecycle_status: active

@@ -1,4 +1,3 @@
-# MedBench Audit — Verified Wave 3 model (Sage-Med-Preview)
 schema_version: 2
 id: sage-med-preview
 name: Sage-Med-Preview
@@ -35,3 +34,7 @@ v3:
   deployment_profile: single_gpu_hospital
   effective_from: '2026-11-27'
   effective_to: null
+  model_family: sage-med
+  zdr_available: true
+  snapshot_pinning: immutable_weights
+  lifecycle_status: active

@@ -1,0 +1,34 @@
+schema_version: 2
+id: gpt-5-1
+name: GPT-5.1
+developer: OpenAI
+open_weight: false
+license: Proprietary API
+parameter_count_b: null
+vram_gb: null
+vram_basis: null
+input_modalities:
+- text
+- image
+release_date: '2025-11-13'
+homepage_url: https://www.vals.ai/models/openai_gpt-5.1-2025-11-13
+cohort: 2025-baseline
+input_cost_per_1m_usd: 1.25
+output_cost_per_1m_usd: 10.0
+hipaa_baa_posture: enterprise_api
+deployment_tier: api_only
+license_spdx: Proprietary
+verification_status: verified
+source_url: https://www.vals.ai/models/openai_gpt-5.1-2025-11-13
+notes: GPT-5.1 (OpenAI) verified across Vals AI and/or Stanford ARISE MAST clinical leaderboards.
+v3:
+  vision_capable: true
+  tool_calling_capable: true
+  deployment_profile: api_baa
+  effective_from: '2025-11-13'
+  effective_to: null
+  model_family: gpt-5
+  supersedes_model_id: gpt-5
+  zdr_available: true
+  snapshot_pinning: pinned_api_snapshot
+  lifecycle_status: active

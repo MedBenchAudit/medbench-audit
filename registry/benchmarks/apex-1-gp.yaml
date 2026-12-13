@@ -159,3 +159,12 @@ v3:
     replication_rationale: Multi-run Fireworks SII independent replications (4 runs per model) with published
       95% confidence bounds.
   metric_family: rubric_score
+  clinical_domain: clinical_reasoning_diagnosis
+  languages:
+  - en
+  geographic_region: us_centric
+  regulatory_risk_tier: clinical_decision_support
+  clinician_baseline_type: unassisted_generalist
+  has_demographic_subgroups: false
+  has_adversarial_sycophancy: false
+  pediatric_included: true

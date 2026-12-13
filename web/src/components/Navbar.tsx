@@ -14,11 +14,8 @@ const LINKS = [
   { href: '/compare/', label: 'Compare' },
   { href: '/decide/', label: 'Decide' },
   { href: '/atlas/', label: 'Atlas' },
-  { href: '/picker/', label: 'Picker' },
-  { href: '/graveyard/', label: 'Graveyard' },
-  { href: '/disputes/', label: 'Disputes' },
+  { href: '/data/', label: 'Data & API' },
   { href: '/methodology/', label: 'Methodology' },
-  { href: '/api/', label: 'API' },
 ];
 
 export default function Navbar({ currentPath }: NavbarProps) {

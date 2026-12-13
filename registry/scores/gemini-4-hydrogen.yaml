@@ -1,4 +1,3 @@
-# MedBench Audit — Verified evaluation score records for gemini-4-hydrogen
 schema_version: 2
 model_id: gemini-4-hydrogen
 records:
@@ -10,7 +9,7 @@ records:
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
-  evaluated_at: '2026-10-15'
+  evaluated_at: '2026-11-20'
   n_runs: 3
   ci_low: null
   ci_high: null
@@ -24,6 +23,7 @@ records:
   notes: Fireworks SII RCM-Bench-1 verified score (92.91%) over 97 tasks x 3 runs (Google Vertex).
   evidence_tier: A
   sample_size_n: 97
+  inference_provider: fireworks
 - benchmark_slug: realm-pathology
   raw_score: 79.16
   length_adjusted_score: null
@@ -46,3 +46,50 @@ records:
   notes: micro1 REALM-Pathology mean reward (79.16% across 50 pathology tasks × 3 rollouts).
   evidence_tier: A
   sample_size_n: 50
+- benchmark_slug: mlcr-aa
+  raw_score: 21.11
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Pass Rate (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-02'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Artificial Analysis
+  inference_provider: artificial_analysis
+  latency_sec_median: 88.6
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
+  notes: Artificial Analysis MLCR-AA verified Pass Rate (21.1%).
+  evidence_tier: B
+  sample_size_n: null
+- benchmark_slug: healthbench-professional
+  raw_score: 71.38
+  length_adjusted_score: 60.56
+  harness_range_pp: null
+  metric: Length-Adjusted Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-05'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Artificial Analysis
+  inference_provider: artificial_analysis
+  eval_protocol:
+    judge_model_id: gpt-4.1
+    scaffold_type: single_turn
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://artificialanalysis.ai/evaluations/healthbench
+  notes: Artificial Analysis HealthBench Professional run (raw 71.38%, length-adjusted 60.56%).
+  evidence_tier: B
+  sample_size_n: 525

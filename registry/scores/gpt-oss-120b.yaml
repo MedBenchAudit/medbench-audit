@@ -1,4 +1,3 @@
-# MedBench Audit — Verified evaluation score records for gpt-oss-120b
 schema_version: 2
 model_id: gpt-oss-120b
 records:
@@ -24,6 +23,8 @@ records:
   cost_per_task_usd: null
   evidence_tier: C
   sample_size_n: 5000
+  eval_protocol:
+    judge_model_id: gpt-4.1
 - benchmark_slug: healthbench-hard
   raw_score: 30.0
   length_adjusted_score: null
@@ -46,6 +47,8 @@ records:
   cost_per_task_usd: null
   evidence_tier: C
   sample_size_n: 1000
+  eval_protocol:
+    judge_model_id: gpt-4.1
 - benchmark_slug: patientagentbench
   raw_score: 69.0
   length_adjusted_score: null

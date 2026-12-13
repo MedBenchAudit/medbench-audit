@@ -25,6 +25,10 @@
     <lastmod>2026-12-13</lastmod>
   </url>
   <url>
+    <loc>https://medbenchaudit.org/data/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
     <loc>https://medbenchaudit.org/picker/</loc>
     <lastmod>2026-12-13</lastmod>
   </url>
@@ -98,6 +102,10 @@
   </url>
   <url>
     <loc>https://medbenchaudit.org/benchmarks/med-halt/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://medbenchaudit.org/benchmarks/medagentbench-v2/</loc>
     <lastmod>2026-12-13</lastmod>
   </url>
   <url>

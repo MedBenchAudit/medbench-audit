@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LandingGateway, {
   type ClaimReplicationAlertItem,
+  type ForensicsHomeSummary,
   type FrontierCardItem,
   type IllusionBarItem,
   type RigorMetricsSummary,
@@ -13,9 +14,13 @@ import { trueIndexV2 } from '../lib/v2Data';
 import {
   bibtexCatalogV3,
   claimsVsReplicationsV3,
+  coverageGapsV3,
   decisionInputsV3,
   dqReportV3,
+  judgeBiasAuditV3,
+  upgradeRegressionsV3,
   v3Index,
+  workflowOpenClosedGapsV3,
 } from '../lib/v3Data';
 
 const { stats, benchmarks, models, scores, graveyard, true_index_default, discrepancies } =
@@ -309,6 +314,28 @@ const toSpecimenBench = (b: (typeof benchmarks)[number]): RubricSpecimenBench =>
 });
 
 const citationBibtex = bibtexCatalogV3.medbench_audit.bibtex;
+
+const topRegression = upgradeRegressionsV3.comparisons.find((c) => c.regression_flag) ?? null;
+const topWorkflowGap = [...workflowOpenClosedGapsV3.domains]
+  .filter((d) => d.median_gap_pp !== null)
+  .sort((a, b) => (b.median_gap_pp ?? 0) - (a.median_gap_pp ?? 0))[0] ?? null;
+const topCoverageGap = coverageGapsV3.white_space_gaps[0] ?? null;
+
+const forensicsSummary: ForensicsHomeSummary = {
+  judgeExposurePct: judgeBiasAuditV3.global_summary.same_provider_exposure_pct,
+  judgeSameCount: judgeBiasAuditV3.global_summary.same_provider_count,
+  judgeTotalCount: judgeBiasAuditV3.global_summary.llm_judged_count,
+  regressionCount: upgradeRegressionsV3.regression_count,
+  regressionPairCount: upgradeRegressionsV3.pair_count,
+  topRegressionLabel: topRegression
+    ? `${topRegression.old_model_name} → ${topRegression.new_model_name} (${topRegression.score_delta_pp.toFixed(1)} pp on ${topRegression.benchmark_name})`
+    : null,
+  topWorkflowDomain: topWorkflowGap
+    ? `${topWorkflowGap.clinical_domain.replace(/_/g, ' ')} (+${topWorkflowGap.median_gap_pp?.toFixed(1)} pp prop vs open)`
+    : null,
+  whiteSpaceGapCount: coverageGapsV3.white_space_gaps.length,
+  topWhiteSpaceLabel: topCoverageGap?.summary ?? null,
+};
 ---
 
 <BaseLayout
@@ -331,5 +358,6 @@ const citationBibtex = bibtexCatalogV3.medbench_audit.bibtex;
     spotlights={spotlights}
     trueIndexSample={trueIndexSample}
     citationBibtex={citationBibtex}
+    forensicsSummary={forensicsSummary}
   />
 </BaseLayout>

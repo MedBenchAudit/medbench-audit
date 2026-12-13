@@ -1,0 +1,909 @@
+{
+  "schema_version": 3,
+  "engine_version": "2.1.0",
+  "data_as_of": "2026-12-13",
+  "benchmarks": [
+    {
+      "benchmark_slug": "agentclinic",
+      "benchmark_name": "AgentClinic",
+      "proprietary_sota_latest": 65.8,
+      "open_weight_sota_latest": 58.1,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2025-07-08",
+          "model_id": "o3",
+          "score": 65.8
+        }
+      ],
+      "open_weight_envelope": [
+        {
+          "date": "2025-07-08",
+          "model_id": "deepseek-r1",
+          "score": 58.1
+        }
+      ]
+    },
+    {
+      "benchmark_slug": "agentehr",
+      "benchmark_name": "AgentEHR",
+      "proprietary_sota_latest": 26.13,
+      "open_weight_sota_latest": 24.48,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2026-01-20",
+          "model_id": "gpt-5-mini",
+          "score": 26.13
+        }
+      ],
+      "open_weight_envelope": [
+        {
+          "date": "2026-01-20",
+          "model_id": "qwen3-235b-a22b",
+          "score": 24.48
+        }
+      ]
+    },
+    {
+      "benchmark_slug": "apex-1-gp",
+      "benchmark_name": "APEX-1 GP",
+      "proprietary_sota_latest": 73.04,
+      "open_weight_sota_latest": 64.35,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2026-10-01",
+          "model_id": "claude-opus-5-5",
+          "score": 73.04
+        }
+      ],
+      "open_weight_envelope": [
+        {
+          "date": "2026-10-01",
+          "model_id": "deepseek-v4-1-flash",
+          "score": 56.18
+        },
+        {
+          "date": "2026-12-01",
+          "model_id": "kimi-k3",
+          "score": 64.35
+        }
+      ]
+    },
+    {
+      "benchmark_slug": "bedside-bench",
+      "benchmark_name": "Bedside Bench",
+      "proprietary_sota_latest": 94.6,
+      "open_weight_sota_latest": 94.3,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2026-11-04",
+          "model_id": "claude-opus-5",
+          "score": 94.6
+        }
+      ],
+      "open_weight_envelope": [
+        {
+          "date": "2026-10-22",
+          "model_id": "muse-spark-open",
+          "score": 94.3
+        }
+      ]
+    },
+    {
+      "benchmark_slug": "chi-bench",
+      "benchmark_name": "CHI-Bench",
+      "proprietary_sota_latest": 25.33,
+      "open_weight_sota_latest": 26.22,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2026-12-01",
+          "model_id": "claude-fable-5-1",
+          "score": 25.33
+        }
+      ],
+      "open_weight_envelope": [
+        {
+          "date": "2026-12-01",
+          "model_id": "lingsante-3-1-flash",
+          "score": 26.22
+        }
+      ]
+    },
+    {
+      "benchmark_slug": "clinhallu",
+      "benchmark_name": "ClinHallu",
+      "proprietary_sota_latest": 86.29,
+      "open_weight_sota_latest": 77.48,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2026-06-12",
+          "model_id": "gemini-3-flash",
+          "score": 80.1
+        },
+        {
+          "date": "2026-11-27",
+          "model_id": "gpt-6-2-sol",
+          "score": 86.29
+        }
+      ],
+      "open_weight_envelope": [
+        {
+          "date": "2026-11-27",
+          "model_id": "sage-med-preview",
+          "score": 77.48
+        }
+      ]
+    },
+    {
+      "benchmark_slug": "dayjob-healthcare",
+      "benchmark_name": "DayJob Healthcare",
+      "proprietary_sota_latest": 25.2,
+      "open_weight_sota_latest": null,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2026-10-01",
+          "model_id": "claude-opus-5-5",
+          "score": 25.2
+        }
+      ],
+      "open_weight_envelope": []
+    },
+    {
+      "benchmark_slug": "disease-odyssey",
+      "benchmark_name": "Disease Odyssey",
+      "proprietary_sota_latest": 74.48,
+      "open_weight_sota_latest": 55.6,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2026-12-05",
+          "model_id": "gpt-6-astra",
+          "score": 74.48
+        }
+      ],
+      "open_weight_envelope": [
+        {
+          "date": "2026-12-05",
+          "model_id": "inkling-2-small",
+          "score": 55.6
+        }
+      ]
+    },
+    {
+      "benchmark_slug": "fhir-agentbench",
+      "benchmark_name": "FHIR-AgentBench",
+      "proprietary_sota_latest": 50.0,
+      "open_weight_sota_latest": 47.0,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2025-09-12",
+          "model_id": "o4-mini",
+          "score": 50.0
+        }
+      ],
+      "open_weight_envelope": [
+        {
+          "date": "2025-09-12",
+          "model_id": "qwen3-32b",
+          "score": 47.0
+        }
+      ]
+    },
+    {
+      "benchmark_slug": "healthadminbench",
+      "benchmark_name": "HealthAdminBench",
+      "proprietary_sota_latest": 54.6,
+      "open_weight_sota_latest": 41.98,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2026-11-07",
+          "model_id": "gemini-4-argon",
+          "score": 46.17
+        },
+        {
+          "date": "2026-12-05",
+          "model_id": "claude-opus-5-5",
+          "score": 54.6
+        }
+      ],
+      "open_weight_envelope": [
+        {
+          "date": "2026-11-07",
+          "model_id": "glm-5-3-flash",
+          "score": 41.98
+        }
+      ]
+    },
+    {
+      "benchmark_slug": "healthbench",
+      "benchmark_name": "HealthBench",
+      "proprietary_sota_latest": 67.2,
+      "open_weight_sota_latest": 57.6,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2025-05-13",
+          "model_id": "o3",
+          "score": 60.0
+        },
+        {
+          "date": "2025-08-07",
+          "model_id": "gpt-5",
+          "score": 67.2
+        }
+      ],
+      "open_weight_envelope": [
+        {
+          "date": "2025-08-05",
+          "model_id": "gpt-oss-120b",
+          "score": 57.6
+        }
+      ]
+    },
+    {
+      "benchmark_slug": "healthbench-hard",
+      "benchmark_name": "HealthBench Hard",
+      "proprietary_sota_latest": 46.2,
+      "open_weight_sota_latest": 30.0,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2025-08-07",
+          "model_id": "gpt-5",
+          "score": 46.2
+        }
+      ],
+      "open_weight_envelope": [
+        {
+          "date": "2025-08-05",
+          "model_id": "gpt-oss-120b",
+          "score": 30.0
+        }
+      ]
+    },
+    {
+      "benchmark_slug": "healthbench-professional",
+      "benchmark_name": "HealthBench Professional",
+      "proprietary_sota_latest": 75.1,
+      "open_weight_sota_latest": 65.72,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2026-11-01",
+          "model_id": "gpt-5-6-sol",
+          "score": 58.83
+        },
+        {
+          "date": "2026-12-01",
+          "model_id": "qwen4-max",
+          "score": 60.0
+        },
+        {
+          "date": "2026-12-05",
+          "model_id": "gemini-4-neon",
+          "score": 75.1
+        }
+      ],
+      "open_weight_envelope": [
+        {
+          "date": "2026-11-01",
+          "model_id": "muse-spark-open",
+          "score": 57.35
+        },
+        {
+          "date": "2026-11-04",
+          "model_id": "kimi-k3-1-pro",
+          "score": 57.56
+        },
+        {
+          "date": "2026-12-01",
+          "model_id": "lingsante-3-1-flash",
+          "score": 65.72
+        }
+      ]
+    },
+    {
+      "benchmark_slug": "kormedmcqa",
+      "benchmark_name": "KorMedMCQA",
+      "proprietary_sota_latest": 98.9,
+      "open_weight_sota_latest": 83.4,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2026-11-29",
+          "model_id": "claude-opus-5-5",
+          "score": 98.9
+        }
+      ],
+      "open_weight_envelope": [
+        {
+          "date": "2026-11-29",
+          "model_id": "cloudflare-clef-27b",
+          "score": 83.4
+        }
+      ]
+    },
+    {
+      "benchmark_slug": "med-halt",
+      "benchmark_name": "Med-HALT",
+      "proprietary_sota_latest": null,
+      "open_weight_sota_latest": null,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [],
+      "open_weight_envelope": []
+    },
+    {
+      "benchmark_slug": "medagentbench-v2",
+      "benchmark_name": "MedAgentBench v2",
+      "proprietary_sota_latest": 74.1,
+      "open_weight_sota_latest": 83.3,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2026-04-22",
+          "model_id": "claude-opus-4-6",
+          "score": 74.1
+        }
+      ],
+      "open_weight_envelope": [
+        {
+          "date": "2026-04-22",
+          "model_id": "deepseek-v4-pro",
+          "score": 83.3
+        }
+      ]
+    },
+    {
+      "benchmark_slug": "medcalc-bench",
+      "benchmark_name": "MedCalc-Bench",
+      "proprietary_sota_latest": null,
+      "open_weight_sota_latest": null,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [],
+      "open_weight_envelope": []
+    },
+    {
+      "benchmark_slug": "medcode",
+      "benchmark_name": "MedCode",
+      "proprietary_sota_latest": 63.57,
+      "open_weight_sota_latest": 51.31,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2026-12-03",
+          "model_id": "claude-opus-5",
+          "score": 63.57
+        }
+      ],
+      "open_weight_envelope": [
+        {
+          "date": "2026-12-03",
+          "model_id": "muse-spark-open",
+          "score": 51.31
+        }
+      ]
+    },
+    {
+      "benchmark_slug": "meddm-bench",
+      "benchmark_name": "MedDM-Bench",
+      "proprietary_sota_latest": 76.7,
+      "open_weight_sota_latest": 72.43,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2026-12-03",
+          "model_id": "gpt-6-1-sol",
+          "score": 76.7
+        }
+      ],
+      "open_weight_envelope": [
+        {
+          "date": "2026-12-03",
+          "model_id": "glm-5-3-flash",
+          "score": 72.43
+        }
+      ]
+    },
+    {
+      "benchmark_slug": "medhelm",
+      "benchmark_name": "MedHELM",
+      "proprietary_sota_latest": 72.1,
+      "open_weight_sota_latest": 49.7,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2025-08-07",
+          "model_id": "gpt-5",
+          "score": 70.3
+        },
+        {
+          "date": "2026-11-23",
+          "model_id": "gpt-6-1-sol",
+          "score": 72.1
+        }
+      ],
+      "open_weight_envelope": [
+        {
+          "date": "2025-05-26",
+          "model_id": "llama-3-3-70b",
+          "score": 30.0
+        },
+        {
+          "date": "2026-11-23",
+          "model_id": "muse-spark-open",
+          "score": 49.7
+        }
+      ]
+    },
+    {
+      "benchmark_slug": "medmcqa",
+      "benchmark_name": "MedMCQA",
+      "proprietary_sota_latest": 93.64,
+      "open_weight_sota_latest": 92.95,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2025-07-08",
+          "model_id": "o3",
+          "score": 83.3
+        },
+        {
+          "date": "2026-11-27",
+          "model_id": "gpt-6-2-sol",
+          "score": 93.64
+        }
+      ],
+      "open_weight_envelope": [
+        {
+          "date": "2025-03-10",
+          "model_id": "llama-3-3-70b",
+          "score": 71.3
+        },
+        {
+          "date": "2025-07-08",
+          "model_id": "deepseek-r1",
+          "score": 78.8
+        },
+        {
+          "date": "2026-11-27",
+          "model_id": "lingsante-3-1-air-vl",
+          "score": 92.95
+        }
+      ]
+    },
+    {
+      "benchmark_slug": "medqa-usmle",
+      "benchmark_name": "MedQA (USMLE)",
+      "proprietary_sota_latest": 96.9,
+      "open_weight_sota_latest": 94.58,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2025-07-08",
+          "model_id": "o3",
+          "score": 93.3
+        },
+        {
+          "date": "2026-11-27",
+          "model_id": "gpt-6-2-sol",
+          "score": 96.62
+        },
+        {
+          "date": "2026-11-29",
+          "model_id": "gemini-3-8-flash",
+          "score": 96.9
+        }
+      ],
+      "open_weight_envelope": [
+        {
+          "date": "2025-03-10",
+          "model_id": "llama-3-3-70b",
+          "score": 76.8
+        },
+        {
+          "date": "2025-07-08",
+          "model_id": "deepseek-r1",
+          "score": 90.1
+        },
+        {
+          "date": "2026-11-27",
+          "model_id": "lingsante-3-1-air-vl",
+          "score": 94.58
+        }
+      ]
+    },
+    {
+      "benchmark_slug": "medr-bench",
+      "benchmark_name": "MedR-Bench",
+      "proprietary_sota_latest": 66.88,
+      "open_weight_sota_latest": 69.07,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2026-11-27",
+          "model_id": "gpt-6-2-sol",
+          "score": 66.88
+        }
+      ],
+      "open_weight_envelope": [
+        {
+          "date": "2026-11-27",
+          "model_id": "lingsante-3-1-air-vl",
+          "score": 69.07
+        }
+      ]
+    },
+    {
+      "benchmark_slug": "medscribe",
+      "benchmark_name": "MedScribe",
+      "proprietary_sota_latest": 91.43,
+      "open_weight_sota_latest": 90.16,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2026-12-03",
+          "model_id": "claude-haiku-4-5",
+          "score": 85.23
+        },
+        {
+          "date": "2026-12-09",
+          "model_id": "claude-opus-5-5",
+          "score": 91.43
+        }
+      ],
+      "open_weight_envelope": [
+        {
+          "date": "2026-12-03",
+          "model_id": "muse-spark-open",
+          "score": 85.9
+        },
+        {
+          "date": "2026-12-09",
+          "model_id": "inkling-2-small",
+          "score": 90.16
+        }
+      ]
+    },
+    {
+      "benchmark_slug": "medxpertqa-mm",
+      "benchmark_name": "MedXpertQA (MM)",
+      "proprietary_sota_latest": 61.31,
+      "open_weight_sota_latest": 46.04,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2026-11-27",
+          "model_id": "gpt-6-2-sol",
+          "score": 61.31
+        }
+      ],
+      "open_weight_envelope": [
+        {
+          "date": "2026-11-27",
+          "model_id": "lingsante-3-1-air-vl",
+          "score": 46.04
+        }
+      ]
+    },
+    {
+      "benchmark_slug": "medxpertqa-text",
+      "benchmark_name": "MedXpertQA (Text)",
+      "proprietary_sota_latest": 72.3,
+      "open_weight_sota_latest": 64.14,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2026-11-27",
+          "model_id": "gpt-6-2-sol",
+          "score": 72.3
+        }
+      ],
+      "open_weight_envelope": [
+        {
+          "date": "2026-11-27",
+          "model_id": "lingsante-3-1-air-vl",
+          "score": 64.14
+        }
+      ]
+    },
+    {
+      "benchmark_slug": "metamedqa",
+      "benchmark_name": "MetaMedQA",
+      "proprietary_sota_latest": 82.7,
+      "open_weight_sota_latest": null,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2026-10-10",
+          "model_id": "gpt-6-sol",
+          "score": 82.7
+        }
+      ],
+      "open_weight_envelope": []
+    },
+    {
+      "benchmark_slug": "mlcr-aa",
+      "benchmark_name": "MLCR-AA",
+      "proprietary_sota_latest": 43.89,
+      "open_weight_sota_latest": 38.33,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2026-12-02",
+          "model_id": "claude-fable-5-2",
+          "score": 43.89
+        }
+      ],
+      "open_weight_envelope": [
+        {
+          "date": "2026-12-02",
+          "model_id": "kimi-k3-1-pro",
+          "score": 38.33
+        }
+      ]
+    },
+    {
+      "benchmark_slug": "mmlu-professional-medicine",
+      "benchmark_name": "MMLU Professional Medicine",
+      "proprietary_sota_latest": 96.3,
+      "open_weight_sota_latest": 95.6,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2025-07-08",
+          "model_id": "gemini-2-5-pro",
+          "score": 96.3
+        }
+      ],
+      "open_weight_envelope": [
+        {
+          "date": "2025-07-08",
+          "model_id": "deepseek-r1",
+          "score": 95.6
+        }
+      ]
+    },
+    {
+      "benchmark_slug": "patientagentbench",
+      "benchmark_name": "PatientAgentBench",
+      "proprietary_sota_latest": 85.0,
+      "open_weight_sota_latest": 69.0,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2026-07-28",
+          "model_id": "claude-opus-4-8",
+          "score": 85.0
+        }
+      ],
+      "open_weight_envelope": [
+        {
+          "date": "2026-07-28",
+          "model_id": "gpt-oss-120b",
+          "score": 69.0
+        }
+      ]
+    },
+    {
+      "benchmark_slug": "physicianbench",
+      "benchmark_name": "PhysicianBench",
+      "proprietary_sota_latest": 62.0,
+      "open_weight_sota_latest": 57.0,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2026-05-04",
+          "model_id": "gpt-5-5",
+          "score": 46.3
+        },
+        {
+          "date": "2026-09-01",
+          "model_id": "claude-opus-5",
+          "score": 50.0
+        },
+        {
+          "date": "2026-12-01",
+          "model_id": "claude-fable-5-1",
+          "score": 62.0
+        }
+      ],
+      "open_weight_envelope": [
+        {
+          "date": "2026-06-01",
+          "model_id": "kimi-k2-6",
+          "score": 17.0
+        },
+        {
+          "date": "2026-12-01",
+          "model_id": "lingsante-3-1-flash",
+          "score": 57.0
+        }
+      ]
+    },
+    {
+      "benchmark_slug": "protege-dermatology",
+      "benchmark_name": "Protege Dermatology",
+      "proprietary_sota_latest": 28.64,
+      "open_weight_sota_latest": 14.22,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2026-11-27",
+          "model_id": "gemini-4-carbon",
+          "score": 28.64
+        }
+      ],
+      "open_weight_envelope": [
+        {
+          "date": "2026-11-27",
+          "model_id": "inkling-2-small",
+          "score": 14.22
+        }
+      ]
+    },
+    {
+      "benchmark_slug": "pubmedqa",
+      "benchmark_name": "PubMedQA",
+      "proprietary_sota_latest": 80.6,
+      "open_weight_sota_latest": 81.0,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2025-07-08",
+          "model_id": "o3",
+          "score": 80.0
+        },
+        {
+          "date": "2026-11-27",
+          "model_id": "gpt-5-4",
+          "score": 80.6
+        }
+      ],
+      "open_weight_envelope": [
+        {
+          "date": "2025-03-10",
+          "model_id": "llama-3-3-70b",
+          "score": 78.1
+        },
+        {
+          "date": "2026-11-27",
+          "model_id": "sage-med-preview",
+          "score": 81.0
+        }
+      ]
+    },
+    {
+      "benchmark_slug": "rcm-bench-1",
+      "benchmark_name": "RCM-Bench-1",
+      "proprietary_sota_latest": 94.15,
+      "open_weight_sota_latest": 88.99,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2026-10-15",
+          "model_id": "claude-fable-5-1",
+          "score": 94.15
+        }
+      ],
+      "open_weight_envelope": [
+        {
+          "date": "2026-10-15",
+          "model_id": "deepseek-v4-1-flash",
+          "score": 88.99
+        }
+      ]
+    },
+    {
+      "benchmark_slug": "realm-pathology",
+      "benchmark_name": "REALM-Pathology",
+      "proprietary_sota_latest": 79.16,
+      "open_weight_sota_latest": 73.3,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2026-11-25",
+          "model_id": "gemini-4-hydrogen",
+          "score": 79.16
+        }
+      ],
+      "open_weight_envelope": [
+        {
+          "date": "2026-11-25",
+          "model_id": "kimi-k3-1-pro",
+          "score": 73.3
+        }
+      ]
+    },
+    {
+      "benchmark_slug": "shanghai-medbench-v4",
+      "benchmark_name": "MedBench v4",
+      "proprietary_sota_latest": 54.9,
+      "open_weight_sota_latest": null,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2025-11-18",
+          "model_id": "gpt-5",
+          "score": 54.9
+        }
+      ],
+      "open_weight_envelope": []
+    },
+    {
+      "benchmark_slug": "shanghai-medbench-v5",
+      "benchmark_name": "MedBench v5",
+      "proprietary_sota_latest": null,
+      "open_weight_sota_latest": null,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [],
+      "open_weight_envelope": []
+    },
+    {
+      "benchmark_slug": "whbench",
+      "benchmark_name": "WHBench",
+      "proprietary_sota_latest": 87.23,
+      "open_weight_sota_latest": 84.81,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2026-12-05",
+          "model_id": "claude-opus-5-5",
+          "score": 87.23
+        }
+      ],
+      "open_weight_envelope": [
+        {
+          "date": "2026-12-05",
+          "model_id": "muse-spark-open",
+          "score": 84.81
+        }
+      ]
+    }
+  ]
+}

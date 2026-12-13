@@ -200,7 +200,17 @@
       "replication_integrity": 8.5,
       "execution_rationale": "Long-horizon 60-80 step MCP tool execution across 20 interconnected healthcare payer/EHR apps with deterministic state grading.",
       "replication_rationale": "Independently benchmarked across 23 proprietary and open-weight models on InclusionMed under standardized CLI scaffolds."
-    }
+    },
+    "clinical_domain": "agentic_ehr_fhir",
+    "languages": [
+      "en"
+    ],
+    "geographic_region": "us_centric",
+    "regulatory_risk_tier": "clinical_decision_support",
+    "clinician_baseline_type": "none",
+    "has_demographic_subgroups": false,
+    "has_adversarial_sycophancy": false,
+    "pediatric_included": false
   },
   "computed": {
     "raw_composite": 8.55,
@@ -215,7 +225,7 @@
     "saturated_date": null,
     "max_harness_discrepancy_pp": null,
     "warning_chips": [],
-    "rank": 6,
+    "rank": 7,
     "default_pool": "clean",
     "n_scored": 18
   },

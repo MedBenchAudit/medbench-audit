@@ -1,0 +1,34 @@
+schema_version: 2
+id: muse-spark-1-3
+name: Muse Spark 1.3
+developer: Meta
+open_weight: false
+license: Proprietary API
+parameter_count_b: null
+vram_gb: null
+vram_basis: null
+input_modalities:
+- text
+- image
+release_date: '2026-11-20'
+homepage_url: https://medhelm.org/
+cohort: 2026-frontier
+input_cost_per_1m_usd: null
+output_cost_per_1m_usd: null
+hipaa_baa_posture: unknown
+deployment_tier: api_only
+license_spdx: Proprietary
+verification_status: verified
+source_url: https://medhelm.org/
+notes: Meta Muse Spark 1.3 verified on MedHELM v6.0.0 (0.660 mean win rate) and Vals AI SAFE-Teen.
+v3:
+  vision_capable: true
+  tool_calling_capable: true
+  deployment_profile: api_non_baa
+  effective_from: '2026-11-20'
+  effective_to: null
+  model_family: muse-spark
+  supersedes_model_id: muse-spark-1-2
+  zdr_available: false
+  snapshot_pinning: pinned_api_snapshot
+  lifecycle_status: active

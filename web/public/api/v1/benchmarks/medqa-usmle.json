@@ -274,7 +274,17 @@
       "replication_integrity": 6.0,
       "execution_rationale": "Static 1,273 USMLE multiple-choice test items with zero interactive workflow grounding.",
       "replication_rationale": "Extensive independent replications exist alongside documented web contamination and test-time compute inflation."
-    }
+    },
+    "clinical_domain": "static_exam_baseline",
+    "languages": [
+      "en"
+    ],
+    "geographic_region": "us_centric",
+    "regulatory_risk_tier": "clinical_decision_support",
+    "clinician_baseline_type": "none",
+    "has_demographic_subgroups": false,
+    "has_adversarial_sycophancy": false,
+    "pediatric_included": false
   },
   "computed": {
     "raw_composite": 2.5,
@@ -295,9 +305,9 @@
       "Vetoed",
       "Saturated"
     ],
-    "rank": 34,
+    "rank": 35,
     "default_pool": "exposed",
-    "n_scored": 20
+    "n_scored": 31
   },
   "bibtex": "@misc{medqa_usmle_2020,\n  title = {What Disease does this Patient Have? A Large-scale Open Domain Question Answering Dataset from Medical Exams},\n  author = {Di Jin and Eileen Pan and Nassim Oufattole and Wei-Hung Weng and Hanyi Fang and Peter Szolovits},\n  year = {2020},\n  eprint = {2009.13081},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2009.13081},\n}"
 }

@@ -329,6 +329,8 @@ class ScoreRecordV2(StrictModel):
     pass_k_value: int | None = Field(default=None, ge=2)
     reasoning_tokens_median: int | None = Field(default=None, ge=0)
     answer_tokens_median: int | None = Field(default=None, ge=0)
+    tokens_per_task_median: int | None = Field(default=None, ge=0)
+    inference_provider: str | None = None
     eval_protocol: EvalProtocol | None = None
     failure_modes: FailureModeBreakdown | None = None
     ece: float | None = Field(default=None, ge=0.0, le=1.0)

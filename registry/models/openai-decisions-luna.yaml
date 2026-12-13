@@ -40,3 +40,8 @@ v3:
   - score
   output_tokens_free: true
   aa_decision_index_v2_1: 60.25
+  model_family: openai-decisions
+  zdr_available: true
+  snapshot_pinning: pinned_api_snapshot
+  lifecycle_status: active
+  aa_symmetry_score: 54.88

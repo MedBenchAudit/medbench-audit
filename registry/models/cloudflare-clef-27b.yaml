@@ -41,3 +41,8 @@ v3:
   - noul
   output_tokens_free: true
   aa_decision_index_v2_1: 60.33
+  model_family: cloudflare-clef
+  zdr_available: true
+  snapshot_pinning: immutable_weights
+  lifecycle_status: active
+  aa_symmetry_score: 56.6

@@ -189,7 +189,17 @@
       "replication_integrity": 7.5,
       "execution_rationale": "Multi-turn LLM patient and measurement dialogue loop testing diagnostic inquiry without live FHIR servers.",
       "replication_rationale": "Open GitHub codebase replicated across peer papers, tempered by patient/judge simulator drift."
-    }
+    },
+    "clinical_domain": "agentic_ehr_fhir",
+    "languages": [
+      "en"
+    ],
+    "geographic_region": "us_centric",
+    "regulatory_risk_tier": "clinical_decision_support",
+    "clinician_baseline_type": "unassisted_specialist",
+    "has_demographic_subgroups": false,
+    "has_adversarial_sycophancy": false,
+    "pediatric_included": false
   },
   "computed": {
     "raw_composite": 4.65,
@@ -208,7 +218,7 @@
     "warning_chips": [
       "Vetoed"
     ],
-    "rank": 31,
+    "rank": 32,
     "default_pool": "exposed",
     "n_scored": 5
   },

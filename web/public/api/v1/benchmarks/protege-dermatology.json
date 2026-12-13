@@ -186,7 +186,17 @@
       "replication_integrity": 8.5,
       "execution_rationale": "504 multimodal clinical dermatology images paired with case histories evaluated against specialist-certified criteria.",
       "replication_rationale": "Held-out Fireworks SII suite reporting 3 independent runs and bootstrap bounds per evaluated model."
-    }
+    },
+    "clinical_domain": "multimodal_specialty",
+    "languages": [
+      "en"
+    ],
+    "geographic_region": "us_centric",
+    "regulatory_risk_tier": "clinical_decision_support",
+    "clinician_baseline_type": "none",
+    "has_demographic_subgroups": true,
+    "has_adversarial_sycophancy": false,
+    "pediatric_included": false
   },
   "computed": {
     "raw_composite": 8.4,
@@ -201,7 +211,7 @@
     "saturated_date": null,
     "max_harness_discrepancy_pp": null,
     "warning_chips": [],
-    "rank": 14,
+    "rank": 15,
     "default_pool": "clean",
     "n_scored": 6
   },

@@ -1,4 +1,3 @@
-# MedBench Audit — Verified evaluation score records for ling-3-0-flash-sante
 schema_version: 2
 model_id: ling-3-0-flash-sante
 records:
@@ -28,6 +27,7 @@ records:
   answer_tokens_median: 4397
   eval_protocol:
     scaffold_type: single_turn
+  inference_provider: vals_ai
 - benchmark_slug: medcode
   raw_score: 32.27
   length_adjusted_score: null
@@ -54,3 +54,4 @@ records:
   answer_tokens_median: 3431
   eval_protocol:
     scaffold_type: single_turn
+  inference_provider: vals_ai

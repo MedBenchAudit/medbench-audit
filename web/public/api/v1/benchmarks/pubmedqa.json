@@ -245,7 +245,17 @@
       "replication_integrity": 6.0,
       "execution_rationale": "1,000 yes/no/maybe biomedical abstract classification questions with no clinical workflow execution.",
       "replication_rationale": "Saturated and widely replicated over 2019-2025; sensitive to context-inclusion and prompt framing."
-    }
+    },
+    "clinical_domain": "static_exam_baseline",
+    "languages": [
+      "en"
+    ],
+    "geographic_region": "global_multiregion",
+    "regulatory_risk_tier": "admin_low_risk",
+    "clinician_baseline_type": "unassisted_specialist",
+    "has_demographic_subgroups": false,
+    "has_adversarial_sycophancy": false,
+    "pediatric_included": false
   },
   "computed": {
     "raw_composite": 2.2,
@@ -266,7 +276,7 @@
       "Vetoed",
       "Saturated"
     ],
-    "rank": 36,
+    "rank": 37,
     "default_pool": "exposed",
     "n_scored": 14
   },

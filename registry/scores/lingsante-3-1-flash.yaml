@@ -77,3 +77,4 @@ records:
   sample_size_n: 525
   eval_protocol:
     scaffold_type: single_turn
+    judge_model_id: gpt-4.1

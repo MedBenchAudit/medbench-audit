@@ -469,6 +469,31 @@
           "default": null,
           "title": "Answer Tokens Median"
         },
+        "tokens_per_task_median": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tokens Per Task Median"
+        },
+        "inference_provider": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Inference Provider"
+        },
         "eval_protocol": {
           "anyOf": [
             {

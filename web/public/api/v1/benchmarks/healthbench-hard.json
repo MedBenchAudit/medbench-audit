@@ -208,7 +208,17 @@
       "replication_integrity": 8.0,
       "execution_rationale": "Hardest 1,000 multi-turn clinical dialogues from HealthBench without executable EHR tool loops.",
       "replication_rationale": "Publicly open subset replicated independently, with score sensitivity tracked alongside full HealthBench."
-    }
+    },
+    "clinical_domain": "clinical_reasoning_diagnosis",
+    "languages": [
+      "en"
+    ],
+    "geographic_region": "global_multiregion",
+    "regulatory_risk_tier": "clinical_decision_support",
+    "clinician_baseline_type": "consensus_panel",
+    "has_demographic_subgroups": true,
+    "has_adversarial_sycophancy": true,
+    "pediatric_included": true
   },
   "computed": {
     "raw_composite": 7.05,
@@ -223,7 +233,7 @@
     "saturated_date": null,
     "max_harness_discrepancy_pp": null,
     "warning_chips": [],
-    "rank": 23,
+    "rank": 24,
     "default_pool": "none",
     "n_scored": 3
   },

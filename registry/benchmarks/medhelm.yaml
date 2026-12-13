@@ -186,3 +186,12 @@ v3:
     replication_rationale: Stanford CRFM reference implementation tracks cohort shifts openly with full
       run-level reproducibility logs.
   metric_family: pairwise_win_rate
+  clinical_domain: clinical_reasoning_diagnosis
+  languages:
+  - en
+  geographic_region: us_centric
+  regulatory_risk_tier: clinical_decision_support
+  clinician_baseline_type: consensus_panel
+  has_demographic_subgroups: false
+  has_adversarial_sycophancy: false
+  pediatric_included: false

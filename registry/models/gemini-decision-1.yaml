@@ -40,3 +40,8 @@ v3:
   - score
   output_tokens_free: true
   aa_decision_index_v2_1: 65.98
+  model_family: gemini-decision
+  zdr_available: true
+  snapshot_pinning: pinned_api_snapshot
+  lifecycle_status: active
+  aa_symmetry_score: 70.47

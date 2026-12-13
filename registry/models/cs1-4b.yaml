@@ -39,3 +39,7 @@ v3:
   - score
   output_tokens_free: true
   aa_decision_index_v2_1: null
+  model_family: cs1-4b
+  zdr_available: false
+  snapshot_pinning: pinned_api_snapshot
+  lifecycle_status: active

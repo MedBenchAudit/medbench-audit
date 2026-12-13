@@ -160,3 +160,13 @@ v3:
     replication_rationale: Private portal leaderboard prevents leakage, though self-reported or hosted
       runs limit third-party auditability.
   metric_family: composite_or_f1
+  clinical_domain: clinical_reasoning_diagnosis
+  languages:
+  - zh
+  - en
+  geographic_region: east_asia
+  regulatory_risk_tier: clinical_decision_support
+  clinician_baseline_type: none
+  has_demographic_subgroups: false
+  has_adversarial_sycophancy: false
+  pediatric_included: false

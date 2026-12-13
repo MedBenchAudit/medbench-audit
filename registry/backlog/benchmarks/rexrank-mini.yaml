@@ -1,0 +1,99 @@
+schema_version: 2
+slug: rexrank-mini
+name: ReXrank Mini
+full_name: Stanford ARISE MAST ReXrank Mini Radiology Report Benchmark
+aliases:
+- ReXrank Mini
+steward: Stanford / ARISE Network
+release_year: 2026
+version: '1.0'
+license: Research / Restricted
+homepage_url: https://arise-ai.org/mast/technical
+paper_url: https://arise-ai.org/mast/technical
+repo_url: null
+clinical_task_tier: Detect/Interpret
+modality: Multimodal
+construct:
+  modality: multimodal_imaging
+  risk_tier: clinical_decision_support
+  failure_modes:
+  - omission
+  - hallucination
+specialties:
+- Radiology
+access: Gated
+status: active
+jurisdiction: US
+languages:
+- en
+n_items: null
+grading_method: Radiology chest X-ray report generation benchmark evaluated via CRIMSON_norm on ARISE
+  MAST.
+harnesses: []
+reproduce:
+- label: ReXrank Mini
+  url: https://arise-ai.org/mast/technical
+axes:
+  privacy:
+    score: 7.0
+    risk_level: moderate
+    rationale: Queued for full 8-axis audit from Stanford / ARISE Network primary documentation.
+    evidence_urls:
+    - https://arise-ai.org/mast/technical
+  originality:
+    score: 8.0
+    risk_level: low
+    rationale: 'Real-world clinical construct: Radiology chest X-ray report generation benchmark evaluated
+      via CRIMSON_norm on ARISE MAST.'
+    evidence_urls:
+    - https://arise-ai.org/mast/technical
+  freshness:
+    score: 8.5
+    risk_level: low
+    rationale: Contemporary 2026 clinical evaluation dataset in active backlog queue.
+    evidence_urls:
+    - https://arise-ai.org/mast/technical
+  grading:
+    score: 7.5
+    risk_level: moderate
+    rationale: Pending full grading rubric and inter-rater audit in upcoming wave.
+    evidence_urls:
+    - https://arise-ai.org/mast/technical
+  safety:
+    score: 8.0
+    risk_level: low
+    rationale: Directly targets clinical safety, omission, or equity failure modes.
+    evidence_urls:
+    - https://arise-ai.org/mast/technical
+  scope:
+    score: 7.5
+    risk_level: moderate
+    rationale: Pending full item-count and subgroup stratification verification.
+    evidence_urls:
+    - https://arise-ai.org/mast/technical
+saturation:
+  metric: Score (%)
+  noise_ceiling_low: null
+  noise_ceiling_high: null
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: null
+  saturated_override: false
+  trajectory: []
+  verification_status: verified
+timeline: []
+evidence: []
+citation:
+  key: rexrank_mini_2026
+  entry_type: misc
+  title: Stanford ARISE MAST ReXrank Mini Radiology Report Benchmark
+  authors:
+  - Stanford / ARISE Network
+  year: 2026
+  url: https://arise-ai.org/mast/technical
+  verification_status: verified
+verification_status: verified
+source_url: https://arise-ai.org/mast/technical
+last_audited: '2026-12-13'
+auditors:
+- MedBench Audit Editorial

@@ -1,4 +1,3 @@
-# MedBench Audit — Verified evaluation score records for gemini-4-neon
 schema_version: 2
 model_id: gemini-4-neon
 records:
@@ -47,6 +46,8 @@ records:
   cost_per_task_usd: null
   evidence_tier: B
   sample_size_n: 5000
+  eval_protocol:
+    judge_model_id: gpt-4.1
 - benchmark_slug: healthbench-professional
   raw_score: 75.1
   length_adjusted_score: 64.1
@@ -70,27 +71,29 @@ records:
   cost_per_task_usd: null
   evidence_tier: B
   sample_size_n: 525
+  eval_protocol:
+    judge_model_id: gpt-4.1
 - benchmark_slug: mlcr-aa
-  raw_score: 31.7
+  raw_score: 31.67
   length_adjusted_score: null
   harness_range_pp: null
   metric: Pass Rate (%)
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
-  evaluated_at: '2026-12-05'
+  evaluated_at: '2026-12-02'
   n_runs: 1
   ci_low: null
   ci_high: null
   stderr: null
+  evaluator_org: Artificial Analysis
+  inference_provider: artificial_analysis
+  latency_sec_median: 135.76
+  cost_per_task_usd: null
   provenance_sha256: null
   verification_status: verified
   source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
-  notes: MLCR-AA Pass Rate (31.7%; Accuracy 46.1%, Completeness 51.7%) for Gemini 4 Neon (Xhigh) from
-    Artificial Analysis live evaluation payload.
-  evaluator_org: Artificial Analysis
-  latency_sec_median: null
-  cost_per_task_usd: null
+  notes: Artificial Analysis MLCR-AA verified Pass Rate (31.7%).
   evidence_tier: B
   sample_size_n: null
 - benchmark_slug: realm-pathology
@@ -115,3 +118,27 @@ records:
   cost_per_task_usd: null
   evidence_tier: A
   sample_size_n: 50
+- benchmark_slug: healthbench-professional
+  raw_score: 75.09
+  length_adjusted_score: 64.07
+  harness_range_pp: null
+  metric: Length-Adjusted Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-05'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Artificial Analysis
+  inference_provider: artificial_analysis
+  eval_protocol:
+    judge_model_id: gpt-4.1
+    scaffold_type: single_turn
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://artificialanalysis.ai/evaluations/healthbench
+  notes: Artificial Analysis HealthBench Professional run (raw 75.09%, length-adjusted 64.07%).
+  evidence_tier: B
+  sample_size_n: 525

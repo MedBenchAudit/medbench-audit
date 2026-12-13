@@ -1,4 +1,3 @@
-# MedBench Audit — Verified Wave 3 model (Qwen4 Max)
 schema_version: 2
 id: qwen4-max
 name: Qwen4 Max
@@ -35,3 +34,7 @@ v3:
   deployment_profile: api_non_baa
   effective_from: '2026-11-16'
   effective_to: null
+  model_family: qwen4-max
+  zdr_available: false
+  snapshot_pinning: pinned_api_snapshot
+  lifecycle_status: active

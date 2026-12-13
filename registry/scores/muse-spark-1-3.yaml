@@ -1,0 +1,24 @@
+schema_version: 2
+model_id: muse-spark-1-3
+records:
+- benchmark_slug: medhelm
+  raw_score: 66.0
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Mean Win Rate (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: helm
+  evaluated_at: '2026-11-23'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Stanford CRFM
+  inference_provider: medhelm_stanford
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://medhelm.org/
+  notes: Stanford MedHELM v6.0.0 verified mean win rate (0.660) for Muse Spark 1.3.
+  evidence_tier: B
+  sample_size_n: 121

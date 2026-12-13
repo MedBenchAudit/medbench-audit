@@ -147,3 +147,12 @@ v3:
     replication_rationale: Continuously evaluated by independent benchmark provider Vals AI across 110+
       models with standard errors and token logs.
   metric_family: rubric_score
+  clinical_domain: documentation_billing_ops
+  languages:
+  - en
+  geographic_region: us_centric
+  regulatory_risk_tier: admin_low_risk
+  clinician_baseline_type: consensus_panel
+  has_demographic_subgroups: false
+  has_adversarial_sycophancy: false
+  pediatric_included: false

@@ -144,3 +144,12 @@ v3:
     replication_rationale: Independent Fireworks SII benchmark across 28 frontier and open-weight models
       with token and cost provenance.
   metric_family: binomial_proportion
+  clinical_domain: documentation_billing_ops
+  languages:
+  - en
+  geographic_region: us_centric
+  regulatory_risk_tier: admin_low_risk
+  clinician_baseline_type: none
+  has_demographic_subgroups: false
+  has_adversarial_sycophancy: false
+  pediatric_included: false

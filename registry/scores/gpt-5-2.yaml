@@ -1,0 +1,120 @@
+schema_version: 2
+model_id: gpt-5-2
+records:
+- benchmark_slug: medscribe
+  raw_score: 84.39
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-09'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: 1.856
+  evaluator_org: Vals AI
+  inference_provider: vals_ai
+  latency_sec_median: 126.2
+  cost_per_task_usd: 0.115422
+  tokens_per_task_median: 13785
+  reasoning_tokens_median: 6132
+  answer_tokens_median: 1545
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medscribe
+  notes: Vals AI medscribe verified leaderboard run (84.39%).
+  evidence_tier: B
+  sample_size_n: 80
+- benchmark_slug: medcode
+  raw_score: 49.75
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Vals AI
+  inference_provider: vals_ai
+  latency_sec_median: null
+  cost_per_task_usd: null
+  tokens_per_task_median: null
+  reasoning_tokens_median: null
+  answer_tokens_median: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medcode
+  notes: Vals AI medcode verified leaderboard run (49.75%).
+  evidence_tier: B
+  sample_size_n: 165
+- benchmark_slug: medqa-usmle
+  raw_score: 93.95
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: 0.533
+  evaluator_org: Vals AI
+  inference_provider: vals_ai
+  latency_sec_median: 20.79
+  cost_per_task_usd: 0.022737
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medqa
+  notes: Vals AI MedQA USMLE verified leaderboard run (93.95%).
+  evidence_tier: B
+  sample_size_n: 1273
+- benchmark_slug: medagentbench-v2
+  raw_score: 67.3
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-04-22'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Stanford ARISE MAST
+  inference_provider: arise_mast
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://arise-ai.org/mast/technical
+  notes: Stanford ARISE MAST MedAgentBench v2 verified accuracy (67.3%).
+  evidence_tier: B
+  sample_size_n: 300
+- benchmark_slug: physicianbench
+  raw_score: 17.0
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Pass@1 (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-06-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Stanford ARISE MAST
+  inference_provider: arise_mast
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://arise-ai.org/mast/technical
+  notes: Stanford ARISE MAST PhysicianBench verified Pass@1 (17.0%).
+  evidence_tier: B
+  sample_size_n: 100

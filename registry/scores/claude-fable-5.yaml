@@ -1,0 +1,97 @@
+schema_version: 2
+model_id: claude-fable-5
+records:
+- benchmark_slug: medscribe
+  raw_score: 88.52
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-09'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: 1.945
+  evaluator_org: Vals AI
+  inference_provider: vals_ai
+  latency_sec_median: 119.47
+  cost_per_task_usd: 0.583239
+  tokens_per_task_median: 19026
+  reasoning_tokens_median: null
+  answer_tokens_median: 9340
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medscribe
+  notes: Vals AI medscribe verified leaderboard run (88.52%).
+  evidence_tier: B
+  sample_size_n: 80
+- benchmark_slug: medcode
+  raw_score: 56.07
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Vals AI
+  inference_provider: vals_ai
+  latency_sec_median: null
+  cost_per_task_usd: null
+  tokens_per_task_median: null
+  reasoning_tokens_median: null
+  answer_tokens_median: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medcode
+  notes: Vals AI medcode verified leaderboard run (56.07%).
+  evidence_tier: B
+  sample_size_n: 165
+- benchmark_slug: medagentbench-v2
+  raw_score: 58.7
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-09-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Stanford ARISE MAST
+  inference_provider: arise_mast
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://arise-ai.org/mast/technical
+  notes: Stanford ARISE MAST MedAgentBench v2 verified accuracy (58.7%).
+  evidence_tier: B
+  sample_size_n: 300
+- benchmark_slug: physicianbench
+  raw_score: 40.0
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Pass@1 (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-09-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Stanford ARISE MAST
+  inference_provider: arise_mast
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://arise-ai.org/mast/technical
+  notes: Stanford ARISE MAST PhysicianBench verified Pass@1 (40.0%).
+  evidence_tier: B
+  sample_size_n: 100

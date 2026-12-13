@@ -1,0 +1,41 @@
+schema_version: 2
+id: pplx-decider-flash-v1-3-4b
+name: Perplexity Decider Flash v1.3
+developer: Perplexity AI
+open_weight: true
+license: Apache 2.0
+parameter_count_b: 4.0
+vram_gb: 16
+vram_basis: 4B edge footprint
+input_modalities:
+- text
+release_date: '2026-12-01'
+homepage_url: https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index
+cohort: 2026-frontier
+input_cost_per_1m_usd: null
+output_cost_per_1m_usd: null
+hipaa_baa_posture: self_host_only
+deployment_tier: open_weights_single_gpu
+license_spdx: Apache-2.0
+verification_status: verified
+source_url: https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index
+notes: 'Perplexity Decider Flash v1.3 verified on Artificial Analysis Decision Index v2.1 (Dec 2026):
+  Index 64.07, AA-Symmetry 80.37.'
+v3:
+  vision_capable: false
+  tool_calling_capable: false
+  deployment_profile: edge_local
+  effective_from: '2026-12-01'
+  effective_to: null
+  model_paradigm: decision_classifier
+  decision_primitives:
+  - choice
+  - score
+  output_tokens_free: true
+  aa_decision_index_v2_1: 64.07
+  aa_symmetry_score: 80.37
+  model_family: pplx-decider-flash
+  supersedes_model_id: pplx-decider-flash-4b
+  zdr_available: true
+  snapshot_pinning: immutable_weights
+  lifecycle_status: active

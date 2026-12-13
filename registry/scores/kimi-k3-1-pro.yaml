@@ -1,28 +1,27 @@
-# MedBench Audit — Verified evaluation score records for kimi-k3-1-pro
 schema_version: 2
 model_id: kimi-k3-1-pro
 records:
 - benchmark_slug: mlcr-aa
-  raw_score: 38.3
+  raw_score: 38.33
   length_adjusted_score: null
   harness_range_pp: null
   metric: Pass Rate (%)
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
-  evaluated_at: '2026-12-05'
+  evaluated_at: '2026-12-02'
   n_runs: 1
   ci_low: null
   ci_high: null
   stderr: null
+  evaluator_org: Artificial Analysis
+  inference_provider: artificial_analysis
+  latency_sec_median: 164.62
+  cost_per_task_usd: null
   provenance_sha256: null
   verification_status: verified
   source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
-  notes: MLCR-AA Pass Rate (38.3%; Accuracy 93.9%, Completeness 39.4%) for Kimi K3.1 Pro from Artificial
-    Analysis live evaluation payload.
-  evaluator_org: Artificial Analysis
-  latency_sec_median: null
-  cost_per_task_usd: null
+  notes: Artificial Analysis MLCR-AA verified Pass Rate (38.3%).
   evidence_tier: B
   sample_size_n: null
 - benchmark_slug: healthbench-professional
@@ -48,6 +47,8 @@ records:
   cost_per_task_usd: null
   evidence_tier: A
   sample_size_n: 525
+  eval_protocol:
+    judge_model_id: gpt-4.1
 - benchmark_slug: healthadminbench
   raw_score: 40.25
   length_adjusted_score: null

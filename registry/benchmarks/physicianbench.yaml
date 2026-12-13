@@ -161,3 +161,12 @@ v3:
     replication_rationale: Stanford HealthRex primary paper and independent InclusionMed EHR agent runs
       publish transparent Pass@1 and Pass^3 results.
   metric_family: binomial_proportion
+  clinical_domain: clinical_reasoning_diagnosis
+  languages:
+  - en
+  geographic_region: us_centric
+  regulatory_risk_tier: clinical_decision_support
+  clinician_baseline_type: none
+  has_demographic_subgroups: false
+  has_adversarial_sycophancy: false
+  pediatric_included: false

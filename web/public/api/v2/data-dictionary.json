@@ -322,6 +322,13 @@
         "description": "Canonical primary score on Med-HALT (med-halt)."
       },
       {
+        "name": "medagentbench-v2",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on MedAgentBench v2 (medagentbench-v2)."
+      },
+      {
         "name": "medcalc-bench",
         "type": "float64",
         "unit": "percent (0-100)",

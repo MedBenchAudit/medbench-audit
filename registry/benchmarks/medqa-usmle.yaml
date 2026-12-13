@@ -221,3 +221,12 @@ v3:
     replication_rationale: Extensive independent replications exist alongside documented web contamination
       and test-time compute inflation.
   metric_family: binomial_proportion
+  clinical_domain: static_exam_baseline
+  languages:
+  - en
+  geographic_region: us_centric
+  regulatory_risk_tier: clinical_decision_support
+  clinician_baseline_type: none
+  has_demographic_subgroups: false
+  has_adversarial_sycophancy: false
+  pediatric_included: false

@@ -197,7 +197,17 @@
       "replication_integrity": 7.5,
       "execution_rationale": "Exact numeric tolerance verification on 1,047 medical calculation tasks with optional Python/tool calculation.",
       "replication_rationale": "Audited in follow-up replication studies uncovering open-book formula bugs and +49.5 pp calculator tool deltas."
-    }
+    },
+    "clinical_domain": "clinical_reasoning_diagnosis",
+    "languages": [
+      "en"
+    ],
+    "geographic_region": "us_centric",
+    "regulatory_risk_tier": "clinical_decision_support",
+    "clinician_baseline_type": "none",
+    "has_demographic_subgroups": false,
+    "has_adversarial_sycophancy": false,
+    "pediatric_included": false
   },
   "computed": {
     "raw_composite": 5.4,
@@ -216,7 +226,7 @@
     "warning_chips": [
       "Vetoed"
     ],
-    "rank": 29,
+    "rank": 30,
     "default_pool": "exposed",
     "n_scored": 0
   },

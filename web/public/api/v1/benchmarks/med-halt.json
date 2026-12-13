@@ -197,7 +197,17 @@
       "replication_integrity": 6.5,
       "execution_rationale": "Static single-turn hallucination stress-test prompts derived from legacy MCQ items.",
       "replication_rationale": "Publicly reproducible legacy codebase lacking contemporary length or prompt-sensitivity controls."
-    }
+    },
+    "clinical_domain": "safety_ethics_hallucination",
+    "languages": [
+      "en"
+    ],
+    "geographic_region": "global_multiregion",
+    "regulatory_risk_tier": "clinical_decision_support",
+    "clinician_baseline_type": "none",
+    "has_demographic_subgroups": false,
+    "has_adversarial_sycophancy": true,
+    "pediatric_included": false
   },
   "computed": {
     "raw_composite": 3.3,
@@ -216,7 +226,7 @@
     "warning_chips": [
       "Vetoed"
     ],
-    "rank": 33,
+    "rank": 34,
     "default_pool": "exposed",
     "n_scored": 0
   },

@@ -1,4 +1,3 @@
-# MedBench Audit — Verified Wave 3 model (Gemini 3.8 Flash)
 schema_version: 2
 id: gemini-3-8-flash
 name: Gemini 3.8 Flash
@@ -35,3 +34,8 @@ v3:
   deployment_profile: api_baa
   effective_from: '2026-09-02'
   effective_to: null
+  model_family: gemini-flash
+  supersedes_model_id: gemini-3-flash
+  zdr_available: true
+  snapshot_pinning: pinned_api_snapshot
+  lifecycle_status: active

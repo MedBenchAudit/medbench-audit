@@ -40,3 +40,7 @@ v3:
   - score
   output_tokens_free: true
   aa_decision_index_v2_1: 70.58
+  model_family: liquid-d1
+  zdr_available: false
+  snapshot_pinning: pinned_api_snapshot
+  lifecycle_status: active

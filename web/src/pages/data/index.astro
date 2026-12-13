@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DataHubInteractive from '../../components/DataHubInteractive';
+import {
+  coverageGapsV3,
+  dqReportV3,
+  judgeBiasAuditV3,
+  snapshotDiffV3,
+  upgradeRegressionsV3,
+  v3Index,
+  workflowOpenClosedGapsV3,
+} from '../../lib/v3Data';
+---
+
+<BaseLayout
+  title="Star-Schema Data Warehouse & Clinical Forensics Hub — MedBench Audit"
+  description="Download Apache Parquet and CSV star-schema tables, DuckDB/dbt/Snowflake/BigQuery manifests, and clinical forensics JSON datasets."
+>
+  <section class="mb-8 space-y-2">
+    <h1 class="font-display text-3xl font-extrabold tracking-tight text-[#08131A] sm:text-4xl dark:text-white">
+      Star-Schema Data Warehouse &amp; Forensics Hub
+    </h1>
+    <p class="max-w-3xl text-sm text-[#3D515C] sm:text-base dark:text-slate-400">
+      Reproducible <code class="font-mono">$0/mo</code> static Parquet tables, SQL/dbt manifests, and clinical forensics datasets covering{' '}
+      <strong class="tnum">{dqReportV3.table_row_counts.dim_benchmarks}</strong> audited benchmarks,{' '}
+      <strong class="tnum">{dqReportV3.table_row_counts.dim_models}</strong> models, and{' '}
+      <strong class="tnum">{dqReportV3.table_row_counts.fact_scores}</strong> primary-source scores.
+    </p>
+  </section>
+
+  <DataHubInteractive
+    client:load
+    v3Index={v3Index}
+    dqReport={dqReportV3}
+    snapshotDiff={snapshotDiffV3}
+    judgeAudit={judgeBiasAuditV3}
+    upgradeRegressions={upgradeRegressionsV3}
+    workflowGaps={workflowOpenClosedGapsV3}
+    coverageGaps={coverageGapsV3}
+  />
+
+  <script
+    type="application/ld+json"
+    is:inline
+    set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Dataset',
+      name: 'MedBench Audit v3 Clinical AI Benchmark Integrity Data Warehouse',
+      description:
+        'Open-science star-schema Parquet and JSON datasets auditing clinical AI benchmarks, contamination timing, Bradley-Terry rankings, judge-provider exposure, and lineage regressions.',
+      url: 'https://medbenchaudit.org/data/',
+      identifier: 'https://doi.org/10.5281/zenodo.25037360',
+      license: 'https://creativecommons.org/licenses/by/4.0/',
+      creator: {
+        '@type': 'Person',
+        name: 'Chetanya Malhotra',
+      },
+      distribution: [
+        {
+          '@type': 'DataDownload',
+          encodingFormat: 'application/vnd.apache.parquet',
+          contentUrl: 'https://medbenchaudit.org/api/v3/warehouse/fact_scores.parquet',
+        },
+        {
+          '@type': 'DataDownload',
+          encodingFormat: 'application/vnd.apache.parquet',
+          contentUrl: 'https://medbenchaudit.org/api/v3/warehouse/dim_benchmarks.parquet',
+        },
+        {
+          '@type': 'DataDownload',
+          encodingFormat: 'application/vnd.apache.parquet',
+          contentUrl: 'https://medbenchaudit.org/api/v3/warehouse/dim_models.parquet',
+        },
+      ],
+    })}
+  />
+</BaseLayout>

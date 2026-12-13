@@ -1,0 +1,34 @@
+schema_version: 2
+id: claude-sonnet-4-6
+name: Claude Sonnet 4.6
+developer: Anthropic
+open_weight: false
+license: Proprietary API
+parameter_count_b: null
+vram_gb: null
+vram_basis: null
+input_modalities:
+- text
+- image
+release_date: '2026-02-17'
+homepage_url: https://arise-ai.org/mast/technical
+cohort: 2026-frontier
+input_cost_per_1m_usd: 3.0
+output_cost_per_1m_usd: 15.0
+hipaa_baa_posture: enterprise_api
+deployment_tier: api_only
+license_spdx: Proprietary
+verification_status: verified
+source_url: https://arise-ai.org/mast/technical
+notes: Claude Sonnet 4.6 (Anthropic) verified across Vals AI and/or Stanford ARISE MAST clinical leaderboards.
+v3:
+  vision_capable: true
+  tool_calling_capable: true
+  deployment_profile: api_baa
+  effective_from: '2026-02-17'
+  effective_to: null
+  model_family: claude-sonnet
+  supersedes_model_id: claude-sonnet-4-5
+  zdr_available: true
+  snapshot_pinning: pinned_api_snapshot
+  lifecycle_status: active

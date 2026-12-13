@@ -162,3 +162,12 @@ v3:
     replication_rationale: Independently replicated across Fireworks SII, Artificial Analysis, InclusionMed,
       and OpenAI reference runs.
   metric_family: rubric_score
+  clinical_domain: clinical_reasoning_diagnosis
+  languages:
+  - en
+  geographic_region: global_multiregion
+  regulatory_risk_tier: clinical_decision_support
+  clinician_baseline_type: unassisted_specialist
+  has_demographic_subgroups: false
+  has_adversarial_sycophancy: false
+  pediatric_included: false

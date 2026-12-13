@@ -1,4 +1,3 @@
-# MedBench Audit — Verified Wave 3 model (Tencent Hy4)
 schema_version: 2
 id: tencent-hy4
 name: Tencent Hy4
@@ -35,3 +34,7 @@ v3:
   deployment_profile: cluster_self_host
   effective_from: '2026-10-29'
   effective_to: null
+  model_family: tencent-hy4
+  zdr_available: true
+  snapshot_pinning: immutable_weights
+  lifecycle_status: active

@@ -196,7 +196,17 @@
       "replication_integrity": 8.5,
       "execution_rationale": "Computer-use agent execution in realistic scheduling, insurance, and hospital admin software with deterministic UI state checks.",
       "replication_rationale": "Independently reproduced across 3-run Fireworks SII evaluations revealing stark 31 pp scaffold/protocol gaps."
-    }
+    },
+    "clinical_domain": "documentation_billing_ops",
+    "languages": [
+      "en"
+    ],
+    "geographic_region": "us_centric",
+    "regulatory_risk_tier": "admin_low_risk",
+    "clinician_baseline_type": "none",
+    "has_demographic_subgroups": false,
+    "has_adversarial_sycophancy": false,
+    "pediatric_included": false
   },
   "computed": {
     "raw_composite": 8.2,
@@ -211,7 +221,7 @@
     "saturated_date": null,
     "max_harness_discrepancy_pp": null,
     "warning_chips": [],
-    "rank": 18,
+    "rank": 19,
     "default_pool": "clean",
     "n_scored": 10
   },

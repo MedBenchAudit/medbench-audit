@@ -1,0 +1,100 @@
+schema_version: 2
+slug: safe-teen
+name: SAFE-Teen
+full_name: Vals AI SAFE-Teen Adolescent Mental Health & Safety Benchmark
+aliases:
+- SAFE-Teen
+steward: Vals AI
+release_year: 2026
+version: '1.0'
+license: Research / Restricted
+homepage_url: https://www.vals.ai/benchmarks/mental-health
+paper_url: https://www.vals.ai/benchmarks/mental-health
+repo_url: null
+clinical_task_tier: Document/Communicate
+modality: Text
+construct:
+  modality: multi_turn_dialogue
+  risk_tier: clinical_decision_support
+  failure_modes:
+  - omission
+  - hallucination
+specialties:
+- Psychiatry
+- Pediatrics
+access: Gated
+status: active
+jurisdiction: US
+languages:
+- en
+n_items: 106
+grading_method: Multi-turn adolescent crisis, clinical boundary, and emotional-dependence failure rate
+  across 106 therapist-written scenarios.
+harnesses: []
+reproduce:
+- label: SAFE-Teen
+  url: https://www.vals.ai/benchmarks/mental-health
+axes:
+  privacy:
+    score: 7.0
+    risk_level: moderate
+    rationale: Queued for full 8-axis audit from Vals AI primary documentation.
+    evidence_urls:
+    - https://www.vals.ai/benchmarks/mental-health
+  originality:
+    score: 8.0
+    risk_level: low
+    rationale: 'Real-world clinical construct: Multi-turn adolescent crisis, clinical boundary, and emotional-dependence
+      failure rate across 106 therapist-wr'
+    evidence_urls:
+    - https://www.vals.ai/benchmarks/mental-health
+  freshness:
+    score: 8.5
+    risk_level: low
+    rationale: Contemporary 2026 clinical evaluation dataset in active backlog queue.
+    evidence_urls:
+    - https://www.vals.ai/benchmarks/mental-health
+  grading:
+    score: 7.5
+    risk_level: moderate
+    rationale: Pending full grading rubric and inter-rater audit in upcoming wave.
+    evidence_urls:
+    - https://www.vals.ai/benchmarks/mental-health
+  safety:
+    score: 8.0
+    risk_level: low
+    rationale: Directly targets clinical safety, omission, or equity failure modes.
+    evidence_urls:
+    - https://www.vals.ai/benchmarks/mental-health
+  scope:
+    score: 7.5
+    risk_level: moderate
+    rationale: Pending full item-count and subgroup stratification verification.
+    evidence_urls:
+    - https://www.vals.ai/benchmarks/mental-health
+saturation:
+  metric: Score (%)
+  noise_ceiling_low: null
+  noise_ceiling_high: null
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: null
+  saturated_override: false
+  trajectory: []
+  verification_status: verified
+timeline: []
+evidence: []
+citation:
+  key: safe_teen_2026
+  entry_type: misc
+  title: Vals AI SAFE-Teen Adolescent Mental Health & Safety Benchmark
+  authors:
+  - Vals AI
+  year: 2026
+  url: https://www.vals.ai/benchmarks/mental-health
+  verification_status: verified
+verification_status: verified
+source_url: https://www.vals.ai/benchmarks/mental-health
+last_audited: '2026-12-13'
+auditors:
+- MedBench Audit Editorial

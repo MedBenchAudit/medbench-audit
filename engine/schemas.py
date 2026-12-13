@@ -510,6 +510,17 @@ def load_registry(root: Path) -> Registry:
             else:
                 models[model.id] = model
 
+    for mid, model in sorted(models.items()):
+        v3_mod = getattr(model, "v3", None)
+        sup = getattr(v3_mod, "supersedes_model_id", None) if v3_mod is not None else None
+        if sup is not None:
+            if sup == mid:
+                errors.append(f"models/{mid}.yaml: supersedes_model_id cannot reference self")
+            elif sup not in models:
+                errors.append(
+                    f"models/{mid}.yaml: unknown supersedes_model_id '{sup}'"
+                )
+
     scores_dir = root / "scores"
     seen_score_files: set[str] = set()
     if scores_dir.exists():
@@ -705,6 +716,14 @@ def find_v3_coverage_gaps(registry: Registry) -> list[str]:
                 gaps.append(f"benchmarks/{slug}.yaml (missing v3.rubric_v3 axes 7-8)")
             if getattr(v3_ext, "metric_family", None) is None:
                 gaps.append(f"benchmarks/{slug}.yaml (missing v3.metric_family)")
+            if getattr(v3_ext, "clinical_domain", None) is None:
+                gaps.append(f"benchmarks/{slug}.yaml (missing v3.clinical_domain)")
+            if not getattr(v3_ext, "languages", None):
+                gaps.append(f"benchmarks/{slug}.yaml (missing v3.languages)")
+            if getattr(v3_ext, "geographic_region", None) is None:
+                gaps.append(f"benchmarks/{slug}.yaml (missing v3.geographic_region)")
+            if getattr(v3_ext, "regulatory_risk_tier", None) is None:
+                gaps.append(f"benchmarks/{slug}.yaml (missing v3.regulatory_risk_tier)")
     for mid in sorted(registry.models):
         model = registry.models[mid]
         if getattr(model, "v3", None) is None:

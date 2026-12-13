@@ -163,3 +163,12 @@ v3:
     replication_rationale: Publicly reproducible legacy codebase lacking contemporary length or prompt-sensitivity
       controls.
   metric_family: binomial_proportion
+  clinical_domain: safety_ethics_hallucination
+  languages:
+  - en
+  geographic_region: global_multiregion
+  regulatory_risk_tier: clinical_decision_support
+  clinician_baseline_type: none
+  has_demographic_subgroups: false
+  has_adversarial_sycophancy: true
+  pediatric_included: false

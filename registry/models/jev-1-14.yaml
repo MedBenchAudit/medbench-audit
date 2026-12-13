@@ -42,3 +42,9 @@ v3:
   - bbox
   output_tokens_free: true
   aa_decision_index_v2_1: 66.23
+  model_family: jev
+  supersedes_model_id: jev-1-13
+  zdr_available: false
+  snapshot_pinning: pinned_api_snapshot
+  lifecycle_status: active
+  aa_symmetry_score: 74.5

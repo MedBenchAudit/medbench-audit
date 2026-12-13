@@ -178,7 +178,17 @@
       "replication_integrity": 8.5,
       "execution_rationale": "Simulated longitudinal diagnostic journey across 256 multi-stage clinical episodes without live EHR APIs.",
       "replication_rationale": "Fireworks SII private test set with multi-run independent evaluation and confidence bounds."
-    }
+    },
+    "clinical_domain": "clinical_reasoning_diagnosis",
+    "languages": [
+      "en"
+    ],
+    "geographic_region": "global_multiregion",
+    "regulatory_risk_tier": "clinical_decision_support",
+    "clinician_baseline_type": "none",
+    "has_demographic_subgroups": false,
+    "has_adversarial_sycophancy": false,
+    "pediatric_included": true
   },
   "computed": {
     "raw_composite": 8.725,

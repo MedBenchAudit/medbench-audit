@@ -142,6 +142,105 @@
             }
           ],
           "default": null
+        },
+        "clinical_domain": {
+          "anyOf": [
+            {
+              "enum": [
+                "clinical_reasoning_diagnosis",
+                "documentation_billing_ops",
+                "agentic_ehr_fhir",
+                "safety_ethics_hallucination",
+                "multimodal_specialty",
+                "static_exam_baseline"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clinical Domain"
+        },
+        "languages": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Languages"
+        },
+        "geographic_region": {
+          "anyOf": [
+            {
+              "enum": [
+                "us_centric",
+                "europe",
+                "east_asia",
+                "global_multiregion",
+                "low_resource_global_south",
+                "synthetic_unspecified"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Geographic Region"
+        },
+        "regulatory_risk_tier": {
+          "anyOf": [
+            {
+              "enum": [
+                "admin_low_risk",
+                "clinical_decision_support",
+                "autonomous_order_high_risk"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Regulatory Risk Tier"
+        },
+        "clinician_baseline_type": {
+          "default": "none",
+          "enum": [
+            "unassisted_specialist",
+            "unassisted_generalist",
+            "clinician_plus_ai",
+            "consensus_panel",
+            "none"
+          ],
+          "title": "Clinician Baseline Type",
+          "type": "string"
+        },
+        "has_demographic_subgroups": {
+          "default": false,
+          "title": "Has Demographic Subgroups",
+          "type": "boolean"
+        },
+        "has_adversarial_sycophancy": {
+          "default": false,
+          "title": "Has Adversarial Sycophancy",
+          "type": "boolean"
+        },
+        "pediatric_included": {
+          "default": false,
+          "title": "Pediatric Included",
+          "type": "boolean"
         }
       },
       "title": "BenchmarkV3Extension",

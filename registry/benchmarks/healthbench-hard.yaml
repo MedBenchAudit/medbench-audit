@@ -176,3 +176,12 @@ v3:
     replication_rationale: Publicly open subset replicated independently, with score sensitivity tracked
       alongside full HealthBench.
   metric_family: rubric_score
+  clinical_domain: clinical_reasoning_diagnosis
+  languages:
+  - en
+  geographic_region: global_multiregion
+  regulatory_risk_tier: clinical_decision_support
+  clinician_baseline_type: consensus_panel
+  has_demographic_subgroups: true
+  has_adversarial_sycophancy: true
+  pediatric_included: true

@@ -185,7 +185,17 @@
       "replication_integrity": 8.5,
       "execution_rationale": "Long-context clinical record synthesis and completeness evaluation over private longitudinal medical charts.",
       "replication_rationale": "Independent Artificial Analysis + WiseDocs panel calibration separating raw completeness from pass-rate accuracy."
-    }
+    },
+    "clinical_domain": "clinical_reasoning_diagnosis",
+    "languages": [
+      "en"
+    ],
+    "geographic_region": "us_centric",
+    "regulatory_risk_tier": "admin_low_risk",
+    "clinician_baseline_type": "none",
+    "has_demographic_subgroups": false,
+    "has_adversarial_sycophancy": false,
+    "pediatric_included": false
   },
   "computed": {
     "raw_composite": 8.25,
@@ -200,9 +210,9 @@
     "saturated_date": null,
     "max_harness_discrepancy_pp": null,
     "warning_chips": [],
-    "rank": 16,
+    "rank": 17,
     "default_pool": "clean",
-    "n_scored": 8
+    "n_scored": 18
   },
   "bibtex": "@misc{mlcr_aa_2026,\n  title = {Medical Long Context Reasoning (MLCR-AA) — v1.1 Judge Calibration},\n  author = {Wisedocs Research and Artificial Analysis},\n  year = {2026},\n  url = {https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning},\n}"
 }

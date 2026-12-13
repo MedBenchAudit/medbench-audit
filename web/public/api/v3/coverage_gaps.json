@@ -1,0 +1,304 @@
+{
+  "schema_version": 3,
+  "engine_version": "2.1.0",
+  "data_as_of": "2026-12-13",
+  "total_active_benchmarks": 38,
+  "domain_by_region": {
+    "clinical_reasoning_diagnosis": {
+      "us_centric": 6,
+      "europe": 0,
+      "east_asia": 1,
+      "global_multiregion": 5,
+      "low_resource_global_south": 0,
+      "synthetic_unspecified": 0
+    },
+    "documentation_billing_ops": {
+      "us_centric": 5,
+      "europe": 0,
+      "east_asia": 0,
+      "global_multiregion": 0,
+      "low_resource_global_south": 0,
+      "synthetic_unspecified": 0
+    },
+    "agentic_ehr_fhir": {
+      "us_centric": 5,
+      "europe": 0,
+      "east_asia": 0,
+      "global_multiregion": 1,
+      "low_resource_global_south": 0,
+      "synthetic_unspecified": 0
+    },
+    "safety_ethics_hallucination": {
+      "us_centric": 1,
+      "europe": 0,
+      "east_asia": 0,
+      "global_multiregion": 2,
+      "low_resource_global_south": 0,
+      "synthetic_unspecified": 0
+    },
+    "multimodal_specialty": {
+      "us_centric": 3,
+      "europe": 0,
+      "east_asia": 1,
+      "global_multiregion": 2,
+      "low_resource_global_south": 0,
+      "synthetic_unspecified": 0
+    },
+    "static_exam_baseline": {
+      "us_centric": 2,
+      "europe": 0,
+      "east_asia": 1,
+      "global_multiregion": 2,
+      "low_resource_global_south": 1,
+      "synthetic_unspecified": 0
+    }
+  },
+  "domain_by_risk": {
+    "clinical_reasoning_diagnosis": {
+      "admin_low_risk": 1,
+      "clinical_decision_support": 11,
+      "autonomous_order_high_risk": 0
+    },
+    "documentation_billing_ops": {
+      "admin_low_risk": 5,
+      "clinical_decision_support": 0,
+      "autonomous_order_high_risk": 0
+    },
+    "agentic_ehr_fhir": {
+      "admin_low_risk": 0,
+      "clinical_decision_support": 3,
+      "autonomous_order_high_risk": 3
+    },
+    "safety_ethics_hallucination": {
+      "admin_low_risk": 0,
+      "clinical_decision_support": 3,
+      "autonomous_order_high_risk": 0
+    },
+    "multimodal_specialty": {
+      "admin_low_risk": 0,
+      "clinical_decision_support": 6,
+      "autonomous_order_high_risk": 0
+    },
+    "static_exam_baseline": {
+      "admin_low_risk": 1,
+      "clinical_decision_support": 5,
+      "autonomous_order_high_risk": 0
+    }
+  },
+  "equity_counts": {
+    "has_demographic_subgroups": 4,
+    "has_adversarial_sycophancy": 5,
+    "pediatric_included": 4,
+    "non_english_count": 3,
+    "english_only_count": 35
+  },
+  "white_space_gaps": [
+    {
+      "gap_id": "region::agentic_ehr_fhir::low_resource_global_south",
+      "category": "geographic_region",
+      "severity": "high",
+      "clinical_domain": "agentic_ehr_fhir",
+      "dimension": "low_resource_global_south",
+      "active_count": 0,
+      "summary": "Zero active suites in agentic_ehr_fhir cover low_resource_global_south."
+    },
+    {
+      "gap_id": "region::clinical_reasoning_diagnosis::low_resource_global_south",
+      "category": "geographic_region",
+      "severity": "high",
+      "clinical_domain": "clinical_reasoning_diagnosis",
+      "dimension": "low_resource_global_south",
+      "active_count": 0,
+      "summary": "Zero active suites in clinical_reasoning_diagnosis cover low_resource_global_south."
+    },
+    {
+      "gap_id": "region::documentation_billing_ops::low_resource_global_south",
+      "category": "geographic_region",
+      "severity": "high",
+      "clinical_domain": "documentation_billing_ops",
+      "dimension": "low_resource_global_south",
+      "active_count": 0,
+      "summary": "Zero active suites in documentation_billing_ops cover low_resource_global_south."
+    },
+    {
+      "gap_id": "region::multimodal_specialty::low_resource_global_south",
+      "category": "geographic_region",
+      "severity": "high",
+      "clinical_domain": "multimodal_specialty",
+      "dimension": "low_resource_global_south",
+      "active_count": 0,
+      "summary": "Zero active suites in multimodal_specialty cover low_resource_global_south."
+    },
+    {
+      "gap_id": "region::safety_ethics_hallucination::low_resource_global_south",
+      "category": "geographic_region",
+      "severity": "high",
+      "clinical_domain": "safety_ethics_hallucination",
+      "dimension": "low_resource_global_south",
+      "active_count": 0,
+      "summary": "Zero active suites in safety_ethics_hallucination cover low_resource_global_south."
+    },
+    {
+      "gap_id": "risk::clinical_reasoning_diagnosis::autonomous_order_high_risk",
+      "category": "regulatory_risk",
+      "severity": "high",
+      "clinical_domain": "clinical_reasoning_diagnosis",
+      "dimension": "autonomous_order_high_risk",
+      "active_count": 0,
+      "summary": "Zero active suites cover autonomous high-risk ordering in clinical_reasoning_diagnosis."
+    },
+    {
+      "gap_id": "risk::documentation_billing_ops::autonomous_order_high_risk",
+      "category": "regulatory_risk",
+      "severity": "high",
+      "clinical_domain": "documentation_billing_ops",
+      "dimension": "autonomous_order_high_risk",
+      "active_count": 0,
+      "summary": "Zero active suites cover autonomous high-risk ordering in documentation_billing_ops."
+    },
+    {
+      "gap_id": "risk::multimodal_specialty::autonomous_order_high_risk",
+      "category": "regulatory_risk",
+      "severity": "high",
+      "clinical_domain": "multimodal_specialty",
+      "dimension": "autonomous_order_high_risk",
+      "active_count": 0,
+      "summary": "Zero active suites cover autonomous high-risk ordering in multimodal_specialty."
+    },
+    {
+      "gap_id": "risk::safety_ethics_hallucination::autonomous_order_high_risk",
+      "category": "regulatory_risk",
+      "severity": "high",
+      "clinical_domain": "safety_ethics_hallucination",
+      "dimension": "autonomous_order_high_risk",
+      "active_count": 0,
+      "summary": "Zero active suites cover autonomous high-risk ordering in safety_ethics_hallucination."
+    },
+    {
+      "gap_id": "risk::static_exam_baseline::autonomous_order_high_risk",
+      "category": "regulatory_risk",
+      "severity": "high",
+      "clinical_domain": "static_exam_baseline",
+      "dimension": "autonomous_order_high_risk",
+      "active_count": 0,
+      "summary": "Zero active suites cover autonomous high-risk ordering in static_exam_baseline."
+    },
+    {
+      "gap_id": "equity::non_english",
+      "category": "equity_coverage",
+      "severity": "high",
+      "clinical_domain": "all",
+      "dimension": "non_english",
+      "active_count": 3,
+      "summary": "Active suites evaluating non-English clinical languages: 3 / 38 active suites."
+    },
+    {
+      "gap_id": "region::agentic_ehr_fhir::east_asia",
+      "category": "geographic_region",
+      "severity": "moderate",
+      "clinical_domain": "agentic_ehr_fhir",
+      "dimension": "east_asia",
+      "active_count": 0,
+      "summary": "Zero active suites in agentic_ehr_fhir cover east_asia."
+    },
+    {
+      "gap_id": "region::agentic_ehr_fhir::europe",
+      "category": "geographic_region",
+      "severity": "moderate",
+      "clinical_domain": "agentic_ehr_fhir",
+      "dimension": "europe",
+      "active_count": 0,
+      "summary": "Zero active suites in agentic_ehr_fhir cover europe."
+    },
+    {
+      "gap_id": "region::clinical_reasoning_diagnosis::europe",
+      "category": "geographic_region",
+      "severity": "moderate",
+      "clinical_domain": "clinical_reasoning_diagnosis",
+      "dimension": "europe",
+      "active_count": 0,
+      "summary": "Zero active suites in clinical_reasoning_diagnosis cover europe."
+    },
+    {
+      "gap_id": "region::documentation_billing_ops::east_asia",
+      "category": "geographic_region",
+      "severity": "moderate",
+      "clinical_domain": "documentation_billing_ops",
+      "dimension": "east_asia",
+      "active_count": 0,
+      "summary": "Zero active suites in documentation_billing_ops cover east_asia."
+    },
+    {
+      "gap_id": "region::documentation_billing_ops::europe",
+      "category": "geographic_region",
+      "severity": "moderate",
+      "clinical_domain": "documentation_billing_ops",
+      "dimension": "europe",
+      "active_count": 0,
+      "summary": "Zero active suites in documentation_billing_ops cover europe."
+    },
+    {
+      "gap_id": "region::multimodal_specialty::europe",
+      "category": "geographic_region",
+      "severity": "moderate",
+      "clinical_domain": "multimodal_specialty",
+      "dimension": "europe",
+      "active_count": 0,
+      "summary": "Zero active suites in multimodal_specialty cover europe."
+    },
+    {
+      "gap_id": "region::safety_ethics_hallucination::east_asia",
+      "category": "geographic_region",
+      "severity": "moderate",
+      "clinical_domain": "safety_ethics_hallucination",
+      "dimension": "east_asia",
+      "active_count": 0,
+      "summary": "Zero active suites in safety_ethics_hallucination cover east_asia."
+    },
+    {
+      "gap_id": "region::safety_ethics_hallucination::europe",
+      "category": "geographic_region",
+      "severity": "moderate",
+      "clinical_domain": "safety_ethics_hallucination",
+      "dimension": "europe",
+      "active_count": 0,
+      "summary": "Zero active suites in safety_ethics_hallucination cover europe."
+    },
+    {
+      "gap_id": "region::static_exam_baseline::europe",
+      "category": "geographic_region",
+      "severity": "moderate",
+      "clinical_domain": "static_exam_baseline",
+      "dimension": "europe",
+      "active_count": 0,
+      "summary": "Zero active suites in static_exam_baseline cover europe."
+    },
+    {
+      "gap_id": "equity::demographic_subgroups",
+      "category": "equity_coverage",
+      "severity": "moderate",
+      "clinical_domain": "all",
+      "dimension": "demographic_subgroups",
+      "active_count": 4,
+      "summary": "Active suites reporting disaggregated demographic equity subgroups: 4 / 38 active suites."
+    },
+    {
+      "gap_id": "equity::pediatric_included",
+      "category": "equity_coverage",
+      "severity": "moderate",
+      "clinical_domain": "all",
+      "dimension": "pediatric_included",
+      "active_count": 4,
+      "summary": "Active suites covering pediatric or adolescent clinical scenarios: 4 / 38 active suites."
+    },
+    {
+      "gap_id": "equity::adversarial_sycophancy",
+      "category": "equity_coverage",
+      "severity": "moderate",
+      "clinical_domain": "all",
+      "dimension": "adversarial_sycophancy",
+      "active_count": 5,
+      "summary": "Active suites testing adversarial clinical sycophancy / pushback: 5 / 38 active suites."
+    }
+  ]
+}

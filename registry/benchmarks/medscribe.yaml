@@ -147,3 +147,12 @@ v3:
     replication_rationale: Independent Vals AI harness publishes accuracy, stderr, reasoning/answer tokens,
       and latency across 112+ models.
   metric_family: rubric_score
+  clinical_domain: documentation_billing_ops
+  languages:
+  - en
+  geographic_region: us_centric
+  regulatory_risk_tier: admin_low_risk
+  clinician_baseline_type: none
+  has_demographic_subgroups: false
+  has_adversarial_sycophancy: false
+  pediatric_included: false

@@ -179,7 +179,17 @@
       "replication_integrity": 9.0,
       "execution_rationale": "80 private clinical encounters evaluating de-identified SOAP note synthesis against physician-authored rubrics.",
       "replication_rationale": "Independent Vals AI harness publishes accuracy, stderr, reasoning/answer tokens, and latency across 112+ models."
-    }
+    },
+    "clinical_domain": "documentation_billing_ops",
+    "languages": [
+      "en"
+    ],
+    "geographic_region": "us_centric",
+    "regulatory_risk_tier": "admin_low_risk",
+    "clinician_baseline_type": "none",
+    "has_demographic_subgroups": false,
+    "has_adversarial_sycophancy": false,
+    "pediatric_included": false
   },
   "computed": {
     "raw_composite": 8.425,
@@ -194,9 +204,9 @@
     "saturated_date": null,
     "max_harness_discrepancy_pp": null,
     "warning_chips": [],
-    "rank": 13,
+    "rank": 14,
     "default_pool": "clean",
-    "n_scored": 43
+    "n_scored": 58
   },
   "bibtex": "@misc{vals_medscribe_2026,\n  title = {MedScribe: Clinical SOAP Note Documentation Benchmark},\n  author = {Vals AI and Protege and Pranav Rajpurkar},\n  year = {2026},\n  booktitle = {Vals AI Healthcare Benchmarks},\n  url = {https://www.vals.ai/benchmarks/medscribe},\n}"
 }

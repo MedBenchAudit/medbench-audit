@@ -1,4 +1,3 @@
-# MedBench Audit — Verified 2026 frontier model (Claude Opus 5.5)
 schema_version: 2
 id: claude-opus-5-5
 name: Claude Opus 5.5
@@ -35,3 +34,8 @@ v3:
   deployment_profile: api_baa
   effective_from: '2026-10-01'
   effective_to: null
+  model_family: claude-opus
+  supersedes_model_id: claude-opus-5
+  zdr_available: true
+  snapshot_pinning: pinned_api_snapshot
+  lifecycle_status: active

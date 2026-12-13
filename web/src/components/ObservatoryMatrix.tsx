@@ -20,6 +20,7 @@ import type {
   AxisKey,
   BenchmarkEntry,
   BenchmarkStabilityRow,
+  ClinicalDomain,
   ClinicalModality,
   ClinicalRiskTier,
   HealthStatus,
@@ -46,8 +47,17 @@ interface ObservatoryMatrixProps {
   dqSummary?: PublicationDqSummary;
 }
 
-type SortField = 'rank' | 'name' | 'task' | 'modality' | 'composite' | 'stability';
+type SortField = 'rank' | 'name' | 'task' | 'modality' | 'composite' | 'stability' | 'domain' | 'power' | 'year';
 type SortDir = 'asc' | 'desc';
+
+const ALL_DOMAINS: Array<{ key: ClinicalDomain; label: string }> = [
+  { key: 'clinical_reasoning_diagnosis', label: 'Clinical Reasoning' },
+  { key: 'documentation_billing_ops', label: 'Docs & Billing' },
+  { key: 'agentic_ehr_fhir', label: 'Agentic EHR/FHIR' },
+  { key: 'safety_ethics_hallucination', label: 'Safety & Ethics' },
+  { key: 'multimodal_specialty', label: 'Multimodal' },
+  { key: 'static_exam_baseline', label: 'Static Exam' },
+];
 
 const ALL_TIERS: Tier[] = ['S', 'A', 'B', 'C', 'D'];
 const ALL_TASKS: TaskTier[] = ['Document/Communicate', 'Detect/Interpret', 'Act/Coordinate'];
@@ -114,6 +124,7 @@ export default function ObservatoryMatrix({
   const [healths, setHealths] = useState<HealthStatus[]>([]);
   const [constructMods, setConstructMods] = useState<ClinicalModality[]>([]);
   const [constructRisks, setConstructRisks] = useState<ClinicalRiskTier[]>([]);
+  const [domains, setDomains] = useState<ClinicalDomain[]>([]);
   const [verifiedOnly, setVerifiedOnly] = useState(false);
   const [sortField, setSortField] = useState<SortField>('composite');
   const [sortDir, setSortDir] = useState<SortDir>('desc');
@@ -160,11 +171,15 @@ export default function ObservatoryMatrix({
       CONSTRUCT_RISK_LABELS.some((x) => x.key === v),
     );
     if (cr.length) setConstructRisks(cr);
+    const dm = split('domain').filter((v): v is ClinicalDomain =>
+      ALL_DOMAINS.some((x) => x.key === v),
+    );
+    if (dm.length) setDomains(dm);
     const pk = p.get('preset') as PolicyPresetKey | null;
     if (pk && PRESET_KEYS.includes(pk)) setPresetKey(pk);
     if (p.get('verified') === '1') setVerifiedOnly(true);
     const sf = p.get('sort') as SortField | null;
-    if (sf && ['rank', 'name', 'task', 'modality', 'composite', 'stability'].includes(sf)) {
+    if (sf && ['rank', 'name', 'task', 'modality', 'composite', 'stability', 'domain', 'power', 'year'].includes(sf)) {
       setSortField(sf);
     }
     const sd = p.get('dir') as SortDir | null;
@@ -192,6 +207,7 @@ export default function ObservatoryMatrix({
         health: healths.length ? healths.join(',') : null,
         cmod: constructMods.length ? constructMods.join(',') : null,
         crisk: constructRisks.length ? constructRisks.join(',') : null,
+        domain: domains.length ? domains.join(',') : null,
         preset: presetKey,
         verified: verifiedOnly ? '1' : null,
         sort: sortField,
@@ -210,6 +226,7 @@ export default function ObservatoryMatrix({
     healths,
     constructMods,
     constructRisks,
+    domains,
     presetKey,
     verifiedOnly,
     sortField,
@@ -355,6 +372,10 @@ export default function ObservatoryMatrix({
       ) {
         return false;
       }
+      if (domains.length) {
+        const dom = b.v3?.clinical_domain ?? null;
+        if (!dom || !domains.includes(dom)) return false;
+      }
       if (verifiedOnly && b.verification_status !== 'verified') return false;
       return true;
     });
@@ -376,6 +397,19 @@ export default function ObservatoryMatrix({
         const sb = stabilityBySlug.get(b.slug)?.tier_stability_pct ?? 0;
         if (sa !== sb) return (sa - sb) * mult;
       }
+      if (sortField === 'domain') {
+        const da = a.v3?.clinical_domain ?? '';
+        const db = b.v3?.clinical_domain ?? '';
+        if (da !== db) return da.localeCompare(db) * mult;
+      }
+      if (sortField === 'power') {
+        const na = a.v3?.sample_size_n ?? a.n_items ?? 0;
+        const nb = b.v3?.sample_size_n ?? b.n_items ?? 0;
+        if (na !== nb) return (na - nb) * mult;
+      }
+      if (sortField === 'year') {
+        if (a.release_year !== b.release_year) return (a.release_year - b.release_year) * mult;
+      }
       const effA = ma?.effective_score ?? a.computed.effective_score;
       const effB = mb?.effective_score ?? b.computed.effective_score;
       const diff = effA - effB;
@@ -393,6 +427,7 @@ export default function ObservatoryMatrix({
     healths,
     constructMods,
     constructRisks,
+    domains,
     verifiedOnly,
     sortField,
     sortDir,
@@ -633,6 +668,28 @@ export default function ObservatoryMatrix({
             />
           </div>
 
+          <select
+            aria-label="Sort benchmarks by"
+            value={sortField}
+            onChange={(e) => {
+              const val = e.target.value as SortField;
+              setSortField(val);
+              setSortDir(
+                val === 'composite' || val === 'stability' || val === 'power' || val === 'year'
+                  ? 'desc'
+                  : 'asc',
+              );
+            }}
+            className="rounded-xl border border-[#DCE5E6] bg-white px-3 py-2 text-xs font-medium text-[#08131A] dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-200"
+          >
+            <option value="composite">Sort: Canonical Integrity</option>
+            <option value="domain">Sort: Workflow Domain</option>
+            <option value="power">Sort: Sample Size / Power</option>
+            <option value="stability">Sort: Tier Stability %</option>
+            <option value="year">Sort: Release Year</option>
+            <option value="name">Sort: Name</option>
+          </select>
+
           <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#DCE5E6] bg-white px-3 py-2 text-xs font-medium text-[#08131A] dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-200">
             <input
               type="checkbox"
@@ -655,6 +712,7 @@ export default function ObservatoryMatrix({
                 setHealths([]);
                 setConstructMods([]);
                 setConstructRisks([]);
+                setDomains([]);
                 setVerifiedOnly(false);
               }}
               className="tactile inline-flex items-center gap-1 rounded-xl border border-[#DCE5E6] px-3 py-2 text-xs font-medium text-[#3D515C] hover:bg-[#F5F8F8] hover:text-[#08131A] dark:border-white/15 dark:text-slate-300 dark:hover:bg-[#132230] dark:hover:text-white"
@@ -666,6 +724,22 @@ export default function ObservatoryMatrix({
         </div>
 
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
+          <div className="flex flex-wrap items-center gap-1" data-testid="domain-filter-pills">
+            <span className="font-semibold text-[#475569] dark:text-slate-400">Workflow Domain:</span>
+            {ALL_DOMAINS.map((dm) => (
+              <button
+                key={dm.key}
+                type="button"
+                onClick={() => setDomains((prev) => toggleInList(prev, dm.key))}
+                className={`rounded-full border px-2.5 py-0.5 font-medium transition-colors ${chipClass(
+                  domains.includes(dm.key),
+                )}`}
+              >
+                {dm.label}
+              </button>
+            ))}
+          </div>
+
           <div className="flex flex-wrap items-center gap-1">
             <span className="font-semibold text-[#475569] dark:text-slate-400">Tier:</span>
             {ALL_TIERS.map((t) => {

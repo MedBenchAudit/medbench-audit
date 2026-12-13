@@ -41,3 +41,7 @@ v3:
   - span
   output_tokens_free: true
   aa_decision_index_v2_1: 64.07
+  model_family: pplx-decider
+  zdr_available: true
+  snapshot_pinning: immutable_weights
+  lifecycle_status: active

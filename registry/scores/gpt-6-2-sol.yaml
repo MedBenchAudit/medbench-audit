@@ -1,4 +1,3 @@
-# MedBench Audit — Verified evaluation score records for gpt-6-2-sol
 schema_version: 2
 model_id: gpt-6-2-sol
 records:
@@ -10,7 +9,7 @@ records:
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
-  evaluated_at: '2026-10-15'
+  evaluated_at: '2026-11-20'
   n_runs: 3
   ci_low: null
   ci_high: null
@@ -24,6 +23,7 @@ records:
   notes: Fireworks SII RCM-Bench-1 verified score (76.65%) over 97 tasks x 3 runs (OpenAI).
   evidence_tier: A
   sample_size_n: 97
+  inference_provider: fireworks
 - benchmark_slug: healthbench-professional
   raw_score: 65.9
   length_adjusted_score: 65.9
@@ -46,6 +46,8 @@ records:
   notes: HealthBench Professional verified score (65.9%) from primary tracker.
   evidence_tier: B
   sample_size_n: 525
+  eval_protocol:
+    judge_model_id: gpt-4.1
 - benchmark_slug: medxpertqa-text
   raw_score: 72.3
   length_adjusted_score: null
@@ -221,6 +223,7 @@ records:
   eval_protocol:
     temperature: 0.01
     scaffold_type: multi_turn
+    judge_model_id: gpt-4.1
 - benchmark_slug: clinhallu
   raw_score: 86.29
   length_adjusted_score: null
@@ -246,3 +249,50 @@ records:
   eval_protocol:
     temperature: 0.01
     scaffold_type: single_turn
+- benchmark_slug: mlcr-aa
+  raw_score: 37.22
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Pass Rate (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-02'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Artificial Analysis
+  inference_provider: artificial_analysis
+  latency_sec_median: 47.36
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
+  notes: Artificial Analysis MLCR-AA verified Pass Rate (37.2%).
+  evidence_tier: B
+  sample_size_n: null
+- benchmark_slug: healthbench-professional
+  raw_score: 65.35
+  length_adjusted_score: 65.44
+  harness_range_pp: null
+  metric: Length-Adjusted Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-05'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Artificial Analysis
+  inference_provider: artificial_analysis
+  eval_protocol:
+    judge_model_id: gpt-4.1
+    scaffold_type: single_turn
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://artificialanalysis.ai/evaluations/healthbench
+  notes: Artificial Analysis HealthBench Professional run (raw 65.35%, length-adjusted 65.44%).
+  evidence_tier: B
+  sample_size_n: 525

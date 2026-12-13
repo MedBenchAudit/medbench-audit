@@ -1,4 +1,3 @@
-# MedBench Audit — Verified evaluation score records for deepseek-r1
 schema_version: 2
 model_id: deepseek-r1
 records:
@@ -47,6 +46,8 @@ records:
   cost_per_task_usd: null
   evidence_tier: B
   sample_size_n: 5000
+  eval_protocol:
+    judge_model_id: gpt-4.1
 - benchmark_slug: medhelm
   raw_score: 56.5
   length_adjusted_score: null
@@ -70,6 +71,7 @@ records:
   cost_per_task_usd: null
   evidence_tier: B
   sample_size_n: null
+  inference_provider: medhelm_stanford
 - benchmark_slug: medmcqa
   raw_score: 78.8
   length_adjusted_score: null
@@ -159,3 +161,66 @@ records:
   cost_per_task_usd: null
   evidence_tier: B
   sample_size_n: 1000
+- benchmark_slug: medhelm
+  raw_score: 42.6
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Mean Win Rate (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: helm
+  evaluated_at: '2026-11-23'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Stanford CRFM
+  inference_provider: medhelm_stanford
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://medhelm.org/
+  notes: Stanford MedHELM v6.0.0 verified mean win rate (0.426) for DeepSeek R1.
+  evidence_tier: B
+  sample_size_n: 121
+- benchmark_slug: medagentbench-v2
+  raw_score: 51.7
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-04-22'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Stanford ARISE MAST
+  inference_provider: arise_mast
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://arise-ai.org/mast/technical
+  notes: Stanford ARISE MAST MedAgentBench v2 verified FHIR task accuracy (51.7%).
+  evidence_tier: B
+  sample_size_n: 300
+- benchmark_slug: physicianbench
+  raw_score: 0.0
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Pass@1 (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-06-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Stanford ARISE MAST
+  inference_provider: arise_mast
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://arise-ai.org/mast/technical
+  notes: Stanford ARISE MAST PhysicianBench verified Pass@1 (0.0%).
+  evidence_tier: B
+  sample_size_n: 100

@@ -208,7 +208,17 @@
       "replication_integrity": 8.5,
       "execution_rationale": "50 specialist surgical pathology workflows evaluated across microscopic interpretation and structured reporting rubrics.",
       "replication_rationale": "Independent Fireworks SII and micro1 replication runs with narrow multi-run intervals."
-    }
+    },
+    "clinical_domain": "multimodal_specialty",
+    "languages": [
+      "en"
+    ],
+    "geographic_region": "us_centric",
+    "regulatory_risk_tier": "clinical_decision_support",
+    "clinician_baseline_type": "none",
+    "has_demographic_subgroups": false,
+    "has_adversarial_sycophancy": false,
+    "pediatric_included": false
   },
   "computed": {
     "raw_composite": 8.5,
@@ -223,7 +233,7 @@
     "saturated_date": null,
     "max_harness_discrepancy_pp": null,
     "warning_chips": [],
-    "rank": 11,
+    "rank": 12,
     "default_pool": "clean",
     "n_scored": 16
   },

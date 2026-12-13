@@ -165,3 +165,12 @@ v3:
     replication_rationale: Audited in follow-up replication studies uncovering open-book formula bugs
       and +49.5 pp calculator tool deltas.
   metric_family: binomial_proportion
+  clinical_domain: clinical_reasoning_diagnosis
+  languages:
+  - en
+  geographic_region: us_centric
+  regulatory_risk_tier: clinical_decision_support
+  clinician_baseline_type: none
+  has_demographic_subgroups: false
+  has_adversarial_sycophancy: false
+  pediatric_included: false

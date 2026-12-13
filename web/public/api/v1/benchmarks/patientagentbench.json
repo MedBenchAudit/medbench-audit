@@ -191,7 +191,17 @@
       "replication_integrity": 8.0,
       "execution_rationale": "Stateful multi-turn patient-agent sandbox tracks symptom trajectory and escalation adherence across 1,200 encounters.",
       "replication_rationale": "Openly reproducible GitHub harness with published 95% confidence intervals across proprietary and open-weight models."
-    }
+    },
+    "clinical_domain": "agentic_ehr_fhir",
+    "languages": [
+      "en"
+    ],
+    "geographic_region": "global_multiregion",
+    "regulatory_risk_tier": "clinical_decision_support",
+    "clinician_baseline_type": "none",
+    "has_demographic_subgroups": false,
+    "has_adversarial_sycophancy": false,
+    "pediatric_included": false
   },
   "computed": {
     "raw_composite": 7.625,
@@ -206,7 +216,7 @@
     "saturated_date": null,
     "max_harness_discrepancy_pp": null,
     "warning_chips": [],
-    "rank": 19,
+    "rank": 20,
     "default_pool": "clean",
     "n_scored": 10
   },

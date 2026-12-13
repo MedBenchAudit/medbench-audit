@@ -199,7 +199,17 @@
       "replication_integrity": 8.0,
       "execution_rationale": "Static 5-option MCQ licensing test without tool execution.",
       "replication_rationale": "Independently evaluated in JYMS 2026 across System One classifiers and frontier LLMs with ECE, AUROC, and 20% referral error capture."
-    }
+    },
+    "clinical_domain": "static_exam_baseline",
+    "languages": [
+      "ko"
+    ],
+    "geographic_region": "east_asia",
+    "regulatory_risk_tier": "clinical_decision_support",
+    "clinician_baseline_type": "none",
+    "has_demographic_subgroups": false,
+    "has_adversarial_sycophancy": false,
+    "pediatric_included": false
   },
   "computed": {
     "raw_composite": 3.4,
@@ -220,7 +230,7 @@
       "Vetoed",
       "Saturated"
     ],
-    "rank": 32,
+    "rank": 33,
     "default_pool": "exposed",
     "n_scored": 8
   },

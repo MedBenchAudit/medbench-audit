@@ -27,7 +27,17 @@ CREATE OR REPLACE TABLE dim_models (
   model_paradigm VARCHAR,
   decision_primitives VARCHAR,
   output_tokens_free BOOLEAN,
-  aa_decision_index_v2_1 FLOAT
+  aa_decision_index_v2_1 FLOAT,
+  model_segment VARCHAR,
+  ranking_status VARCHAR,
+  model_family VARCHAR,
+  supersedes_model_id VARCHAR,
+  zdr_available BOOLEAN,
+  snapshot_pinning VARCHAR,
+  lifecycle_status VARCHAR,
+  cost_per_1m_tasks_usd FLOAT,
+  latency_ms_median FLOAT,
+  aa_symmetry_score FLOAT
 );
 
 CREATE OR REPLACE TABLE dim_benchmarks (
@@ -50,7 +60,16 @@ CREATE OR REPLACE TABLE dim_benchmarks (
   metric_family VARCHAR,
   ci_applicability VARCHAR,
   mde_80_pp FLOAT,
-  power_tier VARCHAR
+  power_tier VARCHAR,
+  clinical_domain VARCHAR,
+  languages VARCHAR,
+  geographic_region VARCHAR,
+  regulatory_risk_tier VARCHAR,
+  clinician_baseline_type VARCHAR,
+  has_demographic_subgroups BOOLEAN,
+  has_adversarial_sycophancy BOOLEAN,
+  pediatric_included BOOLEAN,
+  retirement_status VARCHAR
 );
 
 CREATE OR REPLACE TABLE fact_scores (
@@ -89,7 +108,10 @@ CREATE OR REPLACE TABLE fact_scores (
   error_detection_auroc FLOAT,
   overconfident_p1_pct FLOAT,
   option_rotation_flip_pct FLOAT,
-  referral_20pct_error_capture_pct FLOAT
+  referral_20pct_error_capture_pct FLOAT,
+  judge_same_provider_flag BOOLEAN,
+  tokens_per_task_median NUMBER(38,0),
+  inference_provider VARCHAR
 );
 
 CREATE OR REPLACE TABLE fact_claims_vs_replications (

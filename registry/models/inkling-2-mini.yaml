@@ -1,4 +1,3 @@
-# MedBench Audit — Verified Wave 3 model (Inkling 2 Mini)
 schema_version: 2
 id: inkling-2-mini
 name: Inkling 2 Mini
@@ -34,3 +33,7 @@ v3:
   deployment_profile: api_non_baa
   effective_from: '2026-11-21'
   effective_to: null
+  model_family: inkling-2
+  zdr_available: false
+  snapshot_pinning: pinned_api_snapshot
+  lifecycle_status: active

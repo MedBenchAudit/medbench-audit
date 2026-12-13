@@ -1,0 +1,29 @@
+schema_version: 2
+model_id: gpt-6-3-astra
+records:
+- benchmark_slug: medscribe
+  raw_score: 88.54
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-11'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: 1.873
+  evaluator_org: Vals AI
+  inference_provider: vals_ai
+  latency_sec_median: 140.71
+  cost_per_task_usd: 0.329171
+  tokens_per_task_median: 13308
+  reasoning_tokens_median: 5461
+  answer_tokens_median: 1739
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medscribe
+  notes: Vals AI medscribe verified leaderboard run (88.54%).
+  evidence_tier: B
+  sample_size_n: 80

@@ -192,7 +192,17 @@
       "replication_integrity": 8.0,
       "execution_rationale": "Static multimodal imaging VQA with stage-wise trace auditing across 7,031 curated clinical instances.",
       "replication_rationale": "Independently replicated across 70+ open and frontier MLLMs in arXiv:2611.34575 Table 6."
-    }
+    },
+    "clinical_domain": "safety_ethics_hallucination",
+    "languages": [
+      "en"
+    ],
+    "geographic_region": "global_multiregion",
+    "regulatory_risk_tier": "clinical_decision_support",
+    "clinician_baseline_type": "none",
+    "has_demographic_subgroups": false,
+    "has_adversarial_sycophancy": true,
+    "pediatric_included": false
   },
   "computed": {
     "raw_composite": 6.55,
@@ -207,7 +217,7 @@
     "saturated_date": null,
     "max_harness_discrepancy_pp": null,
     "warning_chips": [],
-    "rank": 25,
+    "rank": 26,
     "default_pool": "none",
     "n_scored": 9
   },

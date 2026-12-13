@@ -5,54 +5,54 @@ records:
   raw_score: 86.45
   length_adjusted_score: null
   harness_range_pp: null
-  metric: Rubric Accuracy (%)
+  metric: Accuracy (%)
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
-  evaluated_at: '2026-12-03'
+  evaluated_at: '2026-12-09'
   n_runs: 1
-  ci_low: 82.73
-  ci_high: 90.17
-  stderr: 1.9
+  ci_low: null
+  ci_high: null
+  stderr: 1.898
   evaluator_org: Vals AI
+  inference_provider: vals_ai
   latency_sec_median: 169.62
-  cost_per_task_usd: 0.1009
+  cost_per_task_usd: 0.100902
+  tokens_per_task_median: 15101
+  reasoning_tokens_median: 7393
+  answer_tokens_median: 1600
   provenance_sha256: null
   verification_status: verified
   source_url: https://www.vals.ai/benchmarks/medscribe
-  notes: Vals AI medscribe leaderboard (platform, accuracy=86.45%).
+  notes: Vals AI medscribe verified leaderboard run (86.45%).
   evidence_tier: B
   sample_size_n: 80
-  reasoning_tokens_median: 7393
-  answer_tokens_median: 1599
-  eval_protocol:
-    scaffold_type: single_turn
 - benchmark_slug: medcode
   raw_score: 48.84
   length_adjusted_score: null
   harness_range_pp: null
-  metric: Coding Accuracy (%)
+  metric: Accuracy (%)
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
   evaluated_at: '2026-12-03'
   n_runs: 1
-  ci_low: 44.68
-  ci_high: 53.0
-  stderr: 2.12
+  ci_low: null
+  ci_high: null
+  stderr: null
   evaluator_org: Vals AI
-  latency_sec_median: 115.34
-  cost_per_task_usd: 0.0847
+  inference_provider: vals_ai
+  latency_sec_median: null
+  cost_per_task_usd: null
+  tokens_per_task_median: null
+  reasoning_tokens_median: null
+  answer_tokens_median: null
   provenance_sha256: null
   verification_status: verified
   source_url: https://www.vals.ai/benchmarks/medcode
-  notes: Vals AI medcode leaderboard (platform, accuracy=48.84%).
+  notes: Vals AI medcode verified leaderboard run (48.84%).
   evidence_tier: B
   sample_size_n: 165
-  reasoning_tokens_median: 5682
-  answer_tokens_median: 79
-  eval_protocol:
-    scaffold_type: single_turn
 - benchmark_slug: whbench
   raw_score: 72.13
   length_adjusted_score: null
@@ -261,6 +261,7 @@ records:
   eval_protocol:
     reasoning_effort: high
     scaffold_type: single_turn
+    judge_model_id: gpt-4.1
 - benchmark_slug: meddm-bench
   raw_score: 76.7
   length_adjusted_score: null
@@ -372,3 +373,48 @@ records:
   overconfident_p1_pct: null
   option_rotation_flip_pct: null
   referral_20pct_error_capture_pct: null
+- benchmark_slug: medhelm
+  raw_score: 72.1
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Mean Win Rate (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: helm
+  evaluated_at: '2026-11-23'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Stanford CRFM
+  inference_provider: medhelm_stanford
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://medhelm.org/
+  notes: Stanford MedHELM v6.0.0 verified mean win rate (0.721) for GPT-6.1-Sol.
+  evidence_tier: B
+  sample_size_n: 121
+- benchmark_slug: healthbench-professional
+  raw_score: 68.34
+  length_adjusted_score: 65.09
+  harness_range_pp: null
+  metric: Length-Adjusted Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-05'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Artificial Analysis
+  inference_provider: artificial_analysis
+  eval_protocol:
+    judge_model_id: gpt-4.1
+    scaffold_type: single_turn
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://artificialanalysis.ai/evaluations/healthbench
+  notes: Artificial Analysis HealthBench Professional run (raw 68.34%, length-adjusted 65.09%).
+  evidence_tier: B
+  sample_size_n: 525

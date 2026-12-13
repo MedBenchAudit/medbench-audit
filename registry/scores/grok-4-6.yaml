@@ -1,0 +1,55 @@
+schema_version: 2
+model_id: grok-4-6
+records:
+- benchmark_slug: medscribe
+  raw_score: 86.53
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-09'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: 1.956
+  evaluator_org: Vals AI
+  inference_provider: vals_ai
+  latency_sec_median: 70.94
+  cost_per_task_usd: 0.03719
+  tokens_per_task_median: 10270
+  reasoning_tokens_median: 2658
+  answer_tokens_median: 1518
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medscribe
+  notes: Vals AI medscribe verified leaderboard run (86.53%).
+  evidence_tier: B
+  sample_size_n: 80
+- benchmark_slug: medcode
+  raw_score: 44.71
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Vals AI
+  inference_provider: vals_ai
+  latency_sec_median: null
+  cost_per_task_usd: null
+  tokens_per_task_median: null
+  reasoning_tokens_median: null
+  answer_tokens_median: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.vals.ai/benchmarks/medcode
+  notes: Vals AI medcode verified leaderboard run (44.71%).
+  evidence_tier: B
+  sample_size_n: 165

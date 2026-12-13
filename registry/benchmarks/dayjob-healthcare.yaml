@@ -154,3 +154,12 @@ v3:
     replication_rationale: Peer-reviewed Oct 2026 benchmark independently executed across frontier labs
       with deterministic rubric checks.
   metric_family: binomial_proportion
+  clinical_domain: documentation_billing_ops
+  languages:
+  - en
+  geographic_region: us_centric
+  regulatory_risk_tier: admin_low_risk
+  clinician_baseline_type: none
+  has_demographic_subgroups: false
+  has_adversarial_sycophancy: false
+  pediatric_included: false

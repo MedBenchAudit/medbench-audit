@@ -1,4 +1,3 @@
-# MedBench Audit — Verified 2026 frontier model (DeepSeek V4.1 Flash)
 schema_version: 2
 id: deepseek-v4-1-flash
 name: DeepSeek V4.1 Flash
@@ -34,3 +33,7 @@ v3:
   throughput_tok_per_sec: null
   effective_from: '2026-09-10'
   effective_to: null
+  model_family: deepseek-v4
+  zdr_available: true
+  snapshot_pinning: immutable_weights
+  lifecycle_status: active

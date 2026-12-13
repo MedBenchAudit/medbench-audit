@@ -1,0 +1,41 @@
+schema_version: 2
+id: celeris-1-1-decision
+name: Celeris-1.1 Decision
+developer: Celeris
+open_weight: false
+license: Proprietary API
+parameter_count_b: null
+vram_gb: null
+vram_basis: null
+input_modalities:
+- text
+release_date: '2026-12-01'
+homepage_url: https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index
+cohort: 2026-frontier
+input_cost_per_1m_usd: null
+output_cost_per_1m_usd: 0.0
+hipaa_baa_posture: unknown
+deployment_tier: api_only
+license_spdx: Proprietary
+verification_status: verified
+source_url: https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index
+notes: 'Celeris-1.1 Decision verified on Artificial Analysis Decision Index v2.1 (Dec 2026): Index 61.98,
+  AA-Symmetry 62.52.'
+v3:
+  vision_capable: false
+  tool_calling_capable: false
+  deployment_profile: api_non_baa
+  effective_from: '2026-12-01'
+  effective_to: null
+  model_paradigm: decision_classifier
+  decision_primitives:
+  - choice
+  - score
+  output_tokens_free: true
+  aa_decision_index_v2_1: 61.98
+  aa_symmetry_score: 62.52
+  model_family: celeris-decision
+  supersedes_model_id: null
+  zdr_available: false
+  snapshot_pinning: pinned_api_snapshot
+  lifecycle_status: active

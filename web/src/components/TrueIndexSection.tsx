@@ -167,6 +167,12 @@ export default function TrueIndexSection({
   const [vramCap, setVramCap] = useState<'all' | 8 | 24 | 80>('all');
   const [cohortFilter, setCohortFilter] = useState<'all' | '2026-frontier' | '2025-baseline'>('all');
   const [paradigmFilter, setParadigmFilter] = useState<'all' | 'generative_llm' | 'decision_classifier'>('all');
+  const [segmentTab, setSegmentTab] = useState<
+    'all' | 'frontier_proprietary' | 'open_weight' | 'edge_local' | 'system_one_classifier' | 'emerging'
+  >('all');
+  const [emergingOpen, setEmergingOpen] = useState(false);
+  const [govModelId, setGovModelId] = useState<string | null>(null);
+  const [govCopied, setGovCopied] = useState(false);
   const [diffDrawerOpen, setDiffDrawerOpen] = useState(false);
   const [hydrated, setHydrated] = useState(false);
 
@@ -218,6 +224,15 @@ export default function TrueIndexSection({
       const p = m2?.v3?.model_paradigm ?? 'generative_llm';
       if (p !== paradigmFilter) return false;
     }
+    if (segmentTab === 'frontier_proprietary' && openWeight) return false;
+    if (segmentTab === 'open_weight' && !openWeight) return false;
+    if (segmentTab === 'edge_local' && (!openWeight || minVram === null || minVram > 16)) {
+      return false;
+    }
+    if (segmentTab === 'system_one_classifier') {
+      const m2 = modelV2ById[modelId] as (ModelV2Entry & { v3?: { model_paradigm?: string } }) | undefined;
+      if ((m2?.v3?.model_paradigm ?? 'generative_llm') !== 'decision_classifier') return false;
+    }
     if (!openWeightOn) return true;
     if (!openWeight) return false;
     if (vramCap === 'all') return true;
@@ -226,10 +241,12 @@ export default function TrueIndexSection({
 
   const filteredRanked: RankedModelV2[] = useMemo(
     () =>
-      activePoolView.ranked_models.filter((r) =>
-        matchesModelFilter(r.model_id, r.open_weight, r.min_vram_gb),
-      ),
-    [activePoolView, cohortFilter, paradigmFilter, openWeightOn, vramCap, modelMetaById, modelV2ById],
+      segmentTab === 'emerging'
+        ? []
+        : activePoolView.ranked_models.filter((r) =>
+            matchesModelFilter(r.model_id, r.open_weight, r.min_vram_gb),
+          ),
+    [activePoolView, cohortFilter, paradigmFilter, segmentTab, openWeightOn, vramCap, modelMetaById, modelV2ById],
   );
 
   const filteredEmerging = useMemo(
@@ -513,6 +530,35 @@ export default function TrueIndexSection({
                 </button>
               ))}
             </div>
+
+            <div className="flex flex-wrap items-center gap-1" data-testid="model-segment-tabs">
+              {(
+                [
+                  ['all', 'All Segments'],
+                  ['frontier_proprietary', 'Frontier Proprietary'],
+                  ['open_weight', 'Open-Weight'],
+                  ['edge_local', 'Edge ≤16GB'],
+                  ['system_one_classifier', 'System One'],
+                  ['emerging', 'Emerging'],
+                ] as const
+              ).map(([segKey, segLabel]) => (
+                <button
+                  key={segKey}
+                  type="button"
+                  onClick={() => {
+                    setSegmentTab(segKey);
+                    if (segKey === 'emerging') setEmergingOpen(true);
+                  }}
+                  className={`tactile rounded-lg border px-2.5 py-1 text-xs font-semibold ${
+                    segmentTab === segKey
+                      ? 'border-[#0A8A7E] bg-[#E6F7F5] text-[#076E64] dark:border-[#2EE6C5]/50 dark:bg-teal-950/60 dark:text-[#2EE6C5]'
+                      : 'border-[#DCE5E6] bg-white text-[#3D515C] dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-300'
+                  }`}
+                >
+                  {segLabel}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -766,6 +812,16 @@ export default function TrueIndexSection({
                       <div className="tnum text-[10px] text-[#5A6F7B] dark:text-slate-400">
                         {r.independent_clean_count} indep.
                       </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setGovModelId(r.model_id);
+                          setGovCopied(false);
+                        }}
+                        className="mt-1 rounded border border-[#DCE5E6] px-2 py-0.5 text-[10px] font-semibold text-[#076E64] hover:bg-[#E6F7F5] dark:border-white/15 dark:text-[#2EE6C5] dark:hover:bg-teal-950/50"
+                      >
+                        Governance Card
+                      </button>
                     </td>
                   </tr>
                 );
@@ -824,24 +880,89 @@ export default function TrueIndexSection({
         }))}
       />
 
-      {/* Emerging / Partial-Coverage Shelf (1-2 Clean Suites) */}
+      {/* 1-Click Model Governance Audit Card Drawer */}
+      {govModelId && (() => {
+        const rm = activePoolView.ranked_models.find((x) => x.model_id === govModelId);
+        const mv2 = modelV2ById[govModelId] as (ModelV2Entry & { v3?: Record<string, unknown> }) | undefined;
+        if (!rm) return null;
+        const v3m = (mv2?.v3 ?? {}) as Record<string, unknown>;
+        const govMarkdown = [
+          `# MedBench Audit — Model Governance Card: ${rm.name} (\`${rm.model_id}\`)`,
+          `- **Clinical True Index v2:** ${rm.bt_index.toFixed(2)} (95% CI [${rm.ci_low.toFixed(1)}, ${rm.ci_high.toFixed(1)}], rank #${rm.bt_rank})`,
+          `- **Clean Pool Coverage:** ${rm.k_clean} suites (${rm.independent_clean_count} independent Tier A/B)`,
+          `- **LOBO Rank Range:** #${rm.lobo_best_rank}–#${rm.lobo_worst_rank} (top driver: ${rm.most_influential_benchmark ?? 'none'})`,
+          `- **HIPAA BAA Posture:** ${mv2?.hipaa_baa_posture ?? 'unknown'}`,
+          `- **Zero Data Retention (ZDR):** ${v3m.zdr_available === true ? 'Available' : v3m.zdr_available === false ? 'Not verified' : 'Unknown'}`,
+          `- **Snapshot Pinning:** ${String(v3m.snapshot_pinning ?? 'unknown')}`,
+          `- **Lineage Supersedes:** ${String(v3m.supersedes_model_id ?? 'none')}`,
+          `- **Archive DOI:** https://doi.org/10.5281/zenodo.25037360 (Software/dataset archive; rubric & inclusion not OSF-preregistered)`,
+          `- **Snapshot Date:** ${dataAsOf} · Registry SHA-256: \`${treeSha256.slice(0, 12)}\``,
+        ].join('\n');
+        return (
+          <div
+            data-testid="governance-audit-card"
+            className="glass-card space-y-3 rounded-2xl border-[#0A8A7E]/40 p-5"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="text-sm font-bold text-[#08131A] dark:text-white">
+                  CHAI-Aligned Model Governance Audit Card — {rm.name}
+                </h3>
+                <p className="text-xs text-[#5A6F7B] dark:text-slate-400">
+                  Evergreen Zenodo Concept DOI: 10.5281/zenodo.25037360 (strictly separated from OSF)
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigator.clipboard?.writeText(govMarkdown);
+                    setGovCopied(true);
+                  }}
+                  className="rounded-lg bg-[#0A8A7E] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#076E64] dark:bg-[#2EE6C5] dark:text-[#061319]"
+                >
+                  {govCopied ? 'Copied Markdown!' : 'Copy Governance Card (MD)'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setGovModelId(null)}
+                  className="rounded-lg border border-[#DCE5E6] px-2.5 py-1.5 text-xs font-semibold text-[#3D515C] dark:border-white/15 dark:text-slate-300"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+            <pre className="overflow-x-auto rounded-xl bg-[#0B1218] p-3 text-[11px] leading-relaxed text-slate-200">
+              {govMarkdown}
+            </pre>
+          </div>
+        );
+      })()}
+
+      {/* Emerging / Partial-Coverage Collapsible Drawer (1-2 Clean Suites) */}
       {filteredEmerging.length > 0 && (
         <div data-testid="emerging-coverage-shelf" className="glass-card rounded-2xl p-4 sm:p-5">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => setEmergingOpen((prev) => !prev)}
+            className="flex w-full flex-wrap items-center justify-between gap-2 text-left"
+          >
             <div>
               <h3 className="text-sm font-bold text-[#08131A] dark:text-white">
-                Emerging Coverage (1–2 Clean Suites)
+                Emerging &amp; Partial-Coverage Models ({filteredEmerging.length})
               </h3>
               <p className="text-xs text-[#3D515C] dark:text-slate-400">
-                Models with 1–2 verified Clean Pool scores awaiting a 3rd suite to enter Bradley-Terry v2 rankings.
+                Separated from Clean Pool Bradley-Terry rankings until ≥3 Clean Pool suites are verified (e.g. GPT-6.3 Astra).
               </p>
             </div>
-            <span className="tnum rounded-full border border-[#DCE5E6] bg-[#F5F8F8] px-2.5 py-0.5 text-[11px] font-semibold text-[#3D515C] dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-300">
-              {filteredEmerging.length} partial model{filteredEmerging.length === 1 ? '' : 's'}
+            <span className="tnum inline-flex items-center gap-1 rounded-full border border-[#DCE5E6] bg-[#F5F8F8] px-2.5 py-0.5 text-[11px] font-semibold text-[#3D515C] dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-300">
+              {emergingOpen ? 'Hide' : 'Expand'}
+              {emergingOpen ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
             </span>
-          </div>
+          </button>
 
-          <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+          {emergingOpen && (
+          <div className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {filteredEmerging.map((pm) => {
               const meta = modelMetaById[pm.model_id];
               return (
@@ -892,6 +1013,7 @@ export default function TrueIndexSection({
               );
             })}
           </div>
+          )}
         </div>
       )}
 

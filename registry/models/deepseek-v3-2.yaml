@@ -1,0 +1,33 @@
+schema_version: 2
+id: deepseek-v3-2
+name: DeepSeek V3.2
+developer: DeepSeek
+open_weight: true
+license: Open Weights (MIT / Apache-2.0)
+parameter_count_b: null
+vram_gb: 80
+vram_basis: Cluster / enterprise GPU open-weight deployment
+input_modalities:
+- text
+release_date: '2025-12-01'
+homepage_url: https://arise-ai.org/mast/technical
+cohort: 2025-baseline
+input_cost_per_1m_usd: 0.28
+output_cost_per_1m_usd: 0.42
+hipaa_baa_posture: self_host_only
+deployment_tier: open_weights_enterprise_gpu
+license_spdx: MIT
+verification_status: verified
+source_url: https://arise-ai.org/mast/technical
+notes: DeepSeek V3.2 (DeepSeek) verified across Vals AI and/or Stanford ARISE MAST clinical leaderboards.
+v3:
+  vision_capable: false
+  tool_calling_capable: true
+  deployment_profile: cluster_self_host
+  effective_from: '2025-12-01'
+  effective_to: null
+  model_family: deepseek-v3
+  supersedes_model_id: deepseek-r1
+  zdr_available: true
+  snapshot_pinning: immutable_weights
+  lifecycle_status: active

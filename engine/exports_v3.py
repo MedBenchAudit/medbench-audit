@@ -15,6 +15,14 @@ import pyarrow.parquet as pq
 import yaml
 
 from engine.decision import bootstrap_win_probabilities
+from engine.forensics import (
+    classify_retirement_status,
+    compute_coverage_gaps,
+    compute_frontier_velocity,
+    compute_judge_bias_audit,
+    compute_upgrade_regressions,
+    compute_workflow_open_vs_closed_gaps,
+)
 from engine.psychometrics import (
     benchmark_discrimination_and_velocity,
     classify_contamination_window,
@@ -80,6 +88,26 @@ _DIM_MODELS_FIELDS: list[tuple[str, pa.DataType, bool, str]] = [
         True,
         "Artificial Analysis Decision Index v2.1 score (0-100).",
     ),
+    ("model_segment", pa.string(), False, "UI/analytical model segment classification."),
+    ("ranking_status", pa.string(), False, "Clean Pool ranking or classifier/emerging status."),
+    ("model_family", pa.string(), True, "Canonical model lineage family identifier."),
+    ("supersedes_model_id", pa.string(), True, "Prior model_id superseded by this release."),
+    ("zdr_available", pa.bool_(), True, "Zero Data Retention (ZDR) availability posture."),
+    ("snapshot_pinning", pa.string(), False, "API/weight snapshot immutability posture."),
+    (
+        "lifecycle_status",
+        pa.string(),
+        False,
+        "Model lifecycle status (active, preview, deprecated).",
+    ),
+    ("cost_per_1m_tasks_usd", pa.float64(), True, "Task-priced cost per 1M decision tasks (USD)."),
+    ("latency_ms_median", pa.float64(), True, "Median decision latency in milliseconds."),
+    (
+        "aa_symmetry_score",
+        pa.float64(),
+        True,
+        "Artificial Analysis AA-Symmetry invariance score (0-100).",
+    ),
 ]
 
 _DIM_BENCHMARKS_FIELDS: list[tuple[str, pa.DataType, bool, str]] = [
@@ -103,6 +131,25 @@ _DIM_BENCHMARKS_FIELDS: list[tuple[str, pa.DataType, bool, str]] = [
     ("ci_applicability", pa.string(), False, "Whether binomial Wilson CI / MDE applies."),
     ("mde_80_pp", pa.float64(), True, "Two-sided 80%-power Minimum Detectable Effect (pp)."),
     ("power_tier", pa.string(), True, "Statistical power tier from MDE at N."),
+    ("clinical_domain", pa.string(), True, "Canonical clinical workflow domain."),
+    ("languages", pa.string(), False, "Comma-separated ISO-639-1 language codes."),
+    ("geographic_region", pa.string(), True, "Canonical geographic validation region."),
+    ("regulatory_risk_tier", pa.string(), True, "Canonical regulatory risk tier."),
+    ("clinician_baseline_type", pa.string(), False, "Human clinician comparator baseline type."),
+    (
+        "has_demographic_subgroups",
+        pa.bool_(),
+        False,
+        "Reports disaggregated demographic equity subgroups.",
+    ),
+    ("has_adversarial_sycophancy", pa.bool_(), False, "Tests adversarial sycophancy or pushback."),
+    (
+        "pediatric_included",
+        pa.bool_(),
+        False,
+        "Includes pediatric or adolescent clinical scenarios.",
+    ),
+    ("retirement_status", pa.string(), False, "Saturation/discrimination status classification."),
 ]
 
 _FACT_SCORES_FIELDS: list[tuple[str, pa.DataType, bool, str]] = [
@@ -167,6 +214,14 @@ _FACT_SCORES_FIELDS: list[tuple[str, pa.DataType, bool, str]] = [
         True,
         "Share (%) of total errors captured in the least-confident 20% bracket.",
     ),
+    (
+        "judge_same_provider_flag",
+        pa.bool_(),
+        True,
+        "True if LLM judge shares provider with evaluated model, False if cross-provider.",
+    ),
+    ("tokens_per_task_median", pa.int64(), True, "Median total tokens per task."),
+    ("inference_provider", pa.string(), True, "Evaluating harness or inference provider tag."),
 ]
 
 _FACT_CLAIMS_FIELDS: list[tuple[str, pa.DataType, bool, str]] = [
@@ -265,24 +320,23 @@ def _write_parquet_and_csv(
         writer = csv.writer(fh, lineterminator="\n")
         writer.writerow(col_names)
         for row in rows:
-            writer.writerow(
-                ["" if row.get(col) is None else row.get(col) for col in col_names]
-            )
+            writer.writerow(["" if row.get(col) is None else row.get(col) for col in col_names])
 
 
 def _select_canonical_matrix(
     fact_scores_rows: list[dict[str, Any]],
-    compiled_scores: list[dict[str, Any]],
+    compiled_scores: list[dict[str, Any]] | None = None,
 ) -> dict[str, dict[str, float]]:
     """Select canonical raw_score per (benchmark_slug, model_id) favoring independent runs."""
+    _ = compiled_scores
     best: dict[tuple[str, str], tuple[tuple[int, int, str, int, float], float]] = {}
-    for row, comp_s in zip(fact_scores_rows, compiled_scores, strict=True):
+    for row in fact_scores_rows:
         slug = str(row["benchmark_slug"])
         mid = str(row["model_id"])
         raw = float(row["raw_score"])
         prio = (
             1 if row["verification_source"] == "independent_replication" else 0,
-            1 if comp_s.get("run_type") == "independent" else 0,
+            1 if row.get("_run_type") == "independent" else 0,
             str(row["evaluated_at"]),
             int(row["n_runs"]),
             raw,
@@ -297,15 +351,64 @@ def _select_canonical_matrix(
     return matrix
 
 
-def _build_dim_models(compiled_models: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def _classify_model_segment_and_status(
+    m: dict[str, Any],
+    *,
+    is_ranked: bool,
+    score_count: int,
+) -> tuple[str, str]:
+    v3 = m.get("v3") or {}
+    paradigm = str(v3.get("model_paradigm") or "generative_llm")
+    if paradigm == "decision_classifier":
+        return "system_one_classifier", "system_one_classifier"
+    if is_ranked:
+        ranking_status = "ranked_clean_pool"
+    elif score_count > 0:
+        ranking_status = "emerging_partial_eval"
+    else:
+        ranking_status = "cataloged_awaiting_clinical_eval"
+
+    is_open = bool(m.get("open_weight"))
+    min_ram = v3.get("min_ram_gb_quantized")
+    dep_prof = v3.get("deployment_profile")
+    if is_open and (dep_prof == "edge_local" or (min_ram is not None and float(min_ram) <= 16.0)):
+        segment = "edge_local"
+    elif is_open:
+        segment = "open_weight"
+    elif ranking_status != "ranked_clean_pool":
+        segment = "emerging"
+    else:
+        segment = "frontier_proprietary"
+    return segment, ranking_status
+
+
+def _build_dim_models(
+    compiled_models: list[dict[str, Any]],
+    compiled_scores: list[dict[str, Any]] | None = None,
+    true_index_v2: dict[str, Any] | None = None,
+) -> list[dict[str, Any]]:
+    ranked_rows = (true_index_v2 or {}).get("ranked_models") or []
+    ranked_by_id = {str(r["model_id"]): r for r in ranked_rows}
+    score_counts: dict[str, int] = {}
+    for s in compiled_scores or []:
+        mid = str(s["model_id"])
+        score_counts[mid] = score_counts.get(mid, 0) + 1
+
     rows: list[dict[str, Any]] = []
     for m in sorted(compiled_models, key=lambda item: str(item["id"])):
+        mid = str(m["id"])
         v3 = m.get("v3") or {}
         mods = m.get("input_modalities") or ["text"]
         prims = v3.get("decision_primitives")
+        segment, ranking_status = _classify_model_segment_and_status(
+            m,
+            is_ranked=mid in ranked_by_id,
+            score_count=score_counts.get(mid, 0),
+        )
+        r_info = ranked_by_id.get(mid)
         rows.append(
             {
-                "model_id": str(m["id"]),
+                "model_id": mid,
                 "model_name": str(m["name"]),
                 "provider": str(m["developer"]),
                 "cohort": str(m.get("cohort") or "2025-baseline"),
@@ -332,8 +435,46 @@ def _build_dim_models(compiled_models: list[dict[str, Any]]) -> list[dict[str, A
                 "decision_primitives": ",".join(str(p) for p in prims) if prims else None,
                 "output_tokens_free": bool(v3.get("output_tokens_free", False)),
                 "aa_decision_index_v2_1": v3.get("aa_decision_index_v2_1"),
+                "model_segment": segment,
+                "ranking_status": ranking_status,
+                "model_family": v3.get("model_family"),
+                "supersedes_model_id": v3.get("supersedes_model_id"),
+                "zdr_available": v3.get("zdr_available"),
+                "snapshot_pinning": str(v3.get("snapshot_pinning") or "unknown"),
+                "lifecycle_status": str(v3.get("lifecycle_status") or "active"),
+                "cost_per_1m_tasks_usd": v3.get("cost_per_1m_tasks_usd"),
+                "latency_ms_median": v3.get("latency_ms_median"),
+                "aa_symmetry_score": v3.get("aa_symmetry_score"),
+                "_bt_index": float(r_info["bt_index"]) if r_info else None,
+                "_k_clean": int(r_info["k_clean"]) if r_info else 0,
             }
         )
+
+    status_order = {
+        "ranked_clean_pool": 0,
+        "system_one_classifier": 1,
+        "emerging_partial_eval": 2,
+        "cataloged_awaiting_clinical_eval": 3,
+    }
+    rows.sort(
+        key=lambda r: (
+            status_order.get(r["ranking_status"], 9),
+            -(
+                r["_bt_index"]
+                if r["_bt_index"] is not None
+                else (
+                    float(r["aa_decision_index_v2_1"])
+                    if r["aa_decision_index_v2_1"] is not None
+                    else -1.0
+                )
+            ),
+            -r["_k_clean"],
+            r["model_id"],
+        )
+    )
+    for r in rows:
+        r.pop("_bt_index", None)
+        r.pop("_k_clean", None)
     return rows
 
 
@@ -361,6 +502,7 @@ def _build_dim_benchmarks(
         p_tier = power_tier(mde_val) if mde_val is not None else None
         specs = rubric_prof.get("specialties") or b.get("specialties") or []
         pillars = rubric_prof.get("chai_assurance_pillars") or []
+        langs = v3.get("languages") or b.get("languages") or ["en"]
 
         rows.append(
             {
@@ -384,8 +526,27 @@ def _build_dim_benchmarks(
                 "ci_applicability": ci_app,
                 "mde_80_pp": mde_val,
                 "power_tier": p_tier,
+                "clinical_domain": v3.get("clinical_domain"),
+                "languages": ",".join(str(x) for x in langs),
+                "geographic_region": v3.get("geographic_region"),
+                "regulatory_risk_tier": v3.get("regulatory_risk_tier"),
+                "clinician_baseline_type": str(v3.get("clinician_baseline_type") or "none"),
+                "has_demographic_subgroups": bool(v3.get("has_demographic_subgroups", False)),
+                "has_adversarial_sycophancy": bool(v3.get("has_adversarial_sycophancy", False)),
+                "pediatric_included": bool(v3.get("pediatric_included", False)),
+                "retirement_status": "active_discriminating",
             }
         )
+    tier_order = {"S": 0, "A": 1, "B": 2, "C": 3, "D": 4}
+    rows.sort(
+        key=lambda r: (
+            -int(bool(r["clean_pool"])),
+            tier_order.get(r["tier"], 9),
+            -float(r["effective_score"]),
+            -(int(r["sample_size_n"]) if r["sample_size_n"] is not None else 0),
+            r["benchmark_slug"],
+        )
+    )
     return rows
 
 
@@ -464,6 +625,10 @@ def _build_fact_scores_and_failures(
                 "overconfident_p1_pct": s.get("overconfident_p1_pct"),
                 "option_rotation_flip_pct": s.get("option_rotation_flip_pct"),
                 "referral_20pct_error_capture_pct": s.get("referral_20pct_error_capture_pct"),
+                "judge_same_provider_flag": None,
+                "tokens_per_task_median": s.get("tokens_per_task_median"),
+                "inference_provider": s.get("inference_provider"),
+                "_run_type": s.get("run_type"),
             }
         )
 
@@ -494,6 +659,15 @@ def _build_fact_scores_and_failures(
                 )
 
     failure_rows.sort(key=lambda r: (r["model_id"], r["benchmark_slug"], r["failure_class"]))
+    ev_tier_order = {"A": 0, "B": 1, "C": 2, "D": 3}
+    score_rows.sort(
+        key=lambda r: (
+            r["benchmark_slug"],
+            -float(r["raw_score"]),
+            ev_tier_order.get(r.get("evidence_tier"), 9),
+            r["model_id"],
+        )
+    )
     return score_rows, failure_rows
 
 
@@ -732,9 +906,7 @@ def _build_decision_inputs_payload(
             else None
         )
         safety_mean = (
-            round(sum(safety_by_slug.values()) / len(safety_by_slug), 2)
-            if safety_by_slug
-            else None
+            round(sum(safety_by_slug.values()) / len(safety_by_slug), 2) if safety_by_slug else None
         )
 
         in_c = mr["input_cost_per_1m_usd"]
@@ -791,12 +963,18 @@ def _build_decision_inputs_payload(
                 "license_spdx": mr["license_spdx"],
                 "model_paradigm": mr["model_paradigm"],
                 "decision_primitives": (
-                    mr["decision_primitives"].split(",")
-                    if mr.get("decision_primitives")
-                    else None
+                    mr["decision_primitives"].split(",") if mr.get("decision_primitives") else None
                 ),
                 "output_tokens_free": mr["output_tokens_free"],
                 "aa_decision_index_v2_1": mr["aa_decision_index_v2_1"],
+                "aa_symmetry_score": mr["aa_symmetry_score"],
+                "model_segment": mr["model_segment"],
+                "ranking_status": mr["ranking_status"],
+                "model_family": mr["model_family"],
+                "supersedes_model_id": mr["supersedes_model_id"],
+                "zdr_available": mr["zdr_available"],
+                "snapshot_pinning": mr["snapshot_pinning"],
+                "lifecycle_status": mr["lifecycle_status"],
             }
         )
 
@@ -862,14 +1040,14 @@ def _build_dq_report(
     *,
     compiled: dict[str, Any],
     lockfile: dict[str, Any] | None,
-    table_specs: list[
-        tuple[str, list[tuple[str, pa.DataType, bool, str]], list[dict[str, Any]]]
-    ],
+    table_specs: list[tuple[str, list[tuple[str, pa.DataType, bool, str]], list[dict[str, Any]]]],
     model_rows: list[dict[str, Any]],
     bench_rows: list[dict[str, Any]],
     fact_scores_rows: list[dict[str, Any]],
     fact_claims_rows: list[dict[str, Any]],
     fact_failure_rows: list[dict[str, Any]],
+    judge_audit: dict[str, Any] | None = None,
+    coverage_gaps: dict[str, Any] | None = None,
     engine_ver: str,
 ) -> dict[str, Any]:
     model_ids = {r["model_id"] for r in model_rows}
@@ -945,6 +1123,16 @@ def _build_dq_report(
         and row_counts.get("fact_scores", 0) > 0
     )
 
+    lang_dist: dict[str, int] = {}
+    reg_dist: dict[str, int] = {}
+    for br in bench_rows:
+        for lc in str(br.get("languages") or "en").split(","):
+            code = lc.strip()
+            if code:
+                lang_dist[code] = lang_dist.get(code, 0) + 1
+        gr = str(br.get("geographic_region") or "unknown")
+        reg_dist[gr] = reg_dist.get(gr, 0) + 1
+
     return {
         "schema_version": 3,
         "engine_version": engine_ver,
@@ -955,6 +1143,10 @@ def _build_dq_report(
         "foreign_key_checks": fk_checks,
         "evidence_tier_distribution": tier_dist,
         "contamination_window_distribution": contam_dist,
+        "language_distribution": dict(sorted(lang_dist.items())),
+        "geographic_region_distribution": dict(sorted(reg_dist.items())),
+        "equity_coverage": (coverage_gaps or {}).get("equity_counts", {}),
+        "judge_conflict_summary": (judge_audit or {}).get("global_summary", {}),
         "column_completeness_pct": completeness,
     }
 
@@ -1121,9 +1313,7 @@ def _build_claims_vs_replications_payload(
             }
         )
 
-    records.sort(
-        key=lambda item: (-abs(float(item["replication_gap_pp"])), str(item["record_id"]))
-    )
+    records.sort(key=lambda item: (-abs(float(item["replication_gap_pp"])), str(item["record_id"])))
     severe_count = sum(1 for item in records if item["severe_divergence_flag"])
     vendor_audit_count = sum(
         1 for item in records if item.get("variance_class") == "vendor_vs_independent_audit"
@@ -1199,8 +1389,10 @@ def _build_bibtex_catalog_payload(
             f"  year         = {{{year}}},",
         ]
         if venue:
-            venue_field = "journal" if entry_type == "article" else (
-                "booktitle" if entry_type == "inproceedings" else "howpublished"
+            venue_field = (
+                "journal"
+                if entry_type == "article"
+                else ("booktitle" if entry_type == "inproceedings" else "howpublished")
             )
             lines.append(f"  {venue_field:<12} = {{{_escape_bibtex(str(venue))}}},")
         else:
@@ -1494,6 +1686,31 @@ def _build_openapi_spec(engine_ver: str) -> dict[str, Any]:
             "Machine-Generated BibTeX Catalog for Active Benchmarks",
             "application/json",
         ),
+        (
+            "/api/v3/judge_bias_audit.json",
+            "LLM-Judge Same-Provider Conflict Exposure Audit",
+            "application/json",
+        ),
+        (
+            "/api/v3/upgrade_regressions.json",
+            "Model Lineage Upgrade Regressions & Token Bloat Ratios",
+            "application/json",
+        ),
+        (
+            "/api/v3/workflow_open_vs_closed_gaps.json",
+            "Best Proprietary vs Open-Weight Gaps by Clinical Workflow Domain",
+            "application/json",
+        ),
+        (
+            "/api/v3/coverage_gaps.json",
+            "Field White-Space Coverage Gaps Across Region, Risk Tier & Equity",
+            "application/json",
+        ),
+        (
+            "/api/v3/frontier_velocity.json",
+            "Chronological Frontier SOTA Envelopes & Quarterly Velocity",
+            "application/json",
+        ),
         ("/api/v3/openapi.json", "OpenAPI 3.1.0 Specification", "application/json"),
     ]
     for tname in (
@@ -1545,9 +1762,7 @@ def _build_openapi_spec(engine_ver: str) -> dict[str, Any]:
 
 def _write_manifests(
     manifests_dir: Path,
-    table_specs: list[
-        tuple[str, list[tuple[str, pa.DataType, bool, str]], list[dict[str, Any]]]
-    ],
+    table_specs: list[tuple[str, list[tuple[str, pa.DataType, bool, str]], list[dict[str, Any]]]],
 ) -> None:
     manifests_dir.mkdir(parents=True, exist_ok=True)
 
@@ -1646,9 +1861,7 @@ def _write_manifests(
         sf_lines.append(f"CREATE OR REPLACE TABLE {tname} (\n  {sf_cols}\n);\n")
 
         bq_cols = ",\n  ".join(f"{c} {_arrow_to_sql(t, 'bigquery')}" for c, t, _, _ in fields)
-        bq_lines.append(
-            f"CREATE OR REPLACE TABLE `medbench_audit_v3.{tname}` (\n  {bq_cols}\n);\n"
-        )
+        bq_lines.append(f"CREATE OR REPLACE TABLE `medbench_audit_v3.{tname}` (\n  {bq_cols}\n);\n")
     (manifests_dir / "snowflake_ddl.sql").write_text("\n".join(sf_lines), encoding="utf-8")
     (manifests_dir / "bigquery_ddl.sql").write_text("\n".join(bq_lines), encoding="utf-8")
 
@@ -1670,12 +1883,50 @@ def write_v3_outputs(
     engine_ver = _engine_version()
 
     clean_pool_set = set((true_index_v2 or {}).get("clean_pool") or [])
-    model_rows = _build_dim_models(compiled["models"])
+    model_rows = _build_dim_models(compiled["models"], compiled["scores"], true_index_v2)
     bench_rows = _build_dim_benchmarks(compiled["benchmarks"], clean_pool_set)
     fact_scores_rows, fact_failure_rows = _build_fact_scores_and_failures(
         compiled["scores"], model_rows, bench_rows
     )
     fact_claims_rows = _build_fact_claims(registry)
+
+    models_by_id = {str(mr["model_id"]): mr for mr in model_rows}
+    benchmarks_by_slug = {str(br["benchmark_slug"]): br for br in bench_rows}
+    mde_by_benchmark = {str(br["benchmark_slug"]): br.get("mde_80_pp") for br in bench_rows}
+
+    judge_audit_raw = compute_judge_bias_audit(fact_scores_rows, models_by_id, benchmarks_by_slug)
+    for row, flag in zip(fact_scores_rows, judge_audit_raw["per_score_flags"], strict=True):
+        row["judge_same_provider_flag"] = flag
+
+    canonical_matrix = _select_canonical_matrix(fact_scores_rows, compiled["scores"])
+    psychometrics = _build_psychometrics_payload(
+        compiled=compiled,
+        bench_rows=bench_rows,
+        fact_scores_rows=fact_scores_rows,
+        canonical_matrix=canonical_matrix,
+        engine_ver=engine_ver,
+    )
+    psy_by_slug = {str(b["benchmark_slug"]): b for b in psychometrics["benchmarks"]}
+    for br in bench_rows:
+        pb = psy_by_slug.get(str(br["benchmark_slug"]), {})
+        br["retirement_status"] = classify_retirement_status(
+            pb.get("ceiling_headroom_pp"),
+            pb.get("top_k_iqr"),
+        )
+
+    upgrade_regressions_raw = compute_upgrade_regressions(
+        models_by_id, fact_scores_rows, benchmarks_by_slug
+    )
+    workflow_gaps_raw = compute_workflow_open_vs_closed_gaps(
+        fact_scores_rows, models_by_id, benchmarks_by_slug, mde_by_benchmark
+    )
+    coverage_gaps_raw = compute_coverage_gaps(bench_rows)
+    frontier_velocity_raw = compute_frontier_velocity(
+        models_by_id, fact_scores_rows, benchmarks_by_slug
+    )
+
+    for row in fact_scores_rows:
+        row.pop("_run_type", None)
 
     table_specs: list[
         tuple[str, list[tuple[str, pa.DataType, bool, str]], list[dict[str, Any]]]
@@ -1689,14 +1940,6 @@ def write_v3_outputs(
     for tname, fields, rows in table_specs:
         _write_parquet_and_csv(warehouse_dir, tname, fields, rows)
 
-    canonical_matrix = _select_canonical_matrix(fact_scores_rows, compiled["scores"])
-    psychometrics = _build_psychometrics_payload(
-        compiled=compiled,
-        bench_rows=bench_rows,
-        fact_scores_rows=fact_scores_rows,
-        canonical_matrix=canonical_matrix,
-        engine_ver=engine_ver,
-    )
     decision_inputs = _build_decision_inputs_payload(
         compiled=compiled,
         model_rows=model_rows,
@@ -1721,6 +1964,8 @@ def write_v3_outputs(
         fact_scores_rows=fact_scores_rows,
         fact_claims_rows=fact_claims_rows,
         fact_failure_rows=fact_failure_rows,
+        judge_audit=judge_audit_raw,
+        coverage_gaps=coverage_gaps_raw,
         engine_ver=engine_ver,
     )
     snapshot_diff = _build_snapshot_diff(
@@ -1746,6 +1991,21 @@ def write_v3_outputs(
         lockfile=lockfile,
         engine_ver=engine_ver,
     )
+    meta_hdr = {
+        "schema_version": 3,
+        "engine_version": engine_ver,
+        "data_as_of": compiled["meta"]["data_as_of"],
+    }
+    judge_bias_audit = {
+        **meta_hdr,
+        "global_summary": judge_audit_raw["global_summary"],
+        "by_benchmark": judge_audit_raw["by_benchmark"],
+    }
+    upgrade_regressions = {**meta_hdr, **upgrade_regressions_raw}
+    workflow_open_vs_closed_gaps = {**meta_hdr, **workflow_gaps_raw}
+    coverage_gaps = {**meta_hdr, **coverage_gaps_raw}
+    frontier_velocity = {**meta_hdr, **frontier_velocity_raw}
+
     openapi_spec = _build_openapi_spec(engine_ver)
     _write_manifests(manifests_dir, table_specs)
 
@@ -1765,14 +2025,17 @@ def write_v3_outputs(
             "snapshot_diff": "/api/v3/snapshot_diff.json",
             "claims_vs_replications": "/api/v3/claims_vs_replications.json",
             "bibtex_catalog": "/api/v3/bibtex_catalog.json",
+            "judge_bias_audit": "/api/v3/judge_bias_audit.json",
+            "upgrade_regressions": "/api/v3/upgrade_regressions.json",
+            "workflow_open_vs_closed_gaps": "/api/v3/workflow_open_vs_closed_gaps.json",
+            "coverage_gaps": "/api/v3/coverage_gaps.json",
+            "frontier_velocity": "/api/v3/frontier_velocity.json",
             "openapi": "/api/v3/openapi.json",
         },
         "warehouse_parquet": {
             tname: f"/api/v3/warehouse/{tname}.parquet" for tname, _, _ in table_specs
         },
-        "warehouse_csv": {
-            tname: f"/api/v3/warehouse/{tname}.csv" for tname, _, _ in table_specs
-        },
+        "warehouse_csv": {tname: f"/api/v3/warehouse/{tname}.csv" for tname, _, _ in table_specs},
         "manifests": {
             "dbt_sources": "/api/v3/manifests/dbt_sources.yml",
             "duckdb_init": "/api/v3/manifests/duckdb_init.sql",
@@ -1789,5 +2052,10 @@ def write_v3_outputs(
     _write_json(v3_dir / "snapshot_diff.json", snapshot_diff)
     _write_json(v3_dir / "claims_vs_replications.json", claims_vs_replications)
     _write_json(v3_dir / "bibtex_catalog.json", bibtex_catalog)
+    _write_json(v3_dir / "judge_bias_audit.json", judge_bias_audit)
+    _write_json(v3_dir / "upgrade_regressions.json", upgrade_regressions)
+    _write_json(v3_dir / "workflow_open_vs_closed_gaps.json", workflow_open_vs_closed_gaps)
+    _write_json(v3_dir / "coverage_gaps.json", coverage_gaps)
+    _write_json(v3_dir / "frontier_velocity.json", frontier_velocity)
     _write_json(v3_dir / "openapi.json", openapi_spec)
     return index_payload

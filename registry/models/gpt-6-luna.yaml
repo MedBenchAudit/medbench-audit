@@ -1,4 +1,3 @@
-# MedBench Audit — Verified Wave 3 model (GPT-6 Luna)
 schema_version: 2
 id: gpt-6-luna
 name: GPT-6 Luna
@@ -35,3 +34,7 @@ v3:
   deployment_profile: api_baa
   effective_from: '2026-09-22'
   effective_to: null
+  model_family: gpt-6
+  zdr_available: true
+  snapshot_pinning: pinned_api_snapshot
+  lifecycle_status: active

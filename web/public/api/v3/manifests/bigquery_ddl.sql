@@ -27,7 +27,17 @@ CREATE OR REPLACE TABLE `medbench_audit_v3.dim_models` (
   model_paradigm STRING,
   decision_primitives STRING,
   output_tokens_free BOOL,
-  aa_decision_index_v2_1 FLOAT64
+  aa_decision_index_v2_1 FLOAT64,
+  model_segment STRING,
+  ranking_status STRING,
+  model_family STRING,
+  supersedes_model_id STRING,
+  zdr_available BOOL,
+  snapshot_pinning STRING,
+  lifecycle_status STRING,
+  cost_per_1m_tasks_usd FLOAT64,
+  latency_ms_median FLOAT64,
+  aa_symmetry_score FLOAT64
 );
 
 CREATE OR REPLACE TABLE `medbench_audit_v3.dim_benchmarks` (
@@ -50,7 +60,16 @@ CREATE OR REPLACE TABLE `medbench_audit_v3.dim_benchmarks` (
   metric_family STRING,
   ci_applicability STRING,
   mde_80_pp FLOAT64,
-  power_tier STRING
+  power_tier STRING,
+  clinical_domain STRING,
+  languages STRING,
+  geographic_region STRING,
+  regulatory_risk_tier STRING,
+  clinician_baseline_type STRING,
+  has_demographic_subgroups BOOL,
+  has_adversarial_sycophancy BOOL,
+  pediatric_included BOOL,
+  retirement_status STRING
 );
 
 CREATE OR REPLACE TABLE `medbench_audit_v3.fact_scores` (
@@ -89,7 +108,10 @@ CREATE OR REPLACE TABLE `medbench_audit_v3.fact_scores` (
   error_detection_auroc FLOAT64,
   overconfident_p1_pct FLOAT64,
   option_rotation_flip_pct FLOAT64,
-  referral_20pct_error_capture_pct FLOAT64
+  referral_20pct_error_capture_pct FLOAT64,
+  judge_same_provider_flag BOOL,
+  tokens_per_task_median INT64,
+  inference_provider STRING
 );
 
 CREATE OR REPLACE TABLE `medbench_audit_v3.fact_claims_vs_replications` (

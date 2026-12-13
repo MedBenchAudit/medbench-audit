@@ -1,0 +1,43 @@
+schema_version: 2
+id: liquid-d1-3-ultra
+name: Liquid d1.3-ultra
+developer: Liquid AI
+open_weight: false
+license: Proprietary API
+parameter_count_b: null
+vram_gb: null
+vram_basis: null
+input_modalities:
+- text
+- image
+release_date: '2026-12-01'
+homepage_url: https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index
+cohort: 2026-frontier
+input_cost_per_1m_usd: null
+output_cost_per_1m_usd: 0.0
+hipaa_baa_posture: unknown
+deployment_tier: api_only
+license_spdx: Proprietary
+verification_status: verified
+source_url: https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index
+notes: 'Liquid d1.3-ultra verified on Artificial Analysis Decision Index v2.1 (Dec 2026): Index 76.43,
+  AA-Symmetry 86.17.'
+v3:
+  vision_capable: true
+  tool_calling_capable: false
+  deployment_profile: api_non_baa
+  effective_from: '2026-12-01'
+  effective_to: null
+  model_paradigm: decision_classifier
+  decision_primitives:
+  - choice
+  - score
+  - noul
+  output_tokens_free: true
+  aa_decision_index_v2_1: 76.43
+  aa_symmetry_score: 86.17
+  model_family: liquid-d1-ultra
+  supersedes_model_id: liquid-d1-2-ultra
+  zdr_available: false
+  snapshot_pinning: pinned_api_snapshot
+  lifecycle_status: active

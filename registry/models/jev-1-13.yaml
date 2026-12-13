@@ -40,3 +40,7 @@ v3:
   - noul
   output_tokens_free: true
   aa_decision_index_v2_1: null
+  model_family: jev-1
+  zdr_available: false
+  snapshot_pinning: pinned_api_snapshot
+  lifecycle_status: active

@@ -160,3 +160,12 @@ v3:
     replication_rationale: Broadly replicated across 70+ open and frontier MLLMs with uniform decoding
       in arXiv:2611.34575.
   metric_family: binomial_proportion
+  clinical_domain: multimodal_specialty
+  languages:
+  - en
+  geographic_region: global_multiregion
+  regulatory_risk_tier: clinical_decision_support
+  clinician_baseline_type: none
+  has_demographic_subgroups: false
+  has_adversarial_sycophancy: false
+  pediatric_included: false

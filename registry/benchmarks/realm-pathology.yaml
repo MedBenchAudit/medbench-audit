@@ -174,3 +174,12 @@ v3:
     replication_rationale: Independent Fireworks SII and micro1 replication runs with narrow multi-run
       intervals.
   metric_family: rubric_score
+  clinical_domain: multimodal_specialty
+  languages:
+  - en
+  geographic_region: us_centric
+  regulatory_risk_tier: clinical_decision_support
+  clinician_baseline_type: none
+  has_demographic_subgroups: false
+  has_adversarial_sycophancy: false
+  pediatric_included: false

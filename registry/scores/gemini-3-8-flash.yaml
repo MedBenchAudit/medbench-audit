@@ -5,33 +5,33 @@ records:
   raw_score: 84.5
   length_adjusted_score: null
   harness_range_pp: null
-  metric: Rubric Accuracy (%)
+  metric: Accuracy (%)
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
-  evaluated_at: '2026-12-03'
+  evaluated_at: '2026-12-09'
   n_runs: 1
   ci_low: null
   ci_high: null
-  stderr: 1.94
+  stderr: 1.943
   evaluator_org: Vals AI
+  inference_provider: vals_ai
   latency_sec_median: 21.14
-  cost_per_task_usd: 0.0252
+  cost_per_task_usd: 0.025238
+  tokens_per_task_median: 16526
+  reasoning_tokens_median: 7886
+  answer_tokens_median: 2046
   provenance_sha256: null
   verification_status: verified
   source_url: https://www.vals.ai/benchmarks/medscribe
-  notes: Vals AI medscribe leaderboard (platform, accuracy=84.5%).
+  notes: Vals AI medscribe verified leaderboard run (84.50%).
   evidence_tier: B
   sample_size_n: 80
-  reasoning_tokens_median: 7886
-  answer_tokens_median: 2046
-  eval_protocol:
-    scaffold_type: single_turn
 - benchmark_slug: medcode
   raw_score: 48.13
   length_adjusted_score: null
   harness_range_pp: null
-  metric: Coding Accuracy (%)
+  metric: Accuracy (%)
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
@@ -39,20 +39,20 @@ records:
   n_runs: 1
   ci_low: null
   ci_high: null
-  stderr: 2.18
+  stderr: null
   evaluator_org: Vals AI
-  latency_sec_median: 42.89
-  cost_per_task_usd: 0.0177
+  inference_provider: vals_ai
+  latency_sec_median: null
+  cost_per_task_usd: null
+  tokens_per_task_median: null
+  reasoning_tokens_median: null
+  answer_tokens_median: null
   provenance_sha256: null
   verification_status: verified
   source_url: https://www.vals.ai/benchmarks/medcode
-  notes: Vals AI medcode leaderboard (platform, accuracy=48.13%).
+  notes: Vals AI medcode verified leaderboard run (48.13%).
   evidence_tier: B
   sample_size_n: 165
-  reasoning_tokens_median: 16011
-  answer_tokens_median: 56
-  eval_protocol:
-    scaffold_type: single_turn
 - benchmark_slug: rcm-bench-1
   raw_score: 90.23
   length_adjusted_score: null
@@ -97,6 +97,8 @@ records:
   notes: Fireworks SII HealthBench Professional score (49.82%) across 3 runs.
   evidence_tier: A
   sample_size_n: 525
+  eval_protocol:
+    judge_model_id: gpt-4.1
 - benchmark_slug: chi-bench
   raw_score: 13.78
   length_adjusted_score: null
@@ -222,3 +224,48 @@ records:
   overconfident_p1_pct: null
   option_rotation_flip_pct: null
   referral_20pct_error_capture_pct: null
+- benchmark_slug: medhelm
+  raw_score: 65.8
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Mean Win Rate (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: helm
+  evaluated_at: '2026-11-23'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Stanford CRFM
+  inference_provider: medhelm_stanford
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://medhelm.org/
+  notes: Stanford MedHELM v6.0.0 verified mean win rate (0.658) for Gemini 3.8 Flash.
+  evidence_tier: B
+  sample_size_n: 121
+- benchmark_slug: healthbench-professional
+  raw_score: 59.01
+  length_adjusted_score: 51.69
+  harness_range_pp: null
+  metric: Length-Adjusted Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-05'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Artificial Analysis
+  inference_provider: artificial_analysis
+  eval_protocol:
+    judge_model_id: gpt-4.1
+    scaffold_type: single_turn
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://artificialanalysis.ai/evaluations/healthbench
+  notes: Artificial Analysis HealthBench Professional run (raw 59.01%, length-adjusted 51.69%).
+  evidence_tier: B
+  sample_size_n: 525

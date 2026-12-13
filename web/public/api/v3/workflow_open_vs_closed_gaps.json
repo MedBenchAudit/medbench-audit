@@ -1,0 +1,709 @@
+{
+  "schema_version": 3,
+  "engine_version": "2.1.0",
+  "data_as_of": "2026-12-13",
+  "domains": [
+    {
+      "clinical_domain": "clinical_reasoning_diagnosis",
+      "n_benchmarks": 12,
+      "n_paired_benchmarks": 10,
+      "median_gap_pp": 9.04,
+      "open_weight_parity_count": 2,
+      "benchmarks": [
+        {
+          "benchmark_slug": "apex-1-gp",
+          "benchmark_name": "APEX-1 GP",
+          "metric_family": "rubric_score",
+          "best_proprietary": {
+            "model_id": "claude-opus-5-5",
+            "model_name": "Claude Opus 5.5",
+            "score": 73.04
+          },
+          "best_open_weight": {
+            "model_id": "kimi-k3",
+            "model_name": "Kimi K3",
+            "score": 64.35
+          },
+          "gap_pp": 8.69,
+          "mde_80_pp": null,
+          "exceeds_binomial_mde": null
+        },
+        {
+          "benchmark_slug": "bedside-bench",
+          "benchmark_name": "Bedside Bench",
+          "metric_family": "rubric_score",
+          "best_proprietary": {
+            "model_id": "claude-opus-5",
+            "model_name": "Claude Opus 5",
+            "score": 94.6
+          },
+          "best_open_weight": {
+            "model_id": "muse-spark-open",
+            "model_name": "Muse Spark Open",
+            "score": 94.3
+          },
+          "gap_pp": 0.3,
+          "mde_80_pp": null,
+          "exceeds_binomial_mde": null
+        },
+        {
+          "benchmark_slug": "disease-odyssey",
+          "benchmark_name": "Disease Odyssey",
+          "metric_family": "binomial_proportion",
+          "best_proprietary": {
+            "model_id": "gpt-6-astra",
+            "model_name": "GPT-6 Astra",
+            "score": 74.48
+          },
+          "best_open_weight": {
+            "model_id": "inkling-2-small",
+            "model_name": "Inkling 2 Small",
+            "score": 55.6
+          },
+          "gap_pp": 18.88,
+          "mde_80_pp": 12.3814,
+          "exceeds_binomial_mde": true
+        },
+        {
+          "benchmark_slug": "healthbench",
+          "benchmark_name": "HealthBench",
+          "metric_family": "rubric_score",
+          "best_proprietary": {
+            "model_id": "gpt-5",
+            "model_name": "GPT-5",
+            "score": 67.2
+          },
+          "best_open_weight": {
+            "model_id": "gpt-oss-120b",
+            "model_name": "gpt-oss-120b",
+            "score": 57.6
+          },
+          "gap_pp": 9.6,
+          "mde_80_pp": null,
+          "exceeds_binomial_mde": null
+        },
+        {
+          "benchmark_slug": "healthbench-hard",
+          "benchmark_name": "HealthBench Hard",
+          "metric_family": "rubric_score",
+          "best_proprietary": {
+            "model_id": "gpt-5",
+            "model_name": "GPT-5",
+            "score": 46.2
+          },
+          "best_open_weight": {
+            "model_id": "gpt-oss-120b",
+            "model_name": "gpt-oss-120b",
+            "score": 30.0
+          },
+          "gap_pp": 16.2,
+          "mde_80_pp": null,
+          "exceeds_binomial_mde": null
+        },
+        {
+          "benchmark_slug": "healthbench-professional",
+          "benchmark_name": "HealthBench Professional",
+          "metric_family": "rubric_score",
+          "best_proprietary": {
+            "model_id": "gemini-4-neon",
+            "model_name": "Gemini 4 Neon",
+            "score": 75.1
+          },
+          "best_open_weight": {
+            "model_id": "lingsante-3-1-flash",
+            "model_name": "LingSante-3.1-flash",
+            "score": 65.72
+          },
+          "gap_pp": 9.38,
+          "mde_80_pp": null,
+          "exceeds_binomial_mde": null
+        },
+        {
+          "benchmark_slug": "medcalc-bench",
+          "benchmark_name": "MedCalc-Bench",
+          "metric_family": "binomial_proportion",
+          "best_proprietary": null,
+          "best_open_weight": null,
+          "gap_pp": null,
+          "mde_80_pp": 6.1223,
+          "exceeds_binomial_mde": null
+        },
+        {
+          "benchmark_slug": "medhelm",
+          "benchmark_name": "MedHELM",
+          "metric_family": "pairwise_win_rate",
+          "best_proprietary": {
+            "model_id": "gpt-6-1-sol",
+            "model_name": "GPT-6.1 Sol",
+            "score": 72.1
+          },
+          "best_open_weight": {
+            "model_id": "muse-spark-open",
+            "model_name": "Muse Spark Open",
+            "score": 49.7
+          },
+          "gap_pp": 22.4,
+          "mde_80_pp": null,
+          "exceeds_binomial_mde": null
+        },
+        {
+          "benchmark_slug": "medr-bench",
+          "benchmark_name": "MedR-Bench",
+          "metric_family": "composite_or_f1",
+          "best_proprietary": {
+            "model_id": "gpt-6-2-sol",
+            "model_name": "GPT-6.2 Sol",
+            "score": 66.88
+          },
+          "best_open_weight": {
+            "model_id": "lingsante-3-1-air-vl",
+            "model_name": "LingSante-3.1-air-VL",
+            "score": 69.07
+          },
+          "gap_pp": -2.19,
+          "mde_80_pp": null,
+          "exceeds_binomial_mde": null
+        },
+        {
+          "benchmark_slug": "mlcr-aa",
+          "benchmark_name": "MLCR-AA",
+          "metric_family": "rubric_score",
+          "best_proprietary": {
+            "model_id": "claude-fable-5-2",
+            "model_name": "Claude Fable 5.2",
+            "score": 43.89
+          },
+          "best_open_weight": {
+            "model_id": "kimi-k3-1-pro",
+            "model_name": "Kimi K3.1 Pro",
+            "score": 38.33
+          },
+          "gap_pp": 5.56,
+          "mde_80_pp": null,
+          "exceeds_binomial_mde": null
+        },
+        {
+          "benchmark_slug": "physicianbench",
+          "benchmark_name": "PhysicianBench",
+          "metric_family": "binomial_proportion",
+          "best_proprietary": {
+            "model_id": "claude-fable-5-1",
+            "model_name": "Claude Fable 5.1",
+            "score": 62.0
+          },
+          "best_open_weight": {
+            "model_id": "lingsante-3-1-flash",
+            "model_name": "LingSante-3.1-flash",
+            "score": 57.0
+          },
+          "gap_pp": 5.0,
+          "mde_80_pp": 19.8102,
+          "exceeds_binomial_mde": false
+        },
+        {
+          "benchmark_slug": "shanghai-medbench-v4",
+          "benchmark_name": "MedBench v4",
+          "metric_family": "composite_or_f1",
+          "best_proprietary": {
+            "model_id": "gpt-5",
+            "model_name": "GPT-5",
+            "score": 54.9
+          },
+          "best_open_weight": null,
+          "gap_pp": null,
+          "mde_80_pp": null,
+          "exceeds_binomial_mde": null
+        }
+      ]
+    },
+    {
+      "clinical_domain": "documentation_billing_ops",
+      "n_benchmarks": 5,
+      "n_paired_benchmarks": 4,
+      "median_gap_pp": 8.71,
+      "open_weight_parity_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_slug": "dayjob-healthcare",
+          "benchmark_name": "DayJob Healthcare",
+          "metric_family": "binomial_proportion",
+          "best_proprietary": {
+            "model_id": "claude-opus-5-5",
+            "model_name": "Claude Opus 5.5",
+            "score": 25.2
+          },
+          "best_open_weight": null,
+          "gap_pp": null,
+          "mde_80_pp": 28.0159,
+          "exceeds_binomial_mde": null
+        },
+        {
+          "benchmark_slug": "healthadminbench",
+          "benchmark_name": "HealthAdminBench",
+          "metric_family": "binomial_proportion",
+          "best_proprietary": {
+            "model_id": "claude-opus-5-5",
+            "model_name": "Claude Opus 5.5",
+            "score": 54.6
+          },
+          "best_open_weight": {
+            "model_id": "glm-5-3-flash",
+            "model_name": "GLM 5.3 Flash",
+            "score": 41.98
+          },
+          "gap_pp": 12.62,
+          "mde_80_pp": 17.0499,
+          "exceeds_binomial_mde": false
+        },
+        {
+          "benchmark_slug": "medcode",
+          "benchmark_name": "MedCode",
+          "metric_family": "rubric_score",
+          "best_proprietary": {
+            "model_id": "claude-opus-5",
+            "model_name": "Claude Opus 5",
+            "score": 63.57
+          },
+          "best_open_weight": {
+            "model_id": "muse-spark-open",
+            "model_name": "Muse Spark Open",
+            "score": 51.31
+          },
+          "gap_pp": 12.26,
+          "mde_80_pp": null,
+          "exceeds_binomial_mde": null
+        },
+        {
+          "benchmark_slug": "medscribe",
+          "benchmark_name": "MedScribe",
+          "metric_family": "rubric_score",
+          "best_proprietary": {
+            "model_id": "claude-opus-5-5",
+            "model_name": "Claude Opus 5.5",
+            "score": 91.43
+          },
+          "best_open_weight": {
+            "model_id": "inkling-2-small",
+            "model_name": "Inkling 2 Small",
+            "score": 90.16
+          },
+          "gap_pp": 1.27,
+          "mde_80_pp": null,
+          "exceeds_binomial_mde": null
+        },
+        {
+          "benchmark_slug": "rcm-bench-1",
+          "benchmark_name": "RCM-Bench-1",
+          "metric_family": "binomial_proportion",
+          "best_proprietary": {
+            "model_id": "claude-fable-5-1",
+            "model_name": "Claude Fable 5.1",
+            "score": 94.15
+          },
+          "best_open_weight": {
+            "model_id": "deepseek-v4-1-flash",
+            "model_name": "DeepSeek V4.1 Flash",
+            "score": 88.99
+          },
+          "gap_pp": 5.16,
+          "mde_80_pp": 20.1142,
+          "exceeds_binomial_mde": false
+        }
+      ]
+    },
+    {
+      "clinical_domain": "agentic_ehr_fhir",
+      "n_benchmarks": 6,
+      "n_paired_benchmarks": 6,
+      "median_gap_pp": 2.33,
+      "open_weight_parity_count": 3,
+      "benchmarks": [
+        {
+          "benchmark_slug": "agentclinic",
+          "benchmark_name": "AgentClinic",
+          "metric_family": "binomial_proportion",
+          "best_proprietary": {
+            "model_id": "o3",
+            "model_name": "o3",
+            "score": 65.8
+          },
+          "best_open_weight": {
+            "model_id": "deepseek-r1",
+            "model_name": "DeepSeek-R1",
+            "score": 58.1
+          },
+          "gap_pp": 7.7,
+          "mde_80_pp": null,
+          "exceeds_binomial_mde": null
+        },
+        {
+          "benchmark_slug": "agentehr",
+          "benchmark_name": "AgentEHR",
+          "metric_family": "composite_or_f1",
+          "best_proprietary": {
+            "model_id": "gpt-5-mini",
+            "model_name": "GPT-5 mini",
+            "score": 26.13
+          },
+          "best_open_weight": {
+            "model_id": "qwen3-235b-a22b",
+            "model_name": "Qwen3-235B-A22B",
+            "score": 24.48
+          },
+          "gap_pp": 1.65,
+          "mde_80_pp": null,
+          "exceeds_binomial_mde": null
+        },
+        {
+          "benchmark_slug": "chi-bench",
+          "benchmark_name": "CHI-Bench",
+          "metric_family": "binomial_proportion",
+          "best_proprietary": {
+            "model_id": "claude-fable-5-1",
+            "model_name": "Claude Fable 5.1",
+            "score": 25.33
+          },
+          "best_open_weight": {
+            "model_id": "lingsante-3-1-flash",
+            "model_name": "LingSante-3.1-flash",
+            "score": 26.22
+          },
+          "gap_pp": -0.89,
+          "mde_80_pp": 22.8748,
+          "exceeds_binomial_mde": false
+        },
+        {
+          "benchmark_slug": "fhir-agentbench",
+          "benchmark_name": "FHIR-AgentBench",
+          "metric_family": "binomial_proportion",
+          "best_proprietary": {
+            "model_id": "o4-mini",
+            "model_name": "o4-mini",
+            "score": 50.0
+          },
+          "best_open_weight": {
+            "model_id": "qwen3-32b",
+            "model_name": "Qwen3-32B",
+            "score": 47.0
+          },
+          "gap_pp": 3.0,
+          "mde_80_pp": 3.6592,
+          "exceeds_binomial_mde": false
+        },
+        {
+          "benchmark_slug": "medagentbench-v2",
+          "benchmark_name": "MedAgentBench v2",
+          "metric_family": "binomial_proportion",
+          "best_proprietary": {
+            "model_id": "claude-opus-4-6",
+            "model_name": "Claude Opus 4.6",
+            "score": 74.1
+          },
+          "best_open_weight": {
+            "model_id": "deepseek-v4-pro",
+            "model_name": "DeepSeek V4 Pro",
+            "score": 83.3
+          },
+          "gap_pp": -9.2,
+          "mde_80_pp": 11.4374,
+          "exceeds_binomial_mde": false
+        },
+        {
+          "benchmark_slug": "patientagentbench",
+          "benchmark_name": "PatientAgentBench",
+          "metric_family": "rubric_score",
+          "best_proprietary": {
+            "model_id": "claude-opus-4-8",
+            "model_name": "Claude Opus 4.8",
+            "score": 85.0
+          },
+          "best_open_weight": {
+            "model_id": "gpt-oss-120b",
+            "model_name": "gpt-oss-120b",
+            "score": 69.0
+          },
+          "gap_pp": 16.0,
+          "mde_80_pp": null,
+          "exceeds_binomial_mde": null
+        }
+      ]
+    },
+    {
+      "clinical_domain": "safety_ethics_hallucination",
+      "n_benchmarks": 3,
+      "n_paired_benchmarks": 1,
+      "median_gap_pp": 8.81,
+      "open_weight_parity_count": 0,
+      "benchmarks": [
+        {
+          "benchmark_slug": "clinhallu",
+          "benchmark_name": "ClinHallu",
+          "metric_family": "composite_or_f1",
+          "best_proprietary": {
+            "model_id": "gpt-6-2-sol",
+            "model_name": "GPT-6.2 Sol",
+            "score": 86.29
+          },
+          "best_open_weight": {
+            "model_id": "sage-med-preview",
+            "model_name": "Sage-Med-Preview",
+            "score": 77.48
+          },
+          "gap_pp": 8.81,
+          "mde_80_pp": null,
+          "exceeds_binomial_mde": null
+        },
+        {
+          "benchmark_slug": "med-halt",
+          "benchmark_name": "Med-HALT",
+          "metric_family": "binomial_proportion",
+          "best_proprietary": null,
+          "best_open_weight": null,
+          "gap_pp": null,
+          "mde_80_pp": null,
+          "exceeds_binomial_mde": null
+        },
+        {
+          "benchmark_slug": "metamedqa",
+          "benchmark_name": "MetaMedQA",
+          "metric_family": "binomial_proportion",
+          "best_proprietary": {
+            "model_id": "gpt-6-sol",
+            "model_name": "GPT-6 Sol",
+            "score": 82.7
+          },
+          "best_open_weight": null,
+          "gap_pp": null,
+          "mde_80_pp": 5.3463,
+          "exceeds_binomial_mde": null
+        }
+      ]
+    },
+    {
+      "clinical_domain": "multimodal_specialty",
+      "n_benchmarks": 6,
+      "n_paired_benchmarks": 5,
+      "median_gap_pp": 5.86,
+      "open_weight_parity_count": 0,
+      "benchmarks": [
+        {
+          "benchmark_slug": "meddm-bench",
+          "benchmark_name": "MedDM-Bench",
+          "metric_family": "composite_or_f1",
+          "best_proprietary": {
+            "model_id": "gpt-6-1-sol",
+            "model_name": "GPT-6.1 Sol",
+            "score": 76.7
+          },
+          "best_open_weight": {
+            "model_id": "glm-5-3-flash",
+            "model_name": "GLM 5.3 Flash",
+            "score": 72.43
+          },
+          "gap_pp": 4.27,
+          "mde_80_pp": null,
+          "exceeds_binomial_mde": null
+        },
+        {
+          "benchmark_slug": "medxpertqa-mm",
+          "benchmark_name": "MedXpertQA (MM)",
+          "metric_family": "binomial_proportion",
+          "best_proprietary": {
+            "model_id": "gpt-6-2-sol",
+            "model_name": "GPT-6.2 Sol",
+            "score": 61.31
+          },
+          "best_open_weight": {
+            "model_id": "lingsante-3-1-air-vl",
+            "model_name": "LingSante-3.1-air-VL",
+            "score": 46.04
+          },
+          "gap_pp": 15.27,
+          "mde_80_pp": 4.4297,
+          "exceeds_binomial_mde": true
+        },
+        {
+          "benchmark_slug": "protege-dermatology",
+          "benchmark_name": "Protege Dermatology",
+          "metric_family": "binomial_proportion",
+          "best_proprietary": {
+            "model_id": "gemini-4-carbon",
+            "model_name": "Gemini 4 Carbon",
+            "score": 28.64
+          },
+          "best_open_weight": {
+            "model_id": "inkling-2-small",
+            "model_name": "Inkling 2 Small",
+            "score": 14.22
+          },
+          "gap_pp": 14.42,
+          "mde_80_pp": 8.8242,
+          "exceeds_binomial_mde": true
+        },
+        {
+          "benchmark_slug": "realm-pathology",
+          "benchmark_name": "REALM-Pathology",
+          "metric_family": "rubric_score",
+          "best_proprietary": {
+            "model_id": "gemini-4-hydrogen",
+            "model_name": "Gemini 4 Hydrogen",
+            "score": 79.16
+          },
+          "best_open_weight": {
+            "model_id": "kimi-k3-1-pro",
+            "model_name": "Kimi K3.1 Pro",
+            "score": 73.3
+          },
+          "gap_pp": 5.86,
+          "mde_80_pp": null,
+          "exceeds_binomial_mde": null
+        },
+        {
+          "benchmark_slug": "shanghai-medbench-v5",
+          "benchmark_name": "MedBench v5",
+          "metric_family": "composite_or_f1",
+          "best_proprietary": null,
+          "best_open_weight": null,
+          "gap_pp": null,
+          "mde_80_pp": null,
+          "exceeds_binomial_mde": null
+        },
+        {
+          "benchmark_slug": "whbench",
+          "benchmark_name": "WHBench",
+          "metric_family": "rubric_score",
+          "best_proprietary": {
+            "model_id": "claude-opus-5-5",
+            "model_name": "Claude Opus 5.5",
+            "score": 87.23
+          },
+          "best_open_weight": {
+            "model_id": "muse-spark-open",
+            "model_name": "Muse Spark Open",
+            "score": 84.81
+          },
+          "gap_pp": 2.42,
+          "mde_80_pp": null,
+          "exceeds_binomial_mde": null
+        }
+      ]
+    },
+    {
+      "clinical_domain": "static_exam_baseline",
+      "n_benchmarks": 6,
+      "n_paired_benchmarks": 6,
+      "median_gap_pp": 1.51,
+      "open_weight_parity_count": 3,
+      "benchmarks": [
+        {
+          "benchmark_slug": "kormedmcqa",
+          "benchmark_name": "KorMedMCQA",
+          "metric_family": "binomial_proportion",
+          "best_proprietary": {
+            "model_id": "claude-opus-5-5",
+            "model_name": "Claude Opus 5.5",
+            "score": 98.9
+          },
+          "best_open_weight": {
+            "model_id": "cloudflare-clef-27b",
+            "model_name": "Cloudflare Clef (27B)",
+            "score": 83.4
+          },
+          "gap_pp": 15.5,
+          "mde_80_pp": 9.4983,
+          "exceeds_binomial_mde": true
+        },
+        {
+          "benchmark_slug": "medmcqa",
+          "benchmark_name": "MedMCQA",
+          "metric_family": "binomial_proportion",
+          "best_proprietary": {
+            "model_id": "gpt-6-2-sol",
+            "model_name": "GPT-6.2 Sol",
+            "score": 93.64
+          },
+          "best_open_weight": {
+            "model_id": "lingsante-3-1-air-vl",
+            "model_name": "LingSante-3.1-air-VL",
+            "score": 92.95
+          },
+          "gap_pp": 0.69,
+          "mde_80_pp": null,
+          "exceeds_binomial_mde": null
+        },
+        {
+          "benchmark_slug": "medqa-usmle",
+          "benchmark_name": "MedQA (USMLE)",
+          "metric_family": "binomial_proportion",
+          "best_proprietary": {
+            "model_id": "gemini-3-8-flash",
+            "model_name": "Gemini 3.8 Flash",
+            "score": 96.9
+          },
+          "best_open_weight": {
+            "model_id": "lingsante-3-1-air-vl",
+            "model_name": "LingSante-3.1-air-VL",
+            "score": 94.58
+          },
+          "gap_pp": 2.32,
+          "mde_80_pp": 5.5523,
+          "exceeds_binomial_mde": false
+        },
+        {
+          "benchmark_slug": "medxpertqa-text",
+          "benchmark_name": "MedXpertQA (Text)",
+          "metric_family": "binomial_proportion",
+          "best_proprietary": {
+            "model_id": "gpt-6-2-sol",
+            "model_name": "GPT-6.2 Sol",
+            "score": 72.3
+          },
+          "best_open_weight": {
+            "model_id": "lingsante-3-1-air-vl",
+            "model_name": "LingSante-3.1-air-VL",
+            "score": 64.14
+          },
+          "gap_pp": 8.16,
+          "mde_80_pp": 4.0023,
+          "exceeds_binomial_mde": true
+        },
+        {
+          "benchmark_slug": "mmlu-professional-medicine",
+          "benchmark_name": "MMLU Professional Medicine",
+          "metric_family": "binomial_proportion",
+          "best_proprietary": {
+            "model_id": "gemini-2-5-pro",
+            "model_name": "Gemini 2.5 Pro",
+            "score": 96.3
+          },
+          "best_open_weight": {
+            "model_id": "deepseek-r1",
+            "model_name": "DeepSeek-R1",
+            "score": 95.6
+          },
+          "gap_pp": 0.7,
+          "mde_80_pp": 12.0117,
+          "exceeds_binomial_mde": false
+        },
+        {
+          "benchmark_slug": "pubmedqa",
+          "benchmark_name": "PubMedQA",
+          "metric_family": "binomial_proportion",
+          "best_proprietary": {
+            "model_id": "gpt-5-4",
+            "model_name": "GPT-5.4",
+            "score": 80.6
+          },
+          "best_open_weight": {
+            "model_id": "sage-med-preview",
+            "model_name": "Sage-Med-Preview",
+            "score": 81.0
+          },
+          "gap_pp": -0.4,
+          "mde_80_pp": 6.2645,
+          "exceeds_binomial_mde": false
+        }
+      ]
+    }
+  ]
+}

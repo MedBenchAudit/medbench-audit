@@ -181,7 +181,17 @@
       "replication_integrity": 8.0,
       "execution_rationale": "Simulates multi-step healthcare file triage and premature-request handling over sandboxed artifact workspaces.",
       "replication_rationale": "Peer-reviewed Oct 2026 benchmark independently executed across frontier labs with deterministic rubric checks."
-    }
+    },
+    "clinical_domain": "documentation_billing_ops",
+    "languages": [
+      "en"
+    ],
+    "geographic_region": "us_centric",
+    "regulatory_risk_tier": "admin_low_risk",
+    "clinician_baseline_type": "none",
+    "has_demographic_subgroups": false,
+    "has_adversarial_sycophancy": false,
+    "pediatric_included": false
   },
   "computed": {
     "raw_composite": 8.5,
@@ -196,7 +206,7 @@
     "saturated_date": null,
     "max_harness_discrepancy_pp": null,
     "warning_chips": [],
-    "rank": 10,
+    "rank": 11,
     "default_pool": "clean",
     "n_scored": 2
   },

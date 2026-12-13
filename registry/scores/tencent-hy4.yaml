@@ -1,4 +1,3 @@
-# MedBench Audit — Verified evaluation score records for tencent-hy4
 schema_version: 2
 model_id: tencent-hy4
 records:
@@ -28,6 +27,7 @@ records:
   answer_tokens_median: 2274
   eval_protocol:
     scaffold_type: single_turn
+  inference_provider: vals_ai
 - benchmark_slug: medcode
   raw_score: 43.25
   length_adjusted_score: null
@@ -54,3 +54,27 @@ records:
   answer_tokens_median: 68
   eval_protocol:
     scaffold_type: single_turn
+  inference_provider: vals_ai
+- benchmark_slug: mlcr-aa
+  raw_score: 32.78
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Pass Rate (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-02'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Artificial Analysis
+  inference_provider: artificial_analysis
+  latency_sec_median: 108.12
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
+  notes: Artificial Analysis MLCR-AA verified Pass Rate (32.8%).
+  evidence_tier: B
+  sample_size_n: null

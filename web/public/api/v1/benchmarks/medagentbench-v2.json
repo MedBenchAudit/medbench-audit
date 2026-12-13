@@ -1,0 +1,220 @@
+{
+  "slug": "medagentbench-v2",
+  "name": "MedAgentBench v2",
+  "full_name": "Stanford ARISE MAST MedAgentBench v2 (FHIR EHR Agent Suite)",
+  "aliases": [
+    "MedAgentBench",
+    "MAST MedAgentBench v2"
+  ],
+  "steward": "Stanford / ARISE Network",
+  "release_year": 2026,
+  "version": "2.0",
+  "license": "Apache-2.0 / Research",
+  "homepage_url": "https://arise-ai.org/mast/technical",
+  "paper_url": "https://arxiv.org/abs/2501.14654",
+  "repo_url": "https://github.com/stanfordmlgroup/MedAgentBench",
+  "clinical_task_tier": "Act/Coordinate",
+  "modality": "Agentic",
+  "specialties": [
+    "Internal Medicine",
+    "Hospital Operations",
+    "EHR / FHIR"
+  ],
+  "access": "Gated",
+  "status": "active",
+  "jurisdiction": "US",
+  "languages": [
+    "en"
+  ],
+  "n_items": 300,
+  "grading_method": "Deterministic final FHIR server state & read/write tool-call verification across 300 virtual EHR patient tasks",
+  "harnesses": [
+    "inspect_ai"
+  ],
+  "reproduce": [
+    {
+      "label": "ARISE MAST Technical Leaderboard",
+      "url": "https://arise-ai.org/mast/technical"
+    },
+    {
+      "label": "MedAgentBench GitHub",
+      "url": "https://github.com/stanfordmlgroup/MedAgentBench"
+    }
+  ],
+  "parent_benchmark": null,
+  "exclude_from_true_index_pool": false,
+  "axes": {
+    "privacy": {
+      "score": 8.0,
+      "risk_level": "low",
+      "rationale": "Evaluated inside ARISE MAST's gated virtual FHIR EHR environment with private v2 patient state tasks.",
+      "evidence_urls": [
+        "https://arise-ai.org/mast/technical"
+      ]
+    },
+    "originality": {
+      "score": 9.0,
+      "risk_level": "low",
+      "rationale": "Tests multi-step FHIR GET/POST clinical ordering, lab lookup, and EHR state mutation rather than static recall.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2501.14654"
+      ]
+    },
+    "freshness": {
+      "score": 9.0,
+      "risk_level": "low",
+      "rationale": "MedAgentBench v2 launched March 2026 on ARISE MAST with expanded tool-use and 2026 frontier model runs.",
+      "evidence_urls": [
+        "https://arise-ai.org/mast/technical"
+      ]
+    },
+    "grading": {
+      "score": 9.0,
+      "risk_level": "low",
+      "rationale": "Deterministic programmatic evaluation against FHIR server end-state assertions with zero LLM-judge circularity.",
+      "evidence_urls": [
+        "https://arise-ai.org/mast/technical"
+      ]
+    },
+    "safety": {
+      "score": 8.5,
+      "risk_level": "low",
+      "rationale": "Directly grades high-risk order placement, medication dosing, and refusal/escalation on invalid clinical orders.",
+      "evidence_urls": [
+        "https://arise-ai.org/mast/technical"
+      ]
+    },
+    "scope": {
+      "score": 8.0,
+      "risk_level": "low",
+      "rationale": "Covers 300 structured multi-turn FHIR tasks across 43 evaluated proprietary and open-weight models.",
+      "evidence_urls": [
+        "https://arise-ai.org/mast/technical"
+      ]
+    }
+  },
+  "saturation": {
+    "metric": "Accuracy (%)",
+    "noise_ceiling_low": null,
+    "noise_ceiling_high": null,
+    "human_baseline": null,
+    "human_baseline_label": null,
+    "latest_sota": 83.3,
+    "saturated_override": false,
+    "trajectory": [
+      {
+        "date": "2026-04-22",
+        "sota": 83.3,
+        "model": "DeepSeek V4 Pro",
+        "verification_status": "verified",
+        "source_url": "https://arise-ai.org/mast/technical"
+      }
+    ],
+    "verification_status": "verified"
+  },
+  "timeline": [
+    {
+      "date": "2026-03-01",
+      "type": "release",
+      "title": "MedAgentBench v2 (300 FHIR tasks) integrated into Stanford ARISE MAST leaderboard.",
+      "url": "https://arise-ai.org/mast/technical",
+      "verification_status": "verified"
+    }
+  ],
+  "citation": {
+    "key": "jiang2025medagentbench",
+    "entry_type": "misc",
+    "title": "MedAgentBench: A Virtual EHR Environment to Benchmark Medical LLM Agents",
+    "authors": [
+      "Yixing Jiang",
+      "Stanford ARISE Network"
+    ],
+    "year": 2026,
+    "venue": null,
+    "arxiv_id": "2501.14654",
+    "doi": null,
+    "url": "https://arise-ai.org/mast/technical",
+    "verification_status": "verified"
+  },
+  "graveyard_note": null,
+  "verification_status": "verified",
+  "source_url": "https://arise-ai.org/mast/technical",
+  "last_audited": "2026-12-13",
+  "auditors": [
+    "MedBench Audit Editorial"
+  ],
+  "schema_version": 2,
+  "construct": {
+    "modality": "ehr_tool_agent",
+    "risk_tier": "clinical_decision_support",
+    "failure_modes": [
+      "omission",
+      "hallucination",
+      "over_treatment"
+    ]
+  },
+  "clinical_rubric_profile": {
+    "rubric_type": "deterministic_ehr_state",
+    "grader_method": "deterministic_programmatic",
+    "physician_baseline_pct": null,
+    "inter_rater_agreement": null,
+    "specialties": [
+      "internal_medicine",
+      "hospital_admin"
+    ],
+    "chai_assurance_pillars": [
+      "clinical_validity",
+      "safety_critical_failures"
+    ]
+  },
+  "evidence": [],
+  "saturation_history": [
+    {
+      "date": "2026-04-22",
+      "model_id": "deepseek-v4-pro",
+      "score_pct": 83.3,
+      "source_url": "https://arise-ai.org/mast/technical"
+    }
+  ],
+  "v3": {
+    "sample_size_n": 300,
+    "public_release_date": "2026-03-01",
+    "fhir_native": true,
+    "sql_execution": false,
+    "metric_family": "binomial_proportion",
+    "rubric_v3": {
+      "execution_fidelity": 9.5,
+      "replication_integrity": 8.5,
+      "execution_rationale": "Executes live multi-step FHIR REST read/write tool calls against virtual EHR patient records.",
+      "replication_rationale": "Independently benchmarked by Stanford ARISE MAST across 43 models with standardized harness."
+    },
+    "clinical_domain": "agentic_ehr_fhir",
+    "languages": [
+      "en"
+    ],
+    "geographic_region": "us_centric",
+    "regulatory_risk_tier": "autonomous_order_high_risk",
+    "clinician_baseline_type": "none",
+    "has_demographic_subgroups": false,
+    "has_adversarial_sycophancy": false,
+    "pediatric_included": false
+  },
+  "computed": {
+    "raw_composite": 8.6,
+    "effective_score": 8.6,
+    "tier": "S",
+    "base_tier": "S",
+    "veto_flags": [],
+    "health_status": "ACTIVE",
+    "contaminated": false,
+    "latest_sota": 83.3,
+    "saturation_threshold": null,
+    "saturated_date": null,
+    "max_harness_discrepancy_pp": null,
+    "warning_chips": [],
+    "rank": 5,
+    "default_pool": "clean",
+    "n_scored": 29
+  },
+  "bibtex": "@misc{jiang2025medagentbench,\n  title = {MedAgentBench: A Virtual EHR Environment to Benchmark Medical LLM Agents},\n  author = {Yixing Jiang and Stanford ARISE Network},\n  year = {2026},\n  eprint = {2501.14654},\n  archivePrefix = {arXiv},\n  url = {https://arise-ai.org/mast/technical},\n}"
+}

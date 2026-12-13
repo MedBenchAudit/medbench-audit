@@ -1,4 +1,3 @@
-# MedBench Audit — Verified evaluation score records for deepseek-v4-pro
 schema_version: 2
 model_id: deepseek-v4-pro
 records:
@@ -28,6 +27,7 @@ records:
   answer_tokens_median: 1542
   eval_protocol:
     scaffold_type: single_turn
+  inference_provider: vals_ai
 - benchmark_slug: medcode
   raw_score: 40.45
   length_adjusted_score: null
@@ -54,6 +54,7 @@ records:
   answer_tokens_median: 59
   eval_protocol:
     scaffold_type: single_turn
+  inference_provider: vals_ai
 - benchmark_slug: bedside-bench
   raw_score: 80.6
   length_adjusted_score: null
@@ -98,6 +99,8 @@ records:
   notes: Fireworks SII HealthBench Professional (38.91% length-adjusted across 525 cases × 8 attempts).
   evidence_tier: A
   sample_size_n: 525
+  eval_protocol:
+    judge_model_id: gpt-4.1
 - benchmark_slug: apex-1-gp
   raw_score: 56.53
   length_adjusted_score: null
@@ -208,3 +211,24 @@ records:
     counts: {}
     sample_size_n: 100
     source_url: https://arxiv.org/abs/2605.02240
+- benchmark_slug: medagentbench-v2
+  raw_score: 83.3
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-04-22'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Stanford ARISE MAST
+  inference_provider: arise_mast
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://arise-ai.org/mast/technical
+  notes: Stanford ARISE MAST MedAgentBench v2 verified FHIR task accuracy (83.3%).
+  evidence_tier: B
+  sample_size_n: 300
