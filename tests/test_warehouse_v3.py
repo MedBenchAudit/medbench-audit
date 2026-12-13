@@ -81,9 +81,23 @@ def test_v3_star_schema_warehouse_psychometrics_dq_and_manifests(tmp_path: Path)
         raw = fs_dict["raw_score"][idx]
         w_lo = fs_dict["wilson_ci_low"][idx]
         w_hi = fs_dict["wilson_ci_high"][idx]
+        m_fam = fs_dict["metric_family"][idx]
+        ci_app = fs_dict["ci_applicability"][idx]
+        if m_fam != "binomial_proportion":
+            assert w_lo is None and w_hi is None
+            assert ci_app == "non_binomial_metric_excluded"
+        else:
+            assert ci_app == "binomial_wilson_valid"
         if w_lo is not None and w_hi is not None:
             assert 0.0 <= w_lo <= raw <= w_hi <= 100.0
         assert fs_dict["contamination_window"][idx] in ("prospective", "retrospective", "unknown")
+
+    db_dict = tables_pq["dim_benchmarks"].to_pydict()
+    for idx in range(tables_pq["dim_benchmarks"].num_rows):
+        if db_dict["metric_family"][idx] != "binomial_proportion":
+            assert db_dict["mde_80_pp"][idx] is None
+            assert db_dict["power_tier"][idx] is None
+            assert db_dict["ci_applicability"][idx] == "non_binomial_metric_excluded"
 
     # Analytical integrity: psychometrics.json
     psy = json.loads((v3 / "psychometrics.json").read_text(encoding="utf-8"))
@@ -103,9 +117,16 @@ def test_v3_star_schema_warehouse_psychometrics_dq_and_manifests(tmp_path: Path)
                 assert -1.0 <= val <= 1.0
 
     pca = psy["latent_factor_pca"]
-    assert len(pca["explained_variance_ratio"]) == 2
-    assert sum(pca["explained_variance_ratio"]) <= 1.0001
-    assert 0.0 <= pca["imputed_cell_fraction"] <= 1.0
+    assert pca["pca_status"] == "insufficient_density"
+    assert pca["explained_variance_ratio"] == []
+    assert pca["loadings"] == {}
+    assert pca["imputed_cell_fraction"] > 0.30
+
+    dc_pca = psy["dense_core_pca"]
+    assert dc_pca["pca_status"] == "ok"
+    assert dc_pca["imputed_cell_fraction"] <= 0.30
+    assert len(dc_pca["explained_variance_ratio"]) == 2
+    assert sum(dc_pca["explained_variance_ratio"]) <= 1.0001
 
     # Decision inputs integrity: decision_inputs.json
     dec = json.loads((v3 / "decision_inputs.json").read_text(encoding="utf-8"))

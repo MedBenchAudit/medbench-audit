@@ -9,7 +9,9 @@ from pydantic import Field, field_validator, model_validator
 
 from engine.schemas import (
     _SLUG_RE,
+    MetricFamily,
     StrictModel,
+    VarianceClass,
     _coerce_date,
     _validate_date_str,
     _validate_url_or_todo,
@@ -119,6 +121,7 @@ class ClaimVsReplicationRecord(StrictModel):
     independent_url: str
     self_report_protocol: EvalProtocol | None = None
     independent_protocol: EvalProtocol | None = None
+    variance_class: VarianceClass | None = None
 
     @field_validator("model_id", "benchmark_slug")
     @classmethod
@@ -199,6 +202,7 @@ class BenchmarkV3Extension(StrictModel):
     public_release_date: datetime.date | None = None
     fhir_native: bool = False
     sql_execution: bool = False
+    metric_family: MetricFamily | None = None
     rubric_v3: RubricV3Axes | None = None
 
     @field_validator("public_release_date", mode="before")

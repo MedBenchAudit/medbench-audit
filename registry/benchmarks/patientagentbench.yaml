@@ -1,4 +1,3 @@
-# MedBench Audit record — verified Wave 3 clinical benchmark (patientagentbench)
 schema_version: 2
 slug: patientagentbench
 name: PatientAgentBench
@@ -159,3 +158,4 @@ v3:
       adherence across 1,200 encounters.
     replication_rationale: Openly reproducible GitHub harness with published 95% confidence intervals
       across proprietary and open-weight models.
+  metric_family: rubric_score

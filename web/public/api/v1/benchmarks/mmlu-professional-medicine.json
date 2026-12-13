@@ -227,6 +227,7 @@
     "public_release_date": "2020-09-07",
     "fhir_native": false,
     "sql_execution": false,
+    "metric_family": "binomial_proportion",
     "rubric_v3": {
       "execution_fidelity": 1.5,
       "replication_integrity": 5.5,

@@ -125,6 +125,12 @@ sources:
       description: Rubric Axis 7 execution fidelity (0-10).
     - name: replication_integrity
       description: Rubric Axis 8 replication integrity (0-10).
+    - name: metric_family
+      description: Grading metric family (binomial, rubric, pairwise).
+    - name: ci_applicability
+      description: Whether binomial Wilson CI / MDE applies.
+      tests:
+      - not_null
     - name: mde_80_pp
       description: Two-sided 80%-power Minimum Detectable Effect (pp).
     - name: power_tier
@@ -151,10 +157,16 @@ sources:
       - not_null
     - name: length_adjusted_score
       description: Length/verbosity-adjusted score (0-100).
+    - name: metric_family
+      description: Benchmark grading metric family.
+    - name: ci_applicability
+      description: Whether binomial Wilson CI applies.
+      tests:
+      - not_null
     - name: wilson_ci_low
-      description: Exact Wilson 95% CI lower bound (0-100).
+      description: Exact Wilson 95% CI lower bound (binomial only).
     - name: wilson_ci_high
-      description: Exact Wilson 95% CI upper bound (0-100).
+      description: Exact Wilson 95% CI upper bound (binomial only).
     - name: sample_size_n
       description: Sample size N for this score evaluation.
     - name: n_runs
@@ -244,6 +256,8 @@ sources:
       description: True when |replication_gap_pp| >= 10.0.
       tests:
       - not_null
+    - name: variance_class
+      description: Classified methodological variance cause.
     - name: self_report_url
       description: Primary URL for claimed score.
       tests:

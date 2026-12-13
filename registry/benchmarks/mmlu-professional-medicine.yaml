@@ -1,4 +1,3 @@
-# MedBench Audit record — metadata & 6-axis rubric verified; saturation SOTA pending primary-source ingestion
 schema_version: 2
 slug: mmlu-professional-medicine
 name: MMLU Professional Medicine
@@ -185,3 +184,4 @@ v3:
       memorization.
     replication_rationale: Replicated in legacy harnesses; high pretraining leakage weakens discriminative
       validity.
+  metric_family: binomial_proportion

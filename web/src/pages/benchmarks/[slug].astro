@@ -316,13 +316,38 @@ const saturationHistory = v2Bench?.saturation_history ?? [];
   <section class="mb-8 space-y-3">
     <div>
       <h2 class="text-lg font-bold text-[#0F172A] dark:text-white">
-        Harness Discrepancy Diff (Vendor Self-Report vs. Independent Audit)
+        Logged Evaluation Variance Across Protocols, Cohorts &amp; Audits
       </h2>
       <p class="text-xs text-[#475569] dark:text-slate-400">
-        Highlights evaluation scaffold variance ≥ 5.0 percentage points between vendor claims and neutral harness runs.
+        Separates major shifts (|Δ| ≥ 5.0 pp) from minor cross-paper or test-time compute diffs (&lt; 5.0 pp), classified by primary variance cause.
       </p>
     </div>
     <DiscrepancyDiff discrepancies={benchmarkDiscrepancies} modelNames={modelNames} />
+  </section>
+
+  <!-- Methodological Status: Single-Rater Audit -->
+  <section
+    data-testid="single-rater-disclosure"
+    class="mb-8 rounded-2xl border border-[#DCE5E6] bg-[#F8FAFC] p-4 text-xs text-[#475569] dark:border-white/10 dark:bg-[#070F16] dark:text-slate-300"
+  >
+    <p class="font-bold text-[#0F172A] dark:text-white">
+      Methodological Status: Single-Rater Audit
+    </p>
+    <p class="mt-1 leading-relaxed">
+      Axis scores and qualitative rationales are currently single-author audited against primary evidence URLs, with a blinded 10-benchmark dual-coding IRR protocol queued prior to peer review. Any score, veto cap, or variance classification can be challenged on the{' '}
+      <a href="/disputes/" class="font-semibold text-[#0F766E] hover:underline dark:text-teal-300">
+        Public Dispute Ledger →
+      </a>
+      {' '}· Dataset &amp; software archived at Zenodo{' '}
+      <a
+        href="https://doi.org/10.5281/zenodo.25037361"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-mono font-semibold text-[#0F766E] hover:underline dark:text-teal-300"
+      >
+        10.5281/zenodo.25037361
+      </a>.
+    </p>
   </section>
 
   <!-- Contamination & Errata Timeline -->

@@ -12,9 +12,11 @@ from engine._v3_types import (
     EvidenceTier,
     FailureModeBreakdown,
     HardwareSizingProfile,
+    MetricFamily,
     ModelV3Extension,
     RubricV3Axes,
     ScaffoldType,
+    VarianceClass,
 )
 from engine.schemas_v2 import ScoreRecordV2
 
@@ -36,8 +38,10 @@ __all__ = [
     "EvidenceTier",
     "FailureModeBreakdown",
     "HardwareSizingProfile",
+    "MetricFamily",
     "ModelV3Extension",
     "RubricV3Axes",
     "ScaffoldType",
     "ScoreRecordV3",
+    "VarianceClass",
 ]

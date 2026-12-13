@@ -1,4 +1,3 @@
-# MedBench Audit record — verified Wave 3 clinical benchmark (clinhallu)
 schema_version: 2
 slug: clinhallu
 name: ClinHallu
@@ -160,3 +159,4 @@ v3:
       clinical instances.
     replication_rationale: Independently replicated across 70+ open and frontier MLLMs in arXiv:2611.34575
       Table 6.
+  metric_family: composite_or_f1

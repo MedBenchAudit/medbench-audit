@@ -43,6 +43,8 @@ CREATE OR REPLACE TABLE `medbench_audit_v3.dim_benchmarks` (
   sql_execution BOOL,
   execution_fidelity FLOAT64,
   replication_integrity FLOAT64,
+  metric_family STRING,
+  ci_applicability STRING,
   mde_80_pp FLOAT64,
   power_tier STRING
 );
@@ -52,6 +54,8 @@ CREATE OR REPLACE TABLE `medbench_audit_v3.fact_scores` (
   benchmark_slug STRING,
   raw_score FLOAT64,
   length_adjusted_score FLOAT64,
+  metric_family STRING,
+  ci_applicability STRING,
   wilson_ci_low FLOAT64,
   wilson_ci_high FLOAT64,
   sample_size_n INT64,
@@ -86,6 +90,7 @@ CREATE OR REPLACE TABLE `medbench_audit_v3.fact_claims_vs_replications` (
   independent_score FLOAT64,
   replication_gap_pp FLOAT64,
   severe_divergence_flag BOOL,
+  variance_class STRING,
   self_report_url STRING,
   independent_url STRING,
   self_report_protocol STRING,

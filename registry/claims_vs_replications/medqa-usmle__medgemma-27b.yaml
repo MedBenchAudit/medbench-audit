@@ -1,4 +1,3 @@
-# MedBench Audit — Verified claim vs. replication pair (medgemma-27b / medqa-usmle)
 model_id: medgemma-27b
 benchmark_slug: medqa-usmle
 self_reported_score: 89.8
@@ -9,3 +8,4 @@ self_report_protocol:
   scaffold_type: multi_turn
 independent_protocol:
   scaffold_type: single_turn
+variance_class: test_time_compute_delta

@@ -1,4 +1,3 @@
-# MedBench Audit record — verified Wave 3 clinical benchmark (chi-bench)
 schema_version: 2
 slug: chi-bench
 name: CHI-Bench
@@ -164,3 +163,4 @@ v3:
       payer/EHR apps with deterministic state grading.
     replication_rationale: Independently benchmarked across 23 proprietary and open-weight models on InclusionMed
       under standardized CLI scaffolds.
+  metric_family: binomial_proportion

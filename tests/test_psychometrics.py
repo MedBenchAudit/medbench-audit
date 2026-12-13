@@ -9,6 +9,7 @@ import pytest
 from engine.psychometrics import (
     benchmark_discrimination_and_velocity,
     classify_contamination_window,
+    dense_core_pca,
     inter_benchmark_spearman,
     latent_factor_pca,
     minimum_detectable_effect,
@@ -111,31 +112,78 @@ def test_inter_benchmark_spearman_and_latent_factor_pca() -> None:
     assert corr["b1"]["b_const"] is None
     assert corr["b1"]["b_sparse"] is None
 
-    pca = latent_factor_pca(matrix, n_components=2, min_models_per_benchmark=3)
+    pca = latent_factor_pca(
+        {
+            "b1": {"m1": 90.0, "m2": 80.0, "m3": 70.0, "m4": 60.0, "m5": 50.0},
+            "b2": {"m1": 85.0, "m2": 75.0, "m3": 65.0, "m4": 55.0, "m5": 45.0},
+            "b_const": {"m1": 50.0, "m2": 50.0, "m3": 50.0, "m4": 50.0, "m5": 50.0},
+        },
+        n_components=2,
+        min_models_per_benchmark=3,
+        max_imputed_fraction=0.30,
+        min_shared_models_for_pca=5,
+    )
+    assert pca["pca_status"] == "ok"
     assert pca["benchmarks"] == ["b1", "b2", "b_const"]
-    assert pca["imputed_cell_fraction"] == round(1 / 12, 4)
+    assert pca["imputed_cell_fraction"] == 0.0
     assert len(pca["explained_variance_ratio"]) == 2
     assert pca["explained_variance_ratio"][0] == 1.0
     # Sign canonicalization keeps PC1 anchor positive on both b1 and b2
     assert pca["loadings"]["b1"][0] > 0.0
     assert pca["loadings"]["b2"][0] > 0.0
 
+    # Sparse matrix (> 30% missingness) is gated cleanly
+    sparse_pca = latent_factor_pca(
+        {
+            "s1": {"m1": 90.0, "m2": 80.0, "m3": 70.0},
+            "s2": {"m4": 60.0, "m5": 50.0, "m6": 40.0},
+        },
+        min_models_per_benchmark=3,
+        max_imputed_fraction=0.30,
+        min_shared_models_for_pca=5,
+    )
+    assert sparse_pca["pca_status"] == "insufficient_density"
+    assert sparse_pca["explained_variance_ratio"] == []
+    assert sparse_pca["loadings"] == {}
+    assert sparse_pca["imputed_cell_fraction"] == 0.5
+    assert "exceeds maximum threshold" in sparse_pca["reason"]
+
     # Degenerate zero-variance matrix & too-few benchmarks handled cleanly
     const_only = {
-        "c1": {"m1": 50.0, "m2": 50.0, "m3": 50.0},
-        "c2": {"m1": 60.0, "m2": 60.0, "m3": 60.0},
+        "c1": {"m1": 50.0, "m2": 50.0, "m3": 50.0, "m4": 50.0, "m5": 50.0},
+        "c2": {"m1": 60.0, "m2": 60.0, "m3": 60.0, "m4": 60.0, "m5": 60.0},
     }
     pca_zero = latent_factor_pca(const_only, min_models_per_benchmark=3)
+    assert pca_zero["pca_status"] == "degenerate_zero_variance"
     assert pca_zero["explained_variance_ratio"] == []
     assert pca_zero["loadings"] == {}
 
     pca_small = latent_factor_pca({"only": {"m1": 50.0}}, min_models_per_benchmark=3)
-    assert pca_small == {
-        "benchmarks": [],
-        "explained_variance_ratio": [],
-        "loadings": {},
-        "imputed_cell_fraction": 0.0,
+    assert pca_small["pca_status"] == "insufficient_density"
+    assert pca_small["explained_variance_ratio"] == []
+    assert pca_small["loadings"] == {}
+
+    # dense_core_pca extracts dense core submatrix and handles insufficient density
+    dense_mat = {
+        f"d{i}": {f"m{j}": float(50 + i * 5 + j * 3) for j in range(1, 7)}
+        for i in range(1, 5)
     }
+    dense_mat["d_sparse"] = {"m10": 10.0, "m11": 20.0}
+    dc_ok = dense_core_pca(dense_mat, min_benchmarks=4, min_shared_models=5)
+    assert dc_ok["pca_status"] == "ok"
+    assert dc_ok["n_benchmarks"] == 4
+    assert dc_ok["n_models"] == 6
+
+    dc_none = dense_core_pca(
+        {"a": {"m1": 1.0}, "b": {"m2": 2.0}, "c": {"m3": 3.0}, "d": {"m4": 4.0}},
+        min_benchmarks=4,
+    )
+    assert dc_none["pca_status"] == "insufficient_density"
+    assert dc_none["explained_variance_ratio"] == []
 
     with pytest.raises(ValueError):
         latent_factor_pca(matrix, n_components=0)
+    with pytest.raises(ValueError):
+        latent_factor_pca(matrix, max_imputed_fraction=1.5)
+    with pytest.raises(ValueError):
+        latent_factor_pca(matrix, min_shared_models_for_pca=1)

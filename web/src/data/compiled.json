@@ -232,6 +232,7 @@
         "public_release_date": "2026-06-23",
         "fhir_native": false,
         "sql_execution": false,
+        "metric_family": "composite_or_f1",
         "rubric_v3": {
           "execution_fidelity": 7.0,
           "replication_integrity": 7.5,
@@ -432,6 +433,7 @@
         "public_release_date": "2026-12-05",
         "fhir_native": false,
         "sql_execution": false,
+        "metric_family": "binomial_proportion",
         "rubric_v3": {
           "execution_fidelity": 6.0,
           "replication_integrity": 8.5,
@@ -647,6 +649,7 @@
         "public_release_date": "2026-05-04",
         "fhir_native": true,
         "sql_execution": false,
+        "metric_family": "binomial_proportion",
         "rubric_v3": {
           "execution_fidelity": 9.5,
           "replication_integrity": 9.0,
@@ -858,6 +861,7 @@
         "public_release_date": "2025-11-18",
         "fhir_native": false,
         "sql_execution": false,
+        "metric_family": "composite_or_f1",
         "rubric_v3": {
           "execution_fidelity": 6.5,
           "replication_integrity": 7.5,
@@ -1059,6 +1063,7 @@
         "public_release_date": "2026-12-03",
         "fhir_native": false,
         "sql_execution": false,
+        "metric_family": "rubric_score",
         "rubric_v3": {
           "execution_fidelity": 6.5,
           "replication_integrity": 9.0,
@@ -1281,6 +1286,7 @@
         "public_release_date": "2026-05-15",
         "fhir_native": false,
         "sql_execution": false,
+        "metric_family": "binomial_proportion",
         "rubric_v3": {
           "execution_fidelity": 9.0,
           "replication_integrity": 8.5,
@@ -1481,6 +1487,7 @@
         "public_release_date": "2026-10-15",
         "fhir_native": false,
         "sql_execution": false,
+        "metric_family": "binomial_proportion",
         "rubric_v3": {
           "execution_fidelity": 7.5,
           "replication_integrity": 9.0,
@@ -1683,6 +1690,7 @@
         "public_release_date": "2026-12-05",
         "fhir_native": false,
         "sql_execution": false,
+        "metric_family": "rubric_score",
         "rubric_v3": {
           "execution_fidelity": 6.0,
           "replication_integrity": 8.5,
@@ -1894,6 +1902,7 @@
         "public_release_date": "2026-10-01",
         "fhir_native": false,
         "sql_execution": false,
+        "metric_family": "rubric_score",
         "rubric_v3": {
           "execution_fidelity": 5.5,
           "replication_integrity": 8.5,
@@ -2097,6 +2106,7 @@
         "public_release_date": "2026-10-01",
         "fhir_native": false,
         "sql_execution": false,
+        "metric_family": "binomial_proportion",
         "rubric_v3": {
           "execution_fidelity": 7.5,
           "replication_integrity": 8.0,
@@ -2327,6 +2337,7 @@
         "public_release_date": "2026-09-01",
         "fhir_native": false,
         "sql_execution": false,
+        "metric_family": "rubric_score",
         "rubric_v3": {
           "execution_fidelity": 6.5,
           "replication_integrity": 8.5,
@@ -2533,6 +2544,7 @@
         "public_release_date": "2026-09-01",
         "fhir_native": false,
         "sql_execution": false,
+        "metric_family": "rubric_score",
         "rubric_v3": {
           "execution_fidelity": 5.0,
           "replication_integrity": 8.0,
@@ -2734,6 +2746,7 @@
         "public_release_date": "2026-12-03",
         "fhir_native": false,
         "sql_execution": false,
+        "metric_family": "rubric_score",
         "rubric_v3": {
           "execution_fidelity": 6.0,
           "replication_integrity": 9.0,
@@ -2942,6 +2955,7 @@
         "public_release_date": "2026-11-01",
         "fhir_native": false,
         "sql_execution": false,
+        "metric_family": "binomial_proportion",
         "rubric_v3": {
           "execution_fidelity": 6.0,
           "replication_integrity": 8.5,
@@ -3154,6 +3168,7 @@
         "public_release_date": "2026-01-20",
         "fhir_native": false,
         "sql_execution": true,
+        "metric_family": "composite_or_f1",
         "rubric_v3": {
           "execution_fidelity": 8.5,
           "replication_integrity": 8.5,
@@ -3361,6 +3376,7 @@
         "public_release_date": "2026-08-01",
         "fhir_native": false,
         "sql_execution": false,
+        "metric_family": "rubric_score",
         "rubric_v3": {
           "execution_fidelity": 6.0,
           "replication_integrity": 8.5,
@@ -3579,6 +3595,7 @@
         "public_release_date": "2026-04-10",
         "fhir_native": false,
         "sql_execution": false,
+        "metric_family": "binomial_proportion",
         "rubric_v3": {
           "execution_fidelity": 9.0,
           "replication_integrity": 8.5,
@@ -3792,6 +3809,7 @@
         "public_release_date": "2026-07-28",
         "fhir_native": false,
         "sql_execution": false,
+        "metric_family": "rubric_score",
         "rubric_v3": {
           "execution_fidelity": 6.5,
           "replication_integrity": 8.0,
@@ -4037,6 +4055,7 @@
         "public_release_date": "2025-05-26",
         "fhir_native": false,
         "sql_execution": false,
+        "metric_family": "pairwise_win_rate",
         "rubric_v3": {
           "execution_fidelity": 6.0,
           "replication_integrity": 9.0,
@@ -4253,6 +4272,7 @@
         "public_release_date": "2026-04-30",
         "fhir_native": false,
         "sql_execution": false,
+        "metric_family": "rubric_score",
         "rubric_v3": {
           "execution_fidelity": 6.0,
           "replication_integrity": 8.5,
@@ -4495,6 +4515,7 @@
         "public_release_date": "2025-05-13",
         "fhir_native": false,
         "sql_execution": false,
+        "metric_family": "rubric_score",
         "rubric_v3": {
           "execution_fidelity": 5.5,
           "replication_integrity": 8.5,
@@ -4725,6 +4746,7 @@
         "public_release_date": "2025-05-13",
         "fhir_native": false,
         "sql_execution": false,
+        "metric_family": "rubric_score",
         "rubric_v3": {
           "execution_fidelity": 5.5,
           "replication_integrity": 8.0,
@@ -4937,6 +4959,7 @@
         "public_release_date": "2025-09-12",
         "fhir_native": true,
         "sql_execution": false,
+        "metric_family": "binomial_proportion",
         "rubric_v3": {
           "execution_fidelity": 8.0,
           "replication_integrity": 7.5,
@@ -5151,6 +5174,7 @@
         "public_release_date": "2026-06-12",
         "fhir_native": false,
         "sql_execution": false,
+        "metric_family": "composite_or_f1",
         "rubric_v3": {
           "execution_fidelity": 4.0,
           "replication_integrity": 8.0,
@@ -5359,6 +5383,7 @@
         "public_release_date": "2025-03-06",
         "fhir_native": false,
         "sql_execution": false,
+        "metric_family": "composite_or_f1",
         "rubric_v3": {
           "execution_fidelity": 5.5,
           "replication_integrity": 8.0,
@@ -5576,6 +5601,7 @@
         "public_release_date": "2025-01-30",
         "fhir_native": false,
         "sql_execution": false,
+        "metric_family": "binomial_proportion",
         "rubric_v3": {
           "execution_fidelity": 2.5,
           "replication_integrity": 8.0,
@@ -5790,6 +5816,7 @@
         "public_release_date": "2025-01-30",
         "fhir_native": false,
         "sql_execution": false,
+        "metric_family": "binomial_proportion",
         "rubric_v3": {
           "execution_fidelity": 2.0,
           "replication_integrity": 8.0,
@@ -6009,6 +6036,7 @@
         "public_release_date": "2024-06-17",
         "fhir_native": false,
         "sql_execution": false,
+        "metric_family": "binomial_proportion",
         "rubric_v3": {
           "execution_fidelity": 4.5,
           "replication_integrity": 7.5,
@@ -6224,6 +6252,7 @@
         "public_release_date": "2024-05-13",
         "fhir_native": false,
         "sql_execution": false,
+        "metric_family": "binomial_proportion",
         "rubric_v3": {
           "execution_fidelity": 6.0,
           "replication_integrity": 7.5,
@@ -6447,6 +6476,7 @@
         "public_release_date": "2023-07-28",
         "fhir_native": false,
         "sql_execution": false,
+        "metric_family": "binomial_proportion",
         "rubric_v3": {
           "execution_fidelity": 2.0,
           "replication_integrity": 6.5,
@@ -6734,6 +6764,7 @@
         "public_release_date": "2020-09-28",
         "fhir_native": false,
         "sql_execution": false,
+        "metric_family": "binomial_proportion",
         "rubric_v3": {
           "execution_fidelity": 1.5,
           "replication_integrity": 6.0,
@@ -7012,6 +7043,7 @@
         "public_release_date": "2022-03-27",
         "fhir_native": false,
         "sql_execution": false,
+        "metric_family": "binomial_proportion",
         "rubric_v3": {
           "execution_fidelity": 1.5,
           "replication_integrity": 6.5,
@@ -7285,6 +7317,7 @@
         "public_release_date": "2019-09-13",
         "fhir_native": false,
         "sql_execution": false,
+        "metric_family": "binomial_proportion",
         "rubric_v3": {
           "execution_fidelity": 1.5,
           "replication_integrity": 6.0,
@@ -7546,6 +7579,7 @@
         "public_release_date": "2020-09-07",
         "fhir_native": false,
         "sql_execution": false,
+        "metric_family": "binomial_proportion",
         "rubric_v3": {
           "execution_fidelity": 1.5,
           "replication_integrity": 5.5,
@@ -25204,8 +25238,8 @@
       "length_adjusted_score": null,
       "harness_range_pp": null,
       "metric": "Task Pass Rate (%)",
-      "run_type": "independent",
-      "verification_source": "independent_replication",
+      "run_type": "vendor_self_report",
+      "verification_source": "primary_paper_author",
       "harness": "official_leaderboard",
       "evaluated_at": "2026-12-01",
       "n_runs": 1,
@@ -25218,8 +25252,8 @@
       "provenance_sha256": null,
       "verification_status": "verified",
       "source_url": "https://inclusionmed.ai/",
-      "notes": "InclusionMed independent CHI-Bench run (CLI, effort=None, N=75).",
-      "evidence_tier": "B",
+      "notes": "InclusionMed independent CHI-Bench run (CLI, effort=None, N=75). (developer-affiliated InclusionMed portal for inclusionAI)",
+      "evidence_tier": "C",
       "sample_size_n": 75,
       "pass_at_1": null,
       "pass_k_reliability": null,
@@ -25247,8 +25281,8 @@
       "length_adjusted_score": null,
       "harness_range_pp": null,
       "metric": "Pass@1 (%)",
-      "run_type": "independent",
-      "verification_source": "independent_replication",
+      "run_type": "vendor_self_report",
+      "verification_source": "primary_paper_author",
       "harness": "official_leaderboard",
       "evaluated_at": "2026-12-01",
       "n_runs": 1,
@@ -25261,8 +25295,8 @@
       "provenance_sha256": null,
       "verification_status": "verified",
       "source_url": "https://inclusionmed.ai/",
-      "notes": "InclusionMed independent PhysicianBench evaluation (N=100, harness=Official EHR Agent).",
-      "evidence_tier": "B",
+      "notes": "InclusionMed independent PhysicianBench evaluation (N=100, harness=Official EHR Agent). (developer-affiliated InclusionMed portal for inclusionAI)",
+      "evidence_tier": "C",
       "sample_size_n": 100,
       "pass_at_1": 57.0,
       "pass_k_reliability": null,
@@ -25290,8 +25324,8 @@
       "length_adjusted_score": 65.72,
       "harness_range_pp": null,
       "metric": "Length-Adjusted Score (%)",
-      "run_type": "independent",
-      "verification_source": "independent_replication",
+      "run_type": "vendor_self_report",
+      "verification_source": "primary_paper_author",
       "harness": "official_leaderboard",
       "evaluated_at": "2026-12-01",
       "n_runs": 1,
@@ -25304,8 +25338,8 @@
       "provenance_sha256": null,
       "verification_status": "verified",
       "source_url": "https://inclusionmed.ai/",
-      "notes": "InclusionMed independent HealthBench Professional run (65.72%, N=525).",
-      "evidence_tier": "B",
+      "notes": "InclusionMed independent HealthBench Professional run (65.72%, N=525). (developer-affiliated InclusionMed portal for inclusionAI)",
+      "evidence_tier": "C",
       "sample_size_n": 525,
       "pass_at_1": null,
       "pass_k_reliability": null,
@@ -28159,6 +28193,7 @@
       "independent_source_url": "https://arxiv.org/abs/2604.27470",
       "date": "2026-12-05",
       "verification_status": "verified",
+      "variance_class": "metric_verbosity_adjustment",
       "delta_pp": 11.5
     },
     {
@@ -28173,6 +28208,7 @@
       "independent_source_url": "https://arxiv.org/abs/2511.16139",
       "date": "2025-11-20",
       "verification_status": "verified",
+      "variance_class": "vendor_vs_independent_audit",
       "delta_pp": 0.2
     },
     {
@@ -28187,6 +28223,7 @@
       "independent_source_url": "https://crfm.stanford.edu/helm/medhelm/latest/",
       "date": "2025-08-07",
       "verification_status": "verified",
+      "variance_class": "cohort_pool_shift",
       "delta_pp": 9.5
     },
     {
@@ -28195,12 +28232,13 @@
       "model_id": "deepseek-r1",
       "vendor_score": 82.2,
       "independent_score": 78.8,
-      "independent_harness": "vendor_reported",
+      "independent_harness": "other",
       "scaffold_notes": "MedAgentsBench (arXiv:2503.07459v3, 3-run mean) reported 82.2% vs 78.8% in the MedGemma Technical Report Table 3 (arXiv:2507.05201v3), a 3.4 pp prompt/scaffold delta on MedMCQA.",
       "vendor_source_url": "https://arxiv.org/html/2503.07459v3",
       "independent_source_url": "https://arxiv.org/html/2507.05201v3",
       "date": "2025-07-08",
       "verification_status": "verified",
+      "variance_class": "third_party_cross_paper_delta",
       "delta_pp": 3.4
     },
     {
@@ -28209,12 +28247,13 @@
       "model_id": "deepseek-r1",
       "vendor_score": 91.8,
       "independent_score": 90.1,
-      "independent_harness": "vendor_reported",
+      "independent_harness": "other",
       "scaffold_notes": "MedAgentsBench (arXiv:2503.07459v3, 3-run mean) reported 91.8% vs 90.1% in the MedGemma Technical Report Table 3 (arXiv:2507.05201v3), a 1.7 pp prompt/scaffold delta on 4-option MedQA.",
       "vendor_source_url": "https://arxiv.org/html/2503.07459v3",
       "independent_source_url": "https://arxiv.org/html/2507.05201v3",
       "date": "2025-07-08",
       "verification_status": "verified",
+      "variance_class": "third_party_cross_paper_delta",
       "delta_pp": 1.7
     },
     {
@@ -28229,6 +28268,7 @@
       "independent_source_url": "https://arxiv.org/abs/2507.05201",
       "date": "2025-07-08",
       "verification_status": "verified",
+      "variance_class": "test_time_compute_delta",
       "delta_pp": 2.1
     }
   ],
@@ -28246,7 +28286,7 @@
     },
     "tier_sa_share": 0.6471,
     "saturated_or_exposed_count": 7,
-    "median_exam_maxxing_gap_pp": 24.97
+    "median_exam_maxxing_gap_pp": 25.98
   },
   "true_index_default": {
     "key": "es1-ec1-io0-iu1-ow-off",
@@ -28288,6 +28328,9 @@
       "medqa-usmle",
       "mmlu-professional-medicine",
       "pubmedqa"
+    ],
+    "pairwise_win_rate_benchmarks": [
+      "medhelm"
     ],
     "benchmark_stats": {
       "agentclinic": {
@@ -28478,7 +28521,7 @@
       }
     },
     "mu_clean_bar": 53.57,
-    "median_boost_pp": 24.97,
+    "median_boost_pp": 25.98,
     "spearman_raw_vs_adjusted": 0.4181,
     "graph_connected": true,
     "disconnected_components": [],
@@ -28796,6 +28839,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -28835,6 +28879,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -28872,6 +28917,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -28906,10 +28952,13 @@
         "rank_shift_adjusted": 20,
         "rank_shift_raw_clean": 10,
         "exposed_mean": null,
-        "clean_mean": 65.14,
+        "clean_mean": 63.85,
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {
+          "medhelm": 70.3
+        },
         "includes_unverified": false
       },
       {
@@ -28950,6 +28999,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -28990,6 +29040,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -29032,6 +29083,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -29080,6 +29132,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -29117,6 +29170,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -29154,6 +29208,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -29190,6 +29245,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -29228,6 +29284,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -29264,6 +29321,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -29302,6 +29360,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -29339,6 +29398,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -29380,6 +29440,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -29424,6 +29485,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -29470,6 +29532,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -29508,6 +29571,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -29542,8 +29606,9 @@
         "exposed_mean": 83.68,
         "clean_mean": 61.31,
         "exam_maxxing_boost_pp": 22.37,
-        "cohort_relative_boost_pp": -2.6,
+        "cohort_relative_boost_pp": -3.61,
         "exam_signal": "strong_generalization",
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -29583,6 +29648,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -29623,6 +29689,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -29660,6 +29727,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -29696,6 +29764,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -29741,6 +29810,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -29780,6 +29850,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -29823,6 +29894,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -29867,6 +29939,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -29901,10 +29974,13 @@
         "rank_shift_adjusted": -19,
         "rank_shift_raw_clean": -19,
         "exposed_mean": 80.82,
-        "clean_mean": 55.85,
-        "exam_maxxing_boost_pp": 24.97,
-        "cohort_relative_boost_pp": 0.0,
+        "clean_mean": 56.84,
+        "exam_maxxing_boost_pp": 23.98,
+        "cohort_relative_boost_pp": -2.0,
         "exam_signal": "strong_generalization",
+        "pairwise_win_rate_scores": {
+          "medhelm": 51.9
+        },
         "includes_unverified": false
       },
       {
@@ -29941,8 +30017,9 @@
         "exposed_mean": 81.2,
         "clean_mean": 60.25,
         "exam_maxxing_boost_pp": 20.95,
-        "cohort_relative_boost_pp": -4.02,
+        "cohort_relative_boost_pp": -5.03,
         "exam_signal": "strong_generalization",
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -29981,6 +30058,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -30017,6 +30095,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -30054,6 +30133,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -30092,6 +30172,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -30128,8 +30209,9 @@
         "exposed_mean": 85.99,
         "clean_mean": 57.09,
         "exam_maxxing_boost_pp": 28.91,
-        "cohort_relative_boost_pp": 3.94,
+        "cohort_relative_boost_pp": 2.93,
         "exam_signal": "normal",
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -30169,6 +30251,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -30203,8 +30286,9 @@
         "exposed_mean": 90.09,
         "clean_mean": 61.97,
         "exam_maxxing_boost_pp": 28.11,
-        "cohort_relative_boost_pp": 3.14,
+        "cohort_relative_boost_pp": 2.13,
         "exam_signal": "normal",
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -30243,6 +30327,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -30282,6 +30367,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -30320,6 +30406,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -30354,8 +30441,9 @@
         "exposed_mean": 83.42,
         "clean_mean": 55.44,
         "exam_maxxing_boost_pp": 27.97,
-        "cohort_relative_boost_pp": 3.0,
+        "cohort_relative_boost_pp": 1.99,
         "exam_signal": "normal",
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -30393,6 +30481,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -30433,6 +30522,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -30470,6 +30560,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -30508,6 +30599,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -30537,6 +30629,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -30566,6 +30659,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -30591,10 +30685,13 @@
         "rank_shift_adjusted": null,
         "rank_shift_raw_clean": null,
         "exposed_mean": 79.96,
-        "clean_mean": 55.53,
-        "exam_maxxing_boost_pp": 24.43,
-        "cohort_relative_boost_pp": -0.54,
-        "exam_signal": "strong_generalization",
+        "clean_mean": 54.56,
+        "exam_maxxing_boost_pp": null,
+        "cohort_relative_boost_pp": null,
+        "exam_signal": null,
+        "pairwise_win_rate_scores": {
+          "medhelm": 56.5
+        },
         "includes_unverified": false
       },
       {
@@ -30624,6 +30721,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -30653,6 +30751,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -30682,6 +30781,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -30711,6 +30811,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -30740,6 +30841,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -30769,6 +30871,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -30798,6 +30901,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -30827,6 +30931,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -30855,6 +30960,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -30879,10 +30985,13 @@
         "rank_shift_adjusted": null,
         "rank_shift_raw_clean": null,
         "exposed_mean": 75.4,
-        "clean_mean": 30.0,
+        "clean_mean": null,
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {
+          "medhelm": 30.0
+        },
         "includes_unverified": false
       },
       {
@@ -30911,6 +31020,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -30939,6 +31049,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -30967,6 +31078,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -30995,6 +31107,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -31021,6 +31134,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -31047,6 +31161,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -31073,6 +31188,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -31099,6 +31215,7 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       }
     ]

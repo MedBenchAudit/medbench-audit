@@ -1,4 +1,3 @@
-# MedBench Audit — Wave 2 verified clinical workflow benchmark (whbench)
 schema_version: 2
 slug: whbench
 name: WHBench
@@ -148,3 +147,4 @@ v3:
       clinical criteria.
     replication_rationale: Independent Fireworks SII benchmark across 2026 frontier and open models with
       transparent 95% CIs.
+  metric_family: rubric_score

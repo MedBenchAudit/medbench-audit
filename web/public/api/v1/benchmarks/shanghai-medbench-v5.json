@@ -176,6 +176,7 @@
     "public_release_date": "2026-06-23",
     "fhir_native": false,
     "sql_execution": false,
+    "metric_family": "composite_or_f1",
     "rubric_v3": {
       "execution_fidelity": 7.0,
       "replication_integrity": 7.5,

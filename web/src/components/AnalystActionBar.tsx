@@ -186,8 +186,19 @@ export default function AnalystActionBar({
           </button>
         </div>
 
-        <div className="tnum text-[11px] text-[#5A6F7B] dark:text-slate-400">
-          Tree SHA-256: <code className="font-mono">{treeSha256.slice(0, 12)}</code>
+        <div className="tnum flex flex-wrap items-center gap-2.5 text-[11px] text-[#5A6F7B] dark:text-slate-400">
+          <a
+            href="https://doi.org/10.5281/zenodo.25037361"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono font-semibold text-[#076E64] hover:underline dark:text-[#2EE6C5]"
+          >
+            DOI: 10.5281/zenodo.25037361
+          </a>
+          <span>·</span>
+          <span>
+            Tree SHA-256: <code className="font-mono">{treeSha256.slice(0, 12)}</code>
+          </span>
         </div>
       </div>
 

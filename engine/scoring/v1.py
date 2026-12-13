@@ -231,6 +231,7 @@ class BenchmarkView:
     verification_status: str
     exclude_from_true_index_pool: bool = False
     parent_benchmark: str | None = None
+    metric_family: str | None = None
 
 
 @dataclass(frozen=True)
@@ -503,17 +504,33 @@ def compute_scenario(view: RegistryView, scenario: Scenario) -> dict[str, Any]:
                 adjusted_ci = _bootstrap_ci(adj_vals, adj_weights, mid)
                 raw_clean_ci = _bootstrap_ci(raw_vals, None, mid)
 
+        exposed_bounded = [
+            (bslug, val)
+            for bslug, val in model_exposed
+            if view.benchmarks[bslug].metric_family != "pairwise_win_rate"
+        ]
+        clean_bounded = [
+            (bslug, val)
+            for bslug, val in model_clean
+            if view.benchmarks[bslug].metric_family != "pairwise_win_rate"
+        ]
+        pairwise_scores = {
+            bslug: round(float(val), 2)
+            for bslug, val in model_clean
+            if view.benchmarks[bslug].metric_family == "pairwise_win_rate"
+        }
+
         exposed_mean = (
-            round(float(np.mean([v for _, v in model_exposed])), 2) if k_exposed > 0 else None
+            round(float(np.mean([v for _, v in exposed_bounded])), 2) if exposed_bounded else None
         )
         clean_mean = (
-            round(float(np.mean([v for _, v in model_clean])), 2) if k_clean > 0 else None
+            round(float(np.mean([v for _, v in clean_bounded])), 2) if clean_bounded else None
         )
 
         exam_boost: float | None = None
-        if k_clean >= EXAM_MIN_CLEAN and k_exposed >= EXAM_MIN_EXPOSED:
-            raw_exp = float(np.mean([v for _, v in model_exposed]))
-            raw_cln = float(np.mean([v for _, v in model_clean]))
+        if len(clean_bounded) >= EXAM_MIN_CLEAN and len(exposed_bounded) >= EXAM_MIN_EXPOSED:
+            raw_exp = float(np.mean([v for _, v in exposed_bounded]))
+            raw_cln = float(np.mean([v for _, v in clean_bounded]))
             exam_boost = round(raw_exp - raw_cln, 2)
 
         includes_unverified = any(
@@ -545,6 +562,7 @@ def compute_scenario(view: RegistryView, scenario: Scenario) -> dict[str, Any]:
                 "exam_maxxing_boost_pp": exam_boost,
                 "cohort_relative_boost_pp": None,
                 "exam_signal": None,
+                "pairwise_win_rate_scores": pairwise_scores,
                 "includes_unverified": includes_unverified,
             }
         )
@@ -619,11 +637,16 @@ def compute_scenario(view: RegistryView, scenario: Scenario) -> dict[str, Any]:
         key=lambda m: (-m["k_clean"], -(m["raw_clean_mean"] or 0.0), m["model_id"]),
     )
 
+    pairwise_clean_benchmarks = sorted(
+        b for b in clean_pool if view.benchmarks[b].metric_family == "pairwise_win_rate"
+    )
+
     return {
         "key": scenario.key(),
         "scenario": scenario.to_dict(),
         "clean_pool": clean_pool,
         "exposed_pool": exposed_pool,
+        "pairwise_win_rate_benchmarks": pairwise_clean_benchmarks,
         "benchmark_stats": benchmark_stats,
         "mu_clean_bar": round(mu_clean_bar, 2) if mu_clean_bar is not None else None,
         "median_boost_pp": median_boost,

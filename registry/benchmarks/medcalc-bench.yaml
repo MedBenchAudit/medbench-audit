@@ -1,4 +1,3 @@
-# MedBench Audit record — metadata, 6-axis rubric & primary-paper SOTA verified
 schema_version: 2
 slug: medcalc-bench
 name: MedCalc-Bench
@@ -165,3 +164,4 @@ v3:
       optional Python/tool calculation.
     replication_rationale: Audited in follow-up replication studies uncovering open-book formula bugs
       and +49.5 pp calculator tool deltas.
+  metric_family: binomial_proportion

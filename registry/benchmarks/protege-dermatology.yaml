@@ -1,4 +1,3 @@
-# MedBench Audit record — verified primary-source 2026 Protege multimodal dermatology diagnostic benchmark
 schema_version: 2
 slug: protege-dermatology
 name: Protege Dermatology
@@ -156,3 +155,4 @@ v3:
       against specialist-certified criteria.
     replication_rationale: Held-out Fireworks SII suite reporting 3 independent runs and bootstrap bounds
       per evaluated model.
+  metric_family: binomial_proportion

@@ -1,4 +1,3 @@
-# MedBench Audit record — verified Wave 3 clinical benchmark (medxpertqa-text)
 schema_version: 2
 slug: medxpertqa-text
 name: MedXpertQA (Text)
@@ -156,3 +155,4 @@ v3:
       tool execution.
     replication_rationale: Openly replicated across 70+ medical and general models in independent 2026
       evaluations.
+  metric_family: binomial_proportion

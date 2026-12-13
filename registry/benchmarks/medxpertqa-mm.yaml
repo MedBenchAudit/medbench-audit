@@ -1,4 +1,3 @@
-# MedBench Audit record — verified Wave 3 clinical benchmark (medxpertqa-mm)
 schema_version: 2
 slug: medxpertqa-mm
 name: MedXpertQA (MM)
@@ -160,3 +159,4 @@ v3:
       labs and histories.
     replication_rationale: Broadly replicated across 70+ open and frontier MLLMs with uniform decoding
       in arXiv:2611.34575.
+  metric_family: binomial_proportion

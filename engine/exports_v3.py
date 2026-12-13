@@ -18,6 +18,7 @@ from engine.decision import bootstrap_win_probabilities
 from engine.psychometrics import (
     benchmark_discrimination_and_velocity,
     classify_contamination_window,
+    dense_core_pca,
     inter_benchmark_spearman,
     latent_factor_pca,
     minimum_detectable_effect,
@@ -27,6 +28,7 @@ from engine.psychometrics import (
 from engine.schemas import Registry
 
 _ZENODO_DOI = "10.5281/zenodo.25037361"
+_ZENODO_CONCEPT_DOI = "10.5281/zenodo.25037360"
 _SITE_ORIGIN = "https://medbenchaudit.org"
 _DEFAULT_REG_DIR = Path(__file__).resolve().parents[1] / "registry"
 
@@ -73,6 +75,8 @@ _DIM_BENCHMARKS_FIELDS: list[tuple[str, pa.DataType, bool, str]] = [
     ("sql_execution", pa.bool_(), False, "Requires SQL/database execution."),
     ("execution_fidelity", pa.float64(), True, "Rubric Axis 7 execution fidelity (0-10)."),
     ("replication_integrity", pa.float64(), True, "Rubric Axis 8 replication integrity (0-10)."),
+    ("metric_family", pa.string(), True, "Grading metric family (binomial, rubric, pairwise)."),
+    ("ci_applicability", pa.string(), False, "Whether binomial Wilson CI / MDE applies."),
     ("mde_80_pp", pa.float64(), True, "Two-sided 80%-power Minimum Detectable Effect (pp)."),
     ("power_tier", pa.string(), True, "Statistical power tier from MDE at N."),
 ]
@@ -87,8 +91,10 @@ _FACT_SCORES_FIELDS: list[tuple[str, pa.DataType, bool, str]] = [
     ),
     ("raw_score", pa.float64(), False, "Primary unadjusted benchmark score (0-100)."),
     ("length_adjusted_score", pa.float64(), True, "Length/verbosity-adjusted score (0-100)."),
-    ("wilson_ci_low", pa.float64(), True, "Exact Wilson 95% CI lower bound (0-100)."),
-    ("wilson_ci_high", pa.float64(), True, "Exact Wilson 95% CI upper bound (0-100)."),
+    ("metric_family", pa.string(), True, "Benchmark grading metric family."),
+    ("ci_applicability", pa.string(), False, "Whether binomial Wilson CI applies."),
+    ("wilson_ci_low", pa.float64(), True, "Exact Wilson 95% CI lower bound (binomial only)."),
+    ("wilson_ci_high", pa.float64(), True, "Exact Wilson 95% CI upper bound (binomial only)."),
     ("sample_size_n", pa.int64(), True, "Sample size N for this score evaluation."),
     ("n_runs", pa.int64(), False, "Number of repeated evaluation runs."),
     ("pass_at_1", pa.float64(), True, "Single-attempt pass@1 rate (%)."),
@@ -126,6 +132,7 @@ _FACT_CLAIMS_FIELDS: list[tuple[str, pa.DataType, bool, str]] = [
     ("independent_score", pa.float64(), False, "Independent replication score (%)."),
     ("replication_gap_pp", pa.float64(), False, "independent_score - self_reported_score (pp)."),
     ("severe_divergence_flag", pa.bool_(), False, "True when |replication_gap_pp| >= 10.0."),
+    ("variance_class", pa.string(), True, "Classified methodological variance cause."),
     ("self_report_url", pa.string(), False, "Primary URL for claimed score."),
     ("independent_url", pa.string(), False, "Primary URL for independent replication."),
     ("self_report_protocol", pa.string(), True, "JSON-serialized claim EvalProtocol."),
@@ -288,9 +295,12 @@ def _build_dim_benchmarks(
         rubric_v3 = v3.get("rubric_v3") or {}
 
         n_val = v3.get("sample_size_n") or b.get("n_items")
+        m_fam = v3.get("metric_family")
+        is_binomial = m_fam == "binomial_proportion"
+        ci_app = "binomial_wilson_valid" if is_binomial else "non_binomial_metric_excluded"
         mde_val = (
             minimum_detectable_effect(int(n_val), baseline_rate=50.0, is_percentage=True)
-            if n_val is not None and int(n_val) > 0
+            if is_binomial and n_val is not None and int(n_val) > 0
             else None
         )
         p_tier = power_tier(mde_val) if mde_val is not None else None
@@ -315,6 +325,8 @@ def _build_dim_benchmarks(
                 "sql_execution": bool(v3.get("sql_execution", False)),
                 "execution_fidelity": rubric_v3.get("execution_fidelity"),
                 "replication_integrity": rubric_v3.get("replication_integrity"),
+                "metric_family": m_fam,
+                "ci_applicability": ci_app,
                 "mde_80_pp": mde_val,
                 "power_tier": p_tier,
             }
@@ -330,6 +342,8 @@ def _build_fact_scores_and_failures(
     model_rel = {r["model_id"]: _parse_iso_date(r["release_date"]) for r in model_rows}
     bench_pub = {r["benchmark_slug"]: _parse_iso_date(r["public_release_date"]) for r in bench_rows}
     bench_n = {r["benchmark_slug"]: r["sample_size_n"] for r in bench_rows}
+    bench_fam = {r["benchmark_slug"]: r.get("metric_family") for r in bench_rows}
+    bench_ci_app = {r["benchmark_slug"]: r["ci_applicability"] for r in bench_rows}
 
     score_rows: list[dict[str, Any]] = []
     failure_rows: list[dict[str, Any]] = []
@@ -338,8 +352,10 @@ def _build_fact_scores_and_failures(
         mid = str(s["model_id"])
         slug = str(s["benchmark_slug"])
         raw_score = float(s.get("raw_score", s["score"]))
+        m_fam = bench_fam.get(slug)
+        ci_app = bench_ci_app.get(slug, "non_binomial_metric_excluded")
         n_val = s.get("sample_size_n") or bench_n.get(slug)
-        if n_val is not None and int(n_val) > 0:
+        if m_fam == "binomial_proportion" and n_val is not None and int(n_val) > 0:
             w_lo, w_hi = wilson_ci(raw_score, int(n_val), is_percentage=True)
         else:
             w_lo, w_hi = None, None
@@ -359,6 +375,8 @@ def _build_fact_scores_and_failures(
                 "benchmark_slug": slug,
                 "raw_score": raw_score,
                 "length_adjusted_score": s.get("length_adjusted_score"),
+                "metric_family": m_fam,
+                "ci_applicability": ci_app,
                 "wilson_ci_low": w_lo,
                 "wilson_ci_high": w_hi,
                 "sample_size_n": int(n_val) if n_val is not None else None,
@@ -457,6 +475,7 @@ def _build_fact_claims(registry: Registry | None) -> list[dict[str, Any]]:
                 "independent_score": float(cl.independent_score),
                 "replication_gap_pp": float(gap),
                 "severe_divergence_flag": bool(cl.severe_divergence_flag),
+                "variance_class": cl.variance_class,
                 "self_report_url": cl.self_report_url,
                 "independent_url": cl.independent_url,
                 "self_report_protocol": sr_proto,
@@ -519,6 +538,8 @@ def _build_psychometrics_payload(
                 "benchmark_name": br["benchmark_name"],
                 "tier": br["tier"],
                 "clean_pool": br["clean_pool"],
+                "metric_family": br["metric_family"],
+                "ci_applicability": br["ci_applicability"],
                 "sample_size_n": br["sample_size_n"],
                 "mde_80_pp": br["mde_80_pp"],
                 "power_tier": br["power_tier"],
@@ -554,7 +575,18 @@ def _build_psychometrics_payload(
         "benchmarks": bench_diags,
         "inter_benchmark_spearman": inter_benchmark_spearman(canonical_matrix, min_overlap=3),
         "latent_factor_pca": latent_factor_pca(
-            canonical_matrix, n_components=2, min_models_per_benchmark=3
+            canonical_matrix,
+            n_components=2,
+            min_models_per_benchmark=3,
+            max_imputed_fraction=0.30,
+            min_shared_models_for_pca=5,
+        ),
+        "dense_core_pca": dense_core_pca(
+            canonical_matrix,
+            n_components=2,
+            min_benchmarks=4,
+            min_shared_models=5,
+            max_imputed_fraction=0.30,
         ),
     }
 
@@ -667,6 +699,7 @@ def _build_decision_inputs_payload(
                 "k_clean": r_info["k_clean"] if r_info else 0,
                 "evidence_tier": best_tier,
                 "evidence_tier_a_b_score_count": ab_count,
+                "clean_tier_a_b_score_count": len(clean_ab_by_slug),
                 "independent_only_clean_mean": indep_clean_mean,
                 "safety_mean": safety_mean,
                 "input_cost_per_1m_usd": in_c,
@@ -1010,6 +1043,7 @@ def _build_claims_vs_replications_payload(
                 "independent_score": float(row["independent_score"]),
                 "replication_gap_pp": float(row["replication_gap_pp"]),
                 "severe_divergence_flag": bool(row["severe_divergence_flag"]),
+                "variance_class": row.get("variance_class"),
                 "self_report_url": str(row["self_report_url"]),
                 "independent_url": str(row["independent_url"]),
                 "self_report_protocol": sr_proto,
@@ -1022,6 +1056,9 @@ def _build_claims_vs_replications_payload(
         key=lambda item: (-abs(float(item["replication_gap_pp"])), str(item["record_id"]))
     )
     severe_count = sum(1 for item in records if item["severe_divergence_flag"])
+    vendor_audit_count = sum(
+        1 for item in records if item.get("variance_class") == "vendor_vs_independent_audit"
+    )
 
     return {
         "schema_version": 3,
@@ -1029,6 +1066,7 @@ def _build_claims_vs_replications_payload(
         "data_as_of": data_as_of,
         "count": len(records),
         "severe_divergence_count": severe_count,
+        "vendor_audit_count": vendor_audit_count,
         "records": records,
     }
 
@@ -1056,7 +1094,8 @@ def _build_bibtex_catalog_payload(
             "  publisher    = {Zenodo},",
             f"  doi          = {{{_ZENODO_DOI}}},",
             f"  url          = {{{_SITE_ORIGIN}}},",
-            f"  note         = {{Registry Tree SHA-256: {short_sha}}}",
+            f"  note         = {{Concept DOI: {_ZENODO_CONCEPT_DOI}; "
+            f"Registry Tree SHA-256: {short_sha}}}",
             "}",
         ]
     )
@@ -1126,6 +1165,7 @@ def _build_bibtex_catalog_payload(
             "title": medbench_title,
             "year": 2026,
             "doi": _ZENODO_DOI,
+            "concept_doi": _ZENODO_CONCEPT_DOI,
             "url": _SITE_ORIGIN,
             "version": f"v{engine_ver}",
             "registry_tree_sha256": tree_sha,

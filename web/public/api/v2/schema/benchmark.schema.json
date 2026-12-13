@@ -114,6 +114,24 @@
           "title": "Sql Execution",
           "type": "boolean"
         },
+        "metric_family": {
+          "anyOf": [
+            {
+              "enum": [
+                "binomial_proportion",
+                "rubric_score",
+                "pairwise_win_rate",
+                "composite_or_f1"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Metric Family"
+        },
         "rubric_v3": {
           "anyOf": [
             {

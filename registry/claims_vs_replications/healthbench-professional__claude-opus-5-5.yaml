@@ -1,4 +1,3 @@
-# MedBench Audit — Verified claim vs. replication pair (claude-opus-5-5 / healthbench-professional)
 model_id: claude-opus-5-5
 benchmark_slug: healthbench-professional
 self_reported_score: 71.4
@@ -10,3 +9,4 @@ self_report_protocol:
 independent_protocol:
   reasoning_effort: high
   scaffold_type: single_turn
+variance_class: metric_verbosity_adjustment

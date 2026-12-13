@@ -1,4 +1,3 @@
-# MedBench Audit record — metadata & 6-axis rubric verified; saturation SOTA pending primary-source ingestion
 schema_version: 2
 slug: medmcqa
 name: MedMCQA
@@ -201,3 +200,4 @@ v3:
       interaction.
     replication_rationale: Ubiquitously replicated but heavily exposed to pretraining ingestion and prompt-formatting
       variance.
+  metric_family: binomial_proportion

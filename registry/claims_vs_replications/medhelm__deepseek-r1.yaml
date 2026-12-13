@@ -1,4 +1,3 @@
-# MedBench Audit — Verified claim vs. replication pair (deepseek-r1 / medhelm)
 model_id: deepseek-r1
 benchmark_slug: medhelm
 self_reported_score: 66.0
@@ -9,3 +8,4 @@ self_report_protocol:
   scaffold_type: single_turn
 independent_protocol:
   scaffold_type: single_turn
+variance_class: cohort_pool_shift

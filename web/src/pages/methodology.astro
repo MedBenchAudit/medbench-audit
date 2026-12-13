@@ -127,7 +127,7 @@ import { compiled } from '../lib/data';
         <li><strong>Disjoint Pools:</strong> Clean Pool contains Tier S/A benchmarks (excluding saturated/retired and contaminated suites by default). Exposed Pool contains Tier C/D or <code>privacy ≤ 2.0</code> benchmarks not already in Clean.</li>
         <li><strong>Minimum Coverage Floor:</strong> Models must cover ≥3 Clean Pool benchmarks to earn a ranked True Index score; otherwise they appear in <em>Insufficient Coverage</em>.</li>
         <li><strong>Difficulty Adjustment:</strong> For each benchmark <em>b</em>, we compute mean μ<sub>b</sub> and σ<sub>b</sub> = max(std<sub>b</sub>, 5.0), and global clean mean μ̄<sub>clean</sub>. Each score is residual-aligned: <code>Adjusted = clamp(Score - (μ_b - μ̄_clean), 0, 100)</code>, then averaged with tier weights (S = 1.25, A = 1.0) and 1,000-resample deterministic bootstrap 95% CIs.</li>
-        <li><strong>Exam-Maxxing Boost:</strong> Requires ≥2 Clean and ≥2 Exposed benchmarks. <code>Boost = Mean(Exposed) - Mean(Clean)</code>; Cohort-Relative Boost subtracts the cohort median. Values ≥ +8.0pp signal High Exam-Maxxing; ≤ +1.0pp indicate Strong Generalization.</li>
+        <li><strong>Exam-Maxxing Boost:</strong> Requires ≥2 bounded Clean Pool (<code>binomial_proportion</code> or <code>rubric_score</code>) and ≥2 Exposed benchmarks. <code>Boost = Mean(Exposed) - Mean(Clean)</code>; Cohort-Relative Boost subtracts the cohort median. Pairwise win-rate suites (e.g. <code>MedHELM</code>) average ~50% against peer pools by construction and are quarantined from Exam-Maxxing subtraction.</li>
       </ul>
     </section>
 
@@ -144,6 +144,15 @@ import { compiled } from '../lib/data';
           {REPO_URL}
         </a>.
       </p>
+      <div class="rounded-xl border border-[#FDE68A] bg-[#FFFBEB] p-4 text-[#92400E] dark:border-amber-500/35 dark:bg-amber-950/40 dark:text-amber-200">
+        <p class="font-bold">Methodological Status: Single-Rater Audit</p>
+        <p class="mt-1">
+          All benchmark axis scores and qualitative rationales are currently single-author audited against primary evidence URLs. A blinded 10-benchmark stratified dual-coding inter-rater reliability (IRR) protocol (<code>docs/dual-coding-protocol.md</code>, computing weighted Cohen&apos;s κ and ICC(2,1) via <code>engine/irr.py</code>) is queued prior to peer-reviewed preprint submission. Any score or classification can be contested on the{' '}
+          <a href="/disputes/" class="font-semibold underline">Public Dispute Ledger</a>. Dataset &amp; software snapshots are archived at Zenodo{' '}
+          <a href="https://doi.org/10.5281/zenodo.25037361" target="_blank" rel="noreferrer" class="font-mono font-semibold underline">10.5281/zenodo.25037361</a>{' '}
+          (Concept DOI: <span class="font-mono">10.5281/zenodo.25037360</span>).
+        </p>
+      </div>
       <div class="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 text-[#0F172A] dark:border-slate-800 dark:bg-slate-900/70 dark:text-white">
         <p class="font-bold">Brand Disambiguation Notice</p>
         <p class="mt-1 text-[#475569] dark:text-slate-400">{DISAMBIGUATION}</p>

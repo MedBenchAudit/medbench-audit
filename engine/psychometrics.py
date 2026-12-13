@@ -175,22 +175,35 @@ def latent_factor_pca(
     *,
     n_components: int = 2,
     min_models_per_benchmark: int = 3,
+    max_imputed_fraction: float = 0.30,
+    min_shared_models_for_pca: int = 5,
 ) -> dict[str, Any]:
-    """Compute sign-canonicalized SVD PCA loadings across sparse standardized benchmarks."""
+    """Compute density-gated, sign-canonicalized SVD PCA loadings across benchmarks."""
     if n_components < 1:
         raise ValueError("n_components must be >= 1")
+    if not (0.0 <= max_imputed_fraction <= 1.0):
+        raise ValueError("max_imputed_fraction must be within [0.0, 1.0]")
+    if min_shared_models_for_pca < 2:
+        raise ValueError("min_shared_models_for_pca must be >= 2")
 
     eligible_slugs = sorted(
         slug for slug, scores in matrix.items() if len(scores) >= min_models_per_benchmark
     )
     model_ids = sorted({mid for slug in eligible_slugs for mid in matrix[slug]})
 
-    if len(eligible_slugs) < 2 or len(model_ids) < 2:
+    if len(eligible_slugs) < 2 or len(model_ids) < min_shared_models_for_pca:
         return {
+            "pca_status": "insufficient_density",
+            "n_models": len(model_ids),
+            "n_benchmarks": len(eligible_slugs),
             "benchmarks": eligible_slugs,
             "explained_variance_ratio": [],
             "loadings": {},
             "imputed_cell_fraction": 0.0,
+            "reason": (
+                f"Requires >= 2 benchmarks and >= {min_shared_models_for_pca} models "
+                f"(found {len(eligible_slugs)} benchmarks, {len(model_ids)} models)."
+            ),
         }
 
     n_rows = len(model_ids)
@@ -212,16 +225,36 @@ def latent_factor_pca(
             else:
                 z_mat[i, j] = 0.0
 
-    _, singular_values, vt = np.linalg.svd(z_mat, full_matrices=False)
-    total_energy = float(np.sum(singular_values**2))
     imputed_frac = round(missing_count / (n_rows * n_cols), 4)
-
-    if total_energy == 0.0:
+    if imputed_frac > max_imputed_fraction:
         return {
+            "pca_status": "insufficient_density",
+            "n_models": n_rows,
+            "n_benchmarks": n_cols,
             "benchmarks": eligible_slugs,
             "explained_variance_ratio": [],
             "loadings": {},
             "imputed_cell_fraction": imputed_frac,
+            "reason": (
+                f"Imputed missingness ({imputed_frac:.1%}) exceeds maximum threshold "
+                f"({max_imputed_fraction:.1%}); PCA loadings suppressed to avoid "
+                "zero-imputation artifacts."
+            ),
+        }
+
+    _, singular_values, vt = np.linalg.svd(z_mat, full_matrices=False)
+    total_energy = float(np.sum(singular_values**2))
+
+    if total_energy == 0.0:
+        return {
+            "pca_status": "degenerate_zero_variance",
+            "n_models": n_rows,
+            "n_benchmarks": n_cols,
+            "benchmarks": eligible_slugs,
+            "explained_variance_ratio": [],
+            "loadings": {},
+            "imputed_cell_fraction": imputed_frac,
+            "reason": "All benchmark columns have zero variance.",
         }
 
     k_max = min(n_components, len(singular_values), n_cols)
@@ -239,8 +272,75 @@ def latent_factor_pca(
             loadings[slug].append(round(float(vec[j]), 4))
 
     return {
+        "pca_status": "ok",
+        "n_models": n_rows,
+        "n_benchmarks": n_cols,
         "benchmarks": eligible_slugs,
         "explained_variance_ratio": explained_ratio,
         "loadings": loadings,
         "imputed_cell_fraction": imputed_frac,
+        "reason": None,
     }
+
+
+def dense_core_pca(
+    matrix: dict[str, dict[str, float]],
+    *,
+    n_components: int = 2,
+    min_benchmarks: int = 4,
+    min_shared_models: int = 5,
+    max_imputed_fraction: float = 0.30,
+    max_candidates: int = 10,
+) -> dict[str, Any]:
+    """Identify the largest dense submatrix (<= max_imputed_fraction) and run PCA on it."""
+    from itertools import combinations
+
+    top_benches = sorted(matrix.items(), key=lambda item: (-len(item[1]), item[0]))[:max_candidates]
+    top_slugs = [slug for slug, _ in top_benches]
+
+    best_submatrix: dict[str, dict[str, float]] | None = None
+    best_score = (-1, -1, -1.0)
+
+    for k in range(len(top_slugs), min_benchmarks - 1, -1):
+        min_obs_per_model = math.ceil((1.0 - max_imputed_fraction) * k)
+        for comb in combinations(top_slugs, k):
+            all_models = sorted({m for slug in comb for m in matrix[slug]})
+            dense_models = [
+                m
+                for m in all_models
+                if sum(1 for slug in comb if m in matrix[slug]) >= min_obs_per_model
+            ]
+            if len(dense_models) < min_shared_models:
+                continue
+            obs = sum(1 for m in dense_models for slug in comb if m in matrix[slug])
+            miss_frac = 1.0 - (obs / (len(dense_models) * k))
+            score = (len(dense_models) * k, k, -miss_frac)
+            if score > best_score:
+                best_score = score
+                best_submatrix = {
+                    slug: {m: matrix[slug][m] for m in dense_models if m in matrix[slug]}
+                    for slug in comb
+                }
+
+    if best_submatrix is None:
+        return {
+            "pca_status": "insufficient_density",
+            "n_models": 0,
+            "n_benchmarks": 0,
+            "benchmarks": [],
+            "explained_variance_ratio": [],
+            "loadings": {},
+            "imputed_cell_fraction": 0.0,
+            "reason": (
+                f"No dense submatrix with >= {min_benchmarks} benchmarks, >= {min_shared_models} "
+                f"models, and <= {max_imputed_fraction:.0%} missingness found."
+            ),
+        }
+
+    return latent_factor_pca(
+        best_submatrix,
+        n_components=n_components,
+        min_models_per_benchmark=min_shared_models,
+        max_imputed_fraction=max_imputed_fraction,
+        min_shared_models_for_pca=min_shared_models,
+    )

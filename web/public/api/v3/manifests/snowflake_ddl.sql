@@ -43,6 +43,8 @@ CREATE OR REPLACE TABLE dim_benchmarks (
   sql_execution BOOLEAN,
   execution_fidelity FLOAT,
   replication_integrity FLOAT,
+  metric_family VARCHAR,
+  ci_applicability VARCHAR,
   mde_80_pp FLOAT,
   power_tier VARCHAR
 );
@@ -52,6 +54,8 @@ CREATE OR REPLACE TABLE fact_scores (
   benchmark_slug VARCHAR,
   raw_score FLOAT,
   length_adjusted_score FLOAT,
+  metric_family VARCHAR,
+  ci_applicability VARCHAR,
   wilson_ci_low FLOAT,
   wilson_ci_high FLOAT,
   sample_size_n NUMBER(38,0),
@@ -86,6 +90,7 @@ CREATE OR REPLACE TABLE fact_claims_vs_replications (
   independent_score FLOAT,
   replication_gap_pp FLOAT,
   severe_divergence_flag BOOLEAN,
+  variance_class VARCHAR,
   self_report_url VARCHAR,
   independent_url VARCHAR,
   self_report_protocol VARCHAR,

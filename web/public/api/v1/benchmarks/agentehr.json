@@ -184,6 +184,7 @@
     "public_release_date": "2026-01-20",
     "fhir_native": false,
     "sql_execution": true,
+    "metric_family": "composite_or_f1",
     "rubric_v3": {
       "execution_fidelity": 8.5,
       "replication_integrity": 8.5,

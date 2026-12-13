@@ -134,6 +134,7 @@ def build_compiled(
             if sat_events:
                 sat_date = sat_events[0]
         scored_entries.append((bench, bscore, latest, sat_date, max_disc))
+        v3_ext = getattr(bench, "v3", None)
         bench_views[slug] = BenchmarkView(
             slug=slug,
             tier=bscore.tier,
@@ -143,6 +144,7 @@ def build_compiled(
             verification_status=bench.verification_status,
             exclude_from_true_index_pool=bench.exclude_from_true_index_pool,
             parent_benchmark=bench.parent_benchmark,
+            metric_family=getattr(v3_ext, "metric_family", None),
         )
 
     scored_entries.sort(

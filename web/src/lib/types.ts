@@ -143,6 +143,13 @@ export interface BenchmarkEntry {
   n_items: number | null;
   grading_method: string;
   harnesses: ('inspect_ai' | 'lm_eval_harness' | 'helm')[];
+  v3?: {
+    metric_family?: MetricFamily | null;
+    sample_size_n?: number | null;
+    public_release_date?: string | null;
+    fhir_native?: boolean;
+    sql_execution?: boolean;
+  } | null;
   reproduce: ReproduceLink[];
   axes: Axes;
   saturation: Saturation;
@@ -179,6 +186,20 @@ export interface ModelEntry {
   notes: string | null;
 }
 
+export type MetricFamily =
+  | 'binomial_proportion'
+  | 'rubric_score'
+  | 'pairwise_win_rate'
+  | 'composite_or_f1';
+
+export type VarianceClass =
+  | 'vendor_vs_independent_audit'
+  | 'harness_prompt_delta'
+  | 'metric_verbosity_adjustment'
+  | 'cohort_pool_shift'
+  | 'test_time_compute_delta'
+  | 'third_party_cross_paper_delta';
+
 export interface DiscrepancyEntry {
   id: string;
   benchmark_slug: string;
@@ -192,6 +213,7 @@ export interface DiscrepancyEntry {
   date: string;
   verification_status: VerificationStatus;
   delta_pp: number;
+  variance_class?: VarianceClass | null;
 }
 
 export interface ScenarioModelRow {
@@ -218,6 +240,7 @@ export interface ScenarioModelRow {
   exam_maxxing_boost_pp: number | null;
   cohort_relative_boost_pp: number | null;
   exam_signal: 'high' | 'strong_generalization' | 'normal' | null;
+  pairwise_win_rate_scores?: Record<string, number>;
   includes_unverified: boolean;
 }
 
@@ -249,6 +272,7 @@ export interface ScenarioResult {
   };
   clean_pool: string[];
   exposed_pool: string[];
+  pairwise_win_rate_benchmarks?: string[];
   benchmark_stats: Record<string, { mu: number; sigma: number; n: number; normalized?: boolean }>;
   mu_clean_bar: number | null;
   median_boost_pp: number | null;
@@ -596,6 +620,7 @@ export interface DecisionCandidateV3 {
   k_clean: number;
   evidence_tier: 'A' | 'B' | 'C' | 'D' | null;
   evidence_tier_a_b_score_count: number;
+  clean_tier_a_b_score_count: number;
   independent_only_clean_mean: number | null;
   safety_mean: number | null;
   input_cost_per_1m_usd: number | null;
@@ -654,6 +679,7 @@ export interface ClaimVsReplicationItemV3 {
   independent_score: number;
   replication_gap_pp: number;
   severe_divergence_flag: boolean;
+  variance_class?: VarianceClass | null;
   self_report_url: string;
   independent_url: string;
   self_report_protocol: Record<string, unknown> | null;
@@ -691,6 +717,7 @@ export interface BibtexCatalogV3 {
     title: string;
     year: number;
     doi: string;
+    concept_doi?: string;
     url: string;
     version: string;
     registry_tree_sha256: string;

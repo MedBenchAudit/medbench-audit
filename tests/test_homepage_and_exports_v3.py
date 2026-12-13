@@ -19,6 +19,12 @@ _LEGACY_MODEL_PATTERNS = [
     re.compile(r"Claude 3\.5", re.IGNORECASE),
     re.compile(r"Claude 3\.7", re.IGNORECASE),
     re.compile(r"Med-PaLM", re.IGNORECASE),
+    re.compile(r"v1\.0\.0"),
+    re.compile(r"MedBench Audit Contributors"),
+    re.compile(r"10 Audited"),
+    re.compile(r"15 Tracked"),
+    re.compile(r"17 Audited"),
+    re.compile(r"26 Benchmark Audits"),
 ]
 
 
@@ -73,6 +79,14 @@ def test_v3_claims_vs_replications_json() -> None:
         assert rec["self_report_url"].startswith("https://")
         assert rec["independent_url"].startswith("https://")
         assert rec["model_name"] and rec["benchmark_name"]
+        assert rec["variance_class"] in {
+            "vendor_vs_independent_audit",
+            "harness_prompt_delta",
+            "metric_verbosity_adjustment",
+            "cohort_pool_shift",
+            "test_time_compute_delta",
+            "third_party_cross_paper_delta",
+        }
 
 
 def test_v3_bibtex_catalog_json() -> None:
@@ -112,3 +126,23 @@ def test_citation_cff_valid_with_zenodo_doi() -> None:
     doc = yaml.safe_load(cff_path.read_text(encoding="utf-8"))
     assert doc["doi"] == "10.5281/zenodo.25037361"
     assert doc["url"] == "https://medbenchaudit.org"
+
+
+def test_discrepancy_ui_never_prints_vendor_reported_as_independent() -> None:
+    diff_tsx = (REPO_ROOT / "web" / "src" / "components" / "DiscrepancyDiff.tsx").read_text(
+        encoding="utf-8"
+    )
+    assert "Independent Audit ({d.independent_harness})" not in diff_tsx
+    assert "variance_class" in diff_tsx
+
+
+def test_built_dist_zero_legacy_strings_and_zenodo_doi() -> None:
+    dist_dir = REPO_ROOT / "web" / "dist"
+    if not (dist_dir / "index.html").exists():
+        return
+    idx_html = (dist_dir / "index.html").read_text(encoding="utf-8")
+    for pat in _LEGACY_MODEL_PATTERNS:
+        assert not pat.findall(idx_html), f"Legacy string {pat.pattern!r} in dist/index.html"
+    for route in ("index.html", "observatory/index.html", "compare/index.html"):
+        html_text = (dist_dir / route).read_text(encoding="utf-8")
+        assert "10.5281/zenodo.25037361" in html_text, f"Zenodo DOI missing in {route}"

@@ -1,4 +1,3 @@
-# MedBench Audit record — verified primary-source 2026 Surge AI DAYJOB Healthcare benchmark
 schema_version: 2
 slug: dayjob-healthcare
 name: DayJob Healthcare
@@ -154,3 +153,4 @@ v3:
       sandboxed artifact workspaces.
     replication_rationale: Peer-reviewed Oct 2026 benchmark independently executed across frontier labs
       with deterministic rubric checks.
+  metric_family: binomial_proportion

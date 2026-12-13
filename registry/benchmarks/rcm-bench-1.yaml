@@ -1,4 +1,3 @@
-# MedBench Audit — Wave 2 verified clinical workflow benchmark (rcm-bench-1)
 schema_version: 2
 slug: rcm-bench-1
 name: RCM-Bench-1
@@ -144,3 +143,4 @@ v3:
       rule/key scoring.
     replication_rationale: Independent Fireworks SII benchmark across 28 frontier and open-weight models
       with token and cost provenance.
+  metric_family: binomial_proportion

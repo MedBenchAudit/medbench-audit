@@ -33,6 +33,20 @@ ScoreHarness = Literal[
 RunType = Literal["independent", "vendor_self_report"]
 VramTier = Literal[4, 8, 16, 24, 48, 80]
 ModelCohort = Literal["2025-baseline", "2026-frontier"]
+MetricFamily = Literal[
+    "binomial_proportion",
+    "rubric_score",
+    "pairwise_win_rate",
+    "composite_or_f1",
+]
+VarianceClass = Literal[
+    "vendor_vs_independent_audit",
+    "harness_prompt_delta",
+    "metric_verbosity_adjustment",
+    "cohort_pool_shift",
+    "test_time_compute_delta",
+    "third_party_cross_paper_delta",
+]
 
 _URL_RE = re.compile(r"^https?://[^\s/$.?#].[^\s]*$")
 _DATE_RE = re.compile(r"^\d{4}-\d{2}(-\d{2})?$")
@@ -397,6 +411,7 @@ class Discrepancy(StrictModel):
     independent_source_url: str
     date: str
     verification_status: VerificationStatus
+    variance_class: VarianceClass | None = None
 
     @field_validator("date", mode="before")
     @classmethod
@@ -678,21 +693,37 @@ def find_v2_schema_gaps(registry: Registry) -> list[str]:
 
 
 def find_v3_coverage_gaps(registry: Registry) -> list[str]:
-    """Return active benchmarks/models missing v3 extensions or empty replication ledger."""
+    """Return active benchmarks/models/claims/discrepancies missing required v3 metadata."""
     gaps: list[str] = []
     for slug in sorted(registry.benchmarks):
         bench = registry.benchmarks[slug]
         v3_ext = getattr(bench, "v3", None)
         if v3_ext is None:
             gaps.append(f"benchmarks/{slug}.yaml (missing v3 extension)")
-        elif getattr(v3_ext, "rubric_v3", None) is None:
-            gaps.append(f"benchmarks/{slug}.yaml (missing v3.rubric_v3 axes 7-8)")
+        else:
+            if getattr(v3_ext, "rubric_v3", None) is None:
+                gaps.append(f"benchmarks/{slug}.yaml (missing v3.rubric_v3 axes 7-8)")
+            if getattr(v3_ext, "metric_family", None) is None:
+                gaps.append(f"benchmarks/{slug}.yaml (missing v3.metric_family)")
     for mid in sorted(registry.models):
         model = registry.models[mid]
         if getattr(model, "v3", None) is None:
             gaps.append(f"models/{mid}.yaml (missing v3 extension)")
+    for disc in sorted(registry.discrepancies, key=lambda d: d.id):
+        if getattr(disc, "variance_class", None) is None:
+            gaps.append(f"discrepancies/{disc.id}.yaml (missing variance_class)")
     if not registry.claims_vs_replications:
         gaps.append("claims_vs_replications/ (no claim-vs-replication records found)")
+    else:
+        for claim in sorted(
+            registry.claims_vs_replications,
+            key=lambda c: (c.benchmark_slug, c.model_id),
+        ):
+            if getattr(claim, "variance_class", None) is None:
+                gaps.append(
+                    f"claims_vs_replications/{claim.benchmark_slug}__{claim.model_id}.yaml "
+                    "(missing variance_class)"
+                )
     return gaps
 
 

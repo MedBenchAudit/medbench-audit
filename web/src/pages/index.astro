@@ -44,6 +44,7 @@ const rigorMetrics: RigorMetricsSummary = {
   engineVersion: v3Index.engine_version,
   dataAsOf: dqReportV3.generated_at,
   zenodoDoi: v3Index.zenodo_doi,
+  conceptDoi: bibtexCatalogV3.medbench_audit.concept_doi ?? '10.5281/zenodo.25037360',
   nBenchmarks,
   nModels,
   nScores,
@@ -64,13 +65,10 @@ const topOpenRankedCandidates = candidates
     (c) =>
       c.open_weight &&
       c.bt_index !== null &&
-      (c.evidence_tier_a_b_score_count ?? 0) >= 3,
+      (c.clean_tier_a_b_score_count ?? 0) >= 3,
   )
   .sort((a, b) => (b.bt_index ?? 0) - (a.bt_index ?? 0));
-const fallbackOpenRanked = candidates
-  .filter((c) => c.open_weight && c.bt_index !== null)
-  .sort((a, b) => (b.bt_index ?? 0) - (a.bt_index ?? 0));
-const topOpenWeight = topOpenRankedCandidates[0] ?? fallbackOpenRanked[0];
+const topOpenWeight = topOpenRankedCandidates[0];
 
 const topCostFrontier = candidates
   .filter(
@@ -123,7 +121,7 @@ if (topOpenWeight) {
     provider: topOpenWeight.provider,
     primaryMetric:
       topOpenWeight.bt_index !== null ? `${topOpenWeight.bt_index.toFixed(1)} BT` : 'Ranked',
-    metricSub: `k=${topOpenWeight.k_clean} clean · ${topOpenWeight.evidence_tier_a_b_score_count} Tier A/B scores`,
+    metricSub: `k=${topOpenWeight.k_clean} clean · ${topOpenWeight.clean_tier_a_b_score_count} Clean Pool Tier A/B`,
     metaLine: `${topOpenWeight.deployment_profile ?? 'self_host'} · ${topOpenWeight.license_spdx ?? 'Open License'}`,
     href: `/compare/`,
     tone: 'emerald',
@@ -183,6 +181,7 @@ const claimAlerts: ClaimReplicationAlertItem[] = (
   independentScore: r.independent_score,
   replicationGapPp: r.replication_gap_pp,
   severeDivergence: r.severe_divergence_flag,
+  varianceClass: r.variance_class ?? 'harness_prompt_delta',
   selfReportUrl: r.self_report_url,
   independentUrl: r.independent_url,
   notes: r.notes,
@@ -202,12 +201,22 @@ for (const rec of scores) {
   scoresByModel.set(mid, list);
 }
 
+const pairwiseSlugs = new Set(
+  benchmarks
+    .filter((b) => b.v3?.metric_family === 'pairwise_win_rate')
+    .map((b) => b.slug),
+);
+
 const illusionCandidates = true_index_default.models
   .filter((m) => m.exam_maxxing_boost_pp !== null)
   .map((m) => {
     const entries = scoresByModel.get(m.model_id) ?? [];
-    const exp = entries.filter((e) => exposedSet.has(e.slug)).sort((a, b) => b.score - a.score);
-    const cln = entries.filter((e) => cleanSet.has(e.slug)).sort((a, b) => a.score - b.score);
+    const exp = entries
+      .filter((e) => exposedSet.has(e.slug) && !pairwiseSlugs.has(e.slug))
+      .sort((a, b) => b.score - a.score);
+    const cln = entries
+      .filter((e) => cleanSet.has(e.slug) && !pairwiseSlugs.has(e.slug))
+      .sort((a, b) => a.score - b.score);
     const cohort = modelById.get(m.model_id)?.cohort ?? '2025-baseline';
     return { row: m, exp, cln, cohort };
   })

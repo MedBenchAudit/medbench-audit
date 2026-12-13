@@ -1,4 +1,3 @@
-# MedBench Audit — Verified claim vs. replication pair (gpt-6-2-astra / healthbench-professional)
 model_id: gpt-6-2-astra
 benchmark_slug: healthbench-professional
 self_reported_score: 74.4
@@ -10,3 +9,4 @@ self_report_protocol:
   scaffold_type: single_turn
 independent_protocol:
   scaffold_type: single_turn
+variance_class: harness_prompt_delta

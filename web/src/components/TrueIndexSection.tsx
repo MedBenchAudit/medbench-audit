@@ -883,10 +883,49 @@ export default function TrueIndexSection({
 
           {missingExamRows.length > 0 && (
             <p className="mt-2 text-[11px] text-[#64748B] dark:text-slate-400">
-              Excluded from Exam-Maxxing Radar (requires ≥2 Clean &amp; ≥2 Exposed benchmarks):{' '}
+              Excluded from Exam-Maxxing Radar (requires ≥2 bounded Clean &amp; ≥2 Exposed benchmarks; pairwise win-rate suites excluded):{' '}
               {missingExamRows.map((m) => m.name).join(', ')}.
             </p>
           )}
+        </div>
+      )}
+
+      {(defaultScenario.pairwise_win_rate_benchmarks?.length ?? 0) > 0 && (
+        <div
+          data-testid="pairwise-quarantine-panel"
+          className="glass-card space-y-3 rounded-2xl border-[#99F6E4]/60 p-5 sm:p-6 dark:border-[#2EE6C5]/25"
+        >
+          <div>
+            <h3 className="text-sm font-bold text-[#08131A] dark:text-white">
+              Quarantined Pairwise Win-Rate Anchor (
+              {(defaultScenario.pairwise_win_rate_benchmarks ?? [])
+                .map((slug) => benchmarkNames[slug] ?? slug)
+                .join(', ')}
+              )
+            </h3>
+            <p className="mt-1 text-xs text-[#3D515C] dark:text-slate-400">
+              Pairwise win rates average ~50% against peer pools by construction and are not subtractable from MCQ accuracy. Reported separately from Exam-Maxxing subtraction above.
+            </p>
+          </div>
+          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+            {examCandidateRows
+              .filter((r) => Object.keys(r.pairwise_win_rate_scores ?? {}).length > 0)
+              .map((r) => (
+                <div
+                  key={`pw-${r.model_id}`}
+                  className="surface-inset flex items-center justify-between rounded-xl px-3 py-2 text-xs"
+                >
+                  <span className="truncate font-semibold text-[#08131A] dark:text-white">
+                    {r.name}
+                  </span>
+                  <span className="tnum font-bold text-[#076E64] dark:text-[#2EE6C5]">
+                    {Object.entries(r.pairwise_win_rate_scores ?? {})
+                      .map(([slug, val]) => `${benchmarkNames[slug] ?? slug}: ${val.toFixed(1)}%`)
+                      .join(' · ')}
+                  </span>
+                </div>
+              ))}
+          </div>
         </div>
       )}
 

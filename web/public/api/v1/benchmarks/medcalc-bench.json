@@ -191,6 +191,7 @@
     "public_release_date": "2024-06-17",
     "fhir_native": false,
     "sql_execution": false,
+    "metric_family": "binomial_proportion",
     "rubric_v3": {
       "execution_fidelity": 4.5,
       "replication_integrity": 7.5,

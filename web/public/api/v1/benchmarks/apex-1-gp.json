@@ -183,6 +183,7 @@
     "public_release_date": "2026-10-01",
     "fhir_native": false,
     "sql_execution": false,
+    "metric_family": "rubric_score",
     "rubric_v3": {
       "execution_fidelity": 5.5,
       "replication_integrity": 8.5,

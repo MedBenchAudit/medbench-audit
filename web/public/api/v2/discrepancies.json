@@ -11,6 +11,7 @@
     "independent_source_url": "https://arxiv.org/abs/2604.27470",
     "date": "2026-12-05",
     "verification_status": "verified",
+    "variance_class": "metric_verbosity_adjustment",
     "delta_pp": 11.5
   },
   {
@@ -25,6 +26,7 @@
     "independent_source_url": "https://arxiv.org/abs/2511.16139",
     "date": "2025-11-20",
     "verification_status": "verified",
+    "variance_class": "vendor_vs_independent_audit",
     "delta_pp": 0.2
   },
   {
@@ -39,6 +41,7 @@
     "independent_source_url": "https://crfm.stanford.edu/helm/medhelm/latest/",
     "date": "2025-08-07",
     "verification_status": "verified",
+    "variance_class": "cohort_pool_shift",
     "delta_pp": 9.5
   },
   {
@@ -47,12 +50,13 @@
     "model_id": "deepseek-r1",
     "vendor_score": 82.2,
     "independent_score": 78.8,
-    "independent_harness": "vendor_reported",
+    "independent_harness": "other",
     "scaffold_notes": "MedAgentsBench (arXiv:2503.07459v3, 3-run mean) reported 82.2% vs 78.8% in the MedGemma Technical Report Table 3 (arXiv:2507.05201v3), a 3.4 pp prompt/scaffold delta on MedMCQA.",
     "vendor_source_url": "https://arxiv.org/html/2503.07459v3",
     "independent_source_url": "https://arxiv.org/html/2507.05201v3",
     "date": "2025-07-08",
     "verification_status": "verified",
+    "variance_class": "third_party_cross_paper_delta",
     "delta_pp": 3.4
   },
   {
@@ -61,12 +65,13 @@
     "model_id": "deepseek-r1",
     "vendor_score": 91.8,
     "independent_score": 90.1,
-    "independent_harness": "vendor_reported",
+    "independent_harness": "other",
     "scaffold_notes": "MedAgentsBench (arXiv:2503.07459v3, 3-run mean) reported 91.8% vs 90.1% in the MedGemma Technical Report Table 3 (arXiv:2507.05201v3), a 1.7 pp prompt/scaffold delta on 4-option MedQA.",
     "vendor_source_url": "https://arxiv.org/html/2503.07459v3",
     "independent_source_url": "https://arxiv.org/html/2507.05201v3",
     "date": "2025-07-08",
     "verification_status": "verified",
+    "variance_class": "third_party_cross_paper_delta",
     "delta_pp": 1.7
   },
   {
@@ -81,6 +86,7 @@
     "independent_source_url": "https://arxiv.org/abs/2507.05201",
     "date": "2025-07-08",
     "verification_status": "verified",
+    "variance_class": "test_time_compute_delta",
     "delta_pp": 2.1
   }
 ]

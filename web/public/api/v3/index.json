@@ -3,7 +3,7 @@
   "engine_version": "2.0.1",
   "data_as_of": "2026-12-10",
   "zenodo_doi": "10.5281/zenodo.25037361",
-  "registry_tree_sha256": "69d4ff9f8e922c3fe568dfd621ab31d5f263ea4eac74189013cf23eabfe83931",
+  "registry_tree_sha256": "742da6e77ef7cd592faa5a717f0be930d97ea15b02958140c082583900018906",
   "counts": {
     "dim_models": 66,
     "dim_benchmarks": 34,

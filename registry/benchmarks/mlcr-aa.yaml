@@ -1,4 +1,3 @@
-# MedBench Audit record — metadata & 6-axis rubric verified; saturation SOTA pending primary-source ingestion
 schema_version: 2
 slug: mlcr-aa
 name: MLCR-AA
@@ -153,3 +152,4 @@ v3:
       longitudinal medical charts.
     replication_rationale: Independent Artificial Analysis + WiseDocs panel calibration separating raw
       completeness from pass-rate accuracy.
+  metric_family: rubric_score

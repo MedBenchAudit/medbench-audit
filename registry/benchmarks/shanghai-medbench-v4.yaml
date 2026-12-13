@@ -1,4 +1,3 @@
-# MedBench Audit record — metadata & 6-axis rubric verified; saturation SOTA pending primary-source ingestion
 schema_version: 2
 slug: shanghai-medbench-v4
 name: MedBench v4
@@ -160,3 +159,4 @@ v3:
       and exam skills.
     replication_rationale: Private portal leaderboard prevents leakage, though self-reported or hosted
       runs limit third-party auditability.
+  metric_family: composite_or_f1

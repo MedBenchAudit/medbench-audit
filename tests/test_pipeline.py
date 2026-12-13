@@ -191,8 +191,11 @@ def test_real_registry_tiers_and_end_to_end_build(tmp_path: Path) -> None:
         assert default_by_mid[mid]["eligible"] is True
     assert default_by_mid["gemini-2-5-pro"]["exam_maxxing_boost_pp"] is not None
     assert default_by_mid["gemini-2-5-pro"]["cohort_relative_boost_pp"] is not None
-    assert default_by_mid["deepseek-r1"]["exam_maxxing_boost_pp"] is not None
-    assert default_by_mid["deepseek-r1"]["cohort_relative_boost_pp"] is not None
+    assert default_by_mid["gpt-5-4"]["exam_maxxing_boost_pp"] is not None
+    assert default_by_mid["gpt-5-4"]["cohort_relative_boost_pp"] is not None
+    # MedHELM is pairwise_win_rate and quarantined, leaving deepseek-r1 with 1 bounded clean suite
+    assert default_by_mid["deepseek-r1"]["exam_maxxing_boost_pp"] is None
+    assert default_by_mid["deepseek-r1"]["pairwise_win_rate_scores"] == {"medhelm": 56.5}
 
     out1 = tmp_path / "run1"
     out2 = tmp_path / "run2"

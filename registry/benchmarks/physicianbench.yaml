@@ -1,4 +1,3 @@
-# MedBench Audit record — verified primary-source FHIR EHR benchmark
 schema_version: 2
 slug: physicianbench
 name: PhysicianBench
@@ -161,3 +160,4 @@ v3:
       server with Pass^3 deterministic state verification.
     replication_rationale: Stanford HealthRex primary paper and independent InclusionMed EHR agent runs
       publish transparent Pass@1 and Pass^3 results.
+  metric_family: binomial_proportion

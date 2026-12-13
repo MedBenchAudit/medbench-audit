@@ -4,6 +4,7 @@
   "data_as_of": "2026-12-10",
   "count": 8,
   "severe_divergence_count": 2,
+  "vendor_audit_count": 0,
   "records": [
     {
       "record_id": "healthbench-professional__gemini-4-neon",
@@ -15,6 +16,7 @@
       "independent_score": 64.1,
       "replication_gap_pp": -11.0,
       "severe_divergence_flag": true,
+      "variance_class": "metric_verbosity_adjustment",
       "self_report_url": "https://artificialanalysis.ai/evaluations/mlcr-aa",
       "independent_url": "https://artificialanalysis.ai/evaluations/mlcr-aa",
       "self_report_protocol": {
@@ -37,6 +39,7 @@
       "independent_score": 60.72,
       "replication_gap_pp": -10.68,
       "severe_divergence_flag": true,
+      "variance_class": "metric_verbosity_adjustment",
       "self_report_url": "https://arxiv.org/abs/2604.27470",
       "independent_url": "https://inclusionmed.ai/",
       "self_report_protocol": {
@@ -58,6 +61,7 @@
       "independent_score": 56.5,
       "replication_gap_pp": -9.5,
       "severe_divergence_flag": false,
+      "variance_class": "cohort_pool_shift",
       "self_report_url": "https://arxiv.org/abs/2505.23802",
       "independent_url": "https://crfm.stanford.edu/helm/medhelm/latest/",
       "self_report_protocol": {
@@ -78,6 +82,7 @@
       "independent_score": 67.1,
       "replication_gap_pp": -7.3,
       "severe_divergence_flag": false,
+      "variance_class": "harness_prompt_delta",
       "self_report_url": "https://healthbenchprofessional.com/models/gpt-6.2-astra-healthcare-configuration",
       "independent_url": "https://arxiv.org/abs/2604.27470",
       "self_report_protocol": {
@@ -99,6 +104,7 @@
       "independent_score": 59.75,
       "replication_gap_pp": -5.75,
       "severe_divergence_flag": false,
+      "variance_class": "third_party_cross_paper_delta",
       "self_report_url": "https://healthbenchprofessional.com/models/gpt-6-luna-anthropic-run",
       "independent_url": "https://inclusionmed.ai/",
       "self_report_protocol": {
@@ -121,6 +127,7 @@
       "independent_score": 57.8,
       "replication_gap_pp": -4.3,
       "severe_divergence_flag": false,
+      "variance_class": "third_party_cross_paper_delta",
       "self_report_url": "https://healthbenchprofessional.com/models/claude-fable-5.1",
       "independent_url": "https://inclusionmed.ai/",
       "self_report_protocol": {
@@ -143,6 +150,7 @@
       "independent_score": 87.7,
       "replication_gap_pp": -2.1,
       "severe_divergence_flag": false,
+      "variance_class": "test_time_compute_delta",
       "self_report_url": "https://arxiv.org/html/2507.05201",
       "independent_url": "https://arxiv.org/html/2507.05201",
       "self_report_protocol": {
@@ -163,6 +171,7 @@
       "independent_score": 90.1,
       "replication_gap_pp": -1.7,
       "severe_divergence_flag": false,
+      "variance_class": "third_party_cross_paper_delta",
       "self_report_url": "https://arxiv.org/html/2503.07459v3",
       "independent_url": "https://arxiv.org/html/2507.05201v3",
       "self_report_protocol": {

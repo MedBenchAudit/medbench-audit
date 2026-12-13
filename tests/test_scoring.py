@@ -599,3 +599,34 @@ def test_min_models_for_norm_bipartite_connectivity_and_partial_shelf() -> None:
     }
     assert res_disc["partial_coverage_models"] == []
 
+
+def test_pairwise_win_rate_quarantined_from_exam_maxxing() -> None:
+    benches = {
+        "c1": BenchmarkView(
+            "c1", "A", 8.0, "ACTIVE", False, "verified", metric_family="rubric_score"
+        ),
+        "c_pw": BenchmarkView(
+            "c_pw", "A", 8.0, "ACTIVE", False, "verified", metric_family="pairwise_win_rate"
+        ),
+        "e1": BenchmarkView(
+            "e1", "D", 1.0, "SATURATED", True, "verified", metric_family="binomial_proportion"
+        ),
+        "e2": BenchmarkView(
+            "e2", "D", 1.0, "SATURATED", True, "verified", metric_family="binomial_proportion"
+        ),
+    }
+    models = {"m1": ModelView("m1", "Model 1", False, None)}
+    scores = [
+        ScoreView("m1", "c1", 60.0, "independent", "2026-01-01", 1, "verified"),
+        ScoreView("m1", "c_pw", 50.0, "independent", "2026-01-01", 1, "verified"),
+        ScoreView("m1", "e1", 90.0, "independent", "2026-01-01", 1, "verified"),
+        ScoreView("m1", "e2", 90.0, "independent", "2026-01-01", 1, "verified"),
+    ]
+    res = compute_scenario(RegistryView(benches, models, scores), Scenario())
+    assert res["pairwise_win_rate_benchmarks"] == ["c_pw"]
+    row = res["models"][0]
+    assert row["pairwise_win_rate_scores"] == {"c_pw": 50.0}
+    # Only 1 bounded clean suite (c1), so exam_maxxing_boost_pp is None instead of subtracting c_pw
+    assert row["exam_maxxing_boost_pp"] is None
+
+

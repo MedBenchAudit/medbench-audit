@@ -1,4 +1,3 @@
-# MedBench Audit record — verified primary-source 2026 Mercor APEX-1 General Practitioner benchmark
 schema_version: 2
 slug: apex-1-gp
 name: APEX-1 GP
@@ -159,3 +158,4 @@ v3:
       without EHR state mutation.
     replication_rationale: Multi-run Fireworks SII independent replications (4 runs per model) with published
       95% confidence bounds.
+  metric_family: rubric_score

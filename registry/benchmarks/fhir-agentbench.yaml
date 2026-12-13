@@ -1,4 +1,3 @@
-# MedBench Audit record — verified Wave 3 clinical benchmark (fhir-agentbench)
 schema_version: 2
 slug: fhir-agentbench
 name: FHIR-AgentBench
@@ -159,3 +158,4 @@ v3:
       over 2,931 interoperable patient cases.
     replication_rationale: Published peer-reviewed methodology reporting huge +17 to +30 pp scaffold sensitivity
       across single-turn and code agents.
+  metric_family: binomial_proportion

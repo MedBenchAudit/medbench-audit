@@ -2,7 +2,7 @@
   "schema_version": 3,
   "engine_version": "2.0.1",
   "generated_at": "2026-12-10",
-  "registry_tree_sha256": "69d4ff9f8e922c3fe568dfd621ab31d5f263ea4eac74189013cf23eabfe83931",
+  "registry_tree_sha256": "742da6e77ef7cd592faa5a717f0be930d97ea15b02958140c082583900018906",
   "dq_passed": true,
   "table_row_counts": {
     "dim_models": 66,
@@ -45,8 +45,8 @@
   },
   "evidence_tier_distribution": {
     "A": 104,
-    "B": 242,
-    "C": 25,
+    "B": 239,
+    "C": 28,
     "D": 2
   },
   "contamination_window_distribution": {
@@ -97,16 +97,20 @@
       "sql_execution": 100.0,
       "execution_fidelity": 100.0,
       "replication_integrity": 100.0,
-      "mde_80_pp": 79.41,
-      "power_tier": 79.41
+      "metric_family": 100.0,
+      "ci_applicability": 100.0,
+      "mde_80_pp": 41.18,
+      "power_tier": 41.18
     },
     "fact_scores": {
       "model_id": 100.0,
       "benchmark_slug": 100.0,
       "raw_score": 100.0,
       "length_adjusted_score": 9.12,
-      "wilson_ci_low": 91.69,
-      "wilson_ci_high": 91.69,
+      "metric_family": 100.0,
+      "ci_applicability": 100.0,
+      "wilson_ci_low": 36.46,
+      "wilson_ci_high": 36.46,
       "sample_size_n": 91.69,
       "n_runs": 100.0,
       "pass_at_1": 6.17,
@@ -138,6 +142,7 @@
       "independent_score": 100.0,
       "replication_gap_pp": 100.0,
       "severe_divergence_flag": 100.0,
+      "variance_class": 100.0,
       "self_report_url": 100.0,
       "independent_url": 100.0,
       "self_report_protocol": 100.0,

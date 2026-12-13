@@ -1,4 +1,3 @@
-# MedBench Audit — Verified evaluation score records for lingsante-3-1-flash
 schema_version: 2
 model_id: lingsante-3-1-flash
 records:
@@ -7,8 +6,8 @@ records:
   length_adjusted_score: null
   harness_range_pp: null
   metric: Task Pass Rate (%)
-  run_type: independent
-  verification_source: independent_replication
+  run_type: vendor_self_report
+  verification_source: primary_paper_author
   harness: official_leaderboard
   evaluated_at: '2026-12-01'
   n_runs: 1
@@ -21,8 +20,9 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://inclusionmed.ai/
-  notes: InclusionMed independent CHI-Bench run (CLI, effort=None, N=75).
-  evidence_tier: B
+  notes: InclusionMed independent CHI-Bench run (CLI, effort=None, N=75). (developer-affiliated InclusionMed
+    portal for inclusionAI)
+  evidence_tier: C
   sample_size_n: 75
   eval_protocol:
     scaffold_type: tool_loop
@@ -31,8 +31,8 @@ records:
   length_adjusted_score: null
   harness_range_pp: null
   metric: Pass@1 (%)
-  run_type: independent
-  verification_source: independent_replication
+  run_type: vendor_self_report
+  verification_source: primary_paper_author
   harness: official_leaderboard
   evaluated_at: '2026-12-01'
   n_runs: 1
@@ -45,8 +45,9 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://inclusionmed.ai/
-  notes: InclusionMed independent PhysicianBench evaluation (N=100, harness=Official EHR Agent).
-  evidence_tier: B
+  notes: InclusionMed independent PhysicianBench evaluation (N=100, harness=Official EHR Agent). (developer-affiliated
+    InclusionMed portal for inclusionAI)
+  evidence_tier: C
   sample_size_n: 100
   pass_at_1: 57.0
   eval_protocol:
@@ -56,8 +57,8 @@ records:
   length_adjusted_score: 65.72
   harness_range_pp: null
   metric: Length-Adjusted Score (%)
-  run_type: independent
-  verification_source: independent_replication
+  run_type: vendor_self_report
+  verification_source: primary_paper_author
   harness: official_leaderboard
   evaluated_at: '2026-12-01'
   n_runs: 1
@@ -70,8 +71,9 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://inclusionmed.ai/
-  notes: InclusionMed independent HealthBench Professional run (65.72%, N=525).
-  evidence_tier: B
+  notes: InclusionMed independent HealthBench Professional run (65.72%, N=525). (developer-affiliated
+    InclusionMed portal for inclusionAI)
+  evidence_tier: C
   sample_size_n: 525
   eval_protocol:
     scaffold_type: single_turn

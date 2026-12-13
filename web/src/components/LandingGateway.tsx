@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { AXIS_META, TIER_STYLES } from '../lib/config';
 import { useTheme } from '../lib/theme';
-import type { AxisKey, CompiledData, HealthStatus, Tier } from '../lib/types';
+import type { AxisKey, CompiledData, HealthStatus, Tier, VarianceClass } from '../lib/types';
 
 export interface RubricSpecimenBench {
   slug: string;
@@ -73,6 +73,7 @@ export interface ClaimReplicationAlertItem {
   independentScore: number;
   replicationGapPp: number;
   severeDivergence: boolean;
+  varianceClass: VarianceClass;
   selfReportUrl: string;
   independentUrl: string;
   notes: string | null;
@@ -82,6 +83,7 @@ export interface RigorMetricsSummary {
   engineVersion: string;
   dataAsOf: string;
   zenodoDoi: string;
+  conceptDoi: string;
   nBenchmarks: number;
   nModels: number;
   nScores: number;
@@ -122,6 +124,42 @@ const AXIS_INFO: Record<
   AxisKey,
   { key: AxisKey; label: string; short: string; weight: number; vetoEligible: boolean }
 >;
+
+const VARIANCE_CLAIM_META: Record<
+  VarianceClass,
+  { badge: string; baseline: string; comparator: string }
+> = {
+  vendor_vs_independent_audit: {
+    badge: 'Vendor Claim vs. Independent Audit',
+    baseline: 'Vendor Claim',
+    comparator: 'Independent Audit',
+  },
+  metric_verbosity_adjustment: {
+    badge: 'Metric / Verbosity Adjustment',
+    baseline: 'Raw Unadjusted',
+    comparator: 'Length-Adjusted',
+  },
+  cohort_pool_shift: {
+    badge: 'Cohort / Pool Expansion Shift',
+    baseline: 'Initial Cohort',
+    comparator: 'Expanded Pool',
+  },
+  harness_prompt_delta: {
+    badge: 'Harness / Prompt Delta',
+    baseline: 'Baseline Harness',
+    comparator: 'Comparator Harness',
+  },
+  test_time_compute_delta: {
+    badge: 'Test-Time Compute Delta',
+    baseline: 'Best-of-N',
+    comparator: 'Zero-Shot',
+  },
+  third_party_cross_paper_delta: {
+    badge: 'Third-Party Cross-Paper Delta',
+    baseline: 'Paper A',
+    comparator: 'Paper B',
+  },
+};
 
 const FRONTIER_ACCENT: Record<FrontierCardItem['tone'], string> = {
   teal: 'text-[#076E64] dark:text-[#2EE6C5]',
@@ -718,16 +756,27 @@ export default function LandingGateway({
               <code className="font-mono">min_vertex_cut = {rigorMetrics.minVertexCut}</code> · Snapshot{' '}
               {rigorMetrics.dataAsOf}
             </span>
-            <a
-              href={`https://doi.org/${rigorMetrics.zenodoDoi}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-testid="landing-zenodo-doi-badge"
-              className="tnum inline-flex items-center gap-1.5 rounded-full border border-[#99F6E4] bg-[#E6F7F5] px-3 py-1 font-semibold text-[#076E64] no-underline hover:bg-[#D1F2ED] dark:border-[#2EE6C5]/35 dark:bg-teal-950/60 dark:text-[#2EE6C5] dark:hover:bg-teal-950"
-            >
-              DOI: {rigorMetrics.zenodoDoi}
-              <ExternalLink className="h-3 w-3" />
-            </a>
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href={`https://doi.org/${rigorMetrics.zenodoDoi}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="landing-zenodo-doi-badge"
+                className="tnum inline-flex items-center gap-1.5 rounded-full border border-[#99F6E4] bg-[#E6F7F5] px-3 py-1 font-semibold text-[#076E64] no-underline hover:bg-[#D1F2ED] dark:border-[#2EE6C5]/35 dark:bg-teal-950/60 dark:text-[#2EE6C5] dark:hover:bg-teal-950"
+              >
+                DOI: {rigorMetrics.zenodoDoi}
+                <ExternalLink className="h-3 w-3" />
+              </a>
+              <a
+                href={`https://doi.org/${rigorMetrics.conceptDoi}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="tnum inline-flex items-center gap-1.5 rounded-full border border-[#DCE5E6] bg-[#F5F8F8] px-3 py-1 font-medium text-[#3D515C] no-underline hover:border-[#0A8A7E] dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-300"
+              >
+                Concept: {rigorMetrics.conceptDoi}
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -801,10 +850,10 @@ export default function LandingGateway({
               <div>
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#DC2626] uppercase dark:text-rose-400">
                   <AlertTriangle className="h-3.5 w-3.5" />
-                  Verified Claim-vs-Replication Divergences (|Δ| ≥ 10 pp)
+                  Verified Protocol &amp; Metric Divergences (|Δ| ≥ 10 pp)
                 </div>
                 <h2 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-[#08131A] sm:text-3xl dark:text-white">
-                  Self-Reported Scores vs. Independent Replication
+                  Major Score Shifts Across Reporting Protocols
                 </h2>
               </div>
               <a
@@ -816,7 +865,9 @@ export default function LandingGateway({
             </div>
 
             <div className="grid gap-4 md:grid-cols-2">
-              {claimAlerts.map((alert) => (
+              {claimAlerts.map((alert) => {
+                const vMeta = VARIANCE_CLAIM_META[alert.varianceClass];
+                return (
                 <div
                   key={alert.recordId}
                   data-testid={`claim-alert-${alert.recordId}`}
@@ -830,9 +881,14 @@ export default function LandingGateway({
                       >
                         {alert.benchmarkName} (<code className="font-mono">{alert.benchmarkSlug}</code>)
                       </a>
-                      <span className="tnum rounded-full border border-[#FECACA] bg-white px-2.5 py-0.5 text-[11px] font-bold text-[#DC2626] dark:border-rose-500/40 dark:bg-rose-950/80 dark:text-rose-300">
-                        {alert.replicationGapPp.toFixed(1)} pp gap
-                      </span>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="rounded-full border border-[#DCE5E6] bg-white px-2 py-0.5 text-[10px] font-semibold text-[#3D515C] dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-300">
+                          {vMeta.badge}
+                        </span>
+                        <span className="tnum rounded-full border border-[#FECACA] bg-white px-2.5 py-0.5 text-[11px] font-bold text-[#DC2626] dark:border-rose-500/40 dark:bg-rose-950/80 dark:text-rose-300">
+                          {alert.replicationGapPp.toFixed(1)} pp gap
+                        </span>
+                      </div>
                     </div>
 
                     <h3 className="font-display text-lg font-bold text-[#08131A] dark:text-white">
@@ -844,13 +900,13 @@ export default function LandingGateway({
 
                     <div className="tnum flex flex-wrap items-center gap-3 text-sm font-semibold">
                       <span className="text-[#5A6F7B] dark:text-slate-300">
-                        Claimed: <strong className="text-[#08131A] dark:text-white">{alert.selfReportedScore.toFixed(1)}%</strong>
+                        {vMeta.baseline}: <strong className="text-[#08131A] dark:text-white">{alert.selfReportedScore.toFixed(1)}%</strong>
                       </span>
                       <span aria-hidden="true" className="text-[#5A6F7B]">
                         →
                       </span>
                       <span className="text-[#DC2626] dark:text-rose-400">
-                        Independent: <strong>{alert.independentScore.toFixed(2)}%</strong>
+                        {vMeta.comparator}: <strong>{alert.independentScore.toFixed(2)}%</strong>
                       </span>
                     </div>
 
@@ -868,7 +924,7 @@ export default function LandingGateway({
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-[#3D515C] hover:text-[#08131A] dark:text-slate-300 dark:hover:text-white"
                     >
-                      Self-Report Source <ExternalLink className="h-3 w-3" />
+                      {vMeta.baseline} Source <ExternalLink className="h-3 w-3" />
                     </a>
                     <a
                       href={alert.independentUrl}
@@ -876,11 +932,12 @@ export default function LandingGateway({
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-[#076E64] hover:underline dark:text-[#2EE6C5]"
                     >
-                      Independent Replication <ExternalLink className="h-3 w-3" />
+                      {vMeta.comparator} Source <ExternalLink className="h-3 w-3" />
                     </a>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </section>
         )}
@@ -982,11 +1039,11 @@ export default function LandingGateway({
               </div>
 
               <div className="rounded-2xl border border-[#DCE5E6] bg-white/70 p-4 text-xs leading-relaxed text-[#3D515C] dark:border-white/10 dark:bg-[#0C1620]/60 dark:text-slate-300">
-                <strong className="text-[#08131A] dark:text-white">Why rankings flip:</strong>{' '}
+                <strong className="text-[#08131A] dark:text-white">Why rankings flip (and why pairwise win rates are quarantined):</strong>{' '}
                 Static MCQ exams (<code className="font-mono">MedQA</code>,{' '}
                 <code className="font-mono">MedMCQA</code>,{' '}
                 <code className="font-mono">MMLU-Pro-Med</code>) reward surface memorization above{' '}
-                <span className="tnum font-bold">80–96%</span>. On held-out EHR workflows and multi-turn clinician rubrics, performance drops sharply.
+                <span className="tnum font-bold">80–96%</span>. On bounded Clean Pool workflows, scores drop sharply. Pairwise win-rate suites (<code className="font-mono">{medhelm.name}</code>) average ~50% against peer pools by construction and are not subtractable from MCQ accuracy.
               </div>
             </div>
 

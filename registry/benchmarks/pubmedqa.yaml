@@ -1,4 +1,3 @@
-# MedBench Audit record — metadata & 6-axis rubric verified; saturation SOTA pending primary-source ingestion
 schema_version: 2
 slug: pubmedqa
 name: PubMedQA
@@ -194,3 +193,4 @@ v3:
       workflow execution.
     replication_rationale: Saturated and widely replicated over 2019-2025; sensitive to context-inclusion
       and prompt framing.
+  metric_family: binomial_proportion

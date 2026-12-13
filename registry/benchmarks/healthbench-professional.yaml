@@ -1,4 +1,3 @@
-# MedBench Audit record — verified primary-source 2026 clinician-workflow benchmark
 schema_version: 2
 slug: healthbench-professional
 name: HealthBench Professional
@@ -162,3 +161,4 @@ v3:
       against a 43.7% physician baseline.
     replication_rationale: Independently replicated across Fireworks SII, Artificial Analysis, InclusionMed,
       and OpenAI reference runs.
+  metric_family: rubric_score

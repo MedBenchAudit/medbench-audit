@@ -1,4 +1,3 @@
-# MedBench Audit record — verified Wave 3 clinical benchmark (medr-bench)
 schema_version: 2
 slug: medr-bench
 name: MedR-Bench
@@ -156,3 +155,4 @@ v3:
       planning without a live FHIR server.
     replication_rationale: Independently reproduced in November 2026 across 70+ open and frontier models
       in arXiv:2611.34575 Table 6.
+  metric_family: composite_or_f1
