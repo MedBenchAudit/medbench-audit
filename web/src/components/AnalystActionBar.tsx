@@ -90,8 +90,8 @@ export default function AnalystActionBar({
   const [notebookApiTab, setNotebookApiTab] = useState<'v3' | 'v2'>('v3');
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  const engineVer = dqSummary?.engineVersion ?? '2.0.1';
-  const citation = `MedBench Audit v${engineVer} · DOI: 10.5281/zenodo.25037361 · Snapshot ${dataAsOf} · Tree SHA-256: ${treeSha256.slice(0, 12)} · https://medbenchaudit.org`;
+  const engineVer = dqSummary?.engineVersion ?? '2.1.0';
+  const citation = `MedBench Audit v${engineVer} · DOI: 10.5281/zenodo.25037360 · Snapshot ${dataAsOf} · Tree SHA-256: ${treeSha256.slice(0, 12)} · https://medbenchaudit.org`;
 
   const canOpenPubKit = Boolean(publicationModels && dqSummary);
 
@@ -188,12 +188,12 @@ export default function AnalystActionBar({
 
         <div className="tnum flex flex-wrap items-center gap-2.5 text-[11px] text-[#5A6F7B] dark:text-slate-400">
           <a
-            href="https://doi.org/10.5281/zenodo.25037361"
+            href="https://doi.org/10.5281/zenodo.25037360"
             target="_blank"
             rel="noopener noreferrer"
             className="font-mono font-semibold text-[#076E64] hover:underline dark:text-[#2EE6C5]"
           >
-            DOI: 10.5281/zenodo.25037361
+            DOI: 10.5281/zenodo.25037360
           </a>
           <span>·</span>
           <span>

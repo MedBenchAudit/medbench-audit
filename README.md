@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25037360.svg)](https://doi.org/10.5281/zenodo.25037360)
 
-**[Live Observatory](https://medbenchaudit.org/observatory/)** · **[Compare & Pareto](https://medbenchaudit.org/compare/)** · **[Static JSON API](https://medbenchaudit.org/api/)** · **[API v2 Manifest](https://medbenchaudit.org/api/v2/index.json)** · **[Methodology Preprint](docs/methodology-v2-preprint.md)** · **[v2.0.1 Release](https://github.com/MedBenchAudit/medbench-audit/releases/tag/v2.0.1)**
+**[Live Observatory](https://medbenchaudit.org/observatory/)** · **[Compare & Pareto](https://medbenchaudit.org/compare/)** · **[Static JSON API](https://medbenchaudit.org/api/)** · **[API v3 Warehouse](https://medbenchaudit.org/api/v3/index.json)** · **[Methodology Preprint](docs/methodology-v2-preprint.md)** · **[v2.1.0 Release](https://github.com/MedBenchAudit/medbench-audit/releases/tag/v2.1.0)**
 
 **MedBench Audit** is a standalone, zero-backend, open-science web observatory that audits the methodological integrity, leak resistance, clinical realism, and grading validity of medical & clinical AI benchmarks.
 
@@ -51,18 +51,18 @@ npm run build
 
 ## How to Cite
 
-If you use MedBench Audit data, Parquet exports, or statistical diagnostics in research or institutional evaluation, please cite the `v2.0.1` archival release (or evergreen Concept DOI `10.5281/zenodo.25037360`):
+If you use MedBench Audit data, Parquet exports, or statistical diagnostics in research or institutional evaluation, please cite the `v2.1.0` release via the evergreen Zenodo Concept DOI (`10.5281/zenodo.25037360`):
 
-> Malhotra, C. (2026). *MedBench Audit v2.0.1: Clinical AI Benchmark Integrity Registry & Statistical Engine* (v2.0.1). Zenodo. https://doi.org/10.5281/zenodo.25037361
+> Malhotra, C. (2026). *MedBench Audit: Independent Integrity Auditing & Scale-Invariant Evaluation of Clinical AI Benchmarks* (v2.1.0). Zenodo. https://doi.org/10.5281/zenodo.25037360
 
 ```bibtex
 @software{malhotra2026medbenchaudit,
   author       = {Malhotra, Chetanya},
   title        = {MedBench Audit: Independent Integrity Auditing \& Scale-Invariant Evaluation of Clinical AI Benchmarks},
   year         = {2026},
-  version      = {v2.0.1},
+  version      = {v2.1.0},
   publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.25037361},
+  doi          = {10.5281/zenodo.25037360},
   url          = {https://medbenchaudit.org}
 }
 ```

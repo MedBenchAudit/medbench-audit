@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "engine_version": "2.0.1",
+  "engine_version": "2.1.0",
   "generated_at": "2026-12-10",
   "registry_tree_sha256": "742da6e77ef7cd592faa5a717f0be930d97ea15b02958140c082583900018906",
   "dq_passed": true,

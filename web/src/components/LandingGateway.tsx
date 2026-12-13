@@ -767,15 +767,17 @@ export default function LandingGateway({
                 DOI: {rigorMetrics.zenodoDoi}
                 <ExternalLink className="h-3 w-3" />
               </a>
-              <a
-                href={`https://doi.org/${rigorMetrics.conceptDoi}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="tnum inline-flex items-center gap-1.5 rounded-full border border-[#DCE5E6] bg-[#F5F8F8] px-3 py-1 font-medium text-[#3D515C] no-underline hover:border-[#0A8A7E] dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-300"
-              >
-                Concept: {rigorMetrics.conceptDoi}
-                <ExternalLink className="h-3 w-3" />
-              </a>
+              {rigorMetrics.conceptDoi !== rigorMetrics.zenodoDoi && (
+                <a
+                  href={`https://doi.org/${rigorMetrics.conceptDoi}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tnum inline-flex items-center gap-1.5 rounded-full border border-[#DCE5E6] bg-[#F5F8F8] px-3 py-1 font-medium text-[#3D515C] no-underline hover:border-[#0A8A7E] dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-300"
+                >
+                  Concept: {rigorMetrics.conceptDoi}
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+              )}
             </div>
           </div>
         </div>

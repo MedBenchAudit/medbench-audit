@@ -1,7 +1,7 @@
 {
-  "title": "MedBench Audit v2.0.1: Clinical AI Benchmark Integrity Registry & Statistical Engine",
+  "title": "MedBench Audit v2.1.0: Clinical AI Benchmark Integrity Registry & Statistical Engine",
   "upload_type": "software",
-  "description": "Zero-backend open-science observatory auditing 26 active clinical AI benchmarks across 39 frontier/open-weight models and 200 primary-source verified score records. Provides scale-invariant Clinical True Index v2 rankings via Bradley-Terry estimation, bipartite Fiedler bridge diagnostics, Dirichlet Tier Stability, and reproducible Parquet, CSV, and JSON Schema exports (MIT code, CC-BY-4.0 dataset).",
+  "description": "Zero-backend open-science observatory auditing 34 active clinical AI benchmarks across 66 frontier/open-weight models and 373 primary-source verified score records. Provides scale-invariant Clinical True Index v2 rankings via Bradley-Terry estimation, /api/v3/ Star-Schema Parquet warehouse exports, metric_family quarantine, binomial-only Wilson CIs and MDE, density-gated PCA, variance taxonomy, and dual-coding IRR toolkit (MIT code, CC-BY-4.0 dataset).",
   "creators": [
     {
       "name": "Malhotra, Chetanya"

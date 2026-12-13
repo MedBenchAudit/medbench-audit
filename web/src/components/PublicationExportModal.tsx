@@ -119,7 +119,7 @@ export default function PublicationExportModal({
       '% Requires \\usepackage{booktabs}',
       '\\begin{table}[t]',
       '  \\centering',
-      `  \\caption{MedBench Audit Clinical True Index v2${captionNote}. Snapshot ${escapeLatex(dataAsOf)}, Registry Tree SHA-256 \\texttt{${escapeLatex(shortSha)}}, Zenodo DOI: \\texttt{10.5281/zenodo.25037361}.}`,
+      `  \\caption{MedBench Audit Clinical True Index v2${captionNote}. Snapshot ${escapeLatex(dataAsOf)}, Registry Tree SHA-256 \\texttt{${escapeLatex(shortSha)}}, Zenodo Concept DOI: \\texttt{10.5281/zenodo.25037360}.}`,
       '  \\label{tab:medbench-audit-clinical-true-index}',
       '  \\begin{tabular}{lrccr}',
       '    \\toprule',
@@ -168,7 +168,7 @@ export default function PublicationExportModal({
   const methodsParagraph = useMemo(() => {
     return (
       `Model capabilities and benchmark integrity were evaluated using MedBench Audit ` +
-      `(v${dqSummary.engineVersion}; Zenodo DOI: 10.5281/zenodo.25037361; snapshot ${dataAsOf}; ` +
+      `(v${dqSummary.engineVersion}; Zenodo Concept DOI: 10.5281/zenodo.25037360; snapshot ${dataAsOf}; ` +
       `registry tree SHA-256: ${shortSha}), encompassing ${dqSummary.nBenchmarks} audited clinical ` +
       `benchmarks, ${dqSummary.nModels} language and multimodal models, and ${dqSummary.nScores} ` +
       `primary-source score records (${dqSummary.tierAbCount}/${dqSummary.nScores} [${dqSummary.tierAbPct.toFixed(1)}%] ` +
@@ -216,7 +216,7 @@ export default function PublicationExportModal({
               Publication &amp; Reproducibility Kit
             </h2>
             <p className="tnum text-xs text-[#5A6F7B] dark:text-slate-400">
-              DOI: 10.5281/zenodo.25037361 · Tree SHA-256 <code className="font-mono">{shortSha}</code> · {publicationModels.length} filtered model rows
+              DOI: 10.5281/zenodo.25037360 · Tree SHA-256 <code className="font-mono">{shortSha}</code> · {publicationModels.length} filtered model rows
             </p>
           </div>
           <button

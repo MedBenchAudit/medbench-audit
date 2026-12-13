@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "MedBench Audit Open Data Warehouse API (v3)",
-    "version": "2.0.1",
+    "version": "2.1.0",
     "description": "Static $0/mo clinical AI benchmark integrity star-schema warehouse, psychometric power diagnostics, and procurement decision payloads.",
     "license": {
       "name": "CC-BY-4.0",

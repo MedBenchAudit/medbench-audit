@@ -27,7 +27,7 @@ from engine.psychometrics import (
 )
 from engine.schemas import Registry
 
-_ZENODO_DOI = "10.5281/zenodo.25037361"
+_ZENODO_DOI = "10.5281/zenodo.25037360"
 _ZENODO_CONCEPT_DOI = "10.5281/zenodo.25037360"
 _SITE_ORIGIN = "https://medbenchaudit.org"
 _DEFAULT_REG_DIR = Path(__file__).resolve().parents[1] / "registry"
@@ -159,7 +159,7 @@ def _engine_version() -> str:
     try:
         return importlib.metadata.version("medbench-audit")
     except importlib.metadata.PackageNotFoundError:
-        return "2.0.1"
+        return "2.1.0"
 
 
 def _write_json(path: Path, payload: Any) -> None:
@@ -1094,7 +1094,7 @@ def _build_bibtex_catalog_payload(
             "  publisher    = {Zenodo},",
             f"  doi          = {{{_ZENODO_DOI}}},",
             f"  url          = {{{_SITE_ORIGIN}}},",
-            f"  note         = {{Concept DOI: {_ZENODO_CONCEPT_DOI}; "
+            f"  note         = {{Evergreen Concept DOI resolving to latest version; "
             f"Registry Tree SHA-256: {short_sha}}}",
             "}",
         ]

@@ -98,9 +98,9 @@ def test_v3_bibtex_catalog_json() -> None:
     payload = json.loads((V3_DIR / "bibtex_catalog.json").read_text(encoding="utf-8"))
     assert payload["schema_version"] == 3
     mb = payload["medbench_audit"]
-    assert mb["doi"] == "10.5281/zenodo.25037361"
+    assert mb["doi"] == "10.5281/zenodo.25037360"
     assert mb["url"] == "https://medbenchaudit.org"
-    assert "10.5281/zenodo.25037361" in mb["bibtex"]
+    assert "10.5281/zenodo.25037360" in mb["bibtex"]
     assert _has_balanced_braces(mb["bibtex"])
 
     benches = payload["benchmarks"]
@@ -124,7 +124,7 @@ def test_v3_bibtex_catalog_json() -> None:
 def test_citation_cff_valid_with_zenodo_doi() -> None:
     cff_path = REPO_ROOT / "CITATION.cff"
     doc = yaml.safe_load(cff_path.read_text(encoding="utf-8"))
-    assert doc["doi"] == "10.5281/zenodo.25037361"
+    assert doc["doi"] == "10.5281/zenodo.25037360"
     assert doc["url"] == "https://medbenchaudit.org"
 
 
@@ -145,4 +145,4 @@ def test_built_dist_zero_legacy_strings_and_zenodo_doi() -> None:
         assert not pat.findall(idx_html), f"Legacy string {pat.pattern!r} in dist/index.html"
     for route in ("index.html", "observatory/index.html", "compare/index.html"):
         html_text = (dist_dir / route).read_text(encoding="utf-8")
-        assert "10.5281/zenodo.25037361" in html_text, f"Zenodo DOI missing in {route}"
+        assert "10.5281/zenodo.25037360" in html_text, f"Zenodo DOI missing in {route}"
