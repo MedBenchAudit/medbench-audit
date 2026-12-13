@@ -656,20 +656,38 @@ export default function AtlasV3Labs({ benchmarkNames }: AtlasV3LabsProps) {
       )}
 
       {/* Caution Footer */}
-      <div className="flex items-center gap-2 text-[11px] text-[#64748B] dark:text-slate-400">
-        <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
-        <span>
-          Archive Citation: Zenodo Concept DOI{' '}
-          <a
-            href="https://doi.org/10.5281/zenodo.25037360"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-mono font-semibold text-[#0F766E] hover:underline dark:text-teal-300"
-          >
-            10.5281/zenodo.25037360
-          </a>
-          .
-        </span>
+      <div className="space-y-1.5 text-[11px] text-[#64748B] dark:text-slate-400">
+        <div>
+          Schema Fill-Rate Note: Calibration &amp; protocol columns (<code className="font-mono">ece</code>,{' '}
+          <code className="font-mono">brier_score</code>, <code className="font-mono">pass_k_reliability</code>,{' '}
+          <code className="font-mono">option_rotation_flip_pct</code>,{' '}
+          <code className="font-mono">protocol_thinking_enabled</code>,{' '}
+          <code className="font-mono">protocol_quantization</code>) are populated strictly where verified in primary sources and left <code className="font-mono">null</code> otherwise (see{' '}
+          <a href="/api/v3/dq_report.json" className="font-mono underline">dq_report.json</a>).
+        </div>
+        <div className="flex items-center gap-2">
+          <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
+          <span>
+            Archive Citation: Zenodo Concept DOI{' '}
+            <a
+              href="https://doi.org/10.5281/zenodo.25037360"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono font-semibold text-[#0F766E] hover:underline dark:text-teal-300"
+            >
+              10.5281/zenodo.25037360
+            </a>{' '}
+            (v2.1.0:{' '}
+            <a
+              href="https://doi.org/10.5281/zenodo.25146446"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono font-semibold text-[#0F766E] hover:underline dark:text-teal-300"
+            >
+              10.5281/zenodo.25146446
+            </a>).
+          </span>
+        </div>
       </div>
     </section>
   );

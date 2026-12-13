@@ -1,21 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SensitivityAtlas from '../../components/SensitivityAtlas';
-import { compiled } from '../../lib/data';
-import { benchmarksV2, discrepanciesV2, scoresV2 } from '../../lib/v2Data';
 ---
 
 <BaseLayout
   title="Harness & Grading Sensitivity Atlas — MedBench Audit"
   description="Primary-source verified empirical swings across GUI observation mode, response-length penalties, LLM-as-a-judge disagreement, and harness scaffolding in medical AI benchmarks."
 >
-  <SensitivityAtlas
-    client:load
-    discrepancies={discrepanciesV2}
-    benchmarks={benchmarksV2}
-    scores={scoresV2}
-    models={compiled.models}
-  />
+  <SensitivityAtlas client:load />
   <p class="mt-6 text-[11px] text-[#64748B] dark:text-slate-400">
     Dataset &amp; software archived at Zenodo Concept DOI{' '}
     <a
@@ -25,6 +17,15 @@ import { benchmarksV2, discrepanciesV2, scoresV2 } from '../../lib/v2Data';
       class="font-mono font-semibold text-[#0F766E] hover:underline dark:text-teal-300"
     >
       10.5281/zenodo.25037360
-    </a>.
+    </a>{' '}
+    (Latest Frozen Release v2.1.0:{' '}
+    <a
+      href="https://doi.org/10.5281/zenodo.25146446"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="font-mono font-semibold text-[#0F766E] hover:underline dark:text-teal-300"
+    >
+      10.5281/zenodo.25146446
+    </a>).
   </p>
 </BaseLayout>

@@ -1,13 +1,13 @@
 {
   "schema_version": 3,
-  "engine_version": "2.1.0",
+  "engine_version": "3.0.0-rc.1",
   "data_as_of": "2026-12-13",
   "domains": [
     {
       "clinical_domain": "clinical_reasoning_diagnosis",
       "n_benchmarks": 12,
       "n_paired_benchmarks": 10,
-      "median_gap_pp": 9.04,
+      "median_gap_pp": 9.03,
       "open_weight_parity_count": 2,
       "benchmarks": [
         {
@@ -107,14 +107,14 @@
           "best_proprietary": {
             "model_id": "gemini-4-neon",
             "model_name": "Gemini 4 Neon",
-            "score": 75.1
+            "score": 75.09
           },
           "best_open_weight": {
             "model_id": "lingsante-3-1-flash",
             "model_name": "LingSante-3.1-flash",
             "score": 65.72
           },
-          "gap_pp": 9.38,
+          "gap_pp": 9.37,
           "mde_80_pp": null,
           "exceeds_binomial_mde": null
         },

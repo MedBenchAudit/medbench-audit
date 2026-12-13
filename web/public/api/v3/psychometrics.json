@@ -1,17 +1,17 @@
 {
   "schema_version": 3,
-  "engine_version": "2.1.0",
+  "engine_version": "3.0.0-rc.1",
   "data_as_of": "2026-12-13",
   "contamination_split": {
-    "total_scores": 527,
+    "total_scores": 523,
     "counts": {
       "prospective": 242,
-      "retrospective": 285,
+      "retrospective": 281,
       "unknown": 0
     },
     "percentages": {
-      "prospective": 45.92,
-      "retrospective": 54.08,
+      "prospective": 46.27,
+      "retrospective": 53.73,
       "unknown": 0.0
     }
   },
@@ -508,14 +508,14 @@
       "power_tier": null,
       "n_scored_models": 33,
       "top_k_iqr": 2.75,
-      "ceiling_headroom_pp": 24.9,
+      "ceiling_headroom_pp": 24.91,
       "saturation_velocity_pp_per_quarter": null,
       "prospective_score_count": 1,
-      "retrospective_score_count": 47,
+      "retrospective_score_count": 43,
       "unknown_window_score_count": 0,
       "evidence_tier_counts": {
         "A": 10,
-        "B": 37,
+        "B": 33,
         "C": 1,
         "D": 0
       }

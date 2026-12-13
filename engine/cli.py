@@ -24,6 +24,7 @@ from engine.ingest import (
 from engine.probe_metadata import probe_missing_metadata
 from engine.schemas import (
     RegistryError,
+    find_duplicate_scores,
     find_unverified,
     find_v2_schema_gaps,
     find_v3_coverage_gaps,
@@ -97,9 +98,21 @@ def _cmd_validate(
             return 1
 
     if strict:
+        dups = find_duplicate_scores(reg)
+        if dups:
+            print(
+                f"STRICT FAILED: {len(dups)} duplicate score record(s) found:",
+                file=sys.stderr,
+            )
+            for item in dups[:50]:
+                print(f"  - {item}", file=sys.stderr)
+            return 1
         unverified = find_unverified(reg)
-        if report_path is not None:
-            gap_summary = generate_strict_gaps_report(registry_dir, report_path)
+        target_report = report_path
+        if target_report is None and (registry_dir.parent / "reports").is_dir():
+            target_report = registry_dir.parent / "reports" / "remaining_strict_gaps.md"
+        if target_report is not None:
+            gap_summary = generate_strict_gaps_report(registry_dir, target_report)
             print(
                 f"STRICT GAP REPORT: {gap_summary['total']} paths "
                 f"(benchmarks: {gap_summary['benchmarks']}, models: {gap_summary['models']}, "
@@ -115,7 +128,7 @@ def _cmd_validate(
             if len(unverified) > 50:
                 print(f"  ... and {len(unverified) - 50} more", file=sys.stderr)
             return 1
-        print("STRICT OK: 0 unverified or TODO_VERIFY entries")
+        print("STRICT OK: 0 unverified or TODO_VERIFY entries, 0 duplicate score records")
     return 0
 
 
@@ -136,6 +149,11 @@ def _cmd_build(registry_dir: Path, web_dir: Path) -> int:
         registry=reg,
         registry_dir=registry_dir,
     )
+    if (registry_dir.parent / "reports").is_dir():
+        generate_strict_gaps_report(
+            registry_dir,
+            registry_dir.parent / "reports" / "remaining_strict_gaps.md",
+        )
     print(
         f"BUILT: {counts['benchmarks']} benchmarks, {counts['badges']} SVG badges, "
         f"{counts['scenarios']} True Index scenarios -> {web_dir}"

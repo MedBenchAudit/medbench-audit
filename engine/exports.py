@@ -319,6 +319,27 @@ def build_compiled(
         if b["computed"]["health_status"] in ("SATURATED", "RETIRED")
         or b["computed"]["default_pool"] == "exposed"
     }
+    scored_slugs = {str(s["benchmark_slug"]) for s in scores_out}
+    unscored_slugs = sorted(str(b["slug"]) for b in benchmarks_out if b["slug"] not in scored_slugs)
+    canonical_pairs_total = len(
+        {(str(s["model_id"]), str(s["benchmark_slug"])) for s in scores_out}
+    )
+    graveyard_count = sum(
+        1
+        for b in benchmarks_out
+        if is_graveyard_benchmark(b["computed"]["tier"], b["computed"]["health_status"])
+    )
+    summary_counts = {
+        "active_benchmarks_total": n_benchmarks,
+        "scored_benchmarks_count": len(scored_slugs),
+        "unscored_benchmark_slugs": unscored_slugs,
+        "backlog_count": len(backlog_out),
+        "clean_pool_count": len(clean_set),
+        "graveyard_count": graveyard_count,
+        "models_total": len(models_out),
+        "scores_total": len(scores_out),
+        "canonical_pairs_total": canonical_pairs_total,
+    }
 
     meta = {
         "name": "MedBench Audit",
@@ -376,6 +397,7 @@ def build_compiled(
             "saturated_or_exposed_count": len(sat_or_exposed),
             "median_exam_maxxing_gap_pp": default_scenario["median_boost_pp"],
         },
+        "summary_counts": summary_counts,
         "true_index_default": default_scenario,
         "graveyard": sorted(graveyard_out, key=lambda g: (g["release_year"], g["slug"])),
     }
@@ -388,6 +410,11 @@ def build_compiled(
     return compiled, scenarios_bundle
 
 
+def is_graveyard_benchmark(tier: str, health_status: str) -> bool:
+    """Shared predicate for Benchmark Graveyard & Saturation Archive membership."""
+    return tier in ("C", "D") or health_status in ("RETIRED", "SATURATED")
+
+
 def _write_json(path: Path, payload: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
@@ -396,9 +423,10 @@ def _write_json(path: Path, payload: Any) -> None:
 
 def _engine_version() -> str:
     try:
-        return importlib.metadata.version("medbench-audit")
+        ver = importlib.metadata.version("medbench-audit")
+        return ver.replace("rc", "-rc.") if "rc" in ver and "-rc." not in ver else ver
     except importlib.metadata.PackageNotFoundError:
-        return "2.1.0"
+        return "3.0.0-rc.1"
 
 
 def _resolve_git_commit(cwd: Path | None) -> str:
@@ -1120,6 +1148,13 @@ def write_outputs(
     registry_dir: Path | None = None,
 ) -> dict[str, int]:
     """Write compiled JSON, static API endpoints, CSV/BibTeX exports, and SVG badges."""
+    true_index_v2, lockfile = _write_v2_outputs(
+        compiled, web_dir, registry=registry, registry_dir=registry_dir
+    )
+    if "summary_counts" in compiled:
+        compiled["summary_counts"]["clean_pool_count"] = len(
+            true_index_v2.get("clean_pool") or []
+        )
     _write_json(web_dir / "src" / "data" / "compiled.json", compiled)
 
     api_dir = web_dir / "public" / "api" / "v1"
@@ -1149,9 +1184,6 @@ def write_outputs(
     _write_json(api_dir / "stats.json", compiled["stats"])
     _write_json(api_dir / "true_index.json", scenarios_bundle)
     _write_json(api_dir / "true_index_scenarios.json", scenarios_bundle)
-    true_index_v2, lockfile = _write_v2_outputs(
-        compiled, web_dir, registry=registry, registry_dir=registry_dir
-    )
     write_v3_outputs(
         compiled,
         web_dir,

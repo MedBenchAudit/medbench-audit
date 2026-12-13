@@ -701,7 +701,7 @@ export default function DecideWorkbench({ dataAsOf, treeSha256 }: DecideWorkbenc
                   { label: 'HIPAA BAA Required', active: requireHipaa, toggle: () => setRequireHipaa((v) => !v) },
                   { label: 'Vision / Multimodal', active: requireVision, toggle: () => setRequireVision((v) => !v) },
                   { label: 'FHIR / Tool Calling', active: requireTools, toggle: () => setRequireTools((v) => !v) },
-                  { label: 'Independent Tier A+B Only', active: tierABOnly, toggle: () => setTierABOnly((v) => !v) },
+                  { label: 'Third-Party / Non-Vendor Sourced (Tier A+B Only)', active: tierABOnly, toggle: () => setTierABOnly((v) => !v) },
                 ].map((g) => (
                   <button
                     key={g.label}

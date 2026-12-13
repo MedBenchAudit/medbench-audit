@@ -8,7 +8,7 @@
       "benchmarks": 38,
       "backlog_benchmarks": 25,
       "models": 105,
-      "score_records": 527,
+      "score_records": 523,
       "discrepancies": 6,
       "disputes": 0
     },
@@ -529,7 +529,7 @@
         "privacy": {
           "score": 7.5,
           "risk_level": "moderate",
-          "rationale": "Execution-grounded sandbox environment using synthetic FHIR EHR test instances that requires live multi-turn tool interaction rather than static text completion.",
+          "rationale": "Execution-grounded EHR sandbox built from de-identified real patient records in Stanford's STARR clinical data warehouse, with MRNs replaced using Faker values under HIPAA Safe Harbor de-identification, requiring live multi-turn FHIR tool interaction rather than static text completion.",
           "evidence_urls": [
             "https://healthrex.github.io/PhysicianBench/",
             "https://arxiv.org/abs/2605.02240"
@@ -19096,57 +19096,6 @@
     },
     {
       "model_id": "claude-fable-5-2",
-      "benchmark_slug": "healthbench-professional",
-      "raw_score": 68.1,
-      "length_adjusted_score": 68.1,
-      "harness_range_pp": null,
-      "metric": "Length-Adjusted Score (%)",
-      "run_type": "independent",
-      "verification_source": "independent_replication",
-      "harness": "official_leaderboard",
-      "evaluated_at": "2026-12-05",
-      "n_runs": 1,
-      "ci_low": null,
-      "ci_high": null,
-      "stderr": null,
-      "evaluator_org": "Artificial Analysis",
-      "latency_sec_median": null,
-      "cost_per_task_usd": null,
-      "provenance_sha256": null,
-      "verification_status": "verified",
-      "source_url": "https://arxiv.org/abs/2604.27470",
-      "notes": "HealthBench Professional score (68.1%) — #1 on Artificial Analysis independent run (Dec 2026 snapshot).",
-      "evidence_tier": "B",
-      "sample_size_n": 525,
-      "pass_at_1": null,
-      "pass_k_reliability": null,
-      "pass_k_value": null,
-      "reasoning_tokens_median": null,
-      "answer_tokens_median": null,
-      "tokens_per_task_median": null,
-      "inference_provider": null,
-      "eval_protocol": {
-        "reasoning_effort": null,
-        "temperature": null,
-        "top_p": null,
-        "thinking_enabled": null,
-        "quantization": null,
-        "scaffold_type": null,
-        "max_turns": null,
-        "judge_model_id": "gpt-4.1"
-      },
-      "failure_modes": null,
-      "ece": null,
-      "brier_score": null,
-      "error_detection_auroc": null,
-      "overconfident_p1_pct": null,
-      "option_rotation_flip_pct": null,
-      "referral_20pct_error_capture_pct": null,
-      "score": 68.1,
-      "date": "2026-12-05"
-    },
-    {
-      "model_id": "claude-fable-5-2",
       "benchmark_slug": "mlcr-aa",
       "raw_score": 43.89,
       "length_adjusted_score": null,
@@ -21399,57 +21348,6 @@
     },
     {
       "model_id": "claude-opus-5-5",
-      "benchmark_slug": "healthbench-professional",
-      "raw_score": 71.4,
-      "length_adjusted_score": 59.9,
-      "harness_range_pp": 11.5,
-      "metric": "Length-Adjusted Score (%)",
-      "run_type": "independent",
-      "verification_source": "independent_replication",
-      "harness": "vendor_reported",
-      "evaluated_at": "2026-12-05",
-      "n_runs": 1,
-      "ci_low": null,
-      "ci_high": null,
-      "stderr": null,
-      "evaluator_org": "OpenAI",
-      "latency_sec_median": null,
-      "cost_per_task_usd": null,
-      "provenance_sha256": null,
-      "verification_status": "verified",
-      "source_url": "https://arxiv.org/abs/2604.27470",
-      "notes": "HealthBench Professional length-adjusted score (59.9%; 71.4% raw prior to -1.47pp/500-char penalty over 2,000 chars).",
-      "evidence_tier": "B",
-      "sample_size_n": 525,
-      "pass_at_1": null,
-      "pass_k_reliability": null,
-      "pass_k_value": null,
-      "reasoning_tokens_median": null,
-      "answer_tokens_median": null,
-      "tokens_per_task_median": null,
-      "inference_provider": null,
-      "eval_protocol": {
-        "reasoning_effort": null,
-        "temperature": null,
-        "top_p": null,
-        "thinking_enabled": null,
-        "quantization": null,
-        "scaffold_type": null,
-        "max_turns": null,
-        "judge_model_id": "gpt-4.1"
-      },
-      "failure_modes": null,
-      "ece": null,
-      "brier_score": null,
-      "error_detection_auroc": null,
-      "overconfident_p1_pct": null,
-      "option_rotation_flip_pct": null,
-      "referral_20pct_error_capture_pct": null,
-      "score": 59.9,
-      "date": "2026-12-05"
-    },
-    {
-      "model_id": "claude-opus-5-5",
       "benchmark_slug": "mlcr-aa",
       "raw_score": 27.78,
       "length_adjusted_score": null,
@@ -22857,57 +22755,6 @@
     },
     {
       "model_id": "claude-sonnet-5-5",
-      "benchmark_slug": "healthbench-professional",
-      "raw_score": 70.8,
-      "length_adjusted_score": 63.0,
-      "harness_range_pp": null,
-      "metric": "Length-Adjusted Score (%)",
-      "run_type": "independent",
-      "verification_source": "independent_replication",
-      "harness": "official_leaderboard",
-      "evaluated_at": "2026-12-05",
-      "n_runs": 1,
-      "ci_low": null,
-      "ci_high": null,
-      "stderr": null,
-      "evaluator_org": "Artificial Analysis",
-      "latency_sec_median": null,
-      "cost_per_task_usd": null,
-      "provenance_sha256": null,
-      "verification_status": "verified",
-      "source_url": "https://artificialanalysis.ai/evaluations/mlcr-aa",
-      "notes": "HealthBench Professional Length-Adjusted Score (63.0%; raw 70.8%, mean 4,663 chars) for Claude Sonnet 5.5 (Max) from Artificial Analysis independent run.",
-      "evidence_tier": "B",
-      "sample_size_n": 525,
-      "pass_at_1": null,
-      "pass_k_reliability": null,
-      "pass_k_value": null,
-      "reasoning_tokens_median": null,
-      "answer_tokens_median": null,
-      "tokens_per_task_median": null,
-      "inference_provider": null,
-      "eval_protocol": {
-        "reasoning_effort": null,
-        "temperature": null,
-        "top_p": null,
-        "thinking_enabled": null,
-        "quantization": null,
-        "scaffold_type": null,
-        "max_turns": null,
-        "judge_model_id": "gpt-4.1"
-      },
-      "failure_modes": null,
-      "ece": null,
-      "brier_score": null,
-      "error_detection_auroc": null,
-      "overconfident_p1_pct": null,
-      "option_rotation_flip_pct": null,
-      "referral_20pct_error_capture_pct": null,
-      "score": 63.0,
-      "date": "2026-12-05"
-    },
-    {
-      "model_id": "claude-sonnet-5-5",
       "benchmark_slug": "mlcr-aa",
       "raw_score": 41.67,
       "length_adjusted_score": null,
@@ -23806,7 +23653,7 @@
       "reasoning_tokens_median": null,
       "answer_tokens_median": null,
       "tokens_per_task_median": null,
-      "inference_provider": "medhelm_stanford",
+      "inference_provider": "medhelm_stanford_v1",
       "eval_protocol": null,
       "failure_modes": null,
       "ece": null,
@@ -24016,7 +23863,7 @@
       "reasoning_tokens_median": null,
       "answer_tokens_median": null,
       "tokens_per_task_median": null,
-      "inference_provider": "medhelm_stanford",
+      "inference_provider": "medhelm_stanford_v6",
       "eval_protocol": null,
       "failure_modes": null,
       "ece": null,
@@ -24268,7 +24115,7 @@
       "reasoning_tokens_median": null,
       "answer_tokens_median": null,
       "tokens_per_task_median": null,
-      "inference_provider": null,
+      "inference_provider": "fireworks_sii",
       "eval_protocol": {
         "reasoning_effort": null,
         "temperature": null,
@@ -25147,7 +24994,7 @@
       "reasoning_tokens_median": null,
       "answer_tokens_median": null,
       "tokens_per_task_median": null,
-      "inference_provider": null,
+      "inference_provider": "inclusionmed",
       "eval_protocol": {
         "reasoning_effort": "high",
         "temperature": null,
@@ -25198,7 +25045,7 @@
       "reasoning_tokens_median": null,
       "answer_tokens_median": null,
       "tokens_per_task_median": null,
-      "inference_provider": null,
+      "inference_provider": "stanford_healthrex",
       "eval_protocol": {
         "reasoning_effort": null,
         "temperature": null,
@@ -25926,7 +25773,7 @@
       "reasoning_tokens_median": null,
       "answer_tokens_median": null,
       "tokens_per_task_median": null,
-      "inference_provider": "medhelm_stanford",
+      "inference_provider": "medhelm_stanford_v1",
       "eval_protocol": null,
       "failure_modes": null,
       "ece": null,
@@ -26262,7 +26109,7 @@
       "reasoning_tokens_median": null,
       "answer_tokens_median": null,
       "tokens_per_task_median": null,
-      "inference_provider": "medhelm_stanford",
+      "inference_provider": "medhelm_stanford_v6",
       "eval_protocol": null,
       "failure_modes": null,
       "ece": null,
@@ -26834,7 +26681,7 @@
       "reasoning_tokens_median": null,
       "answer_tokens_median": null,
       "tokens_per_task_median": null,
-      "inference_provider": null,
+      "inference_provider": "fireworks_sii",
       "eval_protocol": {
         "reasoning_effort": null,
         "temperature": null,
@@ -27712,7 +27559,7 @@
       "reasoning_tokens_median": null,
       "answer_tokens_median": null,
       "tokens_per_task_median": null,
-      "inference_provider": null,
+      "inference_provider": "fireworks_sii",
       "eval_protocol": {
         "reasoning_effort": null,
         "temperature": null,
@@ -28448,57 +28295,6 @@
       "option_rotation_flip_pct": null,
       "referral_20pct_error_capture_pct": null,
       "score": 63.3,
-      "date": "2026-12-05"
-    },
-    {
-      "model_id": "gemini-4-neon",
-      "benchmark_slug": "healthbench-professional",
-      "raw_score": 75.1,
-      "length_adjusted_score": 64.1,
-      "harness_range_pp": null,
-      "metric": "Length-Adjusted Score (%)",
-      "run_type": "independent",
-      "verification_source": "independent_replication",
-      "harness": "official_leaderboard",
-      "evaluated_at": "2026-12-05",
-      "n_runs": 1,
-      "ci_low": null,
-      "ci_high": null,
-      "stderr": null,
-      "evaluator_org": "Artificial Analysis",
-      "latency_sec_median": null,
-      "cost_per_task_usd": null,
-      "provenance_sha256": null,
-      "verification_status": "verified",
-      "source_url": "https://artificialanalysis.ai/evaluations/mlcr-aa",
-      "notes": "HealthBench Professional Length-Adjusted Score (64.1%; raw 75.1%, mean 5,754 chars) for Gemini 4 Neon (Xhigh) from Artificial Analysis independent run.",
-      "evidence_tier": "B",
-      "sample_size_n": 525,
-      "pass_at_1": null,
-      "pass_k_reliability": null,
-      "pass_k_value": null,
-      "reasoning_tokens_median": null,
-      "answer_tokens_median": null,
-      "tokens_per_task_median": null,
-      "inference_provider": null,
-      "eval_protocol": {
-        "reasoning_effort": null,
-        "temperature": null,
-        "top_p": null,
-        "thinking_enabled": null,
-        "quantization": null,
-        "scaffold_type": null,
-        "max_turns": null,
-        "judge_model_id": "gpt-4.1"
-      },
-      "failure_modes": null,
-      "ece": null,
-      "brier_score": null,
-      "error_detection_auroc": null,
-      "overconfident_p1_pct": null,
-      "option_rotation_flip_pct": null,
-      "referral_20pct_error_capture_pct": null,
-      "score": 64.1,
       "date": "2026-12-05"
     },
     {
@@ -29416,7 +29212,7 @@
       "reasoning_tokens_median": null,
       "answer_tokens_median": null,
       "tokens_per_task_median": null,
-      "inference_provider": null,
+      "inference_provider": "fireworks_sii",
       "eval_protocol": {
         "reasoning_effort": null,
         "temperature": null,
@@ -32285,7 +32081,7 @@
       "reasoning_tokens_median": null,
       "answer_tokens_median": null,
       "tokens_per_task_median": null,
-      "inference_provider": null,
+      "inference_provider": "inclusionmed",
       "eval_protocol": {
         "reasoning_effort": "high",
         "temperature": null,
@@ -32633,7 +32429,7 @@
       "reasoning_tokens_median": null,
       "answer_tokens_median": null,
       "tokens_per_task_median": null,
-      "inference_provider": null,
+      "inference_provider": "fireworks_sii",
       "eval_protocol": {
         "reasoning_effort": null,
         "temperature": null,
@@ -32903,7 +32699,7 @@
       "reasoning_tokens_median": null,
       "answer_tokens_median": null,
       "tokens_per_task_median": null,
-      "inference_provider": null,
+      "inference_provider": "healthbench_tracker",
       "eval_protocol": {
         "reasoning_effort": null,
         "temperature": null,
@@ -33791,7 +33587,7 @@
       "reasoning_tokens_median": null,
       "answer_tokens_median": null,
       "tokens_per_task_median": null,
-      "inference_provider": null,
+      "inference_provider": "fireworks_sii",
       "eval_protocol": {
         "reasoning_effort": null,
         "temperature": null,
@@ -34391,7 +34187,7 @@
       "reasoning_tokens_median": null,
       "answer_tokens_median": null,
       "tokens_per_task_median": null,
-      "inference_provider": null,
+      "inference_provider": "inclusionmed",
       "eval_protocol": {
         "reasoning_effort": "high",
         "temperature": null,
@@ -34763,7 +34559,7 @@
       "reasoning_tokens_median": null,
       "answer_tokens_median": null,
       "tokens_per_task_median": null,
-      "inference_provider": null,
+      "inference_provider": "healthbench_tracker",
       "eval_protocol": {
         "reasoning_effort": null,
         "temperature": null,
@@ -37733,7 +37529,7 @@
       "reasoning_tokens_median": null,
       "answer_tokens_median": null,
       "tokens_per_task_median": null,
-      "inference_provider": null,
+      "inference_provider": "fireworks_sii",
       "eval_protocol": {
         "reasoning_effort": null,
         "temperature": null,
@@ -42966,6 +42762,21 @@
     "saturated_or_exposed_count": 9,
     "median_exam_maxxing_gap_pp": 36.7
   },
+  "summary_counts": {
+    "active_benchmarks_total": 38,
+    "scored_benchmarks_count": 35,
+    "unscored_benchmark_slugs": [
+      "med-halt",
+      "medcalc-bench",
+      "shanghai-medbench-v5"
+    ],
+    "backlog_count": 25,
+    "clean_pool_count": 22,
+    "graveyard_count": 9,
+    "models_total": 105,
+    "scores_total": 523,
+    "canonical_pairs_total": 509
+  },
   "true_index_default": {
     "key": "es1-ec1-io0-iu1-ow-off",
     "scenario": {
@@ -43088,8 +42899,8 @@
         "normalized": true
       },
       "healthbench-professional": {
-        "mu": 56.13,
-        "sigma": 9.25,
+        "mu": 56.11,
+        "sigma": 9.24,
         "n": 33,
         "normalized": true
       },
@@ -43655,7 +43466,7 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 49.65,
-        "adjusted_index": 69.48,
+        "adjusted_index": 69.49,
         "adjusted_ci": [
           61.4,
           82.0
@@ -43772,16 +43583,16 @@
           "mlcr-aa",
           "realm-pathology"
         ],
-        "raw_unfiltered_mean": 61.85,
-        "adjusted_index": 62.24,
+        "raw_unfiltered_mean": 61.74,
+        "adjusted_index": 62.14,
         "adjusted_ci": [
-          58.1,
-          66.8
+          58.0,
+          66.6
         ],
-        "raw_clean_mean": 61.85,
+        "raw_clean_mean": 61.74,
         "raw_clean_ci": [
-          49.9,
-          72.3
+          49.8,
+          72.1
         ],
         "raw_rank": 26,
         "adjusted_rank": 4,
@@ -43789,7 +43600,7 @@
         "rank_shift_adjusted": 22,
         "rank_shift_raw_clean": 9,
         "exposed_mean": null,
-        "clean_mean": 61.85,
+        "clean_mean": 61.74,
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
@@ -43866,7 +43677,7 @@
           "whbench"
         ],
         "raw_unfiltered_mean": 62.9,
-        "adjusted_index": 61.71,
+        "adjusted_index": 61.7,
         "adjusted_ci": [
           57.9,
           66.2
@@ -43952,7 +43763,7 @@
           "realm-pathology"
         ],
         "raw_unfiltered_mean": 72.4,
-        "adjusted_index": 61.36,
+        "adjusted_index": 61.37,
         "adjusted_ci": [
           56.4,
           66.6
@@ -44964,7 +44775,7 @@
           "rcm-bench-1"
         ],
         "raw_unfiltered_mean": 72.31,
-        "adjusted_index": 54.01,
+        "adjusted_index": 54.02,
         "adjusted_ci": [
           50.3,
           59.0
@@ -45413,7 +45224,7 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 52.63,
-        "adjusted_index": 51.62,
+        "adjusted_index": 51.63,
         "adjusted_ci": [
           44.8,
           60.8
@@ -45768,7 +45579,7 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 43.45,
-        "adjusted_index": 45.31,
+        "adjusted_index": 45.32,
         "adjusted_ci": [
           36.1,
           53.7
@@ -45806,7 +45617,7 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 45.29,
-        "adjusted_index": 44.98,
+        "adjusted_index": 44.97,
         "adjusted_ci": [
           31.1,
           58.6
@@ -46452,7 +46263,7 @@
           "mlcr-aa"
         ],
         "raw_unfiltered_mean": 39.72,
-        "adjusted_index": 50.49,
+        "adjusted_index": 50.5,
         "adjusted_ci": null,
         "raw_clean_mean": 39.72,
         "raw_clean_ci": null,

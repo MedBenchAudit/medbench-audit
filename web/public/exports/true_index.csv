@@ -1,12 +1,12 @@
 model_id,name,open_weight,min_vram_gb,eligible,k_clean,k_exposed,adjusted_rank,adjusted_index,raw_clean_mean,raw_unfiltered_mean,raw_rank,rank_shift_adjusted,exam_maxxing_boost_pp,cohort_relative_boost_pp,exam_signal
-lingsante-3-1-flash,LingSante-3.1-flash,True,,True,3,0,1,69.48,49.65,49.65,50,49,,,
+lingsante-3-1-flash,LingSante-3.1-flash,True,,True,3,0,1,69.49,49.65,49.65,50,49,,,
 claude-fable-5-1,Claude Fable 5.1,False,,True,7,0,2,63.96,66.0,66.0,9,7,,,
 gpt-5-5,GPT-5.5,False,,True,5,0,3,63.59,67.87,67.87,7,4,,,
-claude-fable-5-2,Claude Fable 5.2,False,,True,4,0,4,62.24,61.85,61.85,26,22,,,
+claude-fable-5-2,Claude Fable 5.2,False,,True,4,0,4,62.14,61.74,61.74,26,22,,,
 gemini-4-argon,Gemini 4 Argon,False,,True,9,0,5,61.75,65.33,65.33,11,6,,,
-claude-opus-5-5,Claude Opus 5.5,False,,True,16,2,6,61.71,58.55,62.9,22,16,40.03,3.33,normal
+claude-opus-5-5,Claude Opus 5.5,False,,True,16,2,6,61.7,58.55,62.9,22,16,40.03,3.33,normal
 claude-sonnet-5-5,Claude Sonnet 5.5,False,,True,7,2,7,61.42,68.99,74.68,1,-6,25.61,-11.09,strong_generalization
-claude-opus-5,Claude Opus 5,False,,True,9,0,8,61.36,72.4,72.4,2,-6,,,
+claude-opus-5,Claude Opus 5,False,,True,9,0,8,61.37,72.4,72.4,2,-6,,,
 claude-fable-5,Claude Fable 5,False,,True,4,0,9,60.58,60.82,60.82,29,20,,,
 claude-opus-4-7,Claude Opus 4.7,False,,True,4,0,10,59.17,59.2,59.2,31,21,,,
 gemini-4-neon,Gemini 4 Neon,False,,True,5,0,11,58.46,51.95,51.95,48,37,,,
@@ -31,7 +31,7 @@ glm-5-3,GLM 5.3,True,,True,10,0,29,54.63,63.16,63.16,19,-10,,,
 deepseek-v4-1-flash,DeepSeek V4.1 Flash,True,,True,13,0,30,54.51,59.1,59.1,33,3,,,
 gpt-5-2,GPT-5.2,False,,True,4,1,31,54.26,54.61,62.48,24,-7,,,
 grok-4,Grok 4,False,,True,3,1,32,54.25,62.64,70.08,6,-26,,,
-gpt-6-sol,GPT-6 Sol,False,,True,4,2,33,54.01,68.24,72.31,3,-30,12.21,-24.49,strong_generalization
+gpt-6-sol,GPT-6 Sol,False,,True,4,2,33,54.02,68.24,72.31,3,-30,12.21,-24.49,strong_generalization
 muse-spark-open,Muse Spark Open,True,,True,7,0,34,53.98,62.88,62.88,23,-11,,,
 tencent-hy4,Tencent Hy4,True,,True,3,0,35,53.72,53.21,53.21,45,10,,,
 gemini-3-1-pro,Gemini 3.1 Pro,False,,True,6,1,36,53.63,57.44,62.97,21,-15,,,
@@ -42,7 +42,7 @@ glm-5-3-flash,GLM 5.3 Flash,True,,True,6,0,40,53.04,48.48,48.48,53,13,,,
 gpt-6-2-sol,GPT-6.2 Sol,False,,True,4,3,41,52.87,55.67,70.88,4,-37,34.42,-2.28,strong_generalization
 claude-sonnet-4-5,Claude Sonnet 4.5,False,,True,4,0,42,52.63,53.07,53.07,46,4,,,
 qwen3-235b-a22b,Qwen3-235B-A22B,True,,True,3,0,43,52.5,49.12,49.12,51,8,,,
-deepseek-v4-pro,DeepSeek V4 Pro,True,,True,8,0,44,51.62,52.63,52.63,47,3,,,
+deepseek-v4-pro,DeepSeek V4 Pro,True,,True,8,0,44,51.63,52.63,52.63,47,3,,,
 gpt-5-mini,GPT-5 mini,False,,True,6,1,45,51.55,52.46,58.59,35,-10,,,
 inkling-2-small,Inkling 2 Small,True,,True,6,0,46,51.47,47.05,47.05,54,8,,,
 gemini-4-carbon,Gemini 4 Carbon,False,,True,6,0,47,51.38,56.11,56.11,41,-6,,,
@@ -51,8 +51,8 @@ gpt-6-luna,GPT-6 Luna,False,,True,7,2,49,51.03,47.38,57.12,39,-10,43.82,7.12,nor
 kimi-k2-5,Kimi K2.5,True,80,True,4,1,50,48.63,48.87,58.0,37,-13,,,
 kimi-k2-6,Kimi K2.6,True,80,True,4,0,51,48.31,48.65,48.65,52,1,,,
 claude-haiku-4-5,Claude Haiku 4.5,False,,True,6,0,52,45.48,55.27,55.27,42,-10,,,
-qwen3-8-27b,Qwen 3.8 27B,True,24,True,5,0,53,45.31,37.56,43.45,57,4,,,
-grok-4-3,Grok 4.3,False,,True,4,0,54,44.98,45.29,45.29,56,2,,,
+qwen3-8-27b,Qwen 3.8 27B,True,24,True,5,0,53,45.32,37.56,43.45,57,4,,,
+grok-4-3,Grok 4.3,False,,True,4,0,54,44.97,45.29,45.29,56,2,,,
 gemini-2-5-pro,Gemini 2.5 Pro,False,,True,7,5,55,42.67,42.98,58.75,34,-21,38.14,1.44,normal
 deepseek-r1,DeepSeek-R1,True,,True,4,5,56,41.83,37.22,60.96,28,-28,44.54,7.84,normal
 gemini-2-5-flash,Gemini 2.5 Flash,False,,True,4,3,57,41.25,48.16,59.11,32,-25,35.26,-1.44,strong_generalization
@@ -72,7 +72,7 @@ minimax-m3,MiniMax-M3,True,80,False,2,0,,55.95,66.77,66.77,,,,,
 muse-spark-1-2,Muse Spark 1.2,False,,False,2,0,,58.9,69.7,69.7,,,,,
 o4-mini,o4-mini,False,,False,2,1,,40.95,51.47,62.21,,,,,
 qwen3-next-80b,Qwen3-Next-80B-A3B,True,80,False,2,0,,47.04,43.12,43.12,,,,,
-qwen4-max,Qwen4 Max,False,,False,2,0,,50.49,39.72,39.72,,,,,
+qwen4-max,Qwen4 Max,False,,False,2,0,,50.5,39.72,39.72,,,,,
 gpt-6-3-astra,GPT-6.3 Astra,False,,False,1,0,,58.87,88.54,88.54,,,,,
 jev-1-13,Jev 1.13.0,False,,False,1,4,,54.31,72.63,80.09,,,,,
 jev-1-14,Jev 1.14.0,False,,False,1,0,,54.66,72.98,72.98,,,,,

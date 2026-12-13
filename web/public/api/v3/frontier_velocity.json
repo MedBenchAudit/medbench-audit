@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "engine_version": "2.1.0",
+  "engine_version": "3.0.0-rc.1",
   "data_as_of": "2026-12-13",
   "benchmarks": [
     {
@@ -284,7 +284,7 @@
     {
       "benchmark_slug": "healthbench-professional",
       "benchmark_name": "HealthBench Professional",
-      "proprietary_sota_latest": 75.1,
+      "proprietary_sota_latest": 75.09,
       "open_weight_sota_latest": 65.72,
       "proprietary_velocity_pp_per_quarter": null,
       "open_weight_velocity_pp_per_quarter": null,
@@ -302,7 +302,7 @@
         {
           "date": "2026-12-05",
           "model_id": "gemini-4-neon",
-          "score": 75.1
+          "score": 75.09
         }
       ],
       "open_weight_envelope": [

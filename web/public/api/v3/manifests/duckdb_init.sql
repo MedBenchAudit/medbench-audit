@@ -14,7 +14,7 @@ SELECT m.model_id, m.open_weight,
 FROM fact_scores s
 JOIN dim_models m USING (model_id)
 JOIN dim_benchmarks b USING (benchmark_slug)
-WHERE b.clean_pool = TRUE GROUP BY 1, 2 ORDER BY tier_ab_mean DESC NULLS LAST;
+WHERE s.is_canonical_run = TRUE AND b.clean_pool = TRUE GROUP BY 1, 2 ORDER BY tier_ab_mean DESC NULLS LAST;
 
 -- Query 2: Claim vs Replication Divergences
 SELECT model_id, benchmark_slug, self_reported_score, independent_score,

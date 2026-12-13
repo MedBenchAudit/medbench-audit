@@ -1,13 +1,13 @@
 {
   "schema_version": 3,
-  "engine_version": "2.1.0",
+  "engine_version": "3.0.0-rc.1",
   "data_as_of": "2026-12-13",
   "global_summary": {
-    "total_scores": 527,
-    "llm_judged_count": 69,
+    "total_scores": 523,
+    "llm_judged_count": 65,
     "same_provider_count": 22,
-    "cross_provider_count": 47,
-    "same_provider_exposure_pct": 31.88
+    "cross_provider_count": 43,
+    "same_provider_exposure_pct": 33.85
   },
   "by_benchmark": [
     {
@@ -44,13 +44,13 @@
       "judge_providers": [
         "OpenAI"
       ],
-      "llm_judged_count": 48,
+      "llm_judged_count": 44,
       "same_provider_count": 13,
-      "cross_provider_count": 35,
-      "same_provider_exposure_pct": 27.08,
+      "cross_provider_count": 31,
+      "same_provider_exposure_pct": 29.55,
       "same_provider_mean": 64.13,
-      "cross_provider_mean": 58.17,
-      "mean_delta_pp": 5.96
+      "cross_provider_mean": 56.47,
+      "mean_delta_pp": 7.66
     }
   ]
 }

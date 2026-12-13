@@ -17,7 +17,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/abs/2610.01306
-  notes: 'DAYJOB: Healthcare all-pass rate (21.6%) across 50 long-horizon clinical/pharmacy/payer assignments.'
+  notes: 'DAYJOB: Healthcare all-pass rate (21.6%) across 50 long-horizon clinical/pharmacy/payer
+    assignments.'
   evaluator_org: Surge AI
   latency_sec_median: null
   cost_per_task_usd: null
@@ -39,38 +40,13 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
-  notes: Full HealthBench rubric score (63.3% raw; 53.0% length-adjusted, mean 3,727 chars) for Gemini
-    4 Neon (Xhigh) from Artificial Analysis independent run.
+  notes: Full HealthBench rubric score (63.3% raw; 53.0% length-adjusted, mean 3,727
+    chars) for Gemini 4 Neon (Xhigh) from Artificial Analysis independent run.
   evaluator_org: Artificial Analysis
   latency_sec_median: null
   cost_per_task_usd: null
   evidence_tier: B
   sample_size_n: 5000
-  eval_protocol:
-    judge_model_id: gpt-4.1
-- benchmark_slug: healthbench-professional
-  raw_score: 75.1
-  length_adjusted_score: 64.1
-  harness_range_pp: null
-  metric: Length-Adjusted Score (%)
-  run_type: independent
-  verification_source: independent_replication
-  harness: official_leaderboard
-  evaluated_at: '2026-12-05'
-  n_runs: 1
-  ci_low: null
-  ci_high: null
-  stderr: null
-  provenance_sha256: null
-  verification_status: verified
-  source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
-  notes: HealthBench Professional Length-Adjusted Score (64.1%; raw 75.1%, mean 5,754 chars) for Gemini
-    4 Neon (Xhigh) from Artificial Analysis independent run.
-  evaluator_org: Artificial Analysis
-  latency_sec_median: null
-  cost_per_task_usd: null
-  evidence_tier: B
-  sample_size_n: 525
   eval_protocol:
     judge_model_id: gpt-4.1
 - benchmark_slug: mlcr-aa
@@ -112,7 +88,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://www.micro1.ai/benchmark/realm-pathology
-  notes: micro1 RealmPathology mean reward score (79.1%; Best@3 85.4%) across 50 pathology tasks × 3 rollouts.
+  notes: micro1 RealmPathology mean reward score (79.1%; Best@3 85.4%) across 50 pathology
+    tasks × 3 rollouts.
   evaluator_org: micro1
   latency_sec_median: null
   cost_per_task_usd: null
@@ -139,6 +116,7 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://artificialanalysis.ai/evaluations/healthbench
-  notes: Artificial Analysis HealthBench Professional run (raw 75.09%, length-adjusted 64.07%).
+  notes: Artificial Analysis HealthBench Professional run (raw 75.09%, length-adjusted
+    64.07%).
   evidence_tier: B
   sample_size_n: 525

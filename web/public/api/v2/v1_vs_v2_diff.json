@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 2,
-    "engine_version": "2.1.0",
+    "engine_version": "3.0.0-rc.1",
     "data_as_of": "2026-12-13"
   },
   "schema_version": 2,
@@ -28,7 +28,7 @@
       "v1_rank": 4,
       "v2_rank": 2,
       "rank_delta": 2,
-      "v1_score": 62.24,
+      "v1_score": 62.14,
       "v2_score": 76.58,
       "k_clean": 4
     },
@@ -48,7 +48,7 @@
       "v1_rank": 1,
       "v2_rank": 4,
       "rank_delta": -3,
-      "v1_score": 69.48,
+      "v1_score": 69.49,
       "v2_score": 75.27,
       "k_clean": 3
     },
@@ -88,7 +88,7 @@
       "v1_rank": 6,
       "v2_rank": 8,
       "rank_delta": -2,
-      "v1_score": 61.71,
+      "v1_score": 61.7,
       "v2_score": 71.68,
       "k_clean": 16
     },
@@ -108,7 +108,7 @@
       "v1_rank": 8,
       "v2_rank": 10,
       "rank_delta": -2,
-      "v1_score": 61.36,
+      "v1_score": 61.37,
       "v2_score": 69.85,
       "k_clean": 9
     },
@@ -378,7 +378,7 @@
       "v1_rank": 33,
       "v2_rank": 37,
       "rank_delta": -4,
-      "v1_score": 54.01,
+      "v1_score": 54.02,
       "v2_score": 45.46,
       "k_clean": 4
     },
@@ -478,7 +478,7 @@
       "v1_rank": 44,
       "v2_rank": 47,
       "rank_delta": -3,
-      "v1_score": 51.62,
+      "v1_score": 51.63,
       "v2_score": 35.11,
       "k_clean": 8
     },
@@ -508,7 +508,7 @@
       "v1_rank": 53,
       "v2_rank": 50,
       "rank_delta": 3,
-      "v1_score": 45.31,
+      "v1_score": 45.32,
       "v2_score": 29.96,
       "k_clean": 5
     },
@@ -588,7 +588,7 @@
       "v1_rank": 54,
       "v2_rank": 58,
       "rank_delta": -4,
-      "v1_score": 44.98,
+      "v1_score": 44.97,
       "v2_score": 23.62,
       "k_clean": 4
     }

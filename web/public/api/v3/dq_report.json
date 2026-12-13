@@ -1,13 +1,13 @@
 {
   "schema_version": 3,
-  "engine_version": "2.1.0",
+  "engine_version": "3.0.0-rc.1",
   "generated_at": "2026-12-13",
-  "registry_tree_sha256": "d0449ab71d608c4feb6f8c7a3cb8138e52a887600115ab14539b8a54aa1a28d7",
+  "registry_tree_sha256": "3c0069986edcc2c028370f0c159471f2d4bebacb2d927734a20557984b854ac2",
   "dq_passed": true,
   "table_row_counts": {
     "dim_models": 105,
     "dim_benchmarks": 38,
-    "fact_scores": 527,
+    "fact_scores": 523,
     "fact_claims_vs_replications": 8,
     "fact_failure_modes": 12
   },
@@ -45,13 +45,18 @@
   },
   "evidence_tier_distribution": {
     "A": 104,
-    "B": 393,
+    "B": 389,
     "C": 28,
     "D": 2
   },
+  "source_channel_distribution": {
+    "third_party_leaderboard": 394,
+    "peer_reviewed_or_preprint": 127,
+    "vendor_self_report": 2
+  },
   "contamination_window_distribution": {
     "prospective": 242,
-    "retrospective": 285,
+    "retrospective": 281,
     "unknown": 0
   },
   "language_distribution": {
@@ -73,11 +78,26 @@
     "english_only_count": 35
   },
   "judge_conflict_summary": {
-    "total_scores": 527,
-    "llm_judged_count": 69,
+    "total_scores": 523,
+    "llm_judged_count": 65,
     "same_provider_count": 22,
-    "cross_provider_count": 47,
-    "same_provider_exposure_pct": 31.88
+    "cross_provider_count": 43,
+    "same_provider_exposure_pct": 33.85
+  },
+  "summary_counts": {
+    "active_benchmarks_total": 38,
+    "scored_benchmarks_count": 35,
+    "unscored_benchmark_slugs": [
+      "med-halt",
+      "medcalc-bench",
+      "shanghai-medbench-v5"
+    ],
+    "backlog_count": 25,
+    "clean_pool_count": 22,
+    "graveyard_count": 9,
+    "models_total": 105,
+    "scores_total": 523,
+    "canonical_pairs_total": 509
   },
   "column_completeness_pct": {
     "dim_models": {
@@ -148,48 +168,52 @@
       "has_demographic_subgroups": 100.0,
       "has_adversarial_sycophancy": 100.0,
       "pediatric_included": 100.0,
-      "retirement_status": 100.0
+      "retirement_status": 100.0,
+      "is_graveyard": 100.0
     },
     "fact_scores": {
+      "run_id": 100.0,
+      "source_id": 100.0,
+      "is_canonical_run": 100.0,
       "model_id": 100.0,
       "benchmark_slug": 100.0,
       "raw_score": 100.0,
-      "length_adjusted_score": 10.06,
+      "length_adjusted_score": 9.37,
       "metric_family": 100.0,
       "ci_applicability": 100.0,
-      "wilson_ci_low": 40.99,
-      "wilson_ci_high": 40.99,
-      "sample_size_n": 92.22,
+      "wilson_ci_low": 41.3,
+      "wilson_ci_high": 41.3,
+      "sample_size_n": 92.16,
       "n_runs": 100.0,
-      "pass_at_1": 4.36,
-      "pass_k_reliability": 0.95,
-      "pass_k_value": 0.95,
-      "harness_range_pp": 3.42,
+      "pass_at_1": 4.4,
+      "pass_k_reliability": 0.96,
+      "pass_k_value": 0.96,
+      "harness_range_pp": 3.25,
       "evidence_tier": 100.0,
       "verification_source": 100.0,
       "evaluator_org": 99.24,
       "evaluated_at": 100.0,
       "contamination_window": 100.0,
-      "reasoning_tokens_median": 8.73,
-      "answer_tokens_median": 12.52,
-      "latency_sec_median": 31.31,
-      "cost_per_task_usd": 33.21,
-      "cost_per_correct_decision_usd": 33.21,
-      "protocol_reasoning_effort": 9.49,
-      "protocol_temperature": 9.87,
+      "reasoning_tokens_median": 8.8,
+      "answer_tokens_median": 12.62,
+      "latency_sec_median": 31.55,
+      "cost_per_task_usd": 33.46,
+      "cost_per_correct_decision_usd": 33.46,
+      "protocol_reasoning_effort": 9.56,
+      "protocol_temperature": 9.94,
       "protocol_thinking_enabled": 0.0,
       "protocol_quantization": 0.0,
-      "protocol_scaffold_type": 34.35,
-      "protocol_judge_model_id": 13.09,
-      "ece": 2.28,
-      "brier_score": 1.9,
-      "error_detection_auroc": 2.28,
-      "overconfident_p1_pct": 1.52,
+      "protocol_scaffold_type": 34.61,
+      "protocol_judge_model_id": 12.43,
+      "ece": 2.29,
+      "brier_score": 1.91,
+      "error_detection_auroc": 2.29,
+      "overconfident_p1_pct": 1.53,
       "option_rotation_flip_pct": 0.0,
-      "referral_20pct_error_capture_pct": 1.52,
-      "judge_same_provider_flag": 13.09,
-      "tokens_per_task_median": 9.11,
-      "inference_provider": 43.26
+      "referral_20pct_error_capture_pct": 1.53,
+      "judge_same_provider_flag": 12.43,
+      "tokens_per_task_median": 9.18,
+      "inference_provider": 46.08
     },
     "fact_claims_vs_replications": {
       "record_id": 100.0,
@@ -213,6 +237,658 @@
       "rate_pct": 100.0,
       "sample_size_n": 100.0,
       "source_url": 100.0
+    }
+  },
+  "column_completeness": {
+    "dim_models": {
+      "model_id": {
+        "non_null_count": 105,
+        "total_rows": 105,
+        "fill_pct": 100.0
+      },
+      "model_name": {
+        "non_null_count": 105,
+        "total_rows": 105,
+        "fill_pct": 100.0
+      },
+      "provider": {
+        "non_null_count": 105,
+        "total_rows": 105,
+        "fill_pct": 100.0
+      },
+      "cohort": {
+        "non_null_count": 105,
+        "total_rows": 105,
+        "fill_pct": 100.0
+      },
+      "release_date": {
+        "non_null_count": 105,
+        "total_rows": 105,
+        "fill_pct": 100.0
+      },
+      "open_weight": {
+        "non_null_count": 105,
+        "total_rows": 105,
+        "fill_pct": 100.0
+      },
+      "license_spdx": {
+        "non_null_count": 101,
+        "total_rows": 105,
+        "fill_pct": 96.19
+      },
+      "hipaa_baa_posture": {
+        "non_null_count": 105,
+        "total_rows": 105,
+        "fill_pct": 100.0
+      },
+      "deployment_tier": {
+        "non_null_count": 105,
+        "total_rows": 105,
+        "fill_pct": 100.0
+      },
+      "input_cost_per_1m_usd": {
+        "non_null_count": 73,
+        "total_rows": 105,
+        "fill_pct": 69.52
+      },
+      "output_cost_per_1m_usd": {
+        "non_null_count": 81,
+        "total_rows": 105,
+        "fill_pct": 77.14
+      },
+      "context_window": {
+        "non_null_count": 0,
+        "total_rows": 105,
+        "fill_pct": 0.0
+      },
+      "params_total_b": {
+        "non_null_count": 34,
+        "total_rows": 105,
+        "fill_pct": 32.38
+      },
+      "params_active_b": {
+        "non_null_count": 18,
+        "total_rows": 105,
+        "fill_pct": 17.14
+      },
+      "vision_capable": {
+        "non_null_count": 105,
+        "total_rows": 105,
+        "fill_pct": 100.0
+      },
+      "tool_calling_capable": {
+        "non_null_count": 105,
+        "total_rows": 105,
+        "fill_pct": 100.0
+      },
+      "min_ram_gb_quantized": {
+        "non_null_count": 27,
+        "total_rows": 105,
+        "fill_pct": 25.71
+      },
+      "min_vram_gb_bf16": {
+        "non_null_count": 33,
+        "total_rows": 105,
+        "fill_pct": 31.43
+      },
+      "recommended_gpu_count": {
+        "non_null_count": 33,
+        "total_rows": 105,
+        "fill_pct": 31.43
+      },
+      "throughput_tok_per_sec": {
+        "non_null_count": 0,
+        "total_rows": 105,
+        "fill_pct": 0.0
+      },
+      "deployment_profile": {
+        "non_null_count": 105,
+        "total_rows": 105,
+        "fill_pct": 100.0
+      },
+      "effective_from": {
+        "non_null_count": 105,
+        "total_rows": 105,
+        "fill_pct": 100.0
+      },
+      "effective_to": {
+        "non_null_count": 0,
+        "total_rows": 105,
+        "fill_pct": 0.0
+      },
+      "model_paradigm": {
+        "non_null_count": 105,
+        "total_rows": 105,
+        "fill_pct": 100.0
+      },
+      "decision_primitives": {
+        "non_null_count": 21,
+        "total_rows": 105,
+        "fill_pct": 20.0
+      },
+      "output_tokens_free": {
+        "non_null_count": 105,
+        "total_rows": 105,
+        "fill_pct": 100.0
+      },
+      "aa_decision_index_v2_1": {
+        "non_null_count": 16,
+        "total_rows": 105,
+        "fill_pct": 15.24
+      },
+      "model_segment": {
+        "non_null_count": 105,
+        "total_rows": 105,
+        "fill_pct": 100.0
+      },
+      "ranking_status": {
+        "non_null_count": 105,
+        "total_rows": 105,
+        "fill_pct": 100.0
+      },
+      "model_family": {
+        "non_null_count": 105,
+        "total_rows": 105,
+        "fill_pct": 100.0
+      },
+      "supersedes_model_id": {
+        "non_null_count": 33,
+        "total_rows": 105,
+        "fill_pct": 31.43
+      },
+      "zdr_available": {
+        "non_null_count": 105,
+        "total_rows": 105,
+        "fill_pct": 100.0
+      },
+      "snapshot_pinning": {
+        "non_null_count": 105,
+        "total_rows": 105,
+        "fill_pct": 100.0
+      },
+      "lifecycle_status": {
+        "non_null_count": 105,
+        "total_rows": 105,
+        "fill_pct": 100.0
+      },
+      "cost_per_1m_tasks_usd": {
+        "non_null_count": 0,
+        "total_rows": 105,
+        "fill_pct": 0.0
+      },
+      "latency_ms_median": {
+        "non_null_count": 0,
+        "total_rows": 105,
+        "fill_pct": 0.0
+      },
+      "aa_symmetry_score": {
+        "non_null_count": 11,
+        "total_rows": 105,
+        "fill_pct": 10.48
+      }
+    },
+    "dim_benchmarks": {
+      "benchmark_slug": {
+        "non_null_count": 38,
+        "total_rows": 38,
+        "fill_pct": 100.0
+      },
+      "benchmark_name": {
+        "non_null_count": 38,
+        "total_rows": 38,
+        "fill_pct": 100.0
+      },
+      "tier": {
+        "non_null_count": 38,
+        "total_rows": 38,
+        "fill_pct": 100.0
+      },
+      "effective_score": {
+        "non_null_count": 38,
+        "total_rows": 38,
+        "fill_pct": 100.0
+      },
+      "clean_pool": {
+        "non_null_count": 38,
+        "total_rows": 38,
+        "fill_pct": 100.0
+      },
+      "modality": {
+        "non_null_count": 38,
+        "total_rows": 38,
+        "fill_pct": 100.0
+      },
+      "risk_tier": {
+        "non_null_count": 38,
+        "total_rows": 38,
+        "fill_pct": 100.0
+      },
+      "physician_baseline_pct": {
+        "non_null_count": 3,
+        "total_rows": 38,
+        "fill_pct": 7.89
+      },
+      "specialties": {
+        "non_null_count": 38,
+        "total_rows": 38,
+        "fill_pct": 100.0
+      },
+      "chai_pillars": {
+        "non_null_count": 38,
+        "total_rows": 38,
+        "fill_pct": 100.0
+      },
+      "sample_size_n": {
+        "non_null_count": 31,
+        "total_rows": 38,
+        "fill_pct": 81.58
+      },
+      "public_release_date": {
+        "non_null_count": 38,
+        "total_rows": 38,
+        "fill_pct": 100.0
+      },
+      "fhir_native": {
+        "non_null_count": 38,
+        "total_rows": 38,
+        "fill_pct": 100.0
+      },
+      "sql_execution": {
+        "non_null_count": 38,
+        "total_rows": 38,
+        "fill_pct": 100.0
+      },
+      "execution_fidelity": {
+        "non_null_count": 38,
+        "total_rows": 38,
+        "fill_pct": 100.0
+      },
+      "replication_integrity": {
+        "non_null_count": 38,
+        "total_rows": 38,
+        "fill_pct": 100.0
+      },
+      "metric_family": {
+        "non_null_count": 38,
+        "total_rows": 38,
+        "fill_pct": 100.0
+      },
+      "ci_applicability": {
+        "non_null_count": 38,
+        "total_rows": 38,
+        "fill_pct": 100.0
+      },
+      "mde_80_pp": {
+        "non_null_count": 17,
+        "total_rows": 38,
+        "fill_pct": 44.74
+      },
+      "power_tier": {
+        "non_null_count": 17,
+        "total_rows": 38,
+        "fill_pct": 44.74
+      },
+      "clinical_domain": {
+        "non_null_count": 38,
+        "total_rows": 38,
+        "fill_pct": 100.0
+      },
+      "languages": {
+        "non_null_count": 38,
+        "total_rows": 38,
+        "fill_pct": 100.0
+      },
+      "geographic_region": {
+        "non_null_count": 38,
+        "total_rows": 38,
+        "fill_pct": 100.0
+      },
+      "regulatory_risk_tier": {
+        "non_null_count": 38,
+        "total_rows": 38,
+        "fill_pct": 100.0
+      },
+      "clinician_baseline_type": {
+        "non_null_count": 38,
+        "total_rows": 38,
+        "fill_pct": 100.0
+      },
+      "has_demographic_subgroups": {
+        "non_null_count": 38,
+        "total_rows": 38,
+        "fill_pct": 100.0
+      },
+      "has_adversarial_sycophancy": {
+        "non_null_count": 38,
+        "total_rows": 38,
+        "fill_pct": 100.0
+      },
+      "pediatric_included": {
+        "non_null_count": 38,
+        "total_rows": 38,
+        "fill_pct": 100.0
+      },
+      "retirement_status": {
+        "non_null_count": 38,
+        "total_rows": 38,
+        "fill_pct": 100.0
+      },
+      "is_graveyard": {
+        "non_null_count": 38,
+        "total_rows": 38,
+        "fill_pct": 100.0
+      }
+    },
+    "fact_scores": {
+      "run_id": {
+        "non_null_count": 523,
+        "total_rows": 523,
+        "fill_pct": 100.0
+      },
+      "source_id": {
+        "non_null_count": 523,
+        "total_rows": 523,
+        "fill_pct": 100.0
+      },
+      "is_canonical_run": {
+        "non_null_count": 523,
+        "total_rows": 523,
+        "fill_pct": 100.0
+      },
+      "model_id": {
+        "non_null_count": 523,
+        "total_rows": 523,
+        "fill_pct": 100.0
+      },
+      "benchmark_slug": {
+        "non_null_count": 523,
+        "total_rows": 523,
+        "fill_pct": 100.0
+      },
+      "raw_score": {
+        "non_null_count": 523,
+        "total_rows": 523,
+        "fill_pct": 100.0
+      },
+      "length_adjusted_score": {
+        "non_null_count": 49,
+        "total_rows": 523,
+        "fill_pct": 9.37
+      },
+      "metric_family": {
+        "non_null_count": 523,
+        "total_rows": 523,
+        "fill_pct": 100.0
+      },
+      "ci_applicability": {
+        "non_null_count": 523,
+        "total_rows": 523,
+        "fill_pct": 100.0
+      },
+      "wilson_ci_low": {
+        "non_null_count": 216,
+        "total_rows": 523,
+        "fill_pct": 41.3
+      },
+      "wilson_ci_high": {
+        "non_null_count": 216,
+        "total_rows": 523,
+        "fill_pct": 41.3
+      },
+      "sample_size_n": {
+        "non_null_count": 482,
+        "total_rows": 523,
+        "fill_pct": 92.16
+      },
+      "n_runs": {
+        "non_null_count": 523,
+        "total_rows": 523,
+        "fill_pct": 100.0
+      },
+      "pass_at_1": {
+        "non_null_count": 23,
+        "total_rows": 523,
+        "fill_pct": 4.4
+      },
+      "pass_k_reliability": {
+        "non_null_count": 5,
+        "total_rows": 523,
+        "fill_pct": 0.96
+      },
+      "pass_k_value": {
+        "non_null_count": 5,
+        "total_rows": 523,
+        "fill_pct": 0.96
+      },
+      "harness_range_pp": {
+        "non_null_count": 17,
+        "total_rows": 523,
+        "fill_pct": 3.25
+      },
+      "evidence_tier": {
+        "non_null_count": 523,
+        "total_rows": 523,
+        "fill_pct": 100.0
+      },
+      "verification_source": {
+        "non_null_count": 523,
+        "total_rows": 523,
+        "fill_pct": 100.0
+      },
+      "evaluator_org": {
+        "non_null_count": 519,
+        "total_rows": 523,
+        "fill_pct": 99.24
+      },
+      "evaluated_at": {
+        "non_null_count": 523,
+        "total_rows": 523,
+        "fill_pct": 100.0
+      },
+      "contamination_window": {
+        "non_null_count": 523,
+        "total_rows": 523,
+        "fill_pct": 100.0
+      },
+      "reasoning_tokens_median": {
+        "non_null_count": 46,
+        "total_rows": 523,
+        "fill_pct": 8.8
+      },
+      "answer_tokens_median": {
+        "non_null_count": 66,
+        "total_rows": 523,
+        "fill_pct": 12.62
+      },
+      "latency_sec_median": {
+        "non_null_count": 165,
+        "total_rows": 523,
+        "fill_pct": 31.55
+      },
+      "cost_per_task_usd": {
+        "non_null_count": 175,
+        "total_rows": 523,
+        "fill_pct": 33.46
+      },
+      "cost_per_correct_decision_usd": {
+        "non_null_count": 175,
+        "total_rows": 523,
+        "fill_pct": 33.46
+      },
+      "protocol_reasoning_effort": {
+        "non_null_count": 50,
+        "total_rows": 523,
+        "fill_pct": 9.56
+      },
+      "protocol_temperature": {
+        "non_null_count": 52,
+        "total_rows": 523,
+        "fill_pct": 9.94
+      },
+      "protocol_thinking_enabled": {
+        "non_null_count": 0,
+        "total_rows": 523,
+        "fill_pct": 0.0
+      },
+      "protocol_quantization": {
+        "non_null_count": 0,
+        "total_rows": 523,
+        "fill_pct": 0.0
+      },
+      "protocol_scaffold_type": {
+        "non_null_count": 181,
+        "total_rows": 523,
+        "fill_pct": 34.61
+      },
+      "protocol_judge_model_id": {
+        "non_null_count": 65,
+        "total_rows": 523,
+        "fill_pct": 12.43
+      },
+      "ece": {
+        "non_null_count": 12,
+        "total_rows": 523,
+        "fill_pct": 2.29
+      },
+      "brier_score": {
+        "non_null_count": 10,
+        "total_rows": 523,
+        "fill_pct": 1.91
+      },
+      "error_detection_auroc": {
+        "non_null_count": 12,
+        "total_rows": 523,
+        "fill_pct": 2.29
+      },
+      "overconfident_p1_pct": {
+        "non_null_count": 8,
+        "total_rows": 523,
+        "fill_pct": 1.53
+      },
+      "option_rotation_flip_pct": {
+        "non_null_count": 0,
+        "total_rows": 523,
+        "fill_pct": 0.0
+      },
+      "referral_20pct_error_capture_pct": {
+        "non_null_count": 8,
+        "total_rows": 523,
+        "fill_pct": 1.53
+      },
+      "judge_same_provider_flag": {
+        "non_null_count": 65,
+        "total_rows": 523,
+        "fill_pct": 12.43
+      },
+      "tokens_per_task_median": {
+        "non_null_count": 48,
+        "total_rows": 523,
+        "fill_pct": 9.18
+      },
+      "inference_provider": {
+        "non_null_count": 241,
+        "total_rows": 523,
+        "fill_pct": 46.08
+      }
+    },
+    "fact_claims_vs_replications": {
+      "record_id": {
+        "non_null_count": 8,
+        "total_rows": 8,
+        "fill_pct": 100.0
+      },
+      "model_id": {
+        "non_null_count": 8,
+        "total_rows": 8,
+        "fill_pct": 100.0
+      },
+      "benchmark_slug": {
+        "non_null_count": 8,
+        "total_rows": 8,
+        "fill_pct": 100.0
+      },
+      "self_reported_score": {
+        "non_null_count": 8,
+        "total_rows": 8,
+        "fill_pct": 100.0
+      },
+      "independent_score": {
+        "non_null_count": 8,
+        "total_rows": 8,
+        "fill_pct": 100.0
+      },
+      "replication_gap_pp": {
+        "non_null_count": 8,
+        "total_rows": 8,
+        "fill_pct": 100.0
+      },
+      "severe_divergence_flag": {
+        "non_null_count": 8,
+        "total_rows": 8,
+        "fill_pct": 100.0
+      },
+      "variance_class": {
+        "non_null_count": 8,
+        "total_rows": 8,
+        "fill_pct": 100.0
+      },
+      "self_report_url": {
+        "non_null_count": 8,
+        "total_rows": 8,
+        "fill_pct": 100.0
+      },
+      "independent_url": {
+        "non_null_count": 8,
+        "total_rows": 8,
+        "fill_pct": 100.0
+      },
+      "self_report_protocol": {
+        "non_null_count": 8,
+        "total_rows": 8,
+        "fill_pct": 100.0
+      },
+      "independent_protocol": {
+        "non_null_count": 8,
+        "total_rows": 8,
+        "fill_pct": 100.0
+      },
+      "notes": {
+        "non_null_count": 8,
+        "total_rows": 8,
+        "fill_pct": 100.0
+      }
+    },
+    "fact_failure_modes": {
+      "model_id": {
+        "non_null_count": 12,
+        "total_rows": 12,
+        "fill_pct": 100.0
+      },
+      "benchmark_slug": {
+        "non_null_count": 12,
+        "total_rows": 12,
+        "fill_pct": 100.0
+      },
+      "failure_class": {
+        "non_null_count": 12,
+        "total_rows": 12,
+        "fill_pct": 100.0
+      },
+      "rate_pct": {
+        "non_null_count": 12,
+        "total_rows": 12,
+        "fill_pct": 100.0
+      },
+      "sample_size_n": {
+        "non_null_count": 12,
+        "total_rows": 12,
+        "fill_pct": 100.0
+      },
+      "source_url": {
+        "non_null_count": 12,
+        "total_rows": 12,
+        "fill_pct": 100.0
+      }
     }
   }
 }

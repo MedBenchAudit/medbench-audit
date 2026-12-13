@@ -72,7 +72,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
-  notes: Fireworks SII RCM-Bench-1 verified score (90.23%) over 97 tasks x 3 runs (Google).
+  notes: Fireworks SII RCM-Bench-1 verified score (90.23%) over 97 tasks x 3 runs
+    (Google).
   evidence_tier: A
   sample_size_n: 97
 - benchmark_slug: healthbench-professional
@@ -99,6 +100,7 @@ records:
   sample_size_n: 525
   eval_protocol:
     judge_model_id: gpt-4.1
+  inference_provider: fireworks_sii
 - benchmark_slug: chi-bench
   raw_score: 13.78
   length_adjusted_score: null
@@ -143,7 +145,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://inclusionmed.ai/
-  notes: InclusionMed independent PhysicianBench evaluation (N=100, harness=Official EHR Agent).
+  notes: InclusionMed independent PhysicianBench evaluation (N=100, harness=Official
+    EHR Agent).
   evidence_tier: B
   sample_size_n: 100
   pass_at_1: 38.0
@@ -266,6 +269,7 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://artificialanalysis.ai/evaluations/healthbench
-  notes: Artificial Analysis HealthBench Professional run (raw 59.01%, length-adjusted 51.69%).
+  notes: Artificial Analysis HealthBench Professional run (raw 59.01%, length-adjusted
+    51.69%).
   evidence_tier: B
   sample_size_n: 525

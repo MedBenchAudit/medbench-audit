@@ -17,8 +17,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/html/2507.05201v3
-  notes: AgentClinic-MedQA accuracy (58.3%; MIMIC OOD 48.4%) reported in MedGemma Technical Report Table
-    11.
+  notes: AgentClinic-MedQA accuracy (58.3%; MIMIC OOD 48.4%) reported in MedGemma
+    Technical Report Table 11.
   evaluator_org: Google
   latency_sec_median: null
   cost_per_task_usd: null
@@ -40,7 +40,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://github.com/AQ-MedAI/MedEQBench
-  notes: Independent HealthBench evaluation of Gemini-2.5-Pro-With-Thinking reported by MedEQBench.
+  notes: Independent HealthBench evaluation of Gemini-2.5-Pro-With-Thinking reported
+    by MedEQBench.
   evaluator_org: null
   latency_sec_median: null
   cost_per_task_usd: null
@@ -64,13 +65,14 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://crfm.stanford.edu/helm/medhelm/latest/
-  notes: Mean win rate (0.519) for Gemini 2.5 Pro (05-06 preview) on Stanford CRFM MedHELM latest leaderboard.
+  notes: Mean win rate (0.519) for Gemini 2.5 Pro (05-06 preview) on Stanford CRFM
+    MedHELM latest leaderboard.
   evaluator_org: Stanford HAI
   latency_sec_median: null
   cost_per_task_usd: null
   evidence_tier: B
   sample_size_n: null
-  inference_provider: medhelm_stanford
+  inference_provider: medhelm_stanford_v1
 - benchmark_slug: medmcqa
   raw_score: 81.1
   length_adjusted_score: null
@@ -87,7 +89,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/html/2507.05201v3
-  notes: MedMCQA accuracy (81.1%) for Gemini 2.5 Pro reported in MedGemma Technical Report Table 3.
+  notes: MedMCQA accuracy (81.1%) for Gemini 2.5 Pro reported in MedGemma Technical
+    Report Table 3.
   evaluator_org: Google
   latency_sec_median: null
   cost_per_task_usd: null
@@ -109,7 +112,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/html/2507.05201v3
-  notes: MedQA accuracy (92.6%) for Gemini 2.5 Pro reported in MedGemma Technical Report Table 3.
+  notes: MedQA accuracy (92.6%) for Gemini 2.5 Pro reported in MedGemma Technical
+    Report Table 3.
   evaluator_org: Google
   latency_sec_median: null
   cost_per_task_usd: null
@@ -131,8 +135,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/html/2507.05201v3
-  notes: MMLU Professional Medicine accuracy (96.3%) for Gemini 2.5 Pro reported in MedGemma Technical
-    Report Table 3.
+  notes: MMLU Professional Medicine accuracy (96.3%) for Gemini 2.5 Pro reported in
+    MedGemma Technical Report Table 3.
   evaluator_org: Google
   latency_sec_median: null
   cost_per_task_usd: null
@@ -154,7 +158,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/html/2507.05201v3
-  notes: PubMedQA accuracy (75.8%) for Gemini 2.5 Pro reported in MedGemma Technical Report Table 3.
+  notes: PubMedQA accuracy (75.8%) for Gemini 2.5 Pro reported in MedGemma Technical
+    Report Table 3.
   evaluator_org: Google
   latency_sec_median: null
   cost_per_task_usd: null
@@ -176,8 +181,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/html/2511.14439v2
-  notes: Multimodal Track macro-averaged overall score (53.5/100) matching GPT-5's Multimodal Track score
-    (54.9/100) in Section 2.
+  notes: Multimodal Track macro-averaged overall score (53.5/100) matching GPT-5's
+    Multimodal Track score (54.9/100) in Section 2.
   evaluator_org: Academic Paper
   latency_sec_median: null
   cost_per_task_usd: null
@@ -249,11 +254,12 @@ records:
   ci_high: null
   stderr: null
   evaluator_org: Stanford CRFM
-  inference_provider: medhelm_stanford
+  inference_provider: medhelm_stanford_v6
   provenance_sha256: null
   verification_status: verified
   source_url: https://medhelm.org/
-  notes: Stanford MedHELM v6.0.0 verified mean win rate (0.448) for Gemini 2.5 Pro (05-06 preview).
+  notes: Stanford MedHELM v6.0.0 verified mean win rate (0.448) for Gemini 2.5 Pro
+    (05-06 preview).
   evidence_tier: B
   sample_size_n: 121
 - benchmark_slug: medagentbench-v2

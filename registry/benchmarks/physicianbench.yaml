@@ -44,8 +44,9 @@ axes:
   privacy:
     score: 7.5
     risk_level: moderate
-    rationale: Execution-grounded sandbox environment using synthetic FHIR EHR test instances that requires
-      live multi-turn tool interaction rather than static text completion.
+    rationale: Execution-grounded EHR sandbox built from de-identified real patient records in Stanford's
+      STARR clinical data warehouse, with MRNs replaced using Faker values under HIPAA Safe Harbor
+      de-identification, requiring live multi-turn FHIR tool interaction rather than static text completion.
     evidence_urls:
     - https://healthrex.github.io/PhysicianBench/
     - https://arxiv.org/abs/2605.02240

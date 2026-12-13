@@ -1,14 +1,14 @@
-# MedBench Audit v2.1.0 — Hash-Pinned R Reproducibility Script
+# MedBench Audit v3.0.0-rc.1 — Hash-Pinned R Reproducibility Script
 # Snapshot Date: 2026-12-13
 # Evergreen Zenodo Concept DOI: https://doi.org/10.5281/zenodo.25037360
-# Pinned Registry Tree SHA-256: d0449ab71d608c4feb6f8c7a3cb8138e52a887600115ab14539b8a54aa1a28d7
+# Pinned Registry Tree SHA-256: 3c0069986edcc2c028370f0c159471f2d4bebacb2d927734a20557984b854ac2
 # Licenses: MIT (code) / CC-BY-4.0 (data)
 
 library(DBI)
 library(duckdb)
 library(jsonlite)
 
-pinned_sha <- "d0449ab71d608c4feb6f8c7a3cb8138e52a887600115ab14539b8a54aa1a28d7"
+pinned_sha <- "3c0069986edcc2c028370f0c159471f2d4bebacb2d927734a20557984b854ac2"
 idx <- fromJSON("https://medbenchaudit.org/api/v3/index.json")
 stopifnot(identical(idx$registry_tree_sha256, pinned_sha))
 cat(sprintf("Verified MedBench Audit v%s (%s) tree=%s\n", idx$engine_version, idx$data_as_of, pinned_sha))
@@ -33,7 +33,7 @@ summary_df <- dbGetQuery(con, "
          ROUND(AVG(s.raw_score), 2) AS mean_raw_score
   FROM fact_scores s
   JOIN dim_benchmarks b USING (benchmark_slug)
-  WHERE s.evidence_tier IN ('A', 'B')
+  WHERE s.is_canonical_run = TRUE AND s.evidence_tier IN ('A', 'B')
   GROUP BY 1, 2
   ORDER BY 1, 2
 ")

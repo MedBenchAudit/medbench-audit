@@ -17,8 +17,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/abs/2610.01306
-  notes: 'DAYJOB: Healthcare all-pass rate (25.2%; rubric score 48.3%) across 50 long-horizon clinical/pharmacy/payer
-    assignments.'
+  notes: 'DAYJOB: Healthcare all-pass rate (25.2%; rubric score 48.3%) across 50 long-horizon
+    clinical/pharmacy/payer assignments.'
   evaluator_org: Surge AI
   latency_sec_median: null
   cost_per_task_usd: null
@@ -40,8 +40,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://leaderboard.steel.dev/leaderboards/healthadminbench/
-  notes: HealthAdminBench overall task success rate (54.6%) on official Stanford HAI / Kinetic Systems
-    leaderboard (Dec 2026 snapshot).
+  notes: HealthAdminBench overall task success rate (54.6%) on official Stanford HAI
+    / Kinetic Systems leaderboard (Dec 2026 snapshot).
   evaluator_org: Stanford HAI
   latency_sec_median: null
   cost_per_task_usd: null
@@ -63,38 +63,13 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
-  notes: Full HealthBench rubric score (64.3% raw; 57.0% length-adjusted, mean 3,217 chars) for Claude
-    Opus 5.5 (Max) from Artificial Analysis independent run.
+  notes: Full HealthBench rubric score (64.3% raw; 57.0% length-adjusted, mean 3,217
+    chars) for Claude Opus 5.5 (Max) from Artificial Analysis independent run.
   evaluator_org: Artificial Analysis
   latency_sec_median: null
   cost_per_task_usd: null
   evidence_tier: B
   sample_size_n: 5000
-  eval_protocol:
-    judge_model_id: gpt-4.1
-- benchmark_slug: healthbench-professional
-  raw_score: 71.4
-  length_adjusted_score: 59.9
-  harness_range_pp: 11.5
-  metric: Length-Adjusted Score (%)
-  run_type: independent
-  verification_source: independent_replication
-  harness: vendor_reported
-  evaluated_at: '2026-12-05'
-  n_runs: 1
-  ci_low: null
-  ci_high: null
-  stderr: null
-  provenance_sha256: null
-  verification_status: verified
-  source_url: https://arxiv.org/abs/2604.27470
-  notes: HealthBench Professional length-adjusted score (59.9%; 71.4% raw prior to -1.47pp/500-char penalty
-    over 2,000 chars).
-  evaluator_org: OpenAI
-  latency_sec_median: null
-  cost_per_task_usd: null
-  evidence_tier: B
-  sample_size_n: 525
   eval_protocol:
     judge_model_id: gpt-4.1
 - benchmark_slug: mlcr-aa
@@ -136,7 +111,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://www.micro1.ai/benchmark/realm-pathology
-  notes: micro1 RealmPathology mean reward score (77.0%; Best@3 82.5%) across 50 pathology tasks × 3 rollouts.
+  notes: micro1 RealmPathology mean reward score (77.0%; Best@3 82.5%) across 50 pathology
+    tasks × 3 rollouts.
   evaluator_org: micro1
   latency_sec_median: null
   cost_per_task_usd: null
@@ -158,8 +134,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner
-  notes: Mercor APEX-1 General Practitioner mean rubric score (73.04%, 95% CI 68.89–77.19%) across 100
-    tasks × 4 runs (batch_98bd6d9c4bd94ab9a0839eba87b3913f).
+  notes: Mercor APEX-1 General Practitioner mean rubric score (73.04%, 95% CI 68.89–77.19%)
+    across 100 tasks × 4 runs (batch_98bd6d9c4bd94ab9a0839eba87b3913f).
   evaluator_org: Fireworks SII
   latency_sec_median: null
   cost_per_task_usd: null
@@ -181,8 +157,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology
-  notes: Protege Dermatology headline image-only free-response accuracy (18.58%, 95% CI 15.61–21.76%;
-    47.63% with clinical context) over 504 cases × 3 runs.
+  notes: Protege Dermatology headline image-only free-response accuracy (18.58%, 95%
+    CI 15.61–21.76%; 47.63% with clinical context) over 504 cases × 3 runs.
   evaluator_org: Fireworks SII
   latency_sec_median: null
   cost_per_task_usd: null
@@ -281,7 +257,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/disease-odyssey
-  notes: Protege Disease Odyssey free-response accuracy (63.54%; MCQ=94.14%) on Fireworks SII.
+  notes: Protege Disease Odyssey free-response accuracy (63.54%; MCQ=94.14%) on Fireworks
+    SII.
   evidence_tier: A
   sample_size_n: 256
 - benchmark_slug: rcm-bench-1
@@ -303,7 +280,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
-  notes: Fireworks SII RCM-Bench-1 verified score (90.14%) over 97 tasks x 3 runs (Anthropic).
+  notes: Fireworks SII RCM-Bench-1 verified score (90.14%) over 97 tasks x 3 runs
+    (Anthropic).
   evidence_tier: A
   sample_size_n: 97
 - benchmark_slug: chi-bench
@@ -325,7 +303,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://inclusionmed.ai/
-  notes: InclusionMed independent CHI-Bench run (Claude Code 2.1.123, effort=high, N=75).
+  notes: InclusionMed independent CHI-Bench run (Claude Code 2.1.123, effort=high,
+    N=75).
   evidence_tier: B
   sample_size_n: 75
   eval_protocol:
@@ -350,7 +329,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://inclusionmed.ai/
-  notes: InclusionMed independent PhysicianBench evaluation (N=100, harness=Official EHR Agent).
+  notes: InclusionMed independent PhysicianBench evaluation (N=100, harness=Official
+    EHR Agent).
   evidence_tier: B
   sample_size_n: 100
   pass_at_1: 61.0
@@ -473,6 +453,7 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://artificialanalysis.ai/evaluations/healthbench
-  notes: Artificial Analysis HealthBench Professional run (raw 71.42%, length-adjusted 59.88%).
+  notes: Artificial Analysis HealthBench Professional run (raw 71.42%, length-adjusted
+    59.88%).
   evidence_tier: B
   sample_size_n: 525

@@ -38,7 +38,7 @@ import CompareModal from './CompareModal';
 import AnalystActionBar from './AnalystActionBar';
 
 interface ObservatoryMatrixProps {
-  benchmarks: BenchmarkEntry[];
+  benchmarks?: BenchmarkEntry[];
   stability?: StabilityReportV2;
   dataAsOf?: string;
   treeSha256?: string;
@@ -107,7 +107,57 @@ function stabilityBadgeStyle(pct: number): string {
   return 'border-[#FDE68A] bg-[#FFFBEB] text-[#B45309] dark:border-amber-500/40 dark:bg-amber-950/60 dark:text-amber-300';
 }
 
-export default function ObservatoryMatrix({
+export default function ObservatoryMatrix(props: ObservatoryMatrixProps) {
+  const [loaded, setLoaded] = useState<{
+    benchmarks: BenchmarkEntry[];
+    stability: StabilityReportV2;
+    trueIndexV2: TrueIndexV2Report;
+    modelsV2: ModelV2Entry[];
+  } | null>(null);
+
+  useEffect(() => {
+    if (props.benchmarks && props.stability && props.trueIndexV2 && props.modelsV2) return;
+    let active = true;
+    Promise.all([
+      fetch('/api/v2/benchmarks.json').then((r) => r.json()),
+      fetch('/api/v2/stability.json').then((r) => r.json()),
+      fetch('/api/v2/true_index.json').then((r) => r.json()),
+      fetch('/api/v2/models.json').then((r) => r.json()),
+    ])
+      .then(([benchmarks, stability, trueIndexV2, modelsV2]) => {
+        if (active) setLoaded({ benchmarks, stability, trueIndexV2, modelsV2 });
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [props.benchmarks, props.stability, props.trueIndexV2, props.modelsV2]);
+
+  const benchmarks = props.benchmarks ?? loaded?.benchmarks;
+  const stability = props.stability ?? loaded?.stability;
+  const trueIndexV2 = props.trueIndexV2 ?? loaded?.trueIndexV2;
+  const modelsV2 = props.modelsV2 ?? loaded?.modelsV2;
+
+  if (!benchmarks) {
+    return (
+      <div className="glass-card rounded-2xl p-6 text-sm text-[#5A6F7B] dark:text-slate-400">
+        Loading Integrity Matrix &amp; Dirichlet Stability diagnostics…
+      </div>
+    );
+  }
+
+  return (
+    <ObservatoryMatrixInner
+      {...props}
+      benchmarks={benchmarks}
+      stability={stability}
+      trueIndexV2={trueIndexV2}
+      modelsV2={modelsV2}
+    />
+  );
+}
+
+function ObservatoryMatrixInner({
   benchmarks,
   stability,
   dataAsOf = '2026-12-08',
@@ -115,7 +165,7 @@ export default function ObservatoryMatrix({
   trueIndexV2,
   modelsV2 = [],
   dqSummary,
-}: ObservatoryMatrixProps) {
+}: ObservatoryMatrixProps & { benchmarks: BenchmarkEntry[] }) {
   const [query, setQuery] = useState('');
   const [tiers, setTiers] = useState<Tier[]>([]);
   const [tasks, setTasks] = useState<TaskTier[]>([]);

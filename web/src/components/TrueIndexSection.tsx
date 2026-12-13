@@ -25,10 +25,10 @@ import AnalystActionBar from './AnalystActionBar';
 import EChart from './EChart';
 
 interface TrueIndexSectionProps {
-  defaultScenario: ScenarioResult;
-  trueIndexV2: TrueIndexV2Report;
-  v1VsV2Diff: V1VsV2DiffReport;
-  models: ModelEntry[];
+  defaultScenario?: ScenarioResult;
+  trueIndexV2?: TrueIndexV2Report;
+  v1VsV2Diff?: V1VsV2DiffReport;
+  models?: ModelEntry[];
   modelsV2?: ModelV2Entry[];
   benchmarkNames: Record<string, string>;
   dataAsOf?: string;
@@ -150,7 +150,76 @@ function RankShiftBadge({ shift }: { shift: number | null }) {
   );
 }
 
-export default function TrueIndexSection({
+export default function TrueIndexSection(props: TrueIndexSectionProps) {
+  const [loaded, setLoaded] = useState<{
+    defaultScenario: ScenarioResult;
+    models: ModelEntry[];
+    trueIndexV2: TrueIndexV2Report;
+    v1VsV2Diff: V1VsV2DiffReport;
+    modelsV2: ModelV2Entry[];
+  } | null>(null);
+
+  useEffect(() => {
+    if (
+      props.defaultScenario &&
+      props.trueIndexV2 &&
+      props.v1VsV2Diff &&
+      props.models &&
+      props.modelsV2
+    ) {
+      return;
+    }
+    let active = true;
+    Promise.all([
+      fetch('/api/v3/default_scenario.json').then((r) => r.json()),
+      fetch('/api/v2/true_index.json').then((r) => r.json()),
+      fetch('/api/v2/v1_vs_v2_diff.json').then((r) => r.json()),
+      fetch('/api/v2/models.json').then((r) => r.json()),
+    ])
+      .then(([defPayload, trueIndexV2, v1VsV2Diff, modelsV2]) => {
+        if (active) {
+          setLoaded({
+            defaultScenario: defPayload.default_scenario,
+            models: defPayload.models,
+            trueIndexV2,
+            v1VsV2Diff,
+            modelsV2,
+          });
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [props.defaultScenario, props.trueIndexV2, props.v1VsV2Diff, props.models, props.modelsV2]);
+
+  const defaultScenario = props.defaultScenario ?? loaded?.defaultScenario;
+  const trueIndexV2 = props.trueIndexV2 ?? loaded?.trueIndexV2;
+  const v1VsV2Diff = props.v1VsV2Diff ?? loaded?.v1VsV2Diff;
+  const models = props.models ?? loaded?.models;
+  const modelsV2 = props.modelsV2 ?? loaded?.modelsV2 ?? [];
+
+  if (!defaultScenario || !trueIndexV2 || !v1VsV2Diff || !models) {
+    return (
+      <div className="glass-card rounded-2xl p-6 text-sm text-[#5A6F7B] dark:text-slate-400">
+        Loading Clinical True Index v2 &amp; Bipartite Bridge Diagnostics…
+      </div>
+    );
+  }
+
+  return (
+    <TrueIndexSectionInner
+      {...props}
+      defaultScenario={defaultScenario}
+      trueIndexV2={trueIndexV2}
+      v1VsV2Diff={v1VsV2Diff}
+      models={models}
+      modelsV2={modelsV2}
+    />
+  );
+}
+
+function TrueIndexSectionInner({
   defaultScenario,
   trueIndexV2,
   v1VsV2Diff,
@@ -160,7 +229,10 @@ export default function TrueIndexSection({
   dataAsOf = '2026-12-10',
   treeSha256 = '000000000000',
   dqSummary,
-}: TrueIndexSectionProps) {
+}: Required<
+  Pick<TrueIndexSectionProps, 'defaultScenario' | 'trueIndexV2' | 'v1VsV2Diff' | 'models' | 'benchmarkNames'>
+> &
+  TrueIndexSectionProps) {
   const { isDark } = useTheme();
   const [independentOnly, setIndependentOnly] = useState(false);
   const [openWeightOn, setOpenWeightOn] = useState(false);

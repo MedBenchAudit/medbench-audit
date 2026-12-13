@@ -7,15 +7,16 @@ import { compiled } from '../lib/data';
 import {
   auditLockfileV2,
   benchmarksV2,
-  modelsV2,
-  stabilityV2,
-  trueIndexV2,
-  v1VsV2Diff,
 } from '../lib/v2Data';
 import { buildPublicationDqSummary } from '../lib/v3Data';
 
-const { stats, meta, backlog_benchmarks, models, true_index_default } = compiled;
+const { stats, meta, backlog_benchmarks, summary_counts } = compiled;
 const dqSummary = buildPublicationDqSummary();
+const nBenchmarks = summary_counts?.active_benchmarks_total ?? stats.n_benchmarks;
+const nScoredBenchmarks = summary_counts?.scored_benchmarks_count ?? nBenchmarks;
+const nBacklog = summary_counts?.backlog_count ?? backlog_benchmarks.length;
+const nGraveyard = summary_counts?.graveyard_count ?? stats.saturated_or_exposed_count;
+const nCleanPool = summary_counts?.clean_pool_count ?? 22;
 const tierSaCount = stats.tier_counts.S + stats.tier_counts.A;
 const tierSaPct = `${(stats.tier_sa_share * 100).toFixed(1)}%`;
 const medianGap =
@@ -57,15 +58,15 @@ const benchmarkNames = Object.fromEntries(benchmarksV2.map((b) => [b.slug, b.nam
         >
           <div class="flex items-center justify-between gap-2">
             <p class="text-xs font-medium text-[#3D515C] dark:text-slate-400">Benchmarks audited</p>
-            <span class="tnum rounded-md bg-[#EBF1F2] px-2 py-0.5 text-[11px] font-semibold text-[#3D515C] dark:bg-[#132230] dark:text-slate-300">
-              +{backlog_benchmarks.length} queued
+            <span data-testid="obs-backlog-count" class="tnum rounded-md bg-[#EBF1F2] px-2 py-0.5 text-[11px] font-semibold text-[#3D515C] dark:bg-[#132230] dark:text-slate-300">
+              +{nBacklog} queued
             </span>
           </div>
-          <p class="tnum mt-2 font-display text-3xl font-extrabold tracking-tight text-[#08131A] dark:text-white">
-            {stats.n_benchmarks}
+          <p data-testid="obs-benchmarks-total" class="tnum mt-2 font-display text-3xl font-extrabold tracking-tight text-[#08131A] dark:text-white">
+            {nBenchmarks}
           </p>
           <p class="mt-1 text-xs text-[#5A6F7B] group-hover:text-[#076E64] dark:text-slate-400 dark:group-hover:text-[#2EE6C5]">
-            Jump to Integrity Matrix →
+            <span data-testid="obs-scored-count">{nScoredBenchmarks}</span> scored · <span data-testid="obs-clean-count">{nCleanPool}</span> Clean Pool →
           </p>
         </a>
 
@@ -94,13 +95,13 @@ const benchmarkNames = Object.fromEntries(benchmarksV2.map((b) => [b.slug, b.nam
           class="bento-card group block rounded-2xl p-4 no-underline sm:p-5"
         >
           <div class="flex items-center justify-between gap-2">
-            <p class="text-xs font-medium text-[#3D515C] dark:text-slate-400">Saturated / exposed</p>
+            <p class="text-xs font-medium text-[#3D515C] dark:text-slate-400">Graveyard / archive</p>
             <span class="rounded-md border border-[#FDE68A] bg-[#FFFBEB] px-2 py-0.5 text-[11px] font-semibold text-[#D97706] dark:border-amber-500/35 dark:bg-amber-950/60 dark:text-amber-300">
-              Vetoed
+              Tier C/D &amp; Vetoed
             </span>
           </div>
-          <p class="tnum mt-2 font-display text-3xl font-extrabold tracking-tight text-[#D97706] dark:text-amber-400">
-            {stats.saturated_or_exposed_count}
+          <p data-testid="obs-graveyard-count" class="tnum mt-2 font-display text-3xl font-extrabold tracking-tight text-[#D97706] dark:text-amber-400">
+            {nGraveyard}
           </p>
           <p class="mt-1 text-xs text-[#5A6F7B] group-hover:text-[#D97706] dark:text-slate-400 dark:group-hover:text-amber-300">
             Open Saturation Graveyard →
@@ -130,22 +131,13 @@ const benchmarkNames = Object.fromEntries(benchmarksV2.map((b) => [b.slug, b.nam
 
     <ObservatoryMatrix
       client:load
-      benchmarks={benchmarksV2}
-      stability={stabilityV2}
       dataAsOf={meta.data_as_of}
       treeSha256={auditLockfileV2.registry_tree_sha256}
-      trueIndexV2={trueIndexV2}
-      modelsV2={modelsV2}
       dqSummary={dqSummary}
     />
 
     <TrueIndexSection
       client:load
-      defaultScenario={true_index_default}
-      trueIndexV2={trueIndexV2}
-      v1VsV2Diff={v1VsV2Diff}
-      models={models}
-      modelsV2={modelsV2}
       benchmarkNames={benchmarkNames}
       dataAsOf={meta.data_as_of}
       treeSha256={auditLockfileV2.registry_tree_sha256}
@@ -153,5 +145,9 @@ const benchmarkNames = Object.fromEntries(benchmarksV2.map((b) => [b.slug, b.nam
     />
 
     <AuditQueue items={backlog_benchmarks} />
+
+    <p class="text-[11px] text-[#5A6F7B] dark:text-slate-400">
+      Third-Party / Non-Vendor Sourced (Tier A+B): Aggregated from peer-reviewed papers, preprints, and third-party leaderboards (Vals AI, Stanford ARISE, Fireworks, Artificial Analysis) rather than vendor launch blogs; MedBench Audit does not run model inference in-house. Live Build v{dqSummary.liveBuildVersion ?? dqSummary.engineVersion} · Latest Zenodo Archive: v{dqSummary.latestZenodoArchive?.version ?? '2.1.0'} (<a href="https://doi.org/10.5281/zenodo.25146446" target="_blank" rel="noopener noreferrer" class="font-mono underline">10.5281/zenodo.25146446</a> · Concept DOI: <a href="https://doi.org/10.5281/zenodo.25037360" target="_blank" rel="noopener noreferrer" class="font-mono underline">10.5281/zenodo.25037360</a>).
+    </p>
   </div>
 </BaseLayout>

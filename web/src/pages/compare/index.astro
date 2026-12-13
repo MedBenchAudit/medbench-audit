@@ -2,13 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ModelCompareWorkbench from '../../components/ModelCompareWorkbench';
 import { compiled } from '../../lib/data';
-import {
-  auditLockfileV2,
-  benchmarksV2,
-  modelsV2,
-  scoresV2,
-  trueIndexV2,
-} from '../../lib/v2Data';
+import { auditLockfileV2 } from '../../lib/v2Data';
 import { buildPublicationDqSummary } from '../../lib/v3Data';
 
 const dqSummary = buildPublicationDqSummary();
@@ -20,13 +14,11 @@ const dqSummary = buildPublicationDqSummary();
 >
   <ModelCompareWorkbench
     client:load
-    trueIndexV2={trueIndexV2}
-    modelsV2={modelsV2}
-    benchmarksV2={benchmarksV2}
-    scoresV2={scoresV2}
-    defaultScenario={compiled.true_index_default}
     dataAsOf={compiled.meta.data_as_of}
     treeSha256={auditLockfileV2.registry_tree_sha256}
     dqSummary={dqSummary}
   />
+  <p class="mt-6 text-[11px] text-[#5A6F7B] dark:text-slate-400">
+    Third-Party / Non-Vendor Sourced (Tier A+B): Aggregated from peer-reviewed papers, preprints, and third-party leaderboards (Vals AI, Stanford ARISE, Fireworks, Artificial Analysis) rather than vendor launch blogs; MedBench Audit does not run model inference in-house. Live Build v{dqSummary.liveBuildVersion ?? dqSummary.engineVersion} · Latest Zenodo Archive: v{dqSummary.latestZenodoArchive?.version ?? '2.1.0'} (<a href="https://doi.org/10.5281/zenodo.25146446" target="_blank" rel="noopener noreferrer" class="font-mono underline">10.5281/zenodo.25146446</a> · Concept DOI: <a href="https://doi.org/10.5281/zenodo.25037360" target="_blank" rel="noopener noreferrer" class="font-mono underline">10.5281/zenodo.25037360</a>).
+  </p>
 </BaseLayout>

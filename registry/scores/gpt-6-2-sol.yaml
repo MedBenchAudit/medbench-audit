@@ -20,7 +20,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
-  notes: Fireworks SII RCM-Bench-1 verified score (76.65%) over 97 tasks x 3 runs (OpenAI).
+  notes: Fireworks SII RCM-Bench-1 verified score (76.65%) over 97 tasks x 3 runs
+    (OpenAI).
   evidence_tier: A
   sample_size_n: 97
   inference_provider: fireworks
@@ -48,6 +49,7 @@ records:
   sample_size_n: 525
   eval_protocol:
     judge_model_id: gpt-4.1
+  inference_provider: healthbench_tracker
 - benchmark_slug: medxpertqa-text
   raw_score: 72.3
   length_adjusted_score: null
@@ -293,6 +295,7 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://artificialanalysis.ai/evaluations/healthbench
-  notes: Artificial Analysis HealthBench Professional run (raw 65.35%, length-adjusted 65.44%).
+  notes: Artificial Analysis HealthBench Professional run (raw 65.35%, length-adjusted
+    65.44%).
   evidence_tier: B
   sample_size_n: 525

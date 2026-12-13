@@ -13,11 +13,11 @@ import type {
 } from '../lib/types';
 
 interface ModelCompareWorkbenchProps {
-  trueIndexV2: TrueIndexV2Report;
-  modelsV2: ModelV2Entry[];
-  benchmarksV2: BenchmarkEntry[];
-  scoresV2: ScoreV2Entry[];
-  defaultScenario: ScenarioResult;
+  trueIndexV2?: TrueIndexV2Report;
+  modelsV2?: ModelV2Entry[];
+  benchmarksV2?: BenchmarkEntry[];
+  scoresV2?: ScoreV2Entry[];
+  defaultScenario?: ScenarioResult;
   dataAsOf: string;
   treeSha256: string;
   dqSummary?: PublicationDqSummary;
@@ -96,7 +96,83 @@ function primaryScore(s: ScoreV2Entry): number {
   return s.raw_score;
 }
 
-export default function ModelCompareWorkbench({
+export default function ModelCompareWorkbench(props: ModelCompareWorkbenchProps) {
+  const [loaded, setLoaded] = useState<{
+    trueIndexV2: TrueIndexV2Report;
+    modelsV2: ModelV2Entry[];
+    benchmarksV2: BenchmarkEntry[];
+    scoresV2: ScoreV2Entry[];
+    defaultScenario: ScenarioResult;
+  } | null>(null);
+
+  useEffect(() => {
+    if (
+      props.trueIndexV2 &&
+      props.modelsV2 &&
+      props.benchmarksV2 &&
+      props.scoresV2 &&
+      props.defaultScenario
+    ) {
+      return;
+    }
+    let active = true;
+    Promise.all([
+      fetch('/api/v2/true_index.json').then((r) => r.json()),
+      fetch('/api/v2/models.json').then((r) => r.json()),
+      fetch('/api/v2/benchmarks.json').then((r) => r.json()),
+      fetch('/api/v2/scores.json').then((r) => r.json()),
+      fetch('/api/v3/default_scenario.json').then((r) => r.json()),
+    ])
+      .then(([trueIndexV2, modelsV2, benchmarksV2, scoresV2, defPayload]) => {
+        if (active) {
+          setLoaded({
+            trueIndexV2,
+            modelsV2,
+            benchmarksV2,
+            scoresV2,
+            defaultScenario: defPayload.default_scenario,
+          });
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [
+    props.trueIndexV2,
+    props.modelsV2,
+    props.benchmarksV2,
+    props.scoresV2,
+    props.defaultScenario,
+  ]);
+
+  const trueIndexV2 = props.trueIndexV2 ?? loaded?.trueIndexV2;
+  const modelsV2 = props.modelsV2 ?? loaded?.modelsV2;
+  const benchmarksV2 = props.benchmarksV2 ?? loaded?.benchmarksV2;
+  const scoresV2 = props.scoresV2 ?? loaded?.scoresV2;
+  const defaultScenario = props.defaultScenario ?? loaded?.defaultScenario;
+
+  if (!trueIndexV2 || !modelsV2 || !benchmarksV2 || !scoresV2 || !defaultScenario) {
+    return (
+      <div className="glass-card rounded-2xl p-6 text-sm text-[#5A6F7B] dark:text-slate-400">
+        Loading Enterprise Model Comparison &amp; Pareto Frontier…
+      </div>
+    );
+  }
+
+  return (
+    <ModelCompareWorkbenchInner
+      {...props}
+      trueIndexV2={trueIndexV2}
+      modelsV2={modelsV2}
+      benchmarksV2={benchmarksV2}
+      scoresV2={scoresV2}
+      defaultScenario={defaultScenario}
+    />
+  );
+}
+
+function ModelCompareWorkbenchInner({
   trueIndexV2,
   modelsV2,
   benchmarksV2,
@@ -105,7 +181,13 @@ export default function ModelCompareWorkbench({
   dataAsOf,
   treeSha256,
   dqSummary,
-}: ModelCompareWorkbenchProps) {
+}: Required<
+  Pick<
+    ModelCompareWorkbenchProps,
+    'trueIndexV2' | 'modelsV2' | 'benchmarksV2' | 'scoresV2' | 'defaultScenario'
+  >
+> &
+  ModelCompareWorkbenchProps) {
   const rankedList = trueIndexV2.ranked_models;
   const fallbackA = rankedList.find((m) => m.model_id === 'claude-fable-5-1')?.model_id ?? rankedList[0]?.model_id ?? '';
   const fallbackB = rankedList.find((m) => m.model_id === 'claude-sonnet-5-5')?.model_id ?? rankedList[1]?.model_id ?? '';
@@ -316,7 +398,7 @@ export default function ModelCompareWorkbench({
                     : 'border-[#CBD5E1] bg-white text-[#475569] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'
                 }`}
               >
-                Independent Tier A+B Only
+                Third-Party / Non-Vendor Sourced (Tier A+B Only)
               </button>
               <select
                 aria-label="Filter models by paradigm"

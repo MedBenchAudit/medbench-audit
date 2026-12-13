@@ -205,8 +205,24 @@ sources:
       description: Saturation/discrimination status classification.
       tests:
       - not_null
+    - name: is_graveyard
+      description: True when tier in {C,D} or health_status in {RETIRED,SATURATED}.
+      tests:
+      - not_null
   - name: fact_scores
     columns:
+    - name: run_id
+      description: Deterministic unique evaluation run identifier.
+      tests:
+      - not_null
+    - name: source_id
+      description: Normalized primary source or leaderboard key.
+      tests:
+      - not_null
+    - name: is_canonical_run
+      description: True for the single canonical run per (model_id, benchmark_slug).
+      tests:
+      - not_null
     - name: model_id
       description: Foreign key referencing dim_models.model_id.
       tests:

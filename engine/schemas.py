@@ -691,6 +691,48 @@ def find_unverified(registry: Registry) -> list[str]:
     return found
 
 
+def find_duplicate_scores(registry: Registry) -> list[str]:
+    """Detect exact or rounded same-evaluator duplicate score records."""
+    seen_exact: dict[tuple[Any, ...], int] = {}
+    by_eval_date: dict[tuple[str, str, str, str], list[tuple[int, float]]] = {}
+    duplicates: list[str] = []
+
+    for idx, (mid, rec) in enumerate(registry.scores):
+        slug = str(getattr(rec, "benchmark_slug", None) or getattr(rec, "benchmark", ""))
+        raw_val = getattr(rec, "raw_score", None)
+        raw = float(raw_val if raw_val is not None else (rec.score or 0.0))
+        eval_date = str(getattr(rec, "evaluated_at", None) or rec.date or "")
+        harness = str(getattr(rec, "harness", None) or "")
+        inf_prov = str(getattr(rec, "inference_provider", None) or "").strip().lower()
+        eval_org = str(getattr(rec, "evaluator_org", None) or "").strip().lower()
+        source_url = str(getattr(rec, "source_url", None) or "").strip()
+
+        exact_key = (mid, slug, round(raw, 4), source_url, eval_date, harness, inf_prov)
+        if exact_key in seen_exact:
+            duplicates.append(
+                f"scores/{mid}.yaml[{idx}] ({slug}): "
+                f"exact duplicate of record [{seen_exact[exact_key]}]"
+            )
+        else:
+            seen_exact[exact_key] = idx
+
+        # Redundant same-evaluator same-date duplicates when provider isn't differentiating
+        actor = inf_prov or eval_org
+        if actor and eval_date:
+            eval_key = (mid, slug, eval_date, actor)
+            for prev_idx, prev_raw in by_eval_date.get(eval_key, []):
+                if abs(raw - prev_raw) <= 0.1 and (
+                    not inf_prov or inf_prov == actor
+                ):
+                    duplicates.append(
+                        f"scores/{mid}.yaml[{idx}] ({slug}): redundant same-evaluator duplicate "
+                        f"of [{prev_idx}] ({actor}, {eval_date}, {prev_raw} vs {raw})"
+                    )
+            by_eval_date.setdefault(eval_key, []).append((idx, raw))
+
+    return duplicates
+
+
 def find_v2_schema_gaps(registry: Registry) -> list[str]:
     """Return paths of active benchmark, model, or score YAML files not yet at schema_version: 2."""
     gaps: list[str] = []

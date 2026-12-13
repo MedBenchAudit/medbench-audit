@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: "MedBench Audit: Independent Integrity Auditing & Scale-Invariant Evaluation of Clinical AI Benchmarks"
-message: "If you use MedBench Audit data, Parquet exports, or statistical diagnostics in research or institutional evaluation, please cite this release."
+message: "Live build 3.0.0-rc.1 is an unarchived soak build; if you cite the latest frozen Zenodo release, please cite v2.1.0 (10.5281/zenodo.25146446) or the evergreen Concept DOI (10.5281/zenodo.25037360)."
 type: software
 version: "2.1.0"
 date-released: "2026-12-13"
@@ -10,8 +10,11 @@ identifiers:
     value: "10.5281/zenodo.25037360"
     description: "Evergreen Zenodo Concept DOI resolving to all versions"
   - type: doi
+    value: "10.5281/zenodo.25146446"
+    description: "Zenodo archival DOI for v2.1.0 (34 benchmarks / 66 models / 373 scores)"
+  - type: doi
     value: "10.5281/zenodo.25037361"
-    description: "Zenodo archival DOI for v2.0.1"
+    description: "Zenodo archival DOI for v2.0.1 (26 benchmarks / 39 models / 200 scores)"
 authors:
   - family-names: "Malhotra"
     given-names: "Chetanya"

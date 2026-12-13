@@ -1,9 +1,8 @@
 # MedBench Audit v3.0: A Static Clinical AI Evaluation Data Warehouse, Scale-Invariant Psychometric Engine, and Multi-Criteria Decision Framework
 
-**Version:** Engine `2.1.0` (`v3.0` Warehouse & Workbench Architecture)  
+**Version:** Live Build `3.0.0-rc.1` (unarchived soak build) · Latest Frozen Zenodo Archive: `v2.1.0` (`10.5281/zenodo.25146446`, `34 benchmarks / 66 models / 373 scores`)  
 **Data Snapshot As Of:** `2026-12-13`  
-**Registry Tree SHA-256:** `d0449ab71d608c4feb6f8c7a3cb8138e52a887600115ab14539b8a54aa1a28d7`  
-**Archive Concept DOI:** https://doi.org/10.5281/zenodo.25037360 (Version 2.0.1 snapshot: `10.5281/zenodo.25037361`)  
+**Archive Concept DOI:** https://doi.org/10.5281/zenodo.25037360 (Version 2.1.0: `10.5281/zenodo.25146446`; Version 2.0.1: `10.5281/zenodo.25037361`)  
 **Repository & Live Observatory:** https://github.com/MedBenchAudit/medbench-audit | https://medbenchaudit.org  
 **Author:** Chetanya Malhotra  
 
@@ -11,7 +10,7 @@
 
 ## Abstract
 
-Clinical AI evaluation suffers from four compounding failure modes: benchmark contamination on static medical licensing exams, incommensurable metric aggregation across heterogeneous grading paradigms, sparse evaluation matrices that induce rank reversals, and opaque vendor launch claims lacking independent replication. **MedBench Audit v3.0** addresses these gaps through a deterministic, zero-backend (`$0/mo`) static evaluation data warehouse comprising **105 models** (including **21 System One decision classifiers**), **38 active clinical benchmarks** (plus **25 backlog candidates**), **527 verified score records**, **8 claim-vs-replication discrepancy pairs**, and **12 structured failure-mode profiles**. Building on the frozen `v1` and `v2` JSON/Parquet contracts, `v3.0` introduces an **8-axis integrity rubric** adding execution fidelity and replication integrity, **Evidence Tiers A–D**, **metric-family quarantine** separating binomial proportions, clinician rubrics, pairwise win rates, and composites, **density-gated psychometrics** (suppressing full-matrix PCA at `81.93%` missingness while computing `dense_core_pca` on a `29 × 7` submatrix at `25.62%` missingness), **clinical forensics** (judge self-preference bias, version-upgrade regressions, and equity/language coverage gaps), a **Fixed-Ideal TOPSIS + TCO + Two-Tier Cascade decision engine**, and a lazy-loaded **DuckDB-Wasm `/workbench/` SQL Lab** paired with hash-pinned Python and R reproducibility scripts.
+Clinical AI evaluation suffers from four compounding failure modes: benchmark contamination on static medical licensing exams, incommensurable metric aggregation across heterogeneous grading paradigms, sparse evaluation matrices that induce rank reversals, and opaque vendor launch claims lacking independent replication. **MedBench Audit v3.0** addresses these gaps through a deterministic, zero-backend (`$0/mo`) static evaluation data warehouse comprising **105 models** (including **21 System One decision classifiers**), **38 active clinical benchmarks** (**35 scored suites**, plus **25 backlog candidates**), **523 verified score records** (**509 canonical `(model_id, benchmark_slug)` pairs**), **8 claim-vs-replication discrepancy pairs**, and **12 structured failure-mode profiles**. Building on the frozen `v1` and `v2` JSON/Parquet contracts, `v3.0` introduces an **8-axis integrity rubric** adding execution fidelity and replication integrity, **Evidence Tiers A–D**, **metric-family quarantine** separating binomial proportions, clinician rubrics, pairwise win rates, and composites, **density-gated psychometrics** (suppressing full-matrix PCA at `81.93%` missingness while computing `dense_core_pca` on a `29 × 7` submatrix at `25.62%` missingness), **clinical forensics** (judge self-preference bias, version-upgrade regressions, and equity/language coverage gaps), a **Fixed-Ideal TOPSIS + TCO + Two-Tier Cascade decision engine**, and a lazy-loaded **DuckDB-Wasm `/workbench/` SQL Lab** paired with hash-pinned Python and R reproducibility scripts.
 
 ---
 
@@ -25,7 +24,7 @@ The `/api/v3/warehouse/` layer organizes all primary-source records into five re
 |---|---:|---|
 | `dim_models` | 105 | Model specs, open-weight flags, VRAM/RAM, pricing, HIPAA BAA posture, System One paradigm |
 | `dim_benchmarks` | 38 | 8-axis rubric scores, `metric_family`, `sample_size_n`, `clean_pool`, clinical specialties & CHAI pillars |
-| `fact_scores` | 527 | Verified model × benchmark evaluations with `evidence_tier`, `eval_protocol`, latency, cost, and calibration |
+| `fact_scores` | 523 | Verified model × benchmark evaluations (`509` canonical pairs) with `run_id`, `source_id`, `is_canonical_run`, `evidence_tier`, `eval_protocol`, latency, cost, and calibration |
 | `fact_claims_vs_replications` | 8 | Vendor-claimed vs. independent replication deltas tagged with a 6-class `variance_class` taxonomy |
 | `fact_failure_modes` | 12 | Structured omission, hallucination, sycophancy, demographic equity, and over-treatment rates |
 
@@ -44,14 +43,14 @@ Axes 1–6 preserve the `v2` integrity rubric (Privacy, Originality, Grading, Fr
 
 ### 2.2 Evidence Tiers (A–D) & Contamination Split
 
-Every record in `fact_scores` (`N = 527`) is assigned a strict evidence tier:
+Every record in `fact_scores` (`N = 523`, `509` canonical `(model_id, benchmark_slug)` pairs) is assigned a strict evidence tier:
 
-- **Tier A (`104` records, `19.73%`):** Independent multi-run replication with receipts or `Pass^k` reliability.
-- **Tier B (`393` records, `74.57%`):** Independent single-run replication with documented harness and protocol.
-- **Tier C (`28` records, `5.31%`):** Peer-reviewed or model-card self-report with full protocol disclosure.
+- **Tier A (`104` records, `19.89%`):** Independent multi-run replication with receipts or `Pass^k` reliability.
+- **Tier B (`389` records, `74.38%`):** Independent single-run replication with documented harness and protocol.
+- **Tier C (`28` records, `5.35%`):** Peer-reviewed or model-card self-report with full protocol disclosure.
 - **Tier D (`2` records, `0.38%`):** Vendor launch chart with missing baseline, harness, or weights.
 
-Across the registry, **`497 / 527` (`94.31%`)** of scores are independent Tier A or Tier B replications. By temporal release provenance, **`242` (`45.92%`)** evaluations are **prospective** (post-cutoff or dynamic) and **`285` (`54.08%`)** are **retrospective**, with **`0` (`0.0%`)** unclassified (`unknown`).
+Across the registry, **Third-Party / Non-Vendor Sourced (Tier A+B): `493 / 523` (`94.26%`)** (*aggregated from peer-reviewed papers, preprints, and third-party leaderboards such as Vals AI, Stanford ARISE, Fireworks, and Artificial Analysis rather than vendor launch blogs; MedBench Audit does not run model inference in-house*). By source channel, `394` records originate from third-party leaderboards, `127` from peer-reviewed papers or preprints, and `2` from vendor self-reports. By temporal release provenance, **`242` (`46.27%`)** evaluations are **prospective** (post-cutoff or dynamic) and **`281` (`53.73%`)** are **retrospective**, with **`0` (`0.0%`)** unclassified (`unknown`).
 
 ---
 
@@ -85,7 +84,7 @@ To avoid factor-analysis artifacts on sparse leaderboard matrices, PCA is strict
 
 ### 4.1 Frontier Rankings & Wave 3 Growth
 
-Relative to the frozen `v2.0.1` baseline (`registry/baselines/v2.0.1-summary.json`), `v3.0` (`snapshot_diff.json`) expands coverage by **+12 benchmarks** (`26 → 38`), **+66 models** (`39 → 105`), **+327 verified scores** (`200 → 527`), and **+10 ranked open-weight models** (`7 → 17`). On `Clinical True Index v2`, the current top three models are:
+Relative to the frozen `v2.0.1` baseline (`registry/baselines/v2.0.1-summary.json`), `v3.0` (`snapshot_diff.json`) expands coverage by **+12 benchmarks** (`26 → 38`), **+66 models** (`39 → 105`), **+323 verified scores** (`200 → 523`), and **+10 ranked open-weight models** (`7 → 17`). On `Clinical True Index v2`, the current top three models are:
 
 1. **`gemini-4-neon`**: `78.04` (95% bootstrap CI `[56.9, 88.14]`)
 2. **`claude-fable-5-2`**: `76.58` (95% bootstrap CI `[52.09, 84.48]`)
@@ -107,7 +106,7 @@ To bridge benchmark scores and hospital procurement, `engine/decision.py` implem
 2. **Expected Clinical Net Benefit (TCO):** Combines per-task API cost (strictly separating `input_cost_per_1m_usd` / `output_cost_per_1m_usd` per 1M tokens from `cost_per_1m_tasks_usd` for System One classifiers), physician review overhead, and error-cost weighting.
 3. **Two-Tier Cascade Router:** Pairs a calibrated System One classifier (`21` tracked classifiers) with a frontier generative fallback, parameterized by confidence threshold $\tau$.
 
-Analysts can reproduce every figure in this report using the browser SQL Lab (`/workbench/`) or the hash-pinned scripts in `/api/v3/reproducibility/` (`medbench_audit_v3_reproduce.ipynb` and `medbench_audit_v3_reproduce.R`), both pinned to `registry_tree_sha256 = d0449ab71d608c4feb6f8c7a3cb8138e52a887600115ab14539b8a54aa1a28d7`.
+Analysts can reproduce every figure in this report using the browser SQL Lab (`/workbench/`) or the hash-pinned scripts in `/api/v3/reproducibility/` (`medbench_audit_v3_reproduce.ipynb` and `medbench_audit_v3_reproduce.R`), both pinned to the live `3.0.0-rc.1` `registry_tree_sha256` and filtering `WHERE s.is_canonical_run = TRUE`.
 
 ---
 

@@ -272,10 +272,19 @@ export default function SqlWorkbench({
       <div className="glass-card flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4">
         <div className="space-y-0.5 text-xs">
           <div className="font-bold text-[#08131A] dark:text-white">
-            Hash-Pinned Reproducibility Artifacts (v{engineVersion} · {dataAsOf})
+            Hash-Pinned Reproducibility Artifacts (Live Build v{engineVersion} · {dataAsOf})
           </div>
           <div className="tnum text-[#5A6F7B] dark:text-slate-400">
-            Concept DOI:{' '}
+            Latest Zenodo Archive: v2.1.0 (
+            <a
+              href="https://doi.org/10.5281/zenodo.25146446"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#076E64] hover:underline dark:text-[#2EE6C5]"
+            >
+              10.5281/zenodo.25146446
+            </a>
+            ) · Concept DOI:{' '}
             <a
               href="https://doi.org/10.5281/zenodo.25037360"
               target="_blank"
@@ -284,7 +293,12 @@ export default function SqlWorkbench({
             >
               10.5281/zenodo.25037360
             </a>{' '}
-            · Tree SHA-256: <code className="font-mono">{treeSha256.slice(0, 12)}</code>
+            · Tree SHA-256: <code className="font-mono">{treeSha256.slice(0, 12)}</code> · Canonical SQL grain:{' '}
+            <code className="font-mono">is_canonical_run = TRUE</code> (see{' '}
+            <a href="/api/v3/dq_report.json" className="font-mono underline">
+              dq_report.json
+            </a>{' '}
+            for column fill rates)
           </div>
         </div>
         <div className="flex flex-wrap gap-2 text-xs font-semibold">

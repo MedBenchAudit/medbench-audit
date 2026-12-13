@@ -17,38 +17,13 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
-  notes: Full HealthBench rubric score (58.8% raw; 59.6% length-adjusted, mean 1,874 chars) for Claude
-    Fable 5.2 (Max) from Artificial Analysis independent run.
+  notes: Full HealthBench rubric score (58.8% raw; 59.6% length-adjusted, mean 1,874
+    chars) for Claude Fable 5.2 (Max) from Artificial Analysis independent run.
   evaluator_org: Artificial Analysis
   latency_sec_median: null
   cost_per_task_usd: null
   evidence_tier: B
   sample_size_n: 5000
-  eval_protocol:
-    judge_model_id: gpt-4.1
-- benchmark_slug: healthbench-professional
-  raw_score: 68.1
-  length_adjusted_score: 68.1
-  harness_range_pp: null
-  metric: Length-Adjusted Score (%)
-  run_type: independent
-  verification_source: independent_replication
-  harness: official_leaderboard
-  evaluated_at: '2026-12-05'
-  n_runs: 1
-  ci_low: null
-  ci_high: null
-  stderr: null
-  provenance_sha256: null
-  verification_status: verified
-  source_url: https://arxiv.org/abs/2604.27470
-  notes: 'HealthBench Professional score (68.1%) — #1 on Artificial Analysis independent run (Dec 2026
-    snapshot).'
-  evaluator_org: Artificial Analysis
-  latency_sec_median: null
-  cost_per_task_usd: null
-  evidence_tier: B
-  sample_size_n: 525
   eval_protocol:
     judge_model_id: gpt-4.1
 - benchmark_slug: mlcr-aa
@@ -90,7 +65,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://www.micro1.ai/benchmark/realm-pathology
-  notes: micro1 RealmPathology mean reward score (76.6%; Best@3 82.2%) across 50 pathology tasks × 3 rollouts.
+  notes: micro1 RealmPathology mean reward score (76.6%; Best@3 82.2%) across 50 pathology
+    tasks × 3 rollouts.
   evaluator_org: micro1
   latency_sec_median: null
   cost_per_task_usd: null
@@ -117,6 +93,7 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://artificialanalysis.ai/evaluations/healthbench
-  notes: Artificial Analysis HealthBench Professional run (raw 71.1%, length-adjusted 67.66%).
+  notes: Artificial Analysis HealthBench Professional run (raw 71.1%, length-adjusted
+    67.66%).
   evidence_tier: B
   sample_size_n: 525

@@ -150,7 +150,7 @@ def test_built_dist_zero_legacy_strings_and_zenodo_doi() -> None:
         assert not pat.findall(idx_html), f"Legacy string {pat.pattern!r} in dist/index.html"
     assert re.search(r'data-testid="hero-kpi-benchmarks"[^>]*>38<', idx_html)
     assert re.search(r'data-testid="hero-kpi-models"[^>]*>105<', idx_html)
-    assert re.search(r'data-testid="hero-kpi-scores"[^>]*>527<', idx_html)
+    assert re.search(r'data-testid="hero-kpi-scores"[^>]*>523<', idx_html)
 
     for route in (
         "index.html",
@@ -223,7 +223,7 @@ def test_v3_warehouse_canonical_sort_and_governance_coverage() -> None:
     assert all(dm["ranking_status"])
 
     fs = pq.read_table(wh / "fact_scores.parquet").to_pydict()
-    assert len(fs["model_id"]) == 527
+    assert len(fs["model_id"]) == 523
     ev_ord = {"A": 0, "B": 1, "C": 2, "D": 3}
     s_keys = [
         (

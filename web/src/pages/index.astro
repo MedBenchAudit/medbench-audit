@@ -23,9 +23,9 @@ import {
   workflowOpenClosedGapsV3,
 } from '../lib/v3Data';
 
-const { stats, benchmarks, models, scores, graveyard, true_index_default, discrepancies } =
+const { stats, benchmarks, models, scores, graveyard, true_index_default, discrepancies, summary_counts } =
   compiled;
-const graveyardCount = graveyard.filter((g) => g.health_status === 'SATURATED').length;
+const graveyardCount = summary_counts?.graveyard_count ?? graveyard.filter((g) => g.health_status === 'SATURATED').length;
 const benchBySlug = new Map(benchmarks.map((b) => [b.slug, b]));
 const modelById = new Map(models.map((m) => [m.id, m]));
 
@@ -37,20 +37,22 @@ const medqa =
   benchmarks.find((b) => b.slug === 'medqa-usmle') ?? benchmarks[benchmarks.length - 1];
 
 // 1. Live Rigor & Warehouse Metrics (strictly bound to dq_report.json, index.json, true_index.json)
-const nBenchmarks = dqReportV3.table_row_counts.dim_benchmarks ?? stats.n_benchmarks;
-const nModels = dqReportV3.table_row_counts.dim_models ?? stats.n_models;
-const nScores = dqReportV3.table_row_counts.fact_scores ?? compiled.meta.counts.score_records;
+const nBenchmarks = summary_counts?.active_benchmarks_total ?? dqReportV3.table_row_counts.dim_benchmarks ?? stats.n_benchmarks;
+const nScoredBenchmarks = summary_counts?.scored_benchmarks_count ?? nBenchmarks;
+const nModels = summary_counts?.models_total ?? dqReportV3.table_row_counts.dim_models ?? stats.n_models;
+const nScores = summary_counts?.scores_total ?? dqReportV3.table_row_counts.fact_scores ?? compiled.meta.counts.score_records;
 const tierAbCount =
   (dqReportV3.evidence_tier_distribution.A ?? 0) +
   (dqReportV3.evidence_tier_distribution.B ?? 0);
 const tierAbPct = nScores > 0 ? Number(((tierAbCount / nScores) * 100).toFixed(1)) : 0;
 
 const rigorMetrics: RigorMetricsSummary = {
-  engineVersion: v3Index.engine_version,
+  engineVersion: v3Index.live_build_version ?? v3Index.engine_version,
   dataAsOf: dqReportV3.generated_at,
-  zenodoDoi: v3Index.zenodo_doi,
+  zenodoDoi: v3Index.latest_zenodo_archive?.version_doi ?? v3Index.zenodo_doi,
   conceptDoi: bibtexCatalogV3.medbench_audit.concept_doi ?? '10.5281/zenodo.25037360',
   nBenchmarks,
+  nScoredBenchmarks,
   nModels,
   nScores,
   tierAbCount,

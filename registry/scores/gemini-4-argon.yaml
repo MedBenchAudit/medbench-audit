@@ -72,7 +72,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
-  notes: Fireworks SII RCM-Bench-1 verified score (91.49%) over 97 tasks x 3 runs (Google Vertex).
+  notes: Fireworks SII RCM-Bench-1 verified score (91.49%) over 97 tasks x 3 runs
+    (Google Vertex).
   evidence_tier: A
   sample_size_n: 97
 - benchmark_slug: realm-pathology
@@ -94,7 +95,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://www.micro1.ai/benchmark/realm-pathology
-  notes: micro1 REALM-Pathology mean reward (72.03% across 50 pathology tasks × 3 rollouts).
+  notes: micro1 REALM-Pathology mean reward (72.03% across 50 pathology tasks × 3
+    rollouts).
   evidence_tier: A
   sample_size_n: 50
 - benchmark_slug: bedside-bench
@@ -138,11 +140,13 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/healthbench-professional
-  notes: Fireworks SII HealthBench Professional (54.84% length-adjusted across 525 cases × 8 attempts).
+  notes: Fireworks SII HealthBench Professional (54.84% length-adjusted across 525
+    cases × 8 attempts).
   evidence_tier: A
   sample_size_n: 525
   eval_protocol:
     judge_model_id: gpt-4.1
+  inference_provider: fireworks_sii
 - benchmark_slug: healthadminbench
   raw_score: 46.17
   length_adjusted_score: null
@@ -209,7 +213,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://inclusionmed.ai/
-  notes: InclusionMed independent PhysicianBench evaluation (N=100, harness=Official EHR Agent).
+  notes: InclusionMed independent PhysicianBench evaluation (N=100, harness=Official
+    EHR Agent).
   evidence_tier: B
   sample_size_n: 100
   pass_at_1: 59.0
@@ -237,6 +242,7 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://artificialanalysis.ai/evaluations/healthbench
-  notes: Artificial Analysis HealthBench Professional run (raw 64.22%, length-adjusted 55.05%).
+  notes: Artificial Analysis HealthBench Professional run (raw 64.22%, length-adjusted
+    55.05%).
   evidence_tier: B
   sample_size_n: 525

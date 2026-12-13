@@ -28,7 +28,8 @@ export const STARTER_QUERIES: StarterQuery[] = [
   s.contamination_window
 FROM fact_scores s
 JOIN dim_benchmarks b USING (benchmark_slug)
-WHERE s.evidence_tier IN ('A', 'B')
+WHERE s.is_canonical_run = TRUE
+  AND s.evidence_tier IN ('A', 'B')
   AND b.metric_family = 'binomial_proportion'
 ORDER BY s.raw_score DESC, b.mde_80_pp ASC
 LIMIT 50;`,
@@ -47,6 +48,7 @@ LIMIT 50;`,
   ROUND(AVG(s.raw_score), 2) AS mean_raw_score
 FROM fact_scores s
 JOIN dim_benchmarks b USING (benchmark_slug)
+WHERE s.is_canonical_run = TRUE
 GROUP BY 1, 2, 3
 ORDER BY s.benchmark_slug ASC, s.contamination_window ASC;`,
   },
@@ -68,7 +70,8 @@ ORDER BY s.benchmark_slug ASC, s.contamination_window ASC;`,
   s.referral_20pct_error_capture_pct
 FROM fact_scores s
 JOIN dim_models m USING (model_id)
-WHERE m.model_paradigm = 'decision_classifier'
+WHERE s.is_canonical_run = TRUE
+  AND m.model_paradigm = 'decision_classifier'
 ORDER BY s.ece ASC NULLS LAST, s.raw_score DESC;`,
   },
   {
@@ -86,7 +89,8 @@ ORDER BY s.ece ASC NULLS LAST, s.raw_score DESC;`,
   s.reasoning_tokens_median
 FROM fact_scores s
 JOIN dim_models m USING (model_id)
-WHERE s.cost_per_correct_decision_usd IS NOT NULL
+WHERE s.is_canonical_run = TRUE
+  AND s.cost_per_correct_decision_usd IS NOT NULL
 ORDER BY s.cost_per_correct_decision_usd ASC, s.raw_score DESC
 LIMIT 40;`,
   },
@@ -126,6 +130,7 @@ ORDER BY ABS(replication_gap_pp) DESC;`,
 FROM fact_scores s
 JOIN dim_models m USING (model_id)
 JOIN dim_benchmarks b USING (benchmark_slug)
+WHERE s.is_canonical_run = TRUE
 GROUP BY 1, 2
 HAVING MAX(CASE WHEN NOT m.open_weight THEN s.raw_score END) IS NOT NULL
    AND MAX(CASE WHEN m.open_weight THEN s.raw_score END) IS NOT NULL

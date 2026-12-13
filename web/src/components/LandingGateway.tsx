@@ -85,6 +85,7 @@ export interface RigorMetricsSummary {
   zenodoDoi: string;
   conceptDoi: string;
   nBenchmarks: number;
+  nScoredBenchmarks?: number;
   nModels: number;
   nScores: number;
   tierAbCount: number;
@@ -700,8 +701,8 @@ export default function LandingGateway({
                 </span>
               </div>
               <div className="tnum text-[11px] text-[#3D515C] dark:text-slate-400">
-                Tier A+B independent: {rigorMetrics.tierAbCount} / {rigorMetrics.nScores} (
-                {rigorMetrics.tierAbPct.toFixed(1)}%)
+                Third-Party / Non-Vendor Sourced (Tier A+B): {rigorMetrics.tierAbCount} / {rigorMetrics.nScores} (
+                {rigorMetrics.tierAbPct.toFixed(1)}%) across {rigorMetrics.nScoredBenchmarks ?? rigorMetrics.nBenchmarks} scored suites ({rigorMetrics.nBenchmarks} audited total)
               </div>
             </div>
 
@@ -713,10 +714,14 @@ export default function LandingGateway({
                 {rigorMetrics.prospectiveCount} / {rigorMetrics.retrospectiveCount}
               </div>
               <div className="tnum text-[11px] text-[#3D515C] dark:text-slate-400">
-                Prospective vs. retrospective · {graveyardCount} saturated
+                Prospective vs. retrospective · {graveyardCount} graveyard suites
               </div>
             </div>
           </div>
+
+          <p className="text-[11px] text-[#5A6F7B] dark:text-slate-400">
+            Aggregated from peer-reviewed papers, preprints, and third-party leaderboards (Vals AI, Stanford ARISE, Fireworks, Artificial Analysis) rather than vendor launch blogs; MedBench Audit does not run model inference in-house.
+          </p>
 
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5A6F7B] dark:text-slate-400">
             <span className="tnum">
@@ -782,7 +787,7 @@ export default function LandingGateway({
                   Methodological Integrity &amp; Psychometrics
                 </h3>
                 <p className="text-xs leading-relaxed text-[#3D515C] dark:text-slate-400">
-                  Audit 8-axis rubric dossiers, independent Tier A+B evidence, dense-core PCA, and field white-space coverage gaps.
+                  Audit 8-axis rubric dossiers, Third-Party / Non-Vendor Sourced (Tier A+B) evidence, dense-core PCA, and field white-space coverage gaps.
                 </p>
               </div>
               <div className="flex flex-wrap gap-2 text-xs font-semibold">

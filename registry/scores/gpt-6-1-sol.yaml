@@ -94,7 +94,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/disease-odyssey
-  notes: Protege Disease Odyssey free-response accuracy (73.31%; MCQ=95.83%) on Fireworks SII.
+  notes: Protege Disease Odyssey free-response accuracy (73.31%; MCQ=95.83%) on Fireworks
+    SII.
   evidence_tier: A
   sample_size_n: 256
 - benchmark_slug: rcm-bench-1
@@ -116,7 +117,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
-  notes: Fireworks SII RCM-Bench-1 verified score (87.37%) over 97 tasks x 3 runs (OpenAI).
+  notes: Fireworks SII RCM-Bench-1 verified score (87.37%) over 97 tasks x 3 runs
+    (OpenAI).
   evidence_tier: A
   sample_size_n: 97
 - benchmark_slug: healthadminbench
@@ -160,7 +162,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner
-  notes: Mercor APEX-1 General Practitioner (60.61%, 100 cases × 4 runs) on Fireworks SII.
+  notes: Mercor APEX-1 General Practitioner (60.61%, 100 cases × 4 runs) on Fireworks
+    SII.
   evidence_tier: A
   sample_size_n: 100
 - benchmark_slug: protege-dermatology
@@ -229,7 +232,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://inclusionmed.ai/
-  notes: InclusionMed independent PhysicianBench evaluation (N=100, harness=Official EHR Agent).
+  notes: InclusionMed independent PhysicianBench evaluation (N=100, harness=Official
+    EHR Agent).
   evidence_tier: B
   sample_size_n: 100
   pass_at_1: 40.0
@@ -262,6 +266,7 @@ records:
     reasoning_effort: high
     scaffold_type: single_turn
     judge_model_id: gpt-4.1
+  inference_provider: inclusionmed
 - benchmark_slug: meddm-bench
   raw_score: 76.7
   length_adjusted_score: null
@@ -281,8 +286,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/abs/2612.05872
-  notes: Mean across ED criticality (0.800, BS 0.381), 72h return (0.594, BS 0.431), inpatient mortality
-    (0.918, BS 0.290), ICU after 24h (0.756, BS 0.377).
+  notes: Mean across ED criticality (0.800, BS 0.381), 72h return (0.594, BS 0.431),
+    inpatient mortality (0.918, BS 0.290), ICU after 24h (0.756, BS 0.377).
   evidence_tier: B
   sample_size_n: null
   pass_at_1: null
@@ -415,6 +420,7 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://artificialanalysis.ai/evaluations/healthbench
-  notes: Artificial Analysis HealthBench Professional run (raw 68.34%, length-adjusted 65.09%).
+  notes: Artificial Analysis HealthBench Professional run (raw 68.34%, length-adjusted
+    65.09%).
   evidence_tier: B
   sample_size_n: 525

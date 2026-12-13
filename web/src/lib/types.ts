@@ -317,6 +317,7 @@ export interface GraveyardItem {
 }
 
 export interface CompiledData {
+  summary_counts?: SummaryCounts;
   meta: {
     name: string;
     schema_version: string;
@@ -765,6 +766,36 @@ export interface DecisionClassifiersV3 {
   verified_cascade_studies: Array<Record<string, unknown>>;
 }
 
+export interface SummaryCounts {
+  active_benchmarks_total: number;
+  scored_benchmarks_count: number;
+  unscored_benchmark_slugs: string[];
+  backlog_count: number;
+  clean_pool_count: number;
+  graveyard_count: number;
+  models_total: number;
+  scores_total: number;
+  canonical_pairs_total: number;
+}
+
+export interface LatestZenodoArchive {
+  version: string;
+  version_doi: string;
+  concept_doi: string;
+  published_date: string;
+  archived_counts: {
+    benchmarks: number;
+    models: number;
+    scores: number;
+  };
+}
+
+export interface ColumnCompletenessEntry {
+  non_null_count: number;
+  total_rows: number;
+  fill_pct: number;
+}
+
 export interface DqReportV3 {
   schema_version: number;
   engine_version: string;
@@ -772,12 +803,19 @@ export interface DqReportV3 {
   registry_tree_sha256: string;
   dq_passed: boolean;
   table_row_counts: Record<string, number>;
+  summary_counts?: SummaryCounts;
   evidence_tier_distribution: Record<'A' | 'B' | 'C' | 'D', number>;
+  source_channel_distribution?: {
+    third_party_leaderboard: number;
+    peer_reviewed_or_preprint: number;
+    vendor_self_report: number;
+  };
   contamination_window_distribution: {
     prospective: number;
     retrospective: number;
     unknown: number;
   };
+  column_completeness?: Record<string, Record<string, ColumnCompletenessEntry>>;
 }
 
 export interface ClaimVsReplicationItemV3 {
@@ -840,10 +878,13 @@ export interface BibtexCatalogV3 {
 export interface V3IndexManifest {
   schema_version: number;
   engine_version: string;
+  live_build_version?: string;
   data_as_of: string;
   zenodo_doi: string;
+  latest_zenodo_archive?: LatestZenodoArchive;
   registry_tree_sha256: string;
   counts: Record<string, number>;
+  summary_counts?: SummaryCounts;
   endpoints: Record<string, string>;
   warehouse_parquet: Record<string, string>;
   warehouse_csv: Record<string, string>;
@@ -868,9 +909,13 @@ export type ModelParadigm = 'generative_llm' | 'decision_classifier' | 'hybrid_r
 
 export interface PublicationDqSummary {
   engineVersion: string;
+  liveBuildVersion?: string;
+  latestZenodoArchive?: LatestZenodoArchive;
   nBenchmarks: number;
+  nScoredBenchmarks?: number;
   nModels: number;
   nScores: number;
+  nCanonicalPairs?: number;
   tierAbCount: number;
   tierAbPct: number;
 }

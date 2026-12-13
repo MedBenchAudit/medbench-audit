@@ -10,7 +10,8 @@
 
 ## Architecture
 
-- **Registry (`registry/`):** Human-audited `schema_version: 2` YAML files (with `v3` hardware/psychometric extensions) for 34 active Golden Core medical AI benchmarks (+19 queued backlog suites), 66 representative models (2025 & 2026 cohorts, closed and open-weight, including 12 ranked open-weight models in the Clean Pool), 373 verified score records, 6 empirical harness discrepancy records, 8 claim-vs-replication records (`registry/claims_vs_replications/`), and a machine-readable public dispute ledger (`registry/disputes/`).
+- **Registry (`registry/`):** Human-audited `schema_version: 2` YAML files (with `v3` hardware/psychometric extensions) for **38 active clinical AI benchmarks** (`35` scored suites, `22` Clean Pool, `+25` queued backlog suites), **105 tracked models** (`2025` & `2026` cohorts plus `21` System One decision classifiers), **523 verified score records** (`509` canonical `(model_id, benchmark_slug)` pairs; `493 / 523` (`94.26%`) Third-Party / Non-Vendor Sourced Tier A+B — aggregated from peer-reviewed papers, preprints, and third-party leaderboards rather than vendor launch blogs; MedBench Audit does not run model inference in-house), `6` empirical harness discrepancy records, `8` claim-vs-replication records (`registry/claims_vs_replications/`), and a machine-readable public dispute ledger (`registry/disputes/`).
+- **Live Build vs. Zenodo Archive:** Live `main` runs **`3.0.0-rc.1`** (unarchived soak build); the latest frozen Zenodo archive is **`v2.1.0`** ([`10.5281/zenodo.25146446`](https://doi.org/10.5281/zenodo.25146446), Concept DOI [`10.5281/zenodo.25037360`](https://doi.org/10.5281/zenodo.25037360), `34` benchmarks / `66` models / `373` scores).
 - **Engine (`engine/`):** Python 3.11+ Pydantic v2 (`schema_version: 1` & `2`) validator, deterministic 6-axis weighted scorer with veto caps, Clinical True Index v1 & Exam-Maxxing Boost calculator, SVG integrity badge generator, frozen `/api/v1/` + `/api/v2/` JSON & JSON Schema generators, Parquet/CSV bulk research exports, deterministic `audit-snapshot.lock.json` lockfile builder, and canonical provenance importers (`ingest-receipt`, `ingest-medeval`, `ingest-inspect`).
 - **Frontend (`web/`):** Astro 5 (`output: "static"`) + React 19 interactive islands + Tailwind CSS v4 + Apache ECharts + Fuse.js. Deploys cleanly to Cloudflare Pages (`web/dist`) with zero runtime backend.
 
@@ -59,9 +60,9 @@ Explore the live star-schema Parquet warehouse (`dim_models`, `dim_benchmarks`, 
 
 ## How to Cite
 
-If you use MedBench Audit data, Parquet exports, or statistical diagnostics in research or institutional evaluation, please cite the `v2.1.0` release via the evergreen Zenodo Concept DOI (`10.5281/zenodo.25037360`):
+If you use MedBench Audit data, Parquet exports, or statistical diagnostics in research or institutional evaluation, please cite the latest frozen **`v2.1.0`** Zenodo archive ([`10.5281/zenodo.25146446`](https://doi.org/10.5281/zenodo.25146446)) or the evergreen Concept DOI ([`10.5281/zenodo.25037360`](https://doi.org/10.5281/zenodo.25037360)) (live `3.0.0-rc.1` is an unarchived soak build):
 
-> Malhotra, C. (2026). *MedBench Audit: Independent Integrity Auditing & Scale-Invariant Evaluation of Clinical AI Benchmarks* (v2.1.0). Zenodo. https://doi.org/10.5281/zenodo.25037360
+> Malhotra, C. (2026). *MedBench Audit: Independent Integrity Auditing & Scale-Invariant Evaluation of Clinical AI Benchmarks* (v2.1.0). Zenodo. https://doi.org/10.5281/zenodo.25146446 (Concept DOI: https://doi.org/10.5281/zenodo.25037360)
 
 ```bibtex
 @software{malhotra2026medbenchaudit,

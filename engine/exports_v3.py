@@ -37,6 +37,13 @@ from engine.schemas import Registry
 
 _ZENODO_DOI = "10.5281/zenodo.25037360"
 _ZENODO_CONCEPT_DOI = "10.5281/zenodo.25037360"
+_LATEST_ZENODO_ARCHIVE = {
+    "version": "2.1.0",
+    "version_doi": "10.5281/zenodo.25146446",
+    "concept_doi": "10.5281/zenodo.25037360",
+    "published_date": "2026-12-13",
+    "archived_counts": {"benchmarks": 34, "models": 66, "scores": 373},
+}
 _SITE_ORIGIN = "https://medbenchaudit.org"
 _DEFAULT_REG_DIR = Path(__file__).resolve().parents[1] / "registry"
 
@@ -150,9 +157,23 @@ _DIM_BENCHMARKS_FIELDS: list[tuple[str, pa.DataType, bool, str]] = [
         "Includes pediatric or adolescent clinical scenarios.",
     ),
     ("retirement_status", pa.string(), False, "Saturation/discrimination status classification."),
+    (
+        "is_graveyard",
+        pa.bool_(),
+        False,
+        "True when tier in {C,D} or health_status in {RETIRED,SATURATED}.",
+    ),
 ]
 
 _FACT_SCORES_FIELDS: list[tuple[str, pa.DataType, bool, str]] = [
+    ("run_id", pa.string(), False, "Deterministic unique evaluation run identifier."),
+    ("source_id", pa.string(), False, "Normalized primary source or leaderboard key."),
+    (
+        "is_canonical_run",
+        pa.bool_(),
+        False,
+        "True for the single canonical run per (model_id, benchmark_slug).",
+    ),
     ("model_id", pa.string(), False, "Foreign key referencing dim_models.model_id."),
     (
         "benchmark_slug",
@@ -262,9 +283,10 @@ _FACT_FAILURE_MODES_FIELDS: list[tuple[str, pa.DataType, bool, str]] = [
 
 def _engine_version() -> str:
     try:
-        return importlib.metadata.version("medbench-audit")
+        ver = importlib.metadata.version("medbench-audit")
+        return ver.replace("rc", "-rc.") if "rc" in ver and "-rc." not in ver else ver
     except importlib.metadata.PackageNotFoundError:
-        return "2.1.0"
+        return "3.0.0-rc.1"
 
 
 def _write_json(path: Path, payload: Any) -> None:
@@ -327,10 +349,10 @@ def _select_canonical_matrix(
     fact_scores_rows: list[dict[str, Any]],
     compiled_scores: list[dict[str, Any]] | None = None,
 ) -> dict[str, dict[str, float]]:
-    """Select canonical raw_score per (benchmark_slug, model_id) favoring independent runs."""
+    """Select canonical raw_score per (benchmark_slug, model_id) and mark is_canonical_run."""
     _ = compiled_scores
-    best: dict[tuple[str, str], tuple[tuple[int, int, str, int, float], float]] = {}
-    for row in fact_scores_rows:
+    best: dict[tuple[str, str], tuple[tuple[int, int, str, int, float], int, float]] = {}
+    for idx, row in enumerate(fact_scores_rows):
         slug = str(row["benchmark_slug"])
         mid = str(row["model_id"])
         raw = float(row["raw_score"])
@@ -343,10 +365,14 @@ def _select_canonical_matrix(
         )
         pair = (slug, mid)
         if pair not in best or prio > best[pair][0]:
-            best[pair] = (prio, raw)
+            best[pair] = (prio, idx, raw)
+
+    canonical_indices = {item[1] for item in best.values()}
+    for idx, row in enumerate(fact_scores_rows):
+        row["is_canonical_run"] = idx in canonical_indices
 
     matrix: dict[str, dict[str, float]] = {}
-    for (slug, mid), (_, raw) in best.items():
+    for (slug, mid), (_, _, raw) in best.items():
         matrix.setdefault(slug, {})[mid] = raw
     return matrix
 
@@ -535,6 +561,8 @@ def _build_dim_benchmarks(
                 "has_adversarial_sycophancy": bool(v3.get("has_adversarial_sycophancy", False)),
                 "pediatric_included": bool(v3.get("pediatric_included", False)),
                 "retirement_status": "active_discriminating",
+                "is_graveyard": str(c["tier"]) in ("C", "D")
+                or str(c["health_status"]) in ("RETIRED", "SATURATED"),
             }
         )
     tier_order = {"S": 0, "A": 1, "B": 2, "C": 3, "D": 4}
@@ -550,6 +578,34 @@ def _build_dim_benchmarks(
     return rows
 
 
+def _normalize_source_id(s: dict[str, Any]) -> str:
+    """Normalize primary source URL / provider / org into a deterministic source_id."""
+    prov = str(s.get("inference_provider") or "").strip().lower()
+    if prov:
+        return prov.replace("-", "_").replace(" ", "_")
+    url = str(s.get("source_url") or "").lower()
+    if "vals.ai" in url:
+        return "vals_ai"
+    if "fireworks.ai" in url:
+        return "fireworks_sii"
+    if "artificialanalysis.ai" in url:
+        return "artificial_analysis"
+    if "inclusionmed" in url:
+        return "inclusionmed"
+    if "healthbenchprofessional.com" in url:
+        return "healthbench_tracker"
+    if "medhelm.org" in url or "crfm.stanford.edu" in url:
+        return "medhelm_stanford"
+    if "10.12701/jyms.2026.43.80" in url:
+        return "jyms_2026_43_80"
+    if "arxiv.org/abs/" in url:
+        aid = url.split("arxiv.org/abs/", 1)[1].split("v", 1)[0].strip("/")
+        return "arxiv_" + aid.replace(".", "_")
+    org = str(s.get("evaluator_org") or "primary_source").strip().lower()
+    cleaned = "".join(ch if ch.isalnum() else "_" for ch in org).strip("_")
+    return cleaned or "primary_source"
+
+
 def _build_fact_scores_and_failures(
     compiled_scores: list[dict[str, Any]],
     model_rows: list[dict[str, Any]],
@@ -563,11 +619,17 @@ def _build_fact_scores_and_failures(
 
     score_rows: list[dict[str, Any]] = []
     failure_rows: list[dict[str, Any]] = []
+    seen_run_ids: dict[str, int] = {}
 
     for s in compiled_scores:
         mid = str(s["model_id"])
         slug = str(s["benchmark_slug"])
         raw_score = float(s.get("raw_score", s["score"]))
+        source_id = _normalize_source_id(s)
+        base_run_id = f"{mid}__{slug}__{source_id}"
+        idx_num = seen_run_ids.get(base_run_id, 0) + 1
+        seen_run_ids[base_run_id] = idx_num
+        run_id = f"{base_run_id}__r{idx_num}"
         m_fam = bench_fam.get(slug)
         ci_app = bench_ci_app.get(slug, "non_binomial_metric_excluded")
         n_val = s.get("sample_size_n") or bench_n.get(slug)
@@ -587,6 +649,9 @@ def _build_fact_scores_and_failures(
 
         score_rows.append(
             {
+                "run_id": run_id,
+                "source_id": source_id,
+                "is_canonical_run": True,
                 "model_id": mid,
                 "benchmark_slug": slug,
                 "raw_score": raw_score,
@@ -1096,20 +1161,44 @@ def _build_dq_report(
 
     row_counts: dict[str, int] = {}
     completeness: dict[str, dict[str, float]] = {}
+    completeness_detail: dict[str, dict[str, dict[str, float | int]]] = {}
     for tname, fields, rows in table_specs:
         n_rows = len(rows)
         row_counts[tname] = n_rows
         col_pcts: dict[str, float] = {}
+        col_detail: dict[str, dict[str, float | int]] = {}
         for cname, _, _, _ in fields:
             non_null = sum(1 for r in rows if r.get(cname) is not None)
-            col_pcts[cname] = round((non_null / n_rows) * 100.0, 2) if n_rows else 0.0
+            pct = round((non_null / n_rows) * 100.0, 2) if n_rows else 0.0
+            col_pcts[cname] = pct
+            col_detail[cname] = {
+                "non_null_count": non_null,
+                "total_rows": n_rows,
+                "fill_pct": pct,
+            }
         completeness[tname] = col_pcts
+        completeness_detail[tname] = col_detail
 
     tier_dist = {t: 0 for t in ("A", "B", "C", "D")}
+    source_channels = {
+        "third_party_leaderboard": 0,
+        "peer_reviewed_or_preprint": 0,
+        "vendor_self_report": 0,
+    }
     for r in fact_scores_rows:
         et = r.get("evidence_tier")
         if et in tier_dist:
             tier_dist[et] += 1
+        vs = str(r.get("verification_source") or "")
+        sid = str(r.get("source_id") or "")
+        if vs == "self_reported_blog":
+            source_channels["vendor_self_report"] += 1
+        elif vs == "primary_paper_author" or sid.startswith(
+            ("arxiv_", "jyms_", "stanford_healthrex")
+        ):
+            source_channels["peer_reviewed_or_preprint"] += 1
+        else:
+            source_channels["third_party_leaderboard"] += 1
 
     contam_dist = {k: 0 for k in ("prospective", "retrospective", "unknown")}
     for r in fact_scores_rows:
@@ -1142,12 +1231,15 @@ def _build_dq_report(
         "table_row_counts": row_counts,
         "foreign_key_checks": fk_checks,
         "evidence_tier_distribution": tier_dist,
+        "source_channel_distribution": source_channels,
         "contamination_window_distribution": contam_dist,
         "language_distribution": dict(sorted(lang_dist.items())),
         "geographic_region_distribution": dict(sorted(reg_dist.items())),
         "equity_coverage": (coverage_gaps or {}).get("equity_counts", {}),
         "judge_conflict_summary": (judge_audit or {}).get("global_summary", {}),
+        "summary_counts": compiled.get("summary_counts", {}),
         "column_completeness_pct": completeness,
+        "column_completeness": completeness_detail,
     }
 
 
@@ -1418,8 +1510,10 @@ def _build_bibtex_catalog_payload(
     return {
         "schema_version": 3,
         "engine_version": engine_ver,
+        "live_build_version": engine_ver,
         "data_as_of": compiled["meta"]["data_as_of"],
         "zenodo_doi": _ZENODO_DOI,
+        "latest_zenodo_archive": _LATEST_ZENODO_ARCHIVE,
         "registry_tree_sha256": tree_sha,
         "medbench_audit": {
             "cite_key": medbench_key,
@@ -1667,6 +1761,11 @@ def _build_openapi_spec(engine_ver: str) -> dict[str, Any]:
             "application/json",
         ),
         (
+            "/api/v3/default_scenario.json",
+            "Default Clinical True Index Scenario & Model Roster",
+            "application/json",
+        ),
+        (
             "/api/v3/dq_report.json",
             "Warehouse Data Quality & FK Integrity Report",
             "application/json",
@@ -1846,7 +1945,8 @@ def _write_manifests(
             "FROM fact_scores s",
             "JOIN dim_models m USING (model_id)",
             "JOIN dim_benchmarks b USING (benchmark_slug)",
-            "WHERE b.clean_pool = TRUE GROUP BY 1, 2 ORDER BY tier_ab_mean DESC NULLS LAST;",
+            "WHERE s.is_canonical_run = TRUE AND b.clean_pool = TRUE "
+            "GROUP BY 1, 2 ORDER BY tier_ab_mean DESC NULLS LAST;",
             "",
             "-- Query 2: Claim vs Replication Divergences",
             "SELECT model_id, benchmark_slug, self_reported_score, independent_score,",
@@ -1962,7 +2062,9 @@ def _write_reproducibility_scripts(
             "SELECT s.model_id, COUNT(*) AS n_suites, ROUND(AVG(s.raw_score), 2) AS mean_score",
             "FROM fact_scores s",
             "JOIN dim_benchmarks b USING (benchmark_slug)",
-            "WHERE s.evidence_tier IN ('A', 'B') AND b.metric_family = 'binomial_proportion'",
+            "WHERE s.is_canonical_run = TRUE",
+            "  AND s.evidence_tier IN ('A', 'B')",
+            "  AND b.metric_family = 'binomial_proportion'",
             "GROUP BY 1 HAVING COUNT(*) >= 3 ORDER BY mean_score DESC LIMIT 15",
             "'''",
             "print('=== Tier A+B Binomial (>=3 suites) ===')",
@@ -2121,7 +2223,7 @@ def _write_reproducibility_scripts(
         "         ROUND(AVG(s.raw_score), 2) AS mean_raw_score",
         "  FROM fact_scores s",
         "  JOIN dim_benchmarks b USING (benchmark_slug)",
-        "  WHERE s.evidence_tier IN ('A', 'B')",
+        "  WHERE s.is_canonical_run = TRUE AND s.evidence_tier IN ('A', 'B')",
         "  GROUP BY 1, 2",
         "  ORDER BY 1, 2",
         '")',
@@ -2283,18 +2385,29 @@ def write_v3_outputs(
         tree_sha=tree_sha,
     )
 
-    index_payload = {
+    default_scenario_payload = {
         "schema_version": 3,
         "engine_version": engine_ver,
         "data_as_of": compiled["meta"]["data_as_of"],
+        "default_scenario": compiled["true_index_default"],
+        "models": compiled["models"],
+    }
+    index_payload = {
+        "schema_version": 3,
+        "engine_version": engine_ver,
+        "live_build_version": engine_ver,
+        "data_as_of": compiled["meta"]["data_as_of"],
         "zenodo_doi": _ZENODO_DOI,
+        "latest_zenodo_archive": _LATEST_ZENODO_ARCHIVE,
         "registry_tree_sha256": (lockfile or {}).get("registry_tree_sha256", "unknown"),
         "counts": dq_report["table_row_counts"],
+        "summary_counts": compiled.get("summary_counts", {}),
         "endpoints": {
             "index": "/api/v3/index.json",
             "psychometrics": "/api/v3/psychometrics.json",
             "decision_inputs": "/api/v3/decision_inputs.json",
             "decision_classifiers": "/api/v3/decision_classifiers.json",
+            "default_scenario": "/api/v3/default_scenario.json",
             "dq_report": "/api/v3/dq_report.json",
             "snapshot_diff": "/api/v3/snapshot_diff.json",
             "claims_vs_replications": "/api/v3/claims_vs_replications.json",
@@ -2323,6 +2436,7 @@ def write_v3_outputs(
     }
 
     _write_json(v3_dir / "index.json", index_payload)
+    _write_json(v3_dir / "default_scenario.json", default_scenario_payload)
     _write_json(v3_dir / "psychometrics.json", psychometrics)
     _write_json(v3_dir / "decision_inputs.json", decision_inputs)
     _write_json(v3_dir / "decision_classifiers.json", decision_classifiers)

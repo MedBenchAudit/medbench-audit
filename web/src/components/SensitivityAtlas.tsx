@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   ExternalLink,
@@ -42,10 +42,10 @@ interface AtlasRecord {
 }
 
 interface SensitivityAtlasProps {
-  discrepancies: DiscrepancyEntry[];
-  benchmarks: BenchmarkEntry[];
-  scores: ScoreV2Entry[];
-  models: ModelEntry[];
+  discrepancies?: DiscrepancyEntry[];
+  benchmarks?: BenchmarkEntry[];
+  scores?: ScoreV2Entry[];
+  models?: ModelEntry[];
 }
 
 const AXIS_META: Array<{
@@ -92,12 +92,63 @@ function parsePercentPair(text: string): [number, number] | null {
   return null;
 }
 
-export default function SensitivityAtlas({
+export default function SensitivityAtlas(props: SensitivityAtlasProps) {
+  const [loaded, setLoaded] = useState<{
+    discrepancies: DiscrepancyEntry[];
+    benchmarks: BenchmarkEntry[];
+    scores: ScoreV2Entry[];
+    models: ModelEntry[];
+  } | null>(null);
+
+  useEffect(() => {
+    if (props.discrepancies && props.benchmarks && props.scores && props.models) return;
+    let active = true;
+    Promise.all([
+      fetch('/api/v2/discrepancies.json').then((r) => r.json()),
+      fetch('/api/v2/benchmarks.json').then((r) => r.json()),
+      fetch('/api/v2/scores.json').then((r) => r.json()),
+      fetch('/api/v3/default_scenario.json').then((r) => r.json()),
+    ])
+      .then(([discrepancies, benchmarks, scores, defPayload]) => {
+        if (active) {
+          setLoaded({ discrepancies, benchmarks, scores, models: defPayload.models });
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [props.discrepancies, props.benchmarks, props.scores, props.models]);
+
+  const discrepancies = props.discrepancies ?? loaded?.discrepancies;
+  const benchmarks = props.benchmarks ?? loaded?.benchmarks;
+  const scores = props.scores ?? loaded?.scores;
+  const models = props.models ?? loaded?.models;
+
+  if (!discrepancies || !benchmarks || !scores || !models) {
+    return (
+      <div className="glass-card rounded-2xl p-6 text-sm text-[#5A6F7B] dark:text-slate-400">
+        Loading Harness &amp; Grading Sensitivity Atlas…
+      </div>
+    );
+  }
+
+  return (
+    <SensitivityAtlasInner
+      discrepancies={discrepancies}
+      benchmarks={benchmarks}
+      scores={scores}
+      models={models}
+    />
+  );
+}
+
+function SensitivityAtlasInner({
   discrepancies,
   benchmarks,
   scores,
   models,
-}: SensitivityAtlasProps) {
+}: Required<SensitivityAtlasProps>) {
   const [selectedAxis, setSelectedAxis] = useState<'all' | SensitivityAxis>('all');
 
   const benchmarkNames = useMemo(

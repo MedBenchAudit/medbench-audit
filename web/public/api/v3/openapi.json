@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "MedBench Audit Open Data Warehouse API (v3)",
-    "version": "2.1.0",
+    "version": "3.0.0-rc.1",
     "description": "Static $0/mo clinical AI benchmark integrity star-schema warehouse, psychometric power diagnostics, and procurement decision payloads.",
     "license": {
       "name": "CC-BY-4.0",
@@ -69,6 +69,23 @@
     "/api/v3/decision_classifiers.json": {
       "get": {
         "summary": "System One Decision Classifiers, Calibration & Cascade Referral Profiles",
+        "responses": {
+          "200": {
+            "description": "Static artifact served over CDN (application/json).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/default_scenario.json": {
+      "get": {
+        "summary": "Default Clinical True Index Scenario & Model Roster",
         "responses": {
           "200": {
             "description": "Static artifact served over CDN (application/json).",

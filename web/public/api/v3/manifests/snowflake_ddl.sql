@@ -69,10 +69,14 @@ CREATE OR REPLACE TABLE dim_benchmarks (
   has_demographic_subgroups BOOLEAN,
   has_adversarial_sycophancy BOOLEAN,
   pediatric_included BOOLEAN,
-  retirement_status VARCHAR
+  retirement_status VARCHAR,
+  is_graveyard BOOLEAN
 );
 
 CREATE OR REPLACE TABLE fact_scores (
+  run_id VARCHAR,
+  source_id VARCHAR,
+  is_canonical_run BOOLEAN,
   model_id VARCHAR,
   benchmark_slug VARCHAR,
   raw_score FLOAT,

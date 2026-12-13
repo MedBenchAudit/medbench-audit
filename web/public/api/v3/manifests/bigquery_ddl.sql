@@ -69,10 +69,14 @@ CREATE OR REPLACE TABLE `medbench_audit_v3.dim_benchmarks` (
   has_demographic_subgroups BOOL,
   has_adversarial_sycophancy BOOL,
   pediatric_included BOOL,
-  retirement_status STRING
+  retirement_status STRING,
+  is_graveyard BOOL
 );
 
 CREATE OR REPLACE TABLE `medbench_audit_v3.fact_scores` (
+  run_id STRING,
+  source_id STRING,
+  is_canonical_run BOOL,
   model_id STRING,
   benchmark_slug STRING,
   raw_score FLOAT64,

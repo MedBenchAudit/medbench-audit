@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "engine_version": "2.1.0",
+  "engine_version": "3.0.0-rc.1",
   "data_as_of": "2026-12-13",
   "baselines": {
     "top_overall_model_id": "gemini-4-neon",
@@ -258,7 +258,7 @@
         "model_id": "tencent-hy4",
         "mean_index": 43.21,
         "p_beats_baseline": 0.002,
-        "minimax_regret": 61.894
+        "minimax_regret": 61.8935
       },
       "o3": {
         "model_id": "o3",
@@ -632,7 +632,7 @@
         "model_id": "tencent-hy4",
         "mean_index": 43.21,
         "p_beats_baseline": 0.004,
-        "minimax_regret": 61.894
+        "minimax_regret": 61.8935
       },
       "o3": {
         "model_id": "o3",
@@ -763,7 +763,7 @@
       "ci_high": 88.14,
       "k_clean": 5,
       "evidence_tier": "A",
-      "evidence_tier_a_b_score_count": 6,
+      "evidence_tier_a_b_score_count": 5,
       "clean_tier_a_b_score_count": 5,
       "independent_only_clean_mean": 54.15,
       "safety_mean": 59.77,
@@ -810,7 +810,7 @@
       "ci_high": 84.48,
       "k_clean": 4,
       "evidence_tier": "A",
-      "evidence_tier_a_b_score_count": 5,
+      "evidence_tier_a_b_score_count": 4,
       "clean_tier_a_b_score_count": 4,
       "independent_only_clean_mean": 62.6,
       "safety_mean": 68.83,
@@ -951,7 +951,7 @@
       "ci_high": 81.38,
       "k_clean": 7,
       "evidence_tier": "A",
-      "evidence_tier_a_b_score_count": 10,
+      "evidence_tier_a_b_score_count": 9,
       "clean_tier_a_b_score_count": 7,
       "independent_only_clean_mean": 70.11,
       "safety_mean": 71.33,
@@ -1092,7 +1092,7 @@
       "ci_high": 79.79,
       "k_clean": 16,
       "evidence_tier": "A",
-      "evidence_tier_a_b_score_count": 19,
+      "evidence_tier_a_b_score_count": 18,
       "clean_tier_a_b_score_count": 16,
       "independent_only_clean_mean": 59.27,
       "safety_mean": 60.96,
@@ -2640,7 +2640,7 @@
       "bt_rank": 41,
       "bt_index": 43.21,
       "ci_low": 35.76,
-      "ci_high": 68.13,
+      "ci_high": 68.12,
       "k_clean": 3,
       "evidence_tier": "B",
       "evidence_tier_a_b_score_count": 3,

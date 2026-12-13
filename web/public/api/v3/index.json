@@ -1,21 +1,49 @@
 {
   "schema_version": 3,
-  "engine_version": "2.1.0",
+  "engine_version": "3.0.0-rc.1",
+  "live_build_version": "3.0.0-rc.1",
   "data_as_of": "2026-12-13",
   "zenodo_doi": "10.5281/zenodo.25037360",
-  "registry_tree_sha256": "d0449ab71d608c4feb6f8c7a3cb8138e52a887600115ab14539b8a54aa1a28d7",
+  "latest_zenodo_archive": {
+    "version": "2.1.0",
+    "version_doi": "10.5281/zenodo.25146446",
+    "concept_doi": "10.5281/zenodo.25037360",
+    "published_date": "2026-12-13",
+    "archived_counts": {
+      "benchmarks": 34,
+      "models": 66,
+      "scores": 373
+    }
+  },
+  "registry_tree_sha256": "3c0069986edcc2c028370f0c159471f2d4bebacb2d927734a20557984b854ac2",
   "counts": {
     "dim_models": 105,
     "dim_benchmarks": 38,
-    "fact_scores": 527,
+    "fact_scores": 523,
     "fact_claims_vs_replications": 8,
     "fact_failure_modes": 12
+  },
+  "summary_counts": {
+    "active_benchmarks_total": 38,
+    "scored_benchmarks_count": 35,
+    "unscored_benchmark_slugs": [
+      "med-halt",
+      "medcalc-bench",
+      "shanghai-medbench-v5"
+    ],
+    "backlog_count": 25,
+    "clean_pool_count": 22,
+    "graveyard_count": 9,
+    "models_total": 105,
+    "scores_total": 523,
+    "canonical_pairs_total": 509
   },
   "endpoints": {
     "index": "/api/v3/index.json",
     "psychometrics": "/api/v3/psychometrics.json",
     "decision_inputs": "/api/v3/decision_inputs.json",
     "decision_classifiers": "/api/v3/decision_classifiers.json",
+    "default_scenario": "/api/v3/default_scenario.json",
     "dq_report": "/api/v3/dq_report.json",
     "snapshot_diff": "/api/v3/snapshot_diff.json",
     "claims_vs_replications": "/api/v3/claims_vs_replications.json",

@@ -132,10 +132,46 @@ export default function DataHubInteractive({
             <ExternalLink className="h-3.5 w-3.5" />
           </a>
           <div className="text-[11px] text-[#3D515C] dark:text-slate-400">
-            CC-BY-4.0 · Tree {v3Index.registry_tree_sha256.slice(0, 12)}
+            CC-BY-4.0 · Live v{v3Index.live_build_version ?? v3Index.engine_version} · Archive v{v3Index.latest_zenodo_archive?.version ?? '2.1.0'} ({v3Index.latest_zenodo_archive?.version_doi ?? '10.5281/zenodo.25146446'}) · Tree {v3Index.registry_tree_sha256.slice(0, 12)}
           </div>
         </div>
       </section>
+
+      {dqReport.column_completeness?.fact_scores && (
+        <section data-testid="schema-fill-rate-disclosure" className="glass-card rounded-2xl p-4 text-xs">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <span className="font-bold text-[#08131A] dark:text-white">
+              Schema Fill-Rate Disclosure (`fact_scores`, N = {dqReport.table_row_counts.fact_scores ?? 0})
+            </span>
+            <span className="text-[11px] text-[#5A6F7B] dark:text-slate-400">
+              Sparse instrumentation columns remain explicit `null` when unpublished by primary sources.
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {(
+              [
+                'ece',
+                'brier_score',
+                'pass_k_reliability',
+                'option_rotation_flip_pct',
+                'protocol_thinking_enabled',
+                'protocol_quantization',
+              ] as const
+            ).map((col) => {
+              const entry = dqReport.column_completeness?.fact_scores?.[col];
+              if (!entry) return null;
+              return (
+                <span
+                  key={col}
+                  className="tnum rounded-lg border border-[#DCE5E6] bg-white px-2.5 py-1 font-mono text-[11px] text-[#3D515C] dark:border-white/10 dark:bg-[#0C1620] dark:text-slate-300"
+                >
+                  {col}: {entry.non_null_count}/{entry.total_rows} ({entry.fill_pct.toFixed(1)}%)
+                </span>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {/* 2. Star-Schema Parquet / CSV Tables */}
       <section className="space-y-4">

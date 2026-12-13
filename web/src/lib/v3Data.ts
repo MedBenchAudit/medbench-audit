@@ -46,9 +46,17 @@ export function buildPublicationDqSummary(): PublicationDqSummary {
   const tierAbPct = nScores > 0 ? Number(((tierAbCount / nScores) * 100).toFixed(1)) : 0;
   return {
     engineVersion: v3Index.engine_version,
-    nBenchmarks: dqReportV3.table_row_counts.dim_benchmarks ?? 0,
-    nModels: dqReportV3.table_row_counts.dim_models ?? 0,
+    liveBuildVersion: v3Index.live_build_version ?? v3Index.engine_version,
+    latestZenodoArchive: v3Index.latest_zenodo_archive,
+    nBenchmarks:
+      dqReportV3.summary_counts?.active_benchmarks_total ??
+      dqReportV3.table_row_counts.dim_benchmarks ??
+      0,
+    nScoredBenchmarks: dqReportV3.summary_counts?.scored_benchmarks_count,
+    nModels:
+      dqReportV3.summary_counts?.models_total ?? dqReportV3.table_row_counts.dim_models ?? 0,
     nScores,
+    nCanonicalPairs: dqReportV3.summary_counts?.canonical_pairs_total,
     tierAbCount,
     tierAbPct,
   };

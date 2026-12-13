@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "engine_version": "2.1.0",
+  "engine_version": "3.0.0-rc.1",
   "data_as_of": "2026-12-13",
   "baseline_version": "2.0.1",
   "benchmarks_added": [
@@ -87,7 +87,7 @@
     "tencent-hy4-flash"
   ],
   "models_removed": [],
-  "score_delta": 327,
+  "score_delta": 323,
   "open_weight_ranked_delta": 10,
   "claims_vs_replications_added": 8,
   "min_vertex_cut_delta": 0,
@@ -103,7 +103,7 @@
     "current": {
       "benchmarks": 38,
       "models": 105,
-      "scores": 527,
+      "scores": 523,
       "open_weight_ranked": 17,
       "claims_vs_replications": 8,
       "min_vertex_cut": 2

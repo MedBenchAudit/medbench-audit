@@ -168,11 +168,17 @@ export default function PublicationExportModal({
   const methodsParagraph = useMemo(() => {
     return (
       `Model capabilities and benchmark integrity were evaluated using MedBench Audit ` +
-      `(v${dqSummary.engineVersion}; Zenodo Concept DOI: 10.5281/zenodo.25037360; snapshot ${dataAsOf}; ` +
+      `(live build v${dqSummary.liveBuildVersion ?? dqSummary.engineVersion}; ` +
+      `latest frozen Zenodo archive v${dqSummary.latestZenodoArchive?.version ?? '2.1.0'}, ` +
+      `DOI: ${dqSummary.latestZenodoArchive?.version_doi ?? '10.5281/zenodo.25146446'}, ` +
+      `Concept DOI: 10.5281/zenodo.25037360; snapshot ${dataAsOf}; ` +
       `registry tree SHA-256: ${shortSha}), encompassing ${dqSummary.nBenchmarks} audited clinical ` +
-      `benchmarks, ${dqSummary.nModels} language and multimodal models, and ${dqSummary.nScores} ` +
+      `benchmarks (${dqSummary.nScoredBenchmarks ?? dqSummary.nBenchmarks} scored suites), ` +
+      `${dqSummary.nModels} language and multimodal models, and ${dqSummary.nScores} ` +
       `primary-source score records (${dqSummary.tierAbCount}/${dqSummary.nScores} [${dqSummary.tierAbPct.toFixed(1)}%] ` +
-      `independent Tier A/B evidence). Scale-invariant Clean Pool rankings were estimated using a ` +
+      `Third-Party / Non-Vendor Sourced Tier A+B; aggregated from peer-reviewed papers, preprints, ` +
+      `and third-party leaderboards rather than vendor launch blogs; MedBench Audit does not run ` +
+      `model inference in-house). Scale-invariant Clean Pool rankings were estimated using a ` +
       `regularized pairwise Bradley-Terry Minorization-Maximization model (prior epsilon = 0.5) ` +
       `with 1,000 stratified bootstrap draws (fixed RNG seed = 42) to construct 95% confidence ` +
       `intervals. All underlying score records and covariate metadata are publicly archived in ` +
@@ -216,7 +222,7 @@ export default function PublicationExportModal({
               Publication &amp; Reproducibility Kit
             </h2>
             <p className="tnum text-xs text-[#5A6F7B] dark:text-slate-400">
-              DOI: 10.5281/zenodo.25037360 · Tree SHA-256 <code className="font-mono">{shortSha}</code> · {publicationModels.length} filtered model rows
+              Live v{dqSummary.liveBuildVersion ?? dqSummary.engineVersion} (unarchived soak) · Latest Zenodo Archive: v{dqSummary.latestZenodoArchive?.version ?? '2.1.0'} ({dqSummary.latestZenodoArchive?.version_doi ?? '10.5281/zenodo.25146446'}) · Concept DOI: 10.5281/zenodo.25037360 · Tree SHA-256 <code className="font-mono">{shortSha}</code> · {publicationModels.length} filtered model rows
             </p>
           </div>
           <button

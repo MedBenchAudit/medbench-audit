@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import datetime
+import hashlib
+import importlib.metadata
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from engine.schemas import find_unverified, load_registry
+from engine.schemas import find_duplicate_scores, find_unverified, load_registry
 
 
 def _to_portable_path(raw_entry: str, registry_dir: Path) -> str:
@@ -53,7 +55,39 @@ def generate_strict_gaps_report(registry_dir: Path, out_path: Path) -> dict[str,
     n_needs = sum(1 for p in portable_items if p.endswith("=needs_verification"))
     n_todo = sum(1 for p in portable_items if p.endswith("=TODO_VERIFY"))
 
-    today = datetime.date.today().isoformat()
+    today = datetime.datetime.now(datetime.UTC).date().isoformat()
+    try:
+        ver = importlib.metadata.version("medbench-audit")
+        engine_ver = ver.replace("rc", "-rc.") if "rc" in ver and "-rc." not in ver else ver
+    except importlib.metadata.PackageNotFoundError:
+        engine_ver = "3.0.0-rc.1"
+
+    # Deterministic registry tree SHA-256 matching engine/exports.py
+    files_sha: dict[str, str] = {}
+    for sub in (
+        "benchmarks",
+        "models",
+        "scores",
+        "discrepancies",
+        "disputes",
+        "claims_vs_replications",
+    ):
+        sub_path = registry_dir / sub
+        if sub_path.exists():
+            for p in sorted(sub_path.glob("*.yaml")):
+                files_sha[f"{sub}/{p.name}"] = hashlib.sha256(
+                    p.read_bytes().replace(b"\r\n", b"\n")
+                ).hexdigest()
+    manifest_text = "\n".join(f"{rel}:{digest}" for rel, digest in sorted(files_sha.items()))
+    tree_sha = hashlib.sha256(manifest_text.encode("utf-8")).hexdigest()
+
+    n_dups = len(find_duplicate_scores(reg))
+    canonical_pairs = len(
+        {
+            (mid, str(getattr(rec, "benchmark_slug", None) or getattr(rec, "benchmark", "")))
+            for mid, rec in reg.scores
+        }
+    )
     n_axes = len(reg.benchmarks) * 6
     n_cits = len(reg.benchmarks)
     bench_status = (
@@ -63,13 +97,18 @@ def generate_strict_gaps_report(registry_dir: Path, out_path: Path) -> dict[str,
     )
     total_status = (
         "`DRAFT` (`validate --strict` fails)"
-        if n_total > 0
+        if n_total > 0 or n_dups > 0
         else "`VERIFIED` (`validate --strict` passes)"
     )
     lines: list[str] = [
         f"# MedBench Audit — Remaining `validate --strict` Gaps ({today})",
         "",
-        "> Generated from `uv run python -m engine.cli validate --strict`.",
+        "> Auto-generated from `uv run python -m engine.cli validate --strict`.",
+        f"> **Engine Version:** `{engine_ver}` · **Registry Tree SHA-256:** `{tree_sha}`",
+        f"> **Registry Counts:** `{len(reg.benchmarks)}` active benchmarks "
+        f"(`{len(reg.backlog_benchmarks)}` backlog) · `{len(reg.models)}` models · "
+        f"`{len(reg.scores)}` score records (`{canonical_pairs}` canonical pairs) · "
+        f"`{n_dups}` duplicate score rows.",
         f"> **Total remaining strict gaps:** `{n_total}` "
         f"(`{n_needs}` `needs_verification` · `{n_todo}` `TODO_VERIFY`).",
         "",
