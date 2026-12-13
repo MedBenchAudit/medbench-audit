@@ -647,6 +647,17 @@ export interface DecisionCandidateV3 {
   deployment_profile: string | null;
   deployment_tier: DeploymentTier | null;
   license_spdx: string | null;
+  model_paradigm?: ModelParadigm;
+  decision_primitives?: string[] | null;
+  output_tokens_free?: boolean;
+  aa_decision_index_v2_1?: number | null;
+}
+
+export interface BootstrapWinRowV3 {
+  model_id: string;
+  mean_index: number;
+  p_beats_baseline: number;
+  minimax_regret: number;
 }
 
 export interface DecisionInputsV3 {
@@ -657,7 +668,77 @@ export interface DecisionInputsV3 {
     top_overall_model_id: string | null;
     top_open_weight_model_id: string | null;
   };
+  fixed_ideal_defaults?: Array<{
+    name: string;
+    label: string;
+    weight: number;
+    ideal_best: number;
+    ideal_worst: number;
+    direction: 'benefit' | 'cost';
+  }>;
+  bootstrap_win_probabilities?: {
+    vs_top_overall: Record<string, BootstrapWinRowV3>;
+    vs_top_open_weight: Record<string, BootstrapWinRowV3>;
+  };
   candidates: DecisionCandidateV3[];
+}
+
+export interface DecisionClassifierScoreV3 {
+  benchmark_slug: string;
+  benchmark_name: string;
+  raw_score: number;
+  wilson_ci_low: number | null;
+  wilson_ci_high: number | null;
+  ece: number | null;
+  brier_score: number | null;
+  error_detection_auroc: number | null;
+  overconfident_p1_pct: number | null;
+  option_rotation_flip_pct: number | null;
+  referral_20pct_error_capture_pct: number | null;
+  latency_sec_median: number | null;
+  cost_per_task_usd: number | null;
+  evaluated_at: string;
+  source_url: string | null;
+}
+
+export interface DecisionClassifierProfileV3 {
+  model_id: string;
+  model_name: string;
+  provider: string;
+  release_date: string;
+  open_weight: boolean;
+  license_spdx: string | null;
+  hipaa_baa_posture: HipaaBaaPosture;
+  deployment_profile: string | null;
+  input_cost_per_1m_usd: number | null;
+  output_cost_per_1m_usd: number | null;
+  output_tokens_free: boolean;
+  params_total_b: number | null;
+  params_active_b: number | null;
+  min_vram_gb_bf16: number | null;
+  vision_capable: boolean;
+  decision_primitives: string[];
+  aa_decision_index_v2_1: number | null;
+  source_url: string | null;
+  notes: string | null;
+  calibration_summary: {
+    n_clinical_scores: number;
+    median_ece: number | null;
+    median_brier_score: number | null;
+    median_error_detection_auroc: number | null;
+    median_overconfident_p1_pct: number | null;
+    median_referral_20pct_error_capture_pct: number | null;
+  };
+  clinical_scores: DecisionClassifierScoreV3[];
+}
+
+export interface DecisionClassifiersV3 {
+  schema_version: number;
+  engine_version: string;
+  data_as_of: string;
+  count: number;
+  classifiers: DecisionClassifierProfileV3[];
+  verified_cascade_studies: Array<Record<string, unknown>>;
 }
 
 export interface DqReportV3 {

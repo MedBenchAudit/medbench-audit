@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Award, Cpu, Layers, ShieldCheck } from 'lucide-react';
 import AnalystActionBar from './AnalystActionBar';
 import ParetoScatterSvg, { buildParetoPoint } from './ParetoScatterSvg';
@@ -117,7 +117,32 @@ export default function ModelCompareWorkbench({
 
   const [hipaaOnly, setHipaaOnly] = useState(false);
   const [vram80Only, setVram80Only] = useState(false);
+  const [tierABOnly, setTierABOnly] = useState(false);
+  const [paradigmFilter, setParadigmFilter] = useState<'all' | 'generative_llm' | 'decision_classifier'>('all');
+  const [focusBenchmark, setFocusBenchmark] = useState<string | null>(null);
   const [activeSlice, setActiveSlice] = useState<string>('all');
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const sp = new URLSearchParams(window.location.search);
+    const modelsParam = sp.get('models');
+    if (modelsParam) {
+      const ids = modelsParam
+        .split(',')
+        .map((s) => s.trim())
+        .filter((id) => modelsV2.some((m) => m.id === id));
+      if (ids[0]) setSlotA(ids[0]);
+      if (ids[1]) setSlotB(ids[1]);
+      if (ids[2]) setSlotC(ids[2]);
+    }
+    const bench = sp.get('benchmark');
+    if (bench) setFocusBenchmark(bench);
+    if (sp.get('tier') === 'AB') setTierABOnly(true);
+    const p = sp.get('paradigm');
+    if (p === 'generative_llm' || p === 'decision_classifier' || p === 'all') {
+      setParadigmFilter(p);
+    }
+  }, [modelsV2]);
 
   const modelById = useMemo(() => new Map(modelsV2.map((m) => [m.id, m])), [modelsV2]);
   const rankedById = useMemo(
@@ -171,12 +196,13 @@ export default function ModelCompareWorkbench({
       });
     items.sort(
       (a, b) =>
+        Number(b.bench.slug === focusBenchmark) - Number(a.bench.slug === focusBenchmark) ||
         b.presentCount - a.presentCount ||
         Number(b.isClean) - Number(a.isClean) ||
         a.bench.name.localeCompare(b.bench.name),
     );
     return items;
-  }, [benchmarksV2, selectedSlots, cellScoreMap, trueIndexV2.clean_pool]);
+  }, [benchmarksV2, selectedSlots, cellScoreMap, trueIndexV2.clean_pool, focusBenchmark]);
 
   const paretoPoints = useMemo(() => {
     return rankedList
@@ -246,12 +272,24 @@ export default function ModelCompareWorkbench({
 
   const modelSelectOptions = useMemo(
     () =>
-      [...modelsV2].sort((a, b) => {
-        const ra = rankedById.get(a.id)?.bt_rank ?? 999;
-        const rb = rankedById.get(b.id)?.bt_rank ?? 999;
-        return ra - rb || a.name.localeCompare(b.name);
-      }),
-    [modelsV2, rankedById],
+      [...modelsV2]
+        .filter((m) => {
+          if (paradigmFilter !== 'all') {
+            const mp = (m as ModelV2Entry & { v3?: { model_paradigm?: string } }).v3?.model_paradigm ?? 'generative_llm';
+            if (mp !== paradigmFilter) return false;
+          }
+          if (tierABOnly) {
+            const r = rankedById.get(m.id);
+            if (!r || r.independent_clean_count === 0) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => {
+          const ra = rankedById.get(a.id)?.bt_rank ?? 999;
+          const rb = rankedById.get(b.id)?.bt_rank ?? 999;
+          return ra - rb || a.name.localeCompare(b.name);
+        }),
+    [modelsV2, rankedById, paradigmFilter, tierABOnly],
   );
 
   return (
@@ -267,6 +305,40 @@ export default function ModelCompareWorkbench({
               Head-to-head Bradley-Terry quality, Pareto cost frontier, specialty sub-scorecards,
               and Clean Pool coverage transparency across {modelsV2.length} verified models.
             </p>
+            <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+              <button
+                type="button"
+                aria-pressed={tierABOnly}
+                onClick={() => setTierABOnly((v) => !v)}
+                className={`rounded-full border px-3 py-1 font-semibold ${
+                  tierABOnly
+                    ? 'border-[#0F766E] bg-[#0F766E] text-white'
+                    : 'border-[#CBD5E1] bg-white text-[#475569] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'
+                }`}
+              >
+                Independent Tier A+B Only
+              </button>
+              <select
+                aria-label="Filter models by paradigm"
+                value={paradigmFilter}
+                onChange={(e) =>
+                  setParadigmFilter(
+                    e.target.value as 'all' | 'generative_llm' | 'decision_classifier',
+                  )
+                }
+                className="rounded-full border border-[#CBD5E1] bg-white px-3 py-1 font-semibold text-[#475569] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              >
+                <option value="all">All Paradigms</option>
+                <option value="generative_llm">Generative LLMs</option>
+                <option value="decision_classifier">System One Classifiers</option>
+              </select>
+              <a
+                href={`/decide/?tab=tco&models=${encodeURIComponent(selectedSlots.join(','))}${slotA ? `&baseline=${encodeURIComponent(slotA)}` : ''}`}
+                className="inline-flex items-center gap-1 rounded-full bg-[#0F766E] px-3 py-1 font-semibold text-white no-underline hover:bg-[#0D9488]"
+              >
+                Model TCO &amp; Cascade in /decide/ →
+              </a>
+            </div>
           </div>
           <div className="tnum text-xs font-medium text-[#5A6F7B] dark:text-slate-400">
             {trueIndexV2.ranked_models.length} ranked Clean Pool models ·{' '}

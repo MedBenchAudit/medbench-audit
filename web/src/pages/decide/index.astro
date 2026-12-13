@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DecideWorkbench from '../../components/DecideWorkbench';
+import { compiled } from '../../lib/data';
+import { auditLockfileV2 } from '../../lib/v2Data';
+---
+
+<BaseLayout
+  title="Clinical AI Decision Engine & TCO Simulator — MedBench Audit"
+  description="Rank-reversal-free Fixed-Ideal TOPSIS procurement selector, System One to System Two hybrid cascade simulator, and Expected Clinical Net Benefit TCO calculator."
+>
+  <DecideWorkbench
+    client:load
+    dataAsOf={compiled.meta.data_as_of}
+    treeSha256={auditLockfileV2.registry_tree_sha256}
+  />
+  <p class="mt-6 text-[11px] text-[#64748B] dark:text-slate-400">
+    Dataset &amp; software archived at Zenodo Concept DOI{' '}
+    <a
+      href="https://doi.org/10.5281/zenodo.25037360"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="font-mono font-semibold text-[#0F766E] hover:underline dark:text-teal-300"
+    >
+      10.5281/zenodo.25037360
+    </a>{' '}
+    · Benchmark integrity axes are single-rater audited with a blinded dual-coding IRR protocol queued prior to peer review.
+  </p>
+</BaseLayout>

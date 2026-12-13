@@ -143,7 +143,14 @@ def test_built_dist_zero_legacy_strings_and_zenodo_doi() -> None:
     idx_html = (dist_dir / "index.html").read_text(encoding="utf-8")
     for pat in _LEGACY_MODEL_PATTERNS:
         assert not pat.findall(idx_html), f"Legacy string {pat.pattern!r} in dist/index.html"
-    for route in ("index.html", "observatory/index.html", "compare/index.html"):
+    for route in (
+        "index.html",
+        "observatory/index.html",
+        "compare/index.html",
+        "decide/index.html",
+        "atlas/index.html",
+    ):
+        assert (dist_dir / route).exists(), f"Missing built route {route}"
         html_text = (dist_dir / route).read_text(encoding="utf-8")
         assert "10.5281/zenodo.25037360" in html_text, f"Zenodo DOI missing in {route}"
     for slug in (
@@ -154,7 +161,9 @@ def test_built_dist_zero_legacy_strings_and_zenodo_doi() -> None:
         "meddm-bench",
     ):
         dossier_html = (dist_dir / "benchmarks" / slug / "index.html").read_text(encoding="utf-8")
-        assert 'href="/decide' not in dossier_html, f"Broken /decide link in {slug}"
+        assert f'href="/decide/?benchmark={slug}"' in dossier_html, (
+            f"Missing /decide/ handoff in {slug}"
+        )
         assert "Single-Rater Audit" in dossier_html
         assert "10.5281/zenodo.25037360" in dossier_html
         assert "8-Axis Integrity Rubric Anatomy" in dossier_html

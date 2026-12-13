@@ -9,6 +9,7 @@ import {
   ScanEye,
   Scale,
 } from 'lucide-react';
+import AtlasV3Labs from './AtlasV3Labs';
 import { REPO_URL } from '../lib/config';
 import type {
   BenchmarkEntry,
@@ -99,6 +100,10 @@ export default function SensitivityAtlas({
 }: SensitivityAtlasProps) {
   const [selectedAxis, setSelectedAxis] = useState<'all' | SensitivityAxis>('all');
 
+  const benchmarkNames = useMemo(
+    () => Object.fromEntries(benchmarks.map((b) => [b.slug, b.name])),
+    [benchmarks],
+  );
   const benchBySlug = useMemo(
     () => Object.fromEntries(benchmarks.map((b) => [b.slug, b])),
     [benchmarks],
@@ -480,6 +485,9 @@ export default function SensitivityAtlas({
           );
         })}
       </div>
+
+      {/* v3.0 Psychometrics, System One Calibration & Failure/Variance Labs */}
+      <AtlasV3Labs benchmarkNames={benchmarkNames} />
 
       {/* Methodology & Submission Callout */}
       <section className="glass-card rounded-2xl p-5 sm:p-6">

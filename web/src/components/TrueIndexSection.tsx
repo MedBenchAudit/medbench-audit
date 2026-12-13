@@ -166,6 +166,7 @@ export default function TrueIndexSection({
   const [openWeightOn, setOpenWeightOn] = useState(false);
   const [vramCap, setVramCap] = useState<'all' | 8 | 24 | 80>('all');
   const [cohortFilter, setCohortFilter] = useState<'all' | '2026-frontier' | '2025-baseline'>('all');
+  const [paradigmFilter, setParadigmFilter] = useState<'all' | 'generative_llm' | 'decision_classifier'>('all');
   const [diffDrawerOpen, setDiffDrawerOpen] = useState(false);
   const [hydrated, setHydrated] = useState(false);
 
@@ -197,6 +198,10 @@ export default function TrueIndexSection({
     () => Object.fromEntries(models.map((m) => [m.id, m])),
     [models],
   );
+  const modelV2ById = useMemo(
+    () => Object.fromEntries(modelsV2.map((m) => [m.id, m])),
+    [modelsV2],
+  );
 
   const v1DiffById = useMemo(
     () => Object.fromEntries(v1VsV2Diff.models.map((d) => [d.model_id, d])),
@@ -208,6 +213,11 @@ export default function TrueIndexSection({
 
   const matchesModelFilter = (modelId: string, openWeight: boolean, minVram: number | null) => {
     if (cohortFilter !== 'all' && modelMetaById[modelId]?.cohort !== cohortFilter) return false;
+    if (paradigmFilter !== 'all') {
+      const m2 = modelV2ById[modelId] as (ModelV2Entry & { v3?: { model_paradigm?: string } }) | undefined;
+      const p = m2?.v3?.model_paradigm ?? 'generative_llm';
+      if (p !== paradigmFilter) return false;
+    }
     if (!openWeightOn) return true;
     if (!openWeight) return false;
     if (vramCap === 'all') return true;
@@ -219,7 +229,7 @@ export default function TrueIndexSection({
       activePoolView.ranked_models.filter((r) =>
         matchesModelFilter(r.model_id, r.open_weight, r.min_vram_gb),
       ),
-    [activePoolView, cohortFilter, openWeightOn, vramCap, modelMetaById],
+    [activePoolView, cohortFilter, paradigmFilter, openWeightOn, vramCap, modelMetaById, modelV2ById],
   );
 
   const filteredEmerging = useMemo(
@@ -227,7 +237,7 @@ export default function TrueIndexSection({
       activePoolView.emerging_models.filter((r) =>
         matchesModelFilter(r.model_id, r.open_weight, r.min_vram_gb),
       ),
-    [activePoolView, cohortFilter, openWeightOn, vramCap, modelMetaById],
+    [activePoolView, cohortFilter, paradigmFilter, openWeightOn, vramCap, modelMetaById, modelV2ById],
   );
 
   const examCandidateRows = useMemo(
@@ -360,21 +370,46 @@ export default function TrueIndexSection({
           </p>
         </div>
 
-        <button
-          type="button"
-          data-testid="toggle-v1-v2-diff"
-          aria-expanded={diffDrawerOpen}
-          onClick={() => setDiffDrawerOpen((prev) => !prev)}
-          className={`tactile inline-flex items-center gap-1.5 self-start rounded-xl border px-3 py-1.5 text-xs font-semibold sm:self-auto ${
-            diffDrawerOpen
-              ? 'border-[#0A8A7E]/50 bg-[#E6F7F5] text-[#076E64] dark:border-[#2EE6C5]/40 dark:bg-teal-950/60 dark:text-[#2EE6C5]'
-              : 'border-[#DCE5E6] bg-white text-[#3D515C] hover:border-[#B8C8CA] dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-200'
-          }`}
-        >
-          <GitCompare className="h-3.5 w-3.5" />
-          v1 vs. v2 Methodology Diff (ρ = {v1VsV2Diff.spearman_rho?.toFixed(4) ?? '—'})
-          {diffDrawerOpen ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <a
+            href={`/decide/?${new URLSearchParams({
+              ...(independentOnly ? { tier: 'AB' } : {}),
+              ...(cohortFilter !== 'all' ? { cohort: cohortFilter } : {}),
+              ...(paradigmFilter !== 'all' ? { paradigm: paradigmFilter } : {}),
+            }).toString()}`}
+            className="tactile inline-flex items-center gap-1.5 rounded-xl bg-[#0F766E] px-3 py-1.5 text-xs font-semibold text-white no-underline hover:bg-[#0D9488]"
+          >
+            Simulate Cohort in /decide/ →
+          </a>
+          {filteredRanked.length >= 2 && (
+            <a
+              href={`/compare/?models=${encodeURIComponent(
+                filteredRanked
+                  .slice(0, 3)
+                  .map((r) => r.model_id)
+                  .join(','),
+              )}`}
+              className="tactile inline-flex items-center gap-1.5 rounded-xl border border-[#DCE5E6] bg-white px-3 py-1.5 text-xs font-semibold text-[#0F766E] no-underline hover:border-[#0A8A7E] dark:border-white/15 dark:bg-[#0C1620] dark:text-[#2EE6C5]"
+            >
+              Compare Top {Math.min(3, filteredRanked.length)} in /compare/ →
+            </a>
+          )}
+          <button
+            type="button"
+            data-testid="toggle-v1-v2-diff"
+            aria-expanded={diffDrawerOpen}
+            onClick={() => setDiffDrawerOpen((prev) => !prev)}
+            className={`tactile inline-flex items-center gap-1.5 self-start rounded-xl border px-3 py-1.5 text-xs font-semibold sm:self-auto ${
+              diffDrawerOpen
+                ? 'border-[#0A8A7E]/50 bg-[#E6F7F5] text-[#076E64] dark:border-[#2EE6C5]/40 dark:bg-teal-950/60 dark:text-[#2EE6C5]'
+                : 'border-[#DCE5E6] bg-white text-[#3D515C] hover:border-[#B8C8CA] dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-200'
+            }`}
+          >
+            <GitCompare className="h-3.5 w-3.5" />
+            v1 vs. v2 Methodology Diff (ρ = {v1VsV2Diff.spearman_rho?.toFixed(4) ?? '—'})
+            {diffDrawerOpen ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+          </button>
+        </div>
       </div>
 
       {/* Filter & Pool Control Bar */}
@@ -439,6 +474,21 @@ export default function TrueIndexSection({
                 </button>
               ))}
             </div>
+
+            <select
+              aria-label="Filter ranked models by paradigm"
+              value={paradigmFilter}
+              onChange={(e) =>
+                setParadigmFilter(
+                  e.target.value as 'all' | 'generative_llm' | 'decision_classifier',
+                )
+              }
+              className="rounded-lg border border-[#DCE5E6] bg-white px-2.5 py-1 text-xs font-medium text-[#3D515C] dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-200"
+            >
+              <option value="all">All Paradigms</option>
+              <option value="generative_llm">Generative LLMs</option>
+              <option value="decision_classifier">System One Classifiers</option>
+            </select>
 
             <div className="surface-inset inline-flex items-center rounded-xl p-0.5 text-xs">
               {(

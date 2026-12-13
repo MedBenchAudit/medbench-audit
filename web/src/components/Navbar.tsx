@@ -12,6 +12,7 @@ const LINKS = [
   { href: '/', label: 'Home' },
   { href: '/observatory/', label: 'Observatory' },
   { href: '/compare/', label: 'Compare' },
+  { href: '/decide/', label: 'Decide' },
   { href: '/atlas/', label: 'Atlas' },
   { href: '/picker/', label: 'Picker' },
   { href: '/graveyard/', label: 'Graveyard' },
