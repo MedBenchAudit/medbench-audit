@@ -201,7 +201,7 @@ def test_real_registry_tiers_and_end_to_end_build(tmp_path: Path) -> None:
     counts = write_outputs(compiled, scenarios_bundle, out1)
     write_outputs(compiled, scenarios_bundle, out2)
 
-    assert counts == {"benchmarks": 38, "badges": 38, "scenarios": 80, "sitemap_urls": 49}
+    assert counts == {"benchmarks": 38, "badges": 38, "scenarios": 80, "sitemap_urls": 50}
     compiled_path = out1 / "src" / "data" / "compiled.json"
     compiled_bytes = compiled_path.read_bytes()
     assert len(gzip.compress(compiled_bytes)) < 150 * 1024
@@ -245,7 +245,7 @@ def test_real_registry_tiers_and_end_to_end_build(tmp_path: Path) -> None:
         elem.text
         for elem in sitemap_root.findall(f"{url_ns}url/{url_ns}loc")
     ]
-    assert len(locs) == 49
+    assert len(locs) == 50
     assert "https://medbenchaudit.org/" in locs
     assert "https://medbenchaudit.org/observatory/" in locs
     assert "https://medbenchaudit.org/compare/" in locs

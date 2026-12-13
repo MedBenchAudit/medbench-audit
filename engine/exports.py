@@ -1335,6 +1335,7 @@ def write_outputs(
         "/disputes/",
         "/atlas/",
         "/data/",
+        "/workbench/",
         "/picker/",
         "/graveyard/",
         "/methodology/",

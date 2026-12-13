@@ -1711,6 +1711,16 @@ def _build_openapi_spec(engine_ver: str) -> dict[str, Any]:
             "Chronological Frontier SOTA Envelopes & Quarterly Velocity",
             "application/json",
         ),
+        (
+            "/api/v3/reproducibility/medbench_audit_v3_reproduce.ipynb",
+            "Hash-Pinned Jupyter Notebook Reproducing MedBench Audit v3 Analytics",
+            "application/x-ipynb+json",
+        ),
+        (
+            "/api/v3/reproducibility/medbench_audit_v3_reproduce.R",
+            "Hash-Pinned R Script Reproducing MedBench Audit v3 Analytics",
+            "text/plain",
+        ),
         ("/api/v3/openapi.json", "OpenAPI 3.1.0 Specification", "application/json"),
     ]
     for tname in (
@@ -1866,6 +1876,263 @@ def _write_manifests(
     (manifests_dir / "bigquery_ddl.sql").write_text("\n".join(bq_lines), encoding="utf-8")
 
 
+def _write_reproducibility_scripts(
+    repro_dir: Path,
+    *,
+    engine_ver: str,
+    data_as_of: str,
+    tree_sha: str,
+) -> None:
+    """Emit hash-pinned .ipynb and .R reproducibility scripts under /api/v3/reproducibility/."""
+    repro_dir.mkdir(parents=True, exist_ok=True)
+
+    def _cell_lines(text: str) -> list[str]:
+        return [line + "\n" for line in text.splitlines()]
+
+    md_cell = "\n".join(
+        [
+            f"# MedBench Audit v{engine_ver} — Reproducibility Notebook",
+            "",
+            f"- **Snapshot Date:** `{data_as_of}`",
+            f"- **Evergreen Zenodo Concept DOI:** `https://doi.org/{_ZENODO_CONCEPT_DOI}`",
+            f"- **Pinned Registry Tree SHA-256:** `{tree_sha}`",
+            "- **Licenses:** MIT (engine/scripts) · CC-BY-4.0 (registry & Parquet data)",
+            "- **Scope Note:** Zenodo `10.5281/zenodo.25037360` is the software/dataset archive; ",
+            "rubric weights/inclusion were not preregistered under OSF `10.17605/OSF.IO/JZDVN`.",
+        ]
+    )
+
+    py_verify = "\n".join(
+        [
+            "import json",
+            "import urllib.request",
+            "",
+            f'PINNED_TREE_SHA256 = "{tree_sha}"',
+            f'INDEX_URL = "{_SITE_ORIGIN}/api/v3/index.json"',
+            "with urllib.request.urlopen(INDEX_URL, timeout=20) as r:",
+            "    idx = json.loads(r.read().decode('utf-8'))",
+            "live_sha = idx['registry_tree_sha256']",
+            "print('Engine:', idx['engine_version'], '| Snapshot:', idx['data_as_of'])",
+            "print('Live tree SHA-256:', live_sha)",
+            "assert live_sha == PINNED_TREE_SHA256, (",
+            "    f'Hash mismatch: {live_sha} != {PINNED_TREE_SHA256}'",
+            ")",
+        ]
+    )
+
+    py_mount = "\n".join(
+        [
+            "import duckdb",
+            "",
+            "con = duckdb.connect(':memory:')",
+            "con.execute('INSTALL httpfs; LOAD httpfs;')",
+            "tables = [",
+            "    'dim_models',",
+            "    'dim_benchmarks',",
+            "    'fact_scores',",
+            "    'fact_claims_vs_replications',",
+            "    'fact_failure_modes',",
+            "]",
+            "for t in tables:",
+            f"    url = f'{_SITE_ORIGIN}/api/v3/warehouse/{{t}}.parquet'",
+            "    con.execute(",
+            "        f\"CREATE OR REPLACE VIEW {t} AS SELECT * FROM read_parquet('{url}');\"",
+            "    )",
+            "    cnt = con.execute(f'SELECT COUNT(*) FROM {t}').fetchone()[0]",
+            "    print(f'{t}: {cnt} rows')",
+            "",
+            "# Foreign-key integrity check",
+            "fk_m = con.execute(",
+            "    'SELECT COUNT(*) FROM fact_scores s LEFT JOIN dim_models m USING (model_id) '",
+            "    'WHERE m.model_id IS NULL'",
+            ").fetchone()[0]",
+            "fk_b = con.execute(",
+            "    'SELECT COUNT(*) FROM fact_scores s '",
+            "    'LEFT JOIN dim_benchmarks b USING (benchmark_slug) '",
+            "    'WHERE b.benchmark_slug IS NULL'",
+            ").fetchone()[0]",
+            "assert fk_m == 0 and fk_b == 0, f'FK violations: models={fk_m}, benchmarks={fk_b}'",
+        ]
+    )
+
+    py_analyses = "\n".join(
+        [
+            "# 1. Tier A+B Independent Binomial Leaderboard (metric_family quarantine)",
+            "q_binom = '''",
+            "SELECT s.model_id, COUNT(*) AS n_suites, ROUND(AVG(s.raw_score), 2) AS mean_score",
+            "FROM fact_scores s",
+            "JOIN dim_benchmarks b USING (benchmark_slug)",
+            "WHERE s.evidence_tier IN ('A', 'B') AND b.metric_family = 'binomial_proportion'",
+            "GROUP BY 1 HAVING COUNT(*) >= 3 ORDER BY mean_score DESC LIMIT 15",
+            "'''",
+            "print('=== Tier A+B Binomial (>=3 suites) ===')",
+            "print(con.execute(q_binom).df().to_string(index=False))",
+            "",
+            "# 2. Contamination Timing Split",
+            "print('\\n=== Contamination Split ===')",
+            "q_contam = (",
+            "    'SELECT contamination_window, COUNT(*) AS n FROM fact_scores '",
+            "    'GROUP BY 1 ORDER BY 2 DESC'",
+            ")",
+            "print(con.execute(q_contam).df().to_string(index=False))",
+            "",
+            "# 3. System One Calibration Summary",
+            "q_cal = '''",
+            "SELECT m.model_name, s.benchmark_slug, s.raw_score, s.ece,",
+            "       s.brier_score, s.option_rotation_flip_pct",
+            "FROM fact_scores s JOIN dim_models m USING (model_id)",
+            "WHERE m.model_paradigm = 'decision_classifier' AND s.ece IS NOT NULL",
+            "ORDER BY s.ece ASC",
+            "'''",
+            "print('\\n=== System One Calibration ===')",
+            "print(con.execute(q_cal).df().to_string(index=False))",
+            "",
+            "# 4. Within-Benchmark Open-Weight vs Proprietary Gaps (same metric_family)",
+            "q_gaps = '''",
+            "SELECT s.benchmark_slug, b.metric_family,",
+            "  MAX(CASE WHEN NOT m.open_weight THEN s.raw_score END) AS best_prop,",
+            "  MAX(CASE WHEN m.open_weight THEN s.raw_score END) AS best_open,",
+            "  ROUND(",
+            "    MAX(CASE WHEN NOT m.open_weight THEN s.raw_score END)",
+            "    - MAX(CASE WHEN m.open_weight THEN s.raw_score END),",
+            "    2",
+            "  ) AS gap_pp",
+            "FROM fact_scores s",
+            "JOIN dim_models m USING (model_id)",
+            "JOIN dim_benchmarks b USING (benchmark_slug)",
+            "GROUP BY 1, 2 HAVING best_prop IS NOT NULL AND best_open IS NOT NULL",
+            "ORDER BY gap_pp ASC",
+            "'''",
+            "print('\\n=== Open-Weight vs Proprietary Within-Benchmark Gaps ===')",
+            "print(con.execute(q_gaps).df().to_string(index=False))",
+        ]
+    )
+
+    py_psy = "\n".join(
+        [
+            "import json",
+            "import urllib.request",
+            "",
+            f'PSY_URL = "{_SITE_ORIGIN}/api/v3/psychometrics.json"',
+            "with urllib.request.urlopen(PSY_URL, timeout=20) as r:",
+            "    psy = json.loads(r.read().decode('utf-8'))",
+            "dc = psy['dense_core_pca']",
+            "sp = psy['latent_factor_pca']",
+            "print(",
+            "    'dense_core_pca:', dc['pca_status'], dc['n_models'], 'x',",
+            "    dc['n_benchmarks'], 'var=', dc['explained_variance_ratio'],",
+            "    'imputed=', dc['imputed_cell_fraction'],",
+            ")",
+            "print(",
+            "    'latent_factor_pca:', sp['pca_status'],",
+            "    'imputed=', sp['imputed_cell_fraction'], 'reason=', sp.get('reason'),",
+            ")",
+        ]
+    )
+
+    notebook = {
+        "nbformat": 4,
+        "nbformat_minor": 5,
+        "metadata": {
+            "kernelspec": {
+                "display_name": "Python 3",
+                "language": "python",
+                "name": "python3",
+            },
+            "language_info": {"name": "python", "version": "3.11"},
+        },
+        "cells": [
+            {
+                "cell_type": "markdown",
+                "metadata": {},
+                "source": _cell_lines(md_cell),
+            },
+            {
+                "cell_type": "code",
+                "execution_count": None,
+                "metadata": {},
+                "outputs": [],
+                "source": _cell_lines(py_verify),
+            },
+            {
+                "cell_type": "code",
+                "execution_count": None,
+                "metadata": {},
+                "outputs": [],
+                "source": _cell_lines(py_mount),
+            },
+            {
+                "cell_type": "code",
+                "execution_count": None,
+                "metadata": {},
+                "outputs": [],
+                "source": _cell_lines(py_analyses),
+            },
+            {
+                "cell_type": "code",
+                "execution_count": None,
+                "metadata": {},
+                "outputs": [],
+                "source": _cell_lines(py_psy),
+            },
+        ],
+    }
+    _write_json(repro_dir / "medbench_audit_v3_reproduce.ipynb", notebook)
+
+    r_lines = [
+        f"# MedBench Audit v{engine_ver} — Hash-Pinned R Reproducibility Script",
+        f"# Snapshot Date: {data_as_of}",
+        f"# Evergreen Zenodo Concept DOI: https://doi.org/{_ZENODO_CONCEPT_DOI}",
+        f"# Pinned Registry Tree SHA-256: {tree_sha}",
+        "# Licenses: MIT (code) / CC-BY-4.0 (data)",
+        "",
+        "library(DBI)",
+        "library(duckdb)",
+        "library(jsonlite)",
+        "",
+        f'pinned_sha <- "{tree_sha}"',
+        f'idx <- fromJSON("{_SITE_ORIGIN}/api/v3/index.json")',
+        "stopifnot(identical(idx$registry_tree_sha256, pinned_sha))",
+        (
+            'cat(sprintf("Verified MedBench Audit v%s (%s) tree=%s\\n", '
+            "idx$engine_version, idx$data_as_of, pinned_sha))"
+        ),
+        "",
+        "con <- dbConnect(duckdb::duckdb())",
+        'dbExecute(con, "INSTALL httpfs; LOAD httpfs;")',
+        "",
+        "tables <- c(",
+        '  "dim_models",',
+        '  "dim_benchmarks",',
+        '  "fact_scores",',
+        '  "fact_claims_vs_replications",',
+        '  "fact_failure_modes"',
+        ")",
+        "for (t in tables) {",
+        f'  url <- sprintf("{_SITE_ORIGIN}/api/v3/warehouse/%s.parquet", t)',
+        (
+            '  dbExecute(con, sprintf("CREATE OR REPLACE VIEW %s AS '
+            "SELECT * FROM read_parquet('%s');\", t, url))"
+        ),
+        "}",
+        "",
+        'summary_df <- dbGetQuery(con, "',
+        "  SELECT b.metric_family, s.contamination_window, COUNT(*) AS n_scores,",
+        "         ROUND(AVG(s.raw_score), 2) AS mean_raw_score",
+        "  FROM fact_scores s",
+        "  JOIN dim_benchmarks b USING (benchmark_slug)",
+        "  WHERE s.evidence_tier IN ('A', 'B')",
+        "  GROUP BY 1, 2",
+        "  ORDER BY 1, 2",
+        '")',
+        "print(summary_df)",
+        "dbDisconnect(con, shutdown = TRUE)",
+    ]
+    (repro_dir / "medbench_audit_v3_reproduce.R").write_text(
+        "\n".join(r_lines) + "\n", encoding="utf-8"
+    )
+
+
 def write_v3_outputs(
     compiled: dict[str, Any],
     web_dir: Path,
@@ -2008,6 +2275,13 @@ def write_v3_outputs(
 
     openapi_spec = _build_openapi_spec(engine_ver)
     _write_manifests(manifests_dir, table_specs)
+    tree_sha = str((lockfile or {}).get("registry_tree_sha256", "unknown"))
+    _write_reproducibility_scripts(
+        v3_dir / "reproducibility",
+        engine_ver=engine_ver,
+        data_as_of=compiled["meta"]["data_as_of"],
+        tree_sha=tree_sha,
+    )
 
     index_payload = {
         "schema_version": 3,
@@ -2041,6 +2315,10 @@ def write_v3_outputs(
             "duckdb_init": "/api/v3/manifests/duckdb_init.sql",
             "snowflake_ddl": "/api/v3/manifests/snowflake_ddl.sql",
             "bigquery_ddl": "/api/v3/manifests/bigquery_ddl.sql",
+        },
+        "reproducibility": {
+            "notebook_ipynb": "/api/v3/reproducibility/medbench_audit_v3_reproduce.ipynb",
+            "r_script": "/api/v3/reproducibility/medbench_audit_v3_reproduce.R",
         },
     }
 

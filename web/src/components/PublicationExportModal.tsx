@@ -420,6 +420,31 @@ export default function PublicationExportModal({
               <div className="rounded-2xl border border-[#DCE5E6] bg-[#F5F8F8] p-4 text-sm leading-relaxed text-[#08131A] dark:border-white/10 dark:bg-[#070F16] dark:text-slate-200">
                 {methodsParagraph}
               </div>
+              <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
+                <span className="font-semibold text-[#5E7077] dark:text-slate-400">
+                  Reproducibility Kits:
+                </span>
+                <a
+                  href="/api/v3/reproducibility/medbench_audit_v3_reproduce.ipynb"
+                  download
+                  className="rounded-lg border border-[#DCE5E6] bg-white px-2.5 py-1 font-mono text-[11px] font-semibold text-[#0F766E] no-underline hover:border-[#0F766E] dark:border-white/15 dark:bg-[#0C1721] dark:text-[#2DD4BF]"
+                >
+                  .ipynb Notebook
+                </a>
+                <a
+                  href="/api/v3/reproducibility/medbench_audit_v3_reproduce.R"
+                  download
+                  className="rounded-lg border border-[#DCE5E6] bg-white px-2.5 py-1 font-mono text-[11px] font-semibold text-[#0F766E] no-underline hover:border-[#0F766E] dark:border-white/15 dark:bg-[#0C1721] dark:text-[#2DD4BF]"
+                >
+                  .R Script
+                </a>
+                <a
+                  href="/workbench/"
+                  className="rounded-lg border border-[#DCE5E6] bg-white px-2.5 py-1 font-mono text-[11px] font-semibold text-[#08131A] no-underline hover:border-[#0F766E] dark:border-white/15 dark:bg-[#0C1721] dark:text-slate-200"
+                >
+                  Open /workbench/ SQL Lab →
+                </a>
+              </div>
             </div>
           )}
         </div>

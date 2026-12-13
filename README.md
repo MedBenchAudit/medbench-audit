@@ -43,6 +43,14 @@ npm run check
 npm run build
 ```
 
+### SQL Workbench & Reproducibility
+
+Explore the live star-schema Parquet warehouse (`dim_models`, `dim_benchmarks`, `fact_scores`, `fact_claims_vs_replications`, `fact_failure_modes`) directly in your browser with lazy-loaded DuckDB-Wasm at `/workbench/`, or run the hash-pinned reproducibility kits locally:
+
+- **Interactive Browser SQL Lab:** `https://medbenchaudit.org/workbench/`
+- **Python Jupyter Notebook:** [`medbench_audit_v3_reproduce.ipynb`](https://medbenchaudit.org/api/v3/reproducibility/medbench_audit_v3_reproduce.ipynb)
+- **R Reproduction Script:** [`medbench_audit_v3_reproduce.R`](https://medbenchaudit.org/api/v3/reproducibility/medbench_audit_v3_reproduce.R)
+
 ### Environment Variables (Forks & Deployments)
 
 - `PUBLIC_REPO_URL`: Set to your repository URL (defaults to `https://github.com/MedBenchAudit/medbench-audit`) so "Dispute This Audit" links target your fork.

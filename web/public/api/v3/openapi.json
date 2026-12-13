@@ -236,6 +236,40 @@
         }
       }
     },
+    "/api/v3/reproducibility/medbench_audit_v3_reproduce.ipynb": {
+      "get": {
+        "summary": "Hash-Pinned Jupyter Notebook Reproducing MedBench Audit v3 Analytics",
+        "responses": {
+          "200": {
+            "description": "Static artifact served over CDN (application/x-ipynb+json).",
+            "content": {
+              "application/x-ipynb+json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/reproducibility/medbench_audit_v3_reproduce.R": {
+      "get": {
+        "summary": "Hash-Pinned R Script Reproducing MedBench Audit v3 Analytics",
+        "responses": {
+          "200": {
+            "description": "Static artifact served over CDN (text/plain).",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v3/openapi.json": {
       "get": {
         "summary": "OpenAPI 3.1.0 Specification",

@@ -235,6 +235,26 @@ export default function DataHubInteractive({
             >
               bigquery_ddl.sql
             </a>
+            <a
+              href="/api/v3/reproducibility/medbench_audit_v3_reproduce.ipynb"
+              download
+              className="rounded-lg border border-[#0A8A7E]/40 bg-[#0A8A7E]/10 px-2.5 py-1 text-[#076E64] no-underline hover:bg-[#0A8A7E]/20 dark:border-[#2EE6C5]/40 dark:bg-[#2EE6C5]/10 dark:text-[#2EE6C5]"
+            >
+              reproduce.ipynb
+            </a>
+            <a
+              href="/api/v3/reproducibility/medbench_audit_v3_reproduce.R"
+              download
+              className="rounded-lg border border-[#0A8A7E]/40 bg-[#0A8A7E]/10 px-2.5 py-1 text-[#076E64] no-underline hover:bg-[#0A8A7E]/20 dark:border-[#2EE6C5]/40 dark:bg-[#2EE6C5]/10 dark:text-[#2EE6C5]"
+            >
+              reproduce.R
+            </a>
+            <a
+              href="/workbench/"
+              className="rounded-lg bg-[#0A8A7E] px-2.5 py-1 text-white no-underline hover:bg-[#076E64] dark:bg-[#2EE6C5] dark:text-[#061319]"
+            >
+              /workbench/ SQL Lab
+            </a>
             <button
               type="button"
               onClick={handleCopyDuck}

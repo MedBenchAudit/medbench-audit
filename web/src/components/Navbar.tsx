@@ -15,6 +15,7 @@ const LINKS = [
   { href: '/decide/', label: 'Decide' },
   { href: '/atlas/', label: 'Atlas' },
   { href: '/data/', label: 'Data & API' },
+  { href: '/workbench/', label: 'Workbench' },
   { href: '/methodology/', label: 'Methodology' },
 ];
 

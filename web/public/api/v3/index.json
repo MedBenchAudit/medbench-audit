@@ -46,5 +46,9 @@
     "duckdb_init": "/api/v3/manifests/duckdb_init.sql",
     "snowflake_ddl": "/api/v3/manifests/snowflake_ddl.sql",
     "bigquery_ddl": "/api/v3/manifests/bigquery_ddl.sql"
+  },
+  "reproducibility": {
+    "notebook_ipynb": "/api/v3/reproducibility/medbench_audit_v3_reproduce.ipynb",
+    "r_script": "/api/v3/reproducibility/medbench_audit_v3_reproduce.R"
   }
 }

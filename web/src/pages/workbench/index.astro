@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SqlWorkbench from '../../components/SqlWorkbench';
+import { dqReportV3, v3Index } from '../../lib/v3Data';
+---
+
+<BaseLayout
+  title="DuckDB-Wasm SQL Workbench & Reproducibility Lab — MedBench Audit"
+  description="Zero-backend browser SQL workbench running DuckDB-Wasm directly over MedBench Audit v3 Star-Schema Parquet tables."
+>
+  <section class="mb-6 space-y-2">
+    <h1 class="font-display text-3xl font-extrabold tracking-tight text-[#08131A] sm:text-4xl dark:text-white">
+      DuckDB-Wasm SQL Workbench
+    </h1>
+    <p class="max-w-3xl text-sm text-[#3D515C] sm:text-base dark:text-slate-400">
+      Query all 5 MedBench Audit v3 Star-Schema Parquet tables directly in your browser using lazy-loaded DuckDB-Wasm — zero server backend, zero cookies, and hash-pinned Jupyter/R reproducibility.
+    </p>
+  </section>
+
+  <SqlWorkbench
+    client:only="react"
+    engineVersion={v3Index.engine_version}
+    dataAsOf={dqReportV3.generated_at}
+    treeSha256={v3Index.registry_tree_sha256}
+    dqPassed={dqReportV3.dq_passed}
+    tableCounts={dqReportV3.table_row_counts}
+  />
+</BaseLayout>
