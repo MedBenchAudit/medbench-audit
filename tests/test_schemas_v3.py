@@ -305,3 +305,47 @@ def test_live_registry_v3_and_claims_loading(tmp_path: Path) -> None:
     )
     with pytest.raises(RegistryError):
         load_registry(tmp_path)
+
+
+def test_decision_classifier_schema_and_calibration_fields() -> None:
+    dc_ext = ModelV3Extension.model_validate(
+        {
+            "deployment_profile": "api_non_baa",
+            "model_paradigm": "decision_classifier",
+            "decision_primitives": ["choice", "score", "noul"],
+            "output_tokens_free": True,
+            "aa_decision_index_v2_1": 66.23,
+        }
+    )
+    assert dc_ext.model_paradigm == "decision_classifier"
+    assert dc_ext.output_tokens_free is True
+
+    with pytest.raises(ValidationError):
+        ModelV3Extension.model_validate(
+            {
+                "deployment_profile": "api_non_baa",
+                "model_paradigm": "decision_classifier",
+                "decision_primitives": ["choice", "choice"],
+            }
+        )
+
+    with pytest.raises(ValidationError):
+        ModelV3Extension.model_validate(
+            {
+                "deployment_profile": "api_non_baa",
+                "aa_decision_index_v2_1": 105.0,
+            }
+        )
+
+    rec = ScoreRecordV3.model_validate(
+        _score_v3_dict(
+            ece=0.009,
+            brier_score=0.278,
+            error_detection_auroc=0.899,
+            overconfident_p1_pct=33.4,
+            option_rotation_flip_pct=3.2,
+            referral_20pct_error_capture_pct=71.6,
+        )
+    )
+    assert rec.ece == 0.009
+    assert rec.referral_20pct_error_capture_pct == 71.6

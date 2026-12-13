@@ -1,0 +1,43 @@
+schema_version: 2
+id: convai-laya
+name: Laya (ModernBERT-large)
+developer: Embedding Space
+open_weight: true
+license: Apache 2.0
+parameter_count_b: 0.421
+vram_gb: 4
+vram_basis: ModernBERT-large 395M backbone + decision head (~421M total; 32.8 ms GPU)
+input_modalities:
+- text
+- image
+release_date: '2026-11-01'
+homepage_url: https://huggingface.co/convaiinnovations/laya
+cohort: 2026-frontier
+input_cost_per_1m_usd: null
+output_cost_per_1m_usd: 0.0
+hipaa_baa_posture: self_host_only
+deployment_tier: open_weights_single_gpu
+license_spdx: Apache-2.0
+verification_status: verified
+source_url: https://doi.org/10.20944/preprints202611.0781.v1
+notes: Open-weight 421M non-autoregressive System One decision model trained via RLCD; 32.8 ms GPU latency,
+  CPU-trainable, 100+ languages.
+v3:
+  params_total_b: 0.421
+  params_active_b: null
+  min_ram_gb_quantized: 2.0
+  min_vram_gb_bf16: 2.0
+  recommended_gpu_count: 1
+  throughput_tok_per_sec: null
+  vision_capable: true
+  tool_calling_capable: false
+  deployment_profile: edge_local
+  effective_from: '2026-11-01'
+  effective_to: null
+  model_paradigm: decision_classifier
+  decision_primitives:
+  - choice
+  - score
+  - noul
+  output_tokens_free: true
+  aa_decision_index_v2_1: null

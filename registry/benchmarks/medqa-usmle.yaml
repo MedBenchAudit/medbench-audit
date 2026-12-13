@@ -100,7 +100,7 @@ saturation:
   noise_ceiling_high: null
   human_baseline: null
   human_baseline_label: null
-  latest_sota: 93.3
+  latest_sota: 96.9
   trajectory:
   - date: '2025-03-10'
     sota: 76.8
@@ -112,6 +112,11 @@ saturation:
     model: o3
     verification_status: verified
     source_url: https://arxiv.org/html/2507.05201v3
+  - date: '2026-11-29'
+    sota: 96.9
+    model: Gemini 3.8 Flash
+    verification_status: verified
+    source_url: https://doi.org/10.12701/jyms.2026.43.80
   verification_status: verified
   saturated_override: true
 saturation_history:
@@ -123,6 +128,10 @@ saturation_history:
   model_id: o3
   score_pct: 93.3
   source_url: https://arxiv.org/html/2507.05201v3
+- date: '2026-11-29'
+  model_id: gemini-3-8-flash
+  score_pct: 96.9
+  source_url: https://doi.org/10.12701/jyms.2026.43.80
 timeline:
 - date: 2020-09
   type: release

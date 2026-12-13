@@ -116,7 +116,7 @@
     "noise_ceiling_high": null,
     "human_baseline": null,
     "human_baseline_label": null,
-    "latest_sota": 93.3,
+    "latest_sota": 96.9,
     "saturated_override": true,
     "trajectory": [
       {
@@ -132,6 +132,13 @@
         "model": "o3",
         "verification_status": "verified",
         "source_url": "https://arxiv.org/html/2507.05201v3"
+      },
+      {
+        "date": "2026-11-29",
+        "sota": 96.9,
+        "model": "Gemini 3.8 Flash",
+        "verification_status": "verified",
+        "source_url": "https://doi.org/10.12701/jyms.2026.43.80"
       }
     ],
     "verification_status": "verified"
@@ -248,6 +255,12 @@
       "model_id": "o3",
       "score_pct": 93.3,
       "source_url": "https://arxiv.org/html/2507.05201v3"
+    },
+    {
+      "date": "2026-11-29",
+      "model_id": "gemini-3-8-flash",
+      "score_pct": 96.9,
+      "source_url": "https://doi.org/10.12701/jyms.2026.43.80"
     }
   ],
   "v3": {
@@ -274,7 +287,7 @@
     ],
     "health_status": "SATURATED",
     "contaminated": true,
-    "latest_sota": 93.3,
+    "latest_sota": 96.9,
     "saturation_threshold": null,
     "saturated_date": "2026-10-30",
     "max_harness_discrepancy_pp": 2.1,
@@ -282,9 +295,9 @@
       "Vetoed",
       "Saturated"
     ],
-    "rank": 31,
+    "rank": 34,
     "default_pool": "exposed",
-    "n_scored": 12
+    "n_scored": 20
   },
   "bibtex": "@misc{medqa_usmle_2020,\n  title = {What Disease does this Patient Have? A Large-scale Open Domain Question Answering Dataset from Medical Exams},\n  author = {Di Jin and Eileen Pan and Nassim Oufattole and Wei-Hung Weng and Hanyi Fang and Peter Szolovits},\n  year = {2020},\n  eprint = {2009.13081},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2009.13081},\n}"
 }

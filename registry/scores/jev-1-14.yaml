@@ -1,0 +1,40 @@
+schema_version: 2
+model_id: jev-1-14
+records:
+- benchmark_slug: meddm-bench
+  raw_score: 72.98
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: 4-Task Clinical Risk Mean AUROC (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: other
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: MedDM-Bench Authors
+  latency_sec_median: 0.53
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2612.05872
+  notes: Mean across ED criticality (0.763, BS 0.315), 72h return (0.577, BS 0.331), inpatient mortality
+    (0.881, BS 0.190), ICU after 24h (0.698, BS 0.275).
+  evidence_tier: B
+  sample_size_n: null
+  pass_at_1: null
+  pass_k_reliability: null
+  pass_k_value: null
+  reasoning_tokens_median: null
+  answer_tokens_median: null
+  eval_protocol:
+    scaffold_type: single_turn
+  failure_modes: null
+  ece: null
+  brier_score: 0.278
+  error_detection_auroc: null
+  overconfident_p1_pct: null
+  option_rotation_flip_pct: null
+  referral_20pct_error_capture_pct: null

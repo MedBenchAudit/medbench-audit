@@ -266,9 +266,9 @@
       "Vetoed",
       "Saturated"
     ],
-    "rank": 33,
+    "rank": 36,
     "default_pool": "exposed",
-    "n_scored": 12
+    "n_scored": 14
   },
   "bibtex": "@misc{pubmedqa_2019,\n  title = {PubMedQA: A Dataset for Biomedical Research Question Answering},\n  author = {Qiao Jin and Bhuwan Dhingra and Zhengping Liu and William W. Cohen and Xinghua Lu},\n  year = {2019},\n  eprint = {1909.06146},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/1909.06146},\n}"
 }

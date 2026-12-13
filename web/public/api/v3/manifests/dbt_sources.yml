@@ -70,6 +70,18 @@ sources:
       description: Validity window start date (YYYY-MM-DD).
     - name: effective_to
       description: Validity window end date (YYYY-MM-DD).
+    - name: model_paradigm
+      description: 'Model paradigm: generative_llm, decision_classifier, or hybrid_router.'
+      tests:
+      - not_null
+    - name: decision_primitives
+      description: Comma-separated supported decision primitives (choice,score,noul,bbox,number,span).
+    - name: output_tokens_free
+      description: True when output tokens carry zero API charge (single-pass decision models).
+      tests:
+      - not_null
+    - name: aa_decision_index_v2_1
+      description: Artificial Analysis Decision Index v2.1 score (0-100).
   - name: dim_benchmarks
     columns:
     - name: benchmark_slug
@@ -219,6 +231,18 @@ sources:
       description: EvalProtocol interaction scaffold.
     - name: protocol_judge_model_id
       description: EvalProtocol LLM judge model ID.
+    - name: ece
+      description: Expected Calibration Error (0.0-1.0, lower is better).
+    - name: brier_score
+      description: Proper Brier score (0.0-2.0, lower is better).
+    - name: error_detection_auroc
+      description: AUROC of confidence/probability for separating correct vs incorrect answers.
+    - name: overconfident_p1_pct
+      description: Percentage of answers assigned probability P = 1.0.
+    - name: option_rotation_flip_pct
+      description: Answer instability (%) under MCQ option-order permutation.
+    - name: referral_20pct_error_capture_pct
+      description: Share (%) of total errors captured in the least-confident 20% bracket.
   - name: fact_claims_vs_replications
     columns:
     - name: record_id

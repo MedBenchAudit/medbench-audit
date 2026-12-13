@@ -128,6 +128,58 @@
           ],
           "default": null,
           "title": "Effective To"
+        },
+        "model_paradigm": {
+          "default": "generative_llm",
+          "enum": [
+            "generative_llm",
+            "decision_classifier",
+            "hybrid_router"
+          ],
+          "title": "Model Paradigm",
+          "type": "string"
+        },
+        "decision_primitives": {
+          "anyOf": [
+            {
+              "items": {
+                "enum": [
+                  "choice",
+                  "score",
+                  "noul",
+                  "bbox",
+                  "number",
+                  "span"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Decision Primitives"
+        },
+        "output_tokens_free": {
+          "default": false,
+          "title": "Output Tokens Free",
+          "type": "boolean"
+        },
+        "aa_decision_index_v2_1": {
+          "anyOf": [
+            {
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Aa Decision Index V2 1"
         }
       },
       "required": [

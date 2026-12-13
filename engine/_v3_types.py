@@ -40,6 +40,8 @@ ScaffoldType = Literal[
     "python_sandbox",
     "fhir_agent",
 ]
+ModelParadigm = Literal["generative_llm", "decision_classifier", "hybrid_router"]
+DecisionPrimitive = Literal["choice", "score", "noul", "bbox", "number", "span"]
 
 
 class EvalProtocol(StrictModel):
@@ -173,6 +175,19 @@ class ModelV3Extension(HardwareSizingProfile):
     deployment_profile: DeploymentProfile
     effective_from: datetime.date | None = None
     effective_to: datetime.date | None = None
+    model_paradigm: ModelParadigm = "generative_llm"
+    decision_primitives: list[DecisionPrimitive] | None = None
+    output_tokens_free: bool = False
+    aa_decision_index_v2_1: float | None = Field(default=None, ge=0.0, le=100.0)
+
+    @field_validator("decision_primitives")
+    @classmethod
+    def _check_unique_decision_primitives(
+        cls, primitives: list[DecisionPrimitive] | None
+    ) -> list[DecisionPrimitive] | None:
+        if primitives is not None and len(primitives) != len(set(primitives)):
+            raise ValueError("decision_primitives must not contain duplicates")
+        return primitives
 
     @field_validator("effective_from", "effective_to", mode="before")
     @classmethod

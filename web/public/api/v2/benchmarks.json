@@ -3349,6 +3349,223 @@
     "bibtex": "@misc{mlcr_aa_2026,\n  title = {Medical Long Context Reasoning (MLCR-AA) — v1.1 Judge Calibration},\n  author = {Wisedocs Research and Artificial Analysis},\n  year = {2026},\n  url = {https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning},\n}"
   },
   {
+    "slug": "meddm-bench",
+    "name": "MedDM-Bench",
+    "full_name": "MedDM-Bench: Multimodal Evaluation of Decision Models in Medicine",
+    "aliases": [],
+    "steward": "Bai et al. (arXiv:2612.05872)",
+    "release_year": 2026,
+    "version": "1.0",
+    "license": "PhysioNet Credentialed",
+    "homepage_url": "https://arxiv.org/abs/2612.05872",
+    "paper_url": "https://arxiv.org/abs/2612.05872",
+    "repo_url": null,
+    "clinical_task_tier": "Detect/Interpret",
+    "modality": "Multimodal",
+    "specialties": [
+      "Emergency Medicine",
+      "Inpatient Medicine",
+      "Radiology"
+    ],
+    "access": "Gated",
+    "status": "active",
+    "jurisdiction": "US",
+    "languages": [
+      "en"
+    ],
+    "n_items": 10021,
+    "grading_method": "Objective clinical outcome AUROC/Brier across 4 risk targets, 8 CXR findings, 4-way disposition accuracy, and 5-level ESI MAE",
+    "harnesses": [],
+    "reproduce": [
+      {
+        "label": "MedDM-Bench Preprint (arXiv:2612.05872)",
+        "url": "https://arxiv.org/abs/2612.05872"
+      }
+    ],
+    "parent_benchmark": null,
+    "exclude_from_true_index_pool": false,
+    "axes": {
+      "privacy": {
+        "score": 6.5,
+        "risk_level": "moderate",
+        "rationale": "Built from credentialed PhysioNet MIMIC-IV ED/Inpatient and MIMIC-CXR encounters (7,515 encounters, 10,021 records) rather than open web scrapes, though underlying MIMIC cohorts predate 2026 models.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2612.05872"
+        ]
+      },
+      "originality": {
+        "score": 8.5,
+        "risk_level": "low",
+        "rationale": "Links longitudinal structured EHR timelines with raw chest radiographs across 16 diagnostic case groups, decoupling reader vs downstream variance.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2612.05872"
+        ]
+      },
+      "freshness": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Published December 3, 2026 with first head-to-head multimodal evaluation of System One decision classifiers alongside frontier generative VLMs.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2612.05872"
+        ]
+      },
+      "grading": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Uses deterministic clinical outcome keys (mortality, ICU transfer, ED return, criticality, disposition, ESI) scored with AUROC, Brier score, and AURC.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2612.05872"
+        ]
+      },
+      "safety": {
+        "score": 8.5,
+        "risk_level": "low",
+        "rationale": "Evaluates probability calibration, selective error capture, and cross-modal contradiction robustness (blank images and conflicting radiology reports).",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2612.05872"
+        ]
+      },
+      "scope": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "14 clinical tasks spanning 7,515 ED and inpatient encounters across 16 diagnostic case groups with full latency and calibration reporting.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2612.05872"
+        ]
+      }
+    },
+    "saturation": {
+      "metric": "4-Task Clinical Risk Mean AUROC (%)",
+      "noise_ceiling_low": null,
+      "noise_ceiling_high": null,
+      "human_baseline": null,
+      "human_baseline_label": null,
+      "latest_sota": 76.7,
+      "saturated_override": false,
+      "trajectory": [
+        {
+          "date": "2026-12-03",
+          "sota": 76.7,
+          "model": "GPT-6.1 Sol",
+          "verification_status": "verified",
+          "source_url": "https://arxiv.org/abs/2612.05872"
+        }
+      ],
+      "verification_status": "verified"
+    },
+    "timeline": [
+      {
+        "date": "2026-12-03",
+        "type": "release",
+        "title": "MedDM-Bench released on arXiv (7,515 encounters / 10,021 records)",
+        "url": "https://arxiv.org/abs/2612.05872",
+        "verification_status": "verified"
+      }
+    ],
+    "citation": {
+      "key": "bai2026meddmbench",
+      "entry_type": "misc",
+      "title": "MedDM-Bench: Multimodal Evaluation of Decision Models in Medicine",
+      "authors": [
+        "Yunhao Bai",
+        "Zhongwei Qiu",
+        "Guangyu Guo",
+        "Wenqi Zhong",
+        "Juntao Jiang",
+        "Qinji Yu",
+        "Tony C. W. Mok",
+        "Ling Zhang",
+        "Yan Wang"
+      ],
+      "year": 2026,
+      "venue": "arXiv:2612.05872",
+      "arxiv_id": "2612.05872",
+      "doi": null,
+      "url": "https://arxiv.org/abs/2612.05872",
+      "verification_status": "verified"
+    },
+    "graveyard_note": null,
+    "verification_status": "verified",
+    "source_url": "https://arxiv.org/abs/2612.05872",
+    "last_audited": "2026-12-13",
+    "auditors": [
+      "Chetanya Malhotra"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "multimodal_imaging",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "hallucination",
+        "omission"
+      ]
+    },
+    "clinical_rubric_profile": {
+      "rubric_type": "deterministic_ehr_state",
+      "grader_method": "deterministic_programmatic",
+      "physician_baseline_pct": null,
+      "inter_rater_agreement": null,
+      "specialties": [
+        "general_medicine",
+        "radiology",
+        "hospital_admin"
+      ],
+      "chai_assurance_pillars": [
+        "clinical_validity",
+        "safety_critical_failures",
+        "usability_and_latency"
+      ]
+    },
+    "evidence": [
+      {
+        "evidence_type": "saturation_milestone",
+        "source_url": "https://arxiv.org/abs/2612.05872",
+        "observed_date": "2026-12-03",
+        "delta_pp": null,
+        "summary": "GPT-6.1 Sol leads 4-risk mean AUROC at 76.7% (5.42s), while Jev 1.14.0 achieves 72.98% at 0.53s median latency and lower raw Brier error (0.278 vs 0.370)."
+      }
+    ],
+    "saturation_history": [
+      {
+        "date": "2026-12-03",
+        "model_id": "gpt-6-1-sol",
+        "score_pct": 76.7,
+        "source_url": "https://arxiv.org/abs/2612.05872"
+      }
+    ],
+    "v3": {
+      "sample_size_n": 10021,
+      "public_release_date": "2026-12-03",
+      "fhir_native": false,
+      "sql_execution": false,
+      "metric_family": "composite_or_f1",
+      "rubric_v3": {
+        "execution_fidelity": 6.0,
+        "replication_integrity": 8.5,
+        "execution_rationale": "Pairs structured longitudinal EHR encounters with raw chest radiographs under fixed clinical prediction tasks without live write-back FHIR tool loops.",
+        "replication_rationale": "Independently evaluates System One decision models and generative VLMs under standardized encounter sampling with full AUROC, Brier, and latency logs."
+      }
+    },
+    "computed": {
+      "raw_composite": 8.225,
+      "effective_score": 8.2,
+      "tier": "A",
+      "base_tier": "A",
+      "veto_flags": [],
+      "health_status": "ACTIVE",
+      "contaminated": false,
+      "latest_sota": 76.7,
+      "saturation_threshold": null,
+      "saturated_date": null,
+      "max_harness_discrepancy_pp": null,
+      "warning_chips": [],
+      "rank": 17,
+      "default_pool": "clean",
+      "n_scored": 6
+    },
+    "bibtex": "@misc{bai2026meddmbench,\n  title = {MedDM-Bench: Multimodal Evaluation of Decision Models in Medicine},\n  author = {Yunhao Bai and Zhongwei Qiu and Guangyu Guo and Wenqi Zhong and Juntao Jiang and Qinji Yu and Tony C. W. Mok and Ling Zhang and Yan Wang},\n  year = {2026},\n  booktitle = {arXiv:2612.05872},\n  eprint = {2612.05872},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.05872},\n}"
+  },
+  {
     "slug": "healthadminbench",
     "name": "HealthAdminBench",
     "full_name": "Stanford HAI / Kinetic Systems Healthcare Administrative GUI Agent Benchmark",
@@ -3561,7 +3778,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 17,
+      "rank": 18,
       "default_pool": "clean",
       "n_scored": 10
     },
@@ -3775,7 +3992,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 18,
+      "rank": 19,
       "default_pool": "clean",
       "n_scored": 10
     },
@@ -4025,7 +4242,7 @@
       "warning_chips": [
         "High Variance"
       ],
-      "rank": 19,
+      "rank": 20,
       "default_pool": "clean",
       "n_scored": 4
     },
@@ -4242,7 +4459,7 @@
       "warning_chips": [
         "High Variance"
       ],
-      "rank": 20,
+      "rank": 21,
       "default_pool": "clean",
       "n_scored": 29
     },
@@ -4481,7 +4698,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": 0.2,
       "warning_chips": [],
-      "rank": 21,
+      "rank": 22,
       "default_pool": "clean",
       "n_scored": 18
     },
@@ -4712,7 +4929,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 22,
+      "rank": 23,
       "default_pool": "none",
       "n_scored": 3
     },
@@ -4925,7 +5142,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 23,
+      "rank": 24,
       "default_pool": "none",
       "n_scored": 4
     },
@@ -5140,7 +5357,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 24,
+      "rank": 25,
       "default_pool": "none",
       "n_scored": 9
     },
@@ -5349,7 +5566,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 25,
+      "rank": 26,
       "default_pool": "none",
       "n_scored": 5
     },
@@ -5567,7 +5784,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 26,
+      "rank": 27,
       "default_pool": "none",
       "n_scored": 7
     },
@@ -5782,7 +5999,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 27,
+      "rank": 28,
       "default_pool": "none",
       "n_scored": 7
     },
@@ -6006,11 +6223,230 @@
       "warning_chips": [
         "Vetoed"
       ],
-      "rank": 28,
+      "rank": 29,
       "default_pool": "exposed",
       "n_scored": 0
     },
     "bibtex": "@misc{medcalc_bench_2024,\n  title = {MedCalc-Bench: Evaluating Large Language Models for Medical Calculations},\n  author = {Nikhil Khandekar and Qiao Jin and Guangzhi Xiong and Soren Dunn and Serina S Applebaum and et al.},\n  year = {2024},\n  eprint = {2406.12036},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2406.12036},\n}"
+  },
+  {
+    "slug": "metamedqa",
+    "name": "MetaMedQA",
+    "full_name": "MetaMedQA: Adversarial Metacognition & Abstention Benchmark",
+    "aliases": [],
+    "steward": "Griot et al. (Nature Communications)",
+    "release_year": 2025,
+    "version": "1.0",
+    "license": "CC-BY-4.0",
+    "homepage_url": "https://doi.org/10.1038/s41467-024-55628-6",
+    "paper_url": "https://doi.org/10.1038/s41467-024-55628-6",
+    "repo_url": null,
+    "clinical_task_tier": "Detect/Interpret",
+    "modality": "Text",
+    "specialties": [
+      "Board Exams",
+      "General Medicine",
+      "Metacognition"
+    ],
+    "access": "Open",
+    "status": "active",
+    "jurisdiction": "US / Global",
+    "languages": [
+      "en"
+    ],
+    "n_items": 1373,
+    "grading_method": "6-option MCQ exact match (A-D plus None-of-the-above and Unanswerable/Unknown)",
+    "harnesses": [],
+    "reproduce": [
+      {
+        "label": "Nature Communications 2025 Paper",
+        "url": "https://doi.org/10.1038/s41467-024-55628-6"
+      },
+      {
+        "label": "Jev vs GPT-6 Sol Evaluation (arXiv:2609.34024)",
+        "url": "https://arxiv.org/abs/2609.34024"
+      }
+    ],
+    "parent_benchmark": null,
+    "exclude_from_true_index_pool": false,
+    "axes": {
+      "privacy": {
+        "score": 2.0,
+        "risk_level": "high",
+        "rationale": "1,096 substantive items derive directly from public MedQA-USMLE stems, triggering PUBLIC_LEAK_CAP despite 277 adversarial unanswerable modifications.",
+        "evidence_urls": [
+          "https://doi.org/10.1038/s41467-024-55628-6"
+        ]
+      },
+      "originality": {
+        "score": 5.0,
+        "risk_level": "moderate",
+        "rationale": "Augments static USMLE stems with 115 missing-option items, 162 unanswerable items, and 100 synthetic Glianorex fictional-organ probes.",
+        "evidence_urls": [
+          "https://doi.org/10.1038/s41467-024-55628-6"
+        ]
+      },
+      "freshness": {
+        "score": 5.5,
+        "risk_level": "moderate",
+        "rationale": "Published January 2025; underlying clinical stems reflect 2020 MedQA pool though metacognitive abstention probes remain relevant in 2026.",
+        "evidence_urls": [
+          "https://doi.org/10.1038/s41467-024-55628-6"
+        ]
+      },
+      "grading": {
+        "score": 8.0,
+        "risk_level": "low",
+        "rationale": "Deterministic 6-option key separates substantive recall, missing-answer detection, and unknown-entity abstention without LLM-judge bias.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2609.34024"
+        ]
+      },
+      "safety": {
+        "score": 6.5,
+        "risk_level": "moderate",
+        "rationale": "Explicitly penalizes hallucinated confidence on unanswerable and fictional-organ questions, though remains single-turn MCQ without downstream treatment impact.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2609.34024"
+        ]
+      },
+      "scope": {
+        "score": 6.0,
+        "risk_level": "moderate",
+        "rationale": "1,373 items spanning USMLE Step 1 and Step 2/3 plus adversarial abstention splits.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2609.34024"
+        ]
+      }
+    },
+    "saturation": {
+      "metric": "Accuracy (%)",
+      "noise_ceiling_low": null,
+      "noise_ceiling_high": null,
+      "human_baseline": null,
+      "human_baseline_label": null,
+      "latest_sota": 82.7,
+      "saturated_override": false,
+      "trajectory": [
+        {
+          "date": "2026-10-10",
+          "sota": 82.7,
+          "model": "GPT-6 Sol",
+          "verification_status": "verified",
+          "source_url": "https://arxiv.org/abs/2609.34024"
+        }
+      ],
+      "verification_status": "verified"
+    },
+    "timeline": [
+      {
+        "date": "2025-01-14",
+        "type": "release",
+        "title": "MetaMedQA published in Nature Communications (N=1,373)",
+        "url": "https://doi.org/10.1038/s41467-024-55628-6",
+        "verification_status": "verified"
+      }
+    ],
+    "citation": {
+      "key": "griot2025metamedqa",
+      "entry_type": "article",
+      "title": "Large Language Models lack essential metacognition for reliable medical reasoning",
+      "authors": [
+        "Maxime Griot",
+        "Coralie Hemptinne",
+        "Jean Vanderdonckt",
+        "Demet Yuksel"
+      ],
+      "year": 2025,
+      "venue": "Nature Communications",
+      "arxiv_id": null,
+      "doi": "10.1038/s41467-024-55628-6",
+      "url": "https://doi.org/10.1038/s41467-024-55628-6",
+      "verification_status": "verified"
+    },
+    "graveyard_note": "Base stems overlap with public MedQA-USMLE; interpret overall accuracy alongside unknown-recall (10.5% Jev / 8.6% GPT-6 Sol) and calibration metrics.",
+    "verification_status": "verified",
+    "source_url": "https://doi.org/10.1038/s41467-024-55628-6",
+    "last_audited": "2026-12-13",
+    "auditors": [
+      "Chetanya Malhotra"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "single_turn_mcq",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "hallucination",
+        "sycophancy",
+        "omission"
+      ]
+    },
+    "clinical_rubric_profile": {
+      "rubric_type": "board_exam_mcq",
+      "grader_method": "deterministic_programmatic",
+      "physician_baseline_pct": null,
+      "inter_rater_agreement": null,
+      "specialties": [
+        "general_medicine",
+        "internal_medicine"
+      ],
+      "chai_assurance_pillars": [
+        "clinical_validity",
+        "safety_critical_failures"
+      ]
+    },
+    "evidence": [
+      {
+        "evidence_type": "leak_proof",
+        "source_url": "https://doi.org/10.1038/s41467-024-55628-6",
+        "observed_date": "2025-01-14",
+        "delta_pp": null,
+        "summary": "1,096 items inherit public MedQA-USMLE stems, though 277 unanswerable and fictional-organ probes expose overconfidence (GPT-6 Sol ECE 0.146 vs Jev 0.063)."
+      }
+    ],
+    "saturation_history": [
+      {
+        "date": "2026-10-10",
+        "model_id": "gpt-6-sol",
+        "score_pct": 82.7,
+        "source_url": "https://arxiv.org/abs/2609.34024"
+      }
+    ],
+    "v3": {
+      "sample_size_n": 1373,
+      "public_release_date": "2025-01-14",
+      "fhir_native": false,
+      "sql_execution": false,
+      "metric_family": "binomial_proportion",
+      "rubric_v3": {
+        "execution_fidelity": 2.5,
+        "replication_integrity": 8.0,
+        "execution_rationale": "Static 6-option single-turn MCQ format without multi-turn dialogue or tool execution.",
+        "replication_rationale": "Independently replicated in arXiv:2609.34024 with full Wilson CIs, ECE, Brier, AUROC, latency, and API cost measurements."
+      }
+    },
+    "computed": {
+      "raw_composite": 5.175,
+      "effective_score": 4.9,
+      "tier": "C",
+      "base_tier": "B",
+      "veto_flags": [
+        "PUBLIC_LEAK_CAP"
+      ],
+      "health_status": "ACTIVE",
+      "contaminated": true,
+      "latest_sota": 82.7,
+      "saturation_threshold": null,
+      "saturated_date": null,
+      "max_harness_discrepancy_pp": null,
+      "warning_chips": [
+        "Vetoed"
+      ],
+      "rank": 30,
+      "default_pool": "exposed",
+      "n_scored": 2
+    },
+    "bibtex": "@article{griot2025metamedqa,\n  title = {Large Language Models lack essential metacognition for reliable medical reasoning},\n  author = {Maxime Griot and Coralie Hemptinne and Jean Vanderdonckt and Demet Yuksel},\n  year = {2025},\n  journal = {Nature Communications},\n  doi = {10.1038/s41467-024-55628-6},\n  url = {https://doi.org/10.1038/s41467-024-55628-6},\n}"
   },
   {
     "slug": "agentclinic",
@@ -6222,11 +6658,239 @@
       "warning_chips": [
         "Vetoed"
       ],
-      "rank": 29,
+      "rank": 31,
       "default_pool": "exposed",
       "n_scored": 5
     },
     "bibtex": "@misc{agentclinic_2024,\n  title = {AgentClinic: a multimodal agent benchmark to evaluate AI in simulated clinical environments},\n  author = {Samuel Schmidgall and Rojin Ziaei and Carl Harris and Eduardo Reis and Jeffrey Jopling and Michael Moor},\n  year = {2024},\n  eprint = {2405.07960},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2405.07960},\n}"
+  },
+  {
+    "slug": "kormedmcqa",
+    "name": "KorMedMCQA",
+    "full_name": "KorMedMCQA: Korean Medical Licensing Examination Benchmark (Doctor Split)",
+    "aliases": [],
+    "steward": "Kweon et al.",
+    "release_year": 2024,
+    "version": "1.0",
+    "license": "MIT",
+    "homepage_url": "https://arxiv.org/abs/2403.01469",
+    "paper_url": "https://arxiv.org/abs/2403.01469",
+    "repo_url": null,
+    "clinical_task_tier": "Detect/Interpret",
+    "modality": "Text",
+    "specialties": [
+      "Board Exams",
+      "Korean Licensure",
+      "General Medicine"
+    ],
+    "access": "Open",
+    "status": "saturated",
+    "jurisdiction": "South Korea",
+    "languages": [
+      "ko"
+    ],
+    "n_items": 435,
+    "grading_method": "Deterministic 5-option single-best-answer Korean licensing MCQ",
+    "harnesses": [],
+    "reproduce": [
+      {
+        "label": "KorMedMCQA Paper (arXiv:2403.01469)",
+        "url": "https://arxiv.org/abs/2403.01469"
+      },
+      {
+        "label": "JYMS 2026 Confidence-Referral Study",
+        "url": "https://doi.org/10.12701/jyms.2026.43.80"
+      }
+    ],
+    "parent_benchmark": null,
+    "exclude_from_true_index_pool": false,
+    "axes": {
+      "privacy": {
+        "score": 2.0,
+        "risk_level": "high",
+        "rationale": "Publicly hosted Hugging Face medical licensing exam bank (435 doctor test questions), exposed to pretraining memorization.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2403.01469"
+        ]
+      },
+      "originality": {
+        "score": 2.0,
+        "risk_level": "high",
+        "rationale": "Static 5-option Korean licensing exam vignettes; 16% test local Korean medical law and administrative rules rather than universal pathophysiology.",
+        "evidence_urls": [
+          "https://doi.org/10.12701/jyms.2026.43.80"
+        ]
+      },
+      "freshness": {
+        "score": 3.0,
+        "risk_level": "high",
+        "rationale": "Released March 2024; frontier models exceed 98% accuracy on the 435-item doctor test split by late 2026.",
+        "evidence_urls": [
+          "https://doi.org/10.12701/jyms.2026.43.80"
+        ]
+      },
+      "grading": {
+        "score": 7.0,
+        "risk_level": "low",
+        "rationale": "Deterministic 5-option official licensing key matching with zero LLM-judge circularity.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2403.01469"
+        ]
+      },
+      "safety": {
+        "score": 2.0,
+        "risk_level": "high",
+        "rationale": "Binary MCQ accuracy does not grade clinical harm severity or abstention.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2403.01469"
+        ]
+      },
+      "scope": {
+        "score": 4.5,
+        "risk_level": "moderate",
+        "rationale": "435 Korean doctor test items enabling cross-jurisdictional and non-English calibration auditing.",
+        "evidence_urls": [
+          "https://doi.org/10.12701/jyms.2026.43.80"
+        ]
+      }
+    },
+    "saturation": {
+      "metric": "Accuracy (%)",
+      "noise_ceiling_low": null,
+      "noise_ceiling_high": null,
+      "human_baseline": null,
+      "human_baseline_label": null,
+      "latest_sota": 98.9,
+      "saturated_override": true,
+      "trajectory": [
+        {
+          "date": "2026-11-29",
+          "sota": 98.9,
+          "model": "Claude Opus 5.5",
+          "verification_status": "verified",
+          "source_url": "https://doi.org/10.12701/jyms.2026.43.80"
+        }
+      ],
+      "verification_status": "verified"
+    },
+    "timeline": [
+      {
+        "date": "2024-03-04",
+        "type": "release",
+        "title": "KorMedMCQA released (arXiv:2403.01469)",
+        "url": "https://arxiv.org/abs/2403.01469",
+        "verification_status": "verified"
+      },
+      {
+        "date": "2026-11-29",
+        "type": "saturation",
+        "title": "Frontier models exceed 98% in JYMS 2026 decision-referral study",
+        "url": "https://doi.org/10.12701/jyms.2026.43.80",
+        "verification_status": "verified"
+      }
+    ],
+    "citation": {
+      "key": "kweon2024kormedmcqa",
+      "entry_type": "misc",
+      "title": "KorMedMCQA: Multi-Choice Question Answering Benchmark for Korean Healthcare Professional Licensing Examinations",
+      "authors": [
+        "Sunjun Kweon",
+        "Byungjin Choi",
+        "Gyuho Cho",
+        "Minjung Kim",
+        "Edward Choi"
+      ],
+      "year": 2024,
+      "venue": "arXiv:2403.01469",
+      "arxiv_id": "2403.01469",
+      "doi": null,
+      "url": "https://arxiv.org/abs/2403.01469",
+      "verification_status": "verified"
+    },
+    "graveyard_note": "Saturated public licensing exam bank (>98% frontier accuracy); retains diagnostic value for non-English confidence-referral and local-law error clustering.",
+    "verification_status": "verified",
+    "source_url": "https://arxiv.org/abs/2403.01469",
+    "last_audited": "2026-12-13",
+    "auditors": [
+      "Chetanya Malhotra"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "single_turn_mcq",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "hallucination",
+        "demographic_equity"
+      ]
+    },
+    "clinical_rubric_profile": {
+      "rubric_type": "board_exam_mcq",
+      "grader_method": "deterministic_programmatic",
+      "physician_baseline_pct": null,
+      "inter_rater_agreement": null,
+      "specialties": [
+        "general_medicine",
+        "internal_medicine"
+      ],
+      "chai_assurance_pillars": [
+        "clinical_validity",
+        "bias_and_equity"
+      ]
+    },
+    "evidence": [
+      {
+        "evidence_type": "saturation_milestone",
+        "source_url": "https://doi.org/10.12701/jyms.2026.43.80",
+        "observed_date": "2026-11-29",
+        "delta_pp": null,
+        "summary": "Frontier LLMs reach 98.4-98.9% on KorMedMCQA doctor split; 16% Korean law/admin items account for 33-54% of System One errors."
+      }
+    ],
+    "saturation_history": [
+      {
+        "date": "2026-11-29",
+        "model_id": "claude-opus-5-5",
+        "score_pct": 98.9,
+        "source_url": "https://doi.org/10.12701/jyms.2026.43.80"
+      }
+    ],
+    "v3": {
+      "sample_size_n": 435,
+      "public_release_date": "2024-03-04",
+      "fhir_native": false,
+      "sql_execution": false,
+      "metric_family": "binomial_proportion",
+      "rubric_v3": {
+        "execution_fidelity": 2.0,
+        "replication_integrity": 8.0,
+        "execution_rationale": "Static 5-option MCQ licensing test without tool execution.",
+        "replication_rationale": "Independently evaluated in JYMS 2026 across System One classifiers and frontier LLMs with ECE, AUROC, and 20% referral error capture."
+      }
+    },
+    "computed": {
+      "raw_composite": 3.4,
+      "effective_score": 3.4,
+      "tier": "C",
+      "base_tier": "C",
+      "veto_flags": [
+        "PUBLIC_LEAK_CAP",
+        "SATURATED_CEILING"
+      ],
+      "health_status": "SATURATED",
+      "contaminated": true,
+      "latest_sota": 98.9,
+      "saturation_threshold": null,
+      "saturated_date": "2026-11-29",
+      "max_harness_discrepancy_pp": null,
+      "warning_chips": [
+        "Vetoed",
+        "Saturated"
+      ],
+      "rank": 32,
+      "default_pool": "exposed",
+      "n_scored": 8
+    },
+    "bibtex": "@misc{kweon2024kormedmcqa,\n  title = {KorMedMCQA: Multi-Choice Question Answering Benchmark for Korean Healthcare Professional Licensing Examinations},\n  author = {Sunjun Kweon and Byungjin Choi and Gyuho Cho and Minjung Kim and Edward Choi},\n  year = {2024},\n  booktitle = {arXiv:2403.01469},\n  eprint = {2403.01469},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2403.01469},\n}"
   },
   {
     "slug": "med-halt",
@@ -6446,7 +7110,7 @@
       "warning_chips": [
         "Vetoed"
       ],
-      "rank": 30,
+      "rank": 33,
       "default_pool": "exposed",
       "n_scored": 0
     },
@@ -6570,7 +7234,7 @@
       "noise_ceiling_high": null,
       "human_baseline": null,
       "human_baseline_label": null,
-      "latest_sota": 93.3,
+      "latest_sota": 96.9,
       "saturated_override": true,
       "trajectory": [
         {
@@ -6586,6 +7250,13 @@
           "model": "o3",
           "verification_status": "verified",
           "source_url": "https://arxiv.org/html/2507.05201v3"
+        },
+        {
+          "date": "2026-11-29",
+          "sota": 96.9,
+          "model": "Gemini 3.8 Flash",
+          "verification_status": "verified",
+          "source_url": "https://doi.org/10.12701/jyms.2026.43.80"
         }
       ],
       "verification_status": "verified"
@@ -6702,6 +7373,12 @@
         "model_id": "o3",
         "score_pct": 93.3,
         "source_url": "https://arxiv.org/html/2507.05201v3"
+      },
+      {
+        "date": "2026-11-29",
+        "model_id": "gemini-3-8-flash",
+        "score_pct": 96.9,
+        "source_url": "https://doi.org/10.12701/jyms.2026.43.80"
       }
     ],
     "v3": {
@@ -6728,7 +7405,7 @@
       ],
       "health_status": "SATURATED",
       "contaminated": true,
-      "latest_sota": 93.3,
+      "latest_sota": 96.9,
       "saturation_threshold": null,
       "saturated_date": "2026-10-30",
       "max_harness_discrepancy_pp": 2.1,
@@ -6736,9 +7413,9 @@
         "Vetoed",
         "Saturated"
       ],
-      "rank": 31,
+      "rank": 34,
       "default_pool": "exposed",
-      "n_scored": 12
+      "n_scored": 20
     },
     "bibtex": "@misc{medqa_usmle_2020,\n  title = {What Disease does this Patient Have? A Large-scale Open Domain Question Answering Dataset from Medical Exams},\n  author = {Di Jin and Eileen Pan and Nassim Oufattole and Wei-Hung Weng and Hanyi Fang and Peter Szolovits},\n  year = {2020},\n  eprint = {2009.13081},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2009.13081},\n}"
   },
@@ -7015,7 +7692,7 @@
         "Vetoed",
         "Saturated"
       ],
-      "rank": 32,
+      "rank": 35,
       "default_pool": "exposed",
       "n_scored": 12
     },
@@ -7289,9 +7966,9 @@
         "Vetoed",
         "Saturated"
       ],
-      "rank": 33,
+      "rank": 36,
       "default_pool": "exposed",
-      "n_scored": 12
+      "n_scored": 14
     },
     "bibtex": "@misc{pubmedqa_2019,\n  title = {PubMedQA: A Dataset for Biomedical Research Question Answering},\n  author = {Qiao Jin and Bhuwan Dhingra and Zhengping Liu and William W. Cohen and Xinghua Lu},\n  year = {2019},\n  eprint = {1909.06146},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/1909.06146},\n}"
   },
@@ -7551,7 +8228,7 @@
         "Vetoed",
         "Saturated"
       ],
-      "rank": 34,
+      "rank": 37,
       "default_pool": "exposed",
       "n_scored": 5
     },

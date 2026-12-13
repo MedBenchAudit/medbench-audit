@@ -1,0 +1,41 @@
+schema_version: 2
+id: microsoft-decision-1
+name: Microsoft-Decision-1
+developer: Microsoft
+open_weight: false
+license: Proprietary API
+parameter_count_b: null
+vram_gb: null
+vram_basis: null
+input_modalities:
+- text
+release_date: '2026-10-01'
+homepage_url: https://azure.microsoft.com/
+cohort: 2026-frontier
+input_cost_per_1m_usd: 0.042
+output_cost_per_1m_usd: 0.0
+hipaa_baa_posture: enterprise_api
+deployment_tier: api_only
+license_spdx: Proprietary
+verification_status: verified
+source_url: https://arxiv.org/abs/2612.05872
+notes: Microsoft Foundry System One decision model ($0.042/1M input, $0 output); 62.07 on AA Decision
+  Index v2.1 and evaluated on MedDM-Bench.
+v3:
+  params_total_b: null
+  params_active_b: null
+  min_ram_gb_quantized: null
+  min_vram_gb_bf16: null
+  recommended_gpu_count: null
+  throughput_tok_per_sec: null
+  vision_capable: false
+  tool_calling_capable: false
+  deployment_profile: api_baa
+  effective_from: '2026-10-01'
+  effective_to: null
+  model_paradigm: decision_classifier
+  decision_primitives:
+  - choice
+  - score
+  output_tokens_free: true
+  aa_decision_index_v2_1: 62.07

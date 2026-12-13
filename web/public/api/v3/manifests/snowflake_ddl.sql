@@ -23,7 +23,11 @@ CREATE OR REPLACE TABLE dim_models (
   throughput_tok_per_sec FLOAT,
   deployment_profile VARCHAR,
   effective_from VARCHAR,
-  effective_to VARCHAR
+  effective_to VARCHAR,
+  model_paradigm VARCHAR,
+  decision_primitives VARCHAR,
+  output_tokens_free BOOLEAN,
+  aa_decision_index_v2_1 FLOAT
 );
 
 CREATE OR REPLACE TABLE dim_benchmarks (
@@ -79,7 +83,13 @@ CREATE OR REPLACE TABLE fact_scores (
   protocol_thinking_enabled BOOLEAN,
   protocol_quantization VARCHAR,
   protocol_scaffold_type VARCHAR,
-  protocol_judge_model_id VARCHAR
+  protocol_judge_model_id VARCHAR,
+  ece FLOAT,
+  brier_score FLOAT,
+  error_detection_auroc FLOAT,
+  overconfident_p1_pct FLOAT,
+  option_rotation_flip_pct FLOAT,
+  referral_20pct_error_capture_pct FLOAT
 );
 
 CREATE OR REPLACE TABLE fact_claims_vs_replications (

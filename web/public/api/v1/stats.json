@@ -1,15 +1,15 @@
 {
-  "n_benchmarks": 34,
-  "n_models": 66,
-  "n_open_weight": 26,
+  "n_benchmarks": 37,
+  "n_models": 80,
+  "n_open_weight": 33,
   "tier_counts": {
     "S": 12,
-    "A": 10,
+    "A": 11,
     "B": 5,
-    "C": 3,
+    "C": 5,
     "D": 4
   },
-  "tier_sa_share": 0.6471,
-  "saturated_or_exposed_count": 7,
-  "median_exam_maxxing_gap_pp": 25.98
+  "tier_sa_share": 0.6216,
+  "saturated_or_exposed_count": 9,
+  "median_exam_maxxing_gap_pp": 28.04
 }

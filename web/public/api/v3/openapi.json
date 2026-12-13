@@ -66,6 +66,23 @@
         }
       }
     },
+    "/api/v3/decision_classifiers.json": {
+      "get": {
+        "summary": "System One Decision Classifiers, Calibration & Cascade Referral Profiles",
+        "responses": {
+          "200": {
+            "description": "Static artifact served over CDN (application/json).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v3/dq_report.json": {
       "get": {
         "summary": "Warehouse Data Quality & FK Integrity Report",

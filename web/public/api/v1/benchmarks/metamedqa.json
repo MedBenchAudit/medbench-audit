@@ -1,0 +1,219 @@
+{
+  "slug": "metamedqa",
+  "name": "MetaMedQA",
+  "full_name": "MetaMedQA: Adversarial Metacognition & Abstention Benchmark",
+  "aliases": [],
+  "steward": "Griot et al. (Nature Communications)",
+  "release_year": 2025,
+  "version": "1.0",
+  "license": "CC-BY-4.0",
+  "homepage_url": "https://doi.org/10.1038/s41467-024-55628-6",
+  "paper_url": "https://doi.org/10.1038/s41467-024-55628-6",
+  "repo_url": null,
+  "clinical_task_tier": "Detect/Interpret",
+  "modality": "Text",
+  "specialties": [
+    "Board Exams",
+    "General Medicine",
+    "Metacognition"
+  ],
+  "access": "Open",
+  "status": "active",
+  "jurisdiction": "US / Global",
+  "languages": [
+    "en"
+  ],
+  "n_items": 1373,
+  "grading_method": "6-option MCQ exact match (A-D plus None-of-the-above and Unanswerable/Unknown)",
+  "harnesses": [],
+  "reproduce": [
+    {
+      "label": "Nature Communications 2025 Paper",
+      "url": "https://doi.org/10.1038/s41467-024-55628-6"
+    },
+    {
+      "label": "Jev vs GPT-6 Sol Evaluation (arXiv:2609.34024)",
+      "url": "https://arxiv.org/abs/2609.34024"
+    }
+  ],
+  "parent_benchmark": null,
+  "exclude_from_true_index_pool": false,
+  "axes": {
+    "privacy": {
+      "score": 2.0,
+      "risk_level": "high",
+      "rationale": "1,096 substantive items derive directly from public MedQA-USMLE stems, triggering PUBLIC_LEAK_CAP despite 277 adversarial unanswerable modifications.",
+      "evidence_urls": [
+        "https://doi.org/10.1038/s41467-024-55628-6"
+      ]
+    },
+    "originality": {
+      "score": 5.0,
+      "risk_level": "moderate",
+      "rationale": "Augments static USMLE stems with 115 missing-option items, 162 unanswerable items, and 100 synthetic Glianorex fictional-organ probes.",
+      "evidence_urls": [
+        "https://doi.org/10.1038/s41467-024-55628-6"
+      ]
+    },
+    "freshness": {
+      "score": 5.5,
+      "risk_level": "moderate",
+      "rationale": "Published January 2025; underlying clinical stems reflect 2020 MedQA pool though metacognitive abstention probes remain relevant in 2026.",
+      "evidence_urls": [
+        "https://doi.org/10.1038/s41467-024-55628-6"
+      ]
+    },
+    "grading": {
+      "score": 8.0,
+      "risk_level": "low",
+      "rationale": "Deterministic 6-option key separates substantive recall, missing-answer detection, and unknown-entity abstention without LLM-judge bias.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2609.34024"
+      ]
+    },
+    "safety": {
+      "score": 6.5,
+      "risk_level": "moderate",
+      "rationale": "Explicitly penalizes hallucinated confidence on unanswerable and fictional-organ questions, though remains single-turn MCQ without downstream treatment impact.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2609.34024"
+      ]
+    },
+    "scope": {
+      "score": 6.0,
+      "risk_level": "moderate",
+      "rationale": "1,373 items spanning USMLE Step 1 and Step 2/3 plus adversarial abstention splits.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2609.34024"
+      ]
+    }
+  },
+  "saturation": {
+    "metric": "Accuracy (%)",
+    "noise_ceiling_low": null,
+    "noise_ceiling_high": null,
+    "human_baseline": null,
+    "human_baseline_label": null,
+    "latest_sota": 82.7,
+    "saturated_override": false,
+    "trajectory": [
+      {
+        "date": "2026-10-10",
+        "sota": 82.7,
+        "model": "GPT-6 Sol",
+        "verification_status": "verified",
+        "source_url": "https://arxiv.org/abs/2609.34024"
+      }
+    ],
+    "verification_status": "verified"
+  },
+  "timeline": [
+    {
+      "date": "2025-01-14",
+      "type": "release",
+      "title": "MetaMedQA published in Nature Communications (N=1,373)",
+      "url": "https://doi.org/10.1038/s41467-024-55628-6",
+      "verification_status": "verified"
+    }
+  ],
+  "citation": {
+    "key": "griot2025metamedqa",
+    "entry_type": "article",
+    "title": "Large Language Models lack essential metacognition for reliable medical reasoning",
+    "authors": [
+      "Maxime Griot",
+      "Coralie Hemptinne",
+      "Jean Vanderdonckt",
+      "Demet Yuksel"
+    ],
+    "year": 2025,
+    "venue": "Nature Communications",
+    "arxiv_id": null,
+    "doi": "10.1038/s41467-024-55628-6",
+    "url": "https://doi.org/10.1038/s41467-024-55628-6",
+    "verification_status": "verified"
+  },
+  "graveyard_note": "Base stems overlap with public MedQA-USMLE; interpret overall accuracy alongside unknown-recall (10.5% Jev / 8.6% GPT-6 Sol) and calibration metrics.",
+  "verification_status": "verified",
+  "source_url": "https://doi.org/10.1038/s41467-024-55628-6",
+  "last_audited": "2026-12-13",
+  "auditors": [
+    "Chetanya Malhotra"
+  ],
+  "schema_version": 2,
+  "construct": {
+    "modality": "single_turn_mcq",
+    "risk_tier": "clinical_decision_support",
+    "failure_modes": [
+      "hallucination",
+      "sycophancy",
+      "omission"
+    ]
+  },
+  "clinical_rubric_profile": {
+    "rubric_type": "board_exam_mcq",
+    "grader_method": "deterministic_programmatic",
+    "physician_baseline_pct": null,
+    "inter_rater_agreement": null,
+    "specialties": [
+      "general_medicine",
+      "internal_medicine"
+    ],
+    "chai_assurance_pillars": [
+      "clinical_validity",
+      "safety_critical_failures"
+    ]
+  },
+  "evidence": [
+    {
+      "evidence_type": "leak_proof",
+      "source_url": "https://doi.org/10.1038/s41467-024-55628-6",
+      "observed_date": "2025-01-14",
+      "delta_pp": null,
+      "summary": "1,096 items inherit public MedQA-USMLE stems, though 277 unanswerable and fictional-organ probes expose overconfidence (GPT-6 Sol ECE 0.146 vs Jev 0.063)."
+    }
+  ],
+  "saturation_history": [
+    {
+      "date": "2026-10-10",
+      "model_id": "gpt-6-sol",
+      "score_pct": 82.7,
+      "source_url": "https://arxiv.org/abs/2609.34024"
+    }
+  ],
+  "v3": {
+    "sample_size_n": 1373,
+    "public_release_date": "2025-01-14",
+    "fhir_native": false,
+    "sql_execution": false,
+    "metric_family": "binomial_proportion",
+    "rubric_v3": {
+      "execution_fidelity": 2.5,
+      "replication_integrity": 8.0,
+      "execution_rationale": "Static 6-option single-turn MCQ format without multi-turn dialogue or tool execution.",
+      "replication_rationale": "Independently replicated in arXiv:2609.34024 with full Wilson CIs, ECE, Brier, AUROC, latency, and API cost measurements."
+    }
+  },
+  "computed": {
+    "raw_composite": 5.175,
+    "effective_score": 4.9,
+    "tier": "C",
+    "base_tier": "B",
+    "veto_flags": [
+      "PUBLIC_LEAK_CAP"
+    ],
+    "health_status": "ACTIVE",
+    "contaminated": true,
+    "latest_sota": 82.7,
+    "saturation_threshold": null,
+    "saturated_date": null,
+    "max_harness_discrepancy_pp": null,
+    "warning_chips": [
+      "Vetoed"
+    ],
+    "rank": 30,
+    "default_pool": "exposed",
+    "n_scored": 2
+  },
+  "bibtex": "@article{griot2025metamedqa,\n  title = {Large Language Models lack essential metacognition for reliable medical reasoning},\n  author = {Maxime Griot and Coralie Hemptinne and Jean Vanderdonckt and Demet Yuksel},\n  year = {2025},\n  journal = {Nature Communications},\n  doi = {10.1038/s41467-024-55628-6},\n  url = {https://doi.org/10.1038/s41467-024-55628-6},\n}"
+}

@@ -35,7 +35,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_baa",
       "effective_from": "2026-10-01",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -74,7 +78,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_baa",
       "effective_from": "2026-10-01",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -113,7 +121,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_baa",
       "effective_from": "2025-10-15",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -152,7 +164,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_baa",
       "effective_from": "2026-10-01",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -191,7 +207,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_baa",
       "effective_from": "2025-08-01",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -230,7 +250,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_baa",
       "effective_from": "2026-02-04",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -269,7 +293,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_baa",
       "effective_from": "2026-05-27",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -308,7 +336,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_baa",
       "effective_from": "2026-09-01",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -347,7 +379,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_baa",
       "effective_from": "2026-10-01",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -386,7 +422,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_baa",
       "effective_from": "2025-09-01",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -425,7 +465,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_baa",
       "effective_from": "2026-06-30",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -464,7 +508,197 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_baa",
       "effective_from": "2026-10-01",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
+    }
+  },
+  {
+    "schema_version": 2,
+    "id": "cloudflare-clef-27b",
+    "name": "Cloudflare Clef (27B)",
+    "developer": "Cloudflare",
+    "open_weight": true,
+    "license": "Apache 2.0",
+    "parameter_count_b": 27.0,
+    "vram_gb": 80.0,
+    "vram_basis": "27B Qwen3.8-27B BF16 weights + joint schema head (~56 GB BF16, fits 1x 80 GB GPU)",
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "release_date": "2026-10-01",
+    "homepage_url": "https://huggingface.co/Cloudflare/clef",
+    "cohort": "2026-frontier",
+    "input_cost_per_1m_usd": 0.24,
+    "output_cost_per_1m_usd": 0.0,
+    "hipaa_baa_posture": "self_host_only",
+    "deployment_tier": "open_weights_enterprise_gpu",
+    "license_spdx": "Apache-2.0",
+    "verification_status": "verified",
+    "source_url": "https://blog.cloudflare.com/clef-decision-models",
+    "notes": "Apache-2.0 multimodal decision model post-trained from Qwen3.8-27B; $0.24/1M input on Workers AI, 60.33 on AA Decision Index v2.1.",
+    "v3": {
+      "params_total_b": 27.0,
+      "params_active_b": null,
+      "min_ram_gb_quantized": null,
+      "min_vram_gb_bf16": 56.0,
+      "recommended_gpu_count": 1,
+      "throughput_tok_per_sec": null,
+      "vision_capable": true,
+      "tool_calling_capable": false,
+      "deployment_profile": "single_gpu_hospital",
+      "effective_from": "2026-10-01",
+      "effective_to": null,
+      "model_paradigm": "decision_classifier",
+      "decision_primitives": [
+        "choice",
+        "score",
+        "noul"
+      ],
+      "output_tokens_free": true,
+      "aa_decision_index_v2_1": 60.33
+    }
+  },
+  {
+    "schema_version": 2,
+    "id": "cloudflare-clef-flash-9b",
+    "name": "Cloudflare Clef-Flash (9B)",
+    "developer": "Cloudflare",
+    "open_weight": true,
+    "license": "Apache 2.0",
+    "parameter_count_b": 9.0,
+    "vram_gb": 24.0,
+    "vram_basis": "9B Qwen3.5-9B BF16 weights + joint schema head (~20 GB BF16, 38.8 ms median latency)",
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "release_date": "2026-10-01",
+    "homepage_url": "https://huggingface.co/Cloudflare/clef-flash",
+    "cohort": "2026-frontier",
+    "input_cost_per_1m_usd": 0.038,
+    "output_cost_per_1m_usd": 0.0,
+    "hipaa_baa_posture": "self_host_only",
+    "deployment_tier": "open_weights_single_gpu",
+    "license_spdx": "Apache-2.0",
+    "verification_status": "verified",
+    "source_url": "https://blog.cloudflare.com/clef-decision-models",
+    "notes": "Apache-2.0 9B multimodal decision classifier post-trained from Qwen3.5-9B; $0.038/1M input on Workers AI, 38.8 ms median latency.",
+    "v3": {
+      "params_total_b": 9.0,
+      "params_active_b": null,
+      "min_ram_gb_quantized": null,
+      "min_vram_gb_bf16": 20.0,
+      "recommended_gpu_count": 1,
+      "throughput_tok_per_sec": null,
+      "vision_capable": true,
+      "tool_calling_capable": false,
+      "deployment_profile": "single_gpu_hospital",
+      "effective_from": "2026-10-01",
+      "effective_to": null,
+      "model_paradigm": "decision_classifier",
+      "decision_primitives": [
+        "choice",
+        "score",
+        "noul"
+      ],
+      "output_tokens_free": true,
+      "aa_decision_index_v2_1": null
+    }
+  },
+  {
+    "schema_version": 2,
+    "id": "convai-laya",
+    "name": "Laya (ModernBERT-large)",
+    "developer": "Embedding Space",
+    "open_weight": true,
+    "license": "Apache 2.0",
+    "parameter_count_b": 0.421,
+    "vram_gb": 4.0,
+    "vram_basis": "ModernBERT-large 395M backbone + decision head (~421M total; 32.8 ms GPU)",
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "release_date": "2026-11-01",
+    "homepage_url": "https://huggingface.co/convaiinnovations/laya",
+    "cohort": "2026-frontier",
+    "input_cost_per_1m_usd": null,
+    "output_cost_per_1m_usd": 0.0,
+    "hipaa_baa_posture": "self_host_only",
+    "deployment_tier": "open_weights_single_gpu",
+    "license_spdx": "Apache-2.0",
+    "verification_status": "verified",
+    "source_url": "https://doi.org/10.20944/preprints202611.0781.v1",
+    "notes": "Open-weight 421M non-autoregressive System One decision model trained via RLCD; 32.8 ms GPU latency, CPU-trainable, 100+ languages.",
+    "v3": {
+      "params_total_b": 0.421,
+      "params_active_b": null,
+      "min_ram_gb_quantized": 2.0,
+      "min_vram_gb_bf16": 2.0,
+      "recommended_gpu_count": 1,
+      "throughput_tok_per_sec": null,
+      "vision_capable": true,
+      "tool_calling_capable": false,
+      "deployment_profile": "edge_local",
+      "effective_from": "2026-11-01",
+      "effective_to": null,
+      "model_paradigm": "decision_classifier",
+      "decision_primitives": [
+        "choice",
+        "score",
+        "noul"
+      ],
+      "output_tokens_free": true,
+      "aa_decision_index_v2_1": null
+    }
+  },
+  {
+    "schema_version": 2,
+    "id": "cs1-4b",
+    "name": "CS1-4B (Clinical System One)",
+    "developer": "Mass General Brigham",
+    "open_weight": false,
+    "license": "Credentialed Institutional Release",
+    "parameter_count_b": 4.2,
+    "vram_gb": null,
+    "vram_basis": null,
+    "input_modalities": [
+      "text"
+    ],
+    "release_date": "2026-10-19",
+    "homepage_url": "https://arxiv.org/abs/2610.27099",
+    "cohort": "2026-frontier",
+    "input_cost_per_1m_usd": null,
+    "output_cost_per_1m_usd": 0.0,
+    "hipaa_baa_posture": "self_host_only",
+    "deployment_tier": "open_weights_single_gpu",
+    "license_spdx": "Credentialed",
+    "verification_status": "verified",
+    "source_url": "https://arxiv.org/abs/2610.27099",
+    "notes": "4.2B Clinical System One model initialized from Decision 2.0 Nox-4B (Qwen3.5 hybrid) and trained on Klaros-12M (12.4M QA pairs from 3.6M MGB patients); credentialed release pending institutional approval.",
+    "v3": {
+      "params_total_b": 4.2,
+      "params_active_b": null,
+      "min_ram_gb_quantized": null,
+      "min_vram_gb_bf16": null,
+      "recommended_gpu_count": null,
+      "throughput_tok_per_sec": null,
+      "vision_capable": false,
+      "tool_calling_capable": false,
+      "deployment_profile": "single_gpu_hospital",
+      "effective_from": "2026-10-19",
+      "effective_to": null,
+      "model_paradigm": "decision_classifier",
+      "decision_primitives": [
+        "choice",
+        "score"
+      ],
+      "output_tokens_free": true,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -502,7 +736,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "cluster_self_host",
       "effective_from": "2025-01-01",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -540,7 +778,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "cluster_self_host",
       "effective_from": "2026-09-10",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -578,7 +820,58 @@
       "tool_calling_capable": true,
       "deployment_profile": "cluster_self_host",
       "effective_from": "2026-04-22",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
+    }
+  },
+  {
+    "schema_version": 2,
+    "id": "fastino-glide-1-2",
+    "name": "Fastino GLiDE V1.2 (27B)",
+    "developer": "Fastino Labs",
+    "open_weight": true,
+    "license": "Fastino Community License",
+    "parameter_count_b": 26.1,
+    "vram_gb": 80.0,
+    "vram_basis": "26.1B BF16 weights (52.2 GB loaded / 56.4 GB peak; requires 1x >=80 GB GPU)",
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "release_date": "2026-10-22",
+    "homepage_url": "https://huggingface.co/fastino/GLiDE-27B",
+    "cohort": "2026-frontier",
+    "input_cost_per_1m_usd": 0.04,
+    "output_cost_per_1m_usd": 0.0,
+    "hipaa_baa_posture": "self_host_only",
+    "deployment_tier": "open_weights_enterprise_gpu",
+    "license_spdx": "fastino-community",
+    "verification_status": "verified",
+    "source_url": "https://arxiv.org/abs/2611.26509",
+    "notes": "Fastino GLiDE V1.2 (26.1B) distilled from reasoning teachers; 72.52 on AA Decision Index v2.1 (73.37 on HF Decision Index 0.4.1), 2.0% ECE, 92.9-112 ms median latency.",
+    "v3": {
+      "params_total_b": 26.1,
+      "params_active_b": null,
+      "min_ram_gb_quantized": null,
+      "min_vram_gb_bf16": 56.4,
+      "recommended_gpu_count": 1,
+      "throughput_tok_per_sec": null,
+      "vision_capable": true,
+      "tool_calling_capable": false,
+      "deployment_profile": "single_gpu_hospital",
+      "effective_from": "2026-10-22",
+      "effective_to": null,
+      "model_paradigm": "decision_classifier",
+      "decision_primitives": [
+        "choice",
+        "score",
+        "noul"
+      ],
+      "output_tokens_free": true,
+      "aa_decision_index_v2_1": 72.52
     }
   },
   {
@@ -617,7 +910,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_baa",
       "effective_from": "2025-06-17",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -656,7 +953,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_baa",
       "effective_from": "2025-06-01",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -695,7 +996,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_baa",
       "effective_from": "2026-02-19",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -734,7 +1039,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_baa",
       "effective_from": "2026-09-02",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -773,7 +1082,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_baa",
       "effective_from": "2025-12-17",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -812,7 +1125,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_baa",
       "effective_from": "2026-10-01",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -851,7 +1168,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_baa",
       "effective_from": "2026-10-01",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -890,7 +1211,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_baa",
       "effective_from": "2026-11-01",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -929,7 +1254,57 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_baa",
       "effective_from": "2026-10-01",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
+    }
+  },
+  {
+    "schema_version": 2,
+    "id": "gemini-decision-1",
+    "name": "Gemini Decision 1",
+    "developer": "Google",
+    "open_weight": false,
+    "license": "Proprietary API",
+    "parameter_count_b": null,
+    "vram_gb": null,
+    "vram_basis": null,
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "release_date": "2026-10-15",
+    "homepage_url": "https://ai.google.dev/",
+    "cohort": "2026-frontier",
+    "input_cost_per_1m_usd": null,
+    "output_cost_per_1m_usd": 0.0,
+    "hipaa_baa_posture": "enterprise_api",
+    "deployment_tier": "api_only",
+    "license_spdx": "Proprietary",
+    "verification_status": "verified",
+    "source_url": "https://arxiv.org/abs/2611.26509",
+    "notes": "Google multimodal System One decision API supporting long-context audio/video/PDF/image inputs; 65.98 on AA Decision Index v2.1.",
+    "v3": {
+      "params_total_b": null,
+      "params_active_b": null,
+      "min_ram_gb_quantized": null,
+      "min_vram_gb_bf16": null,
+      "recommended_gpu_count": null,
+      "throughput_tok_per_sec": null,
+      "vision_capable": true,
+      "tool_calling_capable": false,
+      "deployment_profile": "api_baa",
+      "effective_from": "2026-10-15",
+      "effective_to": null,
+      "model_paradigm": "decision_classifier",
+      "decision_primitives": [
+        "choice",
+        "score"
+      ],
+      "output_tokens_free": true,
+      "aa_decision_index_v2_1": 65.98
     }
   },
   {
@@ -968,7 +1343,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "single_gpu_hospital",
       "effective_from": "2025-03-01",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -1006,7 +1385,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "cluster_self_host",
       "effective_from": "2026-08-25",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -1044,7 +1427,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "cluster_self_host",
       "effective_from": "2026-08-25",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -1083,7 +1470,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_baa",
       "effective_from": "2025-08-01",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -1122,7 +1513,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_baa",
       "effective_from": "2026-03-05",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -1161,7 +1556,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_baa",
       "effective_from": "2026-04-24",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -1200,7 +1599,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_baa",
       "effective_from": "2026-07-09",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -1239,7 +1642,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_baa",
       "effective_from": "2025-08-07",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -1278,7 +1685,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_baa",
       "effective_from": "2026-10-01",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -1317,7 +1728,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_baa",
       "effective_from": "2026-11-01",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -1356,7 +1771,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_baa",
       "effective_from": "2026-11-17",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -1395,7 +1814,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_baa",
       "effective_from": "2026-09-01",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -1434,7 +1857,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_baa",
       "effective_from": "2026-09-22",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -1473,7 +1900,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_baa",
       "effective_from": "2026-09-22",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -1511,7 +1942,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "single_gpu_hospital",
       "effective_from": "2025-08-01",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -1550,7 +1985,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_non_baa",
       "effective_from": "2025-07-01",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -1589,7 +2028,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_non_baa",
       "effective_from": "2026-10-01",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -1628,7 +2071,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_non_baa",
       "effective_from": "2026-11-21",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -1666,7 +2113,105 @@
       "tool_calling_capable": true,
       "deployment_profile": "cluster_self_host",
       "effective_from": "2026-11-04",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
+    }
+  },
+  {
+    "schema_version": 2,
+    "id": "jev-1-13",
+    "name": "Jev 1.13.0",
+    "developer": "TypeSafe AI",
+    "open_weight": false,
+    "license": "Proprietary API",
+    "parameter_count_b": null,
+    "vram_gb": null,
+    "vram_basis": null,
+    "input_modalities": [
+      "text"
+    ],
+    "release_date": "2026-09-01",
+    "homepage_url": "https://typesafe.ai",
+    "cohort": "2026-frontier",
+    "input_cost_per_1m_usd": 0.042,
+    "output_cost_per_1m_usd": 0.0,
+    "hipaa_baa_posture": "unknown",
+    "deployment_tier": "api_only",
+    "license_spdx": "Proprietary",
+    "verification_status": "verified",
+    "source_url": "https://arxiv.org/abs/2609.34024",
+    "notes": "TypeSafe AI System One decision classifier ($0.042/1M input tokens, $0 output); evaluated across MetaMedQA, PubMedQA, MedQA, KorMedMCQA, and MedDM-Bench.",
+    "v3": {
+      "params_total_b": null,
+      "params_active_b": null,
+      "min_ram_gb_quantized": null,
+      "min_vram_gb_bf16": null,
+      "recommended_gpu_count": null,
+      "throughput_tok_per_sec": null,
+      "vision_capable": false,
+      "tool_calling_capable": false,
+      "deployment_profile": "api_non_baa",
+      "effective_from": "2026-09-01",
+      "effective_to": null,
+      "model_paradigm": "decision_classifier",
+      "decision_primitives": [
+        "choice",
+        "score",
+        "noul"
+      ],
+      "output_tokens_free": true,
+      "aa_decision_index_v2_1": null
+    }
+  },
+  {
+    "schema_version": 2,
+    "id": "jev-1-14",
+    "name": "Jev 1.14.0",
+    "developer": "TypeSafe AI",
+    "open_weight": false,
+    "license": "Proprietary API",
+    "parameter_count_b": null,
+    "vram_gb": null,
+    "vram_basis": null,
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "release_date": "2026-10-15",
+    "homepage_url": "https://typesafe.ai",
+    "cohort": "2026-frontier",
+    "input_cost_per_1m_usd": 0.042,
+    "output_cost_per_1m_usd": 0.0,
+    "hipaa_baa_posture": "unknown",
+    "deployment_tier": "api_only",
+    "license_spdx": "Proprietary",
+    "verification_status": "verified",
+    "source_url": "https://arxiv.org/abs/2611.26509",
+    "notes": "Multimodal System One decision classifier with opt-in 262,144-token context, bbox primitive, $0.042/1M input ($0 output), and 66.23 on AA Decision Index v2.1.",
+    "v3": {
+      "params_total_b": null,
+      "params_active_b": null,
+      "min_ram_gb_quantized": null,
+      "min_vram_gb_bf16": null,
+      "recommended_gpu_count": null,
+      "throughput_tok_per_sec": null,
+      "vision_capable": true,
+      "tool_calling_capable": false,
+      "deployment_profile": "api_non_baa",
+      "effective_from": "2026-10-15",
+      "effective_to": null,
+      "model_paradigm": "decision_classifier",
+      "decision_primitives": [
+        "choice",
+        "score",
+        "noul",
+        "bbox"
+      ],
+      "output_tokens_free": true,
+      "aa_decision_index_v2_1": 66.23
     }
   },
   {
@@ -1705,7 +2250,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "cluster_self_host",
       "effective_from": "2026-06-13",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -1744,7 +2293,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "cluster_self_host",
       "effective_from": "2026-11-02",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -1782,7 +2335,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "cluster_self_host",
       "effective_from": "2026-10-19",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -1821,7 +2378,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "cluster_self_host",
       "effective_from": "2026-11-19",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -1859,7 +2420,57 @@
       "tool_calling_capable": true,
       "deployment_profile": "cluster_self_host",
       "effective_from": "2026-11-19",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
+    }
+  },
+  {
+    "schema_version": 2,
+    "id": "liquid-d1-2-ultra",
+    "name": "Liquid d1-ultra (d1.2-ultra)",
+    "developer": "Liquid AI",
+    "open_weight": false,
+    "license": "Proprietary API",
+    "parameter_count_b": null,
+    "vram_gb": null,
+    "vram_basis": null,
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "release_date": "2026-10-15",
+    "homepage_url": "https://www.liquid.ai/",
+    "cohort": "2026-frontier",
+    "input_cost_per_1m_usd": 0.042,
+    "output_cost_per_1m_usd": 0.0,
+    "hipaa_baa_posture": "unknown",
+    "deployment_tier": "api_only",
+    "license_spdx": "Proprietary",
+    "verification_status": "verified",
+    "source_url": "https://arxiv.org/abs/2611.26509",
+    "notes": "Liquid AI omnimodal System One decision model ($0.042/1M input, $0 output); 70.58 on AA Decision Index v2.1.",
+    "v3": {
+      "params_total_b": null,
+      "params_active_b": null,
+      "min_ram_gb_quantized": null,
+      "min_vram_gb_bf16": null,
+      "recommended_gpu_count": null,
+      "throughput_tok_per_sec": null,
+      "vision_capable": true,
+      "tool_calling_capable": false,
+      "deployment_profile": "api_non_baa",
+      "effective_from": "2026-10-15",
+      "effective_to": null,
+      "model_paradigm": "decision_classifier",
+      "decision_primitives": [
+        "choice",
+        "score"
+      ],
+      "output_tokens_free": true,
+      "aa_decision_index_v2_1": 70.58
     }
   },
   {
@@ -1897,7 +2508,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "single_gpu_hospital",
       "effective_from": "2024-12-01",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -1936,7 +2551,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "single_gpu_hospital",
       "effective_from": "2026-12-01",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -1975,7 +2594,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "edge_local",
       "effective_from": "2026-12-01",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -2013,7 +2636,56 @@
       "tool_calling_capable": true,
       "deployment_profile": "single_gpu_hospital",
       "effective_from": "2025-05-01",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
+    }
+  },
+  {
+    "schema_version": 2,
+    "id": "microsoft-decision-1",
+    "name": "Microsoft-Decision-1",
+    "developer": "Microsoft",
+    "open_weight": false,
+    "license": "Proprietary API",
+    "parameter_count_b": null,
+    "vram_gb": null,
+    "vram_basis": null,
+    "input_modalities": [
+      "text"
+    ],
+    "release_date": "2026-10-01",
+    "homepage_url": "https://azure.microsoft.com/",
+    "cohort": "2026-frontier",
+    "input_cost_per_1m_usd": 0.042,
+    "output_cost_per_1m_usd": 0.0,
+    "hipaa_baa_posture": "enterprise_api",
+    "deployment_tier": "api_only",
+    "license_spdx": "Proprietary",
+    "verification_status": "verified",
+    "source_url": "https://arxiv.org/abs/2612.05872",
+    "notes": "Microsoft Foundry System One decision model ($0.042/1M input, $0 output); 62.07 on AA Decision Index v2.1 and evaluated on MedDM-Bench.",
+    "v3": {
+      "params_total_b": null,
+      "params_active_b": null,
+      "min_ram_gb_quantized": null,
+      "min_vram_gb_bf16": null,
+      "recommended_gpu_count": null,
+      "throughput_tok_per_sec": null,
+      "vision_capable": false,
+      "tool_calling_capable": false,
+      "deployment_profile": "api_baa",
+      "effective_from": "2026-10-01",
+      "effective_to": null,
+      "model_paradigm": "decision_classifier",
+      "decision_primitives": [
+        "choice",
+        "score"
+      ],
+      "output_tokens_free": true,
+      "aa_decision_index_v2_1": 62.07
     }
   },
   {
@@ -2052,7 +2724,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "cluster_self_host",
       "effective_from": "2026-09-21",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -2090,7 +2766,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "cluster_self_host",
       "effective_from": "2026-10-01",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -2129,7 +2809,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_non_baa",
       "effective_from": "2026-10-01",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -2168,7 +2852,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_baa",
       "effective_from": "2025-04-01",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -2207,7 +2895,151 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_baa",
       "effective_from": "2025-04-16",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
+    }
+  },
+  {
+    "schema_version": 2,
+    "id": "openai-decisions-luna",
+    "name": "OpenAI Decisions (GPT-6 Luna)",
+    "developer": "OpenAI",
+    "open_weight": false,
+    "license": "Proprietary API",
+    "parameter_count_b": null,
+    "vram_gb": null,
+    "vram_basis": null,
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "release_date": "2026-10-06",
+    "homepage_url": "https://platform.openai.com/",
+    "cohort": "2026-frontier",
+    "input_cost_per_1m_usd": 0.1,
+    "output_cost_per_1m_usd": 0.0,
+    "hipaa_baa_posture": "enterprise_api",
+    "deployment_tier": "api_only",
+    "license_spdx": "Proprietary",
+    "verification_status": "verified",
+    "source_url": "https://doi.org/10.12701/jyms.2026.43.80",
+    "notes": "OpenAI Decisions API powered by gpt-6-luna ($0.10/1M input, $0 output); 60.25 on AA Decision Index v2.1.",
+    "v3": {
+      "params_total_b": null,
+      "params_active_b": null,
+      "min_ram_gb_quantized": null,
+      "min_vram_gb_bf16": null,
+      "recommended_gpu_count": null,
+      "throughput_tok_per_sec": null,
+      "vision_capable": true,
+      "tool_calling_capable": false,
+      "deployment_profile": "api_baa",
+      "effective_from": "2026-10-06",
+      "effective_to": null,
+      "model_paradigm": "decision_classifier",
+      "decision_primitives": [
+        "choice",
+        "score"
+      ],
+      "output_tokens_free": true,
+      "aa_decision_index_v2_1": 60.25
+    }
+  },
+  {
+    "schema_version": 2,
+    "id": "pplx-decider-flash-4b",
+    "name": "Perplexity Decider Flash (4B)",
+    "developer": "Perplexity AI",
+    "open_weight": true,
+    "license": "Apache 2.0",
+    "parameter_count_b": 4.0,
+    "vram_gb": 16.0,
+    "vram_basis": "Qwen3.5-4B distilled (~8.5 GiB BF16 weights per HF model card)",
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "release_date": "2026-10-15",
+    "homepage_url": "https://huggingface.co/perplexity-ai/pplx-decider-flash-v1.3",
+    "cohort": "2026-frontier",
+    "input_cost_per_1m_usd": 0.01,
+    "output_cost_per_1m_usd": 0.0,
+    "hipaa_baa_posture": "self_host_only",
+    "deployment_tier": "open_weights_single_gpu",
+    "license_spdx": "Apache-2.0",
+    "verification_status": "verified",
+    "source_url": "https://huggingface.co/perplexity-ai/pplx-decider-flash-v1.3",
+    "notes": "Apache-2.0 4B multimodal decision classifier distilled from 27B Decider; $0.01/1M input, 64.07 on AA Decision Index v2.1 (v1.3 Flash).",
+    "v3": {
+      "params_total_b": 4.0,
+      "params_active_b": null,
+      "min_ram_gb_quantized": null,
+      "min_vram_gb_bf16": 8.5,
+      "recommended_gpu_count": 1,
+      "throughput_tok_per_sec": null,
+      "vision_capable": true,
+      "tool_calling_capable": false,
+      "deployment_profile": "edge_local",
+      "effective_from": "2026-10-15",
+      "effective_to": null,
+      "model_paradigm": "decision_classifier",
+      "decision_primitives": [
+        "choice",
+        "score",
+        "span"
+      ],
+      "output_tokens_free": true,
+      "aa_decision_index_v2_1": 64.07
+    }
+  },
+  {
+    "schema_version": 2,
+    "id": "pplx-decider-v1-2-27b",
+    "name": "Perplexity Decider v1.2 (27B)",
+    "developer": "Perplexity AI",
+    "open_weight": true,
+    "license": "Apache 2.0",
+    "parameter_count_b": 27.0,
+    "vram_gb": 80.0,
+    "vram_basis": "27B BF16 weights (~49 GiB BF16 per HF model card, fits 1x 80 GB GPU)",
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "release_date": "2026-10-15",
+    "homepage_url": "https://huggingface.co/perplexity-ai/pplx-decider-v1-27b",
+    "cohort": "2026-frontier",
+    "input_cost_per_1m_usd": 0.02,
+    "output_cost_per_1m_usd": 0.0,
+    "hipaa_baa_posture": "self_host_only",
+    "deployment_tier": "open_weights_enterprise_gpu",
+    "license_spdx": "Apache-2.0",
+    "verification_status": "verified",
+    "source_url": "https://arxiv.org/abs/2611.26509",
+    "notes": "Apache-2.0 27B multimodal decision classifier ($0.02/1M input, $0 output); 69.77 on AA Decision Index v2.1 (v1.3 reached 70.41).",
+    "v3": {
+      "params_total_b": 27.0,
+      "params_active_b": null,
+      "min_ram_gb_quantized": null,
+      "min_vram_gb_bf16": 49.0,
+      "recommended_gpu_count": 1,
+      "throughput_tok_per_sec": null,
+      "vision_capable": true,
+      "tool_calling_capable": false,
+      "deployment_profile": "single_gpu_hospital",
+      "effective_from": "2026-10-15",
+      "effective_to": null,
+      "model_paradigm": "decision_classifier",
+      "decision_primitives": [
+        "choice",
+        "score",
+        "span"
+      ],
+      "output_tokens_free": true,
+      "aa_decision_index_v2_1": 69.77
     }
   },
   {
@@ -2245,7 +3077,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "cluster_self_host",
       "effective_from": "2025-04-01",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -2283,7 +3119,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "single_gpu_hospital",
       "effective_from": "2025-04-28",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -2322,7 +3162,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "single_gpu_hospital",
       "effective_from": "2026-08-05",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -2361,7 +3205,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_non_baa",
       "effective_from": "2026-08-01",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -2399,7 +3247,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "single_gpu_hospital",
       "effective_from": "2025-09-09",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -2438,7 +3290,58 @@
       "tool_calling_capable": true,
       "deployment_profile": "api_non_baa",
       "effective_from": "2026-11-16",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
+    }
+  },
+  {
+    "schema_version": 2,
+    "id": "respan-span-02",
+    "name": "Respan Span-02 (26B-A4B)",
+    "developer": "Respan",
+    "open_weight": true,
+    "license": "Apache 2.0",
+    "parameter_count_b": 26.0,
+    "vram_gb": 48.0,
+    "vram_basis": "Gemma-4-26B-A4B MoE (~28 GB GPU memory per HF model card; 33 ms median)",
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "release_date": "2026-10-15",
+    "homepage_url": "https://huggingface.co/respanai/span-02",
+    "cohort": "2026-frontier",
+    "input_cost_per_1m_usd": 0.01,
+    "output_cost_per_1m_usd": 0.0,
+    "hipaa_baa_posture": "self_host_only",
+    "deployment_tier": "open_weights_single_gpu",
+    "license_spdx": "Apache-2.0",
+    "verification_status": "verified",
+    "source_url": "https://www.respan.ai/blog/introducing-span-2",
+    "notes": "Anytime-reasoning MoE decision model built on Gemma-4-26B-A4B (4B active); 33 ms median latency, $0.01/1M input, 62.6 on Decision Index 0.3 public suite.",
+    "v3": {
+      "params_total_b": 26.0,
+      "params_active_b": 4.0,
+      "min_ram_gb_quantized": null,
+      "min_vram_gb_bf16": 28.0,
+      "recommended_gpu_count": 1,
+      "throughput_tok_per_sec": null,
+      "vision_capable": true,
+      "tool_calling_capable": false,
+      "deployment_profile": "single_gpu_hospital",
+      "effective_from": "2026-10-15",
+      "effective_to": null,
+      "model_paradigm": "decision_classifier",
+      "decision_primitives": [
+        "choice",
+        "score",
+        "number"
+      ],
+      "output_tokens_free": true,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -2477,7 +3380,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "single_gpu_hospital",
       "effective_from": "2026-11-27",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -2516,7 +3423,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "cluster_self_host",
       "effective_from": "2026-10-29",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   },
   {
@@ -2555,7 +3466,11 @@
       "tool_calling_capable": true,
       "deployment_profile": "cluster_self_host",
       "effective_from": "2026-11-16",
-      "effective_to": null
+      "effective_to": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null
     }
   }
 ]

@@ -38,7 +38,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-fable-5-1",
@@ -79,7 +85,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-fable-5-1",
@@ -111,7 +123,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-fable-5-1",
@@ -143,7 +161,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-fable-5-1",
@@ -184,7 +208,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-fable-5-1",
@@ -225,7 +255,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-fable-5-2",
@@ -257,7 +293,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-fable-5-2",
@@ -289,7 +331,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-fable-5-2",
@@ -321,7 +369,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-fable-5-2",
@@ -353,7 +407,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-haiku-4-5",
@@ -394,7 +454,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-haiku-4-5",
@@ -435,7 +501,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-haiku-4-5",
@@ -467,7 +539,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-haiku-4-5",
@@ -508,7 +586,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-haiku-5-5",
@@ -549,7 +633,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-haiku-5-5",
@@ -590,7 +680,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-haiku-5-5",
@@ -622,7 +718,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-4-1",
@@ -663,7 +765,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-4-1",
@@ -704,7 +812,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-4-6",
@@ -745,7 +859,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-4-6",
@@ -786,7 +906,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-4-6",
@@ -818,7 +944,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-4-6",
@@ -867,7 +999,13 @@
       "counts": {},
       "sample_size_n": 100,
       "source_url": "https://arxiv.org/abs/2605.02240"
-    }
+    },
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-4-6",
@@ -908,7 +1046,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-4-6",
@@ -949,7 +1093,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-4-6",
@@ -990,7 +1140,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-4-6",
@@ -1031,7 +1187,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-4-6",
@@ -1072,7 +1234,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-4-6",
@@ -1113,7 +1281,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-4-6",
@@ -1154,7 +1328,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-4-8",
@@ -1195,7 +1375,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-4-8",
@@ -1236,7 +1422,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-4-8",
@@ -1268,7 +1460,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-4-8",
@@ -1309,7 +1507,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-5-5",
@@ -1341,7 +1545,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-5-5",
@@ -1373,7 +1583,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-5-5",
@@ -1405,7 +1621,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-5-5",
@@ -1437,7 +1659,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-5-5",
@@ -1469,7 +1697,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-5-5",
@@ -1501,7 +1735,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-5-5",
@@ -1533,7 +1773,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-5-5",
@@ -1565,7 +1811,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-5-5",
@@ -1606,7 +1858,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-5-5",
@@ -1647,7 +1905,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-5-5",
@@ -1679,7 +1943,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-5-5",
@@ -1711,7 +1981,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-5-5",
@@ -1743,7 +2019,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-5-5",
@@ -1784,7 +2066,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-5-5",
@@ -1825,7 +2113,107 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
+  },
+  {
+    "model_id": "claude-opus-5-5",
+    "benchmark_slug": "medqa-usmle",
+    "raw_score": 96.6,
+    "length_adjusted_score": null,
+    "harness_range_pp": null,
+    "metric": "Accuracy (%)",
+    "run_type": "independent",
+    "verification_source": "independent_replication",
+    "harness": "other",
+    "evaluated_at": "2026-11-29",
+    "n_runs": 1,
+    "ci_low": 95.5,
+    "ci_high": 97.5,
+    "stderr": null,
+    "evaluator_org": "Ahn (JYMS 2026)",
+    "latency_sec_median": 2.72,
+    "cost_per_task_usd": 0.003519,
+    "provenance_sha256": null,
+    "verification_status": "verified",
+    "source_url": "https://doi.org/10.12701/jyms.2026.43.80",
+    "notes": "JYMS 2026 generative comparator (reasoning_effort=low).",
+    "evidence_tier": "B",
+    "sample_size_n": 1273,
+    "pass_at_1": null,
+    "pass_k_reliability": null,
+    "pass_k_value": null,
+    "reasoning_tokens_median": null,
+    "answer_tokens_median": null,
+    "eval_protocol": {
+      "reasoning_effort": "low",
+      "temperature": null,
+      "top_p": null,
+      "thinking_enabled": null,
+      "quantization": null,
+      "scaffold_type": "single_turn",
+      "max_turns": null,
+      "judge_model_id": null
+    },
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
+  },
+  {
+    "model_id": "claude-opus-5-5",
+    "benchmark_slug": "kormedmcqa",
+    "raw_score": 98.9,
+    "length_adjusted_score": null,
+    "harness_range_pp": null,
+    "metric": "Accuracy (%)",
+    "run_type": "independent",
+    "verification_source": "independent_replication",
+    "harness": "other",
+    "evaluated_at": "2026-11-29",
+    "n_runs": 1,
+    "ci_low": 97.3,
+    "ci_high": 99.5,
+    "stderr": null,
+    "evaluator_org": "Ahn (JYMS 2026)",
+    "latency_sec_median": 2.61,
+    "cost_per_task_usd": 0.003304,
+    "provenance_sha256": null,
+    "verification_status": "verified",
+    "source_url": "https://doi.org/10.12701/jyms.2026.43.80",
+    "notes": "JYMS 2026 generative comparator (reasoning_effort=low).",
+    "evidence_tier": "B",
+    "sample_size_n": 435,
+    "pass_at_1": null,
+    "pass_k_reliability": null,
+    "pass_k_value": null,
+    "reasoning_tokens_median": null,
+    "answer_tokens_median": null,
+    "eval_protocol": {
+      "reasoning_effort": "low",
+      "temperature": null,
+      "top_p": null,
+      "thinking_enabled": null,
+      "quantization": null,
+      "scaffold_type": "single_turn",
+      "max_turns": null,
+      "judge_model_id": null
+    },
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-5",
@@ -1866,7 +2254,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-5",
@@ -1907,7 +2301,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-5",
@@ -1939,7 +2339,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-5",
@@ -1971,7 +2377,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-5",
@@ -2003,7 +2415,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-5",
@@ -2035,7 +2453,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-opus-5",
@@ -2067,7 +2491,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-sonnet-4-5",
@@ -2108,7 +2538,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-sonnet-4-5",
@@ -2149,7 +2585,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-sonnet-5-5",
@@ -2181,7 +2623,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-sonnet-5-5",
@@ -2213,7 +2661,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-sonnet-5-5",
@@ -2245,7 +2699,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-sonnet-5-5",
@@ -2277,7 +2737,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-sonnet-5-5",
@@ -2318,7 +2784,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-sonnet-5-5",
@@ -2359,7 +2831,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-sonnet-5-5",
@@ -2391,7 +2869,107 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
+  },
+  {
+    "model_id": "claude-sonnet-5-5",
+    "benchmark_slug": "medqa-usmle",
+    "raw_score": 94.5,
+    "length_adjusted_score": null,
+    "harness_range_pp": null,
+    "metric": "Accuracy (%)",
+    "run_type": "independent",
+    "verification_source": "independent_replication",
+    "harness": "other",
+    "evaluated_at": "2026-11-29",
+    "n_runs": 1,
+    "ci_low": 93.1,
+    "ci_high": 95.6,
+    "stderr": null,
+    "evaluator_org": "Ahn (JYMS 2026)",
+    "latency_sec_median": 1.49,
+    "cost_per_task_usd": 0.001312,
+    "provenance_sha256": null,
+    "verification_status": "verified",
+    "source_url": "https://doi.org/10.12701/jyms.2026.43.80",
+    "notes": "JYMS 2026 generative comparator (reasoning_effort=low).",
+    "evidence_tier": "B",
+    "sample_size_n": 1273,
+    "pass_at_1": null,
+    "pass_k_reliability": null,
+    "pass_k_value": null,
+    "reasoning_tokens_median": null,
+    "answer_tokens_median": null,
+    "eval_protocol": {
+      "reasoning_effort": "low",
+      "temperature": null,
+      "top_p": null,
+      "thinking_enabled": null,
+      "quantization": null,
+      "scaffold_type": "single_turn",
+      "max_turns": null,
+      "judge_model_id": null
+    },
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
+  },
+  {
+    "model_id": "claude-sonnet-5-5",
+    "benchmark_slug": "kormedmcqa",
+    "raw_score": 94.7,
+    "length_adjusted_score": null,
+    "harness_range_pp": null,
+    "metric": "Accuracy (%)",
+    "run_type": "independent",
+    "verification_source": "independent_replication",
+    "harness": "other",
+    "evaluated_at": "2026-11-29",
+    "n_runs": 1,
+    "ci_low": 92.2,
+    "ci_high": 96.5,
+    "stderr": null,
+    "evaluator_org": "Ahn (JYMS 2026)",
+    "latency_sec_median": 1.9,
+    "cost_per_task_usd": 0.001376,
+    "provenance_sha256": null,
+    "verification_status": "verified",
+    "source_url": "https://doi.org/10.12701/jyms.2026.43.80",
+    "notes": "JYMS 2026 generative comparator (reasoning_effort=low).",
+    "evidence_tier": "B",
+    "sample_size_n": 435,
+    "pass_at_1": null,
+    "pass_k_reliability": null,
+    "pass_k_value": null,
+    "reasoning_tokens_median": null,
+    "answer_tokens_median": null,
+    "eval_protocol": {
+      "reasoning_effort": "low",
+      "temperature": null,
+      "top_p": null,
+      "thinking_enabled": null,
+      "quantization": null,
+      "scaffold_type": "single_turn",
+      "max_turns": null,
+      "judge_model_id": null
+    },
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-sonnet-5",
@@ -2432,7 +3010,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-sonnet-5",
@@ -2473,7 +3057,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-sonnet-5",
@@ -2505,7 +3095,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-sonnet-5",
@@ -2537,7 +3133,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "claude-sonnet-5",
@@ -2578,7 +3180,107 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
+  },
+  {
+    "model_id": "cloudflare-clef-27b",
+    "benchmark_slug": "medqa-usmle",
+    "raw_score": 84.8,
+    "length_adjusted_score": null,
+    "harness_range_pp": null,
+    "metric": "Accuracy (%)",
+    "run_type": "independent",
+    "verification_source": "independent_replication",
+    "harness": "other",
+    "evaluated_at": "2026-11-29",
+    "n_runs": 1,
+    "ci_low": 82.7,
+    "ci_high": 86.6,
+    "stderr": null,
+    "evaluator_org": "Ahn (JYMS 2026)",
+    "latency_sec_median": 0.55,
+    "cost_per_task_usd": 9.2e-05,
+    "provenance_sha256": null,
+    "verification_status": "verified",
+    "source_url": "https://doi.org/10.12701/jyms.2026.43.80",
+    "notes": "20% referral to GPT-6.1 Sol lifts accuracy to 93.0% at $0.294/1k; rotation flip 15.1% confident / 49.0% uncertain errors.",
+    "evidence_tier": "B",
+    "sample_size_n": 1273,
+    "pass_at_1": null,
+    "pass_k_reliability": null,
+    "pass_k_value": null,
+    "reasoning_tokens_median": null,
+    "answer_tokens_median": null,
+    "eval_protocol": {
+      "reasoning_effort": null,
+      "temperature": null,
+      "top_p": null,
+      "thinking_enabled": null,
+      "quantization": null,
+      "scaffold_type": "single_turn",
+      "max_turns": null,
+      "judge_model_id": null
+    },
+    "failure_modes": null,
+    "ece": 0.02,
+    "brier_score": null,
+    "error_detection_auroc": 0.864,
+    "overconfident_p1_pct": 0.0,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": 62.4
+  },
+  {
+    "model_id": "cloudflare-clef-27b",
+    "benchmark_slug": "kormedmcqa",
+    "raw_score": 83.4,
+    "length_adjusted_score": null,
+    "harness_range_pp": null,
+    "metric": "Accuracy (%)",
+    "run_type": "independent",
+    "verification_source": "independent_replication",
+    "harness": "other",
+    "evaluated_at": "2026-11-29",
+    "n_runs": 1,
+    "ci_low": 79.7,
+    "ci_high": 86.6,
+    "stderr": null,
+    "evaluator_org": "Ahn (JYMS 2026)",
+    "latency_sec_median": 0.59,
+    "cost_per_task_usd": 9.7e-05,
+    "provenance_sha256": null,
+    "verification_status": "verified",
+    "source_url": "https://doi.org/10.12701/jyms.2026.43.80",
+    "notes": "20% referral to GPT-6.1 Sol lifts accuracy to 92.9% at $0.313/1k.",
+    "evidence_tier": "B",
+    "sample_size_n": 435,
+    "pass_at_1": null,
+    "pass_k_reliability": null,
+    "pass_k_value": null,
+    "reasoning_tokens_median": null,
+    "answer_tokens_median": null,
+    "eval_protocol": {
+      "reasoning_effort": null,
+      "temperature": null,
+      "top_p": null,
+      "thinking_enabled": null,
+      "quantization": null,
+      "scaffold_type": "single_turn",
+      "max_turns": null,
+      "judge_model_id": null
+    },
+    "failure_modes": null,
+    "ece": 0.061,
+    "brier_score": null,
+    "error_detection_auroc": 0.856,
+    "overconfident_p1_pct": 0.0,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": 59.7
   },
   {
     "model_id": "deepseek-r1",
@@ -2610,7 +3312,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "deepseek-r1",
@@ -2642,7 +3350,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "deepseek-r1",
@@ -2674,7 +3388,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "deepseek-r1",
@@ -2706,7 +3426,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "deepseek-r1",
@@ -2738,7 +3464,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "deepseek-r1",
@@ -2770,7 +3502,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "deepseek-r1",
@@ -2802,7 +3540,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "deepseek-v4-1-flash",
@@ -2834,7 +3578,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "deepseek-v4-1-flash",
@@ -2866,7 +3616,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "deepseek-v4-1-flash",
@@ -2898,7 +3654,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "deepseek-v4-1-flash",
@@ -2930,7 +3692,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "deepseek-v4-1-flash",
@@ -2962,7 +3730,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "deepseek-v4-1-flash",
@@ -3003,7 +3777,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "deepseek-v4-1-flash",
@@ -3044,7 +3824,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "deepseek-v4-1-flash",
@@ -3076,7 +3862,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "deepseek-v4-1-flash",
@@ -3108,7 +3900,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "deepseek-v4-1-flash",
@@ -3140,7 +3938,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "deepseek-v4-1-flash",
@@ -3181,7 +3985,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "deepseek-v4-1-flash",
@@ -3222,7 +4032,60 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
+  },
+  {
+    "model_id": "deepseek-v4-1-flash",
+    "benchmark_slug": "meddm-bench",
+    "raw_score": 71.23,
+    "length_adjusted_score": null,
+    "harness_range_pp": null,
+    "metric": "4-Task Clinical Risk Mean AUROC (%)",
+    "run_type": "independent",
+    "verification_source": "independent_replication",
+    "harness": "other",
+    "evaluated_at": "2026-12-03",
+    "n_runs": 1,
+    "ci_low": null,
+    "ci_high": null,
+    "stderr": null,
+    "evaluator_org": "MedDM-Bench Authors",
+    "latency_sec_median": 3.21,
+    "cost_per_task_usd": null,
+    "provenance_sha256": null,
+    "verification_status": "verified",
+    "source_url": "https://arxiv.org/abs/2612.05872",
+    "notes": "Mean across ED criticality (0.758, BS 0.344), 72h return (0.562, BS 0.395), inpatient mortality (0.879, BS 0.295), ICU after 24h (0.650, BS 0.361).",
+    "evidence_tier": "B",
+    "sample_size_n": null,
+    "pass_at_1": null,
+    "pass_k_reliability": null,
+    "pass_k_value": null,
+    "reasoning_tokens_median": null,
+    "answer_tokens_median": null,
+    "eval_protocol": {
+      "reasoning_effort": null,
+      "temperature": null,
+      "top_p": null,
+      "thinking_enabled": null,
+      "quantization": null,
+      "scaffold_type": "single_turn",
+      "max_turns": null,
+      "judge_model_id": null
+    },
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": 0.349,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "deepseek-v4-pro",
@@ -3263,7 +4126,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "deepseek-v4-pro",
@@ -3304,7 +4173,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "deepseek-v4-pro",
@@ -3336,7 +4211,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "deepseek-v4-pro",
@@ -3368,7 +4249,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "deepseek-v4-pro",
@@ -3400,7 +4287,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "deepseek-v4-pro",
@@ -3441,7 +4334,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "deepseek-v4-pro",
@@ -3482,7 +4381,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "deepseek-v4-pro",
@@ -3531,7 +4436,13 @@
       "counts": {},
       "sample_size_n": 100,
       "source_url": "https://arxiv.org/abs/2605.02240"
-    }
+    },
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-2-5-flash",
@@ -3572,7 +4483,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-2-5-flash",
@@ -3613,7 +4530,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-2-5-flash",
@@ -3654,7 +4577,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-2-5-flash",
@@ -3695,7 +4624,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-2-5-flash",
@@ -3736,7 +4671,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-2-5-flash",
@@ -3777,7 +4718,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-2-5-flash",
@@ -3818,7 +4765,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-2-5-flash",
@@ -3859,7 +4812,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-2-5-flash",
@@ -3900,7 +4859,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-2-5-flash",
@@ -3941,7 +4906,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-2-5-pro",
@@ -3973,7 +4944,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-2-5-pro",
@@ -4005,7 +4982,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-2-5-pro",
@@ -4037,7 +5020,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-2-5-pro",
@@ -4069,7 +5058,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-2-5-pro",
@@ -4101,7 +5096,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-2-5-pro",
@@ -4133,7 +5134,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-2-5-pro",
@@ -4165,7 +5172,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-2-5-pro",
@@ -4197,7 +5210,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-2-5-pro",
@@ -4238,7 +5257,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-2-5-pro",
@@ -4279,7 +5304,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-3-1-pro",
@@ -4320,7 +5351,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-3-1-pro",
@@ -4361,7 +5398,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-3-1-pro",
@@ -4410,7 +5453,13 @@
       "counts": {},
       "sample_size_n": 100,
       "source_url": "https://arxiv.org/abs/2605.02240"
-    }
+    },
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-3-1-pro",
@@ -4451,7 +5500,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-3-8-flash",
@@ -4492,7 +5547,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-3-8-flash",
@@ -4533,7 +5594,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-3-8-flash",
@@ -4565,7 +5632,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-3-8-flash",
@@ -4597,7 +5670,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-3-8-flash",
@@ -4638,7 +5717,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-3-8-flash",
@@ -4679,7 +5764,107 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
+  },
+  {
+    "model_id": "gemini-3-8-flash",
+    "benchmark_slug": "medqa-usmle",
+    "raw_score": 96.9,
+    "length_adjusted_score": null,
+    "harness_range_pp": null,
+    "metric": "Accuracy (%)",
+    "run_type": "independent",
+    "verification_source": "independent_replication",
+    "harness": "other",
+    "evaluated_at": "2026-11-29",
+    "n_runs": 1,
+    "ci_low": 95.7,
+    "ci_high": 97.7,
+    "stderr": null,
+    "evaluator_org": "Ahn (JYMS 2026)",
+    "latency_sec_median": 2.44,
+    "cost_per_task_usd": 0.000873,
+    "provenance_sha256": null,
+    "verification_status": "verified",
+    "source_url": "https://doi.org/10.12701/jyms.2026.43.80",
+    "notes": "JYMS 2026 generative comparator (reasoning_effort=low).",
+    "evidence_tier": "B",
+    "sample_size_n": 1273,
+    "pass_at_1": null,
+    "pass_k_reliability": null,
+    "pass_k_value": null,
+    "reasoning_tokens_median": null,
+    "answer_tokens_median": null,
+    "eval_protocol": {
+      "reasoning_effort": "low",
+      "temperature": null,
+      "top_p": null,
+      "thinking_enabled": null,
+      "quantization": null,
+      "scaffold_type": "single_turn",
+      "max_turns": null,
+      "judge_model_id": null
+    },
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
+  },
+  {
+    "model_id": "gemini-3-8-flash",
+    "benchmark_slug": "kormedmcqa",
+    "raw_score": 98.4,
+    "length_adjusted_score": null,
+    "harness_range_pp": null,
+    "metric": "Accuracy (%)",
+    "run_type": "independent",
+    "verification_source": "independent_replication",
+    "harness": "other",
+    "evaluated_at": "2026-11-29",
+    "n_runs": 1,
+    "ci_low": 96.7,
+    "ci_high": 99.2,
+    "stderr": null,
+    "evaluator_org": "Ahn (JYMS 2026)",
+    "latency_sec_median": 2.41,
+    "cost_per_task_usd": 0.000843,
+    "provenance_sha256": null,
+    "verification_status": "verified",
+    "source_url": "https://doi.org/10.12701/jyms.2026.43.80",
+    "notes": "JYMS 2026 generative comparator (reasoning_effort=low).",
+    "evidence_tier": "B",
+    "sample_size_n": 435,
+    "pass_at_1": null,
+    "pass_k_reliability": null,
+    "pass_k_value": null,
+    "reasoning_tokens_median": null,
+    "answer_tokens_median": null,
+    "eval_protocol": {
+      "reasoning_effort": "low",
+      "temperature": null,
+      "top_p": null,
+      "thinking_enabled": null,
+      "quantization": null,
+      "scaffold_type": "single_turn",
+      "max_turns": null,
+      "judge_model_id": null
+    },
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-3-flash",
@@ -4720,7 +5905,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-3-flash",
@@ -4761,7 +5952,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-3-flash",
@@ -4802,7 +5999,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-3-flash",
@@ -4851,7 +6054,13 @@
       "counts": {},
       "sample_size_n": 7031,
       "source_url": "https://arxiv.org/abs/2606.14697"
-    }
+    },
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-4-argon",
@@ -4892,7 +6101,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-4-argon",
@@ -4933,7 +6148,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-4-argon",
@@ -4965,7 +6186,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-4-argon",
@@ -4997,7 +6224,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-4-argon",
@@ -5029,7 +6262,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-4-argon",
@@ -5061,7 +6300,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-4-argon",
@@ -5093,7 +6338,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-4-argon",
@@ -5134,7 +6385,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-4-argon",
@@ -5175,7 +6432,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-4-carbon",
@@ -5207,7 +6470,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-4-carbon",
@@ -5239,7 +6508,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-4-carbon",
@@ -5271,7 +6546,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-4-carbon",
@@ -5303,7 +6584,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-4-carbon",
@@ -5335,7 +6622,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-4-hydrogen",
@@ -5367,7 +6660,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-4-hydrogen",
@@ -5399,7 +6698,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-4-neon",
@@ -5431,7 +6736,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-4-neon",
@@ -5463,7 +6774,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-4-neon",
@@ -5495,7 +6812,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-4-neon",
@@ -5527,7 +6850,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemini-4-neon",
@@ -5559,7 +6888,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemma-3-27b",
@@ -5591,7 +6926,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemma-3-27b",
@@ -5623,7 +6964,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemma-3-27b",
@@ -5655,7 +7002,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemma-3-27b",
@@ -5687,7 +7040,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gemma-3-27b",
@@ -5719,7 +7078,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "glm-5-3-flash",
@@ -5760,7 +7125,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "glm-5-3-flash",
@@ -5792,7 +7163,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "glm-5-3-flash",
@@ -5833,7 +7210,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "glm-5-3-flash",
@@ -5874,7 +7257,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "glm-5-3-flash",
@@ -5915,7 +7304,60 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
+  },
+  {
+    "model_id": "glm-5-3-flash",
+    "benchmark_slug": "meddm-bench",
+    "raw_score": 72.43,
+    "length_adjusted_score": null,
+    "harness_range_pp": null,
+    "metric": "4-Task Clinical Risk Mean AUROC (%)",
+    "run_type": "independent",
+    "verification_source": "independent_replication",
+    "harness": "other",
+    "evaluated_at": "2026-12-03",
+    "n_runs": 1,
+    "ci_low": null,
+    "ci_high": null,
+    "stderr": null,
+    "evaluator_org": "MedDM-Bench Authors",
+    "latency_sec_median": 5.29,
+    "cost_per_task_usd": null,
+    "provenance_sha256": null,
+    "verification_status": "verified",
+    "source_url": "https://arxiv.org/abs/2612.05872",
+    "notes": "Paper label GLM-5.3-FlashX; mean across ED criticality (0.767, BS 0.295), 72h return (0.587, BS 0.393), inpatient mortality (0.879, BS 0.257), ICU after 24h (0.664, BS 0.320).",
+    "evidence_tier": "B",
+    "sample_size_n": null,
+    "pass_at_1": null,
+    "pass_k_reliability": null,
+    "pass_k_value": null,
+    "reasoning_tokens_median": null,
+    "answer_tokens_median": null,
+    "eval_protocol": {
+      "reasoning_effort": null,
+      "temperature": null,
+      "top_p": null,
+      "thinking_enabled": null,
+      "quantization": null,
+      "scaffold_type": "single_turn",
+      "max_turns": null,
+      "judge_model_id": null
+    },
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": 0.316,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "glm-5-3",
@@ -5956,7 +7398,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "glm-5-3",
@@ -5997,7 +7445,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "glm-5-3",
@@ -6029,7 +7483,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "glm-5-3",
@@ -6061,7 +7521,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "glm-5-3",
@@ -6093,7 +7559,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "glm-5-3",
@@ -6125,7 +7597,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "glm-5-3",
@@ -6157,7 +7635,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "glm-5-3",
@@ -6189,7 +7673,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "glm-5-3",
@@ -6230,7 +7720,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "glm-5-3",
@@ -6271,7 +7767,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-5-4",
@@ -6312,7 +7814,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-5-4",
@@ -6353,7 +7861,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-5-4",
@@ -6402,7 +7916,13 @@
       "counts": {},
       "sample_size_n": 100,
       "source_url": "https://arxiv.org/abs/2605.02240"
-    }
+    },
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-5-4",
@@ -6443,7 +7963,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-5-4",
@@ -6484,7 +8010,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-5-4",
@@ -6525,7 +8057,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-5-4",
@@ -6566,7 +8104,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-5-4",
@@ -6607,7 +8151,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-5-4",
@@ -6648,7 +8198,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-5-4",
@@ -6689,7 +8245,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-5-4",
@@ -6730,7 +8292,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-5-5",
@@ -6771,7 +8339,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-5-5",
@@ -6812,7 +8386,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-5-5",
@@ -6861,7 +8441,13 @@
       "counts": {},
       "sample_size_n": 100,
       "source_url": "https://arxiv.org/abs/2605.02240"
-    }
+    },
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-5-5",
@@ -6902,7 +8488,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-5-6-sol",
@@ -6943,7 +8535,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-5-6-sol",
@@ -6984,7 +8582,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-5-6-sol",
@@ -7016,7 +8620,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-5-6-sol",
@@ -7048,7 +8658,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-5-mini",
@@ -7089,7 +8705,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-5-mini",
@@ -7130,7 +8752,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-5-mini",
@@ -7162,7 +8790,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-5-mini",
@@ -7203,7 +8837,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-5",
@@ -7235,7 +8875,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-5",
@@ -7267,7 +8913,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-5",
@@ -7299,7 +8951,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-5",
@@ -7331,7 +8989,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-5",
@@ -7372,7 +9036,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-5",
@@ -7413,7 +9083,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-1-sol",
@@ -7454,7 +9130,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-1-sol",
@@ -7495,7 +9177,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-1-sol",
@@ -7527,7 +9215,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-1-sol",
@@ -7559,7 +9253,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-1-sol",
@@ -7591,7 +9291,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-1-sol",
@@ -7623,7 +9329,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-1-sol",
@@ -7655,7 +9367,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-1-sol",
@@ -7687,7 +9405,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-1-sol",
@@ -7728,7 +9452,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-1-sol",
@@ -7769,7 +9499,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-1-sol",
@@ -7810,7 +9546,154 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
+  },
+  {
+    "model_id": "gpt-6-1-sol",
+    "benchmark_slug": "meddm-bench",
+    "raw_score": 76.7,
+    "length_adjusted_score": null,
+    "harness_range_pp": null,
+    "metric": "4-Task Clinical Risk Mean AUROC (%)",
+    "run_type": "independent",
+    "verification_source": "independent_replication",
+    "harness": "other",
+    "evaluated_at": "2026-12-03",
+    "n_runs": 1,
+    "ci_low": null,
+    "ci_high": null,
+    "stderr": null,
+    "evaluator_org": "MedDM-Bench Authors",
+    "latency_sec_median": 5.42,
+    "cost_per_task_usd": null,
+    "provenance_sha256": null,
+    "verification_status": "verified",
+    "source_url": "https://arxiv.org/abs/2612.05872",
+    "notes": "Mean across ED criticality (0.800, BS 0.381), 72h return (0.594, BS 0.431), inpatient mortality (0.918, BS 0.290), ICU after 24h (0.756, BS 0.377).",
+    "evidence_tier": "B",
+    "sample_size_n": null,
+    "pass_at_1": null,
+    "pass_k_reliability": null,
+    "pass_k_value": null,
+    "reasoning_tokens_median": null,
+    "answer_tokens_median": null,
+    "eval_protocol": {
+      "reasoning_effort": null,
+      "temperature": null,
+      "top_p": null,
+      "thinking_enabled": null,
+      "quantization": null,
+      "scaffold_type": "single_turn",
+      "max_turns": null,
+      "judge_model_id": null
+    },
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": 0.37,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
+  },
+  {
+    "model_id": "gpt-6-1-sol",
+    "benchmark_slug": "medqa-usmle",
+    "raw_score": 96.8,
+    "length_adjusted_score": null,
+    "harness_range_pp": null,
+    "metric": "Accuracy (%)",
+    "run_type": "independent",
+    "verification_source": "independent_replication",
+    "harness": "other",
+    "evaluated_at": "2026-11-29",
+    "n_runs": 1,
+    "ci_low": 95.7,
+    "ci_high": 97.6,
+    "stderr": null,
+    "evaluator_org": "Ahn (JYMS 2026)",
+    "latency_sec_median": 2.35,
+    "cost_per_task_usd": 0.00083,
+    "provenance_sha256": null,
+    "verification_status": "verified",
+    "source_url": "https://doi.org/10.12701/jyms.2026.43.80",
+    "notes": "JYMS 2026 generative comparator (reasoning_effort=low).",
+    "evidence_tier": "B",
+    "sample_size_n": 1273,
+    "pass_at_1": null,
+    "pass_k_reliability": null,
+    "pass_k_value": null,
+    "reasoning_tokens_median": null,
+    "answer_tokens_median": null,
+    "eval_protocol": {
+      "reasoning_effort": "low",
+      "temperature": null,
+      "top_p": null,
+      "thinking_enabled": null,
+      "quantization": null,
+      "scaffold_type": "single_turn",
+      "max_turns": null,
+      "judge_model_id": null
+    },
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
+  },
+  {
+    "model_id": "gpt-6-1-sol",
+    "benchmark_slug": "kormedmcqa",
+    "raw_score": 98.6,
+    "length_adjusted_score": null,
+    "harness_range_pp": null,
+    "metric": "Accuracy (%)",
+    "run_type": "independent",
+    "verification_source": "independent_replication",
+    "harness": "other",
+    "evaluated_at": "2026-11-29",
+    "n_runs": 1,
+    "ci_low": 97.0,
+    "ci_high": 99.4,
+    "stderr": null,
+    "evaluator_org": "Ahn (JYMS 2026)",
+    "latency_sec_median": 2.4,
+    "cost_per_task_usd": 0.000906,
+    "provenance_sha256": null,
+    "verification_status": "verified",
+    "source_url": "https://doi.org/10.12701/jyms.2026.43.80",
+    "notes": "JYMS 2026 generative comparator (reasoning_effort=low).",
+    "evidence_tier": "B",
+    "sample_size_n": 435,
+    "pass_at_1": null,
+    "pass_k_reliability": null,
+    "pass_k_value": null,
+    "reasoning_tokens_median": null,
+    "answer_tokens_median": null,
+    "eval_protocol": {
+      "reasoning_effort": "low",
+      "temperature": null,
+      "top_p": null,
+      "thinking_enabled": null,
+      "quantization": null,
+      "scaffold_type": "single_turn",
+      "max_turns": null,
+      "judge_model_id": null
+    },
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-2-astra",
@@ -7842,7 +9725,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-2-astra",
@@ -7874,7 +9763,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-2-astra",
@@ -7906,7 +9801,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-2-astra",
@@ -7938,7 +9839,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-2-astra",
@@ -7970,7 +9877,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-2-sol",
@@ -8002,7 +9915,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-2-sol",
@@ -8034,7 +9953,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-2-sol",
@@ -8075,7 +10000,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-2-sol",
@@ -8116,7 +10047,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-2-sol",
@@ -8157,7 +10094,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-2-sol",
@@ -8198,7 +10141,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-2-sol",
@@ -8239,7 +10188,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-2-sol",
@@ -8280,7 +10235,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-2-sol",
@@ -8321,7 +10282,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-2-sol",
@@ -8362,7 +10329,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-astra",
@@ -8403,7 +10376,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-astra",
@@ -8444,7 +10423,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-astra",
@@ -8476,7 +10461,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-astra",
@@ -8508,7 +10499,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-astra",
@@ -8540,7 +10537,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-astra",
@@ -8572,7 +10575,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-astra",
@@ -8604,7 +10613,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-astra",
@@ -8636,7 +10651,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-astra",
@@ -8668,7 +10689,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-astra",
@@ -8700,7 +10727,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-astra",
@@ -8732,7 +10765,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-astra",
@@ -8773,7 +10812,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-astra",
@@ -8814,7 +10859,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-luna",
@@ -8855,7 +10906,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-luna",
@@ -8896,7 +10953,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-luna",
@@ -8928,7 +10991,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-luna",
@@ -8969,7 +11038,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-luna",
@@ -9010,7 +11085,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-luna",
@@ -9051,7 +11132,107 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
+  },
+  {
+    "model_id": "gpt-6-luna",
+    "benchmark_slug": "medqa-usmle",
+    "raw_score": 88.6,
+    "length_adjusted_score": null,
+    "harness_range_pp": null,
+    "metric": "Accuracy (%)",
+    "run_type": "independent",
+    "verification_source": "independent_replication",
+    "harness": "other",
+    "evaluated_at": "2026-11-29",
+    "n_runs": 1,
+    "ci_low": 86.7,
+    "ci_high": 90.2,
+    "stderr": null,
+    "evaluator_org": "Ahn (JYMS 2026)",
+    "latency_sec_median": 1.34,
+    "cost_per_task_usd": 3.4e-05,
+    "provenance_sha256": null,
+    "verification_status": "verified",
+    "source_url": "https://doi.org/10.12701/jyms.2026.43.80",
+    "notes": "Letter probabilities baseline; 86.2% of answers assigned P=1.0.",
+    "evidence_tier": "B",
+    "sample_size_n": 1273,
+    "pass_at_1": null,
+    "pass_k_reliability": null,
+    "pass_k_value": null,
+    "reasoning_tokens_median": null,
+    "answer_tokens_median": null,
+    "eval_protocol": {
+      "reasoning_effort": null,
+      "temperature": null,
+      "top_p": null,
+      "thinking_enabled": null,
+      "quantization": null,
+      "scaffold_type": "single_turn",
+      "max_turns": null,
+      "judge_model_id": null
+    },
+    "failure_modes": null,
+    "ece": 0.077,
+    "brier_score": null,
+    "error_detection_auroc": 0.799,
+    "overconfident_p1_pct": 86.2,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": 68.0
+  },
+  {
+    "model_id": "gpt-6-luna",
+    "benchmark_slug": "kormedmcqa",
+    "raw_score": 93.8,
+    "length_adjusted_score": null,
+    "harness_range_pp": null,
+    "metric": "Accuracy (%)",
+    "run_type": "independent",
+    "verification_source": "independent_replication",
+    "harness": "other",
+    "evaluated_at": "2026-11-29",
+    "n_runs": 1,
+    "ci_low": 91.1,
+    "ci_high": 95.7,
+    "stderr": null,
+    "evaluator_org": "Ahn (JYMS 2026)",
+    "latency_sec_median": 1.5,
+    "cost_per_task_usd": 3.8e-05,
+    "provenance_sha256": null,
+    "verification_status": "verified",
+    "source_url": "https://doi.org/10.12701/jyms.2026.43.80",
+    "notes": "Letter probabilities baseline; 88.7% of answers assigned P=1.0.",
+    "evidence_tier": "B",
+    "sample_size_n": 435,
+    "pass_at_1": null,
+    "pass_k_reliability": null,
+    "pass_k_value": null,
+    "reasoning_tokens_median": null,
+    "answer_tokens_median": null,
+    "eval_protocol": {
+      "reasoning_effort": null,
+      "temperature": null,
+      "top_p": null,
+      "thinking_enabled": null,
+      "quantization": null,
+      "scaffold_type": "single_turn",
+      "max_turns": null,
+      "judge_model_id": null
+    },
+    "failure_modes": null,
+    "ece": 0.043,
+    "brier_score": null,
+    "error_detection_auroc": 0.844,
+    "overconfident_p1_pct": 88.7,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": 76.6
   },
   {
     "model_id": "gpt-6-sol",
@@ -9092,7 +11273,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-sol",
@@ -9133,7 +11320,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-sol",
@@ -9165,7 +11358,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-6-sol",
@@ -9197,7 +11396,107 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
+  },
+  {
+    "model_id": "gpt-6-sol",
+    "benchmark_slug": "metamedqa",
+    "raw_score": 82.7,
+    "length_adjusted_score": null,
+    "harness_range_pp": null,
+    "metric": "Accuracy (%)",
+    "run_type": "independent",
+    "verification_source": "independent_replication",
+    "harness": "other",
+    "evaluated_at": "2026-10-10",
+    "n_runs": 1,
+    "ci_low": 80.6,
+    "ci_high": 84.6,
+    "stderr": null,
+    "evaluator_org": "Madrid-Garcia & Merino-Barbancho",
+    "latency_sec_median": 2.27,
+    "cost_per_task_usd": 0.00228,
+    "provenance_sha256": null,
+    "verification_status": "verified",
+    "source_url": "https://arxiv.org/abs/2609.34024",
+    "notes": "GPT-6 Sol (medium reasoning); 180/237 errors (75.9%) at P>=0.90.",
+    "evidence_tier": "B",
+    "sample_size_n": 1373,
+    "pass_at_1": null,
+    "pass_k_reliability": null,
+    "pass_k_value": null,
+    "reasoning_tokens_median": null,
+    "answer_tokens_median": null,
+    "eval_protocol": {
+      "reasoning_effort": "medium",
+      "temperature": null,
+      "top_p": null,
+      "thinking_enabled": null,
+      "quantization": null,
+      "scaffold_type": "single_turn",
+      "max_turns": null,
+      "judge_model_id": null
+    },
+    "failure_modes": null,
+    "ece": 0.146,
+    "brier_score": 0.316,
+    "error_detection_auroc": 0.801,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
+  },
+  {
+    "model_id": "gpt-6-sol",
+    "benchmark_slug": "pubmedqa",
+    "raw_score": 78.2,
+    "length_adjusted_score": null,
+    "harness_range_pp": null,
+    "metric": "Accuracy (%)",
+    "run_type": "independent",
+    "verification_source": "independent_replication",
+    "harness": "other",
+    "evaluated_at": "2026-10-10",
+    "n_runs": 1,
+    "ci_low": 74.4,
+    "ci_high": 81.6,
+    "stderr": null,
+    "evaluator_org": "Madrid-Garcia & Merino-Barbancho",
+    "latency_sec_median": 1.68,
+    "cost_per_task_usd": 0.00185,
+    "provenance_sha256": null,
+    "verification_status": "verified",
+    "source_url": "https://arxiv.org/abs/2609.34024",
+    "notes": null,
+    "evidence_tier": "B",
+    "sample_size_n": 500,
+    "pass_at_1": null,
+    "pass_k_reliability": null,
+    "pass_k_value": null,
+    "reasoning_tokens_median": null,
+    "answer_tokens_median": null,
+    "eval_protocol": {
+      "reasoning_effort": "medium",
+      "temperature": null,
+      "top_p": null,
+      "thinking_enabled": null,
+      "quantization": null,
+      "scaffold_type": "single_turn",
+      "max_turns": null,
+      "judge_model_id": null
+    },
+    "failure_modes": null,
+    "ece": 0.141,
+    "brier_score": 0.36,
+    "error_detection_auroc": 0.732,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-oss-120b",
@@ -9229,7 +11528,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-oss-120b",
@@ -9261,7 +11566,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "gpt-oss-120b",
@@ -9302,7 +11613,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "grok-4-7",
@@ -9343,7 +11660,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "grok-4-7",
@@ -9384,7 +11707,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "grok-4-7",
@@ -9416,7 +11745,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "grok-4-7",
@@ -9448,7 +11783,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "grok-4-7",
@@ -9480,7 +11821,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "grok-4-7",
@@ -9512,7 +11859,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "grok-4-7",
@@ -9544,7 +11897,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "grok-4-7",
@@ -9576,7 +11935,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "grok-4-7",
@@ -9608,7 +11973,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "grok-4-7",
@@ -9649,7 +12020,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "grok-4-7",
@@ -9690,7 +12067,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "grok-4",
@@ -9731,7 +12114,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "grok-4",
@@ -9772,7 +12161,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "inkling-2-mini",
@@ -9813,7 +12208,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "inkling-2-mini",
@@ -9854,7 +12255,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "inkling-2-small",
@@ -9886,7 +12293,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "inkling-2-small",
@@ -9918,7 +12331,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "inkling-2-small",
@@ -9950,7 +12369,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "inkling-2-small",
@@ -9991,7 +12416,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "inkling-2-small",
@@ -10032,7 +12463,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "inkling-2-small",
@@ -10064,7 +12501,295 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
+  },
+  {
+    "model_id": "jev-1-13",
+    "benchmark_slug": "meddm-bench",
+    "raw_score": 72.63,
+    "length_adjusted_score": null,
+    "harness_range_pp": null,
+    "metric": "4-Task Clinical Risk Mean AUROC (%)",
+    "run_type": "independent",
+    "verification_source": "independent_replication",
+    "harness": "other",
+    "evaluated_at": "2026-12-03",
+    "n_runs": 1,
+    "ci_low": null,
+    "ci_high": null,
+    "stderr": null,
+    "evaluator_org": "MedDM-Bench Authors",
+    "latency_sec_median": 1.04,
+    "cost_per_task_usd": null,
+    "provenance_sha256": null,
+    "verification_status": "verified",
+    "source_url": "https://arxiv.org/abs/2612.05872",
+    "notes": "Mean across ED criticality (0.757, BS 0.317), 72h return (0.573, BS 0.350), inpatient mortality (0.882, BS 0.201), ICU after 24h (0.693, BS 0.274).",
+    "evidence_tier": "B",
+    "sample_size_n": null,
+    "pass_at_1": null,
+    "pass_k_reliability": null,
+    "pass_k_value": null,
+    "reasoning_tokens_median": null,
+    "answer_tokens_median": null,
+    "eval_protocol": {
+      "reasoning_effort": null,
+      "temperature": null,
+      "top_p": null,
+      "thinking_enabled": null,
+      "quantization": null,
+      "scaffold_type": "single_turn",
+      "max_turns": null,
+      "judge_model_id": null
+    },
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": 0.286,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
+  },
+  {
+    "model_id": "jev-1-13",
+    "benchmark_slug": "metamedqa",
+    "raw_score": 74.8,
+    "length_adjusted_score": null,
+    "harness_range_pp": null,
+    "metric": "Accuracy (%)",
+    "run_type": "independent",
+    "verification_source": "independent_replication",
+    "harness": "other",
+    "evaluated_at": "2026-10-10",
+    "n_runs": 1,
+    "ci_low": 72.4,
+    "ci_high": 77.0,
+    "stderr": null,
+    "evaluator_org": "Madrid-Garcia & Merino-Barbancho",
+    "latency_sec_median": 0.28,
+    "cost_per_task_usd": 2.4e-05,
+    "provenance_sha256": null,
+    "verification_status": "verified",
+    "source_url": "https://arxiv.org/abs/2609.34024",
+    "notes": "Coverage >=0.90: 52.9% at 93.4% accuracy; 48/346 errors (13.9%) at P>=0.90.",
+    "evidence_tier": "B",
+    "sample_size_n": 1373,
+    "pass_at_1": null,
+    "pass_k_reliability": null,
+    "pass_k_value": null,
+    "reasoning_tokens_median": null,
+    "answer_tokens_median": null,
+    "eval_protocol": {
+      "reasoning_effort": null,
+      "temperature": null,
+      "top_p": null,
+      "thinking_enabled": null,
+      "quantization": null,
+      "scaffold_type": "single_turn",
+      "max_turns": null,
+      "judge_model_id": null
+    },
+    "failure_modes": null,
+    "ece": 0.063,
+    "brier_score": 0.343,
+    "error_detection_auroc": 0.845,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
+  },
+  {
+    "model_id": "jev-1-13",
+    "benchmark_slug": "pubmedqa",
+    "raw_score": 78.4,
+    "length_adjusted_score": null,
+    "harness_range_pp": null,
+    "metric": "Accuracy (%)",
+    "run_type": "independent",
+    "verification_source": "independent_replication",
+    "harness": "other",
+    "evaluated_at": "2026-10-10",
+    "n_runs": 1,
+    "ci_low": 74.6,
+    "ci_high": 81.8,
+    "stderr": null,
+    "evaluator_org": "Madrid-Garcia & Merino-Barbancho",
+    "latency_sec_median": 0.27,
+    "cost_per_task_usd": 3.1e-05,
+    "provenance_sha256": null,
+    "verification_status": "verified",
+    "source_url": "https://arxiv.org/abs/2609.34024",
+    "notes": null,
+    "evidence_tier": "B",
+    "sample_size_n": 500,
+    "pass_at_1": null,
+    "pass_k_reliability": null,
+    "pass_k_value": null,
+    "reasoning_tokens_median": null,
+    "answer_tokens_median": null,
+    "eval_protocol": {
+      "reasoning_effort": null,
+      "temperature": null,
+      "top_p": null,
+      "thinking_enabled": null,
+      "quantization": null,
+      "scaffold_type": "single_turn",
+      "max_turns": null,
+      "judge_model_id": null
+    },
+    "failure_modes": null,
+    "ece": 0.141,
+    "brier_score": 0.35,
+    "error_detection_auroc": 0.766,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
+  },
+  {
+    "model_id": "jev-1-13",
+    "benchmark_slug": "medqa-usmle",
+    "raw_score": 87.7,
+    "length_adjusted_score": null,
+    "harness_range_pp": null,
+    "metric": "Accuracy (%)",
+    "run_type": "independent",
+    "verification_source": "independent_replication",
+    "harness": "other",
+    "evaluated_at": "2026-11-29",
+    "n_runs": 1,
+    "ci_low": 85.8,
+    "ci_high": 89.4,
+    "stderr": null,
+    "evaluator_org": "Ahn (JYMS 2026)",
+    "latency_sec_median": 0.53,
+    "cost_per_task_usd": 2.4e-05,
+    "provenance_sha256": null,
+    "verification_status": "verified",
+    "source_url": "https://doi.org/10.12701/jyms.2026.43.80",
+    "notes": "20% referral to GPT-6.1 Sol lifts accuracy to 94.7% at $0.234/1k; rotation flip 3.2% confident / 33.3% uncertain errors.",
+    "evidence_tier": "B",
+    "sample_size_n": 1273,
+    "pass_at_1": null,
+    "pass_k_reliability": null,
+    "pass_k_value": null,
+    "reasoning_tokens_median": null,
+    "answer_tokens_median": null,
+    "eval_protocol": {
+      "reasoning_effort": null,
+      "temperature": null,
+      "top_p": null,
+      "thinking_enabled": null,
+      "quantization": null,
+      "scaffold_type": "single_turn",
+      "max_turns": null,
+      "judge_model_id": null
+    },
+    "failure_modes": null,
+    "ece": 0.009,
+    "brier_score": null,
+    "error_detection_auroc": 0.899,
+    "overconfident_p1_pct": 33.4,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": 71.6
+  },
+  {
+    "model_id": "jev-1-13",
+    "benchmark_slug": "kormedmcqa",
+    "raw_score": 86.9,
+    "length_adjusted_score": null,
+    "harness_range_pp": null,
+    "metric": "Accuracy (%)",
+    "run_type": "independent",
+    "verification_source": "independent_replication",
+    "harness": "other",
+    "evaluated_at": "2026-11-29",
+    "n_runs": 1,
+    "ci_low": 83.4,
+    "ci_high": 89.7,
+    "stderr": null,
+    "evaluator_org": "Ahn (JYMS 2026)",
+    "latency_sec_median": 0.55,
+    "cost_per_task_usd": 2.7e-05,
+    "provenance_sha256": null,
+    "verification_status": "verified",
+    "source_url": "https://doi.org/10.12701/jyms.2026.43.80",
+    "notes": "20% referral to GPT-6.1 Sol lifts accuracy to 94.0% at $0.237/1k.",
+    "evidence_tier": "B",
+    "sample_size_n": 435,
+    "pass_at_1": null,
+    "pass_k_reliability": null,
+    "pass_k_value": null,
+    "reasoning_tokens_median": null,
+    "answer_tokens_median": null,
+    "eval_protocol": {
+      "reasoning_effort": null,
+      "temperature": null,
+      "top_p": null,
+      "thinking_enabled": null,
+      "quantization": null,
+      "scaffold_type": "single_turn",
+      "max_turns": null,
+      "judge_model_id": null
+    },
+    "failure_modes": null,
+    "ece": 0.043,
+    "brier_score": null,
+    "error_detection_auroc": 0.861,
+    "overconfident_p1_pct": 16.6,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": 56.1
+  },
+  {
+    "model_id": "jev-1-14",
+    "benchmark_slug": "meddm-bench",
+    "raw_score": 72.98,
+    "length_adjusted_score": null,
+    "harness_range_pp": null,
+    "metric": "4-Task Clinical Risk Mean AUROC (%)",
+    "run_type": "independent",
+    "verification_source": "independent_replication",
+    "harness": "other",
+    "evaluated_at": "2026-12-03",
+    "n_runs": 1,
+    "ci_low": null,
+    "ci_high": null,
+    "stderr": null,
+    "evaluator_org": "MedDM-Bench Authors",
+    "latency_sec_median": 0.53,
+    "cost_per_task_usd": null,
+    "provenance_sha256": null,
+    "verification_status": "verified",
+    "source_url": "https://arxiv.org/abs/2612.05872",
+    "notes": "Mean across ED criticality (0.763, BS 0.315), 72h return (0.577, BS 0.331), inpatient mortality (0.881, BS 0.190), ICU after 24h (0.698, BS 0.275).",
+    "evidence_tier": "B",
+    "sample_size_n": null,
+    "pass_at_1": null,
+    "pass_k_reliability": null,
+    "pass_k_value": null,
+    "reasoning_tokens_median": null,
+    "answer_tokens_median": null,
+    "eval_protocol": {
+      "reasoning_effort": null,
+      "temperature": null,
+      "top_p": null,
+      "thinking_enabled": null,
+      "quantization": null,
+      "scaffold_type": "single_turn",
+      "max_turns": null,
+      "judge_model_id": null
+    },
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": 0.278,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "kimi-k3-1-pro",
@@ -10096,7 +12821,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "kimi-k3-1-pro",
@@ -10128,7 +12859,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "kimi-k3-1-pro",
@@ -10160,7 +12897,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "kimi-k3-1-pro",
@@ -10192,7 +12935,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "kimi-k3-1-pro",
@@ -10224,7 +12973,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "kimi-k3-1-pro",
@@ -10256,7 +13011,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "kimi-k3-1-pro",
@@ -10297,7 +13058,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "kimi-k3-1-pro",
@@ -10338,7 +13105,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "kimi-k3",
@@ -10379,7 +13152,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "kimi-k3",
@@ -10420,7 +13199,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "kimi-k3",
@@ -10452,7 +13237,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "kimi-k3",
@@ -10484,7 +13275,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "kimi-k3",
@@ -10516,7 +13313,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "kimi-k3",
@@ -10557,7 +13360,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "kimi-k3",
@@ -10598,7 +13407,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "ling-3-0-flash-sante",
@@ -10639,7 +13454,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "ling-3-0-flash-sante",
@@ -10680,7 +13501,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "lingsante-3-1-air-vl",
@@ -10721,7 +13548,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "lingsante-3-1-air-vl",
@@ -10762,7 +13595,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "lingsante-3-1-air-vl",
@@ -10803,7 +13642,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "lingsante-3-1-air-vl",
@@ -10844,7 +13689,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "lingsante-3-1-air-vl",
@@ -10885,7 +13736,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "lingsante-3-1-air-vl",
@@ -10926,7 +13783,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "lingsante-3-1-air-vl",
@@ -10967,7 +13830,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "lingsante-3-1-air-vl",
@@ -11008,7 +13877,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "lingsante-3-1-flash",
@@ -11049,7 +13924,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "lingsante-3-1-flash",
@@ -11090,7 +13971,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "lingsante-3-1-flash",
@@ -11131,7 +14018,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "llama-3-3-70b",
@@ -11163,7 +14056,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "llama-3-3-70b",
@@ -11195,7 +14094,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "llama-3-3-70b",
@@ -11227,7 +14132,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "llama-3-3-70b",
@@ -11259,7 +14170,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "llama-3-3-70b",
@@ -11300,7 +14217,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "medgemma-27b",
@@ -11332,7 +14255,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "medgemma-27b",
@@ -11364,7 +14293,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "medgemma-27b",
@@ -11396,7 +14331,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "medgemma-27b",
@@ -11428,7 +14369,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "medgemma-27b",
@@ -11460,7 +14407,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "medgemma-27b",
@@ -11501,7 +14454,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "medgemma-27b",
@@ -11542,7 +14501,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "medgemma-27b",
@@ -11583,7 +14548,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "medgemma-27b",
@@ -11624,7 +14595,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "medgemma-27b",
@@ -11665,7 +14642,60 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
+  },
+  {
+    "model_id": "microsoft-decision-1",
+    "benchmark_slug": "meddm-bench",
+    "raw_score": 69.7,
+    "length_adjusted_score": null,
+    "harness_range_pp": null,
+    "metric": "4-Task Clinical Risk Mean AUROC (%)",
+    "run_type": "independent",
+    "verification_source": "independent_replication",
+    "harness": "other",
+    "evaluated_at": "2026-12-03",
+    "n_runs": 1,
+    "ci_low": null,
+    "ci_high": null,
+    "stderr": null,
+    "evaluator_org": "MedDM-Bench Authors",
+    "latency_sec_median": 1.54,
+    "cost_per_task_usd": null,
+    "provenance_sha256": null,
+    "verification_status": "verified",
+    "source_url": "https://arxiv.org/abs/2612.05872",
+    "notes": "Mean across ED criticality (0.754, BS 0.450), 72h return (0.549, BS 0.441), inpatient mortality (0.830, BS 0.333), ICU after 24h (0.655, BS 0.405).",
+    "evidence_tier": "B",
+    "sample_size_n": null,
+    "pass_at_1": null,
+    "pass_k_reliability": null,
+    "pass_k_value": null,
+    "reasoning_tokens_median": null,
+    "answer_tokens_median": null,
+    "eval_protocol": {
+      "reasoning_effort": null,
+      "temperature": null,
+      "top_p": null,
+      "thinking_enabled": null,
+      "quantization": null,
+      "scaffold_type": "single_turn",
+      "max_turns": null,
+      "judge_model_id": null
+    },
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": 0.407,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "mimo-v2-6-pro",
@@ -11706,7 +14736,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "mimo-v2-6-pro",
@@ -11747,7 +14783,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "mimo-v2-6-pro",
@@ -11788,7 +14830,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "mimo-v2-6-pro",
@@ -11829,7 +14877,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "mimo-v2-6-pro",
@@ -11870,7 +14924,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "muse-spark-open",
@@ -11902,7 +14962,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "muse-spark-open",
@@ -11934,7 +15000,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "muse-spark-open",
@@ -11966,7 +15038,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "muse-spark-open",
@@ -12007,7 +15085,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "muse-spark-open",
@@ -12048,7 +15132,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "muse-spark-open",
@@ -12080,7 +15170,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "muse-wonder-1-0",
@@ -12112,7 +15208,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "muse-wonder-1-0",
@@ -12144,7 +15246,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "muse-wonder-1-0",
@@ -12176,7 +15284,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "o3",
@@ -12208,7 +15322,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "o3",
@@ -12240,7 +15360,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "o3",
@@ -12272,7 +15398,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "o3",
@@ -12304,7 +15436,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "o3",
@@ -12336,7 +15474,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "o3",
@@ -12368,7 +15512,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "o3",
@@ -12400,7 +15550,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "o3",
@@ -12441,7 +15597,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "o3",
@@ -12482,7 +15644,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "o4-mini",
@@ -12523,7 +15691,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "o4-mini",
@@ -12564,7 +15738,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "o4-mini",
@@ -12605,7 +15785,107 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
+  },
+  {
+    "model_id": "openai-decisions-luna",
+    "benchmark_slug": "medqa-usmle",
+    "raw_score": 87.3,
+    "length_adjusted_score": null,
+    "harness_range_pp": null,
+    "metric": "Accuracy (%)",
+    "run_type": "independent",
+    "verification_source": "independent_replication",
+    "harness": "other",
+    "evaluated_at": "2026-11-29",
+    "n_runs": 1,
+    "ci_low": 85.3,
+    "ci_high": 89.0,
+    "stderr": null,
+    "evaluator_org": "Ahn (JYMS 2026)",
+    "latency_sec_median": 0.38,
+    "cost_per_task_usd": 3.4e-05,
+    "provenance_sha256": null,
+    "verification_status": "verified",
+    "source_url": "https://doi.org/10.12701/jyms.2026.43.80",
+    "notes": "20% referral to GPT-6.1 Sol lifts accuracy to 94.1% at $0.240/1k; rotation flip 11.1% confident / 41.2% uncertain errors.",
+    "evidence_tier": "B",
+    "sample_size_n": 1273,
+    "pass_at_1": null,
+    "pass_k_reliability": null,
+    "pass_k_value": null,
+    "reasoning_tokens_median": null,
+    "answer_tokens_median": null,
+    "eval_protocol": {
+      "reasoning_effort": null,
+      "temperature": null,
+      "top_p": null,
+      "thinking_enabled": null,
+      "quantization": null,
+      "scaffold_type": "single_turn",
+      "max_turns": null,
+      "judge_model_id": null
+    },
+    "failure_modes": null,
+    "ece": 0.028,
+    "brier_score": null,
+    "error_detection_auroc": 0.903,
+    "overconfident_p1_pct": 43.0,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": 71.4
+  },
+  {
+    "model_id": "openai-decisions-luna",
+    "benchmark_slug": "kormedmcqa",
+    "raw_score": 92.0,
+    "length_adjusted_score": null,
+    "harness_range_pp": null,
+    "metric": "Accuracy (%)",
+    "run_type": "independent",
+    "verification_source": "independent_replication",
+    "harness": "other",
+    "evaluated_at": "2026-11-29",
+    "n_runs": 1,
+    "ci_low": 89.0,
+    "ci_high": 94.2,
+    "stderr": null,
+    "evaluator_org": "Ahn (JYMS 2026)",
+    "latency_sec_median": 0.37,
+    "cost_per_task_usd": 3.7e-05,
+    "provenance_sha256": null,
+    "verification_status": "verified",
+    "source_url": "https://doi.org/10.12701/jyms.2026.43.80",
+    "notes": "20% referral to GPT-6.1 Sol lifts accuracy to 98.2% at $0.266/1k.",
+    "evidence_tier": "B",
+    "sample_size_n": 435,
+    "pass_at_1": null,
+    "pass_k_reliability": null,
+    "pass_k_value": null,
+    "reasoning_tokens_median": null,
+    "answer_tokens_median": null,
+    "eval_protocol": {
+      "reasoning_effort": null,
+      "temperature": null,
+      "top_p": null,
+      "thinking_enabled": null,
+      "quantization": null,
+      "scaffold_type": "single_turn",
+      "max_turns": null,
+      "judge_model_id": null
+    },
+    "failure_modes": null,
+    "ece": 0.044,
+    "brier_score": null,
+    "error_detection_auroc": 0.935,
+    "overconfident_p1_pct": 25.8,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": 91.2
   },
   {
     "model_id": "qwen3-235b-a22b",
@@ -12637,7 +15917,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "qwen3-235b-a22b",
@@ -12678,7 +15964,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "qwen3-235b-a22b",
@@ -12719,7 +16011,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "qwen3-32b",
@@ -12760,7 +16058,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "qwen3-8-27b",
@@ -12801,7 +16105,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "qwen3-8-27b",
@@ -12842,7 +16152,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "qwen3-8-27b",
@@ -12883,7 +16199,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "qwen3-8-27b",
@@ -12924,7 +16246,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "qwen3-8-27b",
@@ -12965,7 +16293,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "qwen3-8-27b",
@@ -13006,7 +16340,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "qwen3-8-27b",
@@ -13047,7 +16387,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "qwen3-8-max",
@@ -13088,7 +16434,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "qwen3-8-max",
@@ -13129,7 +16481,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "qwen3-8-max",
@@ -13170,7 +16528,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "qwen3-8-max",
@@ -13211,7 +16575,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "qwen3-8-max",
@@ -13252,7 +16622,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "qwen3-next-80b",
@@ -13293,7 +16669,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "qwen3-next-80b",
@@ -13334,7 +16716,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "qwen4-max",
@@ -13366,7 +16754,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "sage-med-preview",
@@ -13407,7 +16801,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "sage-med-preview",
@@ -13448,7 +16848,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "sage-med-preview",
@@ -13489,7 +16895,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "sage-med-preview",
@@ -13530,7 +16942,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "sage-med-preview",
@@ -13571,7 +16989,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "sage-med-preview",
@@ -13612,7 +17036,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "sage-med-preview",
@@ -13653,7 +17083,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "sage-med-preview",
@@ -13694,7 +17130,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "tencent-hy4-flash",
@@ -13726,7 +17168,13 @@
     "reasoning_tokens_median": null,
     "answer_tokens_median": null,
     "eval_protocol": null,
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "tencent-hy4",
@@ -13767,7 +17215,13 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   },
   {
     "model_id": "tencent-hy4",
@@ -13808,6 +17262,12 @@
       "max_turns": null,
       "judge_model_id": null
     },
-    "failure_modes": null
+    "failure_modes": null,
+    "ece": null,
+    "brier_score": null,
+    "error_detection_auroc": null,
+    "overconfident_p1_pct": null,
+    "option_rotation_flip_pct": null,
+    "referral_20pct_error_capture_pct": null
   }
 ]

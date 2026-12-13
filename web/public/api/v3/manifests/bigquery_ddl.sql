@@ -23,7 +23,11 @@ CREATE OR REPLACE TABLE `medbench_audit_v3.dim_models` (
   throughput_tok_per_sec FLOAT64,
   deployment_profile STRING,
   effective_from STRING,
-  effective_to STRING
+  effective_to STRING,
+  model_paradigm STRING,
+  decision_primitives STRING,
+  output_tokens_free BOOL,
+  aa_decision_index_v2_1 FLOAT64
 );
 
 CREATE OR REPLACE TABLE `medbench_audit_v3.dim_benchmarks` (
@@ -79,7 +83,13 @@ CREATE OR REPLACE TABLE `medbench_audit_v3.fact_scores` (
   protocol_thinking_enabled BOOL,
   protocol_quantization STRING,
   protocol_scaffold_type STRING,
-  protocol_judge_model_id STRING
+  protocol_judge_model_id STRING,
+  ece FLOAT64,
+  brier_score FLOAT64,
+  error_detection_auroc FLOAT64,
+  overconfident_p1_pct FLOAT64,
+  option_rotation_flip_pct FLOAT64,
+  referral_20pct_error_capture_pct FLOAT64
 );
 
 CREATE OR REPLACE TABLE `medbench_audit_v3.fact_claims_vs_replications` (

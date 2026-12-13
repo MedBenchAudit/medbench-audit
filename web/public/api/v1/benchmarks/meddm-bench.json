@@ -1,0 +1,217 @@
+{
+  "slug": "meddm-bench",
+  "name": "MedDM-Bench",
+  "full_name": "MedDM-Bench: Multimodal Evaluation of Decision Models in Medicine",
+  "aliases": [],
+  "steward": "Bai et al. (arXiv:2612.05872)",
+  "release_year": 2026,
+  "version": "1.0",
+  "license": "PhysioNet Credentialed",
+  "homepage_url": "https://arxiv.org/abs/2612.05872",
+  "paper_url": "https://arxiv.org/abs/2612.05872",
+  "repo_url": null,
+  "clinical_task_tier": "Detect/Interpret",
+  "modality": "Multimodal",
+  "specialties": [
+    "Emergency Medicine",
+    "Inpatient Medicine",
+    "Radiology"
+  ],
+  "access": "Gated",
+  "status": "active",
+  "jurisdiction": "US",
+  "languages": [
+    "en"
+  ],
+  "n_items": 10021,
+  "grading_method": "Objective clinical outcome AUROC/Brier across 4 risk targets, 8 CXR findings, 4-way disposition accuracy, and 5-level ESI MAE",
+  "harnesses": [],
+  "reproduce": [
+    {
+      "label": "MedDM-Bench Preprint (arXiv:2612.05872)",
+      "url": "https://arxiv.org/abs/2612.05872"
+    }
+  ],
+  "parent_benchmark": null,
+  "exclude_from_true_index_pool": false,
+  "axes": {
+    "privacy": {
+      "score": 6.5,
+      "risk_level": "moderate",
+      "rationale": "Built from credentialed PhysioNet MIMIC-IV ED/Inpatient and MIMIC-CXR encounters (7,515 encounters, 10,021 records) rather than open web scrapes, though underlying MIMIC cohorts predate 2026 models.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2612.05872"
+      ]
+    },
+    "originality": {
+      "score": 8.5,
+      "risk_level": "low",
+      "rationale": "Links longitudinal structured EHR timelines with raw chest radiographs across 16 diagnostic case groups, decoupling reader vs downstream variance.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2612.05872"
+      ]
+    },
+    "freshness": {
+      "score": 9.0,
+      "risk_level": "low",
+      "rationale": "Published December 3, 2026 with first head-to-head multimodal evaluation of System One decision classifiers alongside frontier generative VLMs.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2612.05872"
+      ]
+    },
+    "grading": {
+      "score": 9.0,
+      "risk_level": "low",
+      "rationale": "Uses deterministic clinical outcome keys (mortality, ICU transfer, ED return, criticality, disposition, ESI) scored with AUROC, Brier score, and AURC.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2612.05872"
+      ]
+    },
+    "safety": {
+      "score": 8.5,
+      "risk_level": "low",
+      "rationale": "Evaluates probability calibration, selective error capture, and cross-modal contradiction robustness (blank images and conflicting radiology reports).",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2612.05872"
+      ]
+    },
+    "scope": {
+      "score": 9.0,
+      "risk_level": "low",
+      "rationale": "14 clinical tasks spanning 7,515 ED and inpatient encounters across 16 diagnostic case groups with full latency and calibration reporting.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2612.05872"
+      ]
+    }
+  },
+  "saturation": {
+    "metric": "4-Task Clinical Risk Mean AUROC (%)",
+    "noise_ceiling_low": null,
+    "noise_ceiling_high": null,
+    "human_baseline": null,
+    "human_baseline_label": null,
+    "latest_sota": 76.7,
+    "saturated_override": false,
+    "trajectory": [
+      {
+        "date": "2026-12-03",
+        "sota": 76.7,
+        "model": "GPT-6.1 Sol",
+        "verification_status": "verified",
+        "source_url": "https://arxiv.org/abs/2612.05872"
+      }
+    ],
+    "verification_status": "verified"
+  },
+  "timeline": [
+    {
+      "date": "2026-12-03",
+      "type": "release",
+      "title": "MedDM-Bench released on arXiv (7,515 encounters / 10,021 records)",
+      "url": "https://arxiv.org/abs/2612.05872",
+      "verification_status": "verified"
+    }
+  ],
+  "citation": {
+    "key": "bai2026meddmbench",
+    "entry_type": "misc",
+    "title": "MedDM-Bench: Multimodal Evaluation of Decision Models in Medicine",
+    "authors": [
+      "Yunhao Bai",
+      "Zhongwei Qiu",
+      "Guangyu Guo",
+      "Wenqi Zhong",
+      "Juntao Jiang",
+      "Qinji Yu",
+      "Tony C. W. Mok",
+      "Ling Zhang",
+      "Yan Wang"
+    ],
+    "year": 2026,
+    "venue": "arXiv:2612.05872",
+    "arxiv_id": "2612.05872",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2612.05872",
+    "verification_status": "verified"
+  },
+  "graveyard_note": null,
+  "verification_status": "verified",
+  "source_url": "https://arxiv.org/abs/2612.05872",
+  "last_audited": "2026-12-13",
+  "auditors": [
+    "Chetanya Malhotra"
+  ],
+  "schema_version": 2,
+  "construct": {
+    "modality": "multimodal_imaging",
+    "risk_tier": "clinical_decision_support",
+    "failure_modes": [
+      "hallucination",
+      "omission"
+    ]
+  },
+  "clinical_rubric_profile": {
+    "rubric_type": "deterministic_ehr_state",
+    "grader_method": "deterministic_programmatic",
+    "physician_baseline_pct": null,
+    "inter_rater_agreement": null,
+    "specialties": [
+      "general_medicine",
+      "radiology",
+      "hospital_admin"
+    ],
+    "chai_assurance_pillars": [
+      "clinical_validity",
+      "safety_critical_failures",
+      "usability_and_latency"
+    ]
+  },
+  "evidence": [
+    {
+      "evidence_type": "saturation_milestone",
+      "source_url": "https://arxiv.org/abs/2612.05872",
+      "observed_date": "2026-12-03",
+      "delta_pp": null,
+      "summary": "GPT-6.1 Sol leads 4-risk mean AUROC at 76.7% (5.42s), while Jev 1.14.0 achieves 72.98% at 0.53s median latency and lower raw Brier error (0.278 vs 0.370)."
+    }
+  ],
+  "saturation_history": [
+    {
+      "date": "2026-12-03",
+      "model_id": "gpt-6-1-sol",
+      "score_pct": 76.7,
+      "source_url": "https://arxiv.org/abs/2612.05872"
+    }
+  ],
+  "v3": {
+    "sample_size_n": 10021,
+    "public_release_date": "2026-12-03",
+    "fhir_native": false,
+    "sql_execution": false,
+    "metric_family": "composite_or_f1",
+    "rubric_v3": {
+      "execution_fidelity": 6.0,
+      "replication_integrity": 8.5,
+      "execution_rationale": "Pairs structured longitudinal EHR encounters with raw chest radiographs under fixed clinical prediction tasks without live write-back FHIR tool loops.",
+      "replication_rationale": "Independently evaluates System One decision models and generative VLMs under standardized encounter sampling with full AUROC, Brier, and latency logs."
+    }
+  },
+  "computed": {
+    "raw_composite": 8.225,
+    "effective_score": 8.2,
+    "tier": "A",
+    "base_tier": "A",
+    "veto_flags": [],
+    "health_status": "ACTIVE",
+    "contaminated": false,
+    "latest_sota": 76.7,
+    "saturation_threshold": null,
+    "saturated_date": null,
+    "max_harness_discrepancy_pp": null,
+    "warning_chips": [],
+    "rank": 17,
+    "default_pool": "clean",
+    "n_scored": 6
+  },
+  "bibtex": "@misc{bai2026meddmbench,\n  title = {MedDM-Bench: Multimodal Evaluation of Decision Models in Medicine},\n  author = {Yunhao Bai and Zhongwei Qiu and Guangyu Guo and Wenqi Zhong and Juntao Jiang and Qinji Yu and Tony C. W. Mok and Ling Zhang and Yan Wang},\n  year = {2026},\n  booktitle = {arXiv:2612.05872},\n  eprint = {2612.05872},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.05872},\n}"
+}

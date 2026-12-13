@@ -1,0 +1,185 @@
+schema_version: 2
+model_id: jev-1-13
+records:
+- benchmark_slug: meddm-bench
+  raw_score: 72.63
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: 4-Task Clinical Risk Mean AUROC (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: other
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: MedDM-Bench Authors
+  latency_sec_median: 1.04
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2612.05872
+  notes: Mean across ED criticality (0.757, BS 0.317), 72h return (0.573, BS 0.350), inpatient mortality
+    (0.882, BS 0.201), ICU after 24h (0.693, BS 0.274).
+  evidence_tier: B
+  sample_size_n: null
+  pass_at_1: null
+  pass_k_reliability: null
+  pass_k_value: null
+  reasoning_tokens_median: null
+  answer_tokens_median: null
+  eval_protocol:
+    scaffold_type: single_turn
+  failure_modes: null
+  ece: null
+  brier_score: 0.286
+  error_detection_auroc: null
+  overconfident_p1_pct: null
+  option_rotation_flip_pct: null
+  referral_20pct_error_capture_pct: null
+- benchmark_slug: metamedqa
+  raw_score: 74.8
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: other
+  evaluated_at: '2026-10-10'
+  n_runs: 1
+  ci_low: 72.4
+  ci_high: 77.0
+  stderr: null
+  evaluator_org: Madrid-Garcia & Merino-Barbancho
+  latency_sec_median: 0.28
+  cost_per_task_usd: 2.4e-05
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2609.34024
+  notes: 'Coverage >=0.90: 52.9% at 93.4% accuracy; 48/346 errors (13.9%) at P>=0.90.'
+  evidence_tier: B
+  sample_size_n: 1373
+  pass_at_1: null
+  pass_k_reliability: null
+  pass_k_value: null
+  reasoning_tokens_median: null
+  answer_tokens_median: null
+  eval_protocol:
+    scaffold_type: single_turn
+  failure_modes: null
+  ece: 0.063
+  brier_score: 0.343
+  error_detection_auroc: 0.845
+  overconfident_p1_pct: null
+  option_rotation_flip_pct: null
+  referral_20pct_error_capture_pct: null
+- benchmark_slug: pubmedqa
+  raw_score: 78.4
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: other
+  evaluated_at: '2026-10-10'
+  n_runs: 1
+  ci_low: 74.6
+  ci_high: 81.8
+  stderr: null
+  evaluator_org: Madrid-Garcia & Merino-Barbancho
+  latency_sec_median: 0.27
+  cost_per_task_usd: 3.1e-05
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2609.34024
+  notes: null
+  evidence_tier: B
+  sample_size_n: 500
+  pass_at_1: null
+  pass_k_reliability: null
+  pass_k_value: null
+  reasoning_tokens_median: null
+  answer_tokens_median: null
+  eval_protocol:
+    scaffold_type: single_turn
+  failure_modes: null
+  ece: 0.141
+  brier_score: 0.35
+  error_detection_auroc: 0.766
+  overconfident_p1_pct: null
+  option_rotation_flip_pct: null
+  referral_20pct_error_capture_pct: null
+- benchmark_slug: medqa-usmle
+  raw_score: 87.7
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: other
+  evaluated_at: '2026-11-29'
+  n_runs: 1
+  ci_low: 85.8
+  ci_high: 89.4
+  stderr: null
+  evaluator_org: Ahn (JYMS 2026)
+  latency_sec_median: 0.53
+  cost_per_task_usd: 2.4e-05
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://doi.org/10.12701/jyms.2026.43.80
+  notes: 20% referral to GPT-6.1 Sol lifts accuracy to 94.7% at $0.234/1k; rotation flip 3.2% confident
+    / 33.3% uncertain errors.
+  evidence_tier: B
+  sample_size_n: 1273
+  pass_at_1: null
+  pass_k_reliability: null
+  pass_k_value: null
+  reasoning_tokens_median: null
+  answer_tokens_median: null
+  eval_protocol:
+    scaffold_type: single_turn
+  failure_modes: null
+  ece: 0.009
+  brier_score: null
+  error_detection_auroc: 0.899
+  overconfident_p1_pct: 33.4
+  option_rotation_flip_pct: null
+  referral_20pct_error_capture_pct: 71.6
+- benchmark_slug: kormedmcqa
+  raw_score: 86.9
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: other
+  evaluated_at: '2026-11-29'
+  n_runs: 1
+  ci_low: 83.4
+  ci_high: 89.7
+  stderr: null
+  evaluator_org: Ahn (JYMS 2026)
+  latency_sec_median: 0.55
+  cost_per_task_usd: 2.7e-05
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://doi.org/10.12701/jyms.2026.43.80
+  notes: 20% referral to GPT-6.1 Sol lifts accuracy to 94.0% at $0.237/1k.
+  evidence_tier: B
+  sample_size_n: 435
+  pass_at_1: null
+  pass_k_reliability: null
+  pass_k_value: null
+  reasoning_tokens_median: null
+  answer_tokens_median: null
+  eval_protocol:
+    scaffold_type: single_turn
+  failure_modes: null
+  ece: 0.043
+  brier_score: null
+  error_detection_auroc: 0.861
+  overconfident_p1_pct: 16.6
+  option_rotation_flip_pct: null
+  referral_20pct_error_capture_pct: 56.1

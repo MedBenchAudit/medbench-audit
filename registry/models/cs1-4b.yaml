@@ -1,0 +1,41 @@
+schema_version: 2
+id: cs1-4b
+name: CS1-4B (Clinical System One)
+developer: Mass General Brigham
+open_weight: false
+license: Credentialed Institutional Release
+parameter_count_b: 4.2
+vram_gb: null
+vram_basis: null
+input_modalities:
+- text
+release_date: '2026-10-19'
+homepage_url: https://arxiv.org/abs/2610.27099
+cohort: 2026-frontier
+input_cost_per_1m_usd: null
+output_cost_per_1m_usd: 0.0
+hipaa_baa_posture: self_host_only
+deployment_tier: open_weights_single_gpu
+license_spdx: Credentialed
+verification_status: verified
+source_url: https://arxiv.org/abs/2610.27099
+notes: 4.2B Clinical System One model initialized from Decision 2.0 Nox-4B (Qwen3.5 hybrid) and trained
+  on Klaros-12M (12.4M QA pairs from 3.6M MGB patients); credentialed release pending institutional approval.
+v3:
+  params_total_b: 4.2
+  params_active_b: null
+  min_ram_gb_quantized: null
+  min_vram_gb_bf16: null
+  recommended_gpu_count: null
+  throughput_tok_per_sec: null
+  vision_capable: false
+  tool_calling_capable: false
+  deployment_profile: single_gpu_hospital
+  effective_from: '2026-10-19'
+  effective_to: null
+  model_paradigm: decision_classifier
+  decision_primitives:
+  - choice
+  - score
+  output_tokens_free: true
+  aa_decision_index_v2_1: null

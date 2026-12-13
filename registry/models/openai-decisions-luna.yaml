@@ -1,0 +1,42 @@
+schema_version: 2
+id: openai-decisions-luna
+name: OpenAI Decisions (GPT-6 Luna)
+developer: OpenAI
+open_weight: false
+license: Proprietary API
+parameter_count_b: null
+vram_gb: null
+vram_basis: null
+input_modalities:
+- text
+- image
+release_date: '2026-10-06'
+homepage_url: https://platform.openai.com/
+cohort: 2026-frontier
+input_cost_per_1m_usd: 0.1
+output_cost_per_1m_usd: 0.0
+hipaa_baa_posture: enterprise_api
+deployment_tier: api_only
+license_spdx: Proprietary
+verification_status: verified
+source_url: https://doi.org/10.12701/jyms.2026.43.80
+notes: OpenAI Decisions API powered by gpt-6-luna ($0.10/1M input, $0 output); 60.25 on AA Decision Index
+  v2.1.
+v3:
+  params_total_b: null
+  params_active_b: null
+  min_ram_gb_quantized: null
+  min_vram_gb_bf16: null
+  recommended_gpu_count: null
+  throughput_tok_per_sec: null
+  vision_capable: true
+  tool_calling_capable: false
+  deployment_profile: api_baa
+  effective_from: '2026-10-06'
+  effective_to: null
+  model_paradigm: decision_classifier
+  decision_primitives:
+  - choice
+  - score
+  output_tokens_free: true
+  aa_decision_index_v2_1: 60.25

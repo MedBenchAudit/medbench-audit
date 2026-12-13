@@ -31,9 +31,9 @@ def test_v3_star_schema_warehouse_psychometrics_dq_and_manifests(tmp_path: Path)
     manifests = v3 / "manifests"
 
     expected_counts = {
-        "dim_benchmarks": 34,
-        "dim_models": 66,
-        "fact_scores": 373,
+        "dim_benchmarks": 37,
+        "dim_models": 80,
+        "fact_scores": 399,
         "fact_claims_vs_replications": 8,
     }
     tables_csv: dict[str, list[dict[str, str]]] = {}
@@ -65,8 +65,8 @@ def test_v3_star_schema_warehouse_psychometrics_dq_and_manifests(tmp_path: Path)
     # Strict referential integrity across foreign keys
     valid_models = {r["model_id"] for r in tables_csv["dim_models"]}
     valid_benches = {r["benchmark_slug"] for r in tables_csv["dim_benchmarks"]}
-    assert len(valid_models) == 66
-    assert len(valid_benches) == 34
+    assert len(valid_models) == 80
+    assert len(valid_benches) == 37
 
     for tname in ("fact_scores", "fact_claims_vs_replications", "fact_failure_modes"):
         for row in tables_csv[tname]:
@@ -102,7 +102,7 @@ def test_v3_star_schema_warehouse_psychometrics_dq_and_manifests(tmp_path: Path)
     # Analytical integrity: psychometrics.json
     psy = json.loads((v3 / "psychometrics.json").read_text(encoding="utf-8"))
     assert psy["schema_version"] == 3
-    assert len(psy["benchmarks"]) == 34
+    assert len(psy["benchmarks"]) == 37
     for brow in psy["benchmarks"]:
         mde = brow["mde_80_pp"]
         if mde is not None:
@@ -130,7 +130,7 @@ def test_v3_star_schema_warehouse_psychometrics_dq_and_manifests(tmp_path: Path)
 
     # Decision inputs integrity: decision_inputs.json
     dec = json.loads((v3 / "decision_inputs.json").read_text(encoding="utf-8"))
-    assert len(dec["candidates"]) == 66
+    assert len(dec["candidates"]) == 80
     assert len(dec["fixed_ideal_defaults"]) == 5
     for win_map in dec["bootstrap_win_probabilities"].values():
         assert len(win_map) >= 40
@@ -144,19 +144,46 @@ def test_v3_star_schema_warehouse_psychometrics_dq_and_manifests(tmp_path: Path)
     assert all(
         chk["passed"] and chk["violations"] == 0 for chk in dq["foreign_key_checks"].values()
     )
-    assert sum(dq["evidence_tier_distribution"].values()) == 373
+    assert sum(dq["evidence_tier_distribution"].values()) == 399
 
     sdiff = json.loads((v3 / "snapshot_diff.json").read_text(encoding="utf-8"))
     assert sdiff["baseline_version"] == "2.0.1"
-    assert len(sdiff["benchmarks_added"]) == 8
-    assert len(sdiff["models_added"]) == 27
-    assert sdiff["score_delta"] == 173
+    assert len(sdiff["benchmarks_added"]) == 11
+    assert len(sdiff["models_added"]) == 41
+    assert sdiff["score_delta"] == 199
     assert sdiff["open_weight_ranked_delta"] == 5
     assert sdiff["claims_vs_replications_added"] == 8
 
     openapi = json.loads((v3 / "openapi.json").read_text(encoding="utf-8"))
     assert openapi["openapi"] == "3.1.0"
     assert "/api/v3/warehouse/fact_scores.parquet" in openapi["paths"]
+    assert "/api/v3/decision_classifiers.json" in openapi["paths"]
+
+    idx_v3 = json.loads((v3 / "index.json").read_text(encoding="utf-8"))
+    assert idx_v3["endpoints"]["decision_classifiers"] == "/api/v3/decision_classifiers.json"
+
+    dc_payload = json.loads((v3 / "decision_classifiers.json").read_text(encoding="utf-8"))
+    assert dc_payload["count"] == 14
+    assert len(dc_payload["classifiers"]) == 14
+    assert len(dc_payload["verified_cascade_studies"]) == 2
+
+    dm_dict = tables_pq["dim_models"].to_pydict()
+    assert {"model_paradigm", "output_tokens_free", "aa_decision_index_v2_1"} <= set(dm_dict.keys())
+    assert dm_dict["model_paradigm"].count("decision_classifier") == 14
+    assert {
+        "ece",
+        "brier_score",
+        "error_detection_auroc",
+        "overconfident_p1_pct",
+        "option_rotation_flip_pct",
+        "referral_20pct_error_capture_pct",
+    } <= set(fs_dict.keys())
+    meddm_rows = [
+        i for i, slug in enumerate(fs_dict["benchmark_slug"]) if slug == "meddm-bench"
+    ]
+    assert len(meddm_rows) == 6
+    assert all(fs_dict["wilson_ci_low"][i] is None for i in meddm_rows)
+    assert all(fs_dict["ci_applicability"][i] == "non_binomial_metric_excluded" for i in meddm_rows)
 
     dbt_doc = yaml.safe_load((manifests / "dbt_sources.yml").read_text(encoding="utf-8"))
     assert dbt_doc["version"] == 2

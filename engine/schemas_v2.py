@@ -331,6 +331,12 @@ class ScoreRecordV2(StrictModel):
     answer_tokens_median: int | None = Field(default=None, ge=0)
     eval_protocol: EvalProtocol | None = None
     failure_modes: FailureModeBreakdown | None = None
+    ece: float | None = Field(default=None, ge=0.0, le=1.0)
+    brier_score: float | None = Field(default=None, ge=0.0, le=2.0)
+    error_detection_auroc: float | None = Field(default=None, ge=0.0, le=1.0)
+    overconfident_p1_pct: float | None = Field(default=None, ge=0.0, le=100.0)
+    option_rotation_flip_pct: float | None = Field(default=None, ge=0.0, le=100.0)
+    referral_20pct_error_capture_pct: float | None = Field(default=None, ge=0.0, le=100.0)
 
     @model_validator(mode="after")
     def _check_pass_k_contract(self) -> ScoreRecordV2:

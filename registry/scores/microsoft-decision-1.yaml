@@ -1,0 +1,40 @@
+schema_version: 2
+model_id: microsoft-decision-1
+records:
+- benchmark_slug: meddm-bench
+  raw_score: 69.7
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: 4-Task Clinical Risk Mean AUROC (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: other
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: MedDM-Bench Authors
+  latency_sec_median: 1.54
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://arxiv.org/abs/2612.05872
+  notes: Mean across ED criticality (0.754, BS 0.450), 72h return (0.549, BS 0.441), inpatient mortality
+    (0.830, BS 0.333), ICU after 24h (0.655, BS 0.405).
+  evidence_tier: B
+  sample_size_n: null
+  pass_at_1: null
+  pass_k_reliability: null
+  pass_k_value: null
+  reasoning_tokens_median: null
+  answer_tokens_median: null
+  eval_protocol:
+    scaffold_type: single_turn
+  failure_modes: null
+  ece: null
+  brier_score: 0.407
+  error_detection_auroc: null
+  overconfident_p1_pct: null
+  option_rotation_flip_pct: null
+  referral_20pct_error_capture_pct: null

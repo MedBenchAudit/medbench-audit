@@ -1,0 +1,163 @@
+schema_version: 2
+slug: kormedmcqa
+name: KorMedMCQA
+full_name: 'KorMedMCQA: Korean Medical Licensing Examination Benchmark (Doctor Split)'
+aliases: []
+steward: Kweon et al.
+release_year: 2024
+version: '1.0'
+license: MIT
+homepage_url: https://arxiv.org/abs/2403.01469
+paper_url: https://arxiv.org/abs/2403.01469
+repo_url: null
+clinical_task_tier: Detect/Interpret
+modality: Text
+construct:
+  modality: single_turn_mcq
+  risk_tier: clinical_decision_support
+  failure_modes:
+  - hallucination
+  - demographic_equity
+clinical_rubric_profile:
+  rubric_type: board_exam_mcq
+  grader_method: deterministic_programmatic
+  physician_baseline_pct: null
+  inter_rater_agreement: null
+  specialties:
+  - general_medicine
+  - internal_medicine
+  chai_assurance_pillars:
+  - clinical_validity
+  - bias_and_equity
+specialties:
+- Board Exams
+- Korean Licensure
+- General Medicine
+access: Open
+status: saturated
+jurisdiction: South Korea
+languages:
+- ko
+n_items: 435
+grading_method: Deterministic 5-option single-best-answer Korean licensing MCQ
+harnesses: []
+reproduce:
+- label: KorMedMCQA Paper (arXiv:2403.01469)
+  url: https://arxiv.org/abs/2403.01469
+- label: JYMS 2026 Confidence-Referral Study
+  url: https://doi.org/10.12701/jyms.2026.43.80
+axes:
+  privacy:
+    score: 2.0
+    risk_level: high
+    rationale: Publicly hosted Hugging Face medical licensing exam bank (435 doctor test questions), exposed
+      to pretraining memorization.
+    evidence_urls:
+    - https://arxiv.org/abs/2403.01469
+  originality:
+    score: 2.0
+    risk_level: high
+    rationale: Static 5-option Korean licensing exam vignettes; 16% test local Korean medical law and
+      administrative rules rather than universal pathophysiology.
+    evidence_urls:
+    - https://doi.org/10.12701/jyms.2026.43.80
+  freshness:
+    score: 3.0
+    risk_level: high
+    rationale: Released March 2024; frontier models exceed 98% accuracy on the 435-item doctor test split
+      by late 2026.
+    evidence_urls:
+    - https://doi.org/10.12701/jyms.2026.43.80
+  grading:
+    score: 7.0
+    risk_level: low
+    rationale: Deterministic 5-option official licensing key matching with zero LLM-judge circularity.
+    evidence_urls:
+    - https://arxiv.org/abs/2403.01469
+  safety:
+    score: 2.0
+    risk_level: high
+    rationale: Binary MCQ accuracy does not grade clinical harm severity or abstention.
+    evidence_urls:
+    - https://arxiv.org/abs/2403.01469
+  scope:
+    score: 4.5
+    risk_level: moderate
+    rationale: 435 Korean doctor test items enabling cross-jurisdictional and non-English calibration
+      auditing.
+    evidence_urls:
+    - https://doi.org/10.12701/jyms.2026.43.80
+v3:
+  sample_size_n: 435
+  public_release_date: '2024-03-04'
+  fhir_native: false
+  sql_execution: false
+  metric_family: binomial_proportion
+  rubric_v3:
+    execution_fidelity: 2.0
+    replication_integrity: 8.0
+    execution_rationale: Static 5-option MCQ licensing test without tool execution.
+    replication_rationale: Independently evaluated in JYMS 2026 across System One classifiers and frontier
+      LLMs with ECE, AUROC, and 20% referral error capture.
+saturation:
+  metric: Accuracy (%)
+  noise_ceiling_low: null
+  noise_ceiling_high: null
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 98.9
+  trajectory:
+  - date: '2026-11-29'
+    sota: 98.9
+    model: Claude Opus 5.5
+    verification_status: verified
+    source_url: https://doi.org/10.12701/jyms.2026.43.80
+  verification_status: verified
+  saturated_override: true
+saturation_history:
+- date: '2026-11-29'
+  model_id: claude-opus-5-5
+  score_pct: 98.9
+  source_url: https://doi.org/10.12701/jyms.2026.43.80
+evidence:
+- evidence_type: saturation_milestone
+  source_url: https://doi.org/10.12701/jyms.2026.43.80
+  observed_date: '2026-11-29'
+  delta_pp: null
+  summary: Frontier LLMs reach 98.4-98.9% on KorMedMCQA doctor split; 16% Korean law/admin items account
+    for 33-54% of System One errors.
+timeline:
+- date: '2024-03-04'
+  type: release
+  title: KorMedMCQA released (arXiv:2403.01469)
+  url: https://arxiv.org/abs/2403.01469
+  verification_status: verified
+- date: '2026-11-29'
+  type: saturation
+  title: Frontier models exceed 98% in JYMS 2026 decision-referral study
+  url: https://doi.org/10.12701/jyms.2026.43.80
+  verification_status: verified
+citation:
+  key: kweon2024kormedmcqa
+  entry_type: misc
+  title: 'KorMedMCQA: Multi-Choice Question Answering Benchmark for Korean Healthcare Professional Licensing
+    Examinations'
+  authors:
+  - Sunjun Kweon
+  - Byungjin Choi
+  - Gyuho Cho
+  - Minjung Kim
+  - Edward Choi
+  year: 2024
+  venue: arXiv:2403.01469
+  arxiv_id: '2403.01469'
+  doi: null
+  url: https://arxiv.org/abs/2403.01469
+  verification_status: verified
+graveyard_note: Saturated public licensing exam bank (>98% frontier accuracy); retains diagnostic value
+  for non-English confidence-referral and local-law error clustering.
+verification_status: verified
+source_url: https://arxiv.org/abs/2403.01469
+last_audited: '2026-12-13'
+auditors:
+- Chetanya Malhotra

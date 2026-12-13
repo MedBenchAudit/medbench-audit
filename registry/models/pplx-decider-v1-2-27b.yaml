@@ -1,0 +1,43 @@
+schema_version: 2
+id: pplx-decider-v1-2-27b
+name: Perplexity Decider v1.2 (27B)
+developer: Perplexity AI
+open_weight: true
+license: Apache 2.0
+parameter_count_b: 27.0
+vram_gb: 80
+vram_basis: 27B BF16 weights (~49 GiB BF16 per HF model card, fits 1x 80 GB GPU)
+input_modalities:
+- text
+- image
+release_date: '2026-10-15'
+homepage_url: https://huggingface.co/perplexity-ai/pplx-decider-v1-27b
+cohort: 2026-frontier
+input_cost_per_1m_usd: 0.02
+output_cost_per_1m_usd: 0.0
+hipaa_baa_posture: self_host_only
+deployment_tier: open_weights_enterprise_gpu
+license_spdx: Apache-2.0
+verification_status: verified
+source_url: https://arxiv.org/abs/2611.26509
+notes: Apache-2.0 27B multimodal decision classifier ($0.02/1M input, $0 output); 69.77 on AA Decision
+  Index v2.1 (v1.3 reached 70.41).
+v3:
+  params_total_b: 27.0
+  params_active_b: null
+  min_ram_gb_quantized: null
+  min_vram_gb_bf16: 49.0
+  recommended_gpu_count: 1
+  throughput_tok_per_sec: null
+  vision_capable: true
+  tool_calling_capable: false
+  deployment_profile: single_gpu_hospital
+  effective_from: '2026-10-15'
+  effective_to: null
+  model_paradigm: decision_classifier
+  decision_primitives:
+  - choice
+  - score
+  - span
+  output_tokens_free: true
+  aa_decision_index_v2_1: 69.77

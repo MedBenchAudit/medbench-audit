@@ -1,0 +1,43 @@
+schema_version: 2
+id: fastino-glide-1-2
+name: Fastino GLiDE V1.2 (27B)
+developer: Fastino Labs
+open_weight: true
+license: Fastino Community License
+parameter_count_b: 26.1
+vram_gb: 80
+vram_basis: 26.1B BF16 weights (52.2 GB loaded / 56.4 GB peak; requires 1x >=80 GB GPU)
+input_modalities:
+- text
+- image
+release_date: '2026-10-22'
+homepage_url: https://huggingface.co/fastino/GLiDE-27B
+cohort: 2026-frontier
+input_cost_per_1m_usd: 0.04
+output_cost_per_1m_usd: 0.0
+hipaa_baa_posture: self_host_only
+deployment_tier: open_weights_enterprise_gpu
+license_spdx: fastino-community
+verification_status: verified
+source_url: https://arxiv.org/abs/2611.26509
+notes: Fastino GLiDE V1.2 (26.1B) distilled from reasoning teachers; 72.52 on AA Decision Index v2.1 (73.37
+  on HF Decision Index 0.4.1), 2.0% ECE, 92.9-112 ms median latency.
+v3:
+  params_total_b: 26.1
+  params_active_b: null
+  min_ram_gb_quantized: null
+  min_vram_gb_bf16: 56.4
+  recommended_gpu_count: 1
+  throughput_tok_per_sec: null
+  vision_capable: true
+  tool_calling_capable: false
+  deployment_profile: single_gpu_hospital
+  effective_from: '2026-10-22'
+  effective_to: null
+  model_paradigm: decision_classifier
+  decision_primitives:
+  - choice
+  - score
+  - noul
+  output_tokens_free: true
+  aa_decision_index_v2_1: 72.52

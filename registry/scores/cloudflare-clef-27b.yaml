@@ -1,0 +1,76 @@
+schema_version: 2
+model_id: cloudflare-clef-27b
+records:
+- benchmark_slug: medqa-usmle
+  raw_score: 84.8
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: other
+  evaluated_at: '2026-11-29'
+  n_runs: 1
+  ci_low: 82.7
+  ci_high: 86.6
+  stderr: null
+  evaluator_org: Ahn (JYMS 2026)
+  latency_sec_median: 0.55
+  cost_per_task_usd: 9.2e-05
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://doi.org/10.12701/jyms.2026.43.80
+  notes: 20% referral to GPT-6.1 Sol lifts accuracy to 93.0% at $0.294/1k; rotation flip 15.1% confident
+    / 49.0% uncertain errors.
+  evidence_tier: B
+  sample_size_n: 1273
+  pass_at_1: null
+  pass_k_reliability: null
+  pass_k_value: null
+  reasoning_tokens_median: null
+  answer_tokens_median: null
+  eval_protocol:
+    scaffold_type: single_turn
+  failure_modes: null
+  ece: 0.02
+  brier_score: null
+  error_detection_auroc: 0.864
+  overconfident_p1_pct: 0.0
+  option_rotation_flip_pct: null
+  referral_20pct_error_capture_pct: 62.4
+- benchmark_slug: kormedmcqa
+  raw_score: 83.4
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: other
+  evaluated_at: '2026-11-29'
+  n_runs: 1
+  ci_low: 79.7
+  ci_high: 86.6
+  stderr: null
+  evaluator_org: Ahn (JYMS 2026)
+  latency_sec_median: 0.59
+  cost_per_task_usd: 9.7e-05
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://doi.org/10.12701/jyms.2026.43.80
+  notes: 20% referral to GPT-6.1 Sol lifts accuracy to 92.9% at $0.313/1k.
+  evidence_tier: B
+  sample_size_n: 435
+  pass_at_1: null
+  pass_k_reliability: null
+  pass_k_value: null
+  reasoning_tokens_median: null
+  answer_tokens_median: null
+  eval_protocol:
+    scaffold_type: single_turn
+  failure_modes: null
+  ece: 0.061
+  brier_score: null
+  error_detection_auroc: 0.856
+  overconfident_p1_pct: 0.0
+  option_rotation_flip_pct: null
+  referral_20pct_error_capture_pct: 59.7

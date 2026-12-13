@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "engine_version": "2.1.0",
-  "data_as_of": "2026-12-10",
+  "data_as_of": "2026-12-13",
   "datasets": {
     "analytical": [
       {
@@ -308,6 +308,13 @@
         "description": "Canonical primary score on HealthBench Professional (healthbench-professional)."
       },
       {
+        "name": "kormedmcqa",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on KorMedMCQA (kormedmcqa)."
+      },
+      {
         "name": "med-halt",
         "type": "float64",
         "unit": "percent (0-100)",
@@ -327,6 +334,13 @@
         "unit": "percent (0-100)",
         "nullable": true,
         "description": "Canonical primary score on MedCode (medcode)."
+      },
+      {
+        "name": "meddm-bench",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on MedDM-Bench (meddm-bench)."
       },
       {
         "name": "medhelm",
@@ -376,6 +390,13 @@
         "unit": "percent (0-100)",
         "nullable": true,
         "description": "Canonical primary score on MedXpertQA (Text) (medxpertqa-text)."
+      },
+      {
+        "name": "metamedqa",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on MetaMedQA (metamedqa)."
       },
       {
         "name": "mlcr-aa",

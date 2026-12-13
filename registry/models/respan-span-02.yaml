@@ -1,0 +1,43 @@
+schema_version: 2
+id: respan-span-02
+name: Respan Span-02 (26B-A4B)
+developer: Respan
+open_weight: true
+license: Apache 2.0
+parameter_count_b: 26.0
+vram_gb: 48
+vram_basis: Gemma-4-26B-A4B MoE (~28 GB GPU memory per HF model card; 33 ms median)
+input_modalities:
+- text
+- image
+release_date: '2026-10-15'
+homepage_url: https://huggingface.co/respanai/span-02
+cohort: 2026-frontier
+input_cost_per_1m_usd: 0.01
+output_cost_per_1m_usd: 0.0
+hipaa_baa_posture: self_host_only
+deployment_tier: open_weights_single_gpu
+license_spdx: Apache-2.0
+verification_status: verified
+source_url: https://www.respan.ai/blog/introducing-span-2
+notes: Anytime-reasoning MoE decision model built on Gemma-4-26B-A4B (4B active); 33 ms median latency,
+  $0.01/1M input, 62.6 on Decision Index 0.3 public suite.
+v3:
+  params_total_b: 26.0
+  params_active_b: 4.0
+  min_ram_gb_quantized: null
+  min_vram_gb_bf16: 28.0
+  recommended_gpu_count: 1
+  throughput_tok_per_sec: null
+  vision_capable: true
+  tool_calling_capable: false
+  deployment_profile: single_gpu_hospital
+  effective_from: '2026-10-15'
+  effective_to: null
+  model_paradigm: decision_classifier
+  decision_primitives:
+  - choice
+  - score
+  - number
+  output_tokens_free: true
+  aa_decision_index_v2_1: null

@@ -56,6 +56,30 @@ _DIM_MODELS_FIELDS: list[tuple[str, pa.DataType, bool, str]] = [
     ("deployment_profile", pa.string(), True, "v3 deployment profile classification."),
     ("effective_from", pa.string(), True, "Validity window start date (YYYY-MM-DD)."),
     ("effective_to", pa.string(), True, "Validity window end date (YYYY-MM-DD)."),
+    (
+        "model_paradigm",
+        pa.string(),
+        False,
+        "Model paradigm: generative_llm, decision_classifier, or hybrid_router.",
+    ),
+    (
+        "decision_primitives",
+        pa.string(),
+        True,
+        "Comma-separated supported decision primitives (choice,score,noul,bbox,number,span).",
+    ),
+    (
+        "output_tokens_free",
+        pa.bool_(),
+        False,
+        "True when output tokens carry zero API charge (single-pass decision models).",
+    ),
+    (
+        "aa_decision_index_v2_1",
+        pa.float64(),
+        True,
+        "Artificial Analysis Decision Index v2.1 score (0-100).",
+    ),
 ]
 
 _DIM_BENCHMARKS_FIELDS: list[tuple[str, pa.DataType, bool, str]] = [
@@ -117,6 +141,32 @@ _FACT_SCORES_FIELDS: list[tuple[str, pa.DataType, bool, str]] = [
     ("protocol_quantization", pa.string(), True, "EvalProtocol weight quantization."),
     ("protocol_scaffold_type", pa.string(), True, "EvalProtocol interaction scaffold."),
     ("protocol_judge_model_id", pa.string(), True, "EvalProtocol LLM judge model ID."),
+    ("ece", pa.float64(), True, "Expected Calibration Error (0.0-1.0, lower is better)."),
+    ("brier_score", pa.float64(), True, "Proper Brier score (0.0-2.0, lower is better)."),
+    (
+        "error_detection_auroc",
+        pa.float64(),
+        True,
+        "AUROC of confidence/probability for separating correct vs incorrect answers.",
+    ),
+    (
+        "overconfident_p1_pct",
+        pa.float64(),
+        True,
+        "Percentage of answers assigned probability P = 1.0.",
+    ),
+    (
+        "option_rotation_flip_pct",
+        pa.float64(),
+        True,
+        "Answer instability (%) under MCQ option-order permutation.",
+    ),
+    (
+        "referral_20pct_error_capture_pct",
+        pa.float64(),
+        True,
+        "Share (%) of total errors captured in the least-confident 20% bracket.",
+    ),
 ]
 
 _FACT_CLAIMS_FIELDS: list[tuple[str, pa.DataType, bool, str]] = [
@@ -252,6 +302,7 @@ def _build_dim_models(compiled_models: list[dict[str, Any]]) -> list[dict[str, A
     for m in sorted(compiled_models, key=lambda item: str(item["id"])):
         v3 = m.get("v3") or {}
         mods = m.get("input_modalities") or ["text"]
+        prims = v3.get("decision_primitives")
         rows.append(
             {
                 "model_id": str(m["id"]),
@@ -277,6 +328,10 @@ def _build_dim_models(compiled_models: list[dict[str, Any]]) -> list[dict[str, A
                 "deployment_profile": v3.get("deployment_profile"),
                 "effective_from": v3.get("effective_from"),
                 "effective_to": v3.get("effective_to"),
+                "model_paradigm": str(v3.get("model_paradigm") or "generative_llm"),
+                "decision_primitives": ",".join(str(p) for p in prims) if prims else None,
+                "output_tokens_free": bool(v3.get("output_tokens_free", False)),
+                "aa_decision_index_v2_1": v3.get("aa_decision_index_v2_1"),
             }
         )
     return rows
@@ -403,6 +458,12 @@ def _build_fact_scores_and_failures(
                 "protocol_quantization": proto.get("quantization"),
                 "protocol_scaffold_type": proto.get("scaffold_type"),
                 "protocol_judge_model_id": proto.get("judge_model_id"),
+                "ece": s.get("ece"),
+                "brier_score": s.get("brier_score"),
+                "error_detection_auroc": s.get("error_detection_auroc"),
+                "overconfident_p1_pct": s.get("overconfident_p1_pct"),
+                "option_rotation_flip_pct": s.get("option_rotation_flip_pct"),
+                "referral_20pct_error_capture_pct": s.get("referral_20pct_error_capture_pct"),
             }
         )
 
@@ -728,6 +789,14 @@ def _build_decision_inputs_payload(
                 "deployment_profile": mr["deployment_profile"],
                 "deployment_tier": mr["deployment_tier"],
                 "license_spdx": mr["license_spdx"],
+                "model_paradigm": mr["model_paradigm"],
+                "decision_primitives": (
+                    mr["decision_primitives"].split(",")
+                    if mr.get("decision_primitives")
+                    else None
+                ),
+                "output_tokens_free": mr["output_tokens_free"],
+                "aa_decision_index_v2_1": mr["aa_decision_index_v2_1"],
             }
         )
 
@@ -1175,6 +1244,217 @@ def _build_bibtex_catalog_payload(
     }
 
 
+def _build_decision_classifiers_payload(
+    *,
+    compiled: dict[str, Any],
+    model_rows: list[dict[str, Any]],
+    bench_rows: list[dict[str, Any]],
+    fact_scores_rows: list[dict[str, Any]],
+    engine_ver: str,
+) -> dict[str, Any]:
+    """Emit /api/v3/decision_classifiers.json summarizing System One classifiers & cascades."""
+    compiled_model_map = {str(m["id"]): m for m in compiled["models"]}
+    bench_names = {str(br["benchmark_slug"]): str(br["benchmark_name"]) for br in bench_rows}
+    scores_by_model: dict[str, list[dict[str, Any]]] = {}
+    for row in fact_scores_rows:
+        scores_by_model.setdefault(str(row["model_id"]), []).append(row)
+
+    compiled_score_urls: dict[tuple[str, str], str] = {}
+    for cs in compiled["scores"]:
+        pair = (str(cs["model_id"]), str(cs["benchmark_slug"]))
+        if pair not in compiled_score_urls:
+            compiled_score_urls[pair] = str(cs.get("source_url") or "")
+
+    classifiers: list[dict[str, Any]] = []
+    for mr in model_rows:
+        if mr.get("model_paradigm") != "decision_classifier":
+            continue
+        mid = str(mr["model_id"])
+        cm = compiled_model_map.get(mid, {})
+        m_scores = sorted(
+            scores_by_model.get(mid, []),
+            key=lambda r: (str(r["benchmark_slug"]), -float(r["raw_score"])),
+        )
+        clinical_scores: list[dict[str, Any]] = []
+        for s in m_scores:
+            slug = str(s["benchmark_slug"])
+            clinical_scores.append(
+                {
+                    "benchmark_slug": slug,
+                    "benchmark_name": bench_names.get(slug, slug),
+                    "raw_score": s["raw_score"],
+                    "wilson_ci_low": s["wilson_ci_low"],
+                    "wilson_ci_high": s["wilson_ci_high"],
+                    "ece": s["ece"],
+                    "brier_score": s["brier_score"],
+                    "error_detection_auroc": s["error_detection_auroc"],
+                    "overconfident_p1_pct": s["overconfident_p1_pct"],
+                    "option_rotation_flip_pct": s["option_rotation_flip_pct"],
+                    "referral_20pct_error_capture_pct": s["referral_20pct_error_capture_pct"],
+                    "latency_sec_median": s["latency_sec_median"],
+                    "cost_per_task_usd": s["cost_per_task_usd"],
+                    "evaluated_at": s["evaluated_at"],
+                    "source_url": compiled_score_urls.get((mid, slug)),
+                }
+            )
+
+        prims = mr.get("decision_primitives")
+        classifiers.append(
+            {
+                "model_id": mid,
+                "model_name": mr["model_name"],
+                "provider": mr["provider"],
+                "release_date": mr["release_date"],
+                "open_weight": mr["open_weight"],
+                "license_spdx": mr["license_spdx"],
+                "hipaa_baa_posture": mr["hipaa_baa_posture"],
+                "deployment_profile": mr["deployment_profile"],
+                "input_cost_per_1m_usd": mr["input_cost_per_1m_usd"],
+                "output_cost_per_1m_usd": mr["output_cost_per_1m_usd"],
+                "output_tokens_free": mr["output_tokens_free"],
+                "params_total_b": mr["params_total_b"],
+                "params_active_b": mr["params_active_b"],
+                "min_vram_gb_bf16": mr["min_vram_gb_bf16"],
+                "vision_capable": mr["vision_capable"],
+                "decision_primitives": prims.split(",") if prims else [],
+                "aa_decision_index_v2_1": mr["aa_decision_index_v2_1"],
+                "source_url": cm.get("source_url"),
+                "notes": cm.get("notes"),
+                "calibration_summary": {
+                    "n_clinical_scores": len(clinical_scores),
+                    "median_ece": _median_or_none([s["ece"] for s in m_scores]),
+                    "median_brier_score": _median_or_none([s["brier_score"] for s in m_scores]),
+                    "median_error_detection_auroc": _median_or_none(
+                        [s["error_detection_auroc"] for s in m_scores]
+                    ),
+                    "median_overconfident_p1_pct": _median_or_none(
+                        [s["overconfident_p1_pct"] for s in m_scores]
+                    ),
+                    "median_referral_20pct_error_capture_pct": _median_or_none(
+                        [s["referral_20pct_error_capture_pct"] for s in m_scores]
+                    ),
+                },
+                "clinical_scores": clinical_scores,
+            }
+        )
+
+    verified_cascade_studies = [
+        {
+            "study_id": "jyms-2026-43-80",
+            "title": (
+                "Referring uncertain answers by decision-model confidence: "
+                "Jev, OpenAI Decisions and Clef on Korean and US medical licensing questions"
+            ),
+            "source_url": "https://doi.org/10.12701/jyms.2026.43.80",
+            "escalation_model_id": "gpt-6-1-sol",
+            "referral_fraction_pct": 20.0,
+            "outcomes": [
+                {
+                    "benchmark_slug": "medqa-usmle",
+                    "sample_size_n": 1273,
+                    "classifier_model_id": "jev-1-13",
+                    "classifier_alone_pct": 87.7,
+                    "cascade_accuracy_pct": 94.7,
+                    "error_capture_pct": 71.6,
+                    "cascade_cost_per_1k_usd": 0.234,
+                    "escalation_alone_cost_per_1k_usd": 0.830,
+                    "uncertain_error_rotation_flip_pct": 33.3,
+                    "confident_error_rotation_flip_pct": 3.2,
+                },
+                {
+                    "benchmark_slug": "medqa-usmle",
+                    "sample_size_n": 1273,
+                    "classifier_model_id": "openai-decisions-luna",
+                    "classifier_alone_pct": 87.3,
+                    "cascade_accuracy_pct": 94.1,
+                    "error_capture_pct": 71.4,
+                    "cascade_cost_per_1k_usd": 0.240,
+                    "escalation_alone_cost_per_1k_usd": 0.830,
+                    "uncertain_error_rotation_flip_pct": 41.2,
+                    "confident_error_rotation_flip_pct": 11.1,
+                },
+                {
+                    "benchmark_slug": "medqa-usmle",
+                    "sample_size_n": 1273,
+                    "classifier_model_id": "cloudflare-clef-27b",
+                    "classifier_alone_pct": 84.8,
+                    "cascade_accuracy_pct": 93.0,
+                    "error_capture_pct": 62.4,
+                    "cascade_cost_per_1k_usd": 0.294,
+                    "escalation_alone_cost_per_1k_usd": 0.830,
+                    "uncertain_error_rotation_flip_pct": 49.0,
+                    "confident_error_rotation_flip_pct": 15.1,
+                },
+                {
+                    "benchmark_slug": "kormedmcqa",
+                    "sample_size_n": 435,
+                    "classifier_model_id": "jev-1-13",
+                    "classifier_alone_pct": 86.9,
+                    "cascade_accuracy_pct": 94.0,
+                    "error_capture_pct": 56.1,
+                    "cascade_cost_per_1k_usd": 0.237,
+                    "escalation_alone_cost_per_1k_usd": 0.906,
+                },
+                {
+                    "benchmark_slug": "kormedmcqa",
+                    "sample_size_n": 435,
+                    "classifier_model_id": "openai-decisions-luna",
+                    "classifier_alone_pct": 92.0,
+                    "cascade_accuracy_pct": 98.2,
+                    "error_capture_pct": 91.2,
+                    "cascade_cost_per_1k_usd": 0.266,
+                    "escalation_alone_cost_per_1k_usd": 0.906,
+                },
+                {
+                    "benchmark_slug": "kormedmcqa",
+                    "sample_size_n": 435,
+                    "classifier_model_id": "cloudflare-clef-27b",
+                    "classifier_alone_pct": 83.4,
+                    "cascade_accuracy_pct": 92.9,
+                    "error_capture_pct": 59.7,
+                    "cascade_cost_per_1k_usd": 0.313,
+                    "escalation_alone_cost_per_1k_usd": 0.906,
+                },
+            ],
+        },
+        {
+            "study_id": "arxiv-2609-34024",
+            "title": "Jev in Medicine: A Benchmark Evaluation",
+            "source_url": "https://arxiv.org/abs/2609.34024",
+            "benchmark_slug": "metamedqa",
+            "sample_size_n": 1373,
+            "selective_threshold_p": 0.90,
+            "outcomes": [
+                {
+                    "model_id": "jev-1-13",
+                    "overall_accuracy_pct": 74.8,
+                    "ece": 0.063,
+                    "coverage_at_threshold_pct": 52.9,
+                    "accuracy_at_threshold_pct": 93.4,
+                    "errors_at_threshold_pct": 13.9,
+                },
+                {
+                    "model_id": "gpt-6-sol",
+                    "overall_accuracy_pct": 82.7,
+                    "ece": 0.146,
+                    "coverage_at_threshold_pct": 93.2,
+                    "accuracy_at_threshold_pct": 85.9,
+                    "errors_at_threshold_pct": 75.9,
+                },
+            ],
+        },
+    ]
+
+    return {
+        "schema_version": 3,
+        "engine_version": engine_ver,
+        "data_as_of": compiled["meta"]["data_as_of"],
+        "count": len(classifiers),
+        "classifiers": classifiers,
+        "verified_cascade_studies": verified_cascade_studies,
+    }
+
+
 def _build_openapi_spec(engine_ver: str) -> dict[str, Any]:
     paths: dict[str, Any] = {}
     endpoints = [
@@ -1187,6 +1467,11 @@ def _build_openapi_spec(engine_ver: str) -> dict[str, Any]:
         (
             "/api/v3/decision_inputs.json",
             "Procurement TOPSIS Candidates & Win Probabilities",
+            "application/json",
+        ),
+        (
+            "/api/v3/decision_classifiers.json",
+            "System One Decision Classifiers, Calibration & Cascade Referral Profiles",
             "application/json",
         ),
         (
@@ -1420,6 +1705,13 @@ def write_v3_outputs(
         true_index_v2=true_index_v2,
         engine_ver=engine_ver,
     )
+    decision_classifiers = _build_decision_classifiers_payload(
+        compiled=compiled,
+        model_rows=model_rows,
+        bench_rows=bench_rows,
+        fact_scores_rows=fact_scores_rows,
+        engine_ver=engine_ver,
+    )
     dq_report = _build_dq_report(
         compiled=compiled,
         lockfile=lockfile,
@@ -1468,6 +1760,7 @@ def write_v3_outputs(
             "index": "/api/v3/index.json",
             "psychometrics": "/api/v3/psychometrics.json",
             "decision_inputs": "/api/v3/decision_inputs.json",
+            "decision_classifiers": "/api/v3/decision_classifiers.json",
             "dq_report": "/api/v3/dq_report.json",
             "snapshot_diff": "/api/v3/snapshot_diff.json",
             "claims_vs_replications": "/api/v3/claims_vs_replications.json",
@@ -1491,6 +1784,7 @@ def write_v3_outputs(
     _write_json(v3_dir / "index.json", index_payload)
     _write_json(v3_dir / "psychometrics.json", psychometrics)
     _write_json(v3_dir / "decision_inputs.json", decision_inputs)
+    _write_json(v3_dir / "decision_classifiers.json", decision_classifiers)
     _write_json(v3_dir / "dq_report.json", dq_report)
     _write_json(v3_dir / "snapshot_diff.json", snapshot_diff)
     _write_json(v3_dir / "claims_vs_replications.json", claims_vs_replications)

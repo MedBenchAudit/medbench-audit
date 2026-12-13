@@ -149,6 +149,12 @@ export interface BenchmarkEntry {
     public_release_date?: string | null;
     fhir_native?: boolean;
     sql_execution?: boolean;
+    rubric_v3?: {
+      execution_fidelity: number;
+      replication_integrity: number;
+      execution_rationale: string;
+      replication_rationale: string;
+    } | null;
   } | null;
   reproduce: ReproduceLink[];
   axes: Axes;
@@ -752,6 +758,8 @@ export interface PublicationModelRow {
   output_cost_per_1m_usd: number | null;
   license_spdx: string | null;
 }
+
+export type ModelParadigm = 'generative_llm' | 'decision_classifier' | 'hybrid_router';
 
 export interface PublicationDqSummary {
   engineVersion: string;

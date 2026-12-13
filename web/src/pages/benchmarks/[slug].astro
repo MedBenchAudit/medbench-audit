@@ -3,13 +3,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import AxisRadarChart from '../../components/AxisRadarChart';
 import SaturationChart from '../../components/SaturationChart';
 import SaturationDecaySvg from '../../components/SaturationDecaySvg';
-import RiskOfBiasTable from '../../components/RiskOfBiasTable';
 import DiscrepancyDiff from '../../components/DiscrepancyDiff';
 import ExportBar from '../../components/ExportBar';
 import { compiled } from '../../lib/data';
 import { benchmarksV2 } from '../../lib/v2Data';
-import { SHOW_DRAFTS, TIER_STYLES } from '../../lib/config';
-import type { BenchmarkEntry } from '../../lib/types';
+import { getDossierPayload } from '../../lib/dossierData';
+import { AXIS_META, SHOW_DRAFTS, TIER_STYLES } from '../../lib/config';
+import type { AxisKey, BenchmarkEntry, MetricFamily, RiskLevel } from '../../lib/types';
 
 export function getStaticPaths() {
   return compiled.benchmarks.map((benchmark) => ({
@@ -45,34 +45,165 @@ const childBenches = compiled.benchmarks.filter((b) => b.parent_benchmark === be
 const v2Bench = benchmarksV2.find((b) => b.slug === benchmark.slug) ?? null;
 const rubricProfile = v2Bench?.clinical_rubric_profile ?? null;
 const saturationHistory = v2Bench?.saturation_history ?? [];
+const rubricV3 = v2Bench?.v3?.rubric_v3 ?? benchmark.v3?.rubric_v3 ?? null;
+
+const dossier = getDossierPayload(benchmark.slug);
+const psy = dossier.psychometrics;
+const evalScores = dossier.scores;
+const failureModes = dossier.failureModes;
+const claimsList = dossier.claimsVsReplications;
+
+const metricFamily = (psy?.metric_family ??
+  v2Bench?.v3?.metric_family ??
+  benchmark.v3?.metric_family ??
+  'binomial_proportion') as MetricFamily;
+
+const METRIC_FAMILY_META: Record<
+  MetricFamily,
+  { label: string; badgeClass: string; explainer: string }
+> = {
+  binomial_proportion: {
+    label: 'Binomial Proportion',
+    badgeClass:
+      'border-teal-200 bg-teal-50 text-teal-800 dark:border-teal-500/35 dark:bg-teal-950/60 dark:text-teal-300',
+    explainer:
+      'Item-level pass/fail proportion (k / N). Exact binomial Wilson 95% CIs and two-proportion MDE apply.',
+  },
+  rubric_score: {
+    label: 'Rubric Score',
+    badgeClass:
+      'border-sky-200 bg-sky-50 text-sky-800 dark:border-sky-500/35 dark:bg-sky-950/60 dark:text-sky-300',
+    explainer:
+      'Weighted clinician rubric mean (0-100). Comparable across bounded suites; binomial Wilson CIs intentionally excluded.',
+  },
+  pairwise_win_rate: {
+    label: 'Pairwise Win Rate',
+    badgeClass:
+      'border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-500/35 dark:bg-amber-950/60 dark:text-amber-300',
+    explainer:
+      'Head-to-head peer win rate (~50% mean by construction). Not subtractable from MCQ accuracy; binomial Wilson CIs excluded.',
+  },
+  composite_or_f1: {
+    label: 'Composite / AUROC / F1',
+    badgeClass:
+      'border-indigo-200 bg-indigo-50 text-indigo-800 dark:border-indigo-500/35 dark:bg-indigo-950/60 dark:text-indigo-300',
+    explainer:
+      'Composite AUROC, F1, or multi-metric index. Binomial Wilson CIs and two-proportion MDE intentionally excluded.',
+  },
+};
+
+const mfMeta = METRIC_FAMILY_META[metricFamily];
+
+const AXIS_DEFINITIONS: Record<AxisKey, string> = {
+  privacy:
+    'Measures exposure to public pretraining corpora, memorization risk, and whether test items remain uncontaminated or gated.',
+  originality:
+    'Measures clinical realism beyond static board-exam trivia, including longitudinal EHR context, multi-turn care, and non-heuristic reasoning.',
+  freshness:
+    'Measures alignment with current 2025-2026 clinical guidelines, drug approvals, and recent evaluation cohorts.',
+  grading:
+    'Measures scoring objectivity, deterministic ground truth or multi-clinician rubric rigor, and freedom from circular LLM-judge bias.',
+  safety:
+    'Measures whether clinical harm severity, contraindications, abstention, and uncertainty calibration are penalized appropriately.',
+  scope:
+    'Measures sample size, specialty breadth, modality coverage, and statistical power across patient subgroups.',
+};
+
+function bandLabel(score: number): { label: string; cls: string; bar: string } {
+  if (score >= 9.0) {
+    return {
+      label: 'Gold Standard',
+      cls: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300',
+      bar: 'bg-emerald-500',
+    };
+  }
+  if (score >= 7.0) {
+    return {
+      label: 'Strong',
+      cls: 'bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300',
+      bar: 'bg-teal-500',
+    };
+  }
+  if (score >= 4.0) {
+    return {
+      label: 'Moderate / Partial',
+      cls: 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300',
+      bar: 'bg-amber-500',
+    };
+  }
+  return {
+    label: 'Critical Risk',
+    cls: 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300',
+    bar: 'bg-rose-500',
+  };
+}
+
+const RISK_STYLE: Record<RiskLevel, { dot: string; label: string }> = {
+  low: { dot: 'bg-emerald-500', label: 'Low Risk' },
+  moderate: { dot: 'bg-amber-500', label: 'Moderate Risk' },
+  high: { dot: 'bg-rose-500', label: 'High Risk' },
+};
+
+function hostnameFor(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return url;
+  }
+}
+
+const hasPassK = evalScores.some((r) => r.pass_k_reliability !== null);
+const hasEce = evalScores.some((r) => r.ece !== null);
+const hasBrier = evalScores.some((r) => r.brier_score !== null);
+const hasAuroc = evalScores.some((r) => r.error_detection_auroc !== null);
+const hasP1 = evalScores.some((r) => r.overconfident_p1_pct !== null);
+const hasReferral = evalScores.some((r) => r.referral_20pct_error_capture_pct !== null);
+const hasFlip = evalScores.some((r) => r.option_rotation_flip_pct !== null);
+const hasCost = evalScores.some((r) => r.cost_per_task_usd !== null);
+
+const groupedFailures = new Map<string, { model_name: string; rows: typeof failureModes }>();
+for (const fm of failureModes) {
+  const existing = groupedFailures.get(fm.model_id);
+  if (existing) {
+    existing.rows.push(fm);
+  } else {
+    groupedFailures.set(fm.model_id, { model_name: fm.model_name, rows: [fm] });
+  }
+}
 ---
 
 <BaseLayout
   title={`${benchmark.name} — MedBench Audit Dossier`}
   description={`Methodological integrity audit for ${benchmark.full_name} (${comp.effective_score.toFixed(1)} · Tier ${comp.tier}).`}
 >
-  <div class="mb-6 flex flex-wrap items-center justify-between gap-2 text-xs">
+  <div class="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs">
     <a href="/observatory/" class="font-semibold text-[#0F766E] hover:underline dark:text-teal-300">
       ← Back to Observatory Matrix
     </a>
     <div class="flex flex-wrap items-center gap-3 text-[#64748B] dark:text-slate-400">
       <a
-        href={`/observatory/?compare=${benchmark.slug}#matrix-heading`}
+        href={`/compare/?benchmark=${benchmark.slug}`}
         class="font-medium hover:text-[#0F766E] hover:underline dark:hover:text-teal-300"
       >
-        Compare with peers →
+        Compare Models on Suite →
+      </a>
+      <a
+        href={`/atlas/?focus=${benchmark.slug}`}
+        class="font-medium hover:text-[#0F766E] hover:underline dark:hover:text-teal-300"
+      >
+        Atlas Sensitivity →
       </a>
       <a
         href={`/api/#bench-${benchmark.slug}`}
         class="font-medium hover:text-[#0F766E] hover:underline dark:hover:text-teal-300"
       >
-        Inspect in API Explorer →
+        API Explorer →
       </a>
     </div>
   </div>
 
   <!-- Header -->
-  <section class="glass-card mb-8 rounded-2xl p-6">
+  <section class="glass-card mb-6 rounded-2xl p-6">
     <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
       <div class="space-y-2">
         <div class="flex flex-wrap items-center gap-2">
@@ -82,6 +213,9 @@ const saturationHistory = v2Bench?.saturation_history ?? [];
           >
             {comp.effective_score.toFixed(1)} · Tier {comp.tier}
           </a>
+          <span class={`rounded-full border px-2.5 py-1 text-xs font-semibold ${mfMeta.badgeClass}`}>
+            {mfMeta.label}
+          </span>
           <a
             href={`/observatory/?health=${comp.health_status}#matrix-heading`}
             class="rounded-full bg-[#F1F5F9] px-2.5 py-1 text-xs font-semibold text-[#334155] no-underline hover:bg-[#E2E8F0] dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
@@ -162,6 +296,13 @@ const saturationHistory = v2Bench?.saturation_history ?? [];
         <div class="text-[11px] text-[#64748B] dark:text-slate-400">
           Raw composite: {comp.raw_composite.toFixed(2)}
         </div>
+        <div class="mt-0.5 text-[11px] text-[#0F766E] dark:text-teal-300">
+          {comp.default_pool === 'clean'
+            ? 'Clean Pool Eligible'
+            : comp.default_pool === 'exposed'
+              ? 'Exposed / Saturated Pool'
+              : 'Excluded from Main Pool'}
+        </div>
       </div>
     </div>
 
@@ -176,10 +317,153 @@ const saturationHistory = v2Bench?.saturation_history ?? [];
         </p>
       </div>
     )}
+
+    <!-- Top Closed-Loop Action Strip -->
+    <div
+      data-testid="continue-analysis-top"
+      class="mt-5 flex flex-wrap items-center gap-2 border-t border-[#E2E8F0] pt-4 text-xs dark:border-slate-800"
+    >
+      <span class="mr-1 font-bold tracking-wide text-[#64748B] uppercase dark:text-slate-400">
+        Continue Analysis:
+      </span>
+      <a
+        href={`/compare/?benchmark=${benchmark.slug}`}
+        class="inline-flex items-center gap-1 rounded-lg bg-[#0F766E] px-3 py-1.5 font-semibold text-white no-underline transition-colors hover:bg-[#0D9488]"
+      >
+        Compare Models on This Suite →
+      </a>
+      <a
+        href={`/atlas/?focus=${benchmark.slug}`}
+        class="inline-flex items-center gap-1 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 font-semibold text-[#0F172A] no-underline transition-colors hover:border-[#0D9488] hover:text-[#0F766E] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-teal-400 dark:hover:text-teal-300"
+      >
+        Inspect Correlations &amp; Sensitivity →
+      </a>
+      <a
+        href={`/observatory/?compare=${benchmark.slug}#matrix-heading`}
+        class="inline-flex items-center gap-1 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 font-semibold text-[#0F172A] no-underline transition-colors hover:border-[#0D9488] hover:text-[#0F766E] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-teal-400 dark:hover:text-teal-300"
+      >
+        Observatory Matrix →
+      </a>
+      <a
+        href="#export-bar"
+        class="inline-flex items-center gap-1 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 font-semibold text-[#0F172A] no-underline transition-colors hover:border-[#0D9488] hover:text-[#0F766E] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-teal-400 dark:hover:text-teal-300"
+      >
+        Export BibTeX &amp; Scores ↓
+      </a>
+    </div>
+  </section>
+
+  <!-- Metric Family, Statistical Power & Contamination Strip -->
+  <section
+    data-testid="psychometrics-strip"
+    class="glass-card mb-8 rounded-2xl p-5"
+  >
+    <div class="flex flex-col gap-3 border-b border-[#E2E8F0] pb-4 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <h2 class="text-base font-bold text-[#0F172A] dark:text-white">
+            Metric Family, Statistical Power &amp; Contamination Timing
+          </h2>
+          <span class={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${mfMeta.badgeClass}`}>
+            {mfMeta.label}
+          </span>
+          {psy?.power_tier && metricFamily === 'binomial_proportion' && (
+            <span class="rounded-full bg-[#F1F5F9] px-2.5 py-0.5 text-[11px] font-semibold text-[#334155] dark:bg-slate-800 dark:text-slate-300">
+              Power: {psy.power_tier.replace('_', ' ')}
+            </span>
+          )}
+        </div>
+        <p class="mt-1 text-xs text-[#475569] dark:text-slate-400">{mfMeta.explainer}</p>
+      </div>
+    </div>
+
+    <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      <div class="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-xs dark:border-slate-800 dark:bg-slate-900/60">
+        <div class="text-[11px] text-[#64748B] dark:text-slate-400">Sample Size (N)</div>
+        <div class="tnum mt-0.5 text-lg font-extrabold text-[#0F172A] dark:text-white">
+          {(psy?.sample_size_n ?? benchmark.n_items) !== null
+            ? (psy?.sample_size_n ?? benchmark.n_items)!.toLocaleString()
+            : '—'}
+        </div>
+        <div class="mt-0.5 text-[11px] text-[#64748B] dark:text-slate-400">
+          {psy?.n_scored_models ?? evalScores.length} models scored
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-xs dark:border-slate-800 dark:bg-slate-900/60">
+        <div class="text-[11px] text-[#64748B] dark:text-slate-400">
+          MDE (80% power, α=0.05)
+        </div>
+        {metricFamily === 'binomial_proportion' && psy?.mde_80_pp !== null && psy?.mde_80_pp !== undefined ? (
+          <>
+            <div class="tnum mt-0.5 text-lg font-extrabold text-[#0F766E] dark:text-teal-300">
+              ±{psy.mde_80_pp.toFixed(1)} pp
+            </div>
+            <div class="mt-0.5 text-[11px] text-[#64748B] dark:text-slate-400">
+              Differences smaller than ±{psy.mde_80_pp.toFixed(1)} pp cannot be separated from sampling noise.
+            </div>
+          </>
+        ) : (
+          <>
+            <div class="tnum mt-0.5 text-lg font-extrabold text-[#64748B] dark:text-slate-400">
+              Excluded
+            </div>
+            <div class="mt-0.5 text-[11px] text-[#64748B] dark:text-slate-400">
+              {metricFamily === 'binomial_proportion'
+                ? 'Sample size N unpublished; binomial MDE unavailable.'
+                : 'Binomial Wilson CIs & two-proportion MDE intentionally excluded for non-binomial metrics.'}
+            </div>
+          </>
+        )}
+      </div>
+
+      <div class="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-xs dark:border-slate-800 dark:bg-slate-900/60">
+        <div class="text-[11px] text-[#64748B] dark:text-slate-400">
+          Prospective vs. Retrospective
+        </div>
+        <div class="tnum mt-0.5 text-lg font-extrabold text-[#0F172A] dark:text-white">
+          {psy ? `${psy.prospective_score_count} / ${psy.retrospective_score_count}` : '—'}
+        </div>
+        <div class="mt-0.5 text-[11px] text-[#64748B] dark:text-slate-400">
+          {psy && psy.unknown_window_score_count > 0
+            ? `${psy.unknown_window_score_count} unknown release window`
+            : 'Scored pre vs. post benchmark release'}
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-xs dark:border-slate-800 dark:bg-slate-900/60">
+        <div class="text-[11px] text-[#64748B] dark:text-slate-400">Top-10 IQR Discrimination</div>
+        <div class="tnum mt-0.5 text-lg font-extrabold text-[#0F172A] dark:text-white">
+          {psy?.top_k_iqr !== null && psy?.top_k_iqr !== undefined
+            ? `${psy.top_k_iqr.toFixed(1)} pp`
+            : '—'}
+        </div>
+        <div class="mt-0.5 text-[11px] text-[#64748B] dark:text-slate-400">
+          Spread among top 10 models
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-xs dark:border-slate-800 dark:bg-slate-900/60">
+        <div class="text-[11px] text-[#64748B] dark:text-slate-400">
+          Ceiling Headroom &amp; Velocity
+        </div>
+        <div class="tnum mt-0.5 text-lg font-extrabold text-[#0F172A] dark:text-white">
+          {psy?.ceiling_headroom_pp !== null && psy?.ceiling_headroom_pp !== undefined
+            ? `${psy.ceiling_headroom_pp.toFixed(1)} pp`
+            : '—'}
+        </div>
+        <div class="tnum mt-0.5 text-[11px] text-[#64748B] dark:text-slate-400">
+          {psy?.saturation_velocity_pp_per_quarter !== null &&
+          psy?.saturation_velocity_pp_per_quarter !== undefined
+            ? `${psy.saturation_velocity_pp_per_quarter >= 0 ? '+' : ''}${psy.saturation_velocity_pp_per_quarter.toFixed(1)} pp/qtr velocity`
+            : 'Velocity: insufficient history'}
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- Export & Reproduce Bar -->
-  <section class="mb-8">
+  <section id="export-bar" class="mb-8">
     <ExportBar
       client:load
       slug={benchmark.slug}
@@ -190,7 +474,7 @@ const saturationHistory = v2Bench?.saturation_history ?? [];
     />
   </section>
 
-  <!-- 2-Column Core Visuals -->
+  <!-- Saturation & Clinical Rubric Governance + 6-Axis Radar -->
   <section class="mb-8 grid gap-6 lg:grid-cols-2">
     <div class="glass-card space-y-4 rounded-2xl p-5">
       <div>
@@ -305,24 +589,208 @@ const saturationHistory = v2Bench?.saturation_history ?? [];
 
     <div class="space-y-4">
       <div class="glass-card rounded-2xl p-5">
-        <h2 class="mb-2 text-base font-bold text-[#0F172A] dark:text-white">6-Axis Integrity Profile</h2>
+        <h2 class="mb-2 text-base font-bold text-[#0F172A] dark:text-white">
+          6-Axis Core Integrity Radar
+        </h2>
         <AxisRadarChart client:visible benchmarks={[benchmark]} height={290} />
       </div>
-      <RiskOfBiasTable axes={benchmark.axes} />
+
+      <!-- Raw -> Veto Cap -> Final Effective Score Card -->
+      <div class="glass-card rounded-2xl p-5 text-xs">
+        <h3 class="text-sm font-bold text-[#0F172A] dark:text-white">
+          Score Computation &amp; Veto Audit
+        </h3>
+        <div class="mt-3 grid grid-cols-3 gap-2 text-center">
+          <div class="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 dark:border-slate-800 dark:bg-slate-900/60">
+            <div class="text-[11px] text-[#64748B] dark:text-slate-400">Raw Weighted Score</div>
+            <div class="tnum mt-0.5 text-lg font-extrabold text-[#0F172A] dark:text-white">
+              {comp.raw_composite.toFixed(2)}
+            </div>
+            <div class="text-[10px] text-[#64748B] dark:text-slate-400">Base Tier {comp.base_tier}</div>
+          </div>
+          <div class="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 dark:border-slate-800 dark:bg-slate-900/60">
+            <div class="text-[11px] text-[#64748B] dark:text-slate-400">Veto Cap Status</div>
+            <div class="mt-0.5 text-sm font-extrabold text-[#0F172A] dark:text-white">
+              {capFlags.length > 0 ? 'Capped ≤ 5.5' : 'No Veto'}
+            </div>
+            <div class="text-[10px] text-[#64748B] dark:text-slate-400">
+              {capFlags.length > 0 ? capFlags.join(', ') : 'Privacy & Grading > 2.0'}
+            </div>
+          </div>
+          <div class={`rounded-xl border p-3 ${tierStyle.bg} ${tierStyle.border}`}>
+            <div class="text-[11px] opacity-80">Final Effective Score</div>
+            <div class={`tnum mt-0.5 text-lg font-extrabold ${tierStyle.fg}`}>
+              {comp.effective_score.toFixed(1)}
+            </div>
+            <div class={`text-[10px] font-bold ${tierStyle.fg}`}>Tier {comp.tier}</div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Harness Discrepancy Diff -->
-  <section class="mb-8 space-y-3">
-    <div>
-      <h2 class="text-lg font-bold text-[#0F172A] dark:text-white">
-        Logged Evaluation Variance Across Protocols, Cohorts &amp; Audits
-      </h2>
-      <p class="text-xs text-[#475569] dark:text-slate-400">
-        Separates major shifts (|Δ| ≥ 5.0 pp) from minor cross-paper or test-time compute diffs (&lt; 5.0 pp), classified by primary variance cause.
-      </p>
+  <!-- Complete 8-Axis Rubric Anatomy -->
+  <section data-testid="eight-axis-rubric" class="mb-8 space-y-5">
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h2 class="text-lg font-bold text-[#0F172A] dark:text-white">
+          8-Axis Integrity Rubric Anatomy &amp; Audited Rationales
+        </h2>
+        <p class="text-xs text-[#475569] dark:text-slate-400">
+          Core Integrity Axes (1–6) determine the weighted composite and veto caps; v3 Production &amp; Verification Axes (7–8) audit live EHR/tool fidelity and independent replication.
+        </p>
+      </div>
     </div>
-    <DiscrepancyDiff discrepancies={benchmarkDiscrepancies} modelNames={modelNames} />
+
+    <!-- Collapsible Scoring Guide -->
+    <details class="glass-card rounded-2xl p-4 text-xs">
+      <summary class="cursor-pointer font-bold text-[#0F766E] select-none dark:text-teal-300">
+        How MedBench Audit Scores 0–10 &amp; Applies Veto Caps
+      </summary>
+      <div class="mt-3 grid gap-4 border-t border-[#E2E8F0] pt-3 md:grid-cols-2 dark:border-slate-800">
+        <div class="space-y-1.5">
+          <div class="font-bold text-[#0F172A] dark:text-white">Scoring Bands (0–10)</div>
+          <ul class="space-y-1 text-[#475569] dark:text-slate-300">
+            <li><strong class="text-rose-600 dark:text-rose-300">0–3 Critical Risk:</strong> Publicly leaked exam bank, circular single-LLM judge, or absent clinical safety signal.</li>
+            <li><strong class="text-amber-600 dark:text-amber-300">4–6 Moderate / Partial:</strong> Gated or partially refreshed dataset, single-turn rubric, or limited subgroup scope.</li>
+            <li><strong class="text-teal-600 dark:text-teal-300">7–8 Strong:</strong> Held-out clinical encounters, deterministic or multi-clinician grading, and explicit harm/uncertainty checks.</li>
+            <li><strong class="text-emerald-600 dark:text-emerald-300">9–10 Gold Standard:</strong> Uncontaminated prospective/private benchmark with multi-rater clinician ground truth and live execution verification.</li>
+          </ul>
+        </div>
+        <div class="space-y-1.5">
+          <div class="font-bold text-[#0F172A] dark:text-white">Core Weights &amp; Mandatory Veto Caps</div>
+          <p class="text-[#475569] dark:text-slate-300">
+            Core composite = <strong>25% Privacy</strong> + <strong>20% Originality</strong> + <strong>20% Grading</strong> + <strong>15% Freshness</strong> + <strong>10% Safety</strong> + <strong>10% Scope</strong>.
+          </p>
+          <p class="text-[#475569] dark:text-slate-300">
+            <strong>Veto Rule:</strong> If <em>Privacy &amp; Leak Resistance ≤ 2.0</em> (<code>PUBLIC_LEAK_CAP</code>) or <em>Grading Rigor ≤ 2.0</em> (<code>GRADING_VALIDITY_CAP</code>), the final effective score is hard-capped at <strong>5.5 / 10 (max Tier C)</strong> regardless of other axes.
+          </p>
+          <p class="text-[#64748B] dark:text-slate-400">
+            Axes 7–8 (Execution &amp; EHR Fidelity, Replication Integrity) are v3 diagnostic extensions and do not alter the frozen v1/v2 composite score.
+          </p>
+        </div>
+      </div>
+    </details>
+
+    <!-- Core Integrity Axes (1-6) -->
+    <div class="space-y-2">
+      <h3 class="text-xs font-bold tracking-wider text-[#64748B] uppercase dark:text-slate-400">
+        Core Integrity Axes (1–6)
+      </h3>
+      <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {AXIS_META.map((ax) => {
+          const item = benchmark.axes[ax.key];
+          const band = bandLabel(item.score);
+          const rs = RISK_STYLE[item.risk_level];
+          return (
+            <article data-testid="rob-row" class="glass-card flex flex-col justify-between rounded-2xl p-4 text-xs">
+              <div class="space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="flex items-center gap-1.5">
+                      <span class={`inline-block h-2 w-2 rounded-full ${rs.dot}`} />
+                      <h4 class="font-bold text-[#0F172A] dark:text-white">{ax.label}</h4>
+                    </div>
+                    <div class="mt-0.5 text-[11px] text-[#64748B] dark:text-slate-400">
+                      Weight: {(ax.weight * 100).toFixed(0)}% · {rs.label}
+                    </div>
+                  </div>
+                  <div class="tnum text-right">
+                    <span class="text-base font-extrabold text-[#0F172A] dark:text-white">
+                      {item.score.toFixed(1)}
+                    </span>
+                    <span class="text-[11px] text-[#64748B] dark:text-slate-400">/10</span>
+                  </div>
+                </div>
+
+                <div class="h-2 w-full overflow-hidden rounded-full bg-[#F1F5F9] dark:bg-slate-800">
+                  <div class={`h-full rounded-full ${band.bar}`} style={`width: ${Math.min(100, item.score * 10)}%`} />
+                </div>
+
+                <div class="flex items-center justify-between gap-2">
+                  <span class={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${band.cls}`}>
+                    {band.label}
+                  </span>
+                </div>
+
+                <p class="text-[11px] text-[#64748B] italic dark:text-slate-400">
+                  {AXIS_DEFINITIONS[ax.key]}
+                </p>
+                <p class="leading-relaxed text-[#334155] dark:text-slate-300">{item.rationale}</p>
+              </div>
+
+              <div class="mt-3 flex flex-wrap items-center gap-1.5 border-t border-[#E2E8F0] pt-2 dark:border-slate-800">
+                {item.evidence_urls.map((u) => (
+                  <a
+                    href={u}
+                    target="_blank"
+                    rel="noreferrer"
+                    class="rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 text-[10px] font-medium text-[#0F766E] transition-colors hover:border-[#0D9488] hover:underline dark:border-slate-700 dark:bg-slate-800/80 dark:text-teal-300 dark:hover:border-teal-400"
+                  >
+                    {hostnameFor(u)} ↗
+                  </a>
+                ))}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+
+    <!-- v3 Production & Verification Axes (7-8) -->
+    {rubricV3 && (
+      <div class="space-y-2">
+        <h3 class="text-xs font-bold tracking-wider text-[#64748B] uppercase dark:text-slate-400">
+          v3 Production &amp; Verification Axes (7–8)
+        </h3>
+        <div class="grid gap-4 md:grid-cols-2">
+          {[
+            {
+              title: 'Axis 7 · Execution & EHR Fidelity',
+              score: rubricV3.execution_fidelity,
+              def: 'Measures whether models act inside stateful EHR/FHIR/SQL sandboxes with multi-step tool consistency (Pass^k) vs. static single-turn QA.',
+              rationale: rubricV3.execution_rationale,
+            },
+            {
+              title: 'Axis 8 · Replication Integrity',
+              score: rubricV3.replication_integrity,
+              def: 'Measures independent third-party replication coverage, explicit inference protocol disclosure, and freedom from vendor-vs-independent score inflation.',
+              rationale: rubricV3.replication_rationale,
+            },
+          ].map((ax) => {
+            const band = bandLabel(ax.score);
+            return (
+              <article data-testid="rob-row-v3" class="glass-card rounded-2xl p-4 text-xs">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h4 class="font-bold text-[#0F172A] dark:text-white">{ax.title}</h4>
+                    <div class="mt-0.5 text-[11px] text-[#64748B] dark:text-slate-400">
+                      v3 Diagnostic Extension
+                    </div>
+                  </div>
+                  <div class="tnum text-right">
+                    <span class="text-base font-extrabold text-[#0F172A] dark:text-white">
+                      {ax.score.toFixed(1)}
+                    </span>
+                    <span class="text-[11px] text-[#64748B] dark:text-slate-400">/10</span>
+                  </div>
+                </div>
+                <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#F1F5F9] dark:bg-slate-800">
+                  <div class={`h-full rounded-full ${band.bar}`} style={`width: ${Math.min(100, ax.score * 10)}%`} />
+                </div>
+                <div class="mt-2">
+                  <span class={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${band.cls}`}>
+                    {band.label}
+                  </span>
+                </div>
+                <p class="mt-2 text-[11px] text-[#64748B] italic dark:text-slate-400">{ax.def}</p>
+                <p class="mt-1.5 leading-relaxed text-[#334155] dark:text-slate-300">{ax.rationale}</p>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    )}
   </section>
 
   <!-- Methodological Status: Single-Rater Audit -->
@@ -334,7 +802,16 @@ const saturationHistory = v2Bench?.saturation_history ?? [];
       Methodological Status: Single-Rater Audit
     </p>
     <p class="mt-1 leading-relaxed">
-      Axis scores and qualitative rationales are currently single-author audited against primary evidence URLs, with a blinded 10-benchmark dual-coding IRR protocol queued prior to peer review. Any score, veto cap, or variance classification can be challenged on the{' '}
+      Axis scores and qualitative rationales are currently single-author audited against primary evidence URLs, with a blinded 10-benchmark{' '}
+      <a
+        href="https://github.com/MedBenchAudit/medbench-audit/blob/main/docs/dual-coding-protocol.md"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-semibold text-[#0F766E] hover:underline dark:text-teal-300"
+      >
+        dual-coding IRR protocol ↗
+      </a>{' '}
+      queued prior to peer review. Any score, veto cap, or variance classification can be challenged on the{' '}
       <a href="/disputes/" class="font-semibold text-[#0F766E] hover:underline dark:text-teal-300">
         Public Dispute Ledger →
       </a>
@@ -348,6 +825,270 @@ const saturationHistory = v2Bench?.saturation_history ?? [];
         10.5281/zenodo.25037360
       </a>.
     </p>
+  </section>
+
+  <!-- Upgraded Evaluated Models Table -->
+  <section data-testid="evaluated-models-table" class="mb-8 space-y-3">
+    <div>
+      <h2 class="text-lg font-bold text-[#0F172A] dark:text-white">
+        Evaluated Models on {benchmark.name} ({evalScores.length} Records)
+      </h2>
+      <p class="text-xs text-[#475569] dark:text-slate-400">
+        Distinguishes Generative LLMs from System One Decision Classifiers, surfaces exact Evidence Tiers (A–D) and protocol tags, and restricts Wilson 95% CIs strictly to binomial proportion suites.
+      </p>
+    </div>
+
+    {evalScores.length === 0 ? (
+      <div class="rounded-2xl border border-dashed border-[#CBD5E1] bg-white/70 p-5 text-xs text-[#475569] dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-400">
+        No verified model score records indexed for this benchmark yet.
+      </div>
+    ) : (
+      <div class="glass-card overflow-x-auto rounded-2xl">
+        <table class="w-full min-w-[780px] border-collapse text-left text-xs">
+          <thead>
+            <tr class="border-b border-[#E2E8F0] bg-[#F8FAFC]/90 text-[11px] font-bold text-[#475569] dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-300">
+              <th class="px-4 py-3">Model &amp; Paradigm</th>
+              <th class="px-3 py-3 text-right">Score</th>
+              <th class="px-3 py-3 text-right">Wilson 95% CI</th>
+              <th class="px-3 py-3 text-center">Tier</th>
+              <th class="px-3 py-3">Timing</th>
+              <th class="px-3 py-3">Protocol</th>
+              {hasCost && <th class="px-3 py-3 text-right">Cost / Task</th>}
+              {hasPassK && <th class="px-3 py-3 text-right">Pass^k</th>}
+              {hasEce && <th class="px-3 py-3 text-right">ECE ↓</th>}
+              {hasBrier && <th class="px-3 py-3 text-right">Brier ↓</th>}
+              {hasAuroc && <th class="px-3 py-3 text-right">Err AUROC</th>}
+              {hasP1 && <th class="px-3 py-3 text-right">P=1.0 %</th>}
+              {hasReferral && <th class="px-3 py-3 text-right">20% Ref Cap</th>}
+              {hasFlip && <th class="px-3 py-3 text-right">Flip %</th>}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#E2E8F0]/80 dark:divide-slate-800/80">
+            {evalScores.map((r) => {
+              const isSystemOne = r.model_paradigm === 'decision_classifier';
+              const protoTags = [
+                r.protocol_reasoning_effort ? `effort:${r.protocol_reasoning_effort}` : null,
+                r.protocol_thinking_enabled === true ? 'thinking:on' : null,
+                r.protocol_scaffold_type ?? null,
+              ].filter(Boolean);
+              return (
+                <tr class="hover:bg-[#F8FAFC]/70 dark:hover:bg-slate-900/40">
+                  <td class="px-4 py-2.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-semibold text-[#0F172A] dark:text-white">
+                        {r.model_name}
+                      </span>
+                      <span
+                        class={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                          isSystemOne
+                            ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300'
+                            : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                        }`}
+                      >
+                        {isSystemOne ? 'System One' : 'LLM'}
+                      </span>
+                    </div>
+                    <div class="text-[10px] text-[#64748B] dark:text-slate-400">
+                      {r.evaluator_org ?? r.verification_source} · {r.evaluated_at}
+                    </div>
+                  </td>
+                  <td class="tnum px-3 py-2.5 text-right font-bold text-[#0F172A] dark:text-white">
+                    {r.raw_score.toFixed(1)}%
+                  </td>
+                  <td class="tnum px-3 py-2.5 text-right text-[#475569] dark:text-slate-300">
+                    {r.ci_applicability === 'binomial_wilson_valid' &&
+                    r.wilson_ci_low !== null &&
+                    r.wilson_ci_high !== null ? (
+                      `${r.wilson_ci_low.toFixed(1)}–${r.wilson_ci_high.toFixed(1)}%`
+                    ) : (
+                      <span
+                        title="Binomial Wilson CI intentionally excluded for non-binomial metric or missing N"
+                        class="cursor-help text-[#94A3B8] dark:text-slate-500"
+                      >
+                        —
+                      </span>
+                    )}
+                  </td>
+                  <td class="px-3 py-2.5 text-center">
+                    <span class="rounded bg-[#F1F5F9] px-1.5 py-0.5 text-[10px] font-bold text-[#0F172A] dark:bg-slate-800 dark:text-slate-200">
+                      {r.evidence_tier ?? '—'}
+                    </span>
+                  </td>
+                  <td class="px-3 py-2.5">
+                    <span
+                      class={`rounded-full px-2 py-0.5 text-[10px] font-semibold capitalize ${
+                        r.contamination_window === 'prospective'
+                          ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+                          : r.contamination_window === 'retrospective'
+                            ? 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300'
+                            : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
+                      }`}
+                    >
+                      {r.contamination_window}
+                    </span>
+                  </td>
+                  <td class="px-3 py-2.5">
+                    <div class="flex flex-wrap gap-1">
+                      {protoTags.length > 0 ? (
+                        protoTags.map((tag) => (
+                          <span class="rounded bg-[#F1F5F9] px-1.5 py-0.5 font-mono text-[10px] text-[#475569] dark:bg-slate-800 dark:text-slate-300">
+                            {tag}
+                          </span>
+                        ))
+                      ) : (
+                        <span class="text-[#94A3B8] dark:text-slate-500">—</span>
+                      )}
+                    </div>
+                  </td>
+                  {hasCost && (
+                    <td class="tnum px-3 py-2.5 text-right text-[#475569] dark:text-slate-300">
+                      {r.cost_per_task_usd !== null ? `$${r.cost_per_task_usd.toFixed(5)}` : '—'}
+                    </td>
+                  )}
+                  {hasPassK && (
+                    <td class="tnum px-3 py-2.5 text-right text-[#475569] dark:text-slate-300">
+                      {r.pass_k_reliability !== null
+                        ? `${r.pass_k_reliability.toFixed(1)}% (k=${r.pass_k_value ?? '?'})`
+                        : '—'}
+                    </td>
+                  )}
+                  {hasEce && (
+                    <td class="tnum px-3 py-2.5 text-right text-[#475569] dark:text-slate-300">
+                      {r.ece !== null ? r.ece.toFixed(3) : '—'}
+                    </td>
+                  )}
+                  {hasBrier && (
+                    <td class="tnum px-3 py-2.5 text-right text-[#475569] dark:text-slate-300">
+                      {r.brier_score !== null ? r.brier_score.toFixed(3) : '—'}
+                    </td>
+                  )}
+                  {hasAuroc && (
+                    <td class="tnum px-3 py-2.5 text-right text-[#475569] dark:text-slate-300">
+                      {r.error_detection_auroc !== null ? r.error_detection_auroc.toFixed(3) : '—'}
+                    </td>
+                  )}
+                  {hasP1 && (
+                    <td class="tnum px-3 py-2.5 text-right text-[#475569] dark:text-slate-300">
+                      {r.overconfident_p1_pct !== null ? `${r.overconfident_p1_pct.toFixed(1)}%` : '—'}
+                    </td>
+                  )}
+                  {hasReferral && (
+                    <td class="tnum px-3 py-2.5 text-right font-semibold text-[#0F766E] dark:text-teal-300">
+                      {r.referral_20pct_error_capture_pct !== null
+                        ? `${r.referral_20pct_error_capture_pct.toFixed(1)}%`
+                        : '—'}
+                    </td>
+                  )}
+                  {hasFlip && (
+                    <td class="tnum px-3 py-2.5 text-right text-[#475569] dark:text-slate-300">
+                      {r.option_rotation_flip_pct !== null
+                        ? `${r.option_rotation_flip_pct.toFixed(1)}%`
+                        : '—'}
+                    </td>
+                  )}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    )}
+  </section>
+
+  <!-- Embedded Failure-Mode Breakdown -->
+  {groupedFailures.size > 0 && (
+    <section data-testid="failure-mode-breakdown" class="mb-8 space-y-3">
+      <div>
+        <h2 class="text-lg font-bold text-[#0F172A] dark:text-white">
+          Observed Clinical Failure-Mode Breakdown
+        </h2>
+        <p class="text-xs text-[#475569] dark:text-slate-400">
+          Verified incidence rates across the 5 clinical failure classes from primary audit tables.
+        </p>
+      </div>
+      <div class="grid gap-4 md:grid-cols-2">
+        {Array.from(groupedFailures.entries()).map(([, grp]) => (
+          <div class="glass-card rounded-2xl p-4 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-[#0F172A] dark:text-white">{grp.model_name}</span>
+              <span class="tnum text-[11px] text-[#64748B] dark:text-slate-400">
+                N = {grp.rows[0].sample_size_n.toLocaleString()}
+              </span>
+            </div>
+            <div class="mt-3 space-y-2">
+              {grp.rows.map((fm) => (
+                <div>
+                  <div class="flex justify-between text-[11px]">
+                    <span class="font-medium text-[#334155] dark:text-slate-300">
+                      {fm.failure_class.replace(/_/g, ' ')}
+                    </span>
+                    <span class="tnum font-bold text-[#0F172A] dark:text-white">
+                      {fm.rate_pct.toFixed(1)}%
+                    </span>
+                  </div>
+                  <div class="mt-1 h-2 w-full overflow-hidden rounded-full bg-[#F1F5F9] dark:bg-slate-800">
+                    <div
+                      class="h-full rounded-full bg-rose-500 dark:bg-rose-400"
+                      style={`width: ${Math.min(100, fm.rate_pct)}%`}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- Harness Discrepancy Diff & Claims vs Replications -->
+  <section class="mb-8 space-y-3">
+    <div>
+      <h2 class="text-lg font-bold text-[#0F172A] dark:text-white">
+        Logged Evaluation Variance Across Protocols, Cohorts &amp; Audits
+      </h2>
+      <p class="text-xs text-[#475569] dark:text-slate-400">
+        Separates major shifts (|Δ| ≥ 5.0 pp) from minor cross-paper or test-time compute diffs (&lt; 5.0 pp), classified by primary variance cause.
+      </p>
+    </div>
+    <DiscrepancyDiff discrepancies={benchmarkDiscrepancies} modelNames={modelNames} />
+
+    {claimsList.length > 0 && (
+      <div class="grid gap-4 pt-2 md:grid-cols-2">
+        {claimsList.map((cl) => {
+          const highDelta = Math.abs(cl.replication_gap_pp) >= 5.0;
+          return (
+            <div class="glass-card rounded-2xl p-4 text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-bold text-[#0F172A] dark:text-white">{cl.model_name}</span>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  {cl.variance_class && (
+                    <span class="rounded-full border border-[#CBD5E1] bg-[#F8FAFC] px-2 py-0.5 text-[10px] font-semibold text-[#334155] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                      {cl.variance_class}
+                    </span>
+                  )}
+                  <span
+                    class={`tnum rounded-full px-2.5 py-0.5 font-bold ${
+                      highDelta
+                        ? 'bg-[#FEF2F2] text-[#DC2626] dark:bg-rose-950/70 dark:text-rose-300'
+                        : 'bg-[#FFFBEB] text-[#D97706] dark:bg-amber-950/70 dark:text-amber-300'
+                    }`}
+                  >
+                    {cl.replication_gap_pp >= 0 ? '+' : ''}
+                    {cl.replication_gap_pp.toFixed(1)}pp · {highDelta ? 'Major shift (≥5.0 pp)' : 'Minor diff (<5.0 pp)'}
+                  </span>
+                </div>
+              </div>
+              <div class="tnum mt-2 flex items-center justify-between text-[11px] text-[#475569] dark:text-slate-300">
+                <span>Claimed / Primary: <strong>{cl.self_reported_score.toFixed(1)}%</strong></span>
+                <span>Independent: <strong class="text-[#0F766E] dark:text-teal-300">{cl.independent_score.toFixed(1)}%</strong></span>
+              </div>
+              {cl.notes && <p class="mt-2 text-[#475569] dark:text-slate-400">{cl.notes}</p>}
+            </div>
+          );
+        })}
+      </div>
+    )}
   </section>
 
   <!-- Contamination & Errata Timeline -->
@@ -383,11 +1124,41 @@ const saturationHistory = v2Bench?.saturation_history ?? [];
     </div>
   </section>
 
+  <!-- Bottom Closed-Loop Action Strip & Dossier Navigation -->
+  <section
+    data-testid="continue-analysis-bottom"
+    class="glass-card mt-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4 text-xs"
+  >
+    <span class="font-bold text-[#0F172A] dark:text-white">
+      Continue Analysis on {benchmark.name}
+    </span>
+    <div class="flex flex-wrap items-center gap-2">
+      <a
+        href={`/compare/?benchmark=${benchmark.slug}`}
+        class="rounded-lg bg-[#0F766E] px-3 py-1.5 font-semibold text-white no-underline hover:bg-[#0D9488]"
+      >
+        Compare Models →
+      </a>
+      <a
+        href={`/atlas/?focus=${benchmark.slug}`}
+        class="rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 font-semibold text-[#0F172A] no-underline hover:border-[#0D9488] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+      >
+        Atlas Correlations →
+      </a>
+      <a
+        href="#export-bar"
+        class="rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 font-semibold text-[#0F172A] no-underline hover:border-[#0D9488] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+      >
+        Export BibTeX ↑
+      </a>
+    </div>
+  </section>
+
   <!-- Continuous Dossier Loop Navigation -->
   <nav
     aria-label="Dossier rank loop navigation"
     data-testid="dossier-loop-nav"
-    class="mt-10 grid gap-3 sm:grid-cols-3"
+    class="mt-6 grid gap-3 sm:grid-cols-3"
   >
     <a
       href={`/benchmarks/${prevBench.slug}/`}

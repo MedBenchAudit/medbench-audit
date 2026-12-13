@@ -1,4 +1,3 @@
-# MedBench Audit — Verified evaluation score records for claude-opus-5-5
 schema_version: 2
 model_id: claude-opus-5-5
 records:
@@ -354,3 +353,77 @@ records:
   eval_protocol:
     reasoning_effort: high
     scaffold_type: fhir_agent
+- benchmark_slug: medqa-usmle
+  raw_score: 96.6
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: other
+  evaluated_at: '2026-11-29'
+  n_runs: 1
+  ci_low: 95.5
+  ci_high: 97.5
+  stderr: null
+  evaluator_org: Ahn (JYMS 2026)
+  latency_sec_median: 2.72
+  cost_per_task_usd: 0.003519
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://doi.org/10.12701/jyms.2026.43.80
+  notes: JYMS 2026 generative comparator (reasoning_effort=low).
+  evidence_tier: B
+  sample_size_n: 1273
+  pass_at_1: null
+  pass_k_reliability: null
+  pass_k_value: null
+  reasoning_tokens_median: null
+  answer_tokens_median: null
+  eval_protocol:
+    reasoning_effort: low
+    scaffold_type: single_turn
+  failure_modes: null
+  ece: null
+  brier_score: null
+  error_detection_auroc: null
+  overconfident_p1_pct: null
+  option_rotation_flip_pct: null
+  referral_20pct_error_capture_pct: null
+- benchmark_slug: kormedmcqa
+  raw_score: 98.9
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Accuracy (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: other
+  evaluated_at: '2026-11-29'
+  n_runs: 1
+  ci_low: 97.3
+  ci_high: 99.5
+  stderr: null
+  evaluator_org: Ahn (JYMS 2026)
+  latency_sec_median: 2.61
+  cost_per_task_usd: 0.003304
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://doi.org/10.12701/jyms.2026.43.80
+  notes: JYMS 2026 generative comparator (reasoning_effort=low).
+  evidence_tier: B
+  sample_size_n: 435
+  pass_at_1: null
+  pass_k_reliability: null
+  pass_k_value: null
+  reasoning_tokens_median: null
+  answer_tokens_median: null
+  eval_protocol:
+    reasoning_effort: low
+    scaffold_type: single_turn
+  failure_modes: null
+  ece: null
+  brier_score: null
+  error_detection_auroc: null
+  overconfident_p1_pct: null
+  option_rotation_flip_pct: null
+  referral_20pct_error_capture_pct: null

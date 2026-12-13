@@ -104,7 +104,7 @@ def test_v3_bibtex_catalog_json() -> None:
     assert _has_balanced_braces(mb["bibtex"])
 
     benches = payload["benchmarks"]
-    assert len(benches) == 34
+    assert len(benches) == 37
 
     benchmarks_v2 = json.loads(
         (REPO_ROOT / "web" / "public" / "api" / "v2" / "benchmarks.json").read_text(
@@ -146,3 +146,15 @@ def test_built_dist_zero_legacy_strings_and_zenodo_doi() -> None:
     for route in ("index.html", "observatory/index.html", "compare/index.html"):
         html_text = (dist_dir / route).read_text(encoding="utf-8")
         assert "10.5281/zenodo.25037360" in html_text, f"Zenodo DOI missing in {route}"
+    for slug in (
+        "physicianbench",
+        "healthbench-professional",
+        "medhelm",
+        "medqa-usmle",
+        "meddm-bench",
+    ):
+        dossier_html = (dist_dir / "benchmarks" / slug / "index.html").read_text(encoding="utf-8")
+        assert 'href="/decide' not in dossier_html, f"Broken /decide link in {slug}"
+        assert "Single-Rater Audit" in dossier_html
+        assert "10.5281/zenodo.25037360" in dossier_html
+        assert "8-Axis Integrity Rubric Anatomy" in dossier_html

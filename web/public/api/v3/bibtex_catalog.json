@@ -1,9 +1,9 @@
 {
   "schema_version": 3,
   "engine_version": "2.1.0",
-  "data_as_of": "2026-12-10",
+  "data_as_of": "2026-12-13",
   "zenodo_doi": "10.5281/zenodo.25037360",
-  "registry_tree_sha256": "742da6e77ef7cd592faa5a717f0be930d97ea15b02958140c082583900018906",
+  "registry_tree_sha256": "4a6e0e08bb72dc57cbf9507df70e2cc71c916dcbe2afdd19e50a8c4566239ecb",
   "medbench_audit": {
     "cite_key": "malhotra2026medbenchaudit",
     "title": "MedBench Audit: Independent Integrity Auditing & Scale-Invariant Evaluation of Clinical AI Benchmarks",
@@ -12,8 +12,8 @@
     "concept_doi": "10.5281/zenodo.25037360",
     "url": "https://medbenchaudit.org",
     "version": "v2.1.0",
-    "registry_tree_sha256": "742da6e77ef7cd592faa5a717f0be930d97ea15b02958140c082583900018906",
-    "bibtex": "@software{malhotra2026medbenchaudit,\n  author       = {Malhotra, Chetanya},\n  title        = {MedBench Audit: Independent Integrity Auditing \\& Scale-Invariant Evaluation of Clinical AI Benchmarks},\n  year         = {2026},\n  version      = {v2.1.0},\n  publisher    = {Zenodo},\n  doi          = {10.5281/zenodo.25037360},\n  url          = {https://medbenchaudit.org},\n  note         = {Evergreen Concept DOI resolving to latest version; Registry Tree SHA-256: 742da6e77ef7}\n}"
+    "registry_tree_sha256": "4a6e0e08bb72dc57cbf9507df70e2cc71c916dcbe2afdd19e50a8c4566239ecb",
+    "bibtex": "@software{malhotra2026medbenchaudit,\n  author       = {Malhotra, Chetanya},\n  title        = {MedBench Audit: Independent Integrity Auditing \\& Scale-Invariant Evaluation of Clinical AI Benchmarks},\n  year         = {2026},\n  version      = {v2.1.0},\n  publisher    = {Zenodo},\n  doi          = {10.5281/zenodo.25037360},\n  url          = {https://medbenchaudit.org},\n  note         = {Evergreen Concept DOI resolving to latest version; Registry Tree SHA-256: 4a6e0e08bb72}\n}"
   },
   "benchmarks": {
     "agentclinic": {
@@ -133,6 +133,15 @@
       "url": "https://arxiv.org/abs/2604.27470",
       "bibtex": "@misc{healthbench_professional_2026,\n  title        = {HealthBench Professional: Evaluating Large Language Models on Real Clinician Chats},\n  author       = {Rebecca Soskin Hicks and {Mikhail Trofimov} and Dominick Lim and Rahul K. Arora and others},\n  year         = {2026},\n  howpublished = {\\url{https://arxiv.org/abs/2604.27470}},\n  eprint       = {2604.27470},\n  archivePrefix = {arXiv},\n  url          = {https://arxiv.org/abs/2604.27470}\n}"
     },
+    "kormedmcqa": {
+      "cite_key": "kweon2024kormedmcqa",
+      "benchmark_slug": "kormedmcqa",
+      "benchmark_name": "KorMedMCQA",
+      "title": "KorMedMCQA: Multi-Choice Question Answering Benchmark for Korean Healthcare Professional Licensing Examinations",
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2403.01469",
+      "bibtex": "@misc{kweon2024kormedmcqa,\n  title        = {KorMedMCQA: Multi-Choice Question Answering Benchmark for Korean Healthcare Professional Licensing Examinations},\n  author       = {Sunjun Kweon and Byungjin Choi and Gyuho Cho and Minjung Kim and Edward Choi},\n  year         = {2024},\n  howpublished = {arXiv:2403.01469},\n  eprint       = {2403.01469},\n  archivePrefix = {arXiv},\n  url          = {https://arxiv.org/abs/2403.01469}\n}"
+    },
     "med-halt": {
       "cite_key": "med_halt_2023",
       "benchmark_slug": "med-halt",
@@ -159,6 +168,15 @@
       "year": 2026,
       "url": "https://www.vals.ai/benchmarks/medcode",
       "bibtex": "@misc{vals_medcode_2026,\n  title        = {MedCode: ICD-10-CM Medical Billing and Coding Benchmark},\n  author       = {{Vals AI} and {Protege} and Pranav Rajpurkar},\n  year         = {2026},\n  howpublished = {Vals AI Healthcare Benchmarks},\n  url          = {https://www.vals.ai/benchmarks/medcode}\n}"
+    },
+    "meddm-bench": {
+      "cite_key": "bai2026meddmbench",
+      "benchmark_slug": "meddm-bench",
+      "benchmark_name": "MedDM-Bench",
+      "title": "MedDM-Bench: Multimodal Evaluation of Decision Models in Medicine",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2612.05872",
+      "bibtex": "@misc{bai2026meddmbench,\n  title        = {MedDM-Bench: Multimodal Evaluation of Decision Models in Medicine},\n  author       = {{Yunhao Bai} and Zhongwei Qiu and Guangyu Guo and Wenqi Zhong and Juntao Jiang and Qinji Yu and Tony C. W. Mok and Ling Zhang and Yan Wang},\n  year         = {2026},\n  howpublished = {arXiv:2612.05872},\n  eprint       = {2612.05872},\n  archivePrefix = {arXiv},\n  url          = {https://arxiv.org/abs/2612.05872}\n}"
     },
     "medhelm": {
       "cite_key": "medhelm_2025",
@@ -222,6 +240,15 @@
       "year": 2025,
       "url": "https://arxiv.org/abs/2501.18362",
       "bibtex": "@misc{medxpertqa_text_2025,\n  title        = {MedXpertQA: Benchmarking Expert-Level Medical Reasoning and Understanding},\n  author       = {Yuxin Zuo and others},\n  year         = {2025},\n  howpublished = {arXiv:2501.18362},\n  eprint       = {2501.18362},\n  archivePrefix = {arXiv},\n  url          = {https://arxiv.org/abs/2501.18362}\n}"
+    },
+    "metamedqa": {
+      "cite_key": "griot2025metamedqa",
+      "benchmark_slug": "metamedqa",
+      "benchmark_name": "MetaMedQA",
+      "title": "Large Language Models lack essential metacognition for reliable medical reasoning",
+      "year": 2025,
+      "url": "https://doi.org/10.1038/s41467-024-55628-6",
+      "bibtex": "@article{griot2025metamedqa,\n  title        = {Large Language Models lack essential metacognition for reliable medical reasoning},\n  author       = {Maxime Griot and Coralie Hemptinne and Jean Vanderdonckt and Demet Yuksel},\n  year         = {2025},\n  journal      = {Nature Communications},\n  doi          = {10.1038/s41467-024-55628-6},\n  url          = {https://doi.org/10.1038/s41467-024-55628-6}\n}"
     },
     "mlcr-aa": {
       "cite_key": "mlcr_aa_2026",
