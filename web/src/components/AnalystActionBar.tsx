@@ -92,7 +92,7 @@ export default function AnalystActionBar({
 
   const engineVer = dqSummary?.liveBuildVersion ?? dqSummary?.engineVersion ?? '3.0.0';
   const archiveVer = dqSummary?.latestZenodoArchive?.version ?? '3.0.0';
-  const archiveDoi = dqSummary?.latestZenodoArchive?.version_doi ?? '10.5281/zenodo.25037360';
+  const archiveDoi = dqSummary?.latestZenodoArchive?.version_doi ?? '10.5281/zenodo.25448287';
   const citation = `MedBench Audit v${engineVer} (Zenodo Archive v${archiveVer}: DOI ${archiveDoi} · Concept DOI: 10.5281/zenodo.25037360) · Snapshot ${dataAsOf} · Tree SHA-256: ${treeSha256.slice(0, 12)} · https://medbenchaudit.org`;
 
   const canOpenPubKit = Boolean(publicationModels && dqSummary);

@@ -278,7 +278,16 @@ export default function SqlWorkbench({
             Hash-Pinned Reproducibility Artifacts (v{engineVersion} · {dataAsOf})
           </div>
           <div className="tnum text-[#5A6F7B] dark:text-slate-400">
-            Evergreen Zenodo Concept DOI:{' '}
+            v3.0.0 Version DOI:{' '}
+            <a
+              href="https://doi.org/10.5281/zenodo.25448287"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#076E64] hover:underline dark:text-[#2EE6C5]"
+            >
+              10.5281/zenodo.25448287
+            </a>
+            {' '}· Concept DOI:{' '}
             <a
               href="https://doi.org/10.5281/zenodo.25037360"
               target="_blank"

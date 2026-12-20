@@ -2,7 +2,7 @@
 
 **Version:** `v3.0.0` (`2026-12-20`) · Previous Zenodo Archives: `v2.1.0` (`10.5281/zenodo.25146446`, `34 / 66 / 373`), `v2.0.1` (`10.5281/zenodo.25037361`, `26 / 39 / 200`)  
 **Data Snapshot As Of:** `2026-12-20` (`registry_tree_sha256: 7a4cfacab2440839c6271353966e4bd7c97f822d6246a1f85dcaf82c27cf093e`)  
-**Archive Concept DOI:** https://doi.org/10.5281/zenodo.25037360  
+**Archive DOIs:** `v3.0.0` Version DOI https://doi.org/10.5281/zenodo.25448287 · Concept DOI https://doi.org/10.5281/zenodo.25037360  
 **Repository & Live Observatory:** https://github.com/MedBenchAudit/medbench-audit | https://medbenchaudit.org  
 **Author:** Chetanya Malhotra  
 
@@ -129,7 +129,8 @@ OSF registration `10.17605/OSF.IO/JZDVN` pertains strictly to the underlying cli
   year         = {2026},
   version      = {v3.0.0},
   publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.25037360},
-  url          = {https://medbenchaudit.org}
+  doi          = {10.5281/zenodo.25448287},
+  url          = {https://medbenchaudit.org},
+  note         = {Evergreen Concept DOI: 10.5281/zenodo.25037360}
 }
 ```

@@ -11,6 +11,9 @@ identifiers:
     value: "10.5281/zenodo.25037360"
     description: "Evergreen Zenodo Concept DOI resolving to latest release (v3.0.0+)"
   - type: doi
+    value: "10.5281/zenodo.25448287"
+    description: "Immutable Zenodo snapshot DOI for v3.0.0 (2026-12-20)"
+  - type: doi
     value: "10.5281/zenodo.25146446"
     description: "Zenodo archival DOI for v2.1.0 (34 benchmarks / 66 models / 373 scores)"
   - type: doi

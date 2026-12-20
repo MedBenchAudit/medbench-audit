@@ -91,7 +91,8 @@ def test_zenodo_archival_separation_and_dq_report() -> None:
     assert idx["live_build_version"] == "3.0.0"
     arch = idx["latest_zenodo_archive"]
     assert arch["version"] == "3.0.0"
-    assert arch["version_doi"] == "10.5281/zenodo.25037360"
+    assert arch["version_doi"] == "10.5281/zenodo.25448287"
+    assert arch["record_url"] == "https://zenodo.org/records/25448287"
     assert arch["concept_doi"] == "10.5281/zenodo.25037360"
     assert arch["archived_counts"] == {"benchmarks": 38, "models": 112, "scores": 528}
 
