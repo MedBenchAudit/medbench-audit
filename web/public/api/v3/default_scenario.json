@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "engine_version": "3.0.0-rc.1",
+  "engine_version": "3.0.0",
   "data_as_of": "2026-12-13",
   "default_scenario": {
     "key": "es1-ec1-io0-iu1-ow-off",

@@ -38,11 +38,25 @@ from engine.schemas import Registry
 _ZENODO_DOI = "10.5281/zenodo.25037360"
 _ZENODO_CONCEPT_DOI = "10.5281/zenodo.25037360"
 _LATEST_ZENODO_ARCHIVE = {
-    "version": "2.1.0",
-    "version_doi": "10.5281/zenodo.25146446",
+    "version": "3.0.0",
+    "version_doi": "10.5281/zenodo.25037360",
     "concept_doi": "10.5281/zenodo.25037360",
-    "published_date": "2026-12-13",
-    "archived_counts": {"benchmarks": 34, "models": 66, "scores": 373},
+    "published_date": "2026-12-20",
+    "archived_counts": {"benchmarks": 38, "models": 112, "scores": 528},
+    "previous_versions": [
+        {
+            "version": "2.1.0",
+            "version_doi": "10.5281/zenodo.25146446",
+            "published_date": "2026-12-13",
+            "archived_counts": {"benchmarks": 34, "models": 66, "scores": 373},
+        },
+        {
+            "version": "2.0.1",
+            "version_doi": "10.5281/zenodo.25037361",
+            "published_date": "2026-12-10",
+            "archived_counts": {"benchmarks": 26, "models": 39, "scores": 200},
+        },
+    ],
 }
 _SITE_ORIGIN = "https://medbenchaudit.org"
 _DEFAULT_REG_DIR = Path(__file__).resolve().parents[1] / "registry"
@@ -286,7 +300,7 @@ def _engine_version() -> str:
         ver = importlib.metadata.version("medbench-audit")
         return ver.replace("rc", "-rc.") if "rc" in ver and "-rc." not in ver else ver
     except importlib.metadata.PackageNotFoundError:
-        return "3.0.0-rc.1"
+        return "3.0.0"
 
 
 def _write_json(path: Path, payload: Any) -> None:

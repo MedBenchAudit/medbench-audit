@@ -90,10 +90,10 @@ export default function AnalystActionBar({
   const [notebookApiTab, setNotebookApiTab] = useState<'v3' | 'v2'>('v3');
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  const engineVer = dqSummary?.liveBuildVersion ?? dqSummary?.engineVersion ?? '3.0.0-rc.1';
-  const archiveVer = dqSummary?.latestZenodoArchive?.version ?? '2.1.0';
-  const archiveDoi = dqSummary?.latestZenodoArchive?.version_doi ?? '10.5281/zenodo.25146446';
-  const citation = `MedBench Audit Live v${engineVer} (Latest Zenodo Archive v${archiveVer}: DOI ${archiveDoi} · Concept DOI: 10.5281/zenodo.25037360) · Snapshot ${dataAsOf} · Tree SHA-256: ${treeSha256.slice(0, 12)} · https://medbenchaudit.org`;
+  const engineVer = dqSummary?.liveBuildVersion ?? dqSummary?.engineVersion ?? '3.0.0';
+  const archiveVer = dqSummary?.latestZenodoArchive?.version ?? '3.0.0';
+  const archiveDoi = dqSummary?.latestZenodoArchive?.version_doi ?? '10.5281/zenodo.25037360';
+  const citation = `MedBench Audit v${engineVer} (Zenodo Archive v${archiveVer}: DOI ${archiveDoi} · Concept DOI: 10.5281/zenodo.25037360) · Snapshot ${dataAsOf} · Tree SHA-256: ${treeSha256.slice(0, 12)} · https://medbenchaudit.org`;
 
   const canOpenPubKit = Boolean(publicationModels && dqSummary);
 

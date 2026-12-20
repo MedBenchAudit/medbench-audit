@@ -1,7 +1,8 @@
 {
-  "title": "MedBench Audit v2.1.0: Clinical AI Benchmark Integrity Registry & Statistical Engine",
+  "title": "MedBench Audit v3.0.0: Open Clinical AI Evaluation Observatory, Parquet Warehouse & DuckDB-Wasm Workbench",
+  "version": "3.0.0",
   "upload_type": "software",
-  "description": "Zero-backend open-science observatory auditing 34 active clinical AI benchmarks across 66 frontier/open-weight models and 373 primary-source verified score records. Provides scale-invariant Clinical True Index v2 rankings via Bradley-Terry estimation, /api/v3/ Star-Schema Parquet warehouse exports, metric_family quarantine, binomial-only Wilson CIs and MDE, density-gated PCA, variance taxonomy, and dual-coding IRR toolkit (MIT code, CC-BY-4.0 dataset).",
+  "description": "Zero-backend open-science observatory auditing 38 active clinical AI benchmarks (35 scored, 3 unscored: med-halt, medcalc-bench, shanghai-medbench-v5; 26 backlog; 22 Clean Pool; 9 Graveyard) across 112 models (including 24 System One decision classifiers) and 528 primary-source verified score records across 514 canonical (model_id, benchmark_slug) pairs (498/528, 94.32% Third-Party / Non-Vendor Sourced Tier A+B; aggregated from papers, preprints, and third-party leaderboards without in-house model inference). Ships an 8-axis integrity rubric, metric_family quarantine, binomial-only Wilson CIs and MDE, density-gated PCA (29x7, 25.62% missingness), 6-class variance_class taxonomy, Clinical Forensics (judge_bias_audit, upgrade_regressions, coverage_gaps), /api/v3/ Star-Schema Parquet warehouse, /decide/ Fixed-Ideal TOPSIS + TCO + Cascade decision engine, /data/ warehouse hub, lazy-loaded DuckDB-Wasm /workbench/ SQL Lab, and hash-pinned Python/R reproducibility scripts (MIT code, CC-BY-4.0 dataset). Evergreen Concept DOI: 10.5281/zenodo.25037360 (previous archives: v2.1.0 = 10.5281/zenodo.25146446, v2.0.1 = 10.5281/zenodo.25037361).",
   "creators": [
     {
       "name": "Malhotra, Chetanya"
@@ -14,7 +15,9 @@
     "llm-evaluation",
     "bradley-terry",
     "benchmark-contamination",
-    "healthcare-ai"
+    "healthcare-ai",
+    "duckdb-wasm",
+    "parquet-warehouse"
   ],
   "related_identifiers": [
     {
@@ -23,7 +26,7 @@
       "scheme": "url"
     },
     {
-      "identifier": "https://github.com/MedBenchAudit/medbench-audit/blob/main/docs/methodology-v2-preprint.md",
+      "identifier": "https://github.com/MedBenchAudit/medbench-audit/blob/main/docs/methodology-v3-preprint.md",
       "relation": "isDocumentedBy",
       "scheme": "url"
     }

@@ -1,14 +1,15 @@
 cff-version: 1.2.0
 title: "MedBench Audit: Independent Integrity Auditing & Scale-Invariant Evaluation of Clinical AI Benchmarks"
-message: "Live build 3.0.0-rc.1 is an unarchived soak build; if you cite the latest frozen Zenodo release, please cite v2.1.0 (10.5281/zenodo.25146446) or the evergreen Concept DOI (10.5281/zenodo.25037360)."
+message: "If you use MedBench Audit data, Parquet exports, DuckDB-Wasm SQL Workbench, or statistical diagnostics in research or institutional evaluation, please cite v3.0.0 via the evergreen Zenodo Concept DOI (10.5281/zenodo.25037360)."
 type: software
-version: "2.1.0"
-date-released: "2026-12-13"
+version: "3.0.0"
+date-released: "2026-12-20"
 doi: "10.5281/zenodo.25037360"
+abstract: "Zero-backend open-science clinical AI evaluation observatory auditing 38 active clinical benchmarks (35 scored, 26 backlog, 22 Clean Pool, 9 Graveyard), 112 models (including 24 System One decision classifiers), and 528 verified score records across 514 canonical pairs with Third-Party / Non-Vendor Sourced (Tier A+B: 498/528, 94.32%) provenance. Provides an 8-axis integrity rubric, metric_family quarantine, binomial-only Wilson CIs and MDE, density-gated PCA (29x7, 25.62% missingness), /api/v3/ Star-Schema Parquet warehouse, /decide/ Decision Engine, /workbench/ DuckDB-Wasm SQL Lab, and hash-pinned Python/R reproducibility kits."
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25037360"
-    description: "Evergreen Zenodo Concept DOI resolving to all versions"
+    description: "Evergreen Zenodo Concept DOI resolving to latest release (v3.0.0+)"
   - type: doi
     value: "10.5281/zenodo.25146446"
     description: "Zenodo archival DOI for v2.1.0 (34 benchmarks / 66 models / 373 scores)"
@@ -28,3 +29,5 @@ keywords:
   - bradley-terry
   - benchmark-contamination
   - healthcare-ai
+  - duckdb-wasm
+  - parquet-warehouse

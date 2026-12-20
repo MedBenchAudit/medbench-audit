@@ -426,7 +426,7 @@ def _engine_version() -> str:
         ver = importlib.metadata.version("medbench-audit")
         return ver.replace("rc", "-rc.") if "rc" in ver and "-rc." not in ver else ver
     except importlib.metadata.PackageNotFoundError:
-        return "3.0.0-rc.1"
+        return "3.0.0"
 
 
 def _resolve_git_commit(cwd: Path | None) -> str:

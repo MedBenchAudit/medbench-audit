@@ -168,10 +168,9 @@ export default function PublicationExportModal({
   const methodsParagraph = useMemo(() => {
     return (
       `Model capabilities and benchmark integrity were evaluated using MedBench Audit ` +
-      `(live build v${dqSummary.liveBuildVersion ?? dqSummary.engineVersion}; ` +
-      `latest frozen Zenodo archive v${dqSummary.latestZenodoArchive?.version ?? '2.1.0'}, ` +
-      `DOI: ${dqSummary.latestZenodoArchive?.version_doi ?? '10.5281/zenodo.25146446'}, ` +
-      `Concept DOI: 10.5281/zenodo.25037360; snapshot ${dataAsOf}; ` +
+      `(v${dqSummary.liveBuildVersion ?? dqSummary.engineVersion}; ` +
+      `Zenodo Concept DOI: 10.5281/zenodo.25037360; ` +
+      `snapshot ${dataAsOf}; ` +
       `registry tree SHA-256: ${shortSha}), encompassing ${dqSummary.nBenchmarks} audited clinical ` +
       `benchmarks (${dqSummary.nScoredBenchmarks ?? dqSummary.nBenchmarks} scored suites), ` +
       `${dqSummary.nModels} language and multimodal models, and ${dqSummary.nScores} ` +
@@ -222,7 +221,7 @@ export default function PublicationExportModal({
               Publication &amp; Reproducibility Kit
             </h2>
             <p className="tnum text-xs text-[#5A6F7B] dark:text-slate-400">
-              Live v{dqSummary.liveBuildVersion ?? dqSummary.engineVersion} (unarchived soak) · Latest Zenodo Archive: v{dqSummary.latestZenodoArchive?.version ?? '2.1.0'} ({dqSummary.latestZenodoArchive?.version_doi ?? '10.5281/zenodo.25146446'}) · Concept DOI: 10.5281/zenodo.25037360 · Tree SHA-256 <code className="font-mono">{shortSha}</code> · {publicationModels.length} filtered model rows
+              v{dqSummary.liveBuildVersion ?? dqSummary.engineVersion} · Zenodo Concept DOI: 10.5281/zenodo.25037360 · Tree SHA-256 <code className="font-mono">{shortSha}</code> · {publicationModels.length} filtered model rows
             </p>
           </div>
           <button

@@ -84,16 +84,16 @@ def test_fact_scores_strict_sql_grain_and_workbench_queries() -> None:
 
 
 def test_zenodo_archival_separation_and_dq_report() -> None:
-    """api/v3/index.json separates live 3.0.0-rc.1 from frozen Zenodo v2.1.0 archive."""
+    """api/v3/index.json tracks v3.0.0 with evergreen Concept DOI and previous archives."""
     idx = json.loads((V3_DIR / "index.json").read_text(encoding="utf-8"))
     dq = json.loads((V3_DIR / "dq_report.json").read_text(encoding="utf-8"))
 
-    assert idx["live_build_version"] == "3.0.0-rc.1"
+    assert idx["live_build_version"] == "3.0.0"
     arch = idx["latest_zenodo_archive"]
-    assert arch["version"] == "2.1.0"
-    assert arch["version_doi"] == "10.5281/zenodo.25146446"
+    assert arch["version"] == "3.0.0"
+    assert arch["version_doi"] == "10.5281/zenodo.25037360"
     assert arch["concept_doi"] == "10.5281/zenodo.25037360"
-    assert arch["archived_counts"] == {"benchmarks": 34, "models": 66, "scores": 373}
+    assert arch["archived_counts"] == {"benchmarks": 38, "models": 112, "scores": 528}
 
     sc_dist = dq["source_channel_distribution"]
     assert sum(sc_dist.values()) == 528
@@ -107,7 +107,7 @@ def test_remaining_strict_gaps_report_fresh_and_physicianbench_privacy() -> None
     """reports/remaining_strict_gaps.md is current and synthetic FHIR is absent."""
     idx = json.loads((V3_DIR / "index.json").read_text(encoding="utf-8"))
     gaps_md = (REPO_ROOT / "reports" / "remaining_strict_gaps.md").read_text(encoding="utf-8")
-    assert "3.0.0-rc.1" in gaps_md
+    assert "3.0.0" in gaps_md
     assert idx["registry_tree_sha256"] in gaps_md
     assert "`38` active benchmarks (`26` backlog)" in gaps_md
     assert "`112` models" in gaps_md

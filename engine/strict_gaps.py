@@ -60,7 +60,7 @@ def generate_strict_gaps_report(registry_dir: Path, out_path: Path) -> dict[str,
         ver = importlib.metadata.version("medbench-audit")
         engine_ver = ver.replace("rc", "-rc.") if "rc" in ver and "-rc." not in ver else ver
     except importlib.metadata.PackageNotFoundError:
-        engine_ver = "3.0.0-rc.1"
+        engine_ver = "3.0.0"
 
     # Deterministic registry tree SHA-256 matching engine/exports.py
     files_sha: dict[str, str] = {}

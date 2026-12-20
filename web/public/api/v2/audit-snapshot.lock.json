@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "engine_version": "3.0.0-rc.1",
-  "git_commit": "6432911e3484b33e730390b7b03a2ca6167a1608",
+  "engine_version": "3.0.0",
+  "git_commit": "1baf369b7515167f994c3317a2acd1b009a748a2",
   "counts": {
     "benchmarks": 38,
     "backlog_benchmarks": 26,
