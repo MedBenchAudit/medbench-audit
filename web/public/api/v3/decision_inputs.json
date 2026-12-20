@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "engine_version": "3.0.0",
-  "data_as_of": "2026-12-13",
+  "data_as_of": "2026-12-20",
   "baselines": {
     "top_overall_model_id": "gemini-4-neon",
     "top_open_weight_model_id": "lingsante-3-1-flash"

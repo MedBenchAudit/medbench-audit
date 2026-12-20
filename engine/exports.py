@@ -188,6 +188,10 @@ def build_compiled(
     tier_counts = {"S": 0, "A": 0, "B": 0, "C": 0, "D": 0}
     graveyard_out: list[dict[str, Any]] = []
     data_as_of_dates = [b.last_audited for b in registry.benchmarks.values()]
+    for _mid, s in registry.scores:
+        ev = str(getattr(s, "evaluated_at", None) or getattr(s, "date", None) or "").strip()
+        if ev:
+            data_as_of_dates.append(f"{ev}-01" if len(ev) == 7 else ev[:10])
     data_as_of = max(data_as_of_dates) if data_as_of_dates else "2026-12-01"
     as_of_year = int(data_as_of.split("-")[0])
 

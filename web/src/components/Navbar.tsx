@@ -49,8 +49,8 @@ export default function Navbar({ currentPath }: NavbarProps) {
           : 'border-transparent bg-[#F5F8F8]/82 dark:bg-[#060C12]/82'
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5">
-        <a href="/" className="shrink-0 no-underline">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 max-[360px]:gap-1.5 max-[360px]:px-2.5">
+        <a href="/" className="min-w-0 shrink truncate no-underline max-[360px]:text-sm">
           <BrandLogo />
         </a>
 
@@ -76,13 +76,13 @@ export default function Navbar({ currentPath }: NavbarProps) {
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2 max-[360px]:gap-1">
           <button
             type="button"
             data-testid="cmdk-trigger"
             onClick={openSearch}
             aria-label="Open command search (Cmd+K)"
-            className="tactile inline-flex h-11 w-11 items-center justify-center gap-2 rounded-lg border border-[#DCE5E6] bg-white/95 text-[13px] text-[#5A6F7B] hover:border-[#B8C8CA] hover:text-[#08131A] sm:h-9 sm:w-auto sm:px-2.5 dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-300 dark:hover:border-[#2EE6C5]/40 dark:hover:text-white"
+            className="tactile inline-flex h-11 w-11 items-center justify-center gap-2 rounded-lg border border-[#DCE5E6] bg-white/95 text-[13px] text-[#5A6F7B] hover:border-[#B8C8CA] hover:text-[#08131A] max-[360px]:h-9 max-[360px]:w-9 sm:h-9 sm:w-auto sm:px-2.5 dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-300 dark:hover:border-[#2EE6C5]/40 dark:hover:text-white"
           >
             <Search className="h-3.5 w-3.5 shrink-0" />
             <span className="hidden sm:inline">Search…</span>
@@ -97,7 +97,7 @@ export default function Navbar({ currentPath }: NavbarProps) {
             onClick={toggleTheme}
             aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
             title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-            className="tactile inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#DCE5E6] bg-white text-[#3D515C] hover:border-[#B8C8CA] hover:bg-[#F5F8F8] sm:h-9 sm:w-9 dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-200 dark:hover:border-[#2EE6C5]/40 dark:hover:bg-[#132230]"
+            className="tactile inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#DCE5E6] bg-white text-[#3D515C] hover:border-[#B8C8CA] hover:bg-[#F5F8F8] max-[360px]:h-9 max-[360px]:w-9 sm:h-9 sm:w-9 dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-200 dark:hover:border-[#2EE6C5]/40 dark:hover:bg-[#132230]"
           >
             {isDark ? <Sun className="h-4 w-4 text-amber-300" /> : <Moon className="h-4 w-4" />}
           </button>
@@ -105,7 +105,7 @@ export default function Navbar({ currentPath }: NavbarProps) {
           <button
             type="button"
             onClick={() => setOpen((prev) => !prev)}
-            className="tactile inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#DCE5E6] bg-white text-[#08131A] sm:h-9 sm:w-9 lg:hidden dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-100"
+            className="tactile inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#DCE5E6] bg-white text-[#08131A] max-[360px]:h-9 max-[360px]:w-9 sm:h-9 sm:w-9 lg:hidden dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-100"
             aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={open}
           >

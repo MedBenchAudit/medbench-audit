@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BenchmarkPicker from '../components/BenchmarkPicker';
-import { compiled } from '../lib/data';
 ---
 
 <BaseLayout
@@ -17,5 +16,5 @@ import { compiled } from '../lib/data';
     </p>
   </section>
 
-  <BenchmarkPicker client:load benchmarks={compiled.benchmarks} />
+  <BenchmarkPicker client:load />
 </BaseLayout>

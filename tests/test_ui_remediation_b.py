@@ -198,8 +198,90 @@ def test_built_headings_no_backticks_and_route_consistency() -> None:
     assert 'href="/data/"' in api_html
     assert 'href="/workbench/"' in api_html
 
-    for rel in ("index.html", "observatory/index.html", "compare/index.html", "atlas/index.html"):
+    for rel in (
+        "index.html",
+        "observatory/index.html",
+        "compare/index.html",
+        "atlas/index.html",
+        "picker/index.html",
+    ):
         assert (WEB_DIST / rel).stat().st_size < 350 * 1024
 
     compiled_gz = gzip.compress((WEB_DIR / "src" / "data" / "compiled.json").read_bytes())
     assert len(compiled_gz) < 150 * 1024
+
+
+def test_atlas_pca_biplot_zero_overlaps_zero_clips() -> None:
+    """Atlas dense-core PCA biplot labels have 0 overlaps and 0 viewport clips."""
+    script = r"""
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const root = process.cwd();
+const { solveParetoLabelLayout } = await import(
+  pathToFileURL(path.join(root, 'web/src/lib/paretoLabelLayout.mjs')).href
+);
+
+const psy = JSON.parse(
+  fs.readFileSync(path.join(root, 'web/public/api/v3/psychometrics.json'), 'utf8')
+);
+const benches = JSON.parse(
+  fs.readFileSync(path.join(root, 'web/public/api/v2/benchmarks.json'), 'utf8')
+);
+const nameBySlug = new Map(benches.map((b) => [b.slug, b.name]));
+
+const points = Object.entries(psy.dense_core_pca.loadings).map(([slug, [xLoad, yLoad]]) => ({
+  id: slug,
+  x: 215 + xLoad * 150,
+  y: 130 - yLoad * 95,
+  label: nameBySlug.get(slug) || slug,
+  priority: Math.hypot(xLoad, yLoad),
+}));
+const bounds = { minX: 16, maxX: 404, minY: 16, maxY: 244 };
+const obstacles = [
+  { left: 325, top: 108, right: 400, bottom: 130 },
+  { left: 215, top: 14, right: 300, bottom: 36 },
+];
+const placed = solveParetoLabelLayout(
+  points,
+  bounds,
+  points.map((p) => ({ x: p.x, y: p.y })),
+  obstacles,
+);
+const overlaps = (a, b) =>
+  !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
+
+let labelOverlaps = 0;
+let obstacleOverlaps = 0;
+let clips = 0;
+for (let i = 0; i < placed.length; i += 1) {
+  const b = placed[i].box;
+  if (
+    b.left < bounds.minX - 0.5 ||
+    b.right > bounds.maxX + 0.5 ||
+    b.top < bounds.minY - 0.5 ||
+    b.bottom > bounds.maxY + 0.5
+  ) {
+    clips += 1;
+  }
+  for (const obs of obstacles) {
+    if (overlaps(b, obs)) obstacleOverlaps += 1;
+  }
+  for (let j = i + 1; j < placed.length; j += 1) {
+    if (overlaps(b, placed[j].box)) labelOverlaps += 1;
+  }
+}
+console.log(JSON.stringify({ count: placed.length, labelOverlaps, obstacleOverlaps, clips }));
+if (labelOverlaps > 0 || obstacleOverlaps > 0 || clips > 0) {
+  process.exit(1);
+}
+"""
+    proc = subprocess.run(
+        ["node", "--input-type=module", "-e", script],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 0, f"PCA biplot layout failed: {proc.stdout}\n{proc.stderr}"

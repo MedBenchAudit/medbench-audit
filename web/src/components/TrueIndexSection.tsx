@@ -959,7 +959,8 @@ function TrueIndexSectionInner({
         if (!rm) return null;
         const v3m = (mv2?.v3 ?? {}) as Record<string, unknown>;
         const govMarkdown = [
-          `# MedBench Audit — Model Governance Card: ${rm.name} (\`${rm.model_id}\`)`,
+          `# MedBench Audit v3.0.0 — Model Governance Card: ${rm.name} (\`${rm.model_id}\`)`,
+          `- **Version:** v3.0.0`,
           `- **Clinical True Index v2:** ${rm.bt_index.toFixed(2)} (95% CI [${rm.ci_low.toFixed(1)}, ${rm.ci_high.toFixed(1)}], rank #${rm.bt_rank})`,
           `- **Clean Pool Coverage:** ${rm.k_clean} suites (${rm.independent_clean_count} independent Tier A/B)`,
           `- **LOBO Rank Range:** #${rm.lobo_best_rank}–#${rm.lobo_worst_rank} (top driver: ${rm.most_influential_benchmark ?? 'none'})`,
@@ -978,10 +979,10 @@ function TrueIndexSectionInner({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="text-sm font-bold text-[#08131A] dark:text-white">
-                  CHAI-Aligned Model Governance Audit Card — {rm.name}
+                  CHAI-Aligned Model Governance Audit Card (v3.0.0) — {rm.name}
                 </h3>
                 <p className="text-xs text-[#5A6F7B] dark:text-slate-400">
-                  Evergreen Zenodo Concept DOI: 10.5281/zenodo.25037360 (strictly separated from OSF)
+                  v3.0.0 · Snapshot {dataAsOf} · Evergreen Zenodo Concept DOI: 10.5281/zenodo.25037360 (strictly separated from OSF)
                 </p>
               </div>
               <div className="flex items-center gap-2">

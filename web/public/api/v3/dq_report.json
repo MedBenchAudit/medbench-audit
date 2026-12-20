@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "engine_version": "3.0.0",
-  "generated_at": "2026-12-13",
+  "generated_at": "2026-12-20",
   "registry_tree_sha256": "7a4cfacab2440839c6271353966e4bd7c97f822d6246a1f85dcaf82c27cf093e",
   "dq_passed": true,
   "table_row_counts": {

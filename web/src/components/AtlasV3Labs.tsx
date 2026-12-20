@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Activity, AlertTriangle, ArrowRight, Compass, Cpu, Layers } from 'lucide-react';
+import { solveParetoLabelLayout } from '../lib/paretoLabelLayout';
 import type {
   ClaimsVsReplicationsV3,
   DecisionClassifiersV3,
@@ -278,51 +279,87 @@ export default function AtlasV3Labs({ benchmarkNames }: AtlasV3LabsProps) {
                 </div>
               </div>
 
-              {psy.dense_core_pca.pca_status === 'ok' && (
-                <svg viewBox="0 0 420 260" className="w-full max-w-[440px]" role="img" aria-label="Dense Core PCA Biplot">
-                  <line x1="40" y1="130" x2="390" y2="130" stroke="#CBD5E1" strokeDasharray="3 3" />
-                  <line x1="215" y1="20" x2="215" y2="235" stroke="#CBD5E1" strokeDasharray="3 3" />
-                  <text x="388" y="124" textAnchor="end" className="fill-slate-500 text-[9px]">
-                    PC1 ({pc1Pct.toFixed(1)}%)
-                  </text>
-                  <text x="220" y="28" className="fill-slate-500 text-[9px]">
-                    PC2 ({pc2Pct.toFixed(1)}%)
-                  </text>
-                  {Object.entries(psy.dense_core_pca.loadings).map(([slug, [xLoad, yLoad]]) => {
-                    const cx = 215 + xLoad * 150;
-                    const cy = 130 - yLoad * 95;
-                    const isFocused = focusSlug === slug;
-                    return (
-                      <a key={slug} href={`/benchmarks/${slug}/`}>
-                        <line
-                          x1="215"
-                          y1="130"
-                          x2={cx}
-                          y2={cy}
-                          stroke={isFocused ? '#DC2626' : '#0D9488'}
-                          strokeWidth={isFocused ? 2.5 : 1.5}
-                          opacity="0.75"
-                        />
-                        <circle
-                          cx={cx}
-                          cy={cy}
-                          r={isFocused ? 6 : 4.5}
-                          fill={isFocused ? '#DC2626' : '#0F766E'}
-                        />
-                        <text
-                          x={cx + 6}
-                          y={cy + 3}
-                          className={`text-[9px] font-semibold ${
-                            isFocused ? 'fill-rose-600' : 'fill-slate-700 dark:fill-slate-200'
-                          }`}
-                        >
-                          {benchmarkNames[slug] ?? slug}
-                        </text>
-                      </a>
-                    );
-                  })}
-                </svg>
-              )}
+              {psy.dense_core_pca.pca_status === 'ok' && (() => {
+                const pcaPoints = Object.entries(psy.dense_core_pca.loadings).map(([slug, [xLoad, yLoad]]) => ({
+                  id: slug,
+                  x: 215 + xLoad * 150,
+                  y: 130 - yLoad * 95,
+                  label: benchmarkNames[slug] ?? slug,
+                  priority: slug === focusSlug ? 10 : Math.hypot(xLoad, yLoad),
+                }));
+                const pcaObstacles = [
+                  { left: 325, top: 108, right: 400, bottom: 130 }, // PC1 axis label
+                  { left: 215, top: 14, right: 300, bottom: 36 },   // PC2 axis label
+                ];
+                const placedMap = new Map(
+                  solveParetoLabelLayout(
+                    pcaPoints,
+                    { minX: 16, maxX: 404, minY: 16, maxY: 244 },
+                    pcaPoints.map((p) => ({ x: p.x, y: p.y })),
+                    pcaObstacles,
+                  ).map((lbl) => [lbl.id, lbl]),
+                );
+                return (
+                  <svg viewBox="0 0 420 260" className="w-full max-w-[440px]" role="img" aria-label="Dense Core PCA Biplot">
+                    <line x1="40" y1="130" x2="390" y2="130" stroke="#CBD5E1" strokeDasharray="3 3" />
+                    <line x1="215" y1="20" x2="215" y2="235" stroke="#CBD5E1" strokeDasharray="3 3" />
+                    <text x="392" y="124" textAnchor="end" className="fill-slate-500 text-xs">
+                      PC1 ({pc1Pct.toFixed(1)}%)
+                    </text>
+                    <text x="220" y="28" className="fill-slate-500 text-xs">
+                      PC2 ({pc2Pct.toFixed(1)}%)
+                    </text>
+                    {pcaPoints.map((pt) => {
+                      const isFocused = focusSlug === pt.id;
+                      const lbl = placedMap.get(pt.id);
+                      const lx = lbl?.x ?? pt.x + 8;
+                      const ly = lbl?.y ?? pt.y + 4;
+                      const anchor = lbl?.textAnchor ?? 'start';
+                      const drawLeader = Math.hypot(lx - pt.x, ly - pt.y) > 14;
+                      return (
+                        <a key={pt.id} href={`/benchmarks/${pt.id}/`}>
+                          <line
+                            x1="215"
+                            y1="130"
+                            x2={pt.x}
+                            y2={pt.y}
+                            stroke={isFocused ? '#DC2626' : '#0D9488'}
+                            strokeWidth={isFocused ? 2.5 : 1.5}
+                            opacity="0.75"
+                          />
+                          {drawLeader && (
+                            <line
+                              x1={pt.x}
+                              y1={pt.y}
+                              x2={anchor === 'end' ? lx + 2 : anchor === 'middle' ? lx : lx - 2}
+                              y2={ly - 3}
+                              stroke="#94A3B8"
+                              strokeWidth="0.75"
+                              opacity="0.7"
+                            />
+                          )}
+                          <circle
+                            cx={pt.x}
+                            cy={pt.y}
+                            r={isFocused ? 6 : 4.5}
+                            fill={isFocused ? '#DC2626' : '#0F766E'}
+                          />
+                          <text
+                            x={lx}
+                            y={ly}
+                            textAnchor={anchor}
+                            className={`text-[11px] font-semibold ${
+                              isFocused ? 'fill-rose-600' : 'fill-slate-700 dark:fill-slate-200'
+                            }`}
+                          >
+                            {pt.label}
+                          </text>
+                        </a>
+                      );
+                    })}
+                  </svg>
+                );
+              })()}
 
               <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-[11px] text-amber-900 dark:border-amber-500/35 dark:bg-amber-950/40 dark:text-amber-200">
                 <strong>

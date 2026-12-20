@@ -336,9 +336,9 @@ export default function SqlWorkbench({
         </div>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-12">
+      <div className="grid min-w-0 gap-6 lg:grid-cols-12">
         {/* Schema Explorer Sidebar (rendered below SQL editor on mobile, left on desktop) */}
-        <aside className="order-2 space-y-4 lg:order-1 lg:col-span-4">
+        <aside className="order-2 min-w-0 space-y-4 lg:order-1 lg:col-span-4">
           <div className="glass-card rounded-2xl p-4">
             <button
               type="button"
@@ -460,7 +460,7 @@ export default function SqlWorkbench({
         </aside>
 
         {/* SQL Editor & Results (above the fold on mobile, right on desktop) */}
-        <div id="sql-editor" className="order-1 scroll-mt-24 space-y-4 lg:order-2 lg:col-span-8">
+        <div id="sql-editor" className="order-1 min-w-0 scroll-mt-24 space-y-4 lg:order-2 lg:col-span-8">
           <div className="glass-card space-y-3 rounded-2xl p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="inline-flex items-center gap-2 text-xs">
@@ -580,7 +580,7 @@ export default function SqlWorkbench({
             </div>
 
             {columns.length > 0 ? (
-              <div className="max-h-[540px] overflow-auto rounded-xl border border-[#DCE5E6] dark:border-white/10">
+              <div className="max-h-[540px] w-full max-w-full overflow-auto rounded-xl border border-[#DCE5E6] dark:border-white/10">
                 <table className="min-w-full divide-y divide-[#DCE5E6] text-left text-xs dark:divide-white/10">
                   <thead className="sticky top-0 bg-[#F5F8F8] dark:bg-[#0C1620]">
                     <tr>

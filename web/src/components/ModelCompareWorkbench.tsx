@@ -493,28 +493,28 @@ function ModelCompareWorkbenchInner({
                       {m.developer} · {m.cohort}
                     </div>
                   </div>
-                  <span className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${baa.cls}`}>
+                  <span className={`rounded-full border px-2 py-0.5 text-xs font-semibold ${baa.cls}`}>
                     {baa.label}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2 text-xs">
                   <div className="rounded-xl bg-white p-2.5 dark:bg-[#0C1620]">
-                    <div className="text-[10px] text-[#5A6F7B] dark:text-slate-400">True Index v2</div>
+                    <div className="text-xs text-[#5A6F7B] dark:text-slate-400">True Index v2</div>
                     <div className="tnum text-base font-extrabold text-[#076E64] dark:text-[#2EE6C5]">
                       {r ? `${r.bt_index.toFixed(2)} (#${r.bt_rank})` : 'Unranked'}
                     </div>
-                    <div className="tnum text-[10px] text-[#5A6F7B] dark:text-slate-400">
+                    <div className="tnum text-xs text-[#5A6F7B] dark:text-slate-400">
                       {r ? `95% CI [${r.ci_low.toFixed(1)}, ${r.ci_high.toFixed(1)}]` : 'Need >=3 Clean'}
                     </div>
                   </div>
 
                   <div className="rounded-xl bg-white p-2.5 dark:bg-[#0C1620]">
-                    <div className="text-[10px] text-[#5A6F7B] dark:text-slate-400">LOBO / Exam Gap</div>
+                    <div className="text-xs text-[#5A6F7B] dark:text-slate-400">LOBO / Exam Gap</div>
                     <div className="tnum text-sm font-bold text-[#08131A] dark:text-white">
                       {r ? `[#${r.lobo_best_rank}, #${r.lobo_worst_rank}]` : '—'}
                     </div>
-                    <div className="tnum text-[10px] text-[#5A6F7B] dark:text-slate-400">
+                    <div className="tnum text-xs text-[#5A6F7B] dark:text-slate-400">
                       Exam gap:{' '}
                       {v1?.exam_maxxing_boost_pp !== null && v1?.exam_maxxing_boost_pp !== undefined
                         ? `${v1.exam_maxxing_boost_pp >= 0 ? '+' : ''}${v1.exam_maxxing_boost_pp.toFixed(1)}pp`
@@ -613,7 +613,7 @@ function ModelCompareWorkbenchInner({
                           </span>
                           {delta !== null && (
                             <span
-                              className={`ml-1.5 text-[10px] font-semibold ${
+                              className={`ml-1.5 text-xs font-semibold ${
                                 delta >= 0
                                   ? 'text-[#059669] dark:text-emerald-400'
                                   : 'text-[#D97706] dark:text-amber-400'

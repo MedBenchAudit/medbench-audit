@@ -602,7 +602,7 @@ export default function LandingGateway({
                   />
                 </svg>
                 <div className="glass-card relative z-10 rounded-2xl px-4 py-3 text-center">
-                  <div className="text-[10px] font-bold tracking-wider text-[#5A6F7B] uppercase dark:text-slate-400">
+                  <div className="text-xs font-bold tracking-wider text-[#5A6F7B] uppercase dark:text-slate-400">
                     Clean vs Exposed Delta
                   </div>
                   <div className="tnum font-display text-2xl font-extrabold text-[#076E64] dark:text-[#2EE6C5]">
@@ -625,7 +625,7 @@ export default function LandingGateway({
                     <span className="truncate font-bold text-[#076E64] dark:text-[#2EE6C5]">
                       {medhelm.name}
                     </span>
-                    <span className="tnum rounded bg-[#E6F7F5] px-1.5 py-0.5 text-[10px] font-bold text-[#076E64] dark:bg-teal-950/70 dark:text-[#2EE6C5]">
+                    <span className="tnum rounded bg-[#E6F7F5] px-1.5 py-0.5 text-xs font-bold text-[#076E64] dark:bg-teal-950/70 dark:text-[#2EE6C5]">
                       {medhelm.computed.effective_score.toFixed(1)} · Tier {medhelm.computed.tier}
                     </span>
                   </div>
@@ -641,7 +641,7 @@ export default function LandingGateway({
                     <span className="truncate font-bold text-[#DC2626] dark:text-rose-400">
                       {medqa.name}
                     </span>
-                    <span className="tnum rounded bg-[#FEF2F2] px-1.5 py-0.5 text-[10px] font-bold text-[#DC2626] dark:bg-rose-950/70 dark:text-rose-300">
+                    <span className="tnum rounded bg-[#FEF2F2] px-1.5 py-0.5 text-xs font-bold text-[#DC2626] dark:bg-rose-950/70 dark:text-rose-300">
                       {medqa.computed.effective_score.toFixed(1)} · Tier {medqa.computed.tier}
                     </span>
                   </div>
@@ -1019,7 +1019,7 @@ export default function LandingGateway({
                         {alert.benchmarkName} (<code className="font-mono">{alert.benchmarkSlug}</code>)
                       </a>
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="rounded-full border border-[#DCE5E6] bg-white px-2 py-0.5 text-[10px] font-semibold text-[#3D515C] dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-300">
+                        <span className="rounded-full border border-[#DCE5E6] bg-white px-2 py-0.5 text-xs font-semibold text-[#3D515C] dark:border-white/15 dark:bg-[#0C1620] dark:text-slate-300">
                           {vMeta.badge}
                         </span>
                         <span className="tnum rounded-full border border-[#FECACA] bg-white px-2.5 py-0.5 text-[11px] font-bold text-[#DC2626] dark:border-rose-500/40 dark:bg-rose-950/80 dark:text-rose-300">
@@ -1203,7 +1203,7 @@ export default function LandingGateway({
                     <div className="mb-1.5 flex items-center justify-between gap-2 text-xs">
                       <div className="flex min-w-0 items-center gap-2">
                         <span
-                          className={`rounded px-1.5 py-0.5 text-[10px] font-bold uppercase ${
+                          className={`rounded px-1.5 py-0.5 text-xs font-bold uppercase ${
                             isExposed
                               ? 'bg-[#DC2626] text-white dark:bg-rose-500 dark:text-[#060C12]'
                               : 'bg-[#0A8A7E] text-white dark:bg-[#2EE6C5] dark:text-[#060C12]'
@@ -1284,11 +1284,11 @@ export default function LandingGateway({
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         <span className="font-bold text-[#08131A] dark:text-white">{meta.label}</span>
-                        <span className="tnum rounded bg-[#EBF1F2] px-1.5 py-0.5 text-[10px] font-bold text-[#3D515C] dark:bg-[#132230] dark:text-slate-300">
+                        <span className="tnum rounded bg-[#EBF1F2] px-1.5 py-0.5 text-xs font-bold text-[#3D515C] dark:bg-[#132230] dark:text-slate-300">
                           {Math.round(meta.weight * 100)}%
                         </span>
                         {meta.vetoEligible && (
-                          <span className="rounded bg-[#FEF2F2] px-1.5 py-0.5 text-[10px] font-bold text-[#DC2626] dark:bg-rose-950/70 dark:text-rose-300">
+                          <span className="rounded bg-[#FEF2F2] px-1.5 py-0.5 text-xs font-bold text-[#DC2626] dark:bg-rose-950/70 dark:text-rose-300">
                             Veto Axis
                           </span>
                         )}

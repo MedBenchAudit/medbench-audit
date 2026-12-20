@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "engine_version": "3.0.0",
-  "data_as_of": "2026-12-13",
+  "data_as_of": "2026-12-20",
   "global_summary": {
     "total_scores": 528,
     "llm_judged_count": 66,

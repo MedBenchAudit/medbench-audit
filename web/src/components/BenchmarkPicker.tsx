@@ -1,10 +1,10 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Download, Sparkles } from 'lucide-react';
 import { TIER_STYLES } from '../lib/config';
 import type { BenchmarkEntry, Modality, TaskTier, Tier } from '../lib/types';
 
 interface BenchmarkPickerProps {
-  benchmarks: BenchmarkEntry[];
+  benchmarks?: BenchmarkEntry[];
 }
 
 const TASK_TIERS: TaskTier[] = ['Document/Communicate', 'Detect/Interpret', 'Act/Coordinate'];
@@ -22,7 +22,37 @@ function triggerDownload(filename: string, content: string, mime: string) {
   URL.revokeObjectURL(url);
 }
 
-export default function BenchmarkPicker({ benchmarks }: BenchmarkPickerProps) {
+export default function BenchmarkPicker({ benchmarks: initialBenchmarks }: BenchmarkPickerProps) {
+  const [loadedBenchmarks, setLoadedBenchmarks] = useState<BenchmarkEntry[]>(initialBenchmarks ?? []);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [loading, setLoading] = useState<boolean>(!initialBenchmarks || initialBenchmarks.length === 0);
+
+  useEffect(() => {
+    if (initialBenchmarks && initialBenchmarks.length > 0) return;
+    let active = true;
+    fetch('/api/v2/benchmarks.json')
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json() as Promise<BenchmarkEntry[]>;
+      })
+      .then((rows) => {
+        if (active) {
+          setLoadedBenchmarks(rows);
+          setLoading(false);
+        }
+      })
+      .catch((err) => {
+        if (active) {
+          setLoadError(err instanceof Error ? err.message : 'Failed to load benchmarks');
+          setLoading(false);
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [initialBenchmarks]);
+
+  const benchmarks = loadedBenchmarks;
   const specialties = useMemo(() => {
     const set = new Set<string>();
     for (const b of benchmarks) {
@@ -162,6 +192,25 @@ export default function BenchmarkPicker({ benchmarks }: BenchmarkPickerProps) {
     );
     triggerDownload('medbench-audit-suite.csv', [header, ...rows].join('\n') + '\n', 'text/csv');
   };
+
+  if (loading) {
+    return (
+      <div className="glass-card rounded-2xl p-6 text-sm text-[#475569] dark:text-slate-300">
+        Loading clinical benchmark catalog…
+      </div>
+    );
+  }
+
+  if (loadError) {
+    return (
+      <div
+        role="alert"
+        className="rounded-2xl border border-rose-300 bg-rose-50 p-6 text-sm text-rose-700 dark:border-rose-500/40 dark:bg-rose-950/40 dark:text-rose-200"
+      >
+        Unable to load benchmark catalog ({loadError}).
+      </div>
+    );
+  }
 
   return (
     <div className="grid gap-6 lg:grid-cols-3">

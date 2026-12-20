@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "engine_version": "3.0.0",
-  "data_as_of": "2026-12-13",
+  "data_as_of": "2026-12-20",
   "domains": [
     {
       "clinical_domain": "clinical_reasoning_diagnosis",

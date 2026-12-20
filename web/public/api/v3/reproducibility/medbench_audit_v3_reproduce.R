@@ -1,5 +1,5 @@
 # MedBench Audit v3.0.0 — Hash-Pinned R Reproducibility Script
-# Snapshot Date: 2026-12-13
+# Snapshot Date: 2026-12-20
 # Evergreen Zenodo Concept DOI: https://doi.org/10.5281/zenodo.25037360
 # Pinned Registry Tree SHA-256: 7a4cfacab2440839c6271353966e4bd7c97f822d6246a1f85dcaf82c27cf093e
 # Licenses: MIT (code) / CC-BY-4.0 (data)
