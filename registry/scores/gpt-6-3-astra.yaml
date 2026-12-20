@@ -27,3 +27,53 @@ records:
   notes: Vals AI medscribe verified leaderboard run (88.54%).
   evidence_tier: B
   sample_size_n: 80
+- benchmark_slug: mlcr-aa
+  raw_score: 41.1
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Pass Rate (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-20'
+  n_runs: 3
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Artificial Analysis
+  inference_provider: artificial_analysis
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
+  notes: Artificial Analysis MLCR-AA verified Pass Rate (41.1%, Accuracy 97.2%) for GPT-6.3 Astra (Max).
+  evidence_tier: A
+  sample_size_n: 60
+- benchmark_slug: healthbench-professional
+  raw_score: 62.6
+  length_adjusted_score: 62.6
+  harness_range_pp: null
+  metric: Length-Adjusted Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-20'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Artificial Analysis
+  inference_provider: artificial_analysis
+  eval_protocol:
+    judge_model_id: gpt-4.1
+    scaffold_type: single_turn
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://artificialanalysis.ai/evaluations/healthbench
+  notes: Artificial Analysis HealthBench Professional verified length-adjusted score (62.6%) for GPT-6.3
+    Astra (Max).
+  evidence_tier: B
+  sample_size_n: 525

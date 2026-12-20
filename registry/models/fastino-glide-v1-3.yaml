@@ -41,3 +41,5 @@ v3:
   zdr_available: false
   snapshot_pinning: pinned_api_snapshot
   lifecycle_status: active
+  cost_per_1m_tasks_usd: 142.0
+  latency_ms_median: 351.0

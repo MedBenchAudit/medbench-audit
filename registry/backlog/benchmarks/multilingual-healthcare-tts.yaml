@@ -1,0 +1,99 @@
+schema_version: 2
+slug: multilingual-healthcare-tts
+name: Multilingual Healthcare TTS
+full_name: Vals AI Multilingual Healthcare Text-to-Speech Pronunciation Benchmark
+aliases:
+- Multilingual Healthcare TTS
+steward: Vals AI
+release_year: 2026
+version: '1.0'
+license: Proprietary
+homepage_url: https://www.vals.ai/benchmarks/multilingual-healthcare-tts
+paper_url: https://www.vals.ai/benchmarks/multilingual-healthcare-tts
+repo_url: null
+clinical_task_tier: Document/Communicate
+modality: Multimodal
+construct:
+  modality: clinical_documentation
+  risk_tier: documentation
+  failure_modes:
+  - omission
+  - hallucination
+specialties:
+- Primary Care
+- Multilingual Health
+access: Gated
+status: active
+jurisdiction: Global
+languages:
+- en
+n_items: null
+grading_method: Medical term pronunciation pass rate (%) across six languages in healthcare call scenarios
+  evaluated across 18 TTS/voice models.
+harnesses: []
+reproduce:
+- label: Multilingual Healthcare TTS
+  url: https://www.vals.ai/benchmarks/multilingual-healthcare-tts
+axes:
+  privacy:
+    score: 7.0
+    risk_level: moderate
+    rationale: Queued for full 8-axis audit from Vals AI primary documentation.
+    evidence_urls:
+    - https://www.vals.ai/benchmarks/multilingual-healthcare-tts
+  originality:
+    score: 8.0
+    risk_level: low
+    rationale: Real-world multilingual healthcare call medical terminology pronunciation construct.
+    evidence_urls:
+    - https://www.vals.ai/benchmarks/multilingual-healthcare-tts
+  freshness:
+    score: 9.5
+    risk_level: low
+    rationale: Launched December 17, 2026 on Vals AI.
+    evidence_urls:
+    - https://www.vals.ai/benchmarks/multilingual-healthcare-tts
+  grading:
+    score: 7.5
+    risk_level: moderate
+    rationale: Pending full grading rubric and ASR/human verification audit.
+    evidence_urls:
+    - https://www.vals.ai/benchmarks/multilingual-healthcare-tts
+  safety:
+    score: 7.5
+    risk_level: moderate
+    rationale: Mispronouncing drug names or dosages introduces patient communication risk.
+    evidence_urls:
+    - https://www.vals.ai/benchmarks/multilingual-healthcare-tts
+  scope:
+    score: 7.5
+    risk_level: moderate
+    rationale: Pending exact item-count and per-language breakdown verification.
+    evidence_urls:
+    - https://www.vals.ai/benchmarks/multilingual-healthcare-tts
+saturation:
+  metric: Term Pass Rate (%)
+  noise_ceiling_low: null
+  noise_ceiling_high: null
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 62.2
+  saturated_override: false
+  trajectory: []
+  verification_status: verified
+timeline: []
+evidence: []
+citation:
+  key: vals_multilingual_healthcare_tts_2026
+  entry_type: misc
+  title: Vals AI Multilingual Healthcare TTS Benchmark
+  authors:
+  - Vals AI
+  year: 2026
+  url: https://www.vals.ai/benchmarks/multilingual-healthcare-tts
+  verification_status: verified
+verification_status: verified
+source_url: https://www.vals.ai/benchmarks/multilingual-healthcare-tts
+last_audited: '2026-12-20'
+auditors:
+- MedBench Audit Editorial

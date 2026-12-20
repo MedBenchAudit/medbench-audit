@@ -15,11 +15,11 @@
       "scores": 373
     }
   },
-  "registry_tree_sha256": "3c0069986edcc2c028370f0c159471f2d4bebacb2d927734a20557984b854ac2",
+  "registry_tree_sha256": "7a4cfacab2440839c6271353966e4bd7c97f822d6246a1f85dcaf82c27cf093e",
   "counts": {
-    "dim_models": 105,
+    "dim_models": 112,
     "dim_benchmarks": 38,
-    "fact_scores": 523,
+    "fact_scores": 528,
     "fact_claims_vs_replications": 8,
     "fact_failure_modes": 12
   },
@@ -31,12 +31,12 @@
       "medcalc-bench",
       "shanghai-medbench-v5"
     ],
-    "backlog_count": 25,
+    "backlog_count": 26,
     "clean_pool_count": 22,
     "graveyard_count": 9,
-    "models_total": 105,
-    "scores_total": 523,
-    "canonical_pairs_total": 509
+    "models_total": 112,
+    "scores_total": 528,
+    "canonical_pairs_total": 514
   },
   "endpoints": {
     "index": "/api/v3/index.json",

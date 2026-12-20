@@ -1,14 +1,14 @@
 # MedBench Audit v3.0.0-rc.1 — Hash-Pinned R Reproducibility Script
 # Snapshot Date: 2026-12-13
 # Evergreen Zenodo Concept DOI: https://doi.org/10.5281/zenodo.25037360
-# Pinned Registry Tree SHA-256: 3c0069986edcc2c028370f0c159471f2d4bebacb2d927734a20557984b854ac2
+# Pinned Registry Tree SHA-256: 7a4cfacab2440839c6271353966e4bd7c97f822d6246a1f85dcaf82c27cf093e
 # Licenses: MIT (code) / CC-BY-4.0 (data)
 
 library(DBI)
 library(duckdb)
 library(jsonlite)
 
-pinned_sha <- "3c0069986edcc2c028370f0c159471f2d4bebacb2d927734a20557984b854ac2"
+pinned_sha <- "7a4cfacab2440839c6271353966e4bd7c97f822d6246a1f85dcaf82c27cf093e"
 idx <- fromJSON("https://medbenchaudit.org/api/v3/index.json")
 stopifnot(identical(idx$registry_tree_sha256, pinned_sha))
 cat(sprintf("Verified MedBench Audit v%s (%s) tree=%s\n", idx$engine_version, idx$data_as_of, pinned_sha))

@@ -1,0 +1,48 @@
+schema_version: 2
+id: koa-decisions-preview
+name: Koa Decisions (Preview)
+developer: Salesforce
+open_weight: false
+license: Proprietary API (Free Preview)
+parameter_count_b: null
+vram_gb: null
+vram_basis: null
+input_modalities:
+- text
+release_date: '2026-12-17'
+homepage_url: https://artificialanalysis.ai/articles/salesforce-koa-decisions-preview
+cohort: 2026-frontier
+input_cost_per_1m_usd: 0.0
+output_cost_per_1m_usd: 0.0
+hipaa_baa_posture: unknown
+deployment_tier: api_only
+license_spdx: Proprietary
+verification_status: verified
+source_url: https://artificialanalysis.ai/articles/salesforce-koa-decisions-preview
+notes: 'Salesforce Agentforce Koa Decisions (Preview), debuted #1 on AA Decision Index v2.1 (Dec 17, 2026):
+  Index 81, AA-Symmetry v1.1 84, 251 ms median latency, $0 free preview.'
+v3:
+  params_total_b: null
+  params_active_b: null
+  min_ram_gb_quantized: null
+  min_vram_gb_bf16: null
+  recommended_gpu_count: null
+  throughput_tok_per_sec: null
+  vision_capable: false
+  tool_calling_capable: false
+  deployment_profile: api_non_baa
+  effective_from: '2026-12-17'
+  effective_to: null
+  model_paradigm: decision_classifier
+  decision_primitives:
+  - choice
+  - score
+  output_tokens_free: true
+  aa_decision_index_v2_1: 81.0
+  aa_symmetry_score: 84.0
+  cost_per_1m_tasks_usd: 0.0
+  latency_ms_median: 251.0
+  model_family: koa-decisions
+  zdr_available: false
+  snapshot_pinning: mutable_alias
+  lifecycle_status: preview

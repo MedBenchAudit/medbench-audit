@@ -1,0 +1,41 @@
+schema_version: 2
+id: gemini-helium
+name: Gemini Helium
+developer: Google
+open_weight: false
+license: Proprietary API
+parameter_count_b: null
+vram_gb: null
+vram_basis: null
+input_modalities:
+- text
+- image
+release_date: '2026-12-18'
+homepage_url: https://deepmind.google/
+cohort: 2026-frontier
+input_cost_per_1m_usd: 1.5
+output_cost_per_1m_usd: 7.5
+hipaa_baa_posture: enterprise_api
+deployment_tier: api_only
+license_spdx: Proprietary
+verification_status: verified
+source_url: https://artificialanalysis.ai/articles/gemini-helium
+notes: Google Gemini Helium (Dec 18, 2026), succeeding Gemini 4 Hydrogen with configurable thinking levels
+  and $1.50/$7.50 per 1M tokens.
+v3:
+  params_total_b: null
+  params_active_b: null
+  min_ram_gb_quantized: null
+  min_vram_gb_bf16: null
+  recommended_gpu_count: null
+  throughput_tok_per_sec: null
+  vision_capable: true
+  tool_calling_capable: true
+  deployment_profile: api_baa
+  effective_from: '2026-12-18'
+  effective_to: null
+  model_family: gemini-4
+  supersedes_model_id: gemini-4-hydrogen
+  zdr_available: true
+  snapshot_pinning: pinned_api_snapshot
+  lifecycle_status: active

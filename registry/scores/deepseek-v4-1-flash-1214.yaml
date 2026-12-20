@@ -1,0 +1,26 @@
+schema_version: 2
+model_id: deepseek-v4-1-flash-1214
+records:
+- benchmark_slug: mlcr-aa
+  raw_score: 32.2
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Pass Rate (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-20'
+  n_runs: 3
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Artificial Analysis
+  inference_provider: artificial_analysis
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
+  notes: Artificial Analysis MLCR-AA verified Pass Rate (32.2%) for DeepSeek V4.1 Flash 1214 (max).
+  evidence_tier: A
+  sample_size_n: 60

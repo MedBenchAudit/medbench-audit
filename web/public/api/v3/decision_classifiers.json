@@ -2,8 +2,41 @@
   "schema_version": 3,
   "engine_version": "3.0.0-rc.1",
   "data_as_of": "2026-12-13",
-  "count": 21,
+  "count": 24,
   "classifiers": [
+    {
+      "model_id": "koa-decisions-preview",
+      "model_name": "Koa Decisions (Preview)",
+      "provider": "Salesforce",
+      "release_date": "2026-12-17",
+      "open_weight": false,
+      "license_spdx": "Proprietary",
+      "hipaa_baa_posture": "unknown",
+      "deployment_profile": "api_non_baa",
+      "input_cost_per_1m_usd": 0.0,
+      "output_cost_per_1m_usd": 0.0,
+      "output_tokens_free": true,
+      "params_total_b": null,
+      "params_active_b": null,
+      "min_vram_gb_bf16": null,
+      "vision_capable": false,
+      "decision_primitives": [
+        "choice",
+        "score"
+      ],
+      "aa_decision_index_v2_1": 81.0,
+      "source_url": "https://artificialanalysis.ai/articles/salesforce-koa-decisions-preview",
+      "notes": "Salesforce Agentforce Koa Decisions (Preview), debuted #1 on AA Decision Index v2.1 (Dec 17, 2026): Index 81, AA-Symmetry v1.1 84, 251 ms median latency, $0 free preview.",
+      "calibration_summary": {
+        "n_clinical_scores": 0,
+        "median_ece": null,
+        "median_brier_score": null,
+        "median_error_detection_auroc": null,
+        "median_overconfident_p1_pct": null,
+        "median_referral_20pct_error_capture_pct": null
+      },
+      "clinical_scores": []
+    },
     {
       "model_id": "fastino-glide-v1-3",
       "model_name": "Fastino GLiDE v1.3",
@@ -28,6 +61,39 @@
       "aa_decision_index_v2_1": 79.14,
       "source_url": "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index",
       "notes": "Fastino GLiDE v1.3 verified on Artificial Analysis Decision Index v2.1 (Dec 2026): Index 79.14, AA-Symmetry 92.89.",
+      "calibration_summary": {
+        "n_clinical_scores": 0,
+        "median_ece": null,
+        "median_brier_score": null,
+        "median_error_detection_auroc": null,
+        "median_overconfident_p1_pct": null,
+        "median_referral_20pct_error_capture_pct": null
+      },
+      "clinical_scores": []
+    },
+    {
+      "model_id": "gemini-decision-2",
+      "model_name": "Gemini Decision 2",
+      "provider": "Google",
+      "release_date": "2026-12-15",
+      "open_weight": false,
+      "license_spdx": "Proprietary",
+      "hipaa_baa_posture": "enterprise_api",
+      "deployment_profile": "api_baa",
+      "input_cost_per_1m_usd": 0.1,
+      "output_cost_per_1m_usd": 0.0,
+      "output_tokens_free": true,
+      "params_total_b": null,
+      "params_active_b": null,
+      "min_vram_gb_bf16": null,
+      "vision_capable": true,
+      "decision_primitives": [
+        "choice",
+        "score"
+      ],
+      "aa_decision_index_v2_1": 79.0,
+      "source_url": "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index",
+      "notes": "Google Gemini Decision 2 (Dec 15, 2026), single-pass multimodal decision model ($0.10/1M input tokens, $0 output tokens). Verified on AA Decision Index v2.1: Index 79, AA-Symmetry v1.1 81, $341/1M tasks, 123 ms median latency.",
       "calibration_summary": {
         "n_clinical_scores": 0,
         "median_ece": null,
@@ -324,6 +390,39 @@
           "source_url": "https://arxiv.org/abs/2612.05872"
         }
       ]
+    },
+    {
+      "model_id": "nemotron-3-5-decision",
+      "model_name": "Nemotron 3.5 Decision",
+      "provider": "NVIDIA",
+      "release_date": "2026-12-15",
+      "open_weight": true,
+      "license_spdx": "OpenMDW-1.1",
+      "hipaa_baa_posture": "self_host_only",
+      "deployment_profile": "single_gpu_hospital",
+      "input_cost_per_1m_usd": 0.0,
+      "output_cost_per_1m_usd": 0.0,
+      "output_tokens_free": true,
+      "params_total_b": 8.0,
+      "params_active_b": 8.0,
+      "min_vram_gb_bf16": 16.0,
+      "vision_capable": false,
+      "decision_primitives": [
+        "choice",
+        "score"
+      ],
+      "aa_decision_index_v2_1": 66.0,
+      "source_url": "https://artificialanalysis.ai/articles/nvidia-nemotron-3-5-decision",
+      "notes": "NVIDIA Nemotron 3.5 Decision (8B, OpenMDW 1.1, Dec 15, 2026). Verified on AA Decision Index v2.1 via pre-release DeepInfra endpoint: Index 66, AA-Symmetry v1.1 75, 98 ms median latency, $0 pre-release.",
+      "calibration_summary": {
+        "n_clinical_scores": 0,
+        "median_ece": null,
+        "median_brier_score": null,
+        "median_error_detection_auroc": null,
+        "median_overconfident_p1_pct": null,
+        "median_referral_20pct_error_capture_pct": null
+      },
+      "clinical_scores": []
     },
     {
       "model_id": "gemini-decision-1",

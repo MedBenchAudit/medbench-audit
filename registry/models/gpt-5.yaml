@@ -32,8 +32,8 @@ v3:
   tool_calling_capable: true
   deployment_profile: api_baa
   effective_from: '2025-08-01'
-  effective_to: null
+  effective_to: '2026-12-11'
   model_family: gpt-5
   zdr_available: true
   snapshot_pinning: pinned_api_snapshot
-  lifecycle_status: active
+  lifecycle_status: deprecated

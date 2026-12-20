@@ -1,0 +1,48 @@
+schema_version: 2
+id: nemotron-3-5-decision
+name: Nemotron 3.5 Decision
+developer: NVIDIA
+open_weight: true
+license: OpenMDW 1.1
+parameter_count_b: 8.0
+vram_gb: 16.0
+vram_basis: estimated_bf16_2bytes_per_param
+input_modalities:
+- text
+release_date: '2026-12-15'
+homepage_url: https://artificialanalysis.ai/articles/nvidia-nemotron-3-5-decision
+cohort: 2026-frontier
+input_cost_per_1m_usd: 0.0
+output_cost_per_1m_usd: 0.0
+hipaa_baa_posture: self_host_only
+deployment_tier: open_weights_single_gpu
+license_spdx: OpenMDW-1.1
+verification_status: verified
+source_url: https://artificialanalysis.ai/articles/nvidia-nemotron-3-5-decision
+notes: 'NVIDIA Nemotron 3.5 Decision (8B, OpenMDW 1.1, Dec 15, 2026). Verified on AA Decision Index v2.1
+  via pre-release DeepInfra endpoint: Index 66, AA-Symmetry v1.1 75, 98 ms median latency, $0 pre-release.'
+v3:
+  params_total_b: 8.0
+  params_active_b: 8.0
+  min_ram_gb_quantized: 8.0
+  min_vram_gb_bf16: 16.0
+  recommended_gpu_count: 1
+  throughput_tok_per_sec: null
+  vision_capable: false
+  tool_calling_capable: false
+  deployment_profile: single_gpu_hospital
+  effective_from: '2026-12-15'
+  effective_to: null
+  model_paradigm: decision_classifier
+  decision_primitives:
+  - choice
+  - score
+  output_tokens_free: true
+  aa_decision_index_v2_1: 66.0
+  aa_symmetry_score: 75.0
+  cost_per_1m_tasks_usd: 0.0
+  latency_ms_median: 98.0
+  model_family: nemotron-decision
+  zdr_available: true
+  snapshot_pinning: immutable_weights
+  lifecycle_status: preview

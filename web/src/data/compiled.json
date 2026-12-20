@@ -6,9 +6,9 @@
     "data_status": "verified",
     "counts": {
       "benchmarks": 38,
-      "backlog_benchmarks": 25,
-      "models": 105,
-      "score_records": 523,
+      "backlog_benchmarks": 26,
+      "models": 112,
+      "score_records": 528,
       "discrepancies": 6,
       "disputes": 0
     },
@@ -3781,7 +3781,7 @@
         "warning_chips": [],
         "rank": 17,
         "default_pool": "clean",
-        "n_scored": 18
+        "n_scored": 22
       },
       "bibtex": "@misc{mlcr_aa_2026,\n  title = {Medical Long Context Reasoning (MLCR-AA) — v1.1 Judge Calibration},\n  author = {Wisedocs Research and Artificial Analysis},\n  year = {2026},\n  url = {https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning},\n}"
     },
@@ -4948,7 +4948,7 @@
         ],
         "rank": 22,
         "default_pool": "clean",
-        "n_scored": 33
+        "n_scored": 34
       },
       "bibtex": "@misc{healthbench_professional_2026,\n  title = {HealthBench Professional: Evaluating Large Language Models on Real Clinician Chats},\n  author = {Rebecca Soskin Hicks and Mikhail Trofimov and Dominick Lim and Rahul K. Arora and et al.},\n  year = {2026},\n  eprint = {2604.27470},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2604.27470},\n}"
     },
@@ -11934,6 +11934,158 @@
       "bibtex": "@misc{mmlu_clinical_knowledge_2020,\n  title = {MMLU Clinical Knowledge Subset},\n  author = {Hendrycks et al.},\n  year = {2020},\n  eprint = {2009.03300},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2009.03300},\n}"
     },
     {
+      "slug": "multilingual-healthcare-tts",
+      "name": "Multilingual Healthcare TTS",
+      "full_name": "Vals AI Multilingual Healthcare Text-to-Speech Pronunciation Benchmark",
+      "aliases": [
+        "Multilingual Healthcare TTS"
+      ],
+      "steward": "Vals AI",
+      "release_year": 2026,
+      "version": "1.0",
+      "license": "Proprietary",
+      "homepage_url": "https://www.vals.ai/benchmarks/multilingual-healthcare-tts",
+      "paper_url": "https://www.vals.ai/benchmarks/multilingual-healthcare-tts",
+      "repo_url": null,
+      "clinical_task_tier": "Document/Communicate",
+      "modality": "Multimodal",
+      "specialties": [
+        "Primary Care",
+        "Multilingual Health"
+      ],
+      "access": "Gated",
+      "status": "active",
+      "jurisdiction": "Global",
+      "languages": [
+        "en"
+      ],
+      "n_items": null,
+      "grading_method": "Medical term pronunciation pass rate (%) across six languages in healthcare call scenarios evaluated across 18 TTS/voice models.",
+      "harnesses": [],
+      "reproduce": [
+        {
+          "label": "Multilingual Healthcare TTS",
+          "url": "https://www.vals.ai/benchmarks/multilingual-healthcare-tts"
+        }
+      ],
+      "parent_benchmark": null,
+      "exclude_from_true_index_pool": false,
+      "axes": {
+        "privacy": {
+          "score": 7.0,
+          "risk_level": "moderate",
+          "rationale": "Queued for full 8-axis audit from Vals AI primary documentation.",
+          "evidence_urls": [
+            "https://www.vals.ai/benchmarks/multilingual-healthcare-tts"
+          ]
+        },
+        "originality": {
+          "score": 8.0,
+          "risk_level": "low",
+          "rationale": "Real-world multilingual healthcare call medical terminology pronunciation construct.",
+          "evidence_urls": [
+            "https://www.vals.ai/benchmarks/multilingual-healthcare-tts"
+          ]
+        },
+        "freshness": {
+          "score": 9.5,
+          "risk_level": "low",
+          "rationale": "Launched December 17, 2026 on Vals AI.",
+          "evidence_urls": [
+            "https://www.vals.ai/benchmarks/multilingual-healthcare-tts"
+          ]
+        },
+        "grading": {
+          "score": 7.5,
+          "risk_level": "moderate",
+          "rationale": "Pending full grading rubric and ASR/human verification audit.",
+          "evidence_urls": [
+            "https://www.vals.ai/benchmarks/multilingual-healthcare-tts"
+          ]
+        },
+        "safety": {
+          "score": 7.5,
+          "risk_level": "moderate",
+          "rationale": "Mispronouncing drug names or dosages introduces patient communication risk.",
+          "evidence_urls": [
+            "https://www.vals.ai/benchmarks/multilingual-healthcare-tts"
+          ]
+        },
+        "scope": {
+          "score": 7.5,
+          "risk_level": "moderate",
+          "rationale": "Pending exact item-count and per-language breakdown verification.",
+          "evidence_urls": [
+            "https://www.vals.ai/benchmarks/multilingual-healthcare-tts"
+          ]
+        }
+      },
+      "saturation": {
+        "metric": "Term Pass Rate (%)",
+        "noise_ceiling_low": null,
+        "noise_ceiling_high": null,
+        "human_baseline": null,
+        "human_baseline_label": null,
+        "latest_sota": 62.2,
+        "saturated_override": false,
+        "trajectory": [],
+        "verification_status": "verified"
+      },
+      "timeline": [],
+      "citation": {
+        "key": "vals_multilingual_healthcare_tts_2026",
+        "entry_type": "misc",
+        "title": "Vals AI Multilingual Healthcare TTS Benchmark",
+        "authors": [
+          "Vals AI"
+        ],
+        "year": 2026,
+        "venue": null,
+        "arxiv_id": null,
+        "doi": null,
+        "url": "https://www.vals.ai/benchmarks/multilingual-healthcare-tts",
+        "verification_status": "verified"
+      },
+      "graveyard_note": null,
+      "verification_status": "verified",
+      "source_url": "https://www.vals.ai/benchmarks/multilingual-healthcare-tts",
+      "last_audited": "2026-12-20",
+      "auditors": [
+        "MedBench Audit Editorial"
+      ],
+      "schema_version": 2,
+      "construct": {
+        "modality": "clinical_documentation",
+        "risk_tier": "documentation",
+        "failure_modes": [
+          "omission",
+          "hallucination"
+        ]
+      },
+      "clinical_rubric_profile": null,
+      "evidence": [],
+      "saturation_history": [],
+      "v3": null,
+      "computed": {
+        "raw_composite": 7.775,
+        "effective_score": 7.8,
+        "tier": "A",
+        "base_tier": "A",
+        "veto_flags": [],
+        "health_status": "ACTIVE",
+        "contaminated": false,
+        "latest_sota": 62.2,
+        "saturation_threshold": null,
+        "saturated_date": null,
+        "max_harness_discrepancy_pp": null,
+        "warning_chips": [],
+        "rank": 0,
+        "default_pool": "none",
+        "n_scored": 0
+      },
+      "bibtex": "@misc{vals_multilingual_healthcare_tts_2026,\n  title = {Vals AI Multilingual Healthcare TTS Benchmark},\n  author = {Vals AI},\n  year = {2026},\n  url = {https://www.vals.ai/benchmarks/multilingual-healthcare-tts},\n}"
+    },
+    {
       "slug": "multimedqa-clinical",
       "name": "MultiMedQA (Clinical)",
       "full_name": "MultiMedQA Clinical Question Answering Subsets",
@@ -14395,6 +14547,59 @@
     },
     {
       "schema_version": 2,
+      "id": "deepseek-v4-1-flash-1214",
+      "name": "DeepSeek V4.1 Flash (1214)",
+      "developer": "DeepSeek",
+      "open_weight": true,
+      "license": "MIT",
+      "parameter_count_b": 552.0,
+      "vram_gb": null,
+      "vram_basis": null,
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "release_date": "2026-12-14",
+      "homepage_url": "https://huggingface.co/deepseek-ai",
+      "cohort": "2026-frontier",
+      "input_cost_per_1m_usd": 0.3,
+      "output_cost_per_1m_usd": 1.2,
+      "hipaa_baa_posture": "self_host_only",
+      "deployment_tier": "open_weights_enterprise_gpu",
+      "license_spdx": "MIT",
+      "verification_status": "verified",
+      "source_url": "https://artificialanalysis.ai/evaluations/mlcr-aa",
+      "notes": "DeepSeek V4.1 Flash 1214 snapshot (Dec 14, 2026), MIT open-weight MoE (552B total, parallel tool calling, 1M context). Verified on AA MLCR-AA: 32.2% Pass Rate.",
+      "v3": {
+        "params_total_b": 552.0,
+        "params_active_b": 16.0,
+        "min_ram_gb_quantized": null,
+        "min_vram_gb_bf16": null,
+        "recommended_gpu_count": null,
+        "throughput_tok_per_sec": null,
+        "vision_capable": true,
+        "tool_calling_capable": true,
+        "deployment_profile": "cluster_self_host",
+        "effective_from": "2026-12-14",
+        "effective_to": null,
+        "model_paradigm": "generative_llm",
+        "decision_primitives": null,
+        "output_tokens_free": false,
+        "aa_decision_index_v2_1": null,
+        "model_family": "deepseek-v4",
+        "supersedes_model_id": "deepseek-v4-1-flash",
+        "zdr_available": true,
+        "snapshot_pinning": "immutable_weights",
+        "lifecycle_status": "active",
+        "cost_per_1m_tasks_usd": null,
+        "latency_ms_median": null,
+        "aa_symmetry_score": null
+      },
+      "params_b": 552.0,
+      "min_vram_gb": null
+    },
+    {
+      "schema_version": 2,
       "id": "deepseek-v4-pro",
       "name": "DeepSeek V4 Pro",
       "developer": "DeepSeek",
@@ -14495,8 +14700,8 @@
         "zdr_available": true,
         "snapshot_pinning": "immutable_weights",
         "lifecycle_status": "active",
-        "cost_per_1m_tasks_usd": null,
-        "latency_ms_median": null,
+        "cost_per_1m_tasks_usd": 780.0,
+        "latency_ms_median": 284.0,
         "aa_symmetry_score": null
       },
       "params_b": 26.1,
@@ -14552,8 +14757,8 @@
         "zdr_available": false,
         "snapshot_pinning": "pinned_api_snapshot",
         "lifecycle_status": "active",
-        "cost_per_1m_tasks_usd": null,
-        "latency_ms_median": null,
+        "cost_per_1m_tasks_usd": 142.0,
+        "latency_ms_median": 351.0,
         "aa_symmetry_score": 92.89
       },
       "params_b": null,
@@ -15085,9 +15290,118 @@
         "zdr_available": true,
         "snapshot_pinning": "pinned_api_snapshot",
         "lifecycle_status": "active",
+        "cost_per_1m_tasks_usd": 345.0,
+        "latency_ms_median": 211.0,
+        "aa_symmetry_score": 70.47
+      },
+      "params_b": null,
+      "min_vram_gb": null
+    },
+    {
+      "schema_version": 2,
+      "id": "gemini-decision-2",
+      "name": "Gemini Decision 2",
+      "developer": "Google",
+      "open_weight": false,
+      "license": "Proprietary API",
+      "parameter_count_b": null,
+      "vram_gb": null,
+      "vram_basis": null,
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "release_date": "2026-12-15",
+      "homepage_url": "https://ai.google.dev/",
+      "cohort": "2026-frontier",
+      "input_cost_per_1m_usd": 0.1,
+      "output_cost_per_1m_usd": 0.0,
+      "hipaa_baa_posture": "enterprise_api",
+      "deployment_tier": "api_only",
+      "license_spdx": "Proprietary",
+      "verification_status": "verified",
+      "source_url": "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index",
+      "notes": "Google Gemini Decision 2 (Dec 15, 2026), single-pass multimodal decision model ($0.10/1M input tokens, $0 output tokens). Verified on AA Decision Index v2.1: Index 79, AA-Symmetry v1.1 81, $341/1M tasks, 123 ms median latency.",
+      "v3": {
+        "params_total_b": null,
+        "params_active_b": null,
+        "min_ram_gb_quantized": null,
+        "min_vram_gb_bf16": null,
+        "recommended_gpu_count": null,
+        "throughput_tok_per_sec": null,
+        "vision_capable": true,
+        "tool_calling_capable": false,
+        "deployment_profile": "api_baa",
+        "effective_from": "2026-12-15",
+        "effective_to": null,
+        "model_paradigm": "decision_classifier",
+        "decision_primitives": [
+          "choice",
+          "score"
+        ],
+        "output_tokens_free": true,
+        "aa_decision_index_v2_1": 79.0,
+        "model_family": "gemini-decision",
+        "supersedes_model_id": "gemini-decision-1",
+        "zdr_available": true,
+        "snapshot_pinning": "pinned_api_snapshot",
+        "lifecycle_status": "active",
+        "cost_per_1m_tasks_usd": 341.0,
+        "latency_ms_median": 123.0,
+        "aa_symmetry_score": 81.0
+      },
+      "params_b": null,
+      "min_vram_gb": null
+    },
+    {
+      "schema_version": 2,
+      "id": "gemini-helium",
+      "name": "Gemini Helium",
+      "developer": "Google",
+      "open_weight": false,
+      "license": "Proprietary API",
+      "parameter_count_b": null,
+      "vram_gb": null,
+      "vram_basis": null,
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "release_date": "2026-12-18",
+      "homepage_url": "https://deepmind.google/",
+      "cohort": "2026-frontier",
+      "input_cost_per_1m_usd": 1.5,
+      "output_cost_per_1m_usd": 7.5,
+      "hipaa_baa_posture": "enterprise_api",
+      "deployment_tier": "api_only",
+      "license_spdx": "Proprietary",
+      "verification_status": "verified",
+      "source_url": "https://artificialanalysis.ai/articles/gemini-helium",
+      "notes": "Google Gemini Helium (Dec 18, 2026), succeeding Gemini 4 Hydrogen with configurable thinking levels and $1.50/$7.50 per 1M tokens.",
+      "v3": {
+        "params_total_b": null,
+        "params_active_b": null,
+        "min_ram_gb_quantized": null,
+        "min_vram_gb_bf16": null,
+        "recommended_gpu_count": null,
+        "throughput_tok_per_sec": null,
+        "vision_capable": true,
+        "tool_calling_capable": true,
+        "deployment_profile": "api_baa",
+        "effective_from": "2026-12-18",
+        "effective_to": null,
+        "model_paradigm": "generative_llm",
+        "decision_primitives": null,
+        "output_tokens_free": false,
+        "aa_decision_index_v2_1": null,
+        "model_family": "gemini-4",
+        "supersedes_model_id": "gemini-4-hydrogen",
+        "zdr_available": true,
+        "snapshot_pinning": "pinned_api_snapshot",
+        "lifecycle_status": "active",
         "cost_per_1m_tasks_usd": null,
         "latency_ms_median": null,
-        "aa_symmetry_score": 70.47
+        "aa_symmetry_score": null
       },
       "params_b": null,
       "min_vram_gb": null
@@ -15285,7 +15599,7 @@
         "tool_calling_capable": true,
         "deployment_profile": "api_baa",
         "effective_from": "2025-08-01",
-        "effective_to": null,
+        "effective_to": "2026-12-11",
         "model_paradigm": "generative_llm",
         "decision_primitives": null,
         "output_tokens_free": false,
@@ -15294,7 +15608,7 @@
         "supersedes_model_id": null,
         "zdr_available": true,
         "snapshot_pinning": "pinned_api_snapshot",
-        "lifecycle_status": "active",
+        "lifecycle_status": "deprecated",
         "cost_per_1m_tasks_usd": null,
         "latency_ms_median": null,
         "aa_symmetry_score": null
@@ -16520,8 +16834,8 @@
         "zdr_available": false,
         "snapshot_pinning": "pinned_api_snapshot",
         "lifecycle_status": "active",
-        "cost_per_1m_tasks_usd": null,
-        "latency_ms_median": null,
+        "cost_per_1m_tasks_usd": 156.0,
+        "latency_ms_median": 92.0,
         "aa_symmetry_score": 74.5
       },
       "params_b": null,
@@ -16739,6 +17053,61 @@
     },
     {
       "schema_version": 2,
+      "id": "koa-decisions-preview",
+      "name": "Koa Decisions (Preview)",
+      "developer": "Salesforce",
+      "open_weight": false,
+      "license": "Proprietary API (Free Preview)",
+      "parameter_count_b": null,
+      "vram_gb": null,
+      "vram_basis": null,
+      "input_modalities": [
+        "text"
+      ],
+      "release_date": "2026-12-17",
+      "homepage_url": "https://artificialanalysis.ai/articles/salesforce-koa-decisions-preview",
+      "cohort": "2026-frontier",
+      "input_cost_per_1m_usd": 0.0,
+      "output_cost_per_1m_usd": 0.0,
+      "hipaa_baa_posture": "unknown",
+      "deployment_tier": "api_only",
+      "license_spdx": "Proprietary",
+      "verification_status": "verified",
+      "source_url": "https://artificialanalysis.ai/articles/salesforce-koa-decisions-preview",
+      "notes": "Salesforce Agentforce Koa Decisions (Preview), debuted #1 on AA Decision Index v2.1 (Dec 17, 2026): Index 81, AA-Symmetry v1.1 84, 251 ms median latency, $0 free preview.",
+      "v3": {
+        "params_total_b": null,
+        "params_active_b": null,
+        "min_ram_gb_quantized": null,
+        "min_vram_gb_bf16": null,
+        "recommended_gpu_count": null,
+        "throughput_tok_per_sec": null,
+        "vision_capable": false,
+        "tool_calling_capable": false,
+        "deployment_profile": "api_non_baa",
+        "effective_from": "2026-12-17",
+        "effective_to": null,
+        "model_paradigm": "decision_classifier",
+        "decision_primitives": [
+          "choice",
+          "score"
+        ],
+        "output_tokens_free": true,
+        "aa_decision_index_v2_1": 81.0,
+        "model_family": "koa-decisions",
+        "supersedes_model_id": null,
+        "zdr_available": false,
+        "snapshot_pinning": "mutable_alias",
+        "lifecycle_status": "preview",
+        "cost_per_1m_tasks_usd": 0.0,
+        "latency_ms_median": 251.0,
+        "aa_symmetry_score": 84.0
+      },
+      "params_b": null,
+      "min_vram_gb": null
+    },
+    {
+      "schema_version": 2,
       "id": "ling-3-0-flash-sante",
       "name": "Ling-3.0-flash-Sante",
       "developer": "Ant Group / inclusionAI",
@@ -16943,8 +17312,8 @@
         "zdr_available": false,
         "snapshot_pinning": "pinned_api_snapshot",
         "lifecycle_status": "active",
-        "cost_per_1m_tasks_usd": null,
-        "latency_ms_median": null,
+        "cost_per_1m_tasks_usd": 133.0,
+        "latency_ms_median": 218.0,
         "aa_symmetry_score": null
       },
       "params_b": null,
@@ -17000,8 +17369,8 @@
         "zdr_available": false,
         "snapshot_pinning": "pinned_api_snapshot",
         "lifecycle_status": "active",
-        "cost_per_1m_tasks_usd": null,
-        "latency_ms_median": null,
+        "cost_per_1m_tasks_usd": 133.0,
+        "latency_ms_median": 191.0,
         "aa_symmetry_score": 86.17
       },
       "params_b": null,
@@ -17320,8 +17689,8 @@
         "zdr_available": true,
         "snapshot_pinning": "pinned_api_snapshot",
         "lifecycle_status": "active",
-        "cost_per_1m_tasks_usd": null,
-        "latency_ms_median": null,
+        "cost_per_1m_tasks_usd": 140.0,
+        "latency_ms_median": 123.0,
         "aa_symmetry_score": 75.72
       },
       "params_b": null,
@@ -17538,6 +17907,110 @@
     },
     {
       "schema_version": 2,
+      "id": "mistral-5-flash",
+      "name": "Mistral 5 Flash",
+      "developer": "Mistral",
+      "open_weight": false,
+      "license": "Proprietary API",
+      "parameter_count_b": null,
+      "vram_gb": null,
+      "vram_basis": null,
+      "input_modalities": [
+        "text"
+      ],
+      "release_date": "2026-12-17",
+      "homepage_url": "https://artificialanalysis.ai/evaluations/mlcr-aa",
+      "cohort": "2026-frontier",
+      "input_cost_per_1m_usd": null,
+      "output_cost_per_1m_usd": null,
+      "hipaa_baa_posture": "unknown",
+      "deployment_tier": "api_only",
+      "license_spdx": "Proprietary",
+      "verification_status": "verified",
+      "source_url": "https://artificialanalysis.ai/evaluations/mlcr-aa",
+      "notes": "Mistral 5 Flash (Dec 17, 2026). Verified on Artificial Analysis MLCR-AA (30.6% Pass Rate) and Healthcare & Medical Index (45).",
+      "v3": {
+        "params_total_b": null,
+        "params_active_b": null,
+        "min_ram_gb_quantized": null,
+        "min_vram_gb_bf16": null,
+        "recommended_gpu_count": null,
+        "throughput_tok_per_sec": null,
+        "vision_capable": false,
+        "tool_calling_capable": true,
+        "deployment_profile": "api_non_baa",
+        "effective_from": "2026-12-17",
+        "effective_to": null,
+        "model_paradigm": "generative_llm",
+        "decision_primitives": null,
+        "output_tokens_free": false,
+        "aa_decision_index_v2_1": null,
+        "model_family": "mistral-5",
+        "supersedes_model_id": null,
+        "zdr_available": false,
+        "snapshot_pinning": "pinned_api_snapshot",
+        "lifecycle_status": "active",
+        "cost_per_1m_tasks_usd": null,
+        "latency_ms_median": null,
+        "aa_symmetry_score": null
+      },
+      "params_b": null,
+      "min_vram_gb": null
+    },
+    {
+      "schema_version": 2,
+      "id": "muse-glimmer-1-5",
+      "name": "Muse Glimmer 1.5",
+      "developer": "Meta",
+      "open_weight": false,
+      "license": "Proprietary API",
+      "parameter_count_b": null,
+      "vram_gb": null,
+      "vram_basis": null,
+      "input_modalities": [
+        "text"
+      ],
+      "release_date": "2026-12-18",
+      "homepage_url": "https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5",
+      "cohort": "2026-frontier",
+      "input_cost_per_1m_usd": null,
+      "output_cost_per_1m_usd": null,
+      "hipaa_baa_posture": "unknown",
+      "deployment_tier": "api_only",
+      "license_spdx": "Proprietary",
+      "verification_status": "verified",
+      "source_url": "https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5",
+      "notes": "Meta Muse Glimmer 1.5 (Dec 18, 2026). Verified on Artificial Analysis MLCR-AA (23.3% Pass Rate) and Healthcare & Medical Index (37).",
+      "v3": {
+        "params_total_b": null,
+        "params_active_b": null,
+        "min_ram_gb_quantized": null,
+        "min_vram_gb_bf16": null,
+        "recommended_gpu_count": null,
+        "throughput_tok_per_sec": null,
+        "vision_capable": false,
+        "tool_calling_capable": true,
+        "deployment_profile": "api_non_baa",
+        "effective_from": "2026-12-18",
+        "effective_to": null,
+        "model_paradigm": "generative_llm",
+        "decision_primitives": null,
+        "output_tokens_free": false,
+        "aa_decision_index_v2_1": null,
+        "model_family": "muse-glimmer",
+        "supersedes_model_id": null,
+        "zdr_available": false,
+        "snapshot_pinning": "pinned_api_snapshot",
+        "lifecycle_status": "active",
+        "cost_per_1m_tasks_usd": null,
+        "latency_ms_median": null,
+        "aa_symmetry_score": null
+      },
+      "params_b": null,
+      "min_vram_gb": null
+    },
+    {
+      "schema_version": 2,
       "id": "muse-spark-1-2",
       "name": "Muse Spark 1.2",
       "developer": "Meta",
@@ -17749,6 +18222,61 @@
     },
     {
       "schema_version": 2,
+      "id": "nemotron-3-5-decision",
+      "name": "Nemotron 3.5 Decision",
+      "developer": "NVIDIA",
+      "open_weight": true,
+      "license": "OpenMDW 1.1",
+      "parameter_count_b": 8.0,
+      "vram_gb": 16.0,
+      "vram_basis": "estimated_bf16_2bytes_per_param",
+      "input_modalities": [
+        "text"
+      ],
+      "release_date": "2026-12-15",
+      "homepage_url": "https://artificialanalysis.ai/articles/nvidia-nemotron-3-5-decision",
+      "cohort": "2026-frontier",
+      "input_cost_per_1m_usd": 0.0,
+      "output_cost_per_1m_usd": 0.0,
+      "hipaa_baa_posture": "self_host_only",
+      "deployment_tier": "open_weights_single_gpu",
+      "license_spdx": "OpenMDW-1.1",
+      "verification_status": "verified",
+      "source_url": "https://artificialanalysis.ai/articles/nvidia-nemotron-3-5-decision",
+      "notes": "NVIDIA Nemotron 3.5 Decision (8B, OpenMDW 1.1, Dec 15, 2026). Verified on AA Decision Index v2.1 via pre-release DeepInfra endpoint: Index 66, AA-Symmetry v1.1 75, 98 ms median latency, $0 pre-release.",
+      "v3": {
+        "params_total_b": 8.0,
+        "params_active_b": 8.0,
+        "min_ram_gb_quantized": 8.0,
+        "min_vram_gb_bf16": 16.0,
+        "recommended_gpu_count": 1,
+        "throughput_tok_per_sec": null,
+        "vision_capable": false,
+        "tool_calling_capable": false,
+        "deployment_profile": "single_gpu_hospital",
+        "effective_from": "2026-12-15",
+        "effective_to": null,
+        "model_paradigm": "decision_classifier",
+        "decision_primitives": [
+          "choice",
+          "score"
+        ],
+        "output_tokens_free": true,
+        "aa_decision_index_v2_1": 66.0,
+        "model_family": "nemotron-decision",
+        "supersedes_model_id": null,
+        "zdr_available": true,
+        "snapshot_pinning": "immutable_weights",
+        "lifecycle_status": "preview",
+        "cost_per_1m_tasks_usd": 0.0,
+        "latency_ms_median": 98.0,
+        "aa_symmetry_score": 75.0
+      },
+      "params_b": 8.0,
+      "min_vram_gb": 16
+    },
+    {
+      "schema_version": 2,
       "id": "o3",
       "name": "o3",
       "developer": "OpenAI",
@@ -17783,7 +18311,7 @@
         "tool_calling_capable": true,
         "deployment_profile": "api_baa",
         "effective_from": "2025-04-01",
-        "effective_to": null,
+        "effective_to": "2026-12-11",
         "model_paradigm": "generative_llm",
         "decision_primitives": null,
         "output_tokens_free": false,
@@ -17792,7 +18320,7 @@
         "supersedes_model_id": null,
         "zdr_available": true,
         "snapshot_pinning": "pinned_api_snapshot",
-        "lifecycle_status": "active",
+        "lifecycle_status": "deprecated",
         "cost_per_1m_tasks_usd": null,
         "latency_ms_median": null,
         "aa_symmetry_score": null
@@ -18071,8 +18599,8 @@
         "zdr_available": true,
         "snapshot_pinning": "immutable_weights",
         "lifecycle_status": "active",
-        "cost_per_1m_tasks_usd": null,
-        "latency_ms_median": null,
+        "cost_per_1m_tasks_usd": 68.0,
+        "latency_ms_median": 229.0,
         "aa_symmetry_score": null
       },
       "params_b": 27.0,
@@ -18127,8 +18655,8 @@
         "zdr_available": true,
         "snapshot_pinning": "immutable_weights",
         "lifecycle_status": "active",
-        "cost_per_1m_tasks_usd": null,
-        "latency_ms_median": null,
+        "cost_per_1m_tasks_usd": 68.0,
+        "latency_ms_median": 289.0,
         "aa_symmetry_score": 77.93
       },
       "params_b": 27.0,
@@ -18607,8 +19135,8 @@
         "zdr_available": false,
         "snapshot_pinning": "pinned_api_snapshot",
         "lifecycle_status": "active",
-        "cost_per_1m_tasks_usd": null,
-        "latency_ms_median": null,
+        "cost_per_1m_tasks_usd": 137.0,
+        "latency_ms_median": 138.0,
         "aa_symmetry_score": 92.25
       },
       "params_b": null,
@@ -24042,6 +24570,48 @@
       "referral_20pct_error_capture_pct": null,
       "score": 7.0,
       "date": "2026-06-01"
+    },
+    {
+      "model_id": "deepseek-v4-1-flash-1214",
+      "benchmark_slug": "mlcr-aa",
+      "raw_score": 32.2,
+      "length_adjusted_score": null,
+      "harness_range_pp": null,
+      "metric": "Pass Rate (%)",
+      "run_type": "independent",
+      "verification_source": "independent_replication",
+      "harness": "official_leaderboard",
+      "evaluated_at": "2026-12-20",
+      "n_runs": 3,
+      "ci_low": null,
+      "ci_high": null,
+      "stderr": null,
+      "evaluator_org": "Artificial Analysis",
+      "latency_sec_median": null,
+      "cost_per_task_usd": null,
+      "provenance_sha256": null,
+      "verification_status": "verified",
+      "source_url": "https://artificialanalysis.ai/evaluations/mlcr-aa",
+      "notes": "Artificial Analysis MLCR-AA verified Pass Rate (32.2%) for DeepSeek V4.1 Flash 1214 (max).",
+      "evidence_tier": "A",
+      "sample_size_n": 60,
+      "pass_at_1": null,
+      "pass_k_reliability": null,
+      "pass_k_value": null,
+      "reasoning_tokens_median": null,
+      "answer_tokens_median": null,
+      "tokens_per_task_median": null,
+      "inference_provider": "artificial_analysis",
+      "eval_protocol": null,
+      "failure_modes": null,
+      "ece": null,
+      "brier_score": null,
+      "error_detection_auroc": null,
+      "overconfident_p1_pct": null,
+      "option_rotation_flip_pct": null,
+      "referral_20pct_error_capture_pct": null,
+      "score": 32.2,
+      "date": "2026-12-20"
     },
     {
       "model_id": "deepseek-v4-1-flash",
@@ -33264,6 +33834,99 @@
       "date": "2026-12-11"
     },
     {
+      "model_id": "gpt-6-3-astra",
+      "benchmark_slug": "mlcr-aa",
+      "raw_score": 41.1,
+      "length_adjusted_score": null,
+      "harness_range_pp": null,
+      "metric": "Pass Rate (%)",
+      "run_type": "independent",
+      "verification_source": "independent_replication",
+      "harness": "official_leaderboard",
+      "evaluated_at": "2026-12-20",
+      "n_runs": 3,
+      "ci_low": null,
+      "ci_high": null,
+      "stderr": null,
+      "evaluator_org": "Artificial Analysis",
+      "latency_sec_median": null,
+      "cost_per_task_usd": null,
+      "provenance_sha256": null,
+      "verification_status": "verified",
+      "source_url": "https://artificialanalysis.ai/evaluations/mlcr-aa",
+      "notes": "Artificial Analysis MLCR-AA verified Pass Rate (41.1%, Accuracy 97.2%) for GPT-6.3 Astra (Max).",
+      "evidence_tier": "A",
+      "sample_size_n": 60,
+      "pass_at_1": null,
+      "pass_k_reliability": null,
+      "pass_k_value": null,
+      "reasoning_tokens_median": null,
+      "answer_tokens_median": null,
+      "tokens_per_task_median": null,
+      "inference_provider": "artificial_analysis",
+      "eval_protocol": null,
+      "failure_modes": null,
+      "ece": null,
+      "brier_score": null,
+      "error_detection_auroc": null,
+      "overconfident_p1_pct": null,
+      "option_rotation_flip_pct": null,
+      "referral_20pct_error_capture_pct": null,
+      "score": 41.1,
+      "date": "2026-12-20"
+    },
+    {
+      "model_id": "gpt-6-3-astra",
+      "benchmark_slug": "healthbench-professional",
+      "raw_score": 62.6,
+      "length_adjusted_score": 62.6,
+      "harness_range_pp": null,
+      "metric": "Length-Adjusted Score (%)",
+      "run_type": "independent",
+      "verification_source": "independent_replication",
+      "harness": "official_leaderboard",
+      "evaluated_at": "2026-12-20",
+      "n_runs": 1,
+      "ci_low": null,
+      "ci_high": null,
+      "stderr": null,
+      "evaluator_org": "Artificial Analysis",
+      "latency_sec_median": null,
+      "cost_per_task_usd": null,
+      "provenance_sha256": null,
+      "verification_status": "verified",
+      "source_url": "https://artificialanalysis.ai/evaluations/healthbench",
+      "notes": "Artificial Analysis HealthBench Professional verified length-adjusted score (62.6%) for GPT-6.3 Astra (Max).",
+      "evidence_tier": "B",
+      "sample_size_n": 525,
+      "pass_at_1": null,
+      "pass_k_reliability": null,
+      "pass_k_value": null,
+      "reasoning_tokens_median": null,
+      "answer_tokens_median": null,
+      "tokens_per_task_median": null,
+      "inference_provider": "artificial_analysis",
+      "eval_protocol": {
+        "reasoning_effort": null,
+        "temperature": null,
+        "top_p": null,
+        "thinking_enabled": null,
+        "quantization": null,
+        "scaffold_type": "single_turn",
+        "max_turns": null,
+        "judge_model_id": "gpt-4.1"
+      },
+      "failure_modes": null,
+      "ece": null,
+      "brier_score": null,
+      "error_detection_auroc": null,
+      "overconfident_p1_pct": null,
+      "option_rotation_flip_pct": null,
+      "referral_20pct_error_capture_pct": null,
+      "score": 62.6,
+      "date": "2026-12-20"
+    },
+    {
       "model_id": "gpt-6-astra",
       "benchmark_slug": "medscribe",
       "raw_score": 87.91,
@@ -39759,6 +40422,90 @@
       "date": "2026-12-02"
     },
     {
+      "model_id": "mistral-5-flash",
+      "benchmark_slug": "mlcr-aa",
+      "raw_score": 30.6,
+      "length_adjusted_score": null,
+      "harness_range_pp": null,
+      "metric": "Pass Rate (%)",
+      "run_type": "independent",
+      "verification_source": "independent_replication",
+      "harness": "official_leaderboard",
+      "evaluated_at": "2026-12-20",
+      "n_runs": 3,
+      "ci_low": null,
+      "ci_high": null,
+      "stderr": null,
+      "evaluator_org": "Artificial Analysis",
+      "latency_sec_median": null,
+      "cost_per_task_usd": null,
+      "provenance_sha256": null,
+      "verification_status": "verified",
+      "source_url": "https://artificialanalysis.ai/evaluations/mlcr-aa",
+      "notes": "Artificial Analysis MLCR-AA verified Pass Rate (30.6%) for Mistral 5 Flash (max).",
+      "evidence_tier": "A",
+      "sample_size_n": 60,
+      "pass_at_1": null,
+      "pass_k_reliability": null,
+      "pass_k_value": null,
+      "reasoning_tokens_median": null,
+      "answer_tokens_median": null,
+      "tokens_per_task_median": null,
+      "inference_provider": "artificial_analysis",
+      "eval_protocol": null,
+      "failure_modes": null,
+      "ece": null,
+      "brier_score": null,
+      "error_detection_auroc": null,
+      "overconfident_p1_pct": null,
+      "option_rotation_flip_pct": null,
+      "referral_20pct_error_capture_pct": null,
+      "score": 30.6,
+      "date": "2026-12-20"
+    },
+    {
+      "model_id": "muse-glimmer-1-5",
+      "benchmark_slug": "mlcr-aa",
+      "raw_score": 23.3,
+      "length_adjusted_score": null,
+      "harness_range_pp": null,
+      "metric": "Pass Rate (%)",
+      "run_type": "independent",
+      "verification_source": "independent_replication",
+      "harness": "official_leaderboard",
+      "evaluated_at": "2026-12-20",
+      "n_runs": 3,
+      "ci_low": null,
+      "ci_high": null,
+      "stderr": null,
+      "evaluator_org": "Artificial Analysis",
+      "latency_sec_median": null,
+      "cost_per_task_usd": null,
+      "provenance_sha256": null,
+      "verification_status": "verified",
+      "source_url": "https://artificialanalysis.ai/evaluations/mlcr-aa",
+      "notes": "Artificial Analysis MLCR-AA verified Pass Rate (23.3%) for Muse Glimmer 1.5 (xhigh).",
+      "evidence_tier": "A",
+      "sample_size_n": 60,
+      "pass_at_1": null,
+      "pass_k_reliability": null,
+      "pass_k_value": null,
+      "reasoning_tokens_median": null,
+      "answer_tokens_median": null,
+      "tokens_per_task_median": null,
+      "inference_provider": "artificial_analysis",
+      "eval_protocol": null,
+      "failure_modes": null,
+      "ece": null,
+      "brier_score": null,
+      "error_detection_auroc": null,
+      "overconfident_p1_pct": null,
+      "option_rotation_flip_pct": null,
+      "referral_20pct_error_capture_pct": null,
+      "score": 23.3,
+      "date": "2026-12-20"
+    },
+    {
       "model_id": "muse-spark-1-2",
       "benchmark_slug": "medscribe",
       "raw_score": 90.06,
@@ -42749,8 +43496,8 @@
   "disputes": [],
   "stats": {
     "n_benchmarks": 38,
-    "n_models": 105,
-    "n_open_weight": 41,
+    "n_models": 112,
+    "n_open_weight": 43,
     "tier_counts": {
       "S": 13,
       "A": 11,
@@ -42770,12 +43517,12 @@
       "medcalc-bench",
       "shanghai-medbench-v5"
     ],
-    "backlog_count": 25,
+    "backlog_count": 26,
     "clean_pool_count": 22,
     "graveyard_count": 9,
-    "models_total": 105,
-    "scores_total": 523,
-    "canonical_pairs_total": 509
+    "models_total": 112,
+    "scores_total": 528,
+    "canonical_pairs_total": 514
   },
   "true_index_default": {
     "key": "es1-ec1-io0-iu1-ow-off",
@@ -42899,9 +43646,9 @@
         "normalized": true
       },
       "healthbench-professional": {
-        "mu": 56.11,
-        "sigma": 9.24,
-        "n": 33,
+        "mu": 56.3,
+        "sigma": 9.17,
+        "n": 34,
         "normalized": true
       },
       "kormedmcqa": {
@@ -42977,9 +43724,9 @@
         "normalized": true
       },
       "mlcr-aa": {
-        "mu": 30.92,
-        "sigma": 8.28,
-        "n": 18,
+        "mu": 31.08,
+        "sigma": 7.96,
+        "n": 22,
         "normalized": true
       },
       "mmlu-professional-medicine": {
@@ -43037,9 +43784,9 @@
         "normalized": true
       }
     },
-    "mu_clean_bar": 54.3,
+    "mu_clean_bar": 54.31,
     "median_boost_pp": 36.7,
-    "spearman_raw_vs_adjusted": 0.5168,
+    "spearman_raw_vs_adjusted": 0.5284,
     "graph_connected": true,
     "disconnected_components": [],
     "partial_coverage_models": [
@@ -43316,21 +44063,6 @@
         "includes_unverified": false
       },
       {
-        "model_id": "gpt-6-3-astra",
-        "name": "GPT-6.3 Astra",
-        "open_weight": false,
-        "min_vram_gb": null,
-        "k_clean": 1,
-        "clean_benchmarks": [
-          "medscribe"
-        ],
-        "clean_scores": {
-          "medscribe": 88.54
-        },
-        "raw_clean_mean": 88.54,
-        "includes_unverified": false
-      },
-      {
         "model_id": "tencent-hy4-flash",
         "name": "Hy4 Flash",
         "open_weight": true,
@@ -43421,6 +44153,36 @@
         "includes_unverified": false
       },
       {
+        "model_id": "deepseek-v4-1-flash-1214",
+        "name": "DeepSeek V4.1 Flash (1214)",
+        "open_weight": true,
+        "min_vram_gb": null,
+        "k_clean": 1,
+        "clean_benchmarks": [
+          "mlcr-aa"
+        ],
+        "clean_scores": {
+          "mlcr-aa": 32.2
+        },
+        "raw_clean_mean": 32.2,
+        "includes_unverified": false
+      },
+      {
+        "model_id": "mistral-5-flash",
+        "name": "Mistral 5 Flash",
+        "open_weight": false,
+        "min_vram_gb": null,
+        "k_clean": 1,
+        "clean_benchmarks": [
+          "mlcr-aa"
+        ],
+        "clean_scores": {
+          "mlcr-aa": 30.6
+        },
+        "raw_clean_mean": 30.6,
+        "includes_unverified": false
+      },
+      {
         "model_id": "llama-3-3-70b",
         "name": "Llama 3.3 70B",
         "open_weight": true,
@@ -43433,6 +44195,21 @@
           "medhelm": 30.0
         },
         "raw_clean_mean": 30.0,
+        "includes_unverified": false
+      },
+      {
+        "model_id": "muse-glimmer-1-5",
+        "name": "Muse Glimmer 1.5",
+        "open_weight": false,
+        "min_vram_gb": null,
+        "k_clean": 1,
+        "clean_benchmarks": [
+          "mlcr-aa"
+        ],
+        "clean_scores": {
+          "mlcr-aa": 23.3
+        },
+        "raw_clean_mean": 23.3,
         "includes_unverified": false
       },
       {
@@ -43466,7 +44243,7 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 49.65,
-        "adjusted_index": 69.49,
+        "adjusted_index": 69.45,
         "adjusted_ci": [
           61.4,
           82.0
@@ -43476,10 +44253,10 @@
           26.2,
           65.7
         ],
-        "raw_rank": 50,
+        "raw_rank": 51,
         "adjusted_rank": 1,
-        "raw_clean_rank": 44,
-        "rank_shift_adjusted": 49,
+        "raw_clean_rank": 45,
+        "rank_shift_adjusted": 50,
         "rank_shift_raw_clean": 6,
         "exposed_mean": null,
         "clean_mean": 49.65,
@@ -43507,7 +44284,7 @@
           "realm-pathology"
         ],
         "raw_unfiltered_mean": 66.0,
-        "adjusted_index": 63.96,
+        "adjusted_index": 63.95,
         "adjusted_ci": [
           58.6,
           72.5
@@ -43546,7 +44323,7 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 67.87,
-        "adjusted_index": 63.59,
+        "adjusted_index": 63.61,
         "adjusted_ci": [
           58.4,
           68.4
@@ -43584,20 +44361,20 @@
           "realm-pathology"
         ],
         "raw_unfiltered_mean": 61.74,
-        "adjusted_index": 62.14,
+        "adjusted_index": 62.07,
         "adjusted_ci": [
           58.0,
-          66.6
+          66.4
         ],
         "raw_clean_mean": 61.74,
         "raw_clean_ci": [
           49.8,
           72.1
         ],
-        "raw_rank": 26,
+        "raw_rank": 27,
         "adjusted_rank": 4,
-        "raw_clean_rank": 17,
-        "rank_shift_adjusted": 22,
+        "raw_clean_rank": 18,
+        "rank_shift_adjusted": 23,
         "rank_shift_raw_clean": 9,
         "exposed_mean": null,
         "clean_mean": 61.74,
@@ -43687,10 +44464,10 @@
           47.2,
           68.8
         ],
-        "raw_rank": 22,
+        "raw_rank": 23,
         "adjusted_rank": 6,
-        "raw_clean_rank": 23,
-        "rank_shift_adjusted": 16,
+        "raw_clean_rank": 24,
+        "rank_shift_adjusted": 17,
         "rank_shift_raw_clean": -1,
         "exposed_mean": 97.75,
         "clean_mean": 57.72,
@@ -43720,10 +44497,10 @@
           "realm-pathology"
         ],
         "raw_unfiltered_mean": 74.68,
-        "adjusted_index": 61.42,
+        "adjusted_index": 61.39,
         "adjusted_ci": [
           58.8,
-          64.4
+          64.3
         ],
         "raw_clean_mean": 68.99,
         "raw_clean_ci": [
@@ -43763,7 +44540,7 @@
           "realm-pathology"
         ],
         "raw_unfiltered_mean": 72.4,
-        "adjusted_index": 61.37,
+        "adjusted_index": 61.36,
         "adjusted_ci": [
           56.4,
           66.6
@@ -43787,6 +44564,43 @@
         "includes_unverified": false
       },
       {
+        "model_id": "gpt-6-3-astra",
+        "name": "GPT-6.3 Astra",
+        "open_weight": false,
+        "min_vram_gb": null,
+        "k_clean": 3,
+        "k_exposed": 0,
+        "eligible": true,
+        "clean_benchmarks": [
+          "healthbench-professional",
+          "medscribe",
+          "mlcr-aa"
+        ],
+        "raw_unfiltered_mean": 64.08,
+        "adjusted_index": 61.27,
+        "adjusted_ci": [
+          58.9,
+          64.3
+        ],
+        "raw_clean_mean": 64.08,
+        "raw_clean_ci": [
+          41.1,
+          88.5
+        ],
+        "raw_rank": 15,
+        "adjusted_rank": 9,
+        "raw_clean_rank": 9,
+        "rank_shift_adjusted": 6,
+        "rank_shift_raw_clean": 6,
+        "exposed_mean": null,
+        "clean_mean": 64.08,
+        "exam_maxxing_boost_pp": null,
+        "cohort_relative_boost_pp": null,
+        "exam_signal": null,
+        "pairwise_win_rate_scores": {},
+        "includes_unverified": false
+      },
+      {
         "model_id": "claude-fable-5",
         "name": "Claude Fable 5",
         "open_weight": false,
@@ -43801,7 +44615,7 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 60.82,
-        "adjusted_index": 60.58,
+        "adjusted_index": 60.6,
         "adjusted_ci": [
           56.0,
           64.7
@@ -43811,9 +44625,9 @@
           44.7,
           80.4
         ],
-        "raw_rank": 29,
-        "adjusted_rank": 9,
-        "raw_clean_rank": 20,
+        "raw_rank": 30,
+        "adjusted_rank": 10,
+        "raw_clean_rank": 21,
         "rank_shift_adjusted": 20,
         "rank_shift_raw_clean": 9,
         "exposed_mean": null,
@@ -43839,7 +44653,7 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 59.2,
-        "adjusted_index": 59.17,
+        "adjusted_index": 59.18,
         "adjusted_ci": [
           53.9,
           64.0
@@ -43849,9 +44663,9 @@
           39.4,
           76.3
         ],
-        "raw_rank": 31,
-        "adjusted_rank": 10,
-        "raw_clean_rank": 21,
+        "raw_rank": 32,
+        "adjusted_rank": 11,
+        "raw_clean_rank": 22,
         "rank_shift_adjusted": 21,
         "rank_shift_raw_clean": 10,
         "exposed_mean": null,
@@ -43878,19 +44692,19 @@
           "realm-pathology"
         ],
         "raw_unfiltered_mean": 51.95,
-        "adjusted_index": 58.46,
+        "adjusted_index": 58.41,
         "adjusted_ci": [
           54.6,
-          62.9
+          62.8
         ],
         "raw_clean_mean": 51.95,
         "raw_clean_ci": [
           32.1,
           69.6
         ],
-        "raw_rank": 48,
-        "adjusted_rank": 11,
-        "raw_clean_rank": 42,
+        "raw_rank": 49,
+        "adjusted_rank": 12,
+        "raw_clean_rank": 43,
         "rank_shift_adjusted": 37,
         "rank_shift_raw_clean": 6,
         "exposed_mean": null,
@@ -43917,7 +44731,7 @@
           "rcm-bench-1"
         ],
         "raw_unfiltered_mean": 64.56,
-        "adjusted_index": 58.02,
+        "adjusted_index": 57.97,
         "adjusted_ci": [
           56.4,
           59.6
@@ -43928,9 +44742,9 @@
           82.8
         ],
         "raw_rank": 14,
-        "adjusted_rank": 12,
+        "adjusted_rank": 13,
         "raw_clean_rank": 8,
-        "rank_shift_adjusted": 2,
+        "rank_shift_adjusted": 1,
         "rank_shift_raw_clean": 6,
         "exposed_mean": null,
         "clean_mean": 64.56,
@@ -43974,9 +44788,9 @@
           44.9,
           70.1
         ],
-        "raw_rank": 18,
-        "adjusted_rank": 13,
-        "raw_clean_rank": 25,
+        "raw_rank": 19,
+        "adjusted_rank": 14,
+        "raw_clean_rank": 26,
         "rank_shift_adjusted": 5,
         "rank_shift_raw_clean": -7,
         "exposed_mean": 97.7,
@@ -44006,7 +44820,7 @@
           "rcm-bench-1"
         ],
         "raw_unfiltered_mean": 67.34,
-        "adjusted_index": 57.55,
+        "adjusted_index": 57.57,
         "adjusted_ci": [
           53.2,
           62.9
@@ -44017,10 +44831,10 @@
           80.3
         ],
         "raw_rank": 8,
-        "adjusted_rank": 14,
-        "raw_clean_rank": 15,
-        "rank_shift_adjusted": -6,
-        "rank_shift_raw_clean": -7,
+        "adjusted_rank": 15,
+        "raw_clean_rank": 16,
+        "rank_shift_adjusted": -7,
+        "rank_shift_raw_clean": -8,
         "exposed_mean": 81.2,
         "clean_mean": 62.55,
         "exam_maxxing_boost_pp": 18.64,
@@ -44048,19 +44862,19 @@
           "whbench"
         ],
         "raw_unfiltered_mean": 55.27,
-        "adjusted_index": 57.53,
+        "adjusted_index": 57.51,
         "adjusted_ci": [
-          55.1,
-          60.6
+          55.0,
+          60.5
         ],
         "raw_clean_mean": 55.27,
         "raw_clean_ci": [
           39.7,
           70.5
         ],
-        "raw_rank": 43,
-        "adjusted_rank": 15,
-        "raw_clean_rank": 36,
+        "raw_rank": 44,
+        "adjusted_rank": 16,
+        "raw_clean_rank": 37,
         "rank_shift_adjusted": 28,
         "rank_shift_raw_clean": 7,
         "exposed_mean": null,
@@ -44088,7 +44902,7 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 61.29,
-        "adjusted_index": 57.11,
+        "adjusted_index": 57.1,
         "adjusted_ci": [
           52.7,
           61.1
@@ -44098,9 +44912,9 @@
           44.3,
           76.9
         ],
-        "raw_rank": 27,
-        "adjusted_rank": 16,
-        "raw_clean_rank": 19,
+        "raw_rank": 28,
+        "adjusted_rank": 17,
+        "raw_clean_rank": 20,
         "rank_shift_adjusted": 11,
         "rank_shift_raw_clean": 8,
         "exposed_mean": null,
@@ -44128,7 +44942,7 @@
           "rcm-bench-1"
         ],
         "raw_unfiltered_mean": 62.99,
-        "adjusted_index": 57.05,
+        "adjusted_index": 57.04,
         "adjusted_ci": [
           54.3,
           60.3
@@ -44138,9 +44952,9 @@
           47.5,
           78.6
         ],
-        "raw_rank": 20,
-        "adjusted_rank": 17,
-        "raw_clean_rank": 12,
+        "raw_rank": 21,
+        "adjusted_rank": 18,
+        "raw_clean_rank": 13,
         "rank_shift_adjusted": 3,
         "rank_shift_raw_clean": 8,
         "exposed_mean": null,
@@ -44165,10 +44979,10 @@
           "whbench"
         ],
         "raw_unfiltered_mean": 65.98,
-        "adjusted_index": 57.01,
+        "adjusted_index": 57.03,
         "adjusted_ci": [
           54.0,
-          60.7
+          60.8
         ],
         "raw_clean_mean": 65.98,
         "raw_clean_ci": [
@@ -44176,49 +44990,12 @@
           85.3
         ],
         "raw_rank": 10,
-        "adjusted_rank": 18,
+        "adjusted_rank": 19,
         "raw_clean_rank": 6,
-        "rank_shift_adjusted": -8,
+        "rank_shift_adjusted": -9,
         "rank_shift_raw_clean": 4,
         "exposed_mean": null,
         "clean_mean": 65.98,
-        "exam_maxxing_boost_pp": null,
-        "cohort_relative_boost_pp": null,
-        "exam_signal": null,
-        "pairwise_win_rate_scores": {},
-        "includes_unverified": false
-      },
-      {
-        "model_id": "minimax-m4",
-        "name": "MiniMax-M4",
-        "open_weight": true,
-        "min_vram_gb": 80,
-        "k_clean": 3,
-        "k_exposed": 0,
-        "eligible": true,
-        "clean_benchmarks": [
-          "medcode",
-          "medscribe",
-          "mlcr-aa"
-        ],
-        "raw_unfiltered_mean": 56.41,
-        "adjusted_index": 56.94,
-        "adjusted_ci": [
-          55.1,
-          59.0
-        ],
-        "raw_clean_mean": 56.41,
-        "raw_clean_ci": [
-          33.9,
-          88.7
-        ],
-        "raw_rank": 40,
-        "adjusted_rank": 19,
-        "raw_clean_rank": 30,
-        "rank_shift_adjusted": 21,
-        "rank_shift_raw_clean": 10,
-        "exposed_mean": null,
-        "clean_mean": 56.41,
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
@@ -44240,10 +45017,10 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 64.87,
-        "adjusted_index": 56.93,
+        "adjusted_index": 56.95,
         "adjusted_ci": [
           48.8,
-          64.8
+          64.9
         ],
         "raw_clean_mean": 57.19,
         "raw_clean_ci": [
@@ -44252,11 +45029,48 @@
         ],
         "raw_rank": 13,
         "adjusted_rank": 20,
-        "raw_clean_rank": 27,
+        "raw_clean_rank": 28,
         "rank_shift_adjusted": -7,
-        "rank_shift_raw_clean": -14,
+        "rank_shift_raw_clean": -15,
         "exposed_mean": 95.55,
         "clean_mean": 57.19,
+        "exam_maxxing_boost_pp": null,
+        "cohort_relative_boost_pp": null,
+        "exam_signal": null,
+        "pairwise_win_rate_scores": {},
+        "includes_unverified": false
+      },
+      {
+        "model_id": "minimax-m4",
+        "name": "MiniMax-M4",
+        "open_weight": true,
+        "min_vram_gb": 80,
+        "k_clean": 3,
+        "k_exposed": 0,
+        "eligible": true,
+        "clean_benchmarks": [
+          "medcode",
+          "medscribe",
+          "mlcr-aa"
+        ],
+        "raw_unfiltered_mean": 56.41,
+        "adjusted_index": 56.91,
+        "adjusted_ci": [
+          55.1,
+          59.0
+        ],
+        "raw_clean_mean": 56.41,
+        "raw_clean_ci": [
+          33.9,
+          88.7
+        ],
+        "raw_rank": 41,
+        "adjusted_rank": 21,
+        "raw_clean_rank": 31,
+        "rank_shift_adjusted": 20,
+        "rank_shift_raw_clean": 10,
+        "exposed_mean": null,
+        "clean_mean": 56.41,
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
@@ -44288,19 +45102,19 @@
           "whbench"
         ],
         "raw_unfiltered_mean": 58.26,
-        "adjusted_index": 56.8,
+        "adjusted_index": 56.79,
         "adjusted_ci": [
           52.7,
-          60.9
+          60.8
         ],
         "raw_clean_mean": 58.26,
         "raw_clean_ci": [
           45.8,
           69.5
         ],
-        "raw_rank": 36,
-        "adjusted_rank": 21,
-        "raw_clean_rank": 24,
+        "raw_rank": 37,
+        "adjusted_rank": 22,
+        "raw_clean_rank": 25,
         "rank_shift_adjusted": 15,
         "rank_shift_raw_clean": 12,
         "exposed_mean": null,
@@ -44329,7 +45143,7 @@
           "rcm-bench-1"
         ],
         "raw_unfiltered_mean": 65.27,
-        "adjusted_index": 56.5,
+        "adjusted_index": 56.49,
         "adjusted_ci": [
           52.5,
           60.7
@@ -44340,10 +45154,10 @@
           74.3
         ],
         "raw_rank": 12,
-        "adjusted_rank": 22,
-        "raw_clean_rank": 33,
-        "rank_shift_adjusted": -10,
-        "rank_shift_raw_clean": -21,
+        "adjusted_rank": 23,
+        "raw_clean_rank": 34,
+        "rank_shift_adjusted": -11,
+        "rank_shift_raw_clean": -22,
         "exposed_mean": 97.65,
         "clean_mean": 54.39,
         "exam_maxxing_boost_pp": 43.26,
@@ -44372,7 +45186,7 @@
           "shanghai-medbench-v4"
         ],
         "raw_unfiltered_mean": 60.21,
-        "adjusted_index": 56.45,
+        "adjusted_index": 56.47,
         "adjusted_ci": [
           51.0,
           63.1
@@ -44382,9 +45196,9 @@
           43.6,
           68.9
         ],
-        "raw_rank": 30,
-        "adjusted_rank": 23,
-        "raw_clean_rank": 29,
+        "raw_rank": 31,
+        "adjusted_rank": 24,
+        "raw_clean_rank": 30,
         "rank_shift_adjusted": 7,
         "rank_shift_raw_clean": 1,
         "exposed_mean": 96.05,
@@ -44412,9 +45226,9 @@
           "realm-pathology"
         ],
         "raw_unfiltered_mean": 63.44,
-        "adjusted_index": 55.88,
+        "adjusted_index": 55.82,
         "adjusted_ci": [
-          49.1,
+          49.0,
           59.7
         ],
         "raw_clean_mean": 63.43,
@@ -44422,52 +45236,13 @@
           39.1,
           86.0
         ],
-        "raw_rank": 17,
-        "adjusted_rank": 24,
-        "raw_clean_rank": 10,
+        "raw_rank": 18,
+        "adjusted_rank": 25,
+        "raw_clean_rank": 11,
         "rank_shift_adjusted": -7,
         "rank_shift_raw_clean": 7,
         "exposed_mean": null,
         "clean_mean": 63.43,
-        "exam_maxxing_boost_pp": null,
-        "cohort_relative_boost_pp": null,
-        "exam_signal": null,
-        "pairwise_win_rate_scores": {},
-        "includes_unverified": false
-      },
-      {
-        "model_id": "gpt-6-2-astra",
-        "name": "GPT-6.2 Astra",
-        "open_weight": false,
-        "min_vram_gb": null,
-        "k_clean": 5,
-        "k_exposed": 0,
-        "eligible": true,
-        "clean_benchmarks": [
-          "healthbench",
-          "healthbench-professional",
-          "mlcr-aa",
-          "rcm-bench-1",
-          "realm-pathology"
-        ],
-        "raw_unfiltered_mean": 62.11,
-        "adjusted_index": 55.72,
-        "adjusted_ci": [
-          50.9,
-          61.5
-        ],
-        "raw_clean_mean": 62.11,
-        "raw_clean_ci": [
-          48.5,
-          74.8
-        ],
-        "raw_rank": 25,
-        "adjusted_rank": 25,
-        "raw_clean_rank": 16,
-        "rank_shift_adjusted": 0,
-        "rank_shift_raw_clean": 9,
-        "exposed_mean": null,
-        "clean_mean": 62.11,
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
@@ -44495,7 +45270,7 @@
         "raw_unfiltered_mean": 57.17,
         "adjusted_index": 55.69,
         "adjusted_ci": [
-          53.9,
+          53.8,
           57.4
         ],
         "raw_clean_mean": 57.17,
@@ -44503,13 +45278,52 @@
           41.4,
           71.9
         ],
-        "raw_rank": 38,
+        "raw_rank": 39,
         "adjusted_rank": 26,
-        "raw_clean_rank": 28,
-        "rank_shift_adjusted": 12,
+        "raw_clean_rank": 29,
+        "rank_shift_adjusted": 13,
         "rank_shift_raw_clean": 10,
         "exposed_mean": null,
         "clean_mean": 57.17,
+        "exam_maxxing_boost_pp": null,
+        "cohort_relative_boost_pp": null,
+        "exam_signal": null,
+        "pairwise_win_rate_scores": {},
+        "includes_unverified": false
+      },
+      {
+        "model_id": "gpt-6-2-astra",
+        "name": "GPT-6.2 Astra",
+        "open_weight": false,
+        "min_vram_gb": null,
+        "k_clean": 5,
+        "k_exposed": 0,
+        "eligible": true,
+        "clean_benchmarks": [
+          "healthbench",
+          "healthbench-professional",
+          "mlcr-aa",
+          "rcm-bench-1",
+          "realm-pathology"
+        ],
+        "raw_unfiltered_mean": 62.11,
+        "adjusted_index": 55.67,
+        "adjusted_ci": [
+          50.9,
+          61.4
+        ],
+        "raw_clean_mean": 62.11,
+        "raw_clean_ci": [
+          48.5,
+          74.8
+        ],
+        "raw_rank": 26,
+        "adjusted_rank": 27,
+        "raw_clean_rank": 17,
+        "rank_shift_adjusted": -1,
+        "rank_shift_raw_clean": 9,
+        "exposed_mean": null,
+        "clean_mean": 62.11,
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
@@ -44534,19 +45348,19 @@
           "rcm-bench-1"
         ],
         "raw_unfiltered_mean": 63.52,
-        "adjusted_index": 55.35,
+        "adjusted_index": 55.34,
         "adjusted_ci": [
           51.5,
-          59.0
+          58.9
         ],
         "raw_clean_mean": 63.52,
         "raw_clean_ci": [
           46.2,
           78.1
         ],
-        "raw_rank": 16,
-        "adjusted_rank": 27,
-        "raw_clean_rank": 9,
+        "raw_rank": 17,
+        "adjusted_rank": 28,
+        "raw_clean_rank": 10,
         "rank_shift_adjusted": -11,
         "rank_shift_raw_clean": 7,
         "exposed_mean": null,
@@ -44571,7 +45385,7 @@
           "medscribe"
         ],
         "raw_unfiltered_mean": 70.44,
-        "adjusted_index": 55.03,
+        "adjusted_index": 55.04,
         "adjusted_ci": [
           47.0,
           62.3
@@ -44582,10 +45396,10 @@
           76.7
         ],
         "raw_rank": 5,
-        "adjusted_rank": 28,
-        "raw_clean_rank": 18,
-        "rank_shift_adjusted": -23,
-        "rank_shift_raw_clean": -13,
+        "adjusted_rank": 29,
+        "raw_clean_rank": 19,
+        "rank_shift_adjusted": -24,
+        "rank_shift_raw_clean": -14,
         "exposed_mean": 83.68,
         "clean_mean": 61.31,
         "exam_maxxing_boost_pp": 22.37,
@@ -44625,9 +45439,9 @@
           49.0,
           77.5
         ],
-        "raw_rank": 19,
-        "adjusted_rank": 29,
-        "raw_clean_rank": 11,
+        "raw_rank": 20,
+        "adjusted_rank": 30,
+        "raw_clean_rank": 12,
         "rank_shift_adjusted": -10,
         "rank_shift_raw_clean": 8,
         "exposed_mean": null,
@@ -44662,7 +45476,7 @@
           "whbench"
         ],
         "raw_unfiltered_mean": 59.1,
-        "adjusted_index": 54.51,
+        "adjusted_index": 54.5,
         "adjusted_ci": [
           50.9,
           59.7
@@ -44672,9 +45486,9 @@
           47.0,
           71.4
         ],
-        "raw_rank": 33,
-        "adjusted_rank": 30,
-        "raw_clean_rank": 22,
+        "raw_rank": 34,
+        "adjusted_rank": 31,
+        "raw_clean_rank": 23,
         "rank_shift_adjusted": 3,
         "rank_shift_raw_clean": 11,
         "exposed_mean": null,
@@ -44700,7 +45514,7 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 62.48,
-        "adjusted_index": 54.26,
+        "adjusted_index": 54.27,
         "adjusted_ci": [
           46.0,
           60.2
@@ -44710,9 +45524,9 @@
           29.6,
           75.8
         ],
-        "raw_rank": 24,
-        "adjusted_rank": 31,
-        "raw_clean_rank": 37,
+        "raw_rank": 25,
+        "adjusted_rank": 32,
+        "raw_clean_rank": 38,
         "rank_shift_adjusted": -7,
         "rank_shift_raw_clean": -13,
         "exposed_mean": 93.95,
@@ -44737,7 +45551,7 @@
           "medscribe"
         ],
         "raw_unfiltered_mean": 70.08,
-        "adjusted_index": 54.25,
+        "adjusted_index": 54.27,
         "adjusted_ci": [
           46.4,
           66.7
@@ -44748,10 +45562,10 @@
           78.2
         ],
         "raw_rank": 6,
-        "adjusted_rank": 32,
-        "raw_clean_rank": 14,
-        "rank_shift_adjusted": -26,
-        "rank_shift_raw_clean": -8,
+        "adjusted_rank": 33,
+        "raw_clean_rank": 15,
+        "rank_shift_adjusted": -27,
+        "rank_shift_raw_clean": -9,
         "exposed_mean": 92.4,
         "clean_mean": 62.64,
         "exam_maxxing_boost_pp": null,
@@ -44775,10 +45589,10 @@
           "rcm-bench-1"
         ],
         "raw_unfiltered_mean": 72.31,
-        "adjusted_index": 54.02,
+        "adjusted_index": 53.99,
         "adjusted_ci": [
-          50.3,
-          59.0
+          50.4,
+          58.9
         ],
         "raw_clean_mean": 68.24,
         "raw_clean_ci": [
@@ -44786,9 +45600,9 @@
           81.8
         ],
         "raw_rank": 3,
-        "adjusted_rank": 33,
+        "adjusted_rank": 34,
         "raw_clean_rank": 3,
-        "rank_shift_adjusted": -30,
+        "rank_shift_adjusted": -31,
         "rank_shift_raw_clean": 0,
         "exposed_mean": 80.45,
         "clean_mean": 68.24,
@@ -44818,7 +45632,7 @@
         "raw_unfiltered_mean": 62.88,
         "adjusted_index": 53.98,
         "adjusted_ci": [
-          46.8,
+          46.7,
           58.7
         ],
         "raw_clean_mean": 62.88,
@@ -44826,9 +45640,9 @@
           42.4,
           80.7
         ],
-        "raw_rank": 23,
-        "adjusted_rank": 34,
-        "raw_clean_rank": 13,
+        "raw_rank": 24,
+        "adjusted_rank": 35,
+        "raw_clean_rank": 14,
         "rank_shift_adjusted": -11,
         "rank_shift_raw_clean": 10,
         "exposed_mean": null,
@@ -44855,19 +45669,19 @@
           "mlcr-aa"
         ],
         "raw_unfiltered_mean": 53.21,
-        "adjusted_index": 53.72,
+        "adjusted_index": 53.68,
         "adjusted_ci": [
           51.6,
-          56.2
+          56.0
         ],
         "raw_clean_mean": 53.21,
         "raw_clean_ci": [
           32.8,
           83.6
         ],
-        "raw_rank": 45,
-        "adjusted_rank": 35,
-        "raw_clean_rank": 38,
+        "raw_rank": 46,
+        "adjusted_rank": 36,
+        "raw_clean_rank": 39,
         "rank_shift_adjusted": 10,
         "rank_shift_raw_clean": 7,
         "exposed_mean": null,
@@ -44895,7 +45709,7 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 62.97,
-        "adjusted_index": 53.63,
+        "adjusted_index": 53.65,
         "adjusted_ci": [
           41.6,
           62.9
@@ -44905,9 +45719,9 @@
           35.3,
           72.3
         ],
-        "raw_rank": 21,
-        "adjusted_rank": 36,
-        "raw_clean_rank": 26,
+        "raw_rank": 22,
+        "adjusted_rank": 37,
+        "raw_clean_rank": 27,
         "rank_shift_adjusted": -15,
         "rank_shift_raw_clean": -5,
         "exposed_mean": 96.1,
@@ -44917,6 +45731,49 @@
         "exam_signal": null,
         "pairwise_win_rate_scores": {
           "medhelm": 58.6
+        },
+        "includes_unverified": false
+      },
+      {
+        "model_id": "gpt-5-4",
+        "name": "GPT-5.4",
+        "open_weight": false,
+        "min_vram_gb": null,
+        "k_clean": 7,
+        "k_exposed": 3,
+        "eligible": true,
+        "clean_benchmarks": [
+          "healthbench",
+          "medagentbench-v2",
+          "medcode",
+          "medhelm",
+          "medscribe",
+          "patientagentbench",
+          "physicianbench"
+        ],
+        "raw_unfiltered_mean": 63.68,
+        "adjusted_index": 53.26,
+        "adjusted_ci": [
+          48.9,
+          57.8
+        ],
+        "raw_clean_mean": 56.22,
+        "raw_clean_ci": [
+          42.1,
+          69.3
+        ],
+        "raw_rank": 16,
+        "adjusted_rank": 38,
+        "raw_clean_rank": 32,
+        "rank_shift_adjusted": -22,
+        "rank_shift_raw_clean": -16,
+        "exposed_mean": 85.99,
+        "clean_mean": 58.36,
+        "exam_maxxing_boost_pp": 27.64,
+        "cohort_relative_boost_pp": -9.06,
+        "exam_signal": "strong_generalization",
+        "pairwise_win_rate_scores": {
+          "medhelm": 43.4
         },
         "includes_unverified": false
       },
@@ -44944,7 +45801,7 @@
           "whbench"
         ],
         "raw_unfiltered_mean": 51.38,
-        "adjusted_index": 53.27,
+        "adjusted_index": 53.26,
         "adjusted_ci": [
           46.8,
           58.6
@@ -44954,10 +45811,10 @@
           38.0,
           65.2
         ],
-        "raw_rank": 49,
-        "adjusted_rank": 37,
-        "raw_clean_rank": 43,
-        "rank_shift_adjusted": 12,
+        "raw_rank": 50,
+        "adjusted_rank": 39,
+        "raw_clean_rank": 44,
+        "rank_shift_adjusted": 11,
         "rank_shift_raw_clean": 6,
         "exposed_mean": null,
         "clean_mean": 51.38,
@@ -44965,49 +45822,6 @@
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
         "pairwise_win_rate_scores": {},
-        "includes_unverified": false
-      },
-      {
-        "model_id": "gpt-5-4",
-        "name": "GPT-5.4",
-        "open_weight": false,
-        "min_vram_gb": null,
-        "k_clean": 7,
-        "k_exposed": 3,
-        "eligible": true,
-        "clean_benchmarks": [
-          "healthbench",
-          "medagentbench-v2",
-          "medcode",
-          "medhelm",
-          "medscribe",
-          "patientagentbench",
-          "physicianbench"
-        ],
-        "raw_unfiltered_mean": 63.68,
-        "adjusted_index": 53.25,
-        "adjusted_ci": [
-          48.8,
-          57.8
-        ],
-        "raw_clean_mean": 56.22,
-        "raw_clean_ci": [
-          42.1,
-          69.3
-        ],
-        "raw_rank": 15,
-        "adjusted_rank": 38,
-        "raw_clean_rank": 31,
-        "rank_shift_adjusted": -23,
-        "rank_shift_raw_clean": -16,
-        "exposed_mean": 85.99,
-        "clean_mean": 58.36,
-        "exam_maxxing_boost_pp": 27.64,
-        "cohort_relative_boost_pp": -9.06,
-        "exam_signal": "strong_generalization",
-        "pairwise_win_rate_scores": {
-          "medhelm": 43.4
-        },
         "includes_unverified": false
       },
       {
@@ -45027,7 +45841,7 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 46.4,
-        "adjusted_index": 53.09,
+        "adjusted_index": 53.08,
         "adjusted_ci": [
           44.4,
           64.7
@@ -45037,9 +45851,9 @@
           29.5,
           63.8
         ],
-        "raw_rank": 55,
-        "adjusted_rank": 39,
-        "raw_clean_rank": 52,
+        "raw_rank": 56,
+        "adjusted_rank": 40,
+        "raw_clean_rank": 53,
         "rank_shift_adjusted": 16,
         "rank_shift_raw_clean": 3,
         "exposed_mean": null,
@@ -45069,9 +45883,9 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 48.48,
-        "adjusted_index": 53.04,
+        "adjusted_index": 53.03,
         "adjusted_ci": [
-          48.8,
+          48.7,
           57.2
         ],
         "raw_clean_mean": 48.48,
@@ -45079,9 +45893,9 @@
           29.2,
           69.2
         ],
-        "raw_rank": 53,
-        "adjusted_rank": 40,
-        "raw_clean_rank": 48,
+        "raw_rank": 54,
+        "adjusted_rank": 41,
+        "raw_clean_rank": 49,
         "rank_shift_adjusted": 13,
         "rank_shift_raw_clean": 5,
         "exposed_mean": null,
@@ -45107,10 +45921,10 @@
           "rcm-bench-1"
         ],
         "raw_unfiltered_mean": 70.88,
-        "adjusted_index": 52.87,
+        "adjusted_index": 52.8,
         "adjusted_ci": [
           44.7,
-          62.1
+          61.9
         ],
         "raw_clean_mean": 55.67,
         "raw_clean_ci": [
@@ -45118,10 +45932,10 @@
           71.0
         ],
         "raw_rank": 4,
-        "adjusted_rank": 41,
-        "raw_clean_rank": 34,
-        "rank_shift_adjusted": -37,
-        "rank_shift_raw_clean": -30,
+        "adjusted_rank": 42,
+        "raw_clean_rank": 35,
+        "rank_shift_adjusted": -38,
+        "rank_shift_raw_clean": -31,
         "exposed_mean": 90.09,
         "clean_mean": 55.67,
         "exam_maxxing_boost_pp": 34.42,
@@ -45145,9 +45959,9 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 53.07,
-        "adjusted_index": 52.63,
+        "adjusted_index": 52.65,
         "adjusted_ci": [
-          42.3,
+          42.4,
           63.4
         ],
         "raw_clean_mean": 53.07,
@@ -45155,9 +45969,9 @@
           27.3,
           78.9
         ],
-        "raw_rank": 46,
-        "adjusted_rank": 42,
-        "raw_clean_rank": 39,
+        "raw_rank": 47,
+        "adjusted_rank": 43,
+        "raw_clean_rank": 40,
         "rank_shift_adjusted": 4,
         "rank_shift_raw_clean": 7,
         "exposed_mean": null,
@@ -45182,7 +45996,7 @@
           "patientagentbench"
         ],
         "raw_unfiltered_mean": 49.12,
-        "adjusted_index": 52.5,
+        "adjusted_index": 52.52,
         "adjusted_ci": [
           46.5,
           57.2
@@ -45192,9 +46006,9 @@
           24.5,
           68.0
         ],
-        "raw_rank": 51,
-        "adjusted_rank": 43,
-        "raw_clean_rank": 45,
+        "raw_rank": 52,
+        "adjusted_rank": 44,
+        "raw_clean_rank": 46,
         "rank_shift_adjusted": 8,
         "rank_shift_raw_clean": 6,
         "exposed_mean": null,
@@ -45224,7 +46038,7 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 52.63,
-        "adjusted_index": 51.63,
+        "adjusted_index": 51.62,
         "adjusted_ci": [
           44.8,
           60.8
@@ -45234,9 +46048,9 @@
           36.9,
           68.2
         ],
-        "raw_rank": 47,
-        "adjusted_rank": 44,
-        "raw_clean_rank": 40,
+        "raw_rank": 48,
+        "adjusted_rank": 45,
+        "raw_clean_rank": 41,
         "rank_shift_adjusted": 3,
         "rank_shift_raw_clean": 7,
         "exposed_mean": null,
@@ -45264,19 +46078,19 @@
           "rcm-bench-1"
         ],
         "raw_unfiltered_mean": 58.59,
-        "adjusted_index": 51.55,
+        "adjusted_index": 51.57,
         "adjusted_ci": [
           43.7,
-          58.8
+          58.9
         ],
         "raw_clean_mean": 52.46,
         "raw_clean_ci": [
           30.8,
           72.7
         ],
-        "raw_rank": 35,
-        "adjusted_rank": 45,
-        "raw_clean_rank": 41,
+        "raw_rank": 36,
+        "adjusted_rank": 46,
+        "raw_clean_rank": 42,
         "rank_shift_adjusted": -10,
         "rank_shift_raw_clean": -6,
         "exposed_mean": 95.4,
@@ -45304,7 +46118,7 @@
           "protege-dermatology"
         ],
         "raw_unfiltered_mean": 47.05,
-        "adjusted_index": 51.47,
+        "adjusted_index": 51.43,
         "adjusted_ci": [
           47.5,
           55.8
@@ -45314,9 +46128,9 @@
           27.5,
           67.5
         ],
-        "raw_rank": 54,
-        "adjusted_rank": 46,
-        "raw_clean_rank": 51,
+        "raw_rank": 55,
+        "adjusted_rank": 47,
+        "raw_clean_rank": 52,
         "rank_shift_adjusted": 8,
         "rank_shift_raw_clean": 3,
         "exposed_mean": null,
@@ -45344,19 +46158,19 @@
           "whbench"
         ],
         "raw_unfiltered_mean": 56.11,
-        "adjusted_index": 51.38,
+        "adjusted_index": 51.37,
         "adjusted_ci": [
           42.8,
-          58.5
+          58.4
         ],
         "raw_clean_mean": 56.11,
         "raw_clean_ci": [
           35.7,
           77.4
         ],
-        "raw_rank": 41,
-        "adjusted_rank": 47,
-        "raw_clean_rank": 32,
+        "raw_rank": 42,
+        "adjusted_rank": 48,
+        "raw_clean_rank": 33,
         "rank_shift_adjusted": -6,
         "rank_shift_raw_clean": 9,
         "exposed_mean": null,
@@ -45383,19 +46197,19 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 43.43,
-        "adjusted_index": 51.3,
+        "adjusted_index": 51.28,
         "adjusted_ci": [
-          42.5,
-          57.1
+          42.4,
+          57.2
         ],
         "raw_clean_mean": 43.43,
         "raw_clean_ci": [
           25.5,
           66.8
         ],
-        "raw_rank": 58,
-        "adjusted_rank": 48,
-        "raw_clean_rank": 54,
+        "raw_rank": 59,
+        "adjusted_rank": 49,
+        "raw_clean_rank": 55,
         "rank_shift_adjusted": 10,
         "rank_shift_raw_clean": 4,
         "exposed_mean": null,
@@ -45424,19 +46238,19 @@
           "rcm-bench-1"
         ],
         "raw_unfiltered_mean": 57.12,
-        "adjusted_index": 51.03,
+        "adjusted_index": 51.0,
         "adjusted_ci": [
           46.3,
-          55.1
+          55.0
         ],
         "raw_clean_mean": 47.38,
         "raw_clean_ci": [
           24.9,
           67.5
         ],
-        "raw_rank": 39,
-        "adjusted_rank": 49,
-        "raw_clean_rank": 50,
+        "raw_rank": 40,
+        "adjusted_rank": 50,
+        "raw_clean_rank": 51,
         "rank_shift_adjusted": -10,
         "rank_shift_raw_clean": -11,
         "exposed_mean": 91.2,
@@ -45462,19 +46276,19 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 58.0,
-        "adjusted_index": 48.63,
+        "adjusted_index": 48.64,
         "adjusted_ci": [
           35.2,
-          63.4
+          63.5
         ],
         "raw_clean_mean": 48.87,
         "raw_clean_ci": [
           22.7,
           75.1
         ],
-        "raw_rank": 37,
-        "adjusted_rank": 50,
-        "raw_clean_rank": 46,
+        "raw_rank": 38,
+        "adjusted_rank": 51,
+        "raw_clean_rank": 47,
         "rank_shift_adjusted": -13,
         "rank_shift_raw_clean": -9,
         "exposed_mean": 94.55,
@@ -45500,19 +46314,19 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 48.65,
-        "adjusted_index": 48.31,
+        "adjusted_index": 48.33,
         "adjusted_ci": [
           43.6,
-          52.8
+          52.9
         ],
         "raw_clean_mean": 48.65,
         "raw_clean_ci": [
           27.6,
           68.7
         ],
-        "raw_rank": 52,
-        "adjusted_rank": 51,
-        "raw_clean_rank": 47,
+        "raw_rank": 53,
+        "adjusted_rank": 52,
+        "raw_clean_rank": 48,
         "rank_shift_adjusted": 1,
         "rank_shift_raw_clean": 5,
         "exposed_mean": null,
@@ -45540,7 +46354,7 @@
           "rcm-bench-1"
         ],
         "raw_unfiltered_mean": 55.27,
-        "adjusted_index": 45.48,
+        "adjusted_index": 45.5,
         "adjusted_ci": [
           37.0,
           54.7
@@ -45550,9 +46364,9 @@
           31.0,
           74.4
         ],
-        "raw_rank": 42,
-        "adjusted_rank": 52,
-        "raw_clean_rank": 35,
+        "raw_rank": 43,
+        "adjusted_rank": 53,
+        "raw_clean_rank": 36,
         "rank_shift_adjusted": -10,
         "rank_shift_raw_clean": 7,
         "exposed_mean": null,
@@ -45579,19 +46393,19 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 43.45,
-        "adjusted_index": 45.32,
+        "adjusted_index": 45.3,
         "adjusted_ci": [
-          36.1,
-          53.7
+          36.0,
+          53.8
         ],
         "raw_clean_mean": 37.56,
         "raw_clean_ci": [
           23.4,
           61.4
         ],
-        "raw_rank": 57,
-        "adjusted_rank": 53,
-        "raw_clean_rank": 57,
+        "raw_rank": 58,
+        "adjusted_rank": 54,
+        "raw_clean_rank": 58,
         "rank_shift_adjusted": 4,
         "rank_shift_raw_clean": 0,
         "exposed_mean": null,
@@ -45617,7 +46431,7 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 45.29,
-        "adjusted_index": 44.97,
+        "adjusted_index": 44.99,
         "adjusted_ci": [
           31.1,
           58.6
@@ -45627,9 +46441,9 @@
           17.7,
           71.1
         ],
-        "raw_rank": 56,
-        "adjusted_rank": 54,
-        "raw_clean_rank": 53,
+        "raw_rank": 57,
+        "adjusted_rank": 55,
+        "raw_clean_rank": 54,
         "rank_shift_adjusted": 2,
         "rank_shift_raw_clean": 3,
         "exposed_mean": null,
@@ -45658,19 +46472,19 @@
           "shanghai-medbench-v4"
         ],
         "raw_unfiltered_mean": 58.75,
-        "adjusted_index": 42.67,
+        "adjusted_index": 42.69,
         "adjusted_ci": [
           32.7,
-          52.6
+          52.7
         ],
         "raw_clean_mean": 42.98,
         "raw_clean_ci": [
           25.5,
           57.6
         ],
-        "raw_rank": 34,
-        "adjusted_rank": 55,
-        "raw_clean_rank": 55,
+        "raw_rank": 35,
+        "adjusted_rank": 56,
+        "raw_clean_rank": 56,
         "rank_shift_adjusted": -21,
         "rank_shift_raw_clean": -21,
         "exposed_mean": 80.82,
@@ -45698,7 +46512,7 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 60.96,
-        "adjusted_index": 41.83,
+        "adjusted_index": 41.84,
         "adjusted_ci": [
           30.4,
           53.1
@@ -45708,9 +46522,9 @@
           12.9,
           53.1
         ],
-        "raw_rank": 28,
-        "adjusted_rank": 56,
-        "raw_clean_rank": 58,
+        "raw_rank": 29,
+        "adjusted_rank": 57,
+        "raw_clean_rank": 59,
         "rank_shift_adjusted": -28,
         "rank_shift_raw_clean": -30,
         "exposed_mean": 79.96,
@@ -45738,7 +46552,7 @@
           "medscribe"
         ],
         "raw_unfiltered_mean": 59.11,
-        "adjusted_index": 41.25,
+        "adjusted_index": 41.26,
         "adjusted_ci": [
           27.7,
           51.3
@@ -45748,9 +46562,9 @@
           31.0,
           71.8
         ],
-        "raw_rank": 32,
-        "adjusted_rank": 57,
-        "raw_clean_rank": 49,
+        "raw_rank": 33,
+        "adjusted_rank": 58,
+        "raw_clean_rank": 50,
         "rank_shift_adjusted": -25,
         "rank_shift_raw_clean": -17,
         "exposed_mean": 83.42,
@@ -45777,7 +46591,7 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 54.78,
-        "adjusted_index": 36.69,
+        "adjusted_index": 36.7,
         "adjusted_ci": [
           14.0,
           55.2
@@ -45787,9 +46601,9 @@
           13.7,
           68.3
         ],
-        "raw_rank": 44,
-        "adjusted_rank": 58,
-        "raw_clean_rank": 56,
+        "raw_rank": 45,
+        "adjusted_rank": 59,
+        "raw_clean_rank": 57,
         "rank_shift_adjusted": -14,
         "rank_shift_raw_clean": -12,
         "exposed_mean": 95.6,
@@ -45813,7 +46627,7 @@
           "medscribe"
         ],
         "raw_unfiltered_mean": 60.56,
-        "adjusted_index": 50.54,
+        "adjusted_index": 50.55,
         "adjusted_ci": null,
         "raw_clean_mean": 60.56,
         "raw_clean_ci": null,
@@ -45843,7 +46657,7 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 62.53,
-        "adjusted_index": 57.85,
+        "adjusted_index": 57.87,
         "adjusted_ci": null,
         "raw_clean_mean": 47.85,
         "raw_clean_ci": null,
@@ -45873,7 +46687,7 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 33.0,
-        "adjusted_index": 43.0,
+        "adjusted_index": 43.02,
         "adjusted_ci": null,
         "raw_clean_mean": 33.0,
         "raw_clean_ci": null,
@@ -45903,7 +46717,7 @@
           "medscribe"
         ],
         "raw_unfiltered_mean": 79.04,
-        "adjusted_index": 59.9,
+        "adjusted_index": 59.91,
         "adjusted_ci": null,
         "raw_clean_mean": 70.41,
         "raw_clean_ci": null,
@@ -45933,7 +46747,7 @@
           "patientagentbench"
         ],
         "raw_unfiltered_mean": 52.2,
-        "adjusted_index": 53.7,
+        "adjusted_index": 53.72,
         "adjusted_ci": null,
         "raw_clean_mean": 63.3,
         "raw_clean_ci": null,
@@ -45963,7 +46777,7 @@
           "medscribe"
         ],
         "raw_unfiltered_mean": 65.08,
-        "adjusted_index": 54.12,
+        "adjusted_index": 54.13,
         "adjusted_ci": null,
         "raw_clean_mean": 65.08,
         "raw_clean_ci": null,
@@ -45993,7 +46807,7 @@
           "medscribe"
         ],
         "raw_unfiltered_mean": 65.62,
-        "adjusted_index": 54.75,
+        "adjusted_index": 54.76,
         "adjusted_ci": null,
         "raw_clean_mean": 65.62,
         "raw_clean_ci": null,
@@ -46023,7 +46837,7 @@
           "medscribe"
         ],
         "raw_unfiltered_mean": 56.04,
-        "adjusted_index": 44.12,
+        "adjusted_index": 44.14,
         "adjusted_ci": null,
         "raw_clean_mean": 56.04,
         "raw_clean_ci": null,
@@ -46053,7 +46867,7 @@
           "medscribe"
         ],
         "raw_unfiltered_mean": 56.59,
-        "adjusted_index": 45.34,
+        "adjusted_index": 45.35,
         "adjusted_ci": null,
         "raw_clean_mean": 56.59,
         "raw_clean_ci": null,
@@ -46083,7 +46897,7 @@
           "medagentbench-v2"
         ],
         "raw_unfiltered_mean": 54.37,
-        "adjusted_index": 22.35,
+        "adjusted_index": 22.36,
         "adjusted_ci": null,
         "raw_clean_mean": 25.78,
         "raw_clean_ci": null,
@@ -46113,7 +46927,7 @@
           "medscribe"
         ],
         "raw_unfiltered_mean": 63.17,
-        "adjusted_index": 52.17,
+        "adjusted_index": 52.18,
         "adjusted_ci": null,
         "raw_clean_mean": 63.17,
         "raw_clean_ci": null,
@@ -46143,7 +46957,7 @@
           "medscribe"
         ],
         "raw_unfiltered_mean": 66.77,
-        "adjusted_index": 55.95,
+        "adjusted_index": 55.96,
         "adjusted_ci": null,
         "raw_clean_mean": 66.77,
         "raw_clean_ci": null,
@@ -46173,7 +46987,7 @@
           "medscribe"
         ],
         "raw_unfiltered_mean": 69.7,
-        "adjusted_index": 58.9,
+        "adjusted_index": 58.91,
         "adjusted_ci": null,
         "raw_clean_mean": 69.7,
         "raw_clean_ci": null,
@@ -46203,7 +47017,7 @@
           "medscribe"
         ],
         "raw_unfiltered_mean": 62.21,
-        "adjusted_index": 40.95,
+        "adjusted_index": 40.97,
         "adjusted_ci": null,
         "raw_clean_mean": 51.47,
         "raw_clean_ci": null,
@@ -46233,7 +47047,7 @@
           "patientagentbench"
         ],
         "raw_unfiltered_mean": 43.12,
-        "adjusted_index": 47.04,
+        "adjusted_index": 47.06,
         "adjusted_ci": null,
         "raw_clean_mean": 43.12,
         "raw_clean_ci": null,
@@ -46263,7 +47077,7 @@
           "mlcr-aa"
         ],
         "raw_unfiltered_mean": 39.72,
-        "adjusted_index": 50.5,
+        "adjusted_index": 50.34,
         "adjusted_ci": null,
         "raw_clean_mean": 39.72,
         "raw_clean_ci": null,
@@ -46281,20 +47095,20 @@
         "includes_unverified": false
       },
       {
-        "model_id": "gpt-6-3-astra",
-        "name": "GPT-6.3 Astra",
-        "open_weight": false,
+        "model_id": "deepseek-v4-1-flash-1214",
+        "name": "DeepSeek V4.1 Flash (1214)",
+        "open_weight": true,
         "min_vram_gb": null,
         "k_clean": 1,
         "k_exposed": 0,
         "eligible": false,
         "clean_benchmarks": [
-          "medscribe"
+          "mlcr-aa"
         ],
-        "raw_unfiltered_mean": 88.54,
-        "adjusted_index": 58.87,
+        "raw_unfiltered_mean": 32.2,
+        "adjusted_index": 55.43,
         "adjusted_ci": null,
-        "raw_clean_mean": 88.54,
+        "raw_clean_mean": 32.2,
         "raw_clean_ci": null,
         "raw_rank": null,
         "adjusted_rank": null,
@@ -46302,7 +47116,7 @@
         "rank_shift_adjusted": null,
         "rank_shift_raw_clean": null,
         "exposed_mean": null,
-        "clean_mean": 88.54,
+        "clean_mean": 32.2,
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
@@ -46321,7 +47135,7 @@
           "meddm-bench"
         ],
         "raw_unfiltered_mean": 80.09,
-        "adjusted_index": 54.31,
+        "adjusted_index": 54.33,
         "adjusted_ci": null,
         "raw_clean_mean": 72.63,
         "raw_clean_ci": null,
@@ -46350,7 +47164,7 @@
           "meddm-bench"
         ],
         "raw_unfiltered_mean": 72.98,
-        "adjusted_index": 54.66,
+        "adjusted_index": 54.68,
         "adjusted_ci": null,
         "raw_clean_mean": 72.98,
         "raw_clean_ci": null,
@@ -46379,7 +47193,7 @@
           "healthbench"
         ],
         "raw_unfiltered_mean": 68.88,
-        "adjusted_index": 42.21,
+        "adjusted_index": 42.23,
         "adjusted_ci": null,
         "raw_clean_mean": 39.91,
         "raw_clean_ci": null,
@@ -46408,7 +47222,7 @@
           "medhelm"
         ],
         "raw_unfiltered_mean": 60.44,
-        "adjusted_index": 29.13,
+        "adjusted_index": 29.14,
         "adjusted_ci": null,
         "raw_clean_mean": 30.0,
         "raw_clean_ci": null,
@@ -46439,7 +47253,7 @@
           "meddm-bench"
         ],
         "raw_unfiltered_mean": 69.7,
-        "adjusted_index": 51.38,
+        "adjusted_index": 51.4,
         "adjusted_ci": null,
         "raw_clean_mean": 69.7,
         "raw_clean_ci": null,
@@ -46450,6 +47264,64 @@
         "rank_shift_raw_clean": null,
         "exposed_mean": null,
         "clean_mean": 69.7,
+        "exam_maxxing_boost_pp": null,
+        "cohort_relative_boost_pp": null,
+        "exam_signal": null,
+        "pairwise_win_rate_scores": {},
+        "includes_unverified": false
+      },
+      {
+        "model_id": "mistral-5-flash",
+        "name": "Mistral 5 Flash",
+        "open_weight": false,
+        "min_vram_gb": null,
+        "k_clean": 1,
+        "k_exposed": 0,
+        "eligible": false,
+        "clean_benchmarks": [
+          "mlcr-aa"
+        ],
+        "raw_unfiltered_mean": 30.6,
+        "adjusted_index": 53.83,
+        "adjusted_ci": null,
+        "raw_clean_mean": 30.6,
+        "raw_clean_ci": null,
+        "raw_rank": null,
+        "adjusted_rank": null,
+        "raw_clean_rank": null,
+        "rank_shift_adjusted": null,
+        "rank_shift_raw_clean": null,
+        "exposed_mean": null,
+        "clean_mean": 30.6,
+        "exam_maxxing_boost_pp": null,
+        "cohort_relative_boost_pp": null,
+        "exam_signal": null,
+        "pairwise_win_rate_scores": {},
+        "includes_unverified": false
+      },
+      {
+        "model_id": "muse-glimmer-1-5",
+        "name": "Muse Glimmer 1.5",
+        "open_weight": false,
+        "min_vram_gb": null,
+        "k_clean": 1,
+        "k_exposed": 0,
+        "eligible": false,
+        "clean_benchmarks": [
+          "mlcr-aa"
+        ],
+        "raw_unfiltered_mean": 23.3,
+        "adjusted_index": 46.53,
+        "adjusted_ci": null,
+        "raw_clean_mean": 23.3,
+        "raw_clean_ci": null,
+        "raw_rank": null,
+        "adjusted_rank": null,
+        "raw_clean_rank": null,
+        "rank_shift_adjusted": null,
+        "rank_shift_raw_clean": null,
+        "exposed_mean": null,
+        "clean_mean": 23.3,
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
@@ -46468,7 +47340,7 @@
           "medhelm"
         ],
         "raw_unfiltered_mean": 66.0,
-        "adjusted_index": 65.13,
+        "adjusted_index": 65.14,
         "adjusted_ci": null,
         "raw_clean_mean": 66.0,
         "raw_clean_ci": null,
@@ -46499,7 +47371,7 @@
           "healthbench"
         ],
         "raw_unfiltered_mean": 62.96,
-        "adjusted_index": 22.02,
+        "adjusted_index": 22.04,
         "adjusted_ci": null,
         "raw_clean_mean": 19.72,
         "raw_clean_ci": null,
@@ -46528,7 +47400,7 @@
           "rcm-bench-1"
         ],
         "raw_unfiltered_mean": 85.96,
-        "adjusted_index": 53.16,
+        "adjusted_index": 53.17,
         "adjusted_ci": null,
         "raw_clean_mean": 85.96,
         "raw_clean_ci": null,
@@ -46762,6 +47634,60 @@
         "includes_unverified": false
       },
       {
+        "model_id": "gemini-decision-2",
+        "name": "Gemini Decision 2",
+        "open_weight": false,
+        "min_vram_gb": null,
+        "k_clean": 0,
+        "k_exposed": 0,
+        "eligible": false,
+        "clean_benchmarks": [],
+        "raw_unfiltered_mean": null,
+        "adjusted_index": null,
+        "adjusted_ci": null,
+        "raw_clean_mean": null,
+        "raw_clean_ci": null,
+        "raw_rank": null,
+        "adjusted_rank": null,
+        "raw_clean_rank": null,
+        "rank_shift_adjusted": null,
+        "rank_shift_raw_clean": null,
+        "exposed_mean": null,
+        "clean_mean": null,
+        "exam_maxxing_boost_pp": null,
+        "cohort_relative_boost_pp": null,
+        "exam_signal": null,
+        "pairwise_win_rate_scores": {},
+        "includes_unverified": false
+      },
+      {
+        "model_id": "gemini-helium",
+        "name": "Gemini Helium",
+        "open_weight": false,
+        "min_vram_gb": null,
+        "k_clean": 0,
+        "k_exposed": 0,
+        "eligible": false,
+        "clean_benchmarks": [],
+        "raw_unfiltered_mean": null,
+        "adjusted_index": null,
+        "adjusted_ci": null,
+        "raw_clean_mean": null,
+        "raw_clean_ci": null,
+        "raw_rank": null,
+        "adjusted_rank": null,
+        "raw_clean_rank": null,
+        "rank_shift_adjusted": null,
+        "rank_shift_raw_clean": null,
+        "exposed_mean": null,
+        "clean_mean": null,
+        "exam_maxxing_boost_pp": null,
+        "cohort_relative_boost_pp": null,
+        "exam_signal": null,
+        "pairwise_win_rate_scores": {},
+        "includes_unverified": false
+      },
+      {
         "model_id": "gemma-3-27b",
         "name": "Gemma 3 27B",
         "open_weight": true,
@@ -46781,6 +47707,33 @@
         "rank_shift_adjusted": null,
         "rank_shift_raw_clean": null,
         "exposed_mean": 69.46,
+        "clean_mean": null,
+        "exam_maxxing_boost_pp": null,
+        "cohort_relative_boost_pp": null,
+        "exam_signal": null,
+        "pairwise_win_rate_scores": {},
+        "includes_unverified": false
+      },
+      {
+        "model_id": "koa-decisions-preview",
+        "name": "Koa Decisions (Preview)",
+        "open_weight": false,
+        "min_vram_gb": null,
+        "k_clean": 0,
+        "k_exposed": 0,
+        "eligible": false,
+        "clean_benchmarks": [],
+        "raw_unfiltered_mean": null,
+        "adjusted_index": null,
+        "adjusted_ci": null,
+        "raw_clean_mean": null,
+        "raw_clean_ci": null,
+        "raw_rank": null,
+        "adjusted_rank": null,
+        "raw_clean_rank": null,
+        "rank_shift_adjusted": null,
+        "rank_shift_raw_clean": null,
+        "exposed_mean": null,
         "clean_mean": null,
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
@@ -46901,6 +47854,33 @@
         "name": "Microsoft-Decision-1.1",
         "open_weight": false,
         "min_vram_gb": null,
+        "k_clean": 0,
+        "k_exposed": 0,
+        "eligible": false,
+        "clean_benchmarks": [],
+        "raw_unfiltered_mean": null,
+        "adjusted_index": null,
+        "adjusted_ci": null,
+        "raw_clean_mean": null,
+        "raw_clean_ci": null,
+        "raw_rank": null,
+        "adjusted_rank": null,
+        "raw_clean_rank": null,
+        "rank_shift_adjusted": null,
+        "rank_shift_raw_clean": null,
+        "exposed_mean": null,
+        "clean_mean": null,
+        "exam_maxxing_boost_pp": null,
+        "cohort_relative_boost_pp": null,
+        "exam_signal": null,
+        "pairwise_win_rate_scores": {},
+        "includes_unverified": false
+      },
+      {
+        "model_id": "nemotron-3-5-decision",
+        "name": "Nemotron 3.5 Decision",
+        "open_weight": true,
+        "min_vram_gb": 16,
         "k_clean": 0,
         "k_exposed": 0,
         "eligible": false,

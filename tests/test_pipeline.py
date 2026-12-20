@@ -96,9 +96,9 @@ def test_real_registry_tiers_and_end_to_end_build(tmp_path: Path) -> None:
 
     reg = load_registry(REGISTRY_DIR)
     assert len(reg.benchmarks) == 38
-    assert len(reg.backlog_benchmarks) == 25
-    assert len(reg.models) == 105
-    assert len(reg.scores) == 523
+    assert len(reg.backlog_benchmarks) == 26
+    assert len(reg.models) == 112
+    assert len(reg.scores) == 528
     assert len(reg.discrepancies) == 6
     assert len(reg.disputes) == 0
     assert len(reg.claims_vs_replications) == 8
@@ -208,7 +208,7 @@ def test_real_registry_tiers_and_end_to_end_build(tmp_path: Path) -> None:
     compiled_json = json.loads(compiled_bytes.decode("utf-8"))
     assert compiled_json["meta"]["site_url"] == "https://medbenchaudit.org"
     assert len(compiled_json["benchmarks"]) == 38
-    assert len(compiled_json["backlog_benchmarks"]) == 25
+    assert len(compiled_json["backlog_benchmarks"]) == 26
     assert compiled_json["meta"]["data_status"] == "verified"
     assert compiled_json["meta"]["verification"]["benchmarks_unverified"] == 0
     assert compiled_json["meta"]["verification"]["models_unverified"] == 0
@@ -405,7 +405,7 @@ def test_verify_citations_and_signoff_mock_transport_read_only(tmp_path: Path) -
         sig = generate_signoff(REGISTRY_DIR, out_path=out_sig, client=mock_client)
 
     assert out_cit.exists() and out_sig.exists()
-    assert summary["benchmarks"] == 63
+    assert summary["benchmarks"] == 64
     assert summary["homonyms"] >= 1
     assert sig["benchmarks"] == 38
     assert sig["mismatches"] > 0
@@ -415,7 +415,7 @@ def test_verify_citations_and_signoff_mock_transport_read_only(tmp_path: Path) -
     assert "`PUBLIC_LEAK_CAP`" in sig_text
     assert "Noise Ceiling:" in sig_text
     assert "| Axis | Weight | Score | Risk | Evidence URLs | Rationale |" in sig_text
-    assert "## Flagship Model Metadata Sign-Off (105 Active Models)" in sig_text
+    assert "## Flagship Model Metadata Sign-Off (112 Active Models)" in sig_text
     assert sig["strict_breakdown"]["benchmarks"] == 0
     assert sig["strict_breakdown"]["models"] == 0
 

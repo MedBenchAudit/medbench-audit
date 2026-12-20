@@ -3,15 +3,15 @@
   "engine_version": "3.0.0-rc.1",
   "data_as_of": "2026-12-13",
   "contamination_split": {
-    "total_scores": 523,
+    "total_scores": 528,
     "counts": {
       "prospective": 242,
-      "retrospective": 281,
+      "retrospective": 286,
       "unknown": 0
     },
     "percentages": {
-      "prospective": 46.27,
-      "retrospective": 53.73,
+      "prospective": 45.83,
+      "retrospective": 54.17,
       "unknown": 0.0
     }
   },
@@ -386,15 +386,15 @@
       "sample_size_n": null,
       "mde_80_pp": null,
       "power_tier": null,
-      "n_scored_models": 18,
-      "top_k_iqr": 6.935,
+      "n_scored_models": 22,
+      "top_k_iqr": 5.9725,
       "ceiling_headroom_pp": 56.11,
       "saturation_velocity_pp_per_quarter": null,
       "prospective_score_count": 0,
-      "retrospective_score_count": 18,
+      "retrospective_score_count": 22,
       "unknown_window_score_count": 0,
       "evidence_tier_counts": {
-        "A": 0,
+        "A": 4,
         "B": 18,
         "C": 0,
         "D": 0
@@ -506,16 +506,16 @@
       "sample_size_n": 525,
       "mde_80_pp": null,
       "power_tier": null,
-      "n_scored_models": 33,
+      "n_scored_models": 34,
       "top_k_iqr": 2.75,
       "ceiling_headroom_pp": 24.91,
       "saturation_velocity_pp_per_quarter": null,
       "prospective_score_count": 1,
-      "retrospective_score_count": 43,
+      "retrospective_score_count": 44,
       "unknown_window_score_count": 0,
       "evidence_tier_counts": {
         "A": 10,
-        "B": 33,
+        "B": 34,
         "C": 1,
         "D": 0
       }
@@ -1396,11 +1396,11 @@
       "medmcqa": null,
       "medqa-usmle": -0.3143,
       "medr-bench": null,
-      "medscribe": 0.3508,
+      "medscribe": 0.3607,
       "medxpertqa-mm": null,
       "medxpertqa-text": null,
       "metamedqa": null,
-      "mlcr-aa": 0.4093,
+      "mlcr-aa": 0.3812,
       "mmlu-professional-medicine": null,
       "patientagentbench": null,
       "physicianbench": 0.4441,
@@ -1720,7 +1720,7 @@
       "healthadminbench": 0.3095,
       "healthbench": 0.381,
       "healthbench-hard": null,
-      "healthbench-professional": 0.3508,
+      "healthbench-professional": 0.3607,
       "kormedmcqa": 0.7,
       "medagentbench-v2": 0.0092,
       "medcode": 0.3842,
@@ -1733,7 +1733,7 @@
       "medxpertqa-mm": 0.5,
       "medxpertqa-text": 0.5,
       "metamedqa": null,
-      "mlcr-aa": 0.0973,
+      "mlcr-aa": 0.0547,
       "mmlu-professional-medicine": null,
       "patientagentbench": 0.4286,
       "physicianbench": 0.7691,
@@ -1868,7 +1868,7 @@
       "healthadminbench": 0.7,
       "healthbench": -0.0857,
       "healthbench-hard": null,
-      "healthbench-professional": 0.4093,
+      "healthbench-professional": 0.3812,
       "kormedmcqa": 0.5,
       "medagentbench-v2": null,
       "medcode": 0.4559,
@@ -1877,7 +1877,7 @@
       "medmcqa": null,
       "medqa-usmle": 0.4,
       "medr-bench": null,
-      "medscribe": 0.0973,
+      "medscribe": 0.0547,
       "medxpertqa-mm": null,
       "medxpertqa-text": null,
       "metamedqa": null,
@@ -2228,7 +2228,7 @@
   },
   "latent_factor_pca": {
     "pca_status": "insufficient_density",
-    "n_models": 87,
+    "n_models": 90,
     "n_benchmarks": 32,
     "benchmarks": [
       "agentclinic",
@@ -2266,8 +2266,8 @@
     ],
     "explained_variance_ratio": [],
     "loadings": {},
-    "imputed_cell_fraction": 0.8193,
-    "reason": "Imputed missingness (81.9%) exceeds maximum threshold (30.0%); PCA loadings suppressed to avoid zero-imputation artifacts."
+    "imputed_cell_fraction": 0.8236,
+    "reason": "Imputed missingness (82.4%) exceeds maximum threshold (30.0%); PCA loadings suppressed to avoid zero-imputation artifacts."
   },
   "dense_core_pca": {
     "pca_status": "ok",

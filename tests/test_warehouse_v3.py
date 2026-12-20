@@ -32,8 +32,8 @@ def test_v3_star_schema_warehouse_psychometrics_dq_and_manifests(tmp_path: Path)
 
     expected_counts = {
         "dim_benchmarks": 38,
-        "dim_models": 105,
-        "fact_scores": 523,
+        "dim_models": 112,
+        "fact_scores": 528,
         "fact_claims_vs_replications": 8,
     }
     tables_csv: dict[str, list[dict[str, str]]] = {}
@@ -65,7 +65,7 @@ def test_v3_star_schema_warehouse_psychometrics_dq_and_manifests(tmp_path: Path)
     # Strict referential integrity across foreign keys
     valid_models = {r["model_id"] for r in tables_csv["dim_models"]}
     valid_benches = {r["benchmark_slug"] for r in tables_csv["dim_benchmarks"]}
-    assert len(valid_models) == 105
+    assert len(valid_models) == 112
     assert len(valid_benches) == 38
 
     for tname in ("fact_scores", "fact_claims_vs_replications", "fact_failure_modes"):
@@ -130,7 +130,7 @@ def test_v3_star_schema_warehouse_psychometrics_dq_and_manifests(tmp_path: Path)
 
     # Decision inputs integrity: decision_inputs.json
     dec = json.loads((v3 / "decision_inputs.json").read_text(encoding="utf-8"))
-    assert len(dec["candidates"]) == 105
+    assert len(dec["candidates"]) == 112
     assert len(dec["fixed_ideal_defaults"]) == 5
     for win_map in dec["bootstrap_win_probabilities"].values():
         assert len(win_map) >= 40
@@ -144,13 +144,13 @@ def test_v3_star_schema_warehouse_psychometrics_dq_and_manifests(tmp_path: Path)
     assert all(
         chk["passed"] and chk["violations"] == 0 for chk in dq["foreign_key_checks"].values()
     )
-    assert sum(dq["evidence_tier_distribution"].values()) == 523
+    assert sum(dq["evidence_tier_distribution"].values()) == 528
 
     sdiff = json.loads((v3 / "snapshot_diff.json").read_text(encoding="utf-8"))
     assert sdiff["baseline_version"] == "2.0.1"
     assert len(sdiff["benchmarks_added"]) == 12
-    assert len(sdiff["models_added"]) == 66
-    assert sdiff["score_delta"] == 323
+    assert len(sdiff["models_added"]) == 73
+    assert sdiff["score_delta"] == 328
     assert sdiff["open_weight_ranked_delta"] >= 5
     assert sdiff["claims_vs_replications_added"] == 8
 
@@ -163,13 +163,13 @@ def test_v3_star_schema_warehouse_psychometrics_dq_and_manifests(tmp_path: Path)
     assert idx_v3["endpoints"]["decision_classifiers"] == "/api/v3/decision_classifiers.json"
 
     dc_payload = json.loads((v3 / "decision_classifiers.json").read_text(encoding="utf-8"))
-    assert dc_payload["count"] == 21
-    assert len(dc_payload["classifiers"]) == 21
+    assert dc_payload["count"] == 24
+    assert len(dc_payload["classifiers"]) == 24
     assert len(dc_payload["verified_cascade_studies"]) == 2
 
     dm_dict = tables_pq["dim_models"].to_pydict()
     assert {"model_paradigm", "output_tokens_free", "aa_decision_index_v2_1"} <= set(dm_dict.keys())
-    assert dm_dict["model_paradigm"].count("decision_classifier") == 21
+    assert dm_dict["model_paradigm"].count("decision_classifier") == 24
     assert {
         "ece",
         "brier_score",

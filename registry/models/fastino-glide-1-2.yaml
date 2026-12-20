@@ -45,3 +45,5 @@ v3:
   zdr_available: true
   snapshot_pinning: immutable_weights
   lifecycle_status: active
+  cost_per_1m_tasks_usd: 780.0
+  latency_ms_median: 284.0

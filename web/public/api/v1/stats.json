@@ -1,7 +1,7 @@
 {
   "n_benchmarks": 38,
-  "n_models": 105,
-  "n_open_weight": 41,
+  "n_models": 112,
+  "n_open_weight": 43,
   "tier_counts": {
     "S": 13,
     "A": 11,

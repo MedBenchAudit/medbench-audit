@@ -1,0 +1,39 @@
+schema_version: 2
+id: mistral-5-flash
+name: Mistral 5 Flash
+developer: Mistral
+open_weight: false
+license: Proprietary API
+parameter_count_b: null
+vram_gb: null
+vram_basis: null
+input_modalities:
+- text
+release_date: '2026-12-17'
+homepage_url: https://artificialanalysis.ai/evaluations/mlcr-aa
+cohort: 2026-frontier
+input_cost_per_1m_usd: null
+output_cost_per_1m_usd: null
+hipaa_baa_posture: unknown
+deployment_tier: api_only
+license_spdx: Proprietary
+verification_status: verified
+source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
+notes: Mistral 5 Flash (Dec 17, 2026). Verified on Artificial Analysis MLCR-AA (30.6% Pass Rate) and Healthcare
+  & Medical Index (45).
+v3:
+  params_total_b: null
+  params_active_b: null
+  min_ram_gb_quantized: null
+  min_vram_gb_bf16: null
+  recommended_gpu_count: null
+  throughput_tok_per_sec: null
+  vision_capable: false
+  tool_calling_capable: true
+  deployment_profile: api_non_baa
+  effective_from: '2026-12-17'
+  effective_to: null
+  model_family: mistral-5
+  zdr_available: false
+  snapshot_pinning: pinned_api_snapshot
+  lifecycle_status: active

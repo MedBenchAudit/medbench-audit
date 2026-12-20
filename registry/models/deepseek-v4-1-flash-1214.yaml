@@ -1,0 +1,41 @@
+schema_version: 2
+id: deepseek-v4-1-flash-1214
+name: DeepSeek V4.1 Flash (1214)
+developer: DeepSeek
+open_weight: true
+license: MIT
+parameter_count_b: 552.0
+vram_gb: null
+vram_basis: null
+input_modalities:
+- text
+- image
+release_date: '2026-12-14'
+homepage_url: https://huggingface.co/deepseek-ai
+cohort: 2026-frontier
+input_cost_per_1m_usd: 0.3
+output_cost_per_1m_usd: 1.2
+hipaa_baa_posture: self_host_only
+deployment_tier: open_weights_enterprise_gpu
+license_spdx: MIT
+verification_status: verified
+source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
+notes: 'DeepSeek V4.1 Flash 1214 snapshot (Dec 14, 2026), MIT open-weight MoE (552B total, parallel tool
+  calling, 1M context). Verified on AA MLCR-AA: 32.2% Pass Rate.'
+v3:
+  params_total_b: 552.0
+  params_active_b: 16.0
+  min_ram_gb_quantized: null
+  min_vram_gb_bf16: null
+  recommended_gpu_count: null
+  throughput_tok_per_sec: null
+  vision_capable: true
+  tool_calling_capable: true
+  deployment_profile: cluster_self_host
+  effective_from: '2026-12-14'
+  effective_to: null
+  model_family: deepseek-v4
+  supersedes_model_id: deepseek-v4-1-flash
+  zdr_available: true
+  snapshot_pinning: immutable_weights
+  lifecycle_status: active
