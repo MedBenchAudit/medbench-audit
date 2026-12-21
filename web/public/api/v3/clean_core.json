@@ -1,5 +1,5 @@
 {
-  "schema_version": "4.0.0-rc.1",
+  "schema_version": "4.0.0",
   "tracked_active_frame": {
     "label": "Tracked Active Frame",
     "n_models": 112,

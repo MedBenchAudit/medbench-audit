@@ -1,5 +1,5 @@
 {
-  "schema_version": "4.0.0-rc.1",
+  "schema_version": "4.0.0",
   "engine_version": "3.0.0",
   "live_build_version": "3.0.0",
   "data_as_of": "2026-12-21",
@@ -134,7 +134,7 @@
     "notebook_ipynb": "/api/v3/reproducibility/medbench_audit_v3_reproduce.ipynb",
     "r_script": "/api/v3/reproducibility/medbench_audit_v3_reproduce.R"
   },
-  "sprint1_schema_version": "4.0.0-rc.1",
+  "sprint1_schema_version": "4.0.0",
   "license_partition": {
     "dim_source_count": 57,
     "open_cc_by_count": 140,

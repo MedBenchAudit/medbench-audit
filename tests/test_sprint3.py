@@ -265,7 +265,7 @@ def test_property_kotte_feasibility_monotonicity(score: float, alpha: float) -> 
 
 def test_sprint3_artifacts_and_budgets() -> None:
     idx = json.loads((V3_DIR / "index.json").read_text(encoding="utf-8"))
-    assert idx["schema_version"] == "4.0.0-rc.1"
+    assert idx["schema_version"] == "4.0.0"
     for fname in ("irt_rasch.json", "sprint3_telemetry.json"):
         gz_len = len(gzip.compress((V3_DIR / fname).read_bytes()))
         assert gz_len < 50 * 1024

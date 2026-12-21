@@ -920,7 +920,7 @@
       }
     }
   },
-  "schema_version_sprint1": "4.0.0-rc.1",
+  "schema_version_sprint1": "4.0.0",
   "license_partition": {
     "dim_source_count": 57,
     "open_cc_by_count": 140,

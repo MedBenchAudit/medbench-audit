@@ -1,8 +1,8 @@
 {
-  "title": "MedBench Audit v3.0.0: Open Clinical AI Evaluation Observatory, Parquet Warehouse & DuckDB-Wasm Workbench",
-  "version": "3.0.0",
+  "title": "MedBench Audit v4.0.0: Frontier Clinical AI Assurance Observatory, IRT/LTT Engines & Post-HTI-5 Governance Compiler",
+  "version": "4.0.0",
   "upload_type": "software",
-  "description": "Zero-backend open-science observatory auditing 38 active clinical AI benchmarks (35 scored, 3 unscored: med-halt, medcalc-bench, shanghai-medbench-v5; 26 backlog; 22 Clean Pool; 9 Graveyard) across 112 models (including 24 System One decision classifiers) and 528 primary-source verified score records across 514 canonical (model_id, benchmark_slug) pairs (498/528, 94.32% Third-Party / Non-Vendor Sourced Tier A+B; aggregated from papers, preprints, and third-party leaderboards without in-house model inference). Ships an 8-axis integrity rubric, metric_family quarantine, binomial-only Wilson CIs and MDE, density-gated PCA (29x7, 25.62% missingness), 6-class variance_class taxonomy, Clinical Forensics (judge_bias_audit, upgrade_regressions, coverage_gaps), /api/v3/ Star-Schema Parquet warehouse, /decide/ Fixed-Ideal TOPSIS + TCO + Cascade decision engine, /data/ warehouse hub, lazy-loaded DuckDB-Wasm /workbench/ SQL Lab, and hash-pinned Python/R reproducibility scripts (MIT code, CC-BY-4.0 dataset). Evergreen Concept DOI: 10.5281/zenodo.25037360 (previous archives: v2.1.0 = 10.5281/zenodo.25146446, v2.0.1 = 10.5281/zenodo.25037361).",
+  "description": "Zero-backend open-science clinical AI assurance observatory auditing 41 active benchmarks (37 scored, 4 unscored: clinicare-bench, med-halt, medcalc-bench, shanghai-medbench-v5; 25 backlog; 24 Clean Pool; 9 Graveyard) across 112 models and 664 verified score records across 641 canonical pairs (license-partitioned: 140 OPEN_CC_BY in fact_scores_open.parquet vs. 524 ATTRIBUTED_INDEX_ONLY in fact_scores_index.parquet; registry_tree_sha256: bf6ab67a73a65e177a92ae126067e681700cd842fd66ef32e775a885bd36f498). Features a 50x20 2-core Frontier Clean Core (41.90% dense, min_vertex_cut=2, Fiedler lambda_2=3.494, zero imputation), 4 deterministic 100%-covered statistical engines (observed-only 1PL MAP-IRT rho=0.8759 vs. Bradley-Terry v2, cluster-robust Contamination DiD, PPI++/EIF & Rogan-Gladen judge debiasing with 21/21 UNCALIBRATED_JUDGE_OBSERVED disclosure, Kotte/LTT risk control), Post-HTI-5 (91 FR 67916) CHAI mc-schema v0.2 / TRIPOD-LLM / RFP governance compiler, MLCommons Croissant 1.0 + RAI metadata (12 CC-BY-clean tables), clean-room double-blind bundler, 5 reproducible paper SVGs, and DuckDB-Wasm /workbench/ SQL Lab. MIT code, CC-BY-4.0 dataset. Evergreen Concept DOI: 10.5281/zenodo.25037360 (previous archives: v3.0.0 = 10.5281/zenodo.25448287, v2.1.0 = 10.5281/zenodo.25146446, v2.0.1 = 10.5281/zenodo.25037361).",
   "creators": [
     {
       "name": "Malhotra, Chetanya"
@@ -14,8 +14,11 @@
     "medical-benchmarks",
     "llm-evaluation",
     "bradley-terry",
+    "item-response-theory",
+    "risk-control",
     "benchmark-contamination",
     "healthcare-ai",
+    "croissant",
     "duckdb-wasm",
     "parquet-warehouse"
   ],

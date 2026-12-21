@@ -207,4 +207,4 @@ def test_sprint4_size_budgets() -> None:
     gov_gz = len(gzip.compress((V3_DIR / "governance_crosswalk.json").read_bytes()))
     assert gov_gz < 30 * 1024, f"governance_crosswalk.json exceeded 30 KB gz: {gov_gz}"
     idx = json.loads((V3_DIR / "index.json").read_text(encoding="utf-8"))
-    assert idx["schema_version"] == "4.0.0-rc.1"
+    assert idx["schema_version"] == "4.0.0"

@@ -20,7 +20,7 @@ from typing import Any
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-GOVERNANCE_SCHEMA_VERSION = "4.0.0-rc.1"
+GOVERNANCE_SCHEMA_VERSION = "4.0.0"
 UNKNOWN_UPSTREAM = "Unknown / Not Provided by Upstream"
 SCOPE_DISCLAIMER = (
     "Independent research & procurement transparency dossier — not FDA clearance,"

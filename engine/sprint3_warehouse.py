@@ -34,7 +34,7 @@ from engine.ltt_certify import (
 from engine.reliability import compute_unbiased_pass_metrics
 from engine.schemas import Registry
 
-SPRINT3_SCHEMA_VERSION = "4.0.0-rc.1"
+SPRINT3_SCHEMA_VERSION = "4.0.0"
 
 
 def _write_pq_csv(
