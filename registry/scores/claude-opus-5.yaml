@@ -283,3 +283,51 @@ records:
   notes: ClinicalBenchmarks rev 9310 mirror (22; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
   evidence_tier: B
   sample_size_n: null
+- benchmark_slug: first-do-noharm
+  raw_score: 74.6
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r124
+  evaluated_at: '2026-08-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: arise-ai.org (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://arise-ai.org/mast/technical
+  notes: ClinicalBenchmarks rev 9310 mirror (74.6%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: B
+  sample_size_n: null
+- benchmark_slug: healthagentbench
+  raw_score: 32.0
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r2801
+  evaluated_at: '2026-11-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: microsoft.github.io (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://microsoft.github.io/HealthAgentBench/
+  notes: ClinicalBenchmarks rev 9310 mirror (32.0%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: B
+  sample_size_n: null

@@ -1,20 +1,21 @@
 {
-  "schema_version": "3.2.1-rc.1",
-  "data_as_of": "2026-12-20",
+  "schema_version": "3.3.0-rc.1",
+  "data_as_of": "2026-12-21",
   "summary_counts": {
-    "active_benchmarks_total": 38,
-    "scored_benchmarks_count": 35,
+    "active_benchmarks_total": 41,
+    "scored_benchmarks_count": 37,
     "unscored_benchmark_slugs": [
+      "clinicare-bench",
       "med-halt",
       "medcalc-bench",
       "shanghai-medbench-v5"
     ],
-    "backlog_count": 26,
-    "clean_pool_count": 22,
+    "backlog_count": 25,
+    "clean_pool_count": 24,
     "graveyard_count": 9,
     "models_total": 112,
-    "scores_total": 648,
-    "canonical_pairs_total": 625
+    "scores_total": 664,
+    "canonical_pairs_total": 641
   },
   "benchmarks": [
     {
@@ -25,6 +26,26 @@
       "default_pool": "clean",
       "health_status": "ACTIVE",
       "modality": "Multimodal",
+      "clinical_task_tier": "Act/Coordinate"
+    },
+    {
+      "slug": "first-do-noharm",
+      "name": "First, Do NOHARM (v2)",
+      "tier": "S",
+      "effective_score": 8.8,
+      "default_pool": "clean",
+      "health_status": "ACTIVE",
+      "modality": "Text",
+      "clinical_task_tier": "Act/Coordinate"
+    },
+    {
+      "slug": "clinicare-bench",
+      "name": "CliniCARE-Bench",
+      "tier": "S",
+      "effective_score": 8.8,
+      "default_pool": "clean",
+      "health_status": "ACTIVE",
+      "modality": "Agentic",
       "clinical_task_tier": "Act/Coordinate"
     },
     {
@@ -146,6 +167,16 @@
       "health_status": "ACTIVE",
       "modality": "Text",
       "clinical_task_tier": "Document/Communicate"
+    },
+    {
+      "slug": "healthagentbench",
+      "name": "HealthAgentBench",
+      "tier": "S",
+      "effective_score": 8.5,
+      "default_pool": "clean",
+      "health_status": "ACTIVE",
+      "modality": "Agentic",
+      "clinical_task_tier": "Act/Coordinate"
     },
     {
       "slug": "medscribe",

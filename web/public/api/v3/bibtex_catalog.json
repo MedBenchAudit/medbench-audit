@@ -2,7 +2,7 @@
   "schema_version": 3,
   "engine_version": "3.0.0",
   "live_build_version": "3.0.0",
-  "data_as_of": "2026-12-20",
+  "data_as_of": "2026-12-21",
   "zenodo_doi": "10.5281/zenodo.25037360",
   "latest_zenodo_archive": {
     "version": "3.0.0",
@@ -38,7 +38,7 @@
       }
     ]
   },
-  "registry_tree_sha256": "2444c7e8dc9f296431163a0cae35cd3cbf23e6cc28a44b2fd361856561803c3a",
+  "registry_tree_sha256": "bf6ab67a73a65e177a92ae126067e681700cd842fd66ef32e775a885bd36f498",
   "medbench_audit": {
     "cite_key": "malhotra2026medbenchaudit",
     "title": "MedBench Audit: Independent Integrity Auditing & Scale-Invariant Evaluation of Clinical AI Benchmarks",
@@ -47,8 +47,8 @@
     "concept_doi": "10.5281/zenodo.25037360",
     "url": "https://medbenchaudit.org",
     "version": "v3.0.0",
-    "registry_tree_sha256": "2444c7e8dc9f296431163a0cae35cd3cbf23e6cc28a44b2fd361856561803c3a",
-    "bibtex": "@software{malhotra2026medbenchaudit,\n  author       = {Malhotra, Chetanya},\n  title        = {MedBench Audit: Independent Integrity Auditing \\& Scale-Invariant Evaluation of Clinical AI Benchmarks},\n  year         = {2026},\n  version      = {v3.0.0},\n  publisher    = {Zenodo},\n  doi          = {10.5281/zenodo.25037360},\n  url          = {https://medbenchaudit.org},\n  note         = {Evergreen Concept DOI resolving to latest version; Registry Tree SHA-256: 2444c7e8dc9f}\n}"
+    "registry_tree_sha256": "bf6ab67a73a65e177a92ae126067e681700cd842fd66ef32e775a885bd36f498",
+    "bibtex": "@software{malhotra2026medbenchaudit,\n  author       = {Malhotra, Chetanya},\n  title        = {MedBench Audit: Independent Integrity Auditing \\& Scale-Invariant Evaluation of Clinical AI Benchmarks},\n  year         = {2026},\n  version      = {v3.0.0},\n  publisher    = {Zenodo},\n  doi          = {10.5281/zenodo.25037360},\n  url          = {https://medbenchaudit.org},\n  note         = {Evergreen Concept DOI resolving to latest version; Registry Tree SHA-256: bf6ab67a73a6}\n}"
   },
   "benchmarks": {
     "agentclinic": {
@@ -105,6 +105,15 @@
       "url": "https://arxiv.org/abs/2606.14697",
       "bibtex": "@misc{clinhallu_2026,\n  title        = {ClinHallu: A Benchmark for Diagnosing Stage-Wise Hallucinations in Medical MLLM Reasoning},\n  author       = {Sicheng Yang and others},\n  year         = {2026},\n  howpublished = {arXiv:2606.14697},\n  eprint       = {2606.14697},\n  archivePrefix = {arXiv},\n  url          = {https://arxiv.org/abs/2606.14697}\n}"
     },
+    "clinicare-bench": {
+      "cite_key": "clinicare_bench_2026",
+      "benchmark_slug": "clinicare-bench",
+      "benchmark_name": "CliniCARE-Bench",
+      "title": "CliniCARE-Bench: Clinical Calibrated Audit of Medical Reasoning in EHR",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2608.07796",
+      "bibtex": "@misc{clinicare_bench_2026,\n  title        = {CliniCARE-Bench: Clinical Calibrated Audit of Medical Reasoning in EHR},\n  author       = {Veronica Chatrath and Bryan Zhu and George Pu and others},\n  year         = {2026},\n  howpublished = {\\url{https://arxiv.org/abs/2608.07796}},\n  eprint       = {2608.07796},\n  archivePrefix = {arXiv},\n  url          = {https://arxiv.org/abs/2608.07796}\n}"
+    },
     "dayjob-healthcare": {
       "cite_key": "dayjob_healthcare_2026",
       "benchmark_slug": "dayjob-healthcare",
@@ -132,6 +141,15 @@
       "url": "https://arxiv.org/abs/2509.19319",
       "bibtex": "@misc{fhir_agentbench_2025,\n  title        = {FHIR-AgentBench: Benchmarking LLM Agents for Realistic Interoperable EHR Question Answering},\n  author       = {G. Lee and E. Bach and E. Yang and T. Pollard and A. Johnson and E. Choi and J. H. Lee and others},\n  year         = {2025},\n  howpublished = {arXiv:2509.19319},\n  eprint       = {2509.19319},\n  archivePrefix = {arXiv},\n  url          = {https://arxiv.org/abs/2509.19319}\n}"
     },
+    "first-do-noharm": {
+      "cite_key": "first_do_noharm_2025",
+      "benchmark_slug": "first-do-noharm",
+      "benchmark_name": "First, Do NOHARM (v2)",
+      "title": "First, do NOHARM: a medical safety benchmark and randomized study of physician and AI teaming on clinical consultations",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2512.01241",
+      "bibtex": "@misc{first_do_noharm_2025,\n  title        = {First, do NOHARM: a medical safety benchmark and randomized study of physician and AI teaming on clinical consultations},\n  author       = {David Wu and Fateme Nateghi Haredasht and Saloni Kumar Maharaj and others},\n  year         = {2025},\n  howpublished = {\\url{https://arxiv.org/abs/2512.01241}},\n  eprint       = {2512.01241},\n  archivePrefix = {arXiv},\n  url          = {https://arxiv.org/abs/2512.01241}\n}"
+    },
     "healthadminbench": {
       "cite_key": "healthadminbench_2026",
       "benchmark_slug": "healthadminbench",
@@ -140,6 +158,15 @@
       "year": 2026,
       "url": "https://arxiv.org/abs/2604.09937",
       "bibtex": "@misc{healthadminbench_2026,\n  title        = {HealthAdminBench: Evaluating Computer-Use Agents on Healthcare Administration Tasks},\n  author       = {Suhana Bedi and Ryan Welch and Ethan Steinberg and Michael Wornow and others},\n  year         = {2026},\n  howpublished = {\\url{https://arxiv.org/abs/2604.09937}},\n  eprint       = {2604.09937},\n  archivePrefix = {arXiv},\n  url          = {https://arxiv.org/abs/2604.09937}\n}"
+    },
+    "healthagentbench": {
+      "cite_key": "healthagentbench_2026",
+      "benchmark_slug": "healthagentbench",
+      "benchmark_name": "HealthAgentBench",
+      "title": "HealthAgentBench: A Unified Benchmark Suite of Realistic Agentic Healthcare Environments for Challenging Frontier AI Agents",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2606.31179",
+      "bibtex": "@misc{healthagentbench_2026,\n  title        = {HealthAgentBench: A Unified Benchmark Suite of Realistic Agentic Healthcare Environments for Challenging Frontier AI Agents},\n  author       = {Qianchu Liu and Sheng Zhang and Guanghui Qin and others},\n  year         = {2026},\n  howpublished = {\\url{https://arxiv.org/abs/2606.31179}},\n  eprint       = {2606.31179},\n  archivePrefix = {arXiv},\n  url          = {https://arxiv.org/abs/2606.31179}\n}"
     },
     "healthbench": {
       "cite_key": "healthbench_2025",

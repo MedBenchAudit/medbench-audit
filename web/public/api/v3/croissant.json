@@ -52,9 +52,30 @@
       "name": "fact_coverage_gap.parquet",
       "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/fact_coverage_gap.parquet",
       "encodingFormat": "application/vnd.apache.parquet"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "fact_risk_control_parquet",
+      "name": "fact_risk_control.parquet",
+      "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/fact_risk_control.parquet",
+      "encodingFormat": "application/vnd.apache.parquet"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "fact_safety_and_process_parquet",
+      "name": "fact_safety_and_process.parquet",
+      "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/fact_safety_and_process.parquet",
+      "encodingFormat": "application/vnd.apache.parquet"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "fact_human_ai_trials_parquet",
+      "name": "fact_human_ai_trials.parquet",
+      "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/fact_human_ai_trials.parquet",
+      "encodingFormat": "application/vnd.apache.parquet"
     }
   ],
   "rai:dataCollection": "Aggregated from peer-reviewed papers, preprints, and open academic repositories; no in-house model inference executed.",
-  "rai:dataLimitations": "Scored canonical frame density is 15.94% (625 / 3920). 508 rows from silent-license/TOS-restricted boards are excluded from fact_scores_open.parquet. Single primary auditor coding.",
-  "datePublished": "2026-12-20"
+  "rai:dataLimitations": "Scored canonical frame density is 15.47% (641 / 4144). 524 rows from silent-license/TOS-restricted boards are excluded from fact_scores_open.parquet. Single primary auditor coding.",
+  "datePublished": "2026-12-21"
 }

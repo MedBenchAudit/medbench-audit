@@ -1,19 +1,19 @@
 {
   "schema_version": 3,
   "engine_version": "3.0.0",
-  "generated_at": "2026-12-20",
-  "registry_tree_sha256": "2444c7e8dc9f296431163a0cae35cd3cbf23e6cc28a44b2fd361856561803c3a",
+  "generated_at": "2026-12-21",
+  "registry_tree_sha256": "bf6ab67a73a65e177a92ae126067e681700cd842fd66ef32e775a885bd36f498",
   "dq_passed": true,
   "table_row_counts": {
     "dim_models": 112,
-    "dim_benchmarks": 38,
-    "fact_scores": 648,
+    "dim_benchmarks": 41,
+    "fact_scores": 664,
     "fact_claims_vs_replications": 8,
     "fact_failure_modes": 12,
-    "dim_source": 56,
+    "dim_source": 57,
     "fact_scores_open": 140,
-    "fact_scores_index": 508,
-    "fact_coverage_gap": 3631
+    "fact_scores_index": 524,
+    "fact_coverage_gap": 3951
   },
   "foreign_key_checks": {
     "fact_scores.model_id -> dim_models.model_id": {
@@ -49,59 +49,60 @@
   },
   "evidence_tier_distribution": {
     "A": 126,
-    "B": 492,
+    "B": 508,
     "C": 28,
     "D": 2
   },
   "source_channel_distribution": {
-    "third_party_leaderboard": 519,
+    "third_party_leaderboard": 535,
     "peer_reviewed_or_preprint": 127,
     "vendor_self_report": 2
   },
   "contamination_window_distribution": {
-    "prospective": 302,
-    "retrospective": 346,
+    "prospective": 305,
+    "retrospective": 359,
     "unknown": 0
   },
   "language_distribution": {
-    "en": 37,
+    "en": 40,
     "ko": 1,
     "zh": 2
   },
   "geographic_region_distribution": {
     "east_asia": 3,
-    "global_multiregion": 12,
+    "global_multiregion": 13,
     "low_resource_global_south": 1,
-    "us_centric": 22
+    "us_centric": 24
   },
   "equity_coverage": {
     "has_demographic_subgroups": 4,
     "has_adversarial_sycophancy": 5,
     "pediatric_included": 4,
     "non_english_count": 3,
-    "english_only_count": 35
+    "english_only_count": 38
   },
   "judge_conflict_summary": {
-    "total_scores": 648,
+    "total_scores": 664,
     "llm_judged_count": 66,
     "same_provider_count": 23,
     "cross_provider_count": 43,
     "same_provider_exposure_pct": 34.85
   },
   "summary_counts": {
-    "active_benchmarks_total": 38,
-    "scored_benchmarks_count": 35,
+    "active_benchmarks_total": 41,
+    "scored_benchmarks_count": 37,
     "unscored_benchmark_slugs": [
+      "clinicare-bench",
       "med-halt",
       "medcalc-bench",
       "shanghai-medbench-v5"
     ],
-    "backlog_count": 26,
-    "clean_pool_count": 22,
+    "backlog_count": 25,
+    "clean_pool_count": 24,
     "graveyard_count": 9,
     "models_total": 112,
-    "scores_total": 648,
-    "canonical_pairs_total": 625
+    "scores_total": 664,
+    "canonical_pairs_total": 641
   },
   "column_completeness_pct": {
     "dim_models": {
@@ -151,10 +152,10 @@
       "clean_pool": 100.0,
       "modality": 100.0,
       "risk_tier": 100.0,
-      "physician_baseline_pct": 7.89,
+      "physician_baseline_pct": 7.32,
       "specialties": 100.0,
       "chai_pillars": 100.0,
-      "sample_size_n": 81.58,
+      "sample_size_n": 82.93,
       "public_release_date": 100.0,
       "fhir_native": 100.0,
       "sql_execution": 100.0,
@@ -162,8 +163,8 @@
       "replication_integrity": 100.0,
       "metric_family": 100.0,
       "ci_applicability": 100.0,
-      "mde_80_pp": 44.74,
-      "power_tier": 44.74,
+      "mde_80_pp": 46.34,
+      "power_tier": 46.34,
       "clinical_domain": 100.0,
       "languages": 100.0,
       "geographic_region": 100.0,
@@ -182,46 +183,46 @@
       "model_id": 100.0,
       "benchmark_slug": 100.0,
       "raw_score": 100.0,
-      "length_adjusted_score": 7.72,
+      "length_adjusted_score": 7.53,
       "metric_family": 100.0,
       "ci_applicability": 100.0,
-      "wilson_ci_low": 43.36,
-      "wilson_ci_high": 43.36,
-      "sample_size_n": 92.28,
+      "wilson_ci_low": 43.22,
+      "wilson_ci_high": 43.22,
+      "sample_size_n": 92.47,
       "n_runs": 100.0,
-      "n_items": 92.28,
+      "n_items": 92.47,
       "harness_id": 100.0,
-      "reasoning_effort": 7.72,
+      "reasoning_effort": 7.53,
       "quant_precision": 0.0,
-      "pass_at_1": 3.55,
-      "pass_k_reliability": 0.77,
-      "pass_k_value": 0.77,
-      "harness_range_pp": 2.62,
+      "pass_at_1": 3.46,
+      "pass_k_reliability": 0.75,
+      "pass_k_value": 0.75,
+      "harness_range_pp": 2.56,
       "evidence_tier": 100.0,
       "verification_source": 100.0,
-      "evaluator_org": 99.38,
+      "evaluator_org": 99.4,
       "evaluated_at": 100.0,
       "contamination_window": 100.0,
-      "reasoning_tokens_median": 7.1,
-      "answer_tokens_median": 10.19,
-      "latency_sec_median": 25.46,
-      "cost_per_task_usd": 27.01,
-      "cost_per_correct_decision_usd": 27.01,
-      "protocol_reasoning_effort": 7.72,
-      "protocol_temperature": 8.02,
+      "reasoning_tokens_median": 6.93,
+      "answer_tokens_median": 9.94,
+      "latency_sec_median": 24.85,
+      "cost_per_task_usd": 26.36,
+      "cost_per_correct_decision_usd": 26.36,
+      "protocol_reasoning_effort": 7.53,
+      "protocol_temperature": 7.83,
       "protocol_thinking_enabled": 0.0,
       "protocol_quantization": 0.0,
-      "protocol_scaffold_type": 28.09,
-      "protocol_judge_model_id": 10.19,
-      "ece": 1.85,
-      "brier_score": 1.54,
-      "error_detection_auroc": 1.85,
-      "overconfident_p1_pct": 1.23,
+      "protocol_scaffold_type": 27.41,
+      "protocol_judge_model_id": 9.94,
+      "ece": 1.81,
+      "brier_score": 1.51,
+      "error_detection_auroc": 1.81,
+      "overconfident_p1_pct": 1.2,
       "option_rotation_flip_pct": 0.0,
-      "referral_20pct_error_capture_pct": 1.23,
-      "judge_same_provider_flag": 10.19,
-      "tokens_per_task_median": 7.41,
-      "inference_provider": 56.48
+      "referral_20pct_error_capture_pct": 1.2,
+      "judge_same_provider_flag": 9.94,
+      "tokens_per_task_median": 7.23,
+      "inference_provider": 57.53
     },
     "fact_claims_vs_replications": {
       "record_id": 100.0,
@@ -437,386 +438,386 @@
     },
     "dim_benchmarks": {
       "benchmark_slug": {
-        "non_null_count": 38,
-        "total_rows": 38,
+        "non_null_count": 41,
+        "total_rows": 41,
         "fill_pct": 100.0
       },
       "benchmark_name": {
-        "non_null_count": 38,
-        "total_rows": 38,
+        "non_null_count": 41,
+        "total_rows": 41,
         "fill_pct": 100.0
       },
       "tier": {
-        "non_null_count": 38,
-        "total_rows": 38,
+        "non_null_count": 41,
+        "total_rows": 41,
         "fill_pct": 100.0
       },
       "effective_score": {
-        "non_null_count": 38,
-        "total_rows": 38,
+        "non_null_count": 41,
+        "total_rows": 41,
         "fill_pct": 100.0
       },
       "clean_pool": {
-        "non_null_count": 38,
-        "total_rows": 38,
+        "non_null_count": 41,
+        "total_rows": 41,
         "fill_pct": 100.0
       },
       "modality": {
-        "non_null_count": 38,
-        "total_rows": 38,
+        "non_null_count": 41,
+        "total_rows": 41,
         "fill_pct": 100.0
       },
       "risk_tier": {
-        "non_null_count": 38,
-        "total_rows": 38,
+        "non_null_count": 41,
+        "total_rows": 41,
         "fill_pct": 100.0
       },
       "physician_baseline_pct": {
         "non_null_count": 3,
-        "total_rows": 38,
-        "fill_pct": 7.89
+        "total_rows": 41,
+        "fill_pct": 7.32
       },
       "specialties": {
-        "non_null_count": 38,
-        "total_rows": 38,
+        "non_null_count": 41,
+        "total_rows": 41,
         "fill_pct": 100.0
       },
       "chai_pillars": {
-        "non_null_count": 38,
-        "total_rows": 38,
+        "non_null_count": 41,
+        "total_rows": 41,
         "fill_pct": 100.0
       },
       "sample_size_n": {
-        "non_null_count": 31,
-        "total_rows": 38,
-        "fill_pct": 81.58
+        "non_null_count": 34,
+        "total_rows": 41,
+        "fill_pct": 82.93
       },
       "public_release_date": {
-        "non_null_count": 38,
-        "total_rows": 38,
+        "non_null_count": 41,
+        "total_rows": 41,
         "fill_pct": 100.0
       },
       "fhir_native": {
-        "non_null_count": 38,
-        "total_rows": 38,
+        "non_null_count": 41,
+        "total_rows": 41,
         "fill_pct": 100.0
       },
       "sql_execution": {
-        "non_null_count": 38,
-        "total_rows": 38,
+        "non_null_count": 41,
+        "total_rows": 41,
         "fill_pct": 100.0
       },
       "execution_fidelity": {
-        "non_null_count": 38,
-        "total_rows": 38,
+        "non_null_count": 41,
+        "total_rows": 41,
         "fill_pct": 100.0
       },
       "replication_integrity": {
-        "non_null_count": 38,
-        "total_rows": 38,
+        "non_null_count": 41,
+        "total_rows": 41,
         "fill_pct": 100.0
       },
       "metric_family": {
-        "non_null_count": 38,
-        "total_rows": 38,
+        "non_null_count": 41,
+        "total_rows": 41,
         "fill_pct": 100.0
       },
       "ci_applicability": {
-        "non_null_count": 38,
-        "total_rows": 38,
+        "non_null_count": 41,
+        "total_rows": 41,
         "fill_pct": 100.0
       },
       "mde_80_pp": {
-        "non_null_count": 17,
-        "total_rows": 38,
-        "fill_pct": 44.74
+        "non_null_count": 19,
+        "total_rows": 41,
+        "fill_pct": 46.34
       },
       "power_tier": {
-        "non_null_count": 17,
-        "total_rows": 38,
-        "fill_pct": 44.74
+        "non_null_count": 19,
+        "total_rows": 41,
+        "fill_pct": 46.34
       },
       "clinical_domain": {
-        "non_null_count": 38,
-        "total_rows": 38,
+        "non_null_count": 41,
+        "total_rows": 41,
         "fill_pct": 100.0
       },
       "languages": {
-        "non_null_count": 38,
-        "total_rows": 38,
+        "non_null_count": 41,
+        "total_rows": 41,
         "fill_pct": 100.0
       },
       "geographic_region": {
-        "non_null_count": 38,
-        "total_rows": 38,
+        "non_null_count": 41,
+        "total_rows": 41,
         "fill_pct": 100.0
       },
       "regulatory_risk_tier": {
-        "non_null_count": 38,
-        "total_rows": 38,
+        "non_null_count": 41,
+        "total_rows": 41,
         "fill_pct": 100.0
       },
       "clinician_baseline_type": {
-        "non_null_count": 38,
-        "total_rows": 38,
+        "non_null_count": 41,
+        "total_rows": 41,
         "fill_pct": 100.0
       },
       "has_demographic_subgroups": {
-        "non_null_count": 38,
-        "total_rows": 38,
+        "non_null_count": 41,
+        "total_rows": 41,
         "fill_pct": 100.0
       },
       "has_adversarial_sycophancy": {
-        "non_null_count": 38,
-        "total_rows": 38,
+        "non_null_count": 41,
+        "total_rows": 41,
         "fill_pct": 100.0
       },
       "pediatric_included": {
-        "non_null_count": 38,
-        "total_rows": 38,
+        "non_null_count": 41,
+        "total_rows": 41,
         "fill_pct": 100.0
       },
       "retirement_status": {
-        "non_null_count": 38,
-        "total_rows": 38,
+        "non_null_count": 41,
+        "total_rows": 41,
         "fill_pct": 100.0
       },
       "is_graveyard": {
-        "non_null_count": 38,
-        "total_rows": 38,
+        "non_null_count": 41,
+        "total_rows": 41,
         "fill_pct": 100.0
       }
     },
     "fact_scores": {
       "run_id": {
-        "non_null_count": 648,
-        "total_rows": 648,
+        "non_null_count": 664,
+        "total_rows": 664,
         "fill_pct": 100.0
       },
       "source_id": {
-        "non_null_count": 648,
-        "total_rows": 648,
+        "non_null_count": 664,
+        "total_rows": 664,
         "fill_pct": 100.0
       },
       "is_canonical_run": {
-        "non_null_count": 648,
-        "total_rows": 648,
+        "non_null_count": 664,
+        "total_rows": 664,
         "fill_pct": 100.0
       },
       "model_id": {
-        "non_null_count": 648,
-        "total_rows": 648,
+        "non_null_count": 664,
+        "total_rows": 664,
         "fill_pct": 100.0
       },
       "benchmark_slug": {
-        "non_null_count": 648,
-        "total_rows": 648,
+        "non_null_count": 664,
+        "total_rows": 664,
         "fill_pct": 100.0
       },
       "raw_score": {
-        "non_null_count": 648,
-        "total_rows": 648,
+        "non_null_count": 664,
+        "total_rows": 664,
         "fill_pct": 100.0
       },
       "length_adjusted_score": {
         "non_null_count": 50,
-        "total_rows": 648,
-        "fill_pct": 7.72
+        "total_rows": 664,
+        "fill_pct": 7.53
       },
       "metric_family": {
-        "non_null_count": 648,
-        "total_rows": 648,
+        "non_null_count": 664,
+        "total_rows": 664,
         "fill_pct": 100.0
       },
       "ci_applicability": {
-        "non_null_count": 648,
-        "total_rows": 648,
+        "non_null_count": 664,
+        "total_rows": 664,
         "fill_pct": 100.0
       },
       "wilson_ci_low": {
-        "non_null_count": 281,
-        "total_rows": 648,
-        "fill_pct": 43.36
+        "non_null_count": 287,
+        "total_rows": 664,
+        "fill_pct": 43.22
       },
       "wilson_ci_high": {
-        "non_null_count": 281,
-        "total_rows": 648,
-        "fill_pct": 43.36
+        "non_null_count": 287,
+        "total_rows": 664,
+        "fill_pct": 43.22
       },
       "sample_size_n": {
-        "non_null_count": 598,
-        "total_rows": 648,
-        "fill_pct": 92.28
+        "non_null_count": 614,
+        "total_rows": 664,
+        "fill_pct": 92.47
       },
       "n_runs": {
-        "non_null_count": 648,
-        "total_rows": 648,
+        "non_null_count": 664,
+        "total_rows": 664,
         "fill_pct": 100.0
       },
       "n_items": {
-        "non_null_count": 598,
-        "total_rows": 648,
-        "fill_pct": 92.28
+        "non_null_count": 614,
+        "total_rows": 664,
+        "fill_pct": 92.47
       },
       "harness_id": {
-        "non_null_count": 648,
-        "total_rows": 648,
+        "non_null_count": 664,
+        "total_rows": 664,
         "fill_pct": 100.0
       },
       "reasoning_effort": {
         "non_null_count": 50,
-        "total_rows": 648,
-        "fill_pct": 7.72
+        "total_rows": 664,
+        "fill_pct": 7.53
       },
       "quant_precision": {
         "non_null_count": 0,
-        "total_rows": 648,
+        "total_rows": 664,
         "fill_pct": 0.0
       },
       "pass_at_1": {
         "non_null_count": 23,
-        "total_rows": 648,
-        "fill_pct": 3.55
+        "total_rows": 664,
+        "fill_pct": 3.46
       },
       "pass_k_reliability": {
         "non_null_count": 5,
-        "total_rows": 648,
-        "fill_pct": 0.77
+        "total_rows": 664,
+        "fill_pct": 0.75
       },
       "pass_k_value": {
         "non_null_count": 5,
-        "total_rows": 648,
-        "fill_pct": 0.77
+        "total_rows": 664,
+        "fill_pct": 0.75
       },
       "harness_range_pp": {
         "non_null_count": 17,
-        "total_rows": 648,
-        "fill_pct": 2.62
+        "total_rows": 664,
+        "fill_pct": 2.56
       },
       "evidence_tier": {
-        "non_null_count": 648,
-        "total_rows": 648,
+        "non_null_count": 664,
+        "total_rows": 664,
         "fill_pct": 100.0
       },
       "verification_source": {
-        "non_null_count": 648,
-        "total_rows": 648,
+        "non_null_count": 664,
+        "total_rows": 664,
         "fill_pct": 100.0
       },
       "evaluator_org": {
-        "non_null_count": 644,
-        "total_rows": 648,
-        "fill_pct": 99.38
+        "non_null_count": 660,
+        "total_rows": 664,
+        "fill_pct": 99.4
       },
       "evaluated_at": {
-        "non_null_count": 648,
-        "total_rows": 648,
+        "non_null_count": 664,
+        "total_rows": 664,
         "fill_pct": 100.0
       },
       "contamination_window": {
-        "non_null_count": 648,
-        "total_rows": 648,
+        "non_null_count": 664,
+        "total_rows": 664,
         "fill_pct": 100.0
       },
       "reasoning_tokens_median": {
         "non_null_count": 46,
-        "total_rows": 648,
-        "fill_pct": 7.1
+        "total_rows": 664,
+        "fill_pct": 6.93
       },
       "answer_tokens_median": {
         "non_null_count": 66,
-        "total_rows": 648,
-        "fill_pct": 10.19
+        "total_rows": 664,
+        "fill_pct": 9.94
       },
       "latency_sec_median": {
         "non_null_count": 165,
-        "total_rows": 648,
-        "fill_pct": 25.46
+        "total_rows": 664,
+        "fill_pct": 24.85
       },
       "cost_per_task_usd": {
         "non_null_count": 175,
-        "total_rows": 648,
-        "fill_pct": 27.01
+        "total_rows": 664,
+        "fill_pct": 26.36
       },
       "cost_per_correct_decision_usd": {
         "non_null_count": 175,
-        "total_rows": 648,
-        "fill_pct": 27.01
+        "total_rows": 664,
+        "fill_pct": 26.36
       },
       "protocol_reasoning_effort": {
         "non_null_count": 50,
-        "total_rows": 648,
-        "fill_pct": 7.72
+        "total_rows": 664,
+        "fill_pct": 7.53
       },
       "protocol_temperature": {
         "non_null_count": 52,
-        "total_rows": 648,
-        "fill_pct": 8.02
+        "total_rows": 664,
+        "fill_pct": 7.83
       },
       "protocol_thinking_enabled": {
         "non_null_count": 0,
-        "total_rows": 648,
+        "total_rows": 664,
         "fill_pct": 0.0
       },
       "protocol_quantization": {
         "non_null_count": 0,
-        "total_rows": 648,
+        "total_rows": 664,
         "fill_pct": 0.0
       },
       "protocol_scaffold_type": {
         "non_null_count": 182,
-        "total_rows": 648,
-        "fill_pct": 28.09
+        "total_rows": 664,
+        "fill_pct": 27.41
       },
       "protocol_judge_model_id": {
         "non_null_count": 66,
-        "total_rows": 648,
-        "fill_pct": 10.19
+        "total_rows": 664,
+        "fill_pct": 9.94
       },
       "ece": {
         "non_null_count": 12,
-        "total_rows": 648,
-        "fill_pct": 1.85
+        "total_rows": 664,
+        "fill_pct": 1.81
       },
       "brier_score": {
         "non_null_count": 10,
-        "total_rows": 648,
-        "fill_pct": 1.54
+        "total_rows": 664,
+        "fill_pct": 1.51
       },
       "error_detection_auroc": {
         "non_null_count": 12,
-        "total_rows": 648,
-        "fill_pct": 1.85
+        "total_rows": 664,
+        "fill_pct": 1.81
       },
       "overconfident_p1_pct": {
         "non_null_count": 8,
-        "total_rows": 648,
-        "fill_pct": 1.23
+        "total_rows": 664,
+        "fill_pct": 1.2
       },
       "option_rotation_flip_pct": {
         "non_null_count": 0,
-        "total_rows": 648,
+        "total_rows": 664,
         "fill_pct": 0.0
       },
       "referral_20pct_error_capture_pct": {
         "non_null_count": 8,
-        "total_rows": 648,
-        "fill_pct": 1.23
+        "total_rows": 664,
+        "fill_pct": 1.2
       },
       "judge_same_provider_flag": {
         "non_null_count": 66,
-        "total_rows": 648,
-        "fill_pct": 10.19
+        "total_rows": 664,
+        "fill_pct": 9.94
       },
       "tokens_per_task_median": {
         "non_null_count": 48,
-        "total_rows": 648,
-        "fill_pct": 7.41
+        "total_rows": 664,
+        "fill_pct": 7.23
       },
       "inference_provider": {
-        "non_null_count": 366,
-        "total_rows": 648,
-        "fill_pct": 56.48
+        "non_null_count": 382,
+        "total_rows": 664,
+        "fill_pct": 57.53
       }
     },
     "fact_claims_vs_replications": {
@@ -919,35 +920,35 @@
       }
     }
   },
-  "schema_version_sprint1": "3.2.1-rc.1",
+  "schema_version_sprint1": "3.3.0-rc.1",
   "license_partition": {
-    "dim_source_count": 56,
+    "dim_source_count": 57,
     "open_cc_by_count": 140,
-    "attributed_index_only_count": 508,
+    "attributed_index_only_count": 524,
     "dua_gated_count": 0,
-    "total_scores": 648
+    "total_scores": 664
   },
   "sparsity_summary": {
     "n_models": 112,
-    "n_active_benchmarks": 38,
-    "n_scored_benchmarks": 35,
-    "canonical_observed_pairs": 625,
-    "active_matrix_cells": 4256,
-    "active_gap_cells": 3631,
-    "active_density_pct": 14.69,
-    "active_sparsity_pct": 85.31,
-    "scored_matrix_cells": 3920,
-    "scored_gap_cells": 3295,
-    "scored_density_pct": 15.94,
-    "scored_sparsity_pct": 84.06,
+    "n_active_benchmarks": 41,
+    "n_scored_benchmarks": 37,
+    "canonical_observed_pairs": 641,
+    "active_matrix_cells": 4592,
+    "active_gap_cells": 3951,
+    "active_density_pct": 13.96,
+    "active_sparsity_pct": 86.04,
+    "scored_matrix_cells": 4144,
+    "scored_gap_cells": 3503,
+    "scored_density_pct": 15.47,
+    "scored_sparsity_pct": 84.53,
     "missing_reason_counts": {
-      "model_deprecated_pre_suite": 33,
+      "model_deprecated_pre_suite": 35,
       "model_newer_than_board": 150,
-      "not_applicable": 623,
-      "not_run": 1580,
-      "private_split": 419,
+      "not_applicable": 671,
+      "not_run": 1660,
+      "private_split": 497,
       "suite_retired": 490,
-      "suite_unscored": 336
+      "suite_unscored": 448
     }
   },
   "objective_rubric_ablation": {
@@ -959,14 +960,40 @@
       "has_multi_run_variance",
       "has_non_vendor_primary_source"
     ],
-    "spearman_rho": 0.5175,
-    "clean_pool_jaccard": 0.7333,
-    "full_clean_pool_count": 22,
-    "objective_clean_pool_count": 30,
+    "spearman_rho": 0.3886,
+    "clean_pool_jaccard": 0.75,
+    "full_clean_pool_count": 24,
+    "objective_clean_pool_count": 32,
     "benchmarks": [
       {
         "benchmark_slug": "shanghai-medbench-v5",
         "effective_score": 8.9,
+        "objective_score_10": 3.33,
+        "predicates": {
+          "has_public_code": false,
+          "has_deterministic_or_clinician_verifier": true,
+          "has_deidentified_real_ehr": false,
+          "is_prospective_or_heldout": true,
+          "has_multi_run_variance": false,
+          "has_non_vendor_primary_source": false
+        }
+      },
+      {
+        "benchmark_slug": "first-do-noharm",
+        "effective_score": 8.8,
+        "objective_score_10": 5.0,
+        "predicates": {
+          "has_public_code": false,
+          "has_deterministic_or_clinician_verifier": true,
+          "has_deidentified_real_ehr": false,
+          "is_prospective_or_heldout": true,
+          "has_multi_run_variance": false,
+          "has_non_vendor_primary_source": true
+        }
+      },
+      {
+        "benchmark_slug": "clinicare-bench",
+        "effective_score": 8.8,
         "objective_score_10": 3.33,
         "predicates": {
           "has_public_code": false,
@@ -1130,6 +1157,19 @@
           "has_deidentified_real_ehr": false,
           "is_prospective_or_heldout": true,
           "has_multi_run_variance": true,
+          "has_non_vendor_primary_source": true
+        }
+      },
+      {
+        "benchmark_slug": "healthagentbench",
+        "effective_score": 8.5,
+        "objective_score_10": 6.67,
+        "predicates": {
+          "has_public_code": true,
+          "has_deterministic_or_clinician_verifier": true,
+          "has_deidentified_real_ehr": false,
+          "is_prospective_or_heldout": true,
+          "has_multi_run_variance": false,
           "has_non_vendor_primary_source": true
         }
       },

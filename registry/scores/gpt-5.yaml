@@ -17,7 +17,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://www.medrxiv.org/content/10.1101/2025.08.20.25333981v1.full-text
-  notes: Full HealthBench score (67.2%) reported for GPT-5 thinking citing OpenAI GPT-5 release.
+  notes: Full HealthBench score (67.2%) reported for GPT-5 thinking citing OpenAI
+    GPT-5 release.
   evaluator_org: null
   latency_sec_median: null
   cost_per_task_usd: null
@@ -41,7 +42,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://cdn.openai.com/gpt-5-system-card.pdf
-  notes: HealthBench Hard score (46.2%) for gpt-5-thinking in OpenAI GPT-5 System Card.
+  notes: HealthBench Hard score (46.2%) for gpt-5-thinking in OpenAI GPT-5 System
+    Card.
   evaluator_org: OpenAI
   latency_sec_median: null
   cost_per_task_usd: null
@@ -65,7 +67,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://crfm.stanford.edu/helm/medhelm/latest/
-  notes: Mean win rate (0.703) for GPT-5 (2025-08-07) on Stanford CRFM MedHELM latest leaderboard.
+  notes: Mean win rate (0.703) for GPT-5 (2025-08-07) on Stanford CRFM MedHELM latest
+    leaderboard.
   evaluator_org: Stanford HAI
   latency_sec_median: null
   cost_per_task_usd: null
@@ -88,7 +91,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/abs/2511.14439
-  notes: Top multimodal overall score (54.9/100) for GPT-5 reported in MedBench v4 paper abstract (arXiv:2511.14439).
+  notes: Top multimodal overall score (54.9/100) for GPT-5 reported in MedBench v4
+    paper abstract (arXiv:2511.14439).
   evaluator_org: Academic Paper
   latency_sec_median: null
   cost_per_task_usd: null
@@ -211,3 +215,27 @@ records:
   notes: Stanford ARISE MAST PhysicianBench verified Pass@1 (21.0%).
   evidence_tier: B
   sample_size_n: 100
+- benchmark_slug: first-do-noharm
+  raw_score: 68.6
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r294
+  evaluated_at: '2026-08-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: arise-ai.org (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://arise-ai.org/mast/technical
+  notes: ClinicalBenchmarks rev 9310 mirror (68.6%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: B
+  sample_size_n: null

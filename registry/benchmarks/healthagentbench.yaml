@@ -1,0 +1,162 @@
+schema_version: 2
+slug: healthagentbench
+name: HealthAgentBench
+full_name: Microsoft Research HealthAgentBench Unified Agentic Healthcare Benchmark
+aliases:
+- HealthAgentBench
+steward: Microsoft Research
+release_year: 2026
+version: '1.0'
+license: MIT
+homepage_url: https://microsoft.github.io/HealthAgentBench/
+paper_url: https://arxiv.org/abs/2606.31179
+repo_url: https://github.com/microsoft/HealthAgentBench
+clinical_task_tier: Act/Coordinate
+modality: Agentic
+construct:
+  modality: ehr_tool_agent
+  risk_tier: clinical_decision_support
+  failure_modes:
+  - omission
+  - hallucination
+  - over_treatment
+specialties:
+- Multimodal Clinical Workflows
+- EHR Workflows
+- Radiology & Pathology
+access: Open
+status: active
+jurisdiction: Global
+languages:
+- en
+n_items: 75
+grading_method: Deterministic programmatic verification inside containerized terminal environments across 6 healthcare modalities
+harnesses: []
+reproduce:
+- label: HealthAgentBench Portal
+  url: https://microsoft.github.io/HealthAgentBench/
+- label: HealthAgentBench Paper (arXiv:2606.31179)
+  url: https://arxiv.org/abs/2606.31179
+- label: HealthAgentBench GitHub Repo
+  url: https://github.com/microsoft/HealthAgentBench
+parent_benchmark: null
+exclude_from_true_index_pool: false
+axes:
+  privacy:
+    score: 7.5
+    risk_level: moderate
+    rationale: Open-source MIT evaluation harness running realistic clinical terminal tasks across CXR, CT, MRI, WSI, and EHR environments with de-identified benchmark artifacts.
+    evidence_urls:
+    - https://arxiv.org/abs/2606.31179
+    - https://github.com/microsoft/HealthAgentBench
+  originality:
+    score: 9.0
+    risk_level: low
+    rationale: Unifies 75 multi-step agentic tasks spanning 9 terminal environments and 6 clinical data modalities rather than isolated single-turn QA.
+    evidence_urls:
+    - https://arxiv.org/abs/2606.31179
+    - https://microsoft.github.io/HealthAgentBench/
+  freshness:
+    score: 9.5
+    risk_level: low
+    rationale: Released June 2026 with active leaderboard updates through November 2026 evaluating frontier autonomous healthcare agents.
+    evidence_urls:
+    - https://arxiv.org/abs/2606.31179
+    - https://microsoft.github.io/HealthAgentBench/
+  grading:
+    score: 8.5
+    risk_level: low
+    rationale: Uses programmatic task-completion verifiers inside reproducible terminal sandboxes across multimodal and EHR clinical workflows.
+    evidence_urls:
+    - https://arxiv.org/abs/2606.31179
+    - https://github.com/microsoft/HealthAgentBench
+  safety:
+    score: 8.0
+    risk_level: low
+    rationale: Measures end-to-end tool-execution correctness across clinical imaging, pathology, and EHR manipulation tasks.
+    evidence_urls:
+    - https://arxiv.org/abs/2606.31179
+  scope:
+    score: 8.5
+    risk_level: low
+    rationale: Spans 6 healthcare modalities (including CXR, CT, MRI, WSI, and EHR) and 9 realistic containerized environments across 75 tasks.
+    evidence_urls:
+    - https://arxiv.org/abs/2606.31179
+saturation:
+  metric: Task Success Rate (%)
+  noise_ceiling_low: null
+  noise_ceiling_high: null
+  human_baseline: null
+  human_baseline_label: null
+  latest_sota: 57.3
+  saturated_override: false
+  trajectory:
+  - date: '2026-11-01'
+    sota: 57.3
+    model: Claude Opus 5.5
+    verification_status: verified
+    source_url: https://microsoft.github.io/HealthAgentBench/
+  verification_status: verified
+saturation_history:
+- date: '2026-11-01'
+  model_id: claude-opus-5-5
+  score_pct: 57.3
+  source_url: https://microsoft.github.io/HealthAgentBench/
+timeline:
+- date: '2026-06-30'
+  type: release
+  title: Initial release of Microsoft Research HealthAgentBench (arXiv:2606.31179)
+  url: https://arxiv.org/abs/2606.31179
+  verification_status: verified
+evidence: []
+citation:
+  key: healthagentbench_2026
+  entry_type: misc
+  title: 'HealthAgentBench: A Unified Benchmark Suite of Realistic Agentic Healthcare Environments for Challenging Frontier AI Agents'
+  authors:
+  - Qianchu Liu
+  - Sheng Zhang
+  - Guanghui Qin
+  - et al.
+  year: 2026
+  venue: null
+  arxiv_id: '2606.31179'
+  doi: null
+  url: https://arxiv.org/abs/2606.31179
+  verification_status: verified
+verification_status: verified
+source_url: https://arxiv.org/abs/2606.31179
+last_audited: '2026-12-21'
+auditors:
+- MedBench Audit Editorial Team
+clinical_rubric_profile:
+  rubric_type: deterministic_ehr_state
+  grader_method: deterministic_programmatic
+  physician_baseline_pct: null
+  inter_rater_agreement: null
+  specialties:
+  - primary_care
+  - internal_medicine
+  chai_assurance_pillars:
+  - clinical_validity
+  - safety_critical_failures
+v3:
+  sample_size_n: 75
+  public_release_date: '2026-06-30'
+  fhir_native: false
+  sql_execution: false
+  rubric_v3:
+    execution_fidelity: 9.0
+    replication_integrity: 9.0
+    execution_rationale: 75 containerized terminal tasks across 9 realistic environments and 6 clinical modalities with programmatic outcome grading.
+    replication_rationale: MIT-licensed Microsoft Research repository and public leaderboard publish reproducible task harnesses and verified agent runs.
+  metric_family: binomial_proportion
+  clinical_domain: agentic_ehr_fhir
+  languages:
+  - en
+  geographic_region: global_multiregion
+  regulatory_risk_tier: clinical_decision_support
+  clinician_baseline_type: none
+  has_demographic_subgroups: false
+  has_adversarial_sycophancy: false
+  pediatric_included: false

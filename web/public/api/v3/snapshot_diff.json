@@ -1,13 +1,16 @@
 {
   "schema_version": 3,
   "engine_version": "3.0.0",
-  "data_as_of": "2026-12-20",
+  "data_as_of": "2026-12-21",
   "baseline_version": "2.0.1",
   "benchmarks_added": [
     "agentehr",
     "chi-bench",
     "clinhallu",
+    "clinicare-bench",
     "fhir-agentbench",
+    "first-do-noharm",
+    "healthagentbench",
     "kormedmcqa",
     "medagentbench-v2",
     "meddm-bench",
@@ -94,7 +97,7 @@
     "tencent-hy4-flash"
   ],
   "models_removed": [],
-  "score_delta": 448,
+  "score_delta": 464,
   "open_weight_ranked_delta": 13,
   "claims_vs_replications_added": 8,
   "min_vertex_cut_delta": 0,
@@ -108,9 +111,9 @@
       "min_vertex_cut": 2
     },
     "current": {
-      "benchmarks": 38,
+      "benchmarks": 41,
       "models": 112,
-      "scores": 648,
+      "scores": 664,
       "open_weight_ranked": 20,
       "claims_vs_replications": 8,
       "min_vertex_cut": 2

@@ -1,0 +1,79 @@
+{
+  "schema_version": "3.3.0-rc.1",
+  "table_row_counts": {
+    "fact_judge_calibration": 21,
+    "fact_item_telemetry": 41,
+    "fact_risk_control": 1282,
+    "fact_safety_and_process": 9,
+    "fact_human_ai_trials": 3
+  },
+  "judge_calibration_status_counts": {
+    "UNCALIBRATED_JUDGE_OBSERVED": 21
+  },
+  "kotte_verdicts": {
+    "alpha_0.05": {
+      "ANSWERING_ALL_MEETS_ALPHA": 17,
+      "NEEDS_ITEM_CALIBRATION": 80,
+      "NOT_APPLICABLE_METRIC": 312,
+      "PROVABLY_IMPOSSIBLE": 232
+    },
+    "alpha_0.10": {
+      "ANSWERING_ALL_MEETS_ALPHA": 47,
+      "NEEDS_ITEM_CALIBRATION": 72,
+      "NOT_APPLICABLE_METRIC": 312,
+      "PROVABLY_IMPOSSIBLE": 210
+    }
+  },
+  "unbiased_pass_k_reference": {
+    "n": 5,
+    "c": 3,
+    "k": 3,
+    "pass_at_1": 0.6,
+    "pass_at_k_unbiased": 1.0,
+    "pass_pow_k_unbiased": 0.1,
+    "plugin_pass_pow_k": 0.216,
+    "plugin_inflation_ratio": 2.16
+  },
+  "human_ai_trials": [
+    {
+      "trial_id": "noharm_teaming_rct_2025",
+      "study_name": "First, Do NOHARM Physician-AI Teaming Study",
+      "year": 2025,
+      "design": "randomized_consultation_study",
+      "score_human_alone": null,
+      "score_ai_alone": null,
+      "score_human_plus_ai": null,
+      "team_complementarity_delta": null,
+      "quarantined_from_index": true,
+      "identifier": "arXiv:2512.01241",
+      "source_url": "https://arxiv.org/abs/2512.01241"
+    },
+    {
+      "trial_id": "qazi_nejm_ai_2026",
+      "study_name": "Qazi et al. Automation Bias Clinical RCT (NEJM AI)",
+      "year": 2026,
+      "design": "randomized_controlled_trial",
+      "score_human_alone": null,
+      "score_ai_alone": null,
+      "score_human_plus_ai": null,
+      "team_complementarity_delta": null,
+      "quarantined_from_index": true,
+      "identifier": "10.1056/AIoa2501001",
+      "source_url": "https://doi.org/10.1056/AIoa2501001"
+    },
+    {
+      "trial_id": "npj_digital_med_meta_2026",
+      "study_name": "Human-AI Clinical Teaming 10-Study Meta-Analysis (npj Digit Med)",
+      "year": 2026,
+      "design": "systematic_meta_analysis",
+      "score_human_alone": null,
+      "score_ai_alone": null,
+      "score_human_plus_ai": null,
+      "team_complementarity_delta": null,
+      "quarantined_from_index": true,
+      "identifier": "PMC12953916",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12953916/"
+    }
+  ],
+  "quarantine_note": "fact_safety_and_process and fact_human_ai_trials are strictly quarantined from standalone model composite rankings."
+}

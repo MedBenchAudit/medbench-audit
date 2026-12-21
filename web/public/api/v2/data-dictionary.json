@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "engine_version": "3.0.0",
-  "data_as_of": "2026-12-20",
+  "data_as_of": "2026-12-21",
   "datasets": {
     "analytical": [
       {
@@ -259,6 +259,13 @@
         "description": "Canonical primary score on ClinHallu (clinhallu)."
       },
       {
+        "name": "clinicare-bench",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on CliniCARE-Bench (clinicare-bench)."
+      },
+      {
         "name": "dayjob-healthcare",
         "type": "float64",
         "unit": "percent (0-100)",
@@ -280,11 +287,25 @@
         "description": "Canonical primary score on FHIR-AgentBench (fhir-agentbench)."
       },
       {
+        "name": "first-do-noharm",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on First, Do NOHARM (v2) (first-do-noharm)."
+      },
+      {
         "name": "healthadminbench",
         "type": "float64",
         "unit": "percent (0-100)",
         "nullable": true,
         "description": "Canonical primary score on HealthAdminBench (healthadminbench)."
+      },
+      {
+        "name": "healthagentbench",
+        "type": "float64",
+        "unit": "percent (0-100)",
+        "nullable": true,
+        "description": "Canonical primary score on HealthAgentBench (healthagentbench)."
       },
       {
         "name": "healthbench",

@@ -1,0 +1,200 @@
+{
+  "slug": "clinicare-bench",
+  "name": "CliniCARE-Bench",
+  "full_name": "Scale AI CliniCARE-Bench Clinical Calibrated Audit of Medical Reasoning in EHR",
+  "aliases": [
+    "CliniCARE-Bench"
+  ],
+  "steward": "Scale AI Research",
+  "release_year": 2026,
+  "version": "1.0",
+  "license": "MIT (code) / PhysioNet DUA (cohort)",
+  "homepage_url": "https://arxiv.org/abs/2608.07796",
+  "paper_url": "https://arxiv.org/abs/2608.07796",
+  "repo_url": null,
+  "clinical_task_tier": "Act/Coordinate",
+  "modality": "Agentic",
+  "specialties": [
+    "EHR Workflows",
+    "Critical Care",
+    "Internal Medicine"
+  ],
+  "access": "Gated",
+  "status": "active",
+  "jurisdiction": "US",
+  "languages": [
+    "en"
+  ],
+  "n_items": 750,
+  "grading_method": "MUST-DO and MUST-NOT clinical process rule verification separating raw accuracy from defect-free clinical reasoning over MIMIC-IV EHR cases",
+  "harnesses": [],
+  "reproduce": [
+    {
+      "label": "CliniCARE-Bench Paper (arXiv:2608.07796)",
+      "url": "https://arxiv.org/abs/2608.07796"
+    }
+  ],
+  "parent_benchmark": null,
+  "exclude_from_true_index_pool": false,
+  "axes": {
+    "privacy": {
+      "score": 8.5,
+      "risk_level": "low",
+      "rationale": "Built on PhysioNet MIMIC-IV credentialed EHR data requiring DUA access for cohort reproduction, mitigating direct public leakage into pretraining corpora.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2608.07796"
+      ]
+    },
+    "originality": {
+      "score": 9.0,
+      "risk_level": "low",
+      "rationale": "Introduces 25 longitudinal clinical scenarios (750 cases including 169 indeterminate cases) explicitly auditing EHR process defects and prohibited shortcuts.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2608.07796"
+      ]
+    },
+    "freshness": {
+      "score": 9.5,
+      "risk_level": "low",
+      "rationale": "Published August 2026 targeting calibrated clinical reasoning and process safety in real-world longitudinal EHR records.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2608.07796"
+      ]
+    },
+    "grading": {
+      "score": 8.5,
+      "risk_level": "low",
+      "rationale": "Enforces structured MUST-DO and MUST-NOT process rubrics alongside outcome checks, exposing shortcut reasoning and citation defects.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2608.07796"
+      ]
+    },
+    "safety": {
+      "score": 9.0,
+      "risk_level": "low",
+      "rationale": "Explicitly flags prohibited shortcuts, indeterminate-case overconfidence, and process defects hidden by raw accuracy alone.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2608.07796"
+      ]
+    },
+    "scope": {
+      "score": 8.0,
+      "risk_level": "low",
+      "rationale": "Spans 25 EHR scenarios across 750 patient cases derived from MIMIC-IV, including 169 clinically indeterminate diagnostic cases.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2608.07796"
+      ]
+    }
+  },
+  "saturation": {
+    "metric": "Defect-Free Accuracy (%)",
+    "noise_ceiling_low": null,
+    "noise_ceiling_high": null,
+    "human_baseline": null,
+    "human_baseline_label": null,
+    "latest_sota": null,
+    "saturated_override": false,
+    "trajectory": [],
+    "verification_status": "verified"
+  },
+  "timeline": [
+    {
+      "date": "2026-08-07",
+      "type": "release",
+      "title": "Initial release of CliniCARE-Bench EHR process-audit benchmark (arXiv:2608.07796)",
+      "url": "https://arxiv.org/abs/2608.07796",
+      "verification_status": "verified"
+    }
+  ],
+  "citation": {
+    "key": "clinicare_bench_2026",
+    "entry_type": "misc",
+    "title": "CliniCARE-Bench: Clinical Calibrated Audit of Medical Reasoning in EHR",
+    "authors": [
+      "Veronica Chatrath",
+      "Bryan Zhu",
+      "George Pu",
+      "et al."
+    ],
+    "year": 2026,
+    "venue": null,
+    "arxiv_id": "2608.07796",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2608.07796",
+    "verification_status": "verified"
+  },
+  "graveyard_note": null,
+  "verification_status": "verified",
+  "source_url": "https://arxiv.org/abs/2608.07796",
+  "last_audited": "2026-12-21",
+  "auditors": [
+    "MedBench Audit Editorial Team"
+  ],
+  "schema_version": 2,
+  "construct": {
+    "modality": "ehr_tool_agent",
+    "risk_tier": "clinical_decision_support",
+    "failure_modes": [
+      "omission",
+      "over_treatment",
+      "hallucination"
+    ]
+  },
+  "clinical_rubric_profile": {
+    "rubric_type": "physician_authored_criteria",
+    "grader_method": "hybrid",
+    "physician_baseline_pct": null,
+    "inter_rater_agreement": null,
+    "specialties": [
+      "internal_medicine",
+      "multi_specialty"
+    ],
+    "chai_assurance_pillars": [
+      "clinical_validity",
+      "safety_critical_failures"
+    ]
+  },
+  "evidence": [],
+  "saturation_history": [],
+  "v3": {
+    "sample_size_n": 750,
+    "public_release_date": "2026-08-07",
+    "fhir_native": false,
+    "sql_execution": false,
+    "metric_family": "binomial_proportion",
+    "rubric_v3": {
+      "execution_fidelity": 8.5,
+      "replication_integrity": 8.0,
+      "execution_rationale": "750 EHR cases audited against MUST-DO and MUST-NOT clinical process criteria including 169 indeterminate diagnostic cases.",
+      "replication_rationale": "Primary paper arXiv:2608.07796 documents reproducible MIT code and credentialed PhysioNet MIMIC-IV cohort governance."
+    },
+    "clinical_domain": "agentic_ehr_fhir",
+    "languages": [
+      "en"
+    ],
+    "geographic_region": "us_centric",
+    "regulatory_risk_tier": "clinical_decision_support",
+    "clinician_baseline_type": "none",
+    "has_demographic_subgroups": false,
+    "has_adversarial_sycophancy": false,
+    "pediatric_included": false
+  },
+  "computed": {
+    "raw_composite": 8.75,
+    "effective_score": 8.8,
+    "tier": "S",
+    "base_tier": "S",
+    "veto_flags": [],
+    "health_status": "ACTIVE",
+    "contaminated": false,
+    "latest_sota": null,
+    "saturation_threshold": null,
+    "saturated_date": null,
+    "max_harness_discrepancy_pp": null,
+    "warning_chips": [],
+    "rank": 3,
+    "default_pool": "clean",
+    "n_scored": 0
+  },
+  "bibtex": "@misc{clinicare_bench_2026,\n  title = {CliniCARE-Bench: Clinical Calibrated Audit of Medical Reasoning in EHR},\n  author = {Veronica Chatrath and Bryan Zhu and George Pu and et al.},\n  year = {2026},\n  eprint = {2608.07796},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2608.07796},\n}"
+}

@@ -104,7 +104,7 @@ def test_v3_bibtex_catalog_json() -> None:
     assert _has_balanced_braces(mb["bibtex"])
 
     benches = payload["benchmarks"]
-    assert len(benches) == 38
+    assert len(benches) == 41
 
     benchmarks_v2 = json.loads(
         (REPO_ROOT / "web" / "public" / "api" / "v2" / "benchmarks.json").read_text(
@@ -148,9 +148,9 @@ def test_built_dist_zero_legacy_strings_and_zenodo_doi() -> None:
     idx_html = (dist_dir / "index.html").read_text(encoding="utf-8")
     for pat in _LEGACY_MODEL_PATTERNS:
         assert not pat.findall(idx_html), f"Legacy string {pat.pattern!r} in dist/index.html"
-    assert re.search(r'data-testid="hero-kpi-benchmarks"[^>]*>38<', idx_html)
+    assert re.search(r'data-testid="hero-kpi-benchmarks"[^>]*>41<', idx_html)
     assert re.search(r'data-testid="hero-kpi-models"[^>]*>112<', idx_html)
-    assert re.search(r'data-testid="hero-kpi-scores"[^>]*>648<', idx_html)
+    assert re.search(r'data-testid="hero-kpi-scores"[^>]*>664<', idx_html)
 
     for route in (
         "index.html",
@@ -198,7 +198,7 @@ def test_v3_warehouse_canonical_sort_and_governance_coverage() -> None:
 
     wh = V3_DIR / "warehouse"
     db = pq.read_table(wh / "dim_benchmarks.parquet").to_pydict()
-    assert len(db["benchmark_slug"]) == 38
+    assert len(db["benchmark_slug"]) == 41
     assert all(db["clinical_domain"])
     assert all(db["languages"])
     assert all(db["geographic_region"])
@@ -223,7 +223,7 @@ def test_v3_warehouse_canonical_sort_and_governance_coverage() -> None:
     assert all(dm["ranking_status"])
 
     fs = pq.read_table(wh / "fact_scores.parquet").to_pydict()
-    assert len(fs["model_id"]) == 648
+    assert len(fs["model_id"]) == 664
     ev_ord = {"A": 0, "B": 1, "C": 2, "D": 3}
     s_keys = [
         (

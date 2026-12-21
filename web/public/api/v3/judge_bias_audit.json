@@ -1,9 +1,9 @@
 {
   "schema_version": 3,
   "engine_version": "3.0.0",
-  "data_as_of": "2026-12-20",
+  "data_as_of": "2026-12-21",
   "global_summary": {
-    "total_scores": 648,
+    "total_scores": 664,
     "llm_judged_count": 66,
     "same_provider_count": 23,
     "cross_provider_count": 43,

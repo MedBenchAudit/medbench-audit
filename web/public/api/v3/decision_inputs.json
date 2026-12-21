@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "engine_version": "3.0.0",
-  "data_as_of": "2026-12-20",
+  "data_as_of": "2026-12-21",
   "baselines": {
     "top_overall_model_id": "claude-fable-5-2",
     "top_open_weight_model_id": "lingsante-3-1-flash"
@@ -52,821 +52,821 @@
     "vs_top_overall": {
       "gemini-4-neon": {
         "model_id": "gemini-4-neon",
-        "mean_index": 77.98,
-        "p_beats_baseline": 0.287,
-        "minimax_regret": 18.8317
+        "mean_index": 78.01,
+        "p_beats_baseline": 0.277,
+        "minimax_regret": 18.008
       },
       "muse-spark-1-3": {
         "model_id": "muse-spark-1-3",
-        "mean_index": 74.15,
-        "p_beats_baseline": 0.216,
-        "minimax_regret": 26.4115
+        "mean_index": 74.17,
+        "p_beats_baseline": 0.212,
+        "minimax_regret": 26.1033
       },
       "gpt-6-3-astra": {
         "model_id": "gpt-6-3-astra",
-        "mean_index": 75.28,
+        "mean_index": 75.3,
         "p_beats_baseline": 0.209,
-        "minimax_regret": 24.441
-      },
-      "gemini-4-hydrogen": {
-        "model_id": "gemini-4-hydrogen",
-        "mean_index": 73.96,
-        "p_beats_baseline": 0.173,
-        "minimax_regret": 23.9691
+        "minimax_regret": 23.9633
       },
       "muse-wonder-1-0": {
         "model_id": "muse-wonder-1-0",
-        "mean_index": 72.94,
-        "p_beats_baseline": 0.164,
-        "minimax_regret": 27.0167
+        "mean_index": 72.99,
+        "p_beats_baseline": 0.161,
+        "minimax_regret": 26.754
+      },
+      "gemini-4-hydrogen": {
+        "model_id": "gemini-4-hydrogen",
+        "mean_index": 73.99,
+        "p_beats_baseline": 0.154,
+        "minimax_regret": 23.2874
       },
       "gemini-4-carbon": {
         "model_id": "gemini-4-carbon",
-        "mean_index": 71.5,
-        "p_beats_baseline": 0.139,
-        "minimax_regret": 28.6883
+        "mean_index": 71.53,
+        "p_beats_baseline": 0.134,
+        "minimax_regret": 28.0788
       },
       "lingsante-3-1-flash": {
         "model_id": "lingsante-3-1-flash",
-        "mean_index": 71.32,
-        "p_beats_baseline": 0.108,
-        "minimax_regret": 28.835
+        "mean_index": 71.33,
+        "p_beats_baseline": 0.105,
+        "minimax_regret": 28.4767
       },
       "claude-sonnet-5-5": {
         "model_id": "claude-sonnet-5-5",
-        "mean_index": 74.4,
-        "p_beats_baseline": 0.105,
-        "minimax_regret": 19.5871
-      },
-      "claude-opus-5": {
-        "model_id": "claude-opus-5",
-        "mean_index": 72.69,
-        "p_beats_baseline": 0.105,
-        "minimax_regret": 25.5472
+        "mean_index": 74.43,
+        "p_beats_baseline": 0.1,
+        "minimax_regret": 19.5213
       },
       "claude-fable-5-1": {
         "model_id": "claude-fable-5-1",
-        "mean_index": 73.46,
-        "p_beats_baseline": 0.093,
-        "minimax_regret": 22.8698
+        "mean_index": 73.48,
+        "p_beats_baseline": 0.085,
+        "minimax_regret": 21.9008
+      },
+      "claude-opus-5": {
+        "model_id": "claude-opus-5",
+        "mean_index": 72.16,
+        "p_beats_baseline": 0.078,
+        "minimax_regret": 25.3684
       },
       "muse-spark-1-2": {
         "model_id": "muse-spark-1-2",
-        "mean_index": 65.65,
-        "p_beats_baseline": 0.069,
-        "minimax_regret": 37.6893
-      },
-      "gemini-4-argon": {
-        "model_id": "gemini-4-argon",
-        "mean_index": 71.53,
-        "p_beats_baseline": 0.053,
-        "minimax_regret": 23.7654
+        "mean_index": 65.67,
+        "p_beats_baseline": 0.074,
+        "minimax_regret": 37.8723
       },
       "claude-opus-5-5": {
         "model_id": "claude-opus-5-5",
-        "mean_index": 71.13,
-        "p_beats_baseline": 0.052,
-        "minimax_regret": 24.0396
+        "mean_index": 71.42,
+        "p_beats_baseline": 0.051,
+        "minimax_regret": 23.5127
+      },
+      "gemini-4-argon": {
+        "model_id": "gemini-4-argon",
+        "mean_index": 71.55,
+        "p_beats_baseline": 0.048,
+        "minimax_regret": 23.466
       },
       "qwen4-max": {
         "model_id": "qwen4-max",
-        "mean_index": 64.66,
-        "p_beats_baseline": 0.043,
-        "minimax_regret": 36.4832
-      },
-      "muse-spark-open": {
-        "model_id": "muse-spark-open",
-        "mean_index": 60.18,
-        "p_beats_baseline": 0.011,
-        "minimax_regret": 40.8405
+        "mean_index": 64.7,
+        "p_beats_baseline": 0.024,
+        "minimax_regret": 34.6598
       },
       "gpt-6-2-astra": {
         "model_id": "gpt-6-2-astra",
-        "mean_index": 58.26,
-        "p_beats_baseline": 0.01,
-        "minimax_regret": 44.3424
+        "mean_index": 58.29,
+        "p_beats_baseline": 0.018,
+        "minimax_regret": 44.808
+      },
+      "muse-spark-open": {
+        "model_id": "muse-spark-open",
+        "mean_index": 60.21,
+        "p_beats_baseline": 0.009,
+        "minimax_regret": 40.1643
       },
       "claude-haiku-5-5": {
         "model_id": "claude-haiku-5-5",
-        "mean_index": 61.06,
+        "mean_index": 61.09,
         "p_beats_baseline": 0.001,
-        "minimax_regret": 36.1266
-      },
-      "claude-fable-5": {
-        "model_id": "claude-fable-5",
-        "mean_index": 57.53,
-        "p_beats_baseline": 0.001,
-        "minimax_regret": 40.0738
+        "minimax_regret": 36.3177
       },
       "minimax-m4": {
         "model_id": "minimax-m4",
-        "mean_index": 58.28,
+        "mean_index": 58.31,
         "p_beats_baseline": 0.001,
-        "minimax_regret": 40.4641
+        "minimax_regret": 40.2456
       },
       "claude-sonnet-4-6": {
         "model_id": "claude-sonnet-4-6",
         "mean_index": 54.36,
         "p_beats_baseline": 0.001,
-        "minimax_regret": 42.2783
+        "minimax_regret": 42.1489
       },
       "gpt-6-2-sol": {
         "model_id": "gpt-6-2-sol",
-        "mean_index": 46.92,
+        "mean_index": 46.96,
         "p_beats_baseline": 0.001,
-        "minimax_regret": 58.6062
+        "minimax_regret": 59.079
       },
       "claude-fable-5-2": {
         "model_id": "claude-fable-5-2",
-        "mean_index": 81.89,
+        "mean_index": 81.92,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 13.932
+        "minimax_regret": 13.1885
       },
       "gpt-6-1-sol": {
         "model_id": "gpt-6-1-sol",
-        "mean_index": 58.79,
+        "mean_index": 58.82,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 36.541
+        "minimax_regret": 36.3338
       },
       "gpt-5-5": {
         "model_id": "gpt-5-5",
-        "mean_index": 55.86,
+        "mean_index": 55.98,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 37.9018
+        "minimax_regret": 37.4463
       },
       "claude-opus-4-6": {
         "model_id": "claude-opus-4-6",
-        "mean_index": 58.35,
+        "mean_index": 58.36,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 38.0952
+        "minimax_regret": 37.9599
       },
       "gpt-6-astra": {
         "model_id": "gpt-6-astra",
-        "mean_index": 58.05,
+        "mean_index": 58.37,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 38.5409
+        "minimax_regret": 37.9643
       },
       "grok-4-7": {
         "model_id": "grok-4-7",
-        "mean_index": 57.01,
+        "mean_index": 57.05,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 38.8364
+        "minimax_regret": 38.5566
       },
       "kimi-k3-1-pro": {
         "model_id": "kimi-k3-1-pro",
-        "mean_index": 55.76,
+        "mean_index": 55.79,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 39.4787
+        "minimax_regret": 39.25
+      },
+      "claude-fable-5": {
+        "model_id": "claude-fable-5",
+        "mean_index": 56.96,
+        "p_beats_baseline": 0.0,
+        "minimax_regret": 40.482
       },
       "claude-opus-4-8": {
         "model_id": "claude-opus-4-8",
-        "mean_index": 56.82,
+        "mean_index": 56.84,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 42.0374
+        "minimax_regret": 41.0216
       },
       "kimi-k3": {
         "model_id": "kimi-k3",
-        "mean_index": 51.91,
+        "mean_index": 52.53,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 43.1193
+        "minimax_regret": 42.3581
       },
       "gpt-5-6-sol": {
         "model_id": "gpt-5-6-sol",
-        "mean_index": 51.38,
+        "mean_index": 51.43,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 44.0288
+        "minimax_regret": 43.8839
       },
       "minimax-m3": {
         "model_id": "minimax-m3",
-        "mean_index": 50.29,
+        "mean_index": 50.31,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 45.0978
+        "minimax_regret": 44.8776
       },
       "claude-opus-4-7": {
         "model_id": "claude-opus-4-7",
-        "mean_index": 52.4,
+        "mean_index": 52.41,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 45.5202
-      },
-      "gemini-3-8-flash": {
-        "model_id": "gemini-3-8-flash",
-        "mean_index": 50.36,
-        "p_beats_baseline": 0.0,
-        "minimax_regret": 45.7278
+        "minimax_regret": 45.4985
       },
       "glm-5-3": {
         "model_id": "glm-5-3",
-        "mean_index": 49.91,
+        "mean_index": 49.94,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 45.988
+        "minimax_regret": 45.6449
+      },
+      "gemini-3-8-flash": {
+        "model_id": "gemini-3-8-flash",
+        "mean_index": 50.38,
+        "p_beats_baseline": 0.0,
+        "minimax_regret": 45.737
+      },
+      "inkling-2-small": {
+        "model_id": "inkling-2-small",
+        "mean_index": 52.1,
+        "p_beats_baseline": 0.0,
+        "minimax_regret": 45.9346
       },
       "claude-opus-4-5": {
         "model_id": "claude-opus-4-5",
         "mean_index": 49.04,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 46.54
-      },
-      "inkling-2-small": {
-        "model_id": "inkling-2-small",
-        "mean_index": 52.06,
-        "p_beats_baseline": 0.0,
-        "minimax_regret": 46.6561
+        "minimax_regret": 46.4842
       },
       "deepseek-v4-1-flash": {
         "model_id": "deepseek-v4-1-flash",
-        "mean_index": 48.51,
+        "mean_index": 48.54,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 49.0115
+        "minimax_regret": 49.271
       },
       "gpt-5-2": {
         "model_id": "gpt-5-2",
-        "mean_index": 46.86,
+        "mean_index": 46.87,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 50.2277
+        "minimax_regret": 50.2107
       },
       "grok-4-6": {
         "model_id": "grok-4-6",
-        "mean_index": 45.53,
+        "mean_index": 45.56,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 50.8565
+        "minimax_regret": 50.9274
       },
       "claude-sonnet-5": {
         "model_id": "claude-sonnet-5",
-        "mean_index": 45.15,
+        "mean_index": 45.16,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 51.9405
-      },
-      "glm-5-3-flash": {
-        "model_id": "glm-5-3-flash",
-        "mean_index": 45.37,
-        "p_beats_baseline": 0.0,
-        "minimax_regret": 53.0561
+        "minimax_regret": 51.8333
       },
       "gpt-5": {
         "model_id": "gpt-5",
-        "mean_index": 46.7,
+        "mean_index": 47.06,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 53.2407
+        "minimax_regret": 52.1911
       },
-      "tencent-hy4": {
-        "model_id": "tencent-hy4",
-        "mean_index": 44.32,
+      "glm-5-3-flash": {
+        "model_id": "glm-5-3-flash",
+        "mean_index": 45.4,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 54.8242
+        "minimax_regret": 53.1876
       },
       "gpt-6-sol": {
         "model_id": "gpt-6-sol",
-        "mean_index": 42.8,
+        "mean_index": 43.1,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 54.826
+        "minimax_regret": 54.0657
+      },
+      "tencent-hy4": {
+        "model_id": "tencent-hy4",
+        "mean_index": 44.35,
+        "p_beats_baseline": 0.0,
+        "minimax_regret": 54.4089
       },
       "grok-4-5": {
         "model_id": "grok-4-5",
-        "mean_index": 43.33,
+        "mean_index": 43.36,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 54.9864
+        "minimax_regret": 54.8169
       },
       "mimo-v2-6-pro": {
         "model_id": "mimo-v2-6-pro",
-        "mean_index": 43.17,
+        "mean_index": 43.19,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 55.7005
+        "minimax_regret": 55.4338
       },
       "qwen3-8-max": {
         "model_id": "qwen3-8-max",
-        "mean_index": 41.67,
+        "mean_index": 41.69,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 56.6876
+        "minimax_regret": 56.657
       },
       "gpt-6-luna": {
         "model_id": "gpt-6-luna",
-        "mean_index": 38.89,
+        "mean_index": 38.91,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 57.7094
+        "minimax_regret": 57.4258
       },
       "gpt-5-4": {
         "model_id": "gpt-5-4",
-        "mean_index": 35.99,
+        "mean_index": 35.98,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 59.1376
-      },
-      "claude-sonnet-4-5": {
-        "model_id": "claude-sonnet-4-5",
-        "mean_index": 37.58,
-        "p_beats_baseline": 0.0,
-        "minimax_regret": 61.4608
+        "minimax_regret": 58.9436
       },
       "gpt-5-mini": {
         "model_id": "gpt-5-mini",
         "mean_index": 35.48,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 61.7962
+        "minimax_regret": 61.8913
       },
-      "o3": {
-        "model_id": "o3",
-        "mean_index": 38.89,
+      "claude-sonnet-4-5": {
+        "model_id": "claude-sonnet-4-5",
+        "mean_index": 37.57,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 63.5007
+        "minimax_regret": 62.5498
       },
       "deepseek-v4-pro": {
         "model_id": "deepseek-v4-pro",
-        "mean_index": 33.88,
+        "mean_index": 33.89,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 63.6204
-      },
-      "kimi-k2-6": {
-        "model_id": "kimi-k2-6",
-        "mean_index": 30.48,
-        "p_beats_baseline": 0.0,
-        "minimax_regret": 64.5136
+        "minimax_regret": 62.832
       },
       "gemini-3-1-pro": {
         "model_id": "gemini-3-1-pro",
-        "mean_index": 40.31,
+        "mean_index": 40.01,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 64.7169
+        "minimax_regret": 64.21
+      },
+      "kimi-k2-6": {
+        "model_id": "kimi-k2-6",
+        "mean_index": 30.05,
+        "p_beats_baseline": 0.0,
+        "minimax_regret": 64.3928
       },
       "grok-4": {
         "model_id": "grok-4",
-        "mean_index": 33.92,
+        "mean_index": 33.93,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 65.6736
+        "minimax_regret": 65.4626
+      },
+      "o3": {
+        "model_id": "o3",
+        "mean_index": 38.91,
+        "p_beats_baseline": 0.0,
+        "minimax_regret": 67.5278
       },
       "qwen3-8-27b": {
         "model_id": "qwen3-8-27b",
-        "mean_index": 31.3,
+        "mean_index": 31.31,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 68.5754
+        "minimax_regret": 68.0904
       },
       "claude-haiku-4-5": {
         "model_id": "claude-haiku-4-5",
         "mean_index": 25.56,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 72.8021
-      },
-      "kimi-k2-5": {
-        "model_id": "kimi-k2-5",
-        "mean_index": 27.38,
-        "p_beats_baseline": 0.0,
-        "minimax_regret": 73.4244
+        "minimax_regret": 72.0865
       },
       "gemini-3-flash": {
         "model_id": "gemini-3-flash",
         "mean_index": 30.57,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 74.2063
+        "minimax_regret": 73.708
       },
       "qwen3-235b-a22b": {
         "model_id": "qwen3-235b-a22b",
-        "mean_index": 29.82,
+        "mean_index": 29.79,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 74.2354
-      },
-      "grok-4-3": {
-        "model_id": "grok-4-3",
-        "mean_index": 22.23,
-        "p_beats_baseline": 0.0,
-        "minimax_regret": 76.1457
-      },
-      "gemini-2-5-pro": {
-        "model_id": "gemini-2-5-pro",
-        "mean_index": 26.42,
-        "p_beats_baseline": 0.0,
-        "minimax_regret": 77.0
+        "minimax_regret": 73.7913
       },
       "deepseek-r1": {
         "model_id": "deepseek-r1",
-        "mean_index": 23.5,
+        "mean_index": 22.55,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 77.1358
+        "minimax_regret": 74.5388
+      },
+      "gemini-2-5-pro": {
+        "model_id": "gemini-2-5-pro",
+        "mean_index": 26.6,
+        "p_beats_baseline": 0.0,
+        "minimax_regret": 75.5623
+      },
+      "grok-4-3": {
+        "model_id": "grok-4-3",
+        "mean_index": 22.22,
+        "p_beats_baseline": 0.0,
+        "minimax_regret": 76.2105
+      },
+      "kimi-k2-5": {
+        "model_id": "kimi-k2-5",
+        "mean_index": 27.37,
+        "p_beats_baseline": 0.0,
+        "minimax_regret": 76.4862
       },
       "gemini-2-5-flash": {
         "model_id": "gemini-2-5-flash",
-        "mean_index": 23.96,
+        "mean_index": 23.95,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 77.5264
+        "minimax_regret": 77.0466
       },
       "deepseek-v3-2": {
         "model_id": "deepseek-v3-2",
-        "mean_index": 21.52,
+        "mean_index": 21.5,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 81.0431
+        "minimax_regret": 80.5595
       },
       "gpt-oss-120b": {
         "model_id": "gpt-oss-120b",
         "mean_index": 20.76,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 85.8397
+        "minimax_regret": 85.875
       }
     },
     "vs_top_open_weight": {
       "claude-fable-5-2": {
         "model_id": "claude-fable-5-2",
-        "mean_index": 81.89,
-        "p_beats_baseline": 0.892,
-        "minimax_regret": 13.932
+        "mean_index": 81.92,
+        "p_beats_baseline": 0.895,
+        "minimax_regret": 13.1885
       },
       "gemini-4-neon": {
         "model_id": "gemini-4-neon",
-        "mean_index": 77.98,
-        "p_beats_baseline": 0.788,
-        "minimax_regret": 18.8317
+        "mean_index": 78.01,
+        "p_beats_baseline": 0.792,
+        "minimax_regret": 18.008
       },
       "claude-sonnet-5-5": {
         "model_id": "claude-sonnet-5-5",
-        "mean_index": 74.4,
-        "p_beats_baseline": 0.67,
-        "minimax_regret": 19.5871
+        "mean_index": 74.43,
+        "p_beats_baseline": 0.668,
+        "minimax_regret": 19.5213
       },
       "gemini-4-hydrogen": {
         "model_id": "gemini-4-hydrogen",
-        "mean_index": 73.96,
-        "p_beats_baseline": 0.642,
-        "minimax_regret": 23.9691
+        "mean_index": 73.99,
+        "p_beats_baseline": 0.657,
+        "minimax_regret": 23.2874
       },
       "gpt-6-3-astra": {
         "model_id": "gpt-6-3-astra",
-        "mean_index": 75.28,
+        "mean_index": 75.3,
         "p_beats_baseline": 0.641,
-        "minimax_regret": 24.441
+        "minimax_regret": 23.9633
       },
       "muse-spark-1-3": {
         "model_id": "muse-spark-1-3",
-        "mean_index": 74.15,
+        "mean_index": 74.17,
         "p_beats_baseline": 0.613,
-        "minimax_regret": 26.4115
+        "minimax_regret": 26.1033
       },
       "claude-fable-5-1": {
         "model_id": "claude-fable-5-1",
-        "mean_index": 73.46,
-        "p_beats_baseline": 0.578,
-        "minimax_regret": 22.8698
-      },
-      "claude-opus-5": {
-        "model_id": "claude-opus-5",
-        "mean_index": 72.69,
-        "p_beats_baseline": 0.576,
-        "minimax_regret": 25.5472
+        "mean_index": 73.48,
+        "p_beats_baseline": 0.582,
+        "minimax_regret": 21.9008
       },
       "muse-wonder-1-0": {
         "model_id": "muse-wonder-1-0",
-        "mean_index": 72.94,
+        "mean_index": 72.99,
         "p_beats_baseline": 0.571,
-        "minimax_regret": 27.0167
+        "minimax_regret": 26.754
       },
       "gemini-4-argon": {
         "model_id": "gemini-4-argon",
-        "mean_index": 71.53,
-        "p_beats_baseline": 0.553,
-        "minimax_regret": 23.7654
+        "mean_index": 71.55,
+        "p_beats_baseline": 0.556,
+        "minimax_regret": 23.466
+      },
+      "claude-opus-5": {
+        "model_id": "claude-opus-5",
+        "mean_index": 72.16,
+        "p_beats_baseline": 0.552,
+        "minimax_regret": 25.3684
       },
       "gemini-4-carbon": {
         "model_id": "gemini-4-carbon",
-        "mean_index": 71.5,
-        "p_beats_baseline": 0.531,
-        "minimax_regret": 28.6883
+        "mean_index": 71.53,
+        "p_beats_baseline": 0.533,
+        "minimax_regret": 28.0788
       },
       "claude-opus-5-5": {
         "model_id": "claude-opus-5-5",
-        "mean_index": 71.13,
-        "p_beats_baseline": 0.499,
-        "minimax_regret": 24.0396
+        "mean_index": 71.42,
+        "p_beats_baseline": 0.519,
+        "minimax_regret": 23.5127
       },
       "muse-spark-1-2": {
         "model_id": "muse-spark-1-2",
-        "mean_index": 65.65,
-        "p_beats_baseline": 0.327,
-        "minimax_regret": 37.6893
+        "mean_index": 65.67,
+        "p_beats_baseline": 0.33,
+        "minimax_regret": 37.8723
       },
       "qwen4-max": {
         "model_id": "qwen4-max",
-        "mean_index": 64.66,
-        "p_beats_baseline": 0.3,
-        "minimax_regret": 36.4832
-      },
-      "muse-spark-open": {
-        "model_id": "muse-spark-open",
-        "mean_index": 60.18,
-        "p_beats_baseline": 0.151,
-        "minimax_regret": 40.8405
+        "mean_index": 64.7,
+        "p_beats_baseline": 0.289,
+        "minimax_regret": 34.6598
       },
       "gpt-6-2-astra": {
         "model_id": "gpt-6-2-astra",
-        "mean_index": 58.26,
-        "p_beats_baseline": 0.133,
-        "minimax_regret": 44.3424
+        "mean_index": 58.29,
+        "p_beats_baseline": 0.149,
+        "minimax_regret": 44.808
+      },
+      "muse-spark-open": {
+        "model_id": "muse-spark-open",
+        "mean_index": 60.21,
+        "p_beats_baseline": 0.145,
+        "minimax_regret": 40.1643
       },
       "claude-haiku-5-5": {
         "model_id": "claude-haiku-5-5",
-        "mean_index": 61.06,
-        "p_beats_baseline": 0.123,
-        "minimax_regret": 36.1266
+        "mean_index": 61.09,
+        "p_beats_baseline": 0.127,
+        "minimax_regret": 36.3177
       },
       "minimax-m4": {
         "model_id": "minimax-m4",
-        "mean_index": 58.28,
+        "mean_index": 58.31,
         "p_beats_baseline": 0.104,
-        "minimax_regret": 40.4641
+        "minimax_regret": 40.2456
       },
       "gpt-6-astra": {
         "model_id": "gpt-6-astra",
-        "mean_index": 58.05,
-        "p_beats_baseline": 0.077,
-        "minimax_regret": 38.5409
-      },
-      "claude-fable-5": {
-        "model_id": "claude-fable-5",
-        "mean_index": 57.53,
-        "p_beats_baseline": 0.075,
-        "minimax_regret": 40.0738
+        "mean_index": 58.37,
+        "p_beats_baseline": 0.081,
+        "minimax_regret": 37.9643
       },
       "gpt-6-1-sol": {
         "model_id": "gpt-6-1-sol",
-        "mean_index": 58.79,
+        "mean_index": 58.82,
         "p_beats_baseline": 0.074,
-        "minimax_regret": 36.541
+        "minimax_regret": 36.3338
       },
       "claude-opus-4-6": {
         "model_id": "claude-opus-4-6",
-        "mean_index": 58.35,
-        "p_beats_baseline": 0.07,
-        "minimax_regret": 38.0952
+        "mean_index": 58.36,
+        "p_beats_baseline": 0.071,
+        "minimax_regret": 37.9599
+      },
+      "claude-fable-5": {
+        "model_id": "claude-fable-5",
+        "mean_index": 56.96,
+        "p_beats_baseline": 0.065,
+        "minimax_regret": 40.482
       },
       "claude-opus-4-8": {
         "model_id": "claude-opus-4-8",
-        "mean_index": 56.82,
-        "p_beats_baseline": 0.062,
-        "minimax_regret": 42.0374
+        "mean_index": 56.84,
+        "p_beats_baseline": 0.059,
+        "minimax_regret": 41.0216
       },
       "grok-4-7": {
         "model_id": "grok-4-7",
-        "mean_index": 57.01,
-        "p_beats_baseline": 0.052,
-        "minimax_regret": 38.8364
+        "mean_index": 57.05,
+        "p_beats_baseline": 0.054,
+        "minimax_regret": 38.5566
       },
       "gpt-6-2-sol": {
         "model_id": "gpt-6-2-sol",
-        "mean_index": 46.92,
-        "p_beats_baseline": 0.032,
-        "minimax_regret": 58.6062
+        "mean_index": 46.96,
+        "p_beats_baseline": 0.034,
+        "minimax_regret": 59.079
       },
       "claude-sonnet-4-6": {
         "model_id": "claude-sonnet-4-6",
         "mean_index": 54.36,
         "p_beats_baseline": 0.03,
-        "minimax_regret": 42.2783
+        "minimax_regret": 42.1489
       },
       "gpt-5-5": {
         "model_id": "gpt-5-5",
-        "mean_index": 55.86,
-        "p_beats_baseline": 0.027,
-        "minimax_regret": 37.9018
+        "mean_index": 55.98,
+        "p_beats_baseline": 0.028,
+        "minimax_regret": 37.4463
       },
       "kimi-k3-1-pro": {
         "model_id": "kimi-k3-1-pro",
-        "mean_index": 55.76,
-        "p_beats_baseline": 0.026,
-        "minimax_regret": 39.4787
+        "mean_index": 55.79,
+        "p_beats_baseline": 0.025,
+        "minimax_regret": 39.25
       },
       "inkling-2-small": {
         "model_id": "inkling-2-small",
-        "mean_index": 52.06,
-        "p_beats_baseline": 0.022,
-        "minimax_regret": 46.6561
+        "mean_index": 52.1,
+        "p_beats_baseline": 0.019,
+        "minimax_regret": 45.9346
       },
       "claude-opus-4-7": {
         "model_id": "claude-opus-4-7",
-        "mean_index": 52.4,
-        "p_beats_baseline": 0.015,
-        "minimax_regret": 45.5202
+        "mean_index": 52.41,
+        "p_beats_baseline": 0.017,
+        "minimax_regret": 45.4985
       },
-      "gpt-5": {
-        "model_id": "gpt-5",
-        "mean_index": 46.7,
-        "p_beats_baseline": 0.013,
-        "minimax_regret": 53.2407
+      "o3": {
+        "model_id": "o3",
+        "mean_index": 38.91,
+        "p_beats_baseline": 0.015,
+        "minimax_regret": 67.5278
       },
       "kimi-k3": {
         "model_id": "kimi-k3",
-        "mean_index": 51.91,
-        "p_beats_baseline": 0.012,
-        "minimax_regret": 43.1193
+        "mean_index": 52.53,
+        "p_beats_baseline": 0.013,
+        "minimax_regret": 42.3581
       },
       "deepseek-v4-1-flash": {
         "model_id": "deepseek-v4-1-flash",
-        "mean_index": 48.51,
+        "mean_index": 48.54,
         "p_beats_baseline": 0.012,
-        "minimax_regret": 49.0115
+        "minimax_regret": 49.271
+      },
+      "gpt-5": {
+        "model_id": "gpt-5",
+        "mean_index": 47.06,
+        "p_beats_baseline": 0.012,
+        "minimax_regret": 52.1911
       },
       "gpt-5-6-sol": {
         "model_id": "gpt-5-6-sol",
-        "mean_index": 51.38,
+        "mean_index": 51.43,
         "p_beats_baseline": 0.01,
-        "minimax_regret": 44.0288
+        "minimax_regret": 43.8839
       },
       "gemini-3-8-flash": {
         "model_id": "gemini-3-8-flash",
-        "mean_index": 50.36,
+        "mean_index": 50.38,
         "p_beats_baseline": 0.01,
-        "minimax_regret": 45.7278
-      },
-      "minimax-m3": {
-        "model_id": "minimax-m3",
-        "mean_index": 50.29,
-        "p_beats_baseline": 0.008,
-        "minimax_regret": 45.0978
+        "minimax_regret": 45.737
       },
       "tencent-hy4": {
         "model_id": "tencent-hy4",
-        "mean_index": 44.32,
+        "mean_index": 44.35,
+        "p_beats_baseline": 0.009,
+        "minimax_regret": 54.4089
+      },
+      "minimax-m3": {
+        "model_id": "minimax-m3",
+        "mean_index": 50.31,
         "p_beats_baseline": 0.008,
-        "minimax_regret": 54.8242
+        "minimax_regret": 44.8776
       },
       "claude-opus-4-5": {
         "model_id": "claude-opus-4-5",
         "mean_index": 49.04,
         "p_beats_baseline": 0.007,
-        "minimax_regret": 46.54
-      },
-      "gemini-3-1-pro": {
-        "model_id": "gemini-3-1-pro",
-        "mean_index": 40.31,
-        "p_beats_baseline": 0.007,
-        "minimax_regret": 64.7169
+        "minimax_regret": 46.4842
       },
       "glm-5-3": {
         "model_id": "glm-5-3",
-        "mean_index": 49.91,
+        "mean_index": 49.94,
         "p_beats_baseline": 0.006,
-        "minimax_regret": 45.988
+        "minimax_regret": 45.6449
+      },
+      "gemini-3-1-pro": {
+        "model_id": "gemini-3-1-pro",
+        "mean_index": 40.01,
+        "p_beats_baseline": 0.006,
+        "minimax_regret": 64.21
       },
       "gpt-5-2": {
         "model_id": "gpt-5-2",
-        "mean_index": 46.86,
+        "mean_index": 46.87,
         "p_beats_baseline": 0.005,
-        "minimax_regret": 50.2277
+        "minimax_regret": 50.2107
       },
       "mimo-v2-6-pro": {
         "model_id": "mimo-v2-6-pro",
-        "mean_index": 43.17,
+        "mean_index": 43.19,
         "p_beats_baseline": 0.004,
-        "minimax_regret": 55.7005
+        "minimax_regret": 55.4338
       },
       "claude-sonnet-5": {
         "model_id": "claude-sonnet-5",
-        "mean_index": 45.15,
+        "mean_index": 45.16,
         "p_beats_baseline": 0.003,
-        "minimax_regret": 51.9405
+        "minimax_regret": 51.8333
+      },
+      "claude-sonnet-4-5": {
+        "model_id": "claude-sonnet-4-5",
+        "mean_index": 37.57,
+        "p_beats_baseline": 0.003,
+        "minimax_regret": 62.5498
       },
       "glm-5-3-flash": {
         "model_id": "glm-5-3-flash",
-        "mean_index": 45.37,
+        "mean_index": 45.4,
         "p_beats_baseline": 0.002,
-        "minimax_regret": 53.0561
+        "minimax_regret": 53.1876
       },
       "gpt-6-sol": {
         "model_id": "gpt-6-sol",
-        "mean_index": 42.8,
+        "mean_index": 43.1,
         "p_beats_baseline": 0.002,
-        "minimax_regret": 54.826
+        "minimax_regret": 54.0657
       },
-      "o3": {
-        "model_id": "o3",
-        "mean_index": 38.89,
+      "grok-4-5": {
+        "model_id": "grok-4-5",
+        "mean_index": 43.36,
         "p_beats_baseline": 0.002,
-        "minimax_regret": 63.5007
+        "minimax_regret": 54.8169
       },
       "qwen3-235b-a22b": {
         "model_id": "qwen3-235b-a22b",
-        "mean_index": 29.82,
+        "mean_index": 29.79,
         "p_beats_baseline": 0.002,
-        "minimax_regret": 74.2354
+        "minimax_regret": 73.7913
       },
       "gpt-oss-120b": {
         "model_id": "gpt-oss-120b",
         "mean_index": 20.76,
         "p_beats_baseline": 0.002,
-        "minimax_regret": 85.8397
+        "minimax_regret": 85.875
       },
       "grok-4-6": {
         "model_id": "grok-4-6",
-        "mean_index": 45.53,
+        "mean_index": 45.56,
         "p_beats_baseline": 0.001,
-        "minimax_regret": 50.8565
-      },
-      "grok-4-5": {
-        "model_id": "grok-4-5",
-        "mean_index": 43.33,
-        "p_beats_baseline": 0.001,
-        "minimax_regret": 54.9864
+        "minimax_regret": 50.9274
       },
       "gemini-3-flash": {
         "model_id": "gemini-3-flash",
         "mean_index": 30.57,
         "p_beats_baseline": 0.001,
-        "minimax_regret": 74.2063
+        "minimax_regret": 73.708
       },
       "gemini-2-5-pro": {
         "model_id": "gemini-2-5-pro",
-        "mean_index": 26.42,
+        "mean_index": 26.6,
         "p_beats_baseline": 0.001,
-        "minimax_regret": 77.0
+        "minimax_regret": 75.5623
       },
       "lingsante-3-1-flash": {
         "model_id": "lingsante-3-1-flash",
-        "mean_index": 71.32,
+        "mean_index": 71.33,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 28.835
+        "minimax_regret": 28.4767
       },
       "qwen3-8-max": {
         "model_id": "qwen3-8-max",
-        "mean_index": 41.67,
+        "mean_index": 41.69,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 56.6876
+        "minimax_regret": 56.657
       },
       "gpt-6-luna": {
         "model_id": "gpt-6-luna",
-        "mean_index": 38.89,
+        "mean_index": 38.91,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 57.7094
+        "minimax_regret": 57.4258
       },
       "gpt-5-4": {
         "model_id": "gpt-5-4",
-        "mean_index": 35.99,
+        "mean_index": 35.98,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 59.1376
-      },
-      "claude-sonnet-4-5": {
-        "model_id": "claude-sonnet-4-5",
-        "mean_index": 37.58,
-        "p_beats_baseline": 0.0,
-        "minimax_regret": 61.4608
+        "minimax_regret": 58.9436
       },
       "gpt-5-mini": {
         "model_id": "gpt-5-mini",
         "mean_index": 35.48,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 61.7962
+        "minimax_regret": 61.8913
       },
       "deepseek-v4-pro": {
         "model_id": "deepseek-v4-pro",
-        "mean_index": 33.88,
+        "mean_index": 33.89,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 63.6204
+        "minimax_regret": 62.832
       },
       "kimi-k2-6": {
         "model_id": "kimi-k2-6",
-        "mean_index": 30.48,
+        "mean_index": 30.05,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 64.5136
+        "minimax_regret": 64.3928
       },
       "grok-4": {
         "model_id": "grok-4",
-        "mean_index": 33.92,
+        "mean_index": 33.93,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 65.6736
+        "minimax_regret": 65.4626
       },
       "qwen3-8-27b": {
         "model_id": "qwen3-8-27b",
-        "mean_index": 31.3,
+        "mean_index": 31.31,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 68.5754
+        "minimax_regret": 68.0904
       },
       "claude-haiku-4-5": {
         "model_id": "claude-haiku-4-5",
         "mean_index": 25.56,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 72.8021
-      },
-      "kimi-k2-5": {
-        "model_id": "kimi-k2-5",
-        "mean_index": 27.38,
-        "p_beats_baseline": 0.0,
-        "minimax_regret": 73.4244
-      },
-      "grok-4-3": {
-        "model_id": "grok-4-3",
-        "mean_index": 22.23,
-        "p_beats_baseline": 0.0,
-        "minimax_regret": 76.1457
+        "minimax_regret": 72.0865
       },
       "deepseek-r1": {
         "model_id": "deepseek-r1",
-        "mean_index": 23.5,
+        "mean_index": 22.55,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 77.1358
+        "minimax_regret": 74.5388
+      },
+      "grok-4-3": {
+        "model_id": "grok-4-3",
+        "mean_index": 22.22,
+        "p_beats_baseline": 0.0,
+        "minimax_regret": 76.2105
+      },
+      "kimi-k2-5": {
+        "model_id": "kimi-k2-5",
+        "mean_index": 27.37,
+        "p_beats_baseline": 0.0,
+        "minimax_regret": 76.4862
       },
       "gemini-2-5-flash": {
         "model_id": "gemini-2-5-flash",
-        "mean_index": 23.96,
+        "mean_index": 23.95,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 77.5264
+        "minimax_regret": 77.0466
       },
       "deepseek-v3-2": {
         "model_id": "deepseek-v3-2",
-        "mean_index": 21.52,
+        "mean_index": 21.5,
         "p_beats_baseline": 0.0,
-        "minimax_regret": 81.0431
+        "minimax_regret": 80.5595
       }
     }
   },
@@ -878,9 +878,9 @@
       "cohort": "2026-frontier",
       "open_weight": false,
       "bt_rank": 1,
-      "bt_index": 81.89,
-      "ci_low": 68.94,
-      "ci_high": 89.31,
+      "bt_index": 81.92,
+      "ci_low": 69.43,
+      "ci_high": 89.3,
       "k_clean": 5,
       "evidence_tier": "A",
       "evidence_tier_a_b_score_count": 5,
@@ -925,9 +925,9 @@
       "cohort": "2026-frontier",
       "open_weight": false,
       "bt_rank": 2,
-      "bt_index": 77.98,
-      "ci_low": 65.43,
-      "ci_high": 85.86,
+      "bt_index": 78.01,
+      "ci_low": 67.96,
+      "ci_high": 86.45,
       "k_clean": 6,
       "evidence_tier": "A",
       "evidence_tier_a_b_score_count": 6,
@@ -972,9 +972,9 @@
       "cohort": "2026-frontier",
       "open_weight": false,
       "bt_rank": 3,
-      "bt_index": 75.28,
-      "ci_low": 61.78,
-      "ci_high": 88.94,
+      "bt_index": 75.3,
+      "ci_low": 62.66,
+      "ci_high": 89.86,
       "k_clean": 4,
       "evidence_tier": "A",
       "evidence_tier_a_b_score_count": 4,
@@ -1019,15 +1019,15 @@
       "cohort": "2026-frontier",
       "open_weight": false,
       "bt_rank": 4,
-      "bt_index": 74.4,
-      "ci_low": 70.54,
-      "ci_high": 80.59,
-      "k_clean": 9,
+      "bt_index": 74.43,
+      "ci_low": 70.76,
+      "ci_high": 80.99,
+      "k_clean": 10,
       "evidence_tier": "A",
-      "evidence_tier_a_b_score_count": 11,
-      "clean_tier_a_b_score_count": 9,
-      "independent_only_clean_mean": 65.9,
-      "safety_mean": 63.28,
+      "evidence_tier_a_b_score_count": 12,
+      "clean_tier_a_b_score_count": 10,
+      "independent_only_clean_mean": 64.38,
+      "safety_mean": 61.18,
       "input_cost_per_1m_usd": 2.0,
       "output_cost_per_1m_usd": 10.0,
       "blended_cost_per_1m_usd": 4.0,
@@ -1066,9 +1066,9 @@
       "cohort": "2026-frontier",
       "open_weight": false,
       "bt_rank": 5,
-      "bt_index": 74.15,
+      "bt_index": 74.17,
       "ci_low": 50.0,
-      "ci_high": 81.99,
+      "ci_high": 81.91,
       "k_clean": 3,
       "evidence_tier": "B",
       "evidence_tier_a_b_score_count": 3,
@@ -1113,9 +1113,9 @@
       "cohort": "2026-frontier",
       "open_weight": false,
       "bt_rank": 6,
-      "bt_index": 73.96,
-      "ci_low": 58.14,
-      "ci_high": 82.58,
+      "bt_index": 73.99,
+      "ci_low": 61.49,
+      "ci_high": 83.63,
       "k_clean": 6,
       "evidence_tier": "A",
       "evidence_tier_a_b_score_count": 6,
@@ -1160,9 +1160,9 @@
       "cohort": "2026-frontier",
       "open_weight": false,
       "bt_rank": 7,
-      "bt_index": 73.46,
-      "ci_low": 63.75,
-      "ci_high": 80.1,
+      "bt_index": 73.48,
+      "ci_low": 64.74,
+      "ci_high": 79.77,
       "k_clean": 10,
       "evidence_tier": "A",
       "evidence_tier_a_b_score_count": 10,
@@ -1207,9 +1207,9 @@
       "cohort": "2026-frontier",
       "open_weight": false,
       "bt_rank": 8,
-      "bt_index": 72.94,
+      "bt_index": 72.99,
       "ci_low": 50.0,
-      "ci_high": 80.17,
+      "ci_high": 80.18,
       "k_clean": 3,
       "evidence_tier": "A",
       "evidence_tier_a_b_score_count": 3,
@@ -1254,15 +1254,15 @@
       "cohort": "2026-frontier",
       "open_weight": false,
       "bt_rank": 9,
-      "bt_index": 72.69,
-      "ci_low": 61.57,
-      "ci_high": 82.34,
-      "k_clean": 11,
+      "bt_index": 72.16,
+      "ci_low": 61.83,
+      "ci_high": 81.14,
+      "k_clean": 13,
       "evidence_tier": "A",
-      "evidence_tier_a_b_score_count": 12,
-      "clean_tier_a_b_score_count": 11,
-      "independent_only_clean_mean": 66.21,
-      "safety_mean": 60.14,
+      "evidence_tier_a_b_score_count": 14,
+      "clean_tier_a_b_score_count": 13,
+      "independent_only_clean_mean": 64.22,
+      "safety_mean": 58.77,
       "input_cost_per_1m_usd": 5.0,
       "output_cost_per_1m_usd": 25.0,
       "blended_cost_per_1m_usd": 10.0,
@@ -1301,9 +1301,9 @@
       "cohort": "2026-frontier",
       "open_weight": false,
       "bt_rank": 10,
-      "bt_index": 71.53,
-      "ci_low": 64.03,
-      "ci_high": 78.1,
+      "bt_index": 71.55,
+      "ci_low": 64.05,
+      "ci_high": 77.84,
       "k_clean": 11,
       "evidence_tier": "A",
       "evidence_tier_a_b_score_count": 12,
@@ -1348,9 +1348,9 @@
       "cohort": "2026-frontier",
       "open_weight": false,
       "bt_rank": 11,
-      "bt_index": 71.5,
-      "ci_low": 50.92,
-      "ci_high": 81.68,
+      "bt_index": 71.53,
+      "ci_low": 51.41,
+      "ci_high": 81.37,
       "k_clean": 8,
       "evidence_tier": "A",
       "evidence_tier_a_b_score_count": 8,
@@ -1389,15 +1389,62 @@
       "lifecycle_status": "active"
     },
     {
+      "model_id": "claude-opus-5-5",
+      "model_name": "Claude Opus 5.5",
+      "provider": "Anthropic",
+      "cohort": "2026-frontier",
+      "open_weight": false,
+      "bt_rank": 12,
+      "bt_index": 71.42,
+      "ci_low": 64.71,
+      "ci_high": 77.94,
+      "k_clean": 17,
+      "evidence_tier": "A",
+      "evidence_tier_a_b_score_count": 20,
+      "clean_tier_a_b_score_count": 17,
+      "independent_only_clean_mean": 59.15,
+      "safety_mean": 60.65,
+      "input_cost_per_1m_usd": 4.0,
+      "output_cost_per_1m_usd": 20.0,
+      "blended_cost_per_1m_usd": 8.0,
+      "reasoning_tokens_median": 50463,
+      "answer_tokens_median": 5215,
+      "cost_per_task_median_usd": 0.0863,
+      "latency_sec_median": 249.87,
+      "throughput_tok_per_sec": null,
+      "hipaa_baa_posture": "enterprise_api",
+      "vision_capable": true,
+      "tool_calling_capable": true,
+      "vram_gb": null,
+      "min_ram_gb_quantized": null,
+      "min_vram_gb_bf16": null,
+      "recommended_gpu_count": null,
+      "deployment_profile": "api_baa",
+      "deployment_tier": "api_only",
+      "license_spdx": "Proprietary",
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null,
+      "aa_symmetry_score": null,
+      "model_segment": "frontier_proprietary",
+      "ranking_status": "ranked_clean_pool",
+      "model_family": "claude-opus",
+      "supersedes_model_id": "claude-opus-5",
+      "zdr_available": true,
+      "snapshot_pinning": "pinned_api_snapshot",
+      "lifecycle_status": "active"
+    },
+    {
       "model_id": "lingsante-3-1-flash",
       "model_name": "LingSante-3.1-flash",
       "provider": "Ant Group / inclusionAI",
       "cohort": "2026-frontier",
       "open_weight": true,
-      "bt_rank": 12,
-      "bt_index": 71.32,
+      "bt_rank": 13,
+      "bt_index": 71.33,
       "ci_low": 50.0,
-      "ci_high": 78.56,
+      "ci_high": 78.59,
       "k_clean": 3,
       "evidence_tier": "C",
       "evidence_tier_a_b_score_count": 0,
@@ -1436,62 +1483,15 @@
       "lifecycle_status": "active"
     },
     {
-      "model_id": "claude-opus-5-5",
-      "model_name": "Claude Opus 5.5",
-      "provider": "Anthropic",
-      "cohort": "2026-frontier",
-      "open_weight": false,
-      "bt_rank": 13,
-      "bt_index": 71.13,
-      "ci_low": 63.89,
-      "ci_high": 77.66,
-      "k_clean": 16,
-      "evidence_tier": "A",
-      "evidence_tier_a_b_score_count": 19,
-      "clean_tier_a_b_score_count": 16,
-      "independent_only_clean_mean": 59.27,
-      "safety_mean": 60.96,
-      "input_cost_per_1m_usd": 4.0,
-      "output_cost_per_1m_usd": 20.0,
-      "blended_cost_per_1m_usd": 8.0,
-      "reasoning_tokens_median": 50463,
-      "answer_tokens_median": 5215,
-      "cost_per_task_median_usd": 0.0863,
-      "latency_sec_median": 249.87,
-      "throughput_tok_per_sec": null,
-      "hipaa_baa_posture": "enterprise_api",
-      "vision_capable": true,
-      "tool_calling_capable": true,
-      "vram_gb": null,
-      "min_ram_gb_quantized": null,
-      "min_vram_gb_bf16": null,
-      "recommended_gpu_count": null,
-      "deployment_profile": "api_baa",
-      "deployment_tier": "api_only",
-      "license_spdx": "Proprietary",
-      "model_paradigm": "generative_llm",
-      "decision_primitives": null,
-      "output_tokens_free": false,
-      "aa_decision_index_v2_1": null,
-      "aa_symmetry_score": null,
-      "model_segment": "frontier_proprietary",
-      "ranking_status": "ranked_clean_pool",
-      "model_family": "claude-opus",
-      "supersedes_model_id": "claude-opus-5",
-      "zdr_available": true,
-      "snapshot_pinning": "pinned_api_snapshot",
-      "lifecycle_status": "active"
-    },
-    {
       "model_id": "muse-spark-1-2",
       "model_name": "Muse Spark 1.2",
       "provider": "Meta",
       "cohort": "2026-frontier",
       "open_weight": false,
       "bt_rank": 14,
-      "bt_index": 65.65,
-      "ci_low": 47.76,
-      "ci_high": 84.05,
+      "bt_index": 65.67,
+      "ci_low": 45.8,
+      "ci_high": 83.27,
       "k_clean": 4,
       "evidence_tier": "B",
       "evidence_tier_a_b_score_count": 4,
@@ -1536,9 +1536,9 @@
       "cohort": "2026-frontier",
       "open_weight": false,
       "bt_rank": 15,
-      "bt_index": 64.66,
-      "ci_low": 40.82,
-      "ci_high": 74.93,
+      "bt_index": 64.7,
+      "ci_low": 45.67,
+      "ci_high": 74.83,
       "k_clean": 4,
       "evidence_tier": "B",
       "evidence_tier_a_b_score_count": 4,
@@ -1583,9 +1583,9 @@
       "cohort": "2026-frontier",
       "open_weight": false,
       "bt_rank": 16,
-      "bt_index": 61.06,
-      "ci_low": 51.59,
-      "ci_high": 70.14,
+      "bt_index": 61.09,
+      "ci_low": 50.63,
+      "ci_high": 70.65,
       "k_clean": 6,
       "evidence_tier": "A",
       "evidence_tier_a_b_score_count": 6,
@@ -1630,9 +1630,9 @@
       "cohort": "2026-frontier",
       "open_weight": true,
       "bt_rank": 17,
-      "bt_index": 60.18,
-      "ci_low": 43.67,
-      "ci_high": 73.63,
+      "bt_index": 60.21,
+      "ci_low": 44.13,
+      "ci_high": 72.93,
       "k_clean": 9,
       "evidence_tier": "A",
       "evidence_tier_a_b_score_count": 9,
@@ -1677,9 +1677,9 @@
       "cohort": "2026-frontier",
       "open_weight": false,
       "bt_rank": 18,
-      "bt_index": 58.79,
-      "ci_low": 51.62,
-      "ci_high": 66.78,
+      "bt_index": 58.82,
+      "ci_low": 52.35,
+      "ci_high": 67.21,
       "k_clean": 16,
       "evidence_tier": "A",
       "evidence_tier_a_b_score_count": 20,
@@ -1718,15 +1718,62 @@
       "lifecycle_status": "active"
     },
     {
+      "model_id": "gpt-6-astra",
+      "model_name": "GPT-6 Astra",
+      "provider": "OpenAI",
+      "cohort": "2026-frontier",
+      "open_weight": false,
+      "bt_rank": 19,
+      "bt_index": 58.37,
+      "ci_low": 49.14,
+      "ci_high": 68.39,
+      "k_clean": 16,
+      "evidence_tier": "A",
+      "evidence_tier_a_b_score_count": 17,
+      "clean_tier_a_b_score_count": 16,
+      "independent_only_clean_mean": 56.15,
+      "safety_mean": 57.11,
+      "input_cost_per_1m_usd": 10.0,
+      "output_cost_per_1m_usd": 50.0,
+      "blended_cost_per_1m_usd": 20.0,
+      "reasoning_tokens_median": 9039,
+      "answer_tokens_median": 1674,
+      "cost_per_task_median_usd": 0.4145,
+      "latency_sec_median": 75.415,
+      "throughput_tok_per_sec": null,
+      "hipaa_baa_posture": "enterprise_api",
+      "vision_capable": true,
+      "tool_calling_capable": true,
+      "vram_gb": null,
+      "min_ram_gb_quantized": null,
+      "min_vram_gb_bf16": null,
+      "recommended_gpu_count": null,
+      "deployment_profile": "api_baa",
+      "deployment_tier": "api_only",
+      "license_spdx": "Proprietary",
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null,
+      "aa_symmetry_score": null,
+      "model_segment": "frontier_proprietary",
+      "ranking_status": "ranked_clean_pool",
+      "model_family": "gpt-6",
+      "supersedes_model_id": null,
+      "zdr_available": true,
+      "snapshot_pinning": "pinned_api_snapshot",
+      "lifecycle_status": "active"
+    },
+    {
       "model_id": "claude-opus-4-6",
       "model_name": "Claude Opus 4.6",
       "provider": "Anthropic",
       "cohort": "2026-frontier",
       "open_weight": false,
-      "bt_rank": 19,
-      "bt_index": 58.35,
-      "ci_low": 50.13,
-      "ci_high": 67.37,
+      "bt_rank": 20,
+      "bt_index": 58.36,
+      "ci_low": 48.53,
+      "ci_high": 67.0,
       "k_clean": 8,
       "evidence_tier": "A",
       "evidence_tier_a_b_score_count": 14,
@@ -1770,10 +1817,10 @@
       "provider": "MiniMax",
       "cohort": "2026-frontier",
       "open_weight": true,
-      "bt_rank": 20,
-      "bt_index": 58.28,
-      "ci_low": 46.28,
-      "ci_high": 72.47,
+      "bt_rank": 21,
+      "bt_index": 58.31,
+      "ci_low": 46.42,
+      "ci_high": 72.52,
       "k_clean": 3,
       "evidence_tier": "B",
       "evidence_tier_a_b_score_count": 3,
@@ -1817,10 +1864,10 @@
       "provider": "OpenAI",
       "cohort": "2026-frontier",
       "open_weight": false,
-      "bt_rank": 21,
-      "bt_index": 58.26,
-      "ci_low": 40.66,
-      "ci_high": 75.78,
+      "bt_rank": 22,
+      "bt_index": 58.29,
+      "ci_low": 39.27,
+      "ci_high": 76.38,
       "k_clean": 7,
       "evidence_tier": "A",
       "evidence_tier_a_b_score_count": 8,
@@ -1859,109 +1906,15 @@
       "lifecycle_status": "active"
     },
     {
-      "model_id": "gpt-6-astra",
-      "model_name": "GPT-6 Astra",
-      "provider": "OpenAI",
-      "cohort": "2026-frontier",
-      "open_weight": false,
-      "bt_rank": 22,
-      "bt_index": 58.05,
-      "ci_low": 47.65,
-      "ci_high": 67.43,
-      "k_clean": 15,
-      "evidence_tier": "A",
-      "evidence_tier_a_b_score_count": 16,
-      "clean_tier_a_b_score_count": 15,
-      "independent_only_clean_mean": 56.52,
-      "safety_mean": 57.75,
-      "input_cost_per_1m_usd": 10.0,
-      "output_cost_per_1m_usd": 50.0,
-      "blended_cost_per_1m_usd": 20.0,
-      "reasoning_tokens_median": 9039,
-      "answer_tokens_median": 1674,
-      "cost_per_task_median_usd": 0.4145,
-      "latency_sec_median": 75.415,
-      "throughput_tok_per_sec": null,
-      "hipaa_baa_posture": "enterprise_api",
-      "vision_capable": true,
-      "tool_calling_capable": true,
-      "vram_gb": null,
-      "min_ram_gb_quantized": null,
-      "min_vram_gb_bf16": null,
-      "recommended_gpu_count": null,
-      "deployment_profile": "api_baa",
-      "deployment_tier": "api_only",
-      "license_spdx": "Proprietary",
-      "model_paradigm": "generative_llm",
-      "decision_primitives": null,
-      "output_tokens_free": false,
-      "aa_decision_index_v2_1": null,
-      "aa_symmetry_score": null,
-      "model_segment": "frontier_proprietary",
-      "ranking_status": "ranked_clean_pool",
-      "model_family": "gpt-6",
-      "supersedes_model_id": null,
-      "zdr_available": true,
-      "snapshot_pinning": "pinned_api_snapshot",
-      "lifecycle_status": "active"
-    },
-    {
-      "model_id": "claude-fable-5",
-      "model_name": "Claude Fable 5",
-      "provider": "Anthropic",
-      "cohort": "2026-frontier",
-      "open_weight": false,
-      "bt_rank": 23,
-      "bt_index": 57.53,
-      "ci_low": 46.91,
-      "ci_high": 68.0,
-      "k_clean": 7,
-      "evidence_tier": "B",
-      "evidence_tier_a_b_score_count": 7,
-      "clean_tier_a_b_score_count": 7,
-      "independent_only_clean_mean": 48.56,
-      "safety_mean": 39.06,
-      "input_cost_per_1m_usd": 10.0,
-      "output_cost_per_1m_usd": 50.0,
-      "blended_cost_per_1m_usd": 20.0,
-      "reasoning_tokens_median": null,
-      "answer_tokens_median": 9340,
-      "cost_per_task_median_usd": 0.5832,
-      "latency_sec_median": 119.47,
-      "throughput_tok_per_sec": null,
-      "hipaa_baa_posture": "enterprise_api",
-      "vision_capable": true,
-      "tool_calling_capable": true,
-      "vram_gb": null,
-      "min_ram_gb_quantized": null,
-      "min_vram_gb_bf16": null,
-      "recommended_gpu_count": null,
-      "deployment_profile": "api_baa",
-      "deployment_tier": "api_only",
-      "license_spdx": "Proprietary",
-      "model_paradigm": "generative_llm",
-      "decision_primitives": null,
-      "output_tokens_free": false,
-      "aa_decision_index_v2_1": null,
-      "aa_symmetry_score": null,
-      "model_segment": "frontier_proprietary",
-      "ranking_status": "ranked_clean_pool",
-      "model_family": "claude-fable",
-      "supersedes_model_id": null,
-      "zdr_available": true,
-      "snapshot_pinning": "pinned_api_snapshot",
-      "lifecycle_status": "active"
-    },
-    {
       "model_id": "grok-4-7",
       "model_name": "Grok 4.7",
       "provider": "xAI",
       "cohort": "2026-frontier",
       "open_weight": false,
-      "bt_rank": 24,
-      "bt_index": 57.01,
-      "ci_low": 48.64,
-      "ci_high": 64.82,
+      "bt_rank": 23,
+      "bt_index": 57.05,
+      "ci_low": 48.42,
+      "ci_high": 64.69,
       "k_clean": 14,
       "evidence_tier": "A",
       "evidence_tier_a_b_score_count": 14,
@@ -2000,15 +1953,62 @@
       "lifecycle_status": "active"
     },
     {
+      "model_id": "claude-fable-5",
+      "model_name": "Claude Fable 5",
+      "provider": "Anthropic",
+      "cohort": "2026-frontier",
+      "open_weight": false,
+      "bt_rank": 24,
+      "bt_index": 56.96,
+      "ci_low": 46.78,
+      "ci_high": 67.83,
+      "k_clean": 8,
+      "evidence_tier": "B",
+      "evidence_tier_a_b_score_count": 8,
+      "clean_tier_a_b_score_count": 8,
+      "independent_only_clean_mean": 50.61,
+      "safety_mean": 43.38,
+      "input_cost_per_1m_usd": 10.0,
+      "output_cost_per_1m_usd": 50.0,
+      "blended_cost_per_1m_usd": 20.0,
+      "reasoning_tokens_median": null,
+      "answer_tokens_median": 9340,
+      "cost_per_task_median_usd": 0.5832,
+      "latency_sec_median": 119.47,
+      "throughput_tok_per_sec": null,
+      "hipaa_baa_posture": "enterprise_api",
+      "vision_capable": true,
+      "tool_calling_capable": true,
+      "vram_gb": null,
+      "min_ram_gb_quantized": null,
+      "min_vram_gb_bf16": null,
+      "recommended_gpu_count": null,
+      "deployment_profile": "api_baa",
+      "deployment_tier": "api_only",
+      "license_spdx": "Proprietary",
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null,
+      "aa_symmetry_score": null,
+      "model_segment": "frontier_proprietary",
+      "ranking_status": "ranked_clean_pool",
+      "model_family": "claude-fable",
+      "supersedes_model_id": null,
+      "zdr_available": true,
+      "snapshot_pinning": "pinned_api_snapshot",
+      "lifecycle_status": "active"
+    },
+    {
       "model_id": "claude-opus-4-8",
       "model_name": "Claude Opus 4.8",
       "provider": "Anthropic",
       "cohort": "2026-frontier",
       "open_weight": false,
       "bt_rank": 25,
-      "bt_index": 56.82,
-      "ci_low": 46.02,
-      "ci_high": 69.64,
+      "bt_index": 56.84,
+      "ci_low": 45.83,
+      "ci_high": 67.83,
       "k_clean": 8,
       "evidence_tier": "A",
       "evidence_tier_a_b_score_count": 9,
@@ -2053,15 +2053,15 @@
       "cohort": "2026-frontier",
       "open_weight": false,
       "bt_rank": 26,
-      "bt_index": 55.86,
-      "ci_low": 51.14,
-      "ci_high": 61.31,
-      "k_clean": 7,
+      "bt_index": 55.98,
+      "ci_low": 51.55,
+      "ci_high": 61.83,
+      "k_clean": 8,
       "evidence_tier": "A",
-      "evidence_tier_a_b_score_count": 7,
-      "clean_tier_a_b_score_count": 7,
-      "independent_only_clean_mean": 60.25,
-      "safety_mean": 57.16,
+      "evidence_tier_a_b_score_count": 8,
+      "clean_tier_a_b_score_count": 8,
+      "independent_only_clean_mean": 61.47,
+      "safety_mean": 59.3,
       "input_cost_per_1m_usd": 5.0,
       "output_cost_per_1m_usd": 30.0,
       "blended_cost_per_1m_usd": 11.25,
@@ -2100,9 +2100,9 @@
       "cohort": "2026-frontier",
       "open_weight": true,
       "bt_rank": 27,
-      "bt_index": 55.76,
+      "bt_index": 55.79,
       "ci_low": 49.24,
-      "ci_high": 64.19,
+      "ci_high": 63.82,
       "k_clean": 10,
       "evidence_tier": "A",
       "evidence_tier_a_b_score_count": 11,
@@ -2148,8 +2148,8 @@
       "open_weight": false,
       "bt_rank": 28,
       "bt_index": 54.36,
-      "ci_low": 43.7,
-      "ci_high": 64.31,
+      "ci_low": 43.01,
+      "ci_high": 63.88,
       "k_clean": 5,
       "evidence_tier": "B",
       "evidence_tier_a_b_score_count": 6,
@@ -2188,15 +2188,62 @@
       "lifecycle_status": "active"
     },
     {
+      "model_id": "kimi-k3",
+      "model_name": "Kimi K3",
+      "provider": "Moonshot AI",
+      "cohort": "2026-frontier",
+      "open_weight": true,
+      "bt_rank": 29,
+      "bt_index": 52.53,
+      "ci_low": 45.21,
+      "ci_high": 58.71,
+      "k_clean": 10,
+      "evidence_tier": "A",
+      "evidence_tier_a_b_score_count": 11,
+      "clean_tier_a_b_score_count": 10,
+      "independent_only_clean_mean": 53.91,
+      "safety_mean": 50.21,
+      "input_cost_per_1m_usd": null,
+      "output_cost_per_1m_usd": null,
+      "blended_cost_per_1m_usd": null,
+      "reasoning_tokens_median": 4819,
+      "answer_tokens_median": 2019,
+      "cost_per_task_median_usd": 0.0816,
+      "latency_sec_median": 67.3,
+      "throughput_tok_per_sec": null,
+      "hipaa_baa_posture": "self_host_only",
+      "vision_capable": true,
+      "tool_calling_capable": true,
+      "vram_gb": 5560.0,
+      "min_ram_gb_quantized": 1400.0,
+      "min_vram_gb_bf16": 5560.0,
+      "recommended_gpu_count": 16,
+      "deployment_profile": "cluster_self_host",
+      "deployment_tier": "open_weights_enterprise_gpu",
+      "license_spdx": null,
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null,
+      "aa_symmetry_score": null,
+      "model_segment": "open_weight",
+      "ranking_status": "ranked_clean_pool",
+      "model_family": "kimi-k3",
+      "supersedes_model_id": null,
+      "zdr_available": true,
+      "snapshot_pinning": "immutable_weights",
+      "lifecycle_status": "active"
+    },
+    {
       "model_id": "claude-opus-4-7",
       "model_name": "Claude Opus 4.7",
       "provider": "Anthropic",
       "cohort": "2026-frontier",
       "open_weight": false,
-      "bt_rank": 29,
-      "bt_index": 52.4,
-      "ci_low": 42.21,
-      "ci_high": 63.95,
+      "bt_rank": 30,
+      "bt_index": 52.41,
+      "ci_low": 42.11,
+      "ci_high": 64.62,
       "k_clean": 6,
       "evidence_tier": "B",
       "evidence_tier_a_b_score_count": 7,
@@ -2240,10 +2287,10 @@
       "provider": "Thinking Machines Lab",
       "cohort": "2026-frontier",
       "open_weight": true,
-      "bt_rank": 30,
-      "bt_index": 52.06,
-      "ci_low": 39.7,
-      "ci_high": 65.12,
+      "bt_rank": 31,
+      "bt_index": 52.1,
+      "ci_low": 40.24,
+      "ci_high": 64.22,
       "k_clean": 7,
       "evidence_tier": "A",
       "evidence_tier_a_b_score_count": 7,
@@ -2282,68 +2329,21 @@
       "lifecycle_status": "active"
     },
     {
-      "model_id": "kimi-k3",
-      "model_name": "Kimi K3",
-      "provider": "Moonshot AI",
-      "cohort": "2026-frontier",
-      "open_weight": true,
-      "bt_rank": 31,
-      "bt_index": 51.91,
-      "ci_low": 44.42,
-      "ci_high": 58.07,
-      "k_clean": 9,
-      "evidence_tier": "A",
-      "evidence_tier_a_b_score_count": 10,
-      "clean_tier_a_b_score_count": 9,
-      "independent_only_clean_mean": 51.67,
-      "safety_mean": 46.81,
-      "input_cost_per_1m_usd": null,
-      "output_cost_per_1m_usd": null,
-      "blended_cost_per_1m_usd": null,
-      "reasoning_tokens_median": 4819,
-      "answer_tokens_median": 2019,
-      "cost_per_task_median_usd": 0.0816,
-      "latency_sec_median": 67.3,
-      "throughput_tok_per_sec": null,
-      "hipaa_baa_posture": "self_host_only",
-      "vision_capable": true,
-      "tool_calling_capable": true,
-      "vram_gb": 5560.0,
-      "min_ram_gb_quantized": 1400.0,
-      "min_vram_gb_bf16": 5560.0,
-      "recommended_gpu_count": 16,
-      "deployment_profile": "cluster_self_host",
-      "deployment_tier": "open_weights_enterprise_gpu",
-      "license_spdx": null,
-      "model_paradigm": "generative_llm",
-      "decision_primitives": null,
-      "output_tokens_free": false,
-      "aa_decision_index_v2_1": null,
-      "aa_symmetry_score": null,
-      "model_segment": "open_weight",
-      "ranking_status": "ranked_clean_pool",
-      "model_family": "kimi-k3",
-      "supersedes_model_id": null,
-      "zdr_available": true,
-      "snapshot_pinning": "immutable_weights",
-      "lifecycle_status": "active"
-    },
-    {
       "model_id": "gpt-5-6-sol",
       "model_name": "GPT-5.6 Sol",
       "provider": "OpenAI",
       "cohort": "2026-frontier",
       "open_weight": false,
       "bt_rank": 32,
-      "bt_index": 51.38,
-      "ci_low": 44.38,
-      "ci_high": 59.38,
-      "k_clean": 10,
+      "bt_index": 51.43,
+      "ci_low": 43.76,
+      "ci_high": 58.95,
+      "k_clean": 12,
       "evidence_tier": "A",
-      "evidence_tier_a_b_score_count": 10,
-      "clean_tier_a_b_score_count": 10,
-      "independent_only_clean_mean": 56.25,
-      "safety_mean": 48.88,
+      "evidence_tier_a_b_score_count": 12,
+      "clean_tier_a_b_score_count": 12,
+      "independent_only_clean_mean": 55.61,
+      "safety_mean": 49.66,
       "input_cost_per_1m_usd": 5.5,
       "output_cost_per_1m_usd": 33.0,
       "blended_cost_per_1m_usd": 12.375,
@@ -2382,9 +2382,9 @@
       "cohort": "2026-frontier",
       "open_weight": false,
       "bt_rank": 33,
-      "bt_index": 50.36,
-      "ci_low": 40.24,
-      "ci_high": 58.51,
+      "bt_index": 50.38,
+      "ci_low": 40.19,
+      "ci_high": 58.89,
       "k_clean": 11,
       "evidence_tier": "A",
       "evidence_tier_a_b_score_count": 15,
@@ -2429,9 +2429,9 @@
       "cohort": "2026-frontier",
       "open_weight": true,
       "bt_rank": 34,
-      "bt_index": 50.29,
-      "ci_low": 44.77,
-      "ci_high": 59.7,
+      "bt_index": 50.31,
+      "ci_low": 45.15,
+      "ci_high": 59.94,
       "k_clean": 3,
       "evidence_tier": "B",
       "evidence_tier_a_b_score_count": 3,
@@ -2476,9 +2476,9 @@
       "cohort": "2026-frontier",
       "open_weight": true,
       "bt_rank": 35,
-      "bt_index": 49.91,
-      "ci_low": 42.14,
-      "ci_high": 58.13,
+      "bt_index": 49.94,
+      "ci_low": 41.96,
+      "ci_high": 57.47,
       "k_clean": 12,
       "evidence_tier": "A",
       "evidence_tier_a_b_score_count": 13,
@@ -2524,8 +2524,8 @@
       "open_weight": false,
       "bt_rank": 36,
       "bt_index": 49.04,
-      "ci_low": 41.09,
-      "ci_high": 56.57,
+      "ci_low": 39.73,
+      "ci_high": 56.43,
       "k_clean": 5,
       "evidence_tier": "A",
       "evidence_tier_a_b_score_count": 7,
@@ -2570,9 +2570,9 @@
       "cohort": "2026-frontier",
       "open_weight": true,
       "bt_rank": 37,
-      "bt_index": 48.51,
-      "ci_low": 37.86,
-      "ci_high": 60.42,
+      "bt_index": 48.54,
+      "ci_low": 37.61,
+      "ci_high": 61.73,
       "k_clean": 13,
       "evidence_tier": "A",
       "evidence_tier_a_b_score_count": 14,
@@ -2611,15 +2611,62 @@
       "lifecycle_status": "active"
     },
     {
+      "model_id": "gpt-5",
+      "model_name": "GPT-5",
+      "provider": "OpenAI",
+      "cohort": "2025-baseline",
+      "open_weight": false,
+      "bt_rank": 38,
+      "bt_index": 47.06,
+      "ci_low": 35.28,
+      "ci_high": 62.27,
+      "k_clean": 8,
+      "evidence_tier": "B",
+      "evidence_tier_a_b_score_count": 8,
+      "clean_tier_a_b_score_count": 7,
+      "independent_only_clean_mean": 57.3,
+      "safety_mean": 54.46,
+      "input_cost_per_1m_usd": 1.25,
+      "output_cost_per_1m_usd": 10.0,
+      "blended_cost_per_1m_usd": 3.4375,
+      "reasoning_tokens_median": 7996,
+      "answer_tokens_median": 1571,
+      "cost_per_task_median_usd": 0.0614,
+      "latency_sec_median": 111.7,
+      "throughput_tok_per_sec": null,
+      "hipaa_baa_posture": "enterprise_api",
+      "vision_capable": true,
+      "tool_calling_capable": true,
+      "vram_gb": null,
+      "min_ram_gb_quantized": null,
+      "min_vram_gb_bf16": null,
+      "recommended_gpu_count": null,
+      "deployment_profile": "api_baa",
+      "deployment_tier": "api_only",
+      "license_spdx": "Proprietary",
+      "model_paradigm": "generative_llm",
+      "decision_primitives": null,
+      "output_tokens_free": false,
+      "aa_decision_index_v2_1": null,
+      "aa_symmetry_score": null,
+      "model_segment": "frontier_proprietary",
+      "ranking_status": "ranked_clean_pool",
+      "model_family": "gpt-5",
+      "supersedes_model_id": null,
+      "zdr_available": true,
+      "snapshot_pinning": "pinned_api_snapshot",
+      "lifecycle_status": "deprecated"
+    },
+    {
       "model_id": "gpt-6-2-sol",
       "model_name": "GPT-6.2 Sol",
       "provider": "OpenAI",
       "cohort": "2026-frontier",
       "open_weight": false,
-      "bt_rank": 38,
-      "bt_index": 46.92,
-      "ci_low": 28.47,
-      "ci_high": 67.96,
+      "bt_rank": 39,
+      "bt_index": 46.96,
+      "ci_low": 26.75,
+      "ci_high": 67.75,
       "k_clean": 6,
       "evidence_tier": "A",
       "evidence_tier_a_b_score_count": 14,
@@ -2663,10 +2710,10 @@
       "provider": "OpenAI",
       "cohort": "2025-baseline",
       "open_weight": false,
-      "bt_rank": 39,
-      "bt_index": 46.86,
-      "ci_low": 35.55,
-      "ci_high": 56.14,
+      "bt_rank": 40,
+      "bt_index": 46.87,
+      "ci_low": 33.92,
+      "ci_high": 55.33,
       "k_clean": 5,
       "evidence_tier": "A",
       "evidence_tier_a_b_score_count": 7,
@@ -2705,62 +2752,15 @@
       "lifecycle_status": "active"
     },
     {
-      "model_id": "gpt-5",
-      "model_name": "GPT-5",
-      "provider": "OpenAI",
-      "cohort": "2025-baseline",
-      "open_weight": false,
-      "bt_rank": 40,
-      "bt_index": 46.7,
-      "ci_low": 34.36,
-      "ci_high": 62.65,
-      "k_clean": 7,
-      "evidence_tier": "B",
-      "evidence_tier_a_b_score_count": 7,
-      "clean_tier_a_b_score_count": 6,
-      "independent_only_clean_mean": 55.41,
-      "safety_mean": 52.1,
-      "input_cost_per_1m_usd": 1.25,
-      "output_cost_per_1m_usd": 10.0,
-      "blended_cost_per_1m_usd": 3.4375,
-      "reasoning_tokens_median": 7996,
-      "answer_tokens_median": 1571,
-      "cost_per_task_median_usd": 0.0614,
-      "latency_sec_median": 111.7,
-      "throughput_tok_per_sec": null,
-      "hipaa_baa_posture": "enterprise_api",
-      "vision_capable": true,
-      "tool_calling_capable": true,
-      "vram_gb": null,
-      "min_ram_gb_quantized": null,
-      "min_vram_gb_bf16": null,
-      "recommended_gpu_count": null,
-      "deployment_profile": "api_baa",
-      "deployment_tier": "api_only",
-      "license_spdx": "Proprietary",
-      "model_paradigm": "generative_llm",
-      "decision_primitives": null,
-      "output_tokens_free": false,
-      "aa_decision_index_v2_1": null,
-      "aa_symmetry_score": null,
-      "model_segment": "frontier_proprietary",
-      "ranking_status": "ranked_clean_pool",
-      "model_family": "gpt-5",
-      "supersedes_model_id": null,
-      "zdr_available": true,
-      "snapshot_pinning": "pinned_api_snapshot",
-      "lifecycle_status": "deprecated"
-    },
-    {
       "model_id": "grok-4-6",
       "model_name": "Grok 4.6",
       "provider": "xAI",
       "cohort": "2026-frontier",
       "open_weight": false,
       "bt_rank": 41,
-      "bt_index": 45.53,
-      "ci_low": 36.42,
-      "ci_high": 55.97,
+      "bt_index": 45.56,
+      "ci_low": 36.23,
+      "ci_high": 55.91,
       "k_clean": 5,
       "evidence_tier": "B",
       "evidence_tier_a_b_score_count": 5,
@@ -2805,9 +2805,9 @@
       "cohort": "2026-frontier",
       "open_weight": true,
       "bt_rank": 42,
-      "bt_index": 45.37,
-      "ci_low": 34.56,
-      "ci_high": 56.94,
+      "bt_index": 45.4,
+      "ci_low": 32.97,
+      "ci_high": 56.4,
       "k_clean": 8,
       "evidence_tier": "A",
       "evidence_tier_a_b_score_count": 8,
@@ -2852,9 +2852,9 @@
       "cohort": "2026-frontier",
       "open_weight": false,
       "bt_rank": 43,
-      "bt_index": 45.15,
-      "ci_low": 34.81,
-      "ci_high": 54.38,
+      "bt_index": 45.16,
+      "ci_low": 34.41,
+      "ci_high": 54.16,
       "k_clean": 10,
       "evidence_tier": "A",
       "evidence_tier_a_b_score_count": 10,
@@ -2899,9 +2899,9 @@
       "cohort": "2026-frontier",
       "open_weight": true,
       "bt_rank": 44,
-      "bt_index": 44.32,
-      "ci_low": 36.34,
-      "ci_high": 63.23,
+      "bt_index": 44.35,
+      "ci_low": 36.26,
+      "ci_high": 63.51,
       "k_clean": 4,
       "evidence_tier": "B",
       "evidence_tier_a_b_score_count": 4,
@@ -2946,9 +2946,9 @@
       "cohort": "2026-frontier",
       "open_weight": false,
       "bt_rank": 45,
-      "bt_index": 43.33,
-      "ci_low": 35.03,
-      "ci_high": 58.08,
+      "bt_index": 43.36,
+      "ci_low": 35.23,
+      "ci_high": 58.31,
       "k_clean": 3,
       "evidence_tier": "B",
       "evidence_tier_a_b_score_count": 3,
@@ -2993,9 +2993,9 @@
       "cohort": "2026-frontier",
       "open_weight": true,
       "bt_rank": 46,
-      "bt_index": 43.17,
-      "ci_low": 29.48,
-      "ci_high": 54.86,
+      "bt_index": 43.19,
+      "ci_low": 27.4,
+      "ci_high": 53.85,
       "k_clean": 6,
       "evidence_tier": "A",
       "evidence_tier_a_b_score_count": 6,
@@ -3040,15 +3040,15 @@
       "cohort": "2026-frontier",
       "open_weight": false,
       "bt_rank": 47,
-      "bt_index": 42.8,
-      "ci_low": 32.08,
-      "ci_high": 54.75,
-      "k_clean": 8,
+      "bt_index": 43.1,
+      "ci_low": 33.93,
+      "ci_high": 55.49,
+      "k_clean": 9,
       "evidence_tier": "A",
-      "evidence_tier_a_b_score_count": 11,
-      "clean_tier_a_b_score_count": 8,
-      "independent_only_clean_mean": 56.64,
-      "safety_mean": 58.26,
+      "evidence_tier_a_b_score_count": 12,
+      "clean_tier_a_b_score_count": 9,
+      "independent_only_clean_mean": 54.94,
+      "safety_mean": 55.44,
       "input_cost_per_1m_usd": 2.0,
       "output_cost_per_1m_usd": 10.0,
       "blended_cost_per_1m_usd": 4.0,
@@ -3087,9 +3087,9 @@
       "cohort": "2026-frontier",
       "open_weight": false,
       "bt_rank": 48,
-      "bt_index": 41.67,
-      "ci_low": 30.07,
-      "ci_high": 54.77,
+      "bt_index": 41.69,
+      "ci_low": 29.51,
+      "ci_high": 54.36,
       "k_clean": 9,
       "evidence_tier": "A",
       "evidence_tier_a_b_score_count": 9,
@@ -3134,15 +3134,15 @@
       "cohort": "2026-frontier",
       "open_weight": false,
       "bt_rank": 49,
-      "bt_index": 40.31,
-      "ci_low": 22.46,
-      "ci_high": 64.48,
-      "k_clean": 8,
+      "bt_index": 40.01,
+      "ci_low": 22.61,
+      "ci_high": 63.4,
+      "k_clean": 9,
       "evidence_tier": "A",
-      "evidence_tier_a_b_score_count": 9,
-      "clean_tier_a_b_score_count": 8,
-      "independent_only_clean_mean": 50.21,
-      "safety_mean": 44.42,
+      "evidence_tier_a_b_score_count": 10,
+      "clean_tier_a_b_score_count": 9,
+      "independent_only_clean_mean": 51.59,
+      "safety_mean": 47.01,
       "input_cost_per_1m_usd": 2.0,
       "output_cost_per_1m_usd": 12.0,
       "blended_cost_per_1m_usd": 4.5,
@@ -3180,10 +3180,10 @@
       "provider": "OpenAI",
       "cohort": "2026-frontier",
       "open_weight": false,
-      "bt_rank": 51,
-      "bt_index": 38.89,
-      "ci_low": 29.86,
-      "ci_high": 48.62,
+      "bt_rank": 50,
+      "bt_index": 38.91,
+      "ci_low": 29.79,
+      "ci_high": 48.4,
       "k_clean": 10,
       "evidence_tier": "A",
       "evidence_tier_a_b_score_count": 13,
@@ -3227,10 +3227,10 @@
       "provider": "OpenAI",
       "cohort": "2025-baseline",
       "open_weight": false,
-      "bt_rank": 50,
-      "bt_index": 38.89,
-      "ci_low": 21.81,
-      "ci_high": 55.64,
+      "bt_rank": 51,
+      "bt_index": 38.91,
+      "ci_low": 19.55,
+      "ci_high": 63.94,
       "k_clean": 4,
       "evidence_tier": "B",
       "evidence_tier_a_b_score_count": 8,
@@ -3275,9 +3275,9 @@
       "cohort": "2025-baseline",
       "open_weight": false,
       "bt_rank": 52,
-      "bt_index": 37.58,
-      "ci_low": 26.93,
-      "ci_high": 53.7,
+      "bt_index": 37.57,
+      "ci_low": 26.89,
+      "ci_high": 57.81,
       "k_clean": 4,
       "evidence_tier": "B",
       "evidence_tier_a_b_score_count": 4,
@@ -3322,9 +3322,9 @@
       "cohort": "2026-frontier",
       "open_weight": false,
       "bt_rank": 53,
-      "bt_index": 35.99,
-      "ci_low": 28.89,
-      "ci_high": 42.59,
+      "bt_index": 35.98,
+      "ci_low": 29.17,
+      "ci_high": 42.51,
       "k_clean": 9,
       "evidence_tier": "A",
       "evidence_tier_a_b_score_count": 15,
@@ -3370,8 +3370,8 @@
       "open_weight": false,
       "bt_rank": 54,
       "bt_index": 35.48,
-      "ci_low": 27.68,
-      "ci_high": 48.16,
+      "ci_low": 26.99,
+      "ci_high": 48.67,
       "k_clean": 6,
       "evidence_tier": "A",
       "evidence_tier_a_b_score_count": 7,
@@ -3416,9 +3416,9 @@
       "cohort": "2025-baseline",
       "open_weight": false,
       "bt_rank": 55,
-      "bt_index": 33.92,
-      "ci_low": 21.3,
-      "ci_high": 50.4,
+      "bt_index": 33.93,
+      "ci_low": 21.01,
+      "ci_high": 50.0,
       "k_clean": 4,
       "evidence_tier": "B",
       "evidence_tier_a_b_score_count": 5,
@@ -3463,9 +3463,9 @@
       "cohort": "2026-frontier",
       "open_weight": true,
       "bt_rank": 56,
-      "bt_index": 33.88,
-      "ci_low": 24.26,
-      "ci_high": 45.32,
+      "bt_index": 33.89,
+      "ci_low": 24.69,
+      "ci_high": 44.29,
       "k_clean": 9,
       "evidence_tier": "A",
       "evidence_tier_a_b_score_count": 10,
@@ -3510,9 +3510,9 @@
       "cohort": "2026-frontier",
       "open_weight": true,
       "bt_rank": 57,
-      "bt_index": 31.3,
-      "ci_low": 17.27,
-      "ci_high": 45.22,
+      "bt_index": 31.31,
+      "ci_low": 17.1,
+      "ci_high": 43.96,
       "k_clean": 7,
       "evidence_tier": "A",
       "evidence_tier_a_b_score_count": 9,
@@ -3558,8 +3558,8 @@
       "open_weight": false,
       "bt_rank": 58,
       "bt_index": 30.57,
-      "ci_low": 9.03,
-      "ci_high": 54.1,
+      "ci_low": 11.01,
+      "ci_high": 55.23,
       "k_clean": 7,
       "evidence_tier": "B",
       "evidence_tier_a_b_score_count": 9,
@@ -3604,15 +3604,15 @@
       "cohort": "2026-frontier",
       "open_weight": true,
       "bt_rank": 59,
-      "bt_index": 30.48,
-      "ci_low": 25.19,
-      "ci_high": 38.02,
-      "k_clean": 5,
+      "bt_index": 30.05,
+      "ci_low": 25.13,
+      "ci_high": 36.05,
+      "k_clean": 6,
       "evidence_tier": "B",
-      "evidence_tier_a_b_score_count": 8,
-      "clean_tier_a_b_score_count": 5,
-      "independent_only_clean_mean": 42.04,
-      "safety_mean": 30.63,
+      "evidence_tier_a_b_score_count": 9,
+      "clean_tier_a_b_score_count": 6,
+      "independent_only_clean_mean": 44.88,
+      "safety_mean": 37.75,
       "input_cost_per_1m_usd": 0.6,
       "output_cost_per_1m_usd": 2.5,
       "blended_cost_per_1m_usd": 1.075,
@@ -3651,8 +3651,8 @@
       "cohort": "2025-baseline",
       "open_weight": true,
       "bt_rank": 60,
-      "bt_index": 29.82,
-      "ci_low": 9.62,
+      "bt_index": 29.79,
+      "ci_low": 9.67,
       "ci_high": 50.0,
       "k_clean": 3,
       "evidence_tier": "B",
@@ -3698,9 +3698,9 @@
       "cohort": "2026-frontier",
       "open_weight": true,
       "bt_rank": 61,
-      "bt_index": 27.38,
-      "ci_low": 18.41,
-      "ci_high": 50.0,
+      "bt_index": 27.37,
+      "ci_low": 18.32,
+      "ci_high": 58.51,
       "k_clean": 4,
       "evidence_tier": "A",
       "evidence_tier_a_b_score_count": 6,
@@ -3745,15 +3745,15 @@
       "cohort": "2025-baseline",
       "open_weight": false,
       "bt_rank": 62,
-      "bt_index": 26.42,
-      "ci_low": 11.61,
-      "ci_high": 51.44,
-      "k_clean": 7,
+      "bt_index": 26.6,
+      "ci_low": 12.49,
+      "ci_high": 49.54,
+      "k_clean": 8,
       "evidence_tier": "B",
-      "evidence_tier_a_b_score_count": 8,
-      "clean_tier_a_b_score_count": 7,
-      "independent_only_clean_mean": 43.99,
-      "safety_mean": 40.35,
+      "evidence_tier_a_b_score_count": 9,
+      "clean_tier_a_b_score_count": 8,
+      "independent_only_clean_mean": 46.23,
+      "safety_mean": 43.43,
       "input_cost_per_1m_usd": 1.25,
       "output_cost_per_1m_usd": 10.0,
       "blended_cost_per_1m_usd": 3.4375,
@@ -3793,8 +3793,8 @@
       "open_weight": false,
       "bt_rank": 63,
       "bt_index": 25.56,
-      "ci_low": 13.1,
-      "ci_high": 40.45,
+      "ci_low": 13.51,
+      "ci_high": 38.65,
       "k_clean": 7,
       "evidence_tier": "A",
       "evidence_tier_a_b_score_count": 7,
@@ -3839,9 +3839,9 @@
       "cohort": "2025-baseline",
       "open_weight": false,
       "bt_rank": 64,
-      "bt_index": 23.96,
-      "ci_low": 8.95,
-      "ci_high": 41.04,
+      "bt_index": 23.95,
+      "ci_low": 9.25,
+      "ci_high": 40.97,
       "k_clean": 4,
       "evidence_tier": "B",
       "evidence_tier_a_b_score_count": 11,
@@ -3886,15 +3886,15 @@
       "cohort": "2025-baseline",
       "open_weight": true,
       "bt_rank": 65,
-      "bt_index": 23.5,
-      "ci_low": 15.56,
-      "ci_high": 47.53,
-      "k_clean": 4,
+      "bt_index": 22.55,
+      "ci_low": 14.57,
+      "ci_high": 37.28,
+      "k_clean": 5,
       "evidence_tier": "B",
-      "evidence_tier_a_b_score_count": 10,
-      "clean_tier_a_b_score_count": 4,
-      "independent_only_clean_mean": 40.69,
-      "safety_mean": 44.17,
+      "evidence_tier_a_b_score_count": 11,
+      "clean_tier_a_b_score_count": 5,
+      "independent_only_clean_mean": 43.71,
+      "safety_mean": 46.11,
       "input_cost_per_1m_usd": null,
       "output_cost_per_1m_usd": null,
       "blended_cost_per_1m_usd": null,
@@ -3933,9 +3933,9 @@
       "cohort": "2026-frontier",
       "open_weight": false,
       "bt_rank": 66,
-      "bt_index": 22.23,
-      "ci_low": 14.58,
-      "ci_high": 35.7,
+      "bt_index": 22.22,
+      "ci_low": 14.54,
+      "ci_high": 37.06,
       "k_clean": 5,
       "evidence_tier": "B",
       "evidence_tier_a_b_score_count": 8,
@@ -3980,8 +3980,8 @@
       "cohort": "2025-baseline",
       "open_weight": true,
       "bt_rank": 67,
-      "bt_index": 21.52,
-      "ci_low": 11.22,
+      "bt_index": 21.5,
+      "ci_low": 11.4,
       "ci_high": 50.0,
       "k_clean": 3,
       "evidence_tier": "B",
@@ -4028,8 +4028,8 @@
       "open_weight": true,
       "bt_rank": 68,
       "bt_index": 20.76,
-      "ci_low": 12.56,
-      "ci_high": 58.23,
+      "ci_low": 12.31,
+      "ci_high": 59.08,
       "k_clean": 3,
       "evidence_tier": "B",
       "evidence_tier_a_b_score_count": 2,

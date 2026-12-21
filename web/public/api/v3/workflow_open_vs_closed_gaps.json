@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "engine_version": "3.0.0",
-  "data_as_of": "2026-12-20",
+  "data_as_of": "2026-12-21",
   "domains": [
     {
       "clinical_domain": "clinical_reasoning_diagnosis",
@@ -317,7 +317,7 @@
     },
     {
       "clinical_domain": "agentic_ehr_fhir",
-      "n_benchmarks": 6,
+      "n_benchmarks": 8,
       "n_paired_benchmarks": 6,
       "median_gap_pp": 5.35,
       "open_weight_parity_count": 2,
@@ -377,6 +377,16 @@
           "exceeds_binomial_mde": true
         },
         {
+          "benchmark_slug": "clinicare-bench",
+          "benchmark_name": "CliniCARE-Bench",
+          "metric_family": "binomial_proportion",
+          "best_proprietary": null,
+          "best_open_weight": null,
+          "gap_pp": null,
+          "mde_80_pp": 7.2337,
+          "exceeds_binomial_mde": null
+        },
+        {
           "benchmark_slug": "fhir-agentbench",
           "benchmark_name": "FHIR-AgentBench",
           "metric_family": "binomial_proportion",
@@ -393,6 +403,20 @@
           "gap_pp": 3.0,
           "mde_80_pp": 3.6592,
           "exceeds_binomial_mde": false
+        },
+        {
+          "benchmark_slug": "healthagentbench",
+          "benchmark_name": "HealthAgentBench",
+          "metric_family": "binomial_proportion",
+          "best_proprietary": {
+            "model_id": "claude-opus-5-5",
+            "model_name": "Claude Opus 5.5",
+            "score": 57.3
+          },
+          "best_open_weight": null,
+          "gap_pp": null,
+          "mde_80_pp": 22.8748,
+          "exceeds_binomial_mde": null
         },
         {
           "benchmark_slug": "medagentbench-v2",
@@ -434,10 +458,10 @@
     },
     {
       "clinical_domain": "safety_ethics_hallucination",
-      "n_benchmarks": 3,
-      "n_paired_benchmarks": 1,
-      "median_gap_pp": 8.81,
-      "open_weight_parity_count": 0,
+      "n_benchmarks": 4,
+      "n_paired_benchmarks": 2,
+      "median_gap_pp": 4.71,
+      "open_weight_parity_count": 1,
       "benchmarks": [
         {
           "benchmark_slug": "clinhallu",
@@ -454,6 +478,24 @@
             "score": 77.48
           },
           "gap_pp": 8.81,
+          "mde_80_pp": null,
+          "exceeds_binomial_mde": null
+        },
+        {
+          "benchmark_slug": "first-do-noharm",
+          "benchmark_name": "First, Do NOHARM (v2)",
+          "metric_family": "composite_or_f1",
+          "best_proprietary": {
+            "model_id": "claude-opus-5",
+            "model_name": "Claude Opus 5",
+            "score": 74.6
+          },
+          "best_open_weight": {
+            "model_id": "kimi-k3",
+            "model_name": "Kimi K3",
+            "score": 74.0
+          },
+          "gap_pp": 0.6,
           "mde_80_pp": null,
           "exceeds_binomial_mde": null
         },

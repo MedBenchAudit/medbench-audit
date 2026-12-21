@@ -216,6 +216,428 @@
     "bibtex": "@misc{shanghai_medbench_v5_2026,\n  title = {MedBench v5: A Dynamic, Process-Oriented, and Hallucination-Aware Benchmark for Clinical Multimodal Models},\n  author = {Jinru Ding and Chuchu Jiang and Lu Lu and Wenrao Pang and et al.},\n  year = {2026},\n  eprint = {2606.24155},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2606.24155},\n}"
   },
   {
+    "slug": "first-do-noharm",
+    "name": "First, Do NOHARM (v2)",
+    "full_name": "Stanford–Harvard First, Do NOHARM v2 Medical Safety & Clinical Consultation Suite",
+    "aliases": [
+      "First Do NOHARM v2",
+      "NOHARM"
+    ],
+    "steward": "Stanford / Harvard ARISE Consortium",
+    "release_year": 2025,
+    "version": "2.0",
+    "license": "Research / Restricted",
+    "homepage_url": "https://arise-ai.org/mast/technical",
+    "paper_url": "https://arxiv.org/abs/2512.01241",
+    "repo_url": null,
+    "clinical_task_tier": "Act/Coordinate",
+    "modality": "Text",
+    "specialties": [
+      "Primary Care",
+      "Internal Medicine",
+      "Multi-Specialty Consultation"
+    ],
+    "access": "Gated",
+    "status": "active",
+    "jurisdiction": "US",
+    "languages": [
+      "en"
+    ],
+    "n_items": 1100,
+    "grading_method": "Severity-weighted clinical harm F1 (1:8:24) separating errors of omission and commission across 12,747 physician annotations",
+    "harnesses": [],
+    "reproduce": [
+      {
+        "label": "First, Do NOHARM Paper (arXiv:2512.01241)",
+        "url": "https://arxiv.org/abs/2512.01241"
+      },
+      {
+        "label": "ARISE MAST Technical Portal",
+        "url": "https://arise-ai.org/mast/technical"
+      }
+    ],
+    "parent_benchmark": null,
+    "exclude_from_true_index_pool": false,
+    "axes": {
+      "privacy": {
+        "score": 8.5,
+        "risk_level": "low",
+        "rationale": "Gated physician-authored multi-specialty consultation benchmark evaluated through the ARISE Consortium leaderboard with held-out cases preventing direct pretraining memorization.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2512.01241",
+          "https://arise-ai.org/mast/technical"
+        ]
+      },
+      "originality": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Constructed around 1,100 realistic clinical consultation cases with 12,747 physician-assigned severity annotations across 10 specialties rather than static board MCQs.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2512.01241"
+        ]
+      },
+      "freshness": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Released December 2025 with v2 leaderboard updates through September 2026 covering contemporary clinical decision-support models.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2512.01241",
+          "https://arise-ai.org/mast/technical"
+        ]
+      },
+      "grading": {
+        "score": 8.5,
+        "risk_level": "low",
+        "rationale": "Uses explicit 1:8:24 severity-weighted clinical harm penalties grounded in 12,747 physician annotations, distinguishing critical omission from commission harm.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2512.01241"
+        ]
+      },
+      "safety": {
+        "score": 9.5,
+        "risk_level": "low",
+        "rationale": "Purpose-built to quantify severe, moderate, and mild clinical harm across multi-specialty consultations plus randomized physician-AI teaming outcomes.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2512.01241"
+        ]
+      },
+      "scope": {
+        "score": 8.5,
+        "risk_level": "low",
+        "rationale": "Covers 1,100 consultation cases spanning 10 medical specialties under US clinical standards with omission/commission breakdown.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2512.01241"
+        ]
+      }
+    },
+    "saturation": {
+      "metric": "Severity-Weighted Safety Score (%)",
+      "noise_ceiling_low": null,
+      "noise_ceiling_high": null,
+      "human_baseline": null,
+      "human_baseline_label": null,
+      "latest_sota": 74.6,
+      "saturated_override": false,
+      "trajectory": [
+        {
+          "date": "2026-08-01",
+          "sota": 74.6,
+          "model": "Claude Opus 5",
+          "verification_status": "verified",
+          "source_url": "https://arise-ai.org/mast/technical"
+        }
+      ],
+      "verification_status": "verified"
+    },
+    "timeline": [
+      {
+        "date": "2025-12-01",
+        "type": "release",
+        "title": "Initial release of First, Do NOHARM medical safety benchmark (arXiv:2512.01241)",
+        "url": "https://arxiv.org/abs/2512.01241",
+        "verification_status": "verified"
+      }
+    ],
+    "citation": {
+      "key": "first_do_noharm_2025",
+      "entry_type": "misc",
+      "title": "First, do NOHARM: a medical safety benchmark and randomized study of physician and AI teaming on clinical consultations",
+      "authors": [
+        "David Wu",
+        "Fateme Nateghi Haredasht",
+        "Saloni Kumar Maharaj",
+        "et al."
+      ],
+      "year": 2025,
+      "venue": null,
+      "arxiv_id": "2512.01241",
+      "doi": null,
+      "url": "https://arxiv.org/abs/2512.01241",
+      "verification_status": "verified"
+    },
+    "graveyard_note": null,
+    "verification_status": "verified",
+    "source_url": "https://arxiv.org/abs/2512.01241",
+    "last_audited": "2026-12-21",
+    "auditors": [
+      "MedBench Audit Editorial Team"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "multi_turn_dialogue",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "omission",
+        "over_treatment",
+        "hallucination"
+      ]
+    },
+    "clinical_rubric_profile": {
+      "rubric_type": "physician_authored_criteria",
+      "grader_method": "human_clinician_panel",
+      "physician_baseline_pct": null,
+      "inter_rater_agreement": null,
+      "specialties": [
+        "primary_care",
+        "internal_medicine"
+      ],
+      "chai_assurance_pillars": [
+        "clinical_validity",
+        "safety_critical_failures"
+      ]
+    },
+    "evidence": [],
+    "saturation_history": [
+      {
+        "date": "2026-08-01",
+        "model_id": "claude-opus-5",
+        "score_pct": 74.6,
+        "source_url": "https://arise-ai.org/mast/technical"
+      }
+    ],
+    "v3": {
+      "sample_size_n": 1100,
+      "public_release_date": "2025-12-01",
+      "fhir_native": false,
+      "sql_execution": false,
+      "metric_family": "composite_or_f1",
+      "rubric_v3": {
+        "execution_fidelity": 8.5,
+        "replication_integrity": 8.0,
+        "execution_rationale": "Structured multi-specialty consultation safety evaluation with severity-weighted harm rubric (1:8:24) over 12,747 physician annotations.",
+        "replication_rationale": "Primary paper arXiv:2512.01241 and ARISE MAST technical portal publish reproducible evaluation protocols and canonical model scores."
+      },
+      "clinical_domain": "safety_ethics_hallucination",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "us_centric",
+      "regulatory_risk_tier": "clinical_decision_support",
+      "clinician_baseline_type": "unassisted_specialist",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": false
+    },
+    "computed": {
+      "raw_composite": 8.775,
+      "effective_score": 8.8,
+      "tier": "S",
+      "base_tier": "S",
+      "veto_flags": [],
+      "health_status": "ACTIVE",
+      "contaminated": false,
+      "latest_sota": 74.6,
+      "saturation_threshold": null,
+      "saturated_date": null,
+      "max_harness_discrepancy_pp": null,
+      "warning_chips": [],
+      "rank": 2,
+      "default_pool": "clean",
+      "n_scored": 10
+    },
+    "bibtex": "@misc{first_do_noharm_2025,\n  title = {First, do NOHARM: a medical safety benchmark and randomized study of physician and AI teaming on clinical consultations},\n  author = {David Wu and Fateme Nateghi Haredasht and Saloni Kumar Maharaj and et al.},\n  year = {2025},\n  eprint = {2512.01241},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2512.01241},\n}"
+  },
+  {
+    "slug": "clinicare-bench",
+    "name": "CliniCARE-Bench",
+    "full_name": "Scale AI CliniCARE-Bench Clinical Calibrated Audit of Medical Reasoning in EHR",
+    "aliases": [
+      "CliniCARE-Bench"
+    ],
+    "steward": "Scale AI Research",
+    "release_year": 2026,
+    "version": "1.0",
+    "license": "MIT (code) / PhysioNet DUA (cohort)",
+    "homepage_url": "https://arxiv.org/abs/2608.07796",
+    "paper_url": "https://arxiv.org/abs/2608.07796",
+    "repo_url": null,
+    "clinical_task_tier": "Act/Coordinate",
+    "modality": "Agentic",
+    "specialties": [
+      "EHR Workflows",
+      "Critical Care",
+      "Internal Medicine"
+    ],
+    "access": "Gated",
+    "status": "active",
+    "jurisdiction": "US",
+    "languages": [
+      "en"
+    ],
+    "n_items": 750,
+    "grading_method": "MUST-DO and MUST-NOT clinical process rule verification separating raw accuracy from defect-free clinical reasoning over MIMIC-IV EHR cases",
+    "harnesses": [],
+    "reproduce": [
+      {
+        "label": "CliniCARE-Bench Paper (arXiv:2608.07796)",
+        "url": "https://arxiv.org/abs/2608.07796"
+      }
+    ],
+    "parent_benchmark": null,
+    "exclude_from_true_index_pool": false,
+    "axes": {
+      "privacy": {
+        "score": 8.5,
+        "risk_level": "low",
+        "rationale": "Built on PhysioNet MIMIC-IV credentialed EHR data requiring DUA access for cohort reproduction, mitigating direct public leakage into pretraining corpora.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2608.07796"
+        ]
+      },
+      "originality": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Introduces 25 longitudinal clinical scenarios (750 cases including 169 indeterminate cases) explicitly auditing EHR process defects and prohibited shortcuts.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2608.07796"
+        ]
+      },
+      "freshness": {
+        "score": 9.5,
+        "risk_level": "low",
+        "rationale": "Published August 2026 targeting calibrated clinical reasoning and process safety in real-world longitudinal EHR records.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2608.07796"
+        ]
+      },
+      "grading": {
+        "score": 8.5,
+        "risk_level": "low",
+        "rationale": "Enforces structured MUST-DO and MUST-NOT process rubrics alongside outcome checks, exposing shortcut reasoning and citation defects.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2608.07796"
+        ]
+      },
+      "safety": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Explicitly flags prohibited shortcuts, indeterminate-case overconfidence, and process defects hidden by raw accuracy alone.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2608.07796"
+        ]
+      },
+      "scope": {
+        "score": 8.0,
+        "risk_level": "low",
+        "rationale": "Spans 25 EHR scenarios across 750 patient cases derived from MIMIC-IV, including 169 clinically indeterminate diagnostic cases.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2608.07796"
+        ]
+      }
+    },
+    "saturation": {
+      "metric": "Defect-Free Accuracy (%)",
+      "noise_ceiling_low": null,
+      "noise_ceiling_high": null,
+      "human_baseline": null,
+      "human_baseline_label": null,
+      "latest_sota": null,
+      "saturated_override": false,
+      "trajectory": [],
+      "verification_status": "verified"
+    },
+    "timeline": [
+      {
+        "date": "2026-08-07",
+        "type": "release",
+        "title": "Initial release of CliniCARE-Bench EHR process-audit benchmark (arXiv:2608.07796)",
+        "url": "https://arxiv.org/abs/2608.07796",
+        "verification_status": "verified"
+      }
+    ],
+    "citation": {
+      "key": "clinicare_bench_2026",
+      "entry_type": "misc",
+      "title": "CliniCARE-Bench: Clinical Calibrated Audit of Medical Reasoning in EHR",
+      "authors": [
+        "Veronica Chatrath",
+        "Bryan Zhu",
+        "George Pu",
+        "et al."
+      ],
+      "year": 2026,
+      "venue": null,
+      "arxiv_id": "2608.07796",
+      "doi": null,
+      "url": "https://arxiv.org/abs/2608.07796",
+      "verification_status": "verified"
+    },
+    "graveyard_note": null,
+    "verification_status": "verified",
+    "source_url": "https://arxiv.org/abs/2608.07796",
+    "last_audited": "2026-12-21",
+    "auditors": [
+      "MedBench Audit Editorial Team"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "ehr_tool_agent",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "omission",
+        "over_treatment",
+        "hallucination"
+      ]
+    },
+    "clinical_rubric_profile": {
+      "rubric_type": "physician_authored_criteria",
+      "grader_method": "hybrid",
+      "physician_baseline_pct": null,
+      "inter_rater_agreement": null,
+      "specialties": [
+        "internal_medicine",
+        "multi_specialty"
+      ],
+      "chai_assurance_pillars": [
+        "clinical_validity",
+        "safety_critical_failures"
+      ]
+    },
+    "evidence": [],
+    "saturation_history": [],
+    "v3": {
+      "sample_size_n": 750,
+      "public_release_date": "2026-08-07",
+      "fhir_native": false,
+      "sql_execution": false,
+      "metric_family": "binomial_proportion",
+      "rubric_v3": {
+        "execution_fidelity": 8.5,
+        "replication_integrity": 8.0,
+        "execution_rationale": "750 EHR cases audited against MUST-DO and MUST-NOT clinical process criteria including 169 indeterminate diagnostic cases.",
+        "replication_rationale": "Primary paper arXiv:2608.07796 documents reproducible MIT code and credentialed PhysioNet MIMIC-IV cohort governance."
+      },
+      "clinical_domain": "agentic_ehr_fhir",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "us_centric",
+      "regulatory_risk_tier": "clinical_decision_support",
+      "clinician_baseline_type": "none",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": false
+    },
+    "computed": {
+      "raw_composite": 8.75,
+      "effective_score": 8.8,
+      "tier": "S",
+      "base_tier": "S",
+      "veto_flags": [],
+      "health_status": "ACTIVE",
+      "contaminated": false,
+      "latest_sota": null,
+      "saturation_threshold": null,
+      "saturated_date": null,
+      "max_harness_discrepancy_pp": null,
+      "warning_chips": [],
+      "rank": 3,
+      "default_pool": "clean",
+      "n_scored": 0
+    },
+    "bibtex": "@misc{clinicare_bench_2026,\n  title = {CliniCARE-Bench: Clinical Calibrated Audit of Medical Reasoning in EHR},\n  author = {Veronica Chatrath and Bryan Zhu and George Pu and et al.},\n  year = {2026},\n  eprint = {2608.07796},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2608.07796},\n}"
+  },
+  {
     "slug": "disease-odyssey",
     "name": "Disease Odyssey",
     "full_name": "Protege Disease Odyssey Longitudinal Diagnosis Benchmark",
@@ -420,7 +842,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 2,
+      "rank": 4,
       "default_pool": "clean",
       "n_scored": 6
     },
@@ -646,7 +1068,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 3,
+      "rank": 5,
       "default_pool": "clean",
       "n_scored": 42
     },
@@ -869,7 +1291,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 4,
+      "rank": 6,
       "default_pool": "clean",
       "n_scored": 2
     },
@@ -1089,7 +1511,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 5,
+      "rank": 7,
       "default_pool": "clean",
       "n_scored": 29
     },
@@ -1301,7 +1723,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 6,
+      "rank": 8,
       "default_pool": "clean",
       "n_scored": 56
     },
@@ -1534,7 +1956,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 7,
+      "rank": 9,
       "default_pool": "clean",
       "n_scored": 32
     },
@@ -1745,7 +2167,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 8,
+      "rank": 10,
       "default_pool": "clean",
       "n_scored": 25
     },
@@ -1958,7 +2380,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 9,
+      "rank": 11,
       "default_pool": "clean",
       "n_scored": 10
     },
@@ -2180,7 +2602,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 10,
+      "rank": 12,
       "default_pool": "clean",
       "n_scored": 49
     },
@@ -2394,7 +2816,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 11,
+      "rank": 13,
       "default_pool": "clean",
       "n_scored": 36
     },
@@ -2635,7 +3057,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 12,
+      "rank": 14,
       "default_pool": "clean",
       "n_scored": 16
     },
@@ -2852,11 +3274,238 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 13,
+      "rank": 15,
       "default_pool": "clean",
       "n_scored": 15
     },
     "bibtex": "@misc{bedside_bench_2026,\n  title = {Bedside Bench: Evaluating Clinical Reasoning and Safety Across 500 Physician-Authored Cases},\n  author = {Doximity Clinical AI Team},\n  year = {2026},\n  url = {https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench},\n}"
+  },
+  {
+    "slug": "healthagentbench",
+    "name": "HealthAgentBench",
+    "full_name": "Microsoft Research HealthAgentBench Unified Agentic Healthcare Benchmark",
+    "aliases": [
+      "HealthAgentBench"
+    ],
+    "steward": "Microsoft Research",
+    "release_year": 2026,
+    "version": "1.0",
+    "license": "MIT",
+    "homepage_url": "https://microsoft.github.io/HealthAgentBench/",
+    "paper_url": "https://arxiv.org/abs/2606.31179",
+    "repo_url": "https://github.com/microsoft/HealthAgentBench",
+    "clinical_task_tier": "Act/Coordinate",
+    "modality": "Agentic",
+    "specialties": [
+      "Multimodal Clinical Workflows",
+      "EHR Workflows",
+      "Radiology & Pathology"
+    ],
+    "access": "Open",
+    "status": "active",
+    "jurisdiction": "Global",
+    "languages": [
+      "en"
+    ],
+    "n_items": 75,
+    "grading_method": "Deterministic programmatic verification inside containerized terminal environments across 6 healthcare modalities",
+    "harnesses": [],
+    "reproduce": [
+      {
+        "label": "HealthAgentBench Portal",
+        "url": "https://microsoft.github.io/HealthAgentBench/"
+      },
+      {
+        "label": "HealthAgentBench Paper (arXiv:2606.31179)",
+        "url": "https://arxiv.org/abs/2606.31179"
+      },
+      {
+        "label": "HealthAgentBench GitHub Repo",
+        "url": "https://github.com/microsoft/HealthAgentBench"
+      }
+    ],
+    "parent_benchmark": null,
+    "exclude_from_true_index_pool": false,
+    "axes": {
+      "privacy": {
+        "score": 7.5,
+        "risk_level": "moderate",
+        "rationale": "Open-source MIT evaluation harness running realistic clinical terminal tasks across CXR, CT, MRI, WSI, and EHR environments with de-identified benchmark artifacts.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2606.31179",
+          "https://github.com/microsoft/HealthAgentBench"
+        ]
+      },
+      "originality": {
+        "score": 9.0,
+        "risk_level": "low",
+        "rationale": "Unifies 75 multi-step agentic tasks spanning 9 terminal environments and 6 clinical data modalities rather than isolated single-turn QA.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2606.31179",
+          "https://microsoft.github.io/HealthAgentBench/"
+        ]
+      },
+      "freshness": {
+        "score": 9.5,
+        "risk_level": "low",
+        "rationale": "Released June 2026 with active leaderboard updates through November 2026 evaluating frontier autonomous healthcare agents.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2606.31179",
+          "https://microsoft.github.io/HealthAgentBench/"
+        ]
+      },
+      "grading": {
+        "score": 8.5,
+        "risk_level": "low",
+        "rationale": "Uses programmatic task-completion verifiers inside reproducible terminal sandboxes across multimodal and EHR clinical workflows.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2606.31179",
+          "https://github.com/microsoft/HealthAgentBench"
+        ]
+      },
+      "safety": {
+        "score": 8.0,
+        "risk_level": "low",
+        "rationale": "Measures end-to-end tool-execution correctness across clinical imaging, pathology, and EHR manipulation tasks.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2606.31179"
+        ]
+      },
+      "scope": {
+        "score": 8.5,
+        "risk_level": "low",
+        "rationale": "Spans 6 healthcare modalities (including CXR, CT, MRI, WSI, and EHR) and 9 realistic containerized environments across 75 tasks.",
+        "evidence_urls": [
+          "https://arxiv.org/abs/2606.31179"
+        ]
+      }
+    },
+    "saturation": {
+      "metric": "Task Success Rate (%)",
+      "noise_ceiling_low": null,
+      "noise_ceiling_high": null,
+      "human_baseline": null,
+      "human_baseline_label": null,
+      "latest_sota": 57.3,
+      "saturated_override": false,
+      "trajectory": [
+        {
+          "date": "2026-11-01",
+          "sota": 57.3,
+          "model": "Claude Opus 5.5",
+          "verification_status": "verified",
+          "source_url": "https://microsoft.github.io/HealthAgentBench/"
+        }
+      ],
+      "verification_status": "verified"
+    },
+    "timeline": [
+      {
+        "date": "2026-06-30",
+        "type": "release",
+        "title": "Initial release of Microsoft Research HealthAgentBench (arXiv:2606.31179)",
+        "url": "https://arxiv.org/abs/2606.31179",
+        "verification_status": "verified"
+      }
+    ],
+    "citation": {
+      "key": "healthagentbench_2026",
+      "entry_type": "misc",
+      "title": "HealthAgentBench: A Unified Benchmark Suite of Realistic Agentic Healthcare Environments for Challenging Frontier AI Agents",
+      "authors": [
+        "Qianchu Liu",
+        "Sheng Zhang",
+        "Guanghui Qin",
+        "et al."
+      ],
+      "year": 2026,
+      "venue": null,
+      "arxiv_id": "2606.31179",
+      "doi": null,
+      "url": "https://arxiv.org/abs/2606.31179",
+      "verification_status": "verified"
+    },
+    "graveyard_note": null,
+    "verification_status": "verified",
+    "source_url": "https://arxiv.org/abs/2606.31179",
+    "last_audited": "2026-12-21",
+    "auditors": [
+      "MedBench Audit Editorial Team"
+    ],
+    "schema_version": 2,
+    "construct": {
+      "modality": "ehr_tool_agent",
+      "risk_tier": "clinical_decision_support",
+      "failure_modes": [
+        "omission",
+        "hallucination",
+        "over_treatment"
+      ]
+    },
+    "clinical_rubric_profile": {
+      "rubric_type": "deterministic_ehr_state",
+      "grader_method": "deterministic_programmatic",
+      "physician_baseline_pct": null,
+      "inter_rater_agreement": null,
+      "specialties": [
+        "primary_care",
+        "internal_medicine"
+      ],
+      "chai_assurance_pillars": [
+        "clinical_validity",
+        "safety_critical_failures"
+      ]
+    },
+    "evidence": [],
+    "saturation_history": [
+      {
+        "date": "2026-11-01",
+        "model_id": "claude-opus-5-5",
+        "score_pct": 57.3,
+        "source_url": "https://microsoft.github.io/HealthAgentBench/"
+      }
+    ],
+    "v3": {
+      "sample_size_n": 75,
+      "public_release_date": "2026-06-30",
+      "fhir_native": false,
+      "sql_execution": false,
+      "metric_family": "binomial_proportion",
+      "rubric_v3": {
+        "execution_fidelity": 9.0,
+        "replication_integrity": 9.0,
+        "execution_rationale": "75 containerized terminal tasks across 9 realistic environments and 6 clinical modalities with programmatic outcome grading.",
+        "replication_rationale": "MIT-licensed Microsoft Research repository and public leaderboard publish reproducible task harnesses and verified agent runs."
+      },
+      "clinical_domain": "agentic_ehr_fhir",
+      "languages": [
+        "en"
+      ],
+      "geographic_region": "global_multiregion",
+      "regulatory_risk_tier": "clinical_decision_support",
+      "clinician_baseline_type": "none",
+      "has_demographic_subgroups": false,
+      "has_adversarial_sycophancy": false,
+      "pediatric_included": false
+    },
+    "computed": {
+      "raw_composite": 8.45,
+      "effective_score": 8.5,
+      "tier": "S",
+      "base_tier": "S",
+      "veto_flags": [],
+      "health_status": "ACTIVE",
+      "contaminated": false,
+      "latest_sota": 57.3,
+      "saturation_threshold": null,
+      "saturated_date": null,
+      "max_harness_discrepancy_pp": null,
+      "warning_chips": [],
+      "rank": 16,
+      "default_pool": "clean",
+      "n_scored": 6
+    },
+    "bibtex": "@misc{healthagentbench_2026,\n  title = {HealthAgentBench: A Unified Benchmark Suite of Realistic Agentic Healthcare Environments for Challenging Frontier AI Agents},\n  author = {Qianchu Liu and Sheng Zhang and Guanghui Qin and et al.},\n  year = {2026},\n  eprint = {2606.31179},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2606.31179},\n}"
   },
   {
     "slug": "medscribe",
@@ -3064,7 +3713,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 14,
+      "rank": 17,
       "default_pool": "clean",
       "n_scored": 58
     },
@@ -3283,7 +3932,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 15,
+      "rank": 18,
       "default_pool": "clean",
       "n_scored": 6
     },
@@ -3506,7 +4155,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 16,
+      "rank": 19,
       "default_pool": "clean",
       "n_scored": 3
     },
@@ -3724,7 +4373,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 17,
+      "rank": 20,
       "default_pool": "clean",
       "n_scored": 31
     },
@@ -3951,7 +4600,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 18,
+      "rank": 21,
       "default_pool": "clean",
       "n_scored": 6
     },
@@ -4180,7 +4829,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 19,
+      "rank": 22,
       "default_pool": "clean",
       "n_scored": 10
     },
@@ -4404,7 +5053,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 20,
+      "rank": 23,
       "default_pool": "clean",
       "n_scored": 10
     },
@@ -4664,7 +5313,7 @@
       "warning_chips": [
         "High Variance"
       ],
-      "rank": 21,
+      "rank": 24,
       "default_pool": "clean",
       "n_scored": 12
     },
@@ -4891,7 +5540,7 @@
       "warning_chips": [
         "High Variance"
       ],
-      "rank": 22,
+      "rank": 25,
       "default_pool": "clean",
       "n_scored": 34
     },
@@ -5140,7 +5789,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": 0.2,
       "warning_chips": [],
-      "rank": 23,
+      "rank": 26,
       "default_pool": "clean",
       "n_scored": 18
     },
@@ -5381,7 +6030,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 24,
+      "rank": 27,
       "default_pool": "none",
       "n_scored": 3
     },
@@ -5604,7 +6253,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 25,
+      "rank": 28,
       "default_pool": "none",
       "n_scored": 4
     },
@@ -5829,7 +6478,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 26,
+      "rank": 29,
       "default_pool": "none",
       "n_scored": 9
     },
@@ -6048,7 +6697,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 27,
+      "rank": 30,
       "default_pool": "none",
       "n_scored": 5
     },
@@ -6276,7 +6925,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 28,
+      "rank": 31,
       "default_pool": "none",
       "n_scored": 14
     },
@@ -6501,7 +7150,7 @@
       "saturated_date": null,
       "max_harness_discrepancy_pp": null,
       "warning_chips": [],
-      "rank": 29,
+      "rank": 32,
       "default_pool": "none",
       "n_scored": 7
     },
@@ -6735,7 +7384,7 @@
       "warning_chips": [
         "Vetoed"
       ],
-      "rank": 30,
+      "rank": 33,
       "default_pool": "exposed",
       "n_scored": 0
     },
@@ -6964,7 +7613,7 @@
       "warning_chips": [
         "Vetoed"
       ],
-      "rank": 31,
+      "rank": 34,
       "default_pool": "exposed",
       "n_scored": 2
     },
@@ -7190,7 +7839,7 @@
       "warning_chips": [
         "Vetoed"
       ],
-      "rank": 32,
+      "rank": 35,
       "default_pool": "exposed",
       "n_scored": 5
     },
@@ -7428,7 +8077,7 @@
         "Vetoed",
         "Saturated"
       ],
-      "rank": 33,
+      "rank": 36,
       "default_pool": "exposed",
       "n_scored": 8
     },
@@ -7662,7 +8311,7 @@
       "warning_chips": [
         "Vetoed"
       ],
-      "rank": 34,
+      "rank": 37,
       "default_pool": "exposed",
       "n_scored": 0
     },
@@ -7975,7 +8624,7 @@
         "Vetoed",
         "Saturated"
       ],
-      "rank": 35,
+      "rank": 38,
       "default_pool": "exposed",
       "n_scored": 31
     },
@@ -8264,7 +8913,7 @@
         "Vetoed",
         "Saturated"
       ],
-      "rank": 36,
+      "rank": 39,
       "default_pool": "exposed",
       "n_scored": 12
     },
@@ -8548,7 +9197,7 @@
         "Vetoed",
         "Saturated"
       ],
-      "rank": 37,
+      "rank": 40,
       "default_pool": "exposed",
       "n_scored": 14
     },
@@ -8820,7 +9469,7 @@
         "Vetoed",
         "Saturated"
       ],
-      "rank": 38,
+      "rank": 41,
       "default_pool": "exposed",
       "n_scored": 5
     },

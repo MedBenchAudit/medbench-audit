@@ -24,7 +24,7 @@ jobs:
       - name: Lint & unit tests
         run: |
           ruff check engine tests
-          pytest -v --cov=engine.scoring --cov-fail-under=100
+          pytest -v --cov=engine.clean_core --cov=engine.decision --cov=engine.forensics --cov=engine.irr --cov=engine.irt_rasch --cov=engine.judge_debias --cov=engine.ltt_certify --cov=engine.psychometrics --cov=engine.reliability --cov=engine.scoring --cov=engine.sprint1 --cov-fail-under=100
 
       - name: Validate & build registry
         run: |

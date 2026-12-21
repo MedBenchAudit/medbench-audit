@@ -2065,6 +2065,11 @@ def _write_reproducibility_scripts(
             "    'fact_scores_index',",
             "    'fact_coverage_gap',",
             "    'dim_aims_packages',",
+            "    'fact_judge_calibration',",
+            "    'fact_item_telemetry',",
+            "    'fact_risk_control',",
+            "    'fact_safety_and_process',",
+            "    'fact_human_ai_trials',",
             "    'fact_claims_vs_replications',",
             "    'fact_failure_modes',",
             "]",
@@ -2248,6 +2253,11 @@ def _write_reproducibility_scripts(
         '  "fact_scores_index",',
         '  "fact_coverage_gap",',
         '  "dim_aims_packages",',
+        '  "fact_judge_calibration",',
+        '  "fact_item_telemetry",',
+        '  "fact_risk_control",',
+        '  "fact_safety_and_process",',
+        '  "fact_human_ai_trials",',
         '  "fact_claims_vs_replications",',
         '  "fact_failure_modes"',
         ")",
@@ -2520,5 +2530,17 @@ def write_v3_outputs(
             public_dir=v3_dir.parent.parent,
             index_payload=index_payload,
             dq_report=dq_report,
+        )
+        from engine.sprint3_warehouse import write_sprint3_outputs
+
+        write_sprint3_outputs(
+            registry=registry,
+            compiled=compiled,
+            clean_core_payload=clean_core_payload,
+            fact_scores_rows=fact_scores_rows,
+            true_index_v2=true_index_v2,
+            v3_dir=v3_dir,
+            warehouse_dir=warehouse_dir,
+            index_payload=index_payload,
         )
     return index_payload

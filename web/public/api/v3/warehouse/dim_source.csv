@@ -50,6 +50,7 @@ src_c4bad1fc74e8,official_leaderboard,https://leaderboard.steel.dev/leaderboards
 src_d2802e5f9a68,preprint,https://arxiv.org/abs/2611.34575,arxiv.org,,2,,2026-11-27,url_verified_quote_pending,not_stated,CC-BY-4.0 / arXiv-open-preprint,False,OPEN_CC_BY,,
 src_dc7f857fa00f,preprint,https://arxiv.org/html/2503.07459v3,arxiv.org,,1,,2025-03-10,url_verified_quote_pending,not_stated,CC-BY-4.0 / arXiv-open-preprint,False,OPEN_CC_BY,,
 src_dfea83922fa3,preprint,https://arxiv.org/abs/2609.34024,arxiv.org,,1,,2026-10-10,url_verified_quote_pending,not_stated,CC-BY-4.0 / arXiv-open-preprint,False,OPEN_CC_BY,,
+src_e2ae7160b0a5,official_leaderboard,https://microsoft.github.io/HealthAgentBench/,microsoft.github.io,,1,,2026-11-01,url_verified_quote_pending,not_stated,not_stated,False,ATTRIBUTED_INDEX_ONLY,clinicalbenchmarks_shared_db,
 src_e42d52f1e4b1,official_leaderboard,https://huggingface.co/inclusionAI/LingSante-3.1-air-VL,huggingface.co,,2,,2026-11-01,url_verified_quote_pending,not_stated,not_stated,False,ATTRIBUTED_INDEX_ONLY,clinicalbenchmarks_shared_db,
 src_e6c0d9e835de,official_leaderboard,https://surgehq.ai/benchmarks/dayjob-healthcare,surgehq.ai,,1,,2026-12-01,url_verified_quote_pending,not_stated,not_stated,False,ATTRIBUTED_INDEX_ONLY,clinicalbenchmarks_shared_db,
 src_e8e03cc1d5f2,preprint,https://arxiv.org/abs/2612.05872,arxiv.org,,2,,2026-12-03,url_verified_quote_pending,not_stated,CC-BY-4.0 / arXiv-open-preprint,False,OPEN_CC_BY,,

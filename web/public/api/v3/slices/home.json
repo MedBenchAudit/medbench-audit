@@ -1,50 +1,51 @@
 {
-  "schema_version": "3.2.1-rc.1",
-  "data_as_of": "2026-12-20",
+  "schema_version": "3.3.0-rc.1",
+  "data_as_of": "2026-12-21",
   "summary_counts": {
-    "active_benchmarks_total": 38,
-    "scored_benchmarks_count": 35,
+    "active_benchmarks_total": 41,
+    "scored_benchmarks_count": 37,
     "unscored_benchmark_slugs": [
+      "clinicare-bench",
       "med-halt",
       "medcalc-bench",
       "shanghai-medbench-v5"
     ],
-    "backlog_count": 26,
-    "clean_pool_count": 22,
+    "backlog_count": 25,
+    "clean_pool_count": 24,
     "graveyard_count": 9,
     "models_total": 112,
-    "scores_total": 648,
-    "canonical_pairs_total": 625
+    "scores_total": 664,
+    "canonical_pairs_total": 641
   },
   "sparsity_summary": {
     "n_models": 112,
-    "n_active_benchmarks": 38,
-    "n_scored_benchmarks": 35,
-    "canonical_observed_pairs": 625,
-    "active_matrix_cells": 4256,
-    "active_gap_cells": 3631,
-    "active_density_pct": 14.69,
-    "active_sparsity_pct": 85.31,
-    "scored_matrix_cells": 3920,
-    "scored_gap_cells": 3295,
-    "scored_density_pct": 15.94,
-    "scored_sparsity_pct": 84.06,
+    "n_active_benchmarks": 41,
+    "n_scored_benchmarks": 37,
+    "canonical_observed_pairs": 641,
+    "active_matrix_cells": 4592,
+    "active_gap_cells": 3951,
+    "active_density_pct": 13.96,
+    "active_sparsity_pct": 86.04,
+    "scored_matrix_cells": 4144,
+    "scored_gap_cells": 3503,
+    "scored_density_pct": 15.47,
+    "scored_sparsity_pct": 84.53,
     "missing_reason_counts": {
-      "model_deprecated_pre_suite": 33,
+      "model_deprecated_pre_suite": 35,
       "model_newer_than_board": 150,
-      "not_applicable": 623,
-      "not_run": 1580,
-      "private_split": 419,
+      "not_applicable": 671,
+      "not_run": 1660,
+      "private_split": 497,
       "suite_retired": 490,
-      "suite_unscored": 336
+      "suite_unscored": 448
     }
   },
   "license_partition": {
-    "dim_source_count": 56,
+    "dim_source_count": 57,
     "open_cc_by_count": 140,
-    "attributed_index_only_count": 508,
+    "attributed_index_only_count": 524,
     "dua_gated_count": 0,
-    "total_scores": 648
+    "total_scores": 664
   },
   "top_models": [
     {
@@ -61,20 +62,20 @@
         "physicianbench"
       ],
       "raw_unfiltered_mean": 49.65,
-      "adjusted_index": 68.62,
+      "adjusted_index": 68.73,
       "adjusted_ci": [
-        59.8,
-        81.7
+        59.9,
+        81.8
       ],
       "raw_clean_mean": 49.65,
       "raw_clean_ci": [
         26.2,
         65.7
       ],
-      "raw_rank": 54,
+      "raw_rank": 55,
       "adjusted_rank": 1,
-      "raw_clean_rank": 47,
-      "rank_shift_adjusted": 53,
+      "raw_clean_rank": 48,
+      "rank_shift_adjusted": 54,
       "rank_shift_raw_clean": 7,
       "exposed_mean": null,
       "clean_mean": 49.65,
@@ -99,21 +100,21 @@
         "mlcr-aa"
       ],
       "raw_unfiltered_mean": 58.89,
-      "adjusted_index": 67.14,
+      "adjusted_index": 67.25,
       "adjusted_ci": [
-        59.4,
-        75.4
+        59.5,
+        75.5
       ],
       "raw_clean_mean": 58.88,
       "raw_clean_ci": [
         41.6,
         76.7
       ],
-      "raw_rank": 26,
+      "raw_rank": 27,
       "adjusted_rank": 2,
       "raw_clean_rank": 13,
-      "rank_shift_adjusted": 24,
-      "rank_shift_raw_clean": 13,
+      "rank_shift_adjusted": 25,
+      "rank_shift_raw_clean": 14,
       "exposed_mean": null,
       "clean_mean": 58.88,
       "exam_maxxing_boost_pp": null,
@@ -138,10 +139,10 @@
         "realm-pathology"
       ],
       "raw_unfiltered_mean": 58.39,
-      "adjusted_index": 66.73,
+      "adjusted_index": 66.84,
       "adjusted_ci": [
-        59.0,
-        74.9
+        59.1,
+        75.0
       ],
       "raw_clean_mean": 58.39,
       "raw_clean_ci": [
@@ -150,56 +151,11 @@
       ],
       "raw_rank": 31,
       "adjusted_rank": 3,
-      "raw_clean_rank": 17,
+      "raw_clean_rank": 18,
       "rank_shift_adjusted": 28,
-      "rank_shift_raw_clean": 14,
+      "rank_shift_raw_clean": 13,
       "exposed_mean": null,
       "clean_mean": 58.39,
-      "exam_maxxing_boost_pp": null,
-      "cohort_relative_boost_pp": null,
-      "exam_signal": null,
-      "pairwise_win_rate_scores": {},
-      "includes_unverified": false
-    },
-    {
-      "model_id": "claude-opus-5",
-      "name": "Claude Opus 5",
-      "open_weight": false,
-      "min_vram_gb": null,
-      "k_clean": 11,
-      "k_exposed": 0,
-      "eligible": true,
-      "clean_benchmarks": [
-        "apex-1-gp",
-        "bedside-bench",
-        "chi-bench",
-        "dayjob-healthcare",
-        "healthbench-professional",
-        "medagentbench-v2",
-        "medcode",
-        "medscribe",
-        "physicianbench",
-        "rcm-bench-1",
-        "realm-pathology"
-      ],
-      "raw_unfiltered_mean": 66.21,
-      "adjusted_index": 63.34,
-      "adjusted_ci": [
-        57.8,
-        70.3
-      ],
-      "raw_clean_mean": 66.21,
-      "raw_clean_ci": [
-        53.1,
-        78.2
-      ],
-      "raw_rank": 4,
-      "adjusted_rank": 4,
-      "raw_clean_rank": 1,
-      "rank_shift_adjusted": 0,
-      "rank_shift_raw_clean": 3,
-      "exposed_mean": null,
-      "clean_mean": 66.21,
       "exam_maxxing_boost_pp": null,
       "cohort_relative_boost_pp": null,
       "exam_signal": null,
@@ -220,10 +176,10 @@
         "medhelm"
       ],
       "raw_unfiltered_mean": 54.17,
-      "adjusted_index": 62.62,
+      "adjusted_index": 62.73,
       "adjusted_ci": [
-        58.2,
-        65.3
+        58.3,
+        65.4
       ],
       "raw_clean_mean": 54.17,
       "raw_clean_ci": [
@@ -231,9 +187,9 @@
         74.5
       ],
       "raw_rank": 45,
-      "adjusted_rank": 5,
+      "adjusted_rank": 4,
       "raw_clean_rank": 36,
-      "rank_shift_adjusted": 40,
+      "rank_shift_adjusted": 41,
       "rank_shift_raw_clean": 9,
       "exposed_mean": null,
       "clean_mean": 48.25,
@@ -246,46 +202,56 @@
       "includes_unverified": false
     },
     {
-      "model_id": "claude-sonnet-5-5",
-      "name": "Claude Sonnet 5.5",
+      "model_id": "claude-opus-5-5",
+      "name": "Claude Opus 5.5",
       "open_weight": false,
       "min_vram_gb": null,
-      "k_clean": 9,
+      "k_clean": 17,
       "k_exposed": 2,
       "eligible": true,
       "clean_benchmarks": [
         "apex-1-gp",
+        "chi-bench",
         "dayjob-healthcare",
+        "disease-odyssey",
+        "healthadminbench",
+        "healthagentbench",
         "healthbench",
         "healthbench-professional",
         "medcode",
+        "medhelm",
         "medscribe",
         "mlcr-aa",
+        "physicianbench",
+        "protege-dermatology",
         "rcm-bench-1",
-        "realm-pathology"
+        "realm-pathology",
+        "whbench"
       ],
-      "raw_unfiltered_mean": 70.41,
+      "raw_unfiltered_mean": 63.77,
       "adjusted_index": 62.23,
       "adjusted_ci": [
-        59.3,
-        65.4
+        58.8,
+        66.2
       ],
-      "raw_clean_mean": 65.03,
+      "raw_clean_mean": 58.47,
       "raw_clean_ci": [
-        52.8,
-        76.9
+        47.5,
+        69.6
       ],
-      "raw_rank": 1,
-      "adjusted_rank": 6,
-      "raw_clean_rank": 3,
-      "rank_shift_adjusted": -5,
-      "rank_shift_raw_clean": -2,
-      "exposed_mean": 94.6,
-      "clean_mean": 65.03,
-      "exam_maxxing_boost_pp": 29.57,
-      "cohort_relative_boost_pp": -9.52,
-      "exam_signal": "strong_generalization",
-      "pairwise_win_rate_scores": {},
+      "raw_rank": 12,
+      "adjusted_rank": 5,
+      "raw_clean_rank": 17,
+      "rank_shift_adjusted": 7,
+      "rank_shift_raw_clean": -5,
+      "exposed_mean": 97.75,
+      "clean_mean": 57.69,
+      "exam_maxxing_boost_pp": 40.06,
+      "cohort_relative_boost_pp": 2.64,
+      "exam_signal": "normal",
+      "pairwise_win_rate_scores": {
+        "medhelm": 71.0
+      },
       "includes_unverified": false
     },
     {
@@ -309,10 +275,10 @@
         "realm-pathology"
       ],
       "raw_unfiltered_mean": 58.25,
-      "adjusted_index": 62.08,
+      "adjusted_index": 62.19,
       "adjusted_ci": [
-        55.7,
-        68.8
+        55.8,
+        68.9
       ],
       "raw_clean_mean": 58.25,
       "raw_clean_ci": [
@@ -320,10 +286,10 @@
         74.3
       ],
       "raw_rank": 32,
-      "adjusted_rank": 7,
-      "raw_clean_rank": 18,
-      "rank_shift_adjusted": 25,
-      "rank_shift_raw_clean": 14,
+      "adjusted_rank": 6,
+      "raw_clean_rank": 19,
+      "rank_shift_adjusted": 26,
+      "rank_shift_raw_clean": 13,
       "exposed_mean": null,
       "clean_mean": 58.25,
       "exam_maxxing_boost_pp": null,
@@ -333,55 +299,47 @@
       "includes_unverified": false
     },
     {
-      "model_id": "claude-opus-5-5",
-      "name": "Claude Opus 5.5",
+      "model_id": "claude-sonnet-5-5",
+      "name": "Claude Sonnet 5.5",
       "open_weight": false,
       "min_vram_gb": null,
-      "k_clean": 16,
+      "k_clean": 10,
       "k_exposed": 2,
       "eligible": true,
       "clean_benchmarks": [
         "apex-1-gp",
-        "chi-bench",
         "dayjob-healthcare",
-        "disease-odyssey",
-        "healthadminbench",
+        "healthagentbench",
         "healthbench",
         "healthbench-professional",
         "medcode",
-        "medhelm",
         "medscribe",
         "mlcr-aa",
-        "physicianbench",
-        "protege-dermatology",
         "rcm-bench-1",
-        "realm-pathology",
-        "whbench"
+        "realm-pathology"
       ],
-      "raw_unfiltered_mean": 64.12,
-      "adjusted_index": 61.79,
+      "raw_unfiltered_mean": 68.77,
+      "adjusted_index": 62.12,
       "adjusted_ci": [
-        57.9,
-        66.2
+        59.6,
+        65.0
       ],
-      "raw_clean_mean": 58.55,
+      "raw_clean_mean": 63.6,
       "raw_clean_ci": [
-        47.2,
-        68.8
+        53.0,
+        74.3
       ],
-      "raw_rank": 10,
-      "adjusted_rank": 8,
-      "raw_clean_rank": 16,
-      "rank_shift_adjusted": 2,
-      "rank_shift_raw_clean": -6,
-      "exposed_mean": 97.75,
-      "clean_mean": 57.72,
-      "exam_maxxing_boost_pp": 40.03,
-      "cohort_relative_boost_pp": 0.94,
+      "raw_rank": 2,
+      "adjusted_rank": 7,
+      "raw_clean_rank": 5,
+      "rank_shift_adjusted": -5,
+      "rank_shift_raw_clean": -3,
+      "exposed_mean": 94.6,
+      "clean_mean": 63.6,
+      "exam_maxxing_boost_pp": 31.0,
+      "cohort_relative_boost_pp": -6.42,
       "exam_signal": "strong_generalization",
-      "pairwise_win_rate_scores": {
-        "medhelm": 71.0
-      },
+      "pairwise_win_rate_scores": {},
       "includes_unverified": false
     },
     {
@@ -406,10 +364,10 @@
         "realm-pathology"
       ],
       "raw_unfiltered_mean": 62.45,
-      "adjusted_index": 61.62,
+      "adjusted_index": 61.74,
       "adjusted_ci": [
-        57.2,
-        67.2
+        57.3,
+        67.3
       ],
       "raw_clean_mean": 62.45,
       "raw_clean_ci": [
@@ -417,12 +375,59 @@
         75.8
       ],
       "raw_rank": 15,
-      "adjusted_rank": 9,
+      "adjusted_rank": 8,
       "raw_clean_rank": 7,
-      "rank_shift_adjusted": 6,
+      "rank_shift_adjusted": 7,
       "rank_shift_raw_clean": 8,
       "exposed_mean": null,
       "clean_mean": 62.45,
+      "exam_maxxing_boost_pp": null,
+      "cohort_relative_boost_pp": null,
+      "exam_signal": null,
+      "pairwise_win_rate_scores": {},
+      "includes_unverified": false
+    },
+    {
+      "model_id": "claude-opus-5",
+      "name": "Claude Opus 5",
+      "open_weight": false,
+      "min_vram_gb": null,
+      "k_clean": 13,
+      "k_exposed": 0,
+      "eligible": true,
+      "clean_benchmarks": [
+        "apex-1-gp",
+        "bedside-bench",
+        "chi-bench",
+        "dayjob-healthcare",
+        "first-do-noharm",
+        "healthagentbench",
+        "healthbench-professional",
+        "medagentbench-v2",
+        "medcode",
+        "medscribe",
+        "physicianbench",
+        "rcm-bench-1",
+        "realm-pathology"
+      ],
+      "raw_unfiltered_mean": 64.22,
+      "adjusted_index": 61.64,
+      "adjusted_ci": [
+        56.1,
+        67.6
+      ],
+      "raw_clean_mean": 64.22,
+      "raw_clean_ci": [
+        52.1,
+        75.1
+      ],
+      "raw_rank": 8,
+      "adjusted_rank": 9,
+      "raw_clean_rank": 3,
+      "rank_shift_adjusted": -1,
+      "rank_shift_raw_clean": 5,
+      "exposed_mean": null,
+      "clean_mean": 64.22,
       "exam_maxxing_boost_pp": null,
       "cohort_relative_boost_pp": null,
       "exam_signal": null,
@@ -446,21 +451,21 @@
         "realm-pathology"
       ],
       "raw_unfiltered_mean": 56.09,
-      "adjusted_index": 61.35,
+      "adjusted_index": 61.46,
       "adjusted_ci": [
-        58.4,
-        64.9
+        58.6,
+        65.1
       ],
       "raw_clean_mean": 56.09,
       "raw_clean_ci": [
         38.8,
         73.2
       ],
-      "raw_rank": 40,
+      "raw_rank": 38,
       "adjusted_rank": 10,
-      "raw_clean_rank": 31,
-      "rank_shift_adjusted": 30,
-      "rank_shift_raw_clean": 9,
+      "raw_clean_rank": 28,
+      "rank_shift_adjusted": 28,
+      "rank_shift_raw_clean": 10,
       "exposed_mean": null,
       "clean_mean": 56.09,
       "exam_maxxing_boost_pp": null,

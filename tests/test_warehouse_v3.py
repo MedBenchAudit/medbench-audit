@@ -31,9 +31,9 @@ def test_v3_star_schema_warehouse_psychometrics_dq_and_manifests(tmp_path: Path)
     manifests = v3 / "manifests"
 
     expected_counts = {
-        "dim_benchmarks": 38,
+        "dim_benchmarks": 41,
         "dim_models": 112,
-        "fact_scores": 648,
+        "fact_scores": 664,
         "fact_claims_vs_replications": 8,
     }
     tables_csv: dict[str, list[dict[str, str]]] = {}
@@ -66,7 +66,7 @@ def test_v3_star_schema_warehouse_psychometrics_dq_and_manifests(tmp_path: Path)
     valid_models = {r["model_id"] for r in tables_csv["dim_models"]}
     valid_benches = {r["benchmark_slug"] for r in tables_csv["dim_benchmarks"]}
     assert len(valid_models) == 112
-    assert len(valid_benches) == 38
+    assert len(valid_benches) == 41
 
     for tname in ("fact_scores", "fact_claims_vs_replications", "fact_failure_modes"):
         for row in tables_csv[tname]:
@@ -102,7 +102,7 @@ def test_v3_star_schema_warehouse_psychometrics_dq_and_manifests(tmp_path: Path)
     # Analytical integrity: psychometrics.json
     psy = json.loads((v3 / "psychometrics.json").read_text(encoding="utf-8"))
     assert psy["schema_version"] == 3
-    assert len(psy["benchmarks"]) == 38
+    assert len(psy["benchmarks"]) == 41
     for brow in psy["benchmarks"]:
         mde = brow["mde_80_pp"]
         if mde is not None:
@@ -144,13 +144,13 @@ def test_v3_star_schema_warehouse_psychometrics_dq_and_manifests(tmp_path: Path)
     assert all(
         chk["passed"] and chk["violations"] == 0 for chk in dq["foreign_key_checks"].values()
     )
-    assert sum(dq["evidence_tier_distribution"].values()) == 648
+    assert sum(dq["evidence_tier_distribution"].values()) == 664
 
     sdiff = json.loads((v3 / "snapshot_diff.json").read_text(encoding="utf-8"))
     assert sdiff["baseline_version"] == "2.0.1"
-    assert len(sdiff["benchmarks_added"]) == 12
+    assert len(sdiff["benchmarks_added"]) == 15
     assert len(sdiff["models_added"]) == 73
-    assert sdiff["score_delta"] == 448
+    assert sdiff["score_delta"] == 464
     assert sdiff["open_weight_ranked_delta"] >= 5
     assert sdiff["claims_vs_replications_added"] == 8
 

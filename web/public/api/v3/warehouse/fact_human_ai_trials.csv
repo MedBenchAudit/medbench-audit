@@ -1,0 +1,4 @@
+trial_id,study_name,year,design,score_human_alone,score_ai_alone,score_human_plus_ai,team_complementarity_delta,quarantined_from_index,identifier,source_url
+noharm_teaming_rct_2025,"First, Do NOHARM Physician-AI Teaming Study",2025,randomized_consultation_study,,,,,True,arXiv:2512.01241,https://arxiv.org/abs/2512.01241
+qazi_nejm_ai_2026,Qazi et al. Automation Bias Clinical RCT (NEJM AI),2026,randomized_controlled_trial,,,,,True,10.1056/AIoa2501001,https://doi.org/10.1056/AIoa2501001
+npj_digital_med_meta_2026,Human-AI Clinical Teaming 10-Study Meta-Analysis (npj Digit Med),2026,systematic_meta_analysis,,,,,True,PMC12953916,https://pmc.ncbi.nlm.nih.gov/articles/PMC12953916/

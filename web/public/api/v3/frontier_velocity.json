@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "engine_version": "3.0.0",
-  "data_as_of": "2026-12-20",
+  "data_as_of": "2026-12-21",
   "benchmarks": [
     {
       "benchmark_slug": "agentclinic",
@@ -176,6 +176,16 @@
       ]
     },
     {
+      "benchmark_slug": "clinicare-bench",
+      "benchmark_name": "CliniCARE-Bench",
+      "proprietary_sota_latest": null,
+      "open_weight_sota_latest": null,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [],
+      "open_weight_envelope": []
+    },
+    {
       "benchmark_slug": "dayjob-healthcare",
       "benchmark_name": "DayJob Healthcare",
       "proprietary_sota_latest": 48.7,
@@ -257,6 +267,28 @@
       ]
     },
     {
+      "benchmark_slug": "first-do-noharm",
+      "benchmark_name": "First, Do NOHARM (v2)",
+      "proprietary_sota_latest": 74.6,
+      "open_weight_sota_latest": 74.0,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2026-08-01",
+          "model_id": "claude-opus-5",
+          "score": 74.6
+        }
+      ],
+      "open_weight_envelope": [
+        {
+          "date": "2026-08-01",
+          "model_id": "kimi-k3",
+          "score": 74.0
+        }
+      ]
+    },
+    {
       "benchmark_slug": "healthadminbench",
       "benchmark_name": "HealthAdminBench",
       "proprietary_sota_latest": 54.6,
@@ -282,6 +314,22 @@
           "score": 41.98
         }
       ]
+    },
+    {
+      "benchmark_slug": "healthagentbench",
+      "benchmark_name": "HealthAgentBench",
+      "proprietary_sota_latest": 57.3,
+      "open_weight_sota_latest": null,
+      "proprietary_velocity_pp_per_quarter": null,
+      "open_weight_velocity_pp_per_quarter": null,
+      "proprietary_envelope": [
+        {
+          "date": "2026-11-01",
+          "model_id": "claude-opus-5-5",
+          "score": 57.3
+        }
+      ],
+      "open_weight_envelope": []
     },
     {
       "benchmark_slug": "healthbench",

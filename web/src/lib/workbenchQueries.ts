@@ -213,6 +213,34 @@ FROM fact_coverage_gap
 GROUP BY 1
 ORDER BY active_gap_cells DESC;`,
   },
+  {
+    id: 'kotte-ltt-feasibility',
+    persona: 'Healthcare Data Analysts',
+    title: 'Kotte LTT Clinical Deferral Feasibility Audit',
+    description:
+      'Distribution of closed-form Kotte risk-control verdicts across all canonical pairs at alpha=0.05 and alpha=0.10.',
+    sql: `SELECT
+  alpha,
+  verdict,
+  COUNT(*) AS pair_count
+FROM fact_risk_control
+GROUP BY 1, 2
+ORDER BY 1, pair_count DESC;`,
+  },
+  {
+    id: 'judge-calibration-human-ai',
+    persona: 'Clinical & Academic Researchers',
+    title: 'Judge Calibration & Multi-Axis Safety / Human-AI Teaming Summary',
+    description:
+      'Audit LLM-judged suites flagged UNCALIBRATED_JUDGE_OBSERVED alongside quarantined human-AI RCT teaming records.',
+    sql: `SELECT
+  benchmark_slug,
+  grader_method,
+  estimator_selected,
+  dawid_skene_status
+FROM fact_judge_calibration
+ORDER BY benchmark_slug;`,
+  },
 ];
 
 export const WAREHOUSE_TABLES = [
@@ -224,6 +252,11 @@ export const WAREHOUSE_TABLES = [
   'fact_scores_index',
   'fact_coverage_gap',
   'dim_aims_packages',
+  'fact_judge_calibration',
+  'fact_item_telemetry',
+  'fact_risk_control',
+  'fact_safety_and_process',
+  'fact_human_ai_trials',
   'fact_claims_vs_replications',
   'fact_failure_modes',
 ] as const;
@@ -346,5 +379,40 @@ export const STATIC_TABLE_SCHEMAS: Record<
     { name: 'hf_revision_sha', type: 'VARCHAR' },
     { name: 'is_clinical_candidate', type: 'BOOLEAN' },
     { name: 'redistribution_tier', type: 'VARCHAR' },
+  ],
+  fact_judge_calibration: [
+    { name: 'benchmark_slug', type: 'VARCHAR' },
+    { name: 'grader_method', type: 'VARCHAR' },
+    { name: 'estimator_selected', type: 'VARCHAR' },
+    { name: 'dawid_skene_status', type: 'VARCHAR' },
+    { name: 'youden_j', type: 'DOUBLE' },
+  ],
+  fact_item_telemetry: [
+    { name: 'model_id', type: 'VARCHAR' },
+    { name: 'benchmark_slug', type: 'VARCHAR' },
+    { name: 'harness_id', type: 'VARCHAR' },
+    { name: 'pass_at_1', type: 'DOUBLE' },
+    { name: 'pass_k_reliability', type: 'DOUBLE' },
+    { name: 'ece', type: 'DOUBLE' },
+  ],
+  fact_risk_control: [
+    { name: 'model_id', type: 'VARCHAR' },
+    { name: 'benchmark_slug', type: 'VARCHAR' },
+    { name: 'alpha', type: 'DOUBLE' },
+    { name: 'base_risk_mu', type: 'DOUBLE' },
+    { name: 'verdict', type: 'VARCHAR' },
+  ],
+  fact_safety_and_process: [
+    { name: 'record_id', type: 'VARCHAR' },
+    { name: 'benchmark_slug', type: 'VARCHAR' },
+    { name: 'record_type', type: 'VARCHAR' },
+    { name: 'quarantined_from_index', type: 'BOOLEAN' },
+  ],
+  fact_human_ai_trials: [
+    { name: 'trial_id', type: 'VARCHAR' },
+    { name: 'study_name', type: 'VARCHAR' },
+    { name: 'year', type: 'BIGINT' },
+    { name: 'design', type: 'VARCHAR' },
+    { name: 'quarantined_from_index', type: 'BOOLEAN' },
   ],
 };

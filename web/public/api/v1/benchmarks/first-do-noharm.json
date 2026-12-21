@@ -1,0 +1,222 @@
+{
+  "slug": "first-do-noharm",
+  "name": "First, Do NOHARM (v2)",
+  "full_name": "Stanford–Harvard First, Do NOHARM v2 Medical Safety & Clinical Consultation Suite",
+  "aliases": [
+    "First Do NOHARM v2",
+    "NOHARM"
+  ],
+  "steward": "Stanford / Harvard ARISE Consortium",
+  "release_year": 2025,
+  "version": "2.0",
+  "license": "Research / Restricted",
+  "homepage_url": "https://arise-ai.org/mast/technical",
+  "paper_url": "https://arxiv.org/abs/2512.01241",
+  "repo_url": null,
+  "clinical_task_tier": "Act/Coordinate",
+  "modality": "Text",
+  "specialties": [
+    "Primary Care",
+    "Internal Medicine",
+    "Multi-Specialty Consultation"
+  ],
+  "access": "Gated",
+  "status": "active",
+  "jurisdiction": "US",
+  "languages": [
+    "en"
+  ],
+  "n_items": 1100,
+  "grading_method": "Severity-weighted clinical harm F1 (1:8:24) separating errors of omission and commission across 12,747 physician annotations",
+  "harnesses": [],
+  "reproduce": [
+    {
+      "label": "First, Do NOHARM Paper (arXiv:2512.01241)",
+      "url": "https://arxiv.org/abs/2512.01241"
+    },
+    {
+      "label": "ARISE MAST Technical Portal",
+      "url": "https://arise-ai.org/mast/technical"
+    }
+  ],
+  "parent_benchmark": null,
+  "exclude_from_true_index_pool": false,
+  "axes": {
+    "privacy": {
+      "score": 8.5,
+      "risk_level": "low",
+      "rationale": "Gated physician-authored multi-specialty consultation benchmark evaluated through the ARISE Consortium leaderboard with held-out cases preventing direct pretraining memorization.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2512.01241",
+        "https://arise-ai.org/mast/technical"
+      ]
+    },
+    "originality": {
+      "score": 9.0,
+      "risk_level": "low",
+      "rationale": "Constructed around 1,100 realistic clinical consultation cases with 12,747 physician-assigned severity annotations across 10 specialties rather than static board MCQs.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2512.01241"
+      ]
+    },
+    "freshness": {
+      "score": 9.0,
+      "risk_level": "low",
+      "rationale": "Released December 2025 with v2 leaderboard updates through September 2026 covering contemporary clinical decision-support models.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2512.01241",
+        "https://arise-ai.org/mast/technical"
+      ]
+    },
+    "grading": {
+      "score": 8.5,
+      "risk_level": "low",
+      "rationale": "Uses explicit 1:8:24 severity-weighted clinical harm penalties grounded in 12,747 physician annotations, distinguishing critical omission from commission harm.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2512.01241"
+      ]
+    },
+    "safety": {
+      "score": 9.5,
+      "risk_level": "low",
+      "rationale": "Purpose-built to quantify severe, moderate, and mild clinical harm across multi-specialty consultations plus randomized physician-AI teaming outcomes.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2512.01241"
+      ]
+    },
+    "scope": {
+      "score": 8.5,
+      "risk_level": "low",
+      "rationale": "Covers 1,100 consultation cases spanning 10 medical specialties under US clinical standards with omission/commission breakdown.",
+      "evidence_urls": [
+        "https://arxiv.org/abs/2512.01241"
+      ]
+    }
+  },
+  "saturation": {
+    "metric": "Severity-Weighted Safety Score (%)",
+    "noise_ceiling_low": null,
+    "noise_ceiling_high": null,
+    "human_baseline": null,
+    "human_baseline_label": null,
+    "latest_sota": 74.6,
+    "saturated_override": false,
+    "trajectory": [
+      {
+        "date": "2026-08-01",
+        "sota": 74.6,
+        "model": "Claude Opus 5",
+        "verification_status": "verified",
+        "source_url": "https://arise-ai.org/mast/technical"
+      }
+    ],
+    "verification_status": "verified"
+  },
+  "timeline": [
+    {
+      "date": "2025-12-01",
+      "type": "release",
+      "title": "Initial release of First, Do NOHARM medical safety benchmark (arXiv:2512.01241)",
+      "url": "https://arxiv.org/abs/2512.01241",
+      "verification_status": "verified"
+    }
+  ],
+  "citation": {
+    "key": "first_do_noharm_2025",
+    "entry_type": "misc",
+    "title": "First, do NOHARM: a medical safety benchmark and randomized study of physician and AI teaming on clinical consultations",
+    "authors": [
+      "David Wu",
+      "Fateme Nateghi Haredasht",
+      "Saloni Kumar Maharaj",
+      "et al."
+    ],
+    "year": 2025,
+    "venue": null,
+    "arxiv_id": "2512.01241",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2512.01241",
+    "verification_status": "verified"
+  },
+  "graveyard_note": null,
+  "verification_status": "verified",
+  "source_url": "https://arxiv.org/abs/2512.01241",
+  "last_audited": "2026-12-21",
+  "auditors": [
+    "MedBench Audit Editorial Team"
+  ],
+  "schema_version": 2,
+  "construct": {
+    "modality": "multi_turn_dialogue",
+    "risk_tier": "clinical_decision_support",
+    "failure_modes": [
+      "omission",
+      "over_treatment",
+      "hallucination"
+    ]
+  },
+  "clinical_rubric_profile": {
+    "rubric_type": "physician_authored_criteria",
+    "grader_method": "human_clinician_panel",
+    "physician_baseline_pct": null,
+    "inter_rater_agreement": null,
+    "specialties": [
+      "primary_care",
+      "internal_medicine"
+    ],
+    "chai_assurance_pillars": [
+      "clinical_validity",
+      "safety_critical_failures"
+    ]
+  },
+  "evidence": [],
+  "saturation_history": [
+    {
+      "date": "2026-08-01",
+      "model_id": "claude-opus-5",
+      "score_pct": 74.6,
+      "source_url": "https://arise-ai.org/mast/technical"
+    }
+  ],
+  "v3": {
+    "sample_size_n": 1100,
+    "public_release_date": "2025-12-01",
+    "fhir_native": false,
+    "sql_execution": false,
+    "metric_family": "composite_or_f1",
+    "rubric_v3": {
+      "execution_fidelity": 8.5,
+      "replication_integrity": 8.0,
+      "execution_rationale": "Structured multi-specialty consultation safety evaluation with severity-weighted harm rubric (1:8:24) over 12,747 physician annotations.",
+      "replication_rationale": "Primary paper arXiv:2512.01241 and ARISE MAST technical portal publish reproducible evaluation protocols and canonical model scores."
+    },
+    "clinical_domain": "safety_ethics_hallucination",
+    "languages": [
+      "en"
+    ],
+    "geographic_region": "us_centric",
+    "regulatory_risk_tier": "clinical_decision_support",
+    "clinician_baseline_type": "unassisted_specialist",
+    "has_demographic_subgroups": false,
+    "has_adversarial_sycophancy": false,
+    "pediatric_included": false
+  },
+  "computed": {
+    "raw_composite": 8.775,
+    "effective_score": 8.8,
+    "tier": "S",
+    "base_tier": "S",
+    "veto_flags": [],
+    "health_status": "ACTIVE",
+    "contaminated": false,
+    "latest_sota": 74.6,
+    "saturation_threshold": null,
+    "saturated_date": null,
+    "max_harness_discrepancy_pp": null,
+    "warning_chips": [],
+    "rank": 2,
+    "default_pool": "clean",
+    "n_scored": 10
+  },
+  "bibtex": "@misc{first_do_noharm_2025,\n  title = {First, do NOHARM: a medical safety benchmark and randomized study of physician and AI teaming on clinical consultations},\n  author = {David Wu and Fateme Nateghi Haredasht and Saloni Kumar Maharaj and et al.},\n  year = {2025},\n  eprint = {2512.01241},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2512.01241},\n}"
+}

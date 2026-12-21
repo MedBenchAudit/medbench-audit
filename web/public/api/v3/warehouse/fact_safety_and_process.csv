@@ -1,0 +1,10 @@
+record_id,benchmark_slug,model_id,record_type,severity_scheme,n_items,quarantined_from_index,summary,source_url
+noharm_v2_rubric,first-do-noharm,,safety_severity_framework,1:8:24 (mild:moderate:severe),1100,True,"1,100 consultation cases, 10 specialties, 12,747 physician annotations separating omission vs. commission clinical harm.",https://arxiv.org/abs/2512.01241
+clinicare_process_rubric,clinicare-bench,,ehr_process_audit_framework,MUST-DO / MUST-NOT process rules,750,True,25 longitudinal EHR scenarios (750 MIMIC-IV cases including 169 indeterminate diagnostic cases) auditing defect-free clinical reasoning.,https://arxiv.org/abs/2608.07796
+healthagentbench_env_suite,healthagentbench,,agentic_environment_audit,programmatic_terminal_verifier,75,True,"75 containerized tasks across 9 terminal environments and 6 clinical modalities (CXR, CT, MRI, WSI, EHR).",https://arxiv.org/abs/2606.31179
+fm_claude-opus-4-6_physicianbench,physicianbench,claude-opus-4-6,failure_mode_breakdown,5_class_clinical_failure_modes,100,True,Structured 5-class failure breakdown over N=100 items.,https://arxiv.org/abs/2605.02240
+fm_deepseek-v4-pro_physicianbench,physicianbench,deepseek-v4-pro,failure_mode_breakdown,5_class_clinical_failure_modes,100,True,Structured 5-class failure breakdown over N=100 items.,https://arxiv.org/abs/2605.02240
+fm_gemini-3-1-pro_physicianbench,physicianbench,gemini-3-1-pro,failure_mode_breakdown,5_class_clinical_failure_modes,100,True,Structured 5-class failure breakdown over N=100 items.,https://arxiv.org/abs/2605.02240
+fm_gemini-3-flash_clinhallu,clinhallu,gemini-3-flash,failure_mode_breakdown,5_class_clinical_failure_modes,7031,True,Structured 5-class failure breakdown over N=7031 items.,https://arxiv.org/abs/2606.14697
+fm_gpt-5-4_physicianbench,physicianbench,gpt-5-4,failure_mode_breakdown,5_class_clinical_failure_modes,100,True,Structured 5-class failure breakdown over N=100 items.,https://arxiv.org/abs/2605.02240
+fm_gpt-5-5_physicianbench,physicianbench,gpt-5-5,failure_mode_breakdown,5_class_clinical_failure_modes,100,True,Structured 5-class failure breakdown over N=100 items.,https://arxiv.org/abs/2605.02240

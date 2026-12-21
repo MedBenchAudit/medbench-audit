@@ -45,8 +45,8 @@ def test_license_partition_parquet_and_gate() -> None:
     f_idx = pq.read_table(WH_DIR / "fact_scores_index.parquet").to_pylist()
 
     assert len(ds) > 0
-    assert len(fs) == 648
-    assert len(f_open) + len(f_idx) == len(fs) == 648
+    assert len(fs) == 664
+    assert len(f_open) + len(f_idx) == len(fs) == 664
     assert all(r["redistribution_tier"] == "OPEN_CC_BY" for r in f_open)
     assert all(r["redistribution_tier"] != "OPEN_CC_BY" for r in f_idx)
 
@@ -68,11 +68,11 @@ def test_coverage_gap_ledger_exact_denominators() -> None:
     dq = json.loads((V3_DIR / "dq_report.json").read_text(encoding="utf-8"))
     sp = dq["sparsity_summary"]
 
-    assert len(gaps) == 3631
-    assert sp["active_matrix_cells"] == 112 * 38 == 4256
-    assert sp["scored_matrix_cells"] == 112 * 35 == 3920
-    assert sp["canonical_observed_pairs"] + len(gaps) == 4256
-    assert sum(1 for g in gaps if g["in_scored_panel"]) == sp["scored_gap_cells"] == 3295
+    assert len(gaps) == 3951
+    assert sp["active_matrix_cells"] == 112 * 41 == 4592
+    assert sp["scored_matrix_cells"] == 112 * 37 == 4144
+    assert sp["canonical_observed_pairs"] + len(gaps) == 4592
+    assert sum(1 for g in gaps if g["in_scored_panel"]) == sp["scored_gap_cells"] == 3503
     assert sum(sp["missing_reason_counts"].values()) == len(gaps)
 
 
@@ -94,7 +94,7 @@ def test_llms_txt_croissant_and_objective_ablation() -> None:
     ab = dq["objective_rubric_ablation"]
     assert -1.0 <= ab["spearman_rho"] <= 1.0
     assert 0.0 <= ab["clean_pool_jaccard"] <= 1.0
-    assert len(ab["benchmarks"]) == 38
+    assert len(ab["benchmarks"]) == 41
 
 
 def test_sprint1_unit_branches_100pct(tmp_path: Path) -> None:
@@ -211,7 +211,7 @@ def test_sprint1_unit_branches_100pct(tmp_path: Path) -> None:
     assert len(gap_rows) == sp["active_gap_cells"]
     assert "suite_unscored" in sp["missing_reason_counts"]
     ab = compute_objective_rubric_ablation(reg, compiled_full)
-    assert ab["full_clean_pool_count"] == 22
+    assert ab["full_clean_pool_count"] == 24
 
     # Exercise write_sprint1_outputs end-to-end inside isolated tmp_path
     import shutil
@@ -251,7 +251,7 @@ def test_sprint1_unit_branches_100pct(tmp_path: Path) -> None:
         index_payload=idx_copy,
         dq_report=dq_copy,
     )
-    assert res["license_partition"]["total_scores"] == 648
-    assert res["objective_rubric_ablation"]["full_clean_pool_count"] == 22
+    assert res["license_partition"]["total_scores"] == 664
+    assert res["objective_rubric_ablation"]["full_clean_pool_count"] == 24
     assert (tmp_pub / "llms.txt").exists()
     assert (tmp_v3 / "croissant.json").exists()

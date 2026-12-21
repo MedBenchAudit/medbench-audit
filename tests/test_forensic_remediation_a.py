@@ -56,7 +56,7 @@ def test_fact_scores_strict_sql_grain_and_workbench_queries() -> None:
     """fact_scores.parquet enforces unique run_id, source_id, and single is_canonical_run."""
     fs = pq.read_table(V3_DIR / "warehouse" / "fact_scores.parquet").to_pydict()
     n_rows = len(fs["run_id"])
-    assert n_rows == 648
+    assert n_rows == 664
     assert all(isinstance(x, str) and x for x in fs["run_id"])
     assert len(set(fs["run_id"])) == n_rows
     assert all(isinstance(x, str) and x for x in fs["source_id"])
@@ -68,14 +68,14 @@ def test_fact_scores_strict_sql_grain_and_workbench_queries() -> None:
             canonical_by_pair.get(pair, 0) + int(bool(fs["is_canonical_run"][i]))
         )
 
-    assert len(canonical_by_pair) == 625
+    assert len(canonical_by_pair) == 641
     assert all(cnt == 1 for cnt in canonical_by_pair.values())
 
     queries_ts = (REPO_ROOT / "web" / "src" / "lib" / "workbenchQueries.ts").read_text(
         encoding="utf-8"
     )
     blocks = re.findall(r"id:\s*'([^']+)'[\s\S]*?sql:\s*`([\s\S]*?)`", queries_ts)
-    assert len(blocks) == 10
+    assert len(blocks) == 12
     for qid, sql in blocks:
         if "FROM fact_scores" in sql:
             assert "is_canonical_run" in sql or "run_id" in sql or "source_id" in sql, (
@@ -97,7 +97,7 @@ def test_zenodo_archival_separation_and_dq_report() -> None:
     assert arch["archived_counts"] == {"benchmarks": 38, "models": 112, "scores": 528}
 
     sc_dist = dq["source_channel_distribution"]
-    assert sum(sc_dist.values()) == 648
+    assert sum(sc_dist.values()) == 664
     assert "column_completeness" in dq
     assert dq["column_completeness"]["fact_scores"]["raw_score"]["fill_pct"] == 100.0
     rot_col = dq["column_completeness"]["fact_scores"]["option_rotation_flip_pct"]
@@ -110,9 +110,9 @@ def test_remaining_strict_gaps_report_fresh_and_physicianbench_privacy() -> None
     gaps_md = (REPO_ROOT / "reports" / "remaining_strict_gaps.md").read_text(encoding="utf-8")
     assert "3.0.0" in gaps_md
     assert idx["registry_tree_sha256"] in gaps_md
-    assert "`38` active benchmarks (`26` backlog)" in gaps_md
+    assert "`41` active benchmarks (`25` backlog)" in gaps_md
     assert "`112` models" in gaps_md
-    assert "`648` score records (`625` canonical pairs)" in gaps_md
+    assert "`664` score records (`641` canonical pairs)" in gaps_md
     assert "`0` duplicate score rows" in gaps_md
 
     pb_text = (REGISTRY_DIR / "benchmarks" / "physicianbench.yaml").read_text(encoding="utf-8")
@@ -141,13 +141,13 @@ def test_cross_page_count_parity_and_html_page_weight() -> None:
 
     sc = dq["summary_counts"]
     assert sc == idx["summary_counts"] == compiled["summary_counts"]
-    assert sc["active_benchmarks_total"] == len(db["benchmark_slug"]) == 38
-    assert sc["clean_pool_count"] == sum(1 for x in db["clean_pool"] if x) == 22
+    assert sc["active_benchmarks_total"] == len(db["benchmark_slug"]) == 41
+    assert sc["clean_pool_count"] == sum(1 for x in db["clean_pool"] if x) == 24
     assert sc["graveyard_count"] == sum(1 for x in db["is_graveyard"] if x) == 9
-    assert sc["scored_benchmarks_count"] == 35
-    assert sc["backlog_count"] == 26
+    assert sc["scored_benchmarks_count"] == 37
+    assert sc["backlog_count"] == 25
     assert sc["models_total"] == 112
-    assert sc["scores_total"] == 648
+    assert sc["scores_total"] == 664
 
     idx_html = (WEB_DIST / "index.html").read_text(encoding="utf-8")
     obs_html = (WEB_DIST / "observatory" / "index.html").read_text(encoding="utf-8")

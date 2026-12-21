@@ -1,8 +1,8 @@
 {
   "schema_version": 3,
   "engine_version": "3.0.0",
-  "data_as_of": "2026-12-20",
-  "total_active_benchmarks": 38,
+  "data_as_of": "2026-12-21",
+  "total_active_benchmarks": 41,
   "domain_by_region": {
     "clinical_reasoning_diagnosis": {
       "us_centric": 6,
@@ -21,15 +21,15 @@
       "synthetic_unspecified": 0
     },
     "agentic_ehr_fhir": {
-      "us_centric": 5,
+      "us_centric": 6,
       "europe": 0,
       "east_asia": 0,
-      "global_multiregion": 1,
+      "global_multiregion": 2,
       "low_resource_global_south": 0,
       "synthetic_unspecified": 0
     },
     "safety_ethics_hallucination": {
-      "us_centric": 1,
+      "us_centric": 2,
       "europe": 0,
       "east_asia": 0,
       "global_multiregion": 2,
@@ -66,12 +66,12 @@
     },
     "agentic_ehr_fhir": {
       "admin_low_risk": 0,
-      "clinical_decision_support": 3,
+      "clinical_decision_support": 5,
       "autonomous_order_high_risk": 3
     },
     "safety_ethics_hallucination": {
       "admin_low_risk": 0,
-      "clinical_decision_support": 3,
+      "clinical_decision_support": 4,
       "autonomous_order_high_risk": 0
     },
     "multimodal_specialty": {
@@ -90,7 +90,7 @@
     "has_adversarial_sycophancy": 5,
     "pediatric_included": 4,
     "non_english_count": 3,
-    "english_only_count": 35
+    "english_only_count": 38
   },
   "white_space_gaps": [
     {
@@ -190,7 +190,7 @@
       "clinical_domain": "all",
       "dimension": "non_english",
       "active_count": 3,
-      "summary": "Active suites evaluating non-English clinical languages: 3 / 38 active suites."
+      "summary": "Active suites evaluating non-English clinical languages: 3 / 41 active suites."
     },
     {
       "gap_id": "region::agentic_ehr_fhir::east_asia",
@@ -280,7 +280,7 @@
       "clinical_domain": "all",
       "dimension": "demographic_subgroups",
       "active_count": 4,
-      "summary": "Active suites reporting disaggregated demographic equity subgroups: 4 / 38 active suites."
+      "summary": "Active suites reporting disaggregated demographic equity subgroups: 4 / 41 active suites."
     },
     {
       "gap_id": "equity::pediatric_included",
@@ -289,7 +289,7 @@
       "clinical_domain": "all",
       "dimension": "pediatric_included",
       "active_count": 4,
-      "summary": "Active suites covering pediatric or adolescent clinical scenarios: 4 / 38 active suites."
+      "summary": "Active suites covering pediatric or adolescent clinical scenarios: 4 / 41 active suites."
     },
     {
       "gap_id": "equity::adversarial_sycophancy",
@@ -298,7 +298,7 @@
       "clinical_domain": "all",
       "dimension": "adversarial_sycophancy",
       "active_count": 5,
-      "summary": "Active suites testing adversarial clinical sycophancy / pushback: 5 / 38 active suites."
+      "summary": "Active suites testing adversarial clinical sycophancy / pushback: 5 / 41 active suites."
     }
   ]
 }

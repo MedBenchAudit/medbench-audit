@@ -1,6 +1,6 @@
 {
-  "schema_version": "3.2.1-rc.1",
-  "data_as_of": "2026-12-20",
+  "schema_version": "3.3.0-rc.1",
+  "data_as_of": "2026-12-21",
   "dense_core_pca": {
     "pca_status": "ok",
     "n_models": 36,
@@ -52,14 +52,14 @@
     "reason": null
   },
   "judge_bias_summary": {
-    "total_scores": 648,
+    "total_scores": 664,
     "llm_judged_count": 66,
     "same_provider_count": 23,
     "cross_provider_count": 43,
     "same_provider_exposure_pct": 34.85
   },
   "upgrade_regressions_summary": {
-    "pair_count": 113,
+    "pair_count": 115,
     "regression_count": 35,
     "token_bloat_count": 3
   },
@@ -69,7 +69,7 @@
     "has_adversarial_sycophancy": 5,
     "pediatric_included": 4,
     "non_english_count": 3,
-    "english_only_count": 35
+    "english_only_count": 38
   },
   "frontier_velocity_summary": {}
 }
