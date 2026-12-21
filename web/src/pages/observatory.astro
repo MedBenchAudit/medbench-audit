@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ObservatoryMatrix from '../components/ObservatoryMatrix';
 import TrueIndexSection from '../components/TrueIndexSection';
 import AuditQueue from '../components/AuditQueue';
+import CleanCoreToggle from '../components/CleanCoreToggle';
 import { compiled } from '../lib/data';
 import {
   auditLockfileV2,
@@ -128,6 +129,8 @@ const benchmarkNames = Object.fromEntries(benchmarksV2.map((b) => [b.slug, b.nam
         </a>
       </div>
     </section>
+
+    <CleanCoreToggle client:load />
 
     <ObservatoryMatrix
       client:load

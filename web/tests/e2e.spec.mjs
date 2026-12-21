@@ -53,13 +53,77 @@ function startServer() {
   });
 }
 
+async function auditSvgLabels(page, svgSelector, label) {
+  return page.evaluate(
+    ({ sel, name }) => {
+      const svg = document.querySelector(sel);
+      if (!svg) return { ok: false, errors: [`${name}: SVG not found (${sel})`] };
+      const sRect = svg.getBoundingClientRect();
+      const nodes = [...svg.querySelectorAll('text[data-svg-label="true"]')];
+      const errors = [];
+      const boxes = nodes.map((el) => {
+        const r = el.getBoundingClientRect();
+        const text = (el.textContent || '').trim();
+        if (/^[a-z0-9]+(-[a-z0-9]+){2,}$/.test(text)) {
+          errors.push(`${name}: raw slug label "${text}"`);
+        }
+        if (
+          r.left < sRect.left - 2 ||
+          r.right > sRect.right + 2 ||
+          r.top < sRect.top - 2 ||
+          r.bottom > sRect.bottom + 2
+        ) {
+          errors.push(`${name}: clipped label "${text}"`);
+        }
+        return { text, left: r.left, right: r.right, top: r.top, bottom: r.bottom };
+      });
+      for (let i = 0; i < boxes.length; i++) {
+        for (let j = i + 1; j < boxes.length; j++) {
+          const a = boxes[i];
+          const b = boxes[j];
+          const overlapX = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+          const overlapY = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+          if (overlapX > 1 && overlapY > 1) {
+            errors.push(`${name}: overlap "${a.text}" <-> "${b.text}"`);
+          }
+        }
+      }
+      return { ok: errors.length === 0, count: boxes.length, errors };
+    },
+    { sel: svgSelector, name: label },
+  );
+}
+
+async function checkStickyClearance(page, selector, label) {
+  return page.evaluate(
+    ({ sel, name }) => {
+      const target = document.querySelector(sel);
+      const header = document.querySelector('header');
+      if (!target) return { ok: false, error: `${name}: target not found (${sel})` };
+      target.scrollIntoView({ behavior: 'instant', block: 'start' });
+      const tRect = target.getBoundingClientRect();
+      const hBottom = header ? header.getBoundingClientRect().bottom : 0;
+      if (tRect.top < hBottom - 1) {
+        return {
+          ok: false,
+          error: `${name}: sticky header covers target (header.bottom=${hBottom.toFixed(1)}, target.top=${tRect.top.toFixed(1)})`,
+        };
+      }
+      return { ok: true };
+    },
+    { sel: selector, name: label },
+  );
+}
+
 async function run() {
   const { server, base } = await startServer();
   const browser = await chromium.launch();
   const failures = [];
+  let svgSummary = [];
+  let duckdbPostQueryChecked = false;
 
   try {
-    // 1. Desktop 1440x900
+    // 1. Desktop 1440x900: console errors + SVG geometry + sticky-header clearance
     const dCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const dPage = await dCtx.newPage();
     for (const route of CORE_ROUTES) {
@@ -71,12 +135,39 @@ async function run() {
       });
       dPage.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
       await dPage.goto(`${base}${route}`, { waitUntil: 'domcontentloaded' });
-      await dPage.waitForTimeout(300);
+      await dPage.waitForTimeout(350);
       if (errors.length > 0) failures.push(`Desktop ${route}: ${errors.join('; ')}`);
+
+      if (route === '/compare/') {
+        const res = await auditSvgLabels(
+          dPage,
+          'svg[aria-label*="Pareto frontier"]',
+          'Pareto SVG (1440px)',
+        );
+        svgSummary.push(`Pareto:${res.count ?? 0}`);
+        if (!res.ok) failures.push(...res.errors);
+        const sc = await checkStickyClearance(dPage, '#pareto-frontier', '#pareto-frontier');
+        if (!sc.ok) failures.push(sc.error);
+      }
+
+      if (route === '/atlas/') {
+        const res = await auditSvgLabels(
+          dPage,
+          'svg[aria-label="Dense Core PCA Biplot"]',
+          'PCA Biplot SVG (1440px)',
+        );
+        svgSummary.push(`PCA:${res.count ?? 0}`);
+        if (!res.ok) failures.push(...res.errors);
+      }
+
+      if (route === '/workbench/') {
+        const sc = await checkStickyClearance(dPage, '#sql-editor', '#sql-editor');
+        if (!sc.ok) failures.push(sc.error);
+      }
     }
     await dCtx.close();
 
-    // 2. Mobile 390x844 across all 12 core routes
+    // 2. Mobile 390x844 across all 12 core routes + post-DuckDB /workbench/ check
     const mCtx = await browser.newContext({
       viewport: { width: 390, height: 844 },
       isMobile: true,
@@ -91,6 +182,48 @@ async function run() {
       );
       if (overflow > 1) {
         failures.push(`Mobile 390px overflow on ${route}: +${overflow}px`);
+      }
+
+      if (route === '/workbench/') {
+        const runBtn = mPage.getByRole('button', { name: /Run Query/i });
+        const enabled = await runBtn
+          .waitFor({ state: 'visible', timeout: 8000 })
+          .then(async () => {
+            await mPage.waitForFunction(
+              () => {
+                const btns = [...document.querySelectorAll('button')];
+                const b = btns.find((el) => /Run Query/i.test(el.textContent || ''));
+                return b && !b.disabled;
+              },
+              { timeout: 15000 },
+            );
+            return true;
+          })
+          .catch(() => false);
+        if (enabled) {
+          await runBtn.click();
+          await mPage.waitForTimeout(1000);
+          duckdbPostQueryChecked = true;
+        }
+        const postOverflow = await mPage.evaluate(() => {
+          const btn = [...document.querySelectorAll('button')].find((el) =>
+            /Run Query/i.test(el.textContent || ''),
+          );
+          const bRect = btn ? btn.getBoundingClientRect() : null;
+          return {
+            overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+            btnRight: bRect ? bRect.right : 0,
+            vw: window.innerWidth,
+          };
+        });
+        if (postOverflow.overflow > 1) {
+          failures.push(`Mobile 390px post-query /workbench/ overflow: +${postOverflow.overflow}px`);
+        }
+        if (postOverflow.btnRight > postOverflow.vw + 1) {
+          failures.push(
+            `Mobile 390px /workbench/ Run Query clipped: right=${postOverflow.btnRight.toFixed(1)} > vw=${postOverflow.vw}`,
+          );
+        }
       }
     }
     await mCtx.close();
@@ -122,7 +255,9 @@ async function run() {
     console.error('PLAYWRIGHT E2E FAILURES:\n' + failures.join('\n'));
     process.exit(1);
   }
-  console.log(`PLAYWRIGHT E2E PASS: ${CORE_ROUTES.length} routes x (1440, 390) + ${REFLOW_320_ROUTES.length} x 320`);
+  console.log(
+    `PLAYWRIGHT E2E PASS: ${CORE_ROUTES.length} routes x (1440, 390) + ${REFLOW_320_ROUTES.length} x 320 | SVG(${svgSummary.join(',')}) | DuckDBPostQuery=${duckdbPostQueryChecked}`,
+  );
 }
 
 run().catch((err) => {

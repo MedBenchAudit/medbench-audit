@@ -25,6 +25,7 @@ tables <- c(
   "fact_scores_open",
   "fact_scores_index",
   "fact_coverage_gap",
+  "dim_aims_packages",
   "fact_claims_vs_replications",
   "fact_failure_modes"
 )

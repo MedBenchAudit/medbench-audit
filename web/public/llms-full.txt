@@ -3,7 +3,7 @@
 > Open-science, third-party sourced medical AI benchmark integrity observatory.
 
 - Release Archive: v3.0.0 (DOI: https://doi.org/10.5281/zenodo.25448287 · Concept DOI: https://doi.org/10.5281/zenodo.25037360)
-- Live Schema Build: 3.1.0-rc.1 | Snapshot: 2026-12-20 | Tree SHA-256: 7a4cfacab2440839c6271353966e4bd7c97f822d6246a1f85dcaf82c27cf093e
+- Live Schema Build: 3.2.0-rc.1 | Snapshot: 2026-12-20 | Tree SHA-256: 7a4cfacab2440839c6271353966e4bd7c97f822d6246a1f85dcaf82c27cf093e
 - Coverage: 38 active benchmarks (35 scored), 112 models, 528 score records (514 canonical pairs)
 - Sparsity (Scored Canonical Frame): 514 / 3920 (13.11% dense / 86.89% sparse)
 - License Partition: 140 OPEN_CC_BY (`fact_scores_open.parquet`) + 388 ATTRIBUTED_INDEX_ONLY (`fact_scores_index.parquet`)
@@ -17,6 +17,7 @@
 - Source License Table: https://medbenchaudit.org/api/v3/warehouse/dim_source.parquet
 - Sparsity Ledger: https://medbenchaudit.org/api/v3/warehouse/fact_coverage_gap.parquet
 ## All Warehouse Tables (Parquet & CSV)
+- `dim_aims_packages`: https://medbenchaudit.org/api/v3/warehouse/dim_aims_packages.parquet
 - `dim_benchmarks`: https://medbenchaudit.org/api/v3/warehouse/dim_benchmarks.parquet
 - `dim_models`: https://medbenchaudit.org/api/v3/warehouse/dim_models.parquet
 - `dim_source`: https://medbenchaudit.org/api/v3/warehouse/dim_source.parquet

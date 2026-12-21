@@ -1159,7 +1159,12 @@ def write_outputs(
         compiled["summary_counts"]["clean_pool_count"] = len(
             true_index_v2.get("clean_pool") or []
         )
-    _write_json(web_dir / "src" / "data" / "compiled.json", compiled)
+    compiled_web = {
+        k: v
+        for k, v in compiled.items()
+        if k not in ("scores", "true_index_default", "models")
+    }
+    _write_json(web_dir / "src" / "data" / "compiled.json", compiled_web)
 
     api_dir = web_dir / "public" / "api" / "v1"
     api_dir.mkdir(parents=True, exist_ok=True)

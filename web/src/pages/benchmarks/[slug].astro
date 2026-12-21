@@ -6,7 +6,7 @@ import SaturationDecaySvg from '../../components/SaturationDecaySvg';
 import DiscrepancyDiff from '../../components/DiscrepancyDiff';
 import ExportBar from '../../components/ExportBar';
 import { compiled } from '../../lib/data';
-import { benchmarksV2 } from '../../lib/v2Data';
+import { benchmarksV2, modelsV2 } from '../../lib/v2Data';
 import { getDossierPayload } from '../../lib/dossierData';
 import { AXIS_META, SHOW_DRAFTS, TIER_STYLES } from '../../lib/config';
 import type { AxisKey, BenchmarkEntry, MetricFamily, RiskLevel } from '../../lib/types';
@@ -28,7 +28,7 @@ const tierStyle = TIER_STYLES[comp.tier];
 const benchmarkDiscrepancies = compiled.discrepancies.filter(
   (d) => d.benchmark_slug === benchmark.slug,
 );
-const modelNames = Object.fromEntries(compiled.models.map((m) => [m.id, m.name]));
+const modelNames = Object.fromEntries(modelsV2.map((m) => [m.id, m.name]));
 const sortedTimeline = [...benchmark.timeline].sort((a, b) => a.date.localeCompare(b.date));
 const capFlags = comp.veto_flags.filter(
   (f) => f === 'PUBLIC_LEAK_CAP' || f === 'GRADING_VALIDITY_CAP',

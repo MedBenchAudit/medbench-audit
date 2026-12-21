@@ -406,6 +406,7 @@ export default function ParetoScatterSvg({
                 />
               )}
               <text
+                data-svg-label="true"
                 x={lbl.x}
                 y={lbl.y}
                 textAnchor={lbl.textAnchor}

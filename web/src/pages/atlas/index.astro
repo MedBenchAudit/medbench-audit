@@ -1,12 +1,16 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SensitivityAtlas from '../../components/SensitivityAtlas';
+import CleanCoreToggle from '../../components/CleanCoreToggle';
 ---
 
 <BaseLayout
   title="Harness & Grading Sensitivity Atlas — MedBench Audit"
   description="Primary-source verified empirical swings across GUI observation mode, response-length penalties, LLM-as-a-judge disagreement, and harness scaffolding in medical AI benchmarks."
 >
+  <div class="mb-6">
+    <CleanCoreToggle client:load />
+  </div>
   <SensitivityAtlas client:load />
   <p class="mt-6 text-[11px] text-[#64748B] dark:text-slate-400">
     Dataset &amp; software archived at Zenodo Concept DOI{' '}

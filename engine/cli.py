@@ -139,8 +139,61 @@ def _cmd_validate(
             for err in lic_errors[:50]:
                 print(f"  - {err}", file=sys.stderr)
             return 1
-        print("STRICT OK: 0 unverified or TODO_VERIFY entries, 0 duplicate score records")
+        scaffold_errors = verify_scaffold_isolation(reg)
+        if scaffold_errors:
+            print(
+                f"STRICT FAILED: {len(scaffold_errors)} scaffold isolation violation(s):",
+                file=sys.stderr,
+            )
+            for err in scaffold_errors[:50]:
+                print(f"  - {err}", file=sys.stderr)
+            return 1
+        print(
+            "STRICT OK: 0 unverified or TODO_VERIFY entries, 0 duplicate score records,"
+            " License & Scaffold Gates PASS"
+        )
     return 0
+
+
+def verify_scaffold_isolation(reg: Any) -> list[str]:
+    """Scaffold Isolation Gate ensuring composite run keys never collide or lose precision."""
+    import math
+
+    errors: list[str] = []
+    seen_composite: dict[tuple[Any, ...], float] = {}
+    for model_id, rec in reg.scores:
+        raw = getattr(rec, "raw_score", None)
+        if raw is None:
+            raw = getattr(rec, "score", None)
+        if raw is None or not math.isfinite(float(raw)) or not (0.0 <= float(raw) <= 100.0):
+            errors.append(f"Invalid score value for ({model_id}, {rec.benchmark_slug}): {raw}")
+            continue
+        proto = getattr(rec, "eval_protocol", None)
+        hid = getattr(rec, "harness_id", None) or getattr(rec, "harness", None)
+        reff = getattr(rec, "reasoning_effort", None) or (
+            getattr(proto, "reasoning_effort", None) if proto is not None else None
+        )
+        quant = getattr(rec, "quant_precision", None) or (
+            getattr(proto, "quantization", None) if proto is not None else None
+        )
+        key = (
+            model_id,
+            rec.benchmark_slug,
+            str(hid or ""),
+            str(reff or ""),
+            str(quant or ""),
+            str(getattr(rec, "inference_provider", None) or ""),
+            str(rec.source_url or ""),
+            str(getattr(rec, "evaluated_at", None) or getattr(rec, "date", None) or ""),
+        )
+        if key in seen_composite:
+            errors.append(
+                f"Duplicate composite run key for ({model_id}, {rec.benchmark_slug}):"
+                f" harness={hid}, reasoning={reff}, quant={quant}"
+            )
+        else:
+            seen_composite[key] = float(raw)
+    return errors
 
 
 def _cmd_build(registry_dir: Path, web_dir: Path) -> int:
@@ -435,6 +488,30 @@ def build_parser() -> argparse.ArgumentParser:
         help="Validate CSV against registry without modifying any YAML files",
     )
 
+    p_cb = sub.add_parser(
+        "ingest-clinicalbenchmarks",
+        help="Fetch ClinicalBenchmarks API v1, strip vendor self-reports, and classify licenses",
+    )
+    p_cb.add_argument(
+        "--out",
+        type=Path,
+        default=None,
+        help="Optional JSON output path for verified ClinicalBenchmarks snapshot",
+    )
+    p_cb.add_argument("--timeout", type=int, default=25)
+
+    p_aims = sub.add_parser(
+        "ingest-aims-parquet",
+        help="Fetch Stanford AIMS index and write compact dim_aims_packages manifest",
+    )
+    p_aims.add_argument(
+        "--warehouse-dir",
+        type=Path,
+        default=_REPO_ROOT / "web" / "public" / "api" / "v3" / "warehouse",
+        help="Output warehouse directory for dim_aims_packages.parquet/csv",
+    )
+    p_aims.add_argument("--timeout", type=int, default=25)
+
     for cmd_name, cmd_help in (
         ("ingest-receipt", "Ingest an evaluation-studio Portable Eval Receipt JSON"),
         ("ingest-medeval", "Ingest a medeval-lab JSON evaluation report"),
@@ -547,6 +624,27 @@ def main(argv: list[str] | None = None) -> int:
         print(
             f"{mode}: {res['imported']} verified score row(s) across "
             f"{res['models_updated']} model file(s) ({res['sota_updated']} SOTA update(s))"
+        )
+        return 0
+    if args.command == "ingest-clinicalbenchmarks":
+        from engine.importers import ingest_clinicalbenchmarks
+
+        res = ingest_clinicalbenchmarks(out_json=args.out, timeout=args.timeout)
+        print(
+            f"CLINICALBENCHMARKS: {res['boards_scanned']} boards | "
+            f"{res['kept_rows_total']} kept | {res['stripped_self_reports_total']} stripped | "
+            f"open={res['upstream_open_cc_by_rows']} "
+            f"index={res['upstream_attributed_index_only_rows']}"
+        )
+        return 0
+    if args.command == "ingest-aims-parquet":
+        from engine.importers import ingest_aims_packages
+
+        res = ingest_aims_packages(warehouse_dir=args.warehouse_dir, timeout=args.timeout)
+        print(
+            f"AIMS PACKAGES: {res['total_packages']} total | "
+            f"{res['clinical_candidate_packages']} clinical candidates | "
+            f"sha={res['hf_revision_sha'][:12]}"
         )
         return 0
     if args.command in ("ingest-receipt", "ingest-medeval", "ingest-inspect"):

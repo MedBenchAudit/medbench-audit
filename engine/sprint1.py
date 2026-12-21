@@ -27,7 +27,7 @@ from scipy.stats import spearmanr
 
 from engine.schemas import Registry
 
-SPRINT1_SCHEMA_VERSION = "3.1.0-rc.1"
+SPRINT1_SCHEMA_VERSION = "3.2.0-rc.1"
 
 RedistributionTier = Literal[
     "OPEN_CC_BY",
@@ -123,10 +123,10 @@ def _source_id_for(url: str, doc_type: str) -> str:
 
 
 def _decimal_precision(val: float) -> int:
-    text = f"{val:.6f}".rstrip("0")
+    text = f"{val:.6f}".rstrip("0").rstrip(".")
     if "." not in text:
         return 0
-    return len(text.split(".")[1].rstrip("."))
+    return len(text.split(".")[1])
 
 
 def classify_source_license(url: str, waiver_url: str | None = None) -> dict[str, Any]:
@@ -450,7 +450,7 @@ def compute_objective_rubric_ablation(
         eff_score = float(b["computed"]["effective_score"])
         full_scores.append(eff_score)
         obj_scores.append(obj_score)
-        if b["computed"].get("default_pool") == "clean":
+        if b["computed"].get("default_pool") == "clean" and len(recs) >= 2:
             full_clean.add(slug)
         if obj_score >= 5.0:
             obj_clean.add(slug)

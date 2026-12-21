@@ -223,6 +223,7 @@ export const WAREHOUSE_TABLES = [
   'fact_scores_open',
   'fact_scores_index',
   'fact_coverage_gap',
+  'dim_aims_packages',
   'fact_claims_vs_replications',
   'fact_failure_modes',
 ] as const;
@@ -338,5 +339,12 @@ export const STATIC_TABLE_SCHEMAS: Record<
     { name: 'in_scored_panel', type: 'BOOLEAN' },
     { name: 'in_clean_pool', type: 'BOOLEAN' },
     { name: 'missing_reason', type: 'VARCHAR' },
+  ],
+  dim_aims_packages: [
+    { name: 'package_id', type: 'VARCHAR' },
+    { name: 'hf_dataset_id', type: 'VARCHAR' },
+    { name: 'hf_revision_sha', type: 'VARCHAR' },
+    { name: 'is_clinical_candidate', type: 'BOOLEAN' },
+    { name: 'redistribution_tier', type: 'VARCHAR' },
   ],
 };

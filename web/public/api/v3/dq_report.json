@@ -189,6 +189,10 @@
       "wilson_ci_high": 40.91,
       "sample_size_n": 92.23,
       "n_runs": 100.0,
+      "n_items": 92.23,
+      "harness_id": 100.0,
+      "reasoning_effort": 9.47,
+      "quant_precision": 0.0,
       "pass_at_1": 4.36,
       "pass_k_reliability": 0.95,
       "pass_k_value": 0.95,
@@ -649,6 +653,26 @@
         "total_rows": 528,
         "fill_pct": 100.0
       },
+      "n_items": {
+        "non_null_count": 487,
+        "total_rows": 528,
+        "fill_pct": 92.23
+      },
+      "harness_id": {
+        "non_null_count": 528,
+        "total_rows": 528,
+        "fill_pct": 100.0
+      },
+      "reasoning_effort": {
+        "non_null_count": 50,
+        "total_rows": 528,
+        "fill_pct": 9.47
+      },
+      "quant_precision": {
+        "non_null_count": 0,
+        "total_rows": 528,
+        "fill_pct": 0.0
+      },
       "pass_at_1": {
         "non_null_count": 23,
         "total_rows": 528,
@@ -895,7 +919,7 @@
       }
     }
   },
-  "schema_version_sprint1": "3.1.0-rc.1",
+  "schema_version_sprint1": "3.2.0-rc.1",
   "license_partition": {
     "dim_source_count": 49,
     "open_cc_by_count": 140,
@@ -936,8 +960,8 @@
       "has_non_vendor_primary_source"
     ],
     "spearman_rho": 0.5175,
-    "clean_pool_jaccard": 0.7097,
-    "full_clean_pool_count": 23,
+    "clean_pool_jaccard": 0.7333,
+    "full_clean_pool_count": 22,
     "objective_clean_pool_count": 30,
     "benchmarks": [
       {

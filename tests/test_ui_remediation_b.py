@@ -208,7 +208,7 @@ def test_built_headings_no_backticks_and_route_consistency() -> None:
         assert (WEB_DIST / rel).stat().st_size < 350 * 1024
 
     compiled_gz = gzip.compress((WEB_DIR / "src" / "data" / "compiled.json").read_bytes())
-    assert len(compiled_gz) < 150 * 1024
+    assert len(compiled_gz) < 60 * 1024
 
 
 def test_atlas_pca_biplot_zero_overlaps_zero_clips() -> None:

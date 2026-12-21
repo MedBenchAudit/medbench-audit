@@ -10,7 +10,9 @@ import LandingGateway, {
   type SpotlightItem,
 } from '../components/LandingGateway';
 import { compiled } from '../lib/data';
-import { trueIndexV2 } from '../lib/v2Data';
+import { modelsV2, scoresV2, trueIndexV2 } from '../lib/v2Data';
+import trueIndexV1Raw from '../../public/api/v1/true_index.json';
+import type { ScenarioResult } from '../lib/types';
 import {
   bibtexCatalogV3,
   claimsVsReplicationsV3,
@@ -23,8 +25,15 @@ import {
   workflowOpenClosedGapsV3,
 } from '../lib/v3Data';
 
-const { stats, benchmarks, models, scores, graveyard, true_index_default, discrepancies, summary_counts } =
-  compiled;
+const { stats, benchmarks, graveyard, discrepancies, summary_counts } = compiled;
+const models = modelsV2;
+const scores = scoresV2;
+const true_index_default = (
+  trueIndexV1Raw as unknown as {
+    default_key: string;
+    scenarios: Record<string, ScenarioResult>;
+  }
+).scenarios[(trueIndexV1Raw as unknown as { default_key: string }).default_key];
 const graveyardCount = summary_counts?.graveyard_count ?? graveyard.filter((g) => g.health_status === 'SATURATED').length;
 const benchBySlug = new Map(benchmarks.map((b) => [b.slug, b]));
 const modelById = new Map(models.map((m) => [m.id, m]));
@@ -201,7 +210,7 @@ const scoresByModel = new Map<string, Array<{ slug: string; score: number }>>();
 for (const rec of scores) {
   const mid = String(rec.model_id ?? '');
   const slug = String(rec.benchmark_slug ?? '');
-  const val = Number(rec.score);
+  const val = Number(rec.raw_score ?? (rec as { score?: number }).score);
   if (!mid || !slug || Number.isNaN(val)) continue;
   const list = scoresByModel.get(mid) ?? [];
   list.push({ slug, score: val });

@@ -345,6 +345,7 @@ export default function AtlasV3Labs({ benchmarkNames }: AtlasV3LabsProps) {
                             fill={isFocused ? '#DC2626' : '#0F766E'}
                           />
                           <text
+                            data-svg-label="true"
                             x={lx}
                             y={ly}
                             textAnchor={anchor}

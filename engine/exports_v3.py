@@ -204,6 +204,10 @@ _FACT_SCORES_FIELDS: list[tuple[str, pa.DataType, bool, str]] = [
     ("wilson_ci_high", pa.float64(), True, "Exact Wilson 95% CI upper bound (binomial only)."),
     ("sample_size_n", pa.int64(), True, "Sample size N for this score evaluation."),
     ("n_runs", pa.int64(), False, "Number of repeated evaluation runs."),
+    ("n_items", pa.int64(), True, "Item count N for composite run key."),
+    ("harness_id", pa.string(), True, "Composite key harness identifier."),
+    ("reasoning_effort", pa.string(), True, "Composite key reasoning effort level."),
+    ("quant_precision", pa.string(), True, "Composite key weight quantization precision."),
     ("pass_at_1", pa.float64(), True, "Single-attempt pass@1 rate (%)."),
     ("pass_k_reliability", pa.float64(), True, "All-k-attempts Pass^k reliability (%)."),
     ("pass_k_value", pa.int64(), True, "Reliability horizon k (>= 2)."),
@@ -677,6 +681,16 @@ def _build_fact_scores_and_failures(
                 "wilson_ci_high": w_hi,
                 "sample_size_n": int(n_val) if n_val is not None else None,
                 "n_runs": int(s.get("n_runs") or 1),
+                "n_items": int(s["n_items"])
+                if s.get("n_items") is not None
+                else (int(n_val) if n_val is not None else None),
+                "harness_id": str(s.get("harness_id") or s.get("harness") or "") or None,
+                "reasoning_effort": (
+                    s.get("reasoning_effort") or proto.get("reasoning_effort") or None
+                ),
+                "quant_precision": (
+                    s.get("quant_precision") or proto.get("quantization") or None
+                ),
                 "pass_at_1": s.get("pass_at_1"),
                 "pass_k_reliability": s.get("pass_k_reliability"),
                 "pass_k_value": s.get("pass_k_value"),
@@ -2050,6 +2064,7 @@ def _write_reproducibility_scripts(
             "    'fact_scores_open',",
             "    'fact_scores_index',",
             "    'fact_coverage_gap',",
+            "    'dim_aims_packages',",
             "    'fact_claims_vs_replications',",
             "    'fact_failure_modes',",
             "]",
@@ -2232,6 +2247,7 @@ def _write_reproducibility_scripts(
         '  "fact_scores_open",',
         '  "fact_scores_index",',
         '  "fact_coverage_gap",',
+        '  "dim_aims_packages",',
         '  "fact_claims_vs_replications",',
         '  "fact_failure_modes"',
         ")",
@@ -2475,8 +2491,26 @@ def write_v3_outputs(
     _write_json(v3_dir / "coverage_gaps.json", coverage_gaps)
     _write_json(v3_dir / "frontier_velocity.json", frontier_velocity)
     _write_json(v3_dir / "openapi.json", openapi_spec)
+    index_payload["schema_version"] = "3.2.0-rc.1"
+    if (warehouse_dir / "dim_aims_packages.parquet").exists():
+        index_payload["warehouse_parquet"]["dim_aims_packages"] = (
+            "/api/v3/warehouse/dim_aims_packages.parquet"
+        )
+        index_payload["warehouse_csv"]["dim_aims_packages"] = (
+            "/api/v3/warehouse/dim_aims_packages.csv"
+        )
     if registry is not None:
+        from engine.clean_core import build_dual_view_clean_core
         from engine.sprint1 import write_sprint1_outputs
+
+        observed_pairs = {(mid, rec.benchmark_slug) for mid, rec in registry.scores}
+        clean_core_payload = build_dual_view_clean_core(
+            benchmarks=compiled["benchmarks"],
+            models=compiled["models"],
+            observed_pairs=observed_pairs,
+        )
+        _write_json(v3_dir / "clean_core.json", clean_core_payload)
+        index_payload["endpoints"]["clean_core"] = "/api/v3/clean_core.json"
 
         write_sprint1_outputs(
             registry=registry,

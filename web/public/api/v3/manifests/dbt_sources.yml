@@ -259,6 +259,14 @@ sources:
       description: Number of repeated evaluation runs.
       tests:
       - not_null
+    - name: n_items
+      description: Item count N for composite run key.
+    - name: harness_id
+      description: Composite key harness identifier.
+    - name: reasoning_effort
+      description: Composite key reasoning effort level.
+    - name: quant_precision
+      description: Composite key weight quantization precision.
     - name: pass_at_1
       description: Single-attempt pass@1 rate (%).
     - name: pass_k_reliability

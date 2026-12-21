@@ -1,5 +1,5 @@
 {
-  "schema_version": 3,
+  "schema_version": "3.2.0-rc.1",
   "engine_version": "3.0.0",
   "live_build_version": "3.0.0",
   "data_as_of": "2026-12-20",
@@ -81,6 +81,7 @@
     "coverage_gaps": "/api/v3/coverage_gaps.json",
     "frontier_velocity": "/api/v3/frontier_velocity.json",
     "openapi": "/api/v3/openapi.json",
+    "clean_core": "/api/v3/clean_core.json",
     "croissant": "/api/v3/croissant.json"
   },
   "warehouse_parquet": {
@@ -89,6 +90,7 @@
     "fact_scores": "/api/v3/warehouse/fact_scores.parquet",
     "fact_claims_vs_replications": "/api/v3/warehouse/fact_claims_vs_replications.parquet",
     "fact_failure_modes": "/api/v3/warehouse/fact_failure_modes.parquet",
+    "dim_aims_packages": "/api/v3/warehouse/dim_aims_packages.parquet",
     "dim_source": "/api/v3/warehouse/dim_source.parquet",
     "fact_scores_open": "/api/v3/warehouse/fact_scores_open.parquet",
     "fact_scores_index": "/api/v3/warehouse/fact_scores_index.parquet",
@@ -100,6 +102,7 @@
     "fact_scores": "/api/v3/warehouse/fact_scores.csv",
     "fact_claims_vs_replications": "/api/v3/warehouse/fact_claims_vs_replications.csv",
     "fact_failure_modes": "/api/v3/warehouse/fact_failure_modes.csv",
+    "dim_aims_packages": "/api/v3/warehouse/dim_aims_packages.csv",
     "dim_source": "/api/v3/warehouse/dim_source.csv",
     "fact_scores_open": "/api/v3/warehouse/fact_scores_open.csv",
     "fact_scores_index": "/api/v3/warehouse/fact_scores_index.csv",
@@ -115,7 +118,7 @@
     "notebook_ipynb": "/api/v3/reproducibility/medbench_audit_v3_reproduce.ipynb",
     "r_script": "/api/v3/reproducibility/medbench_audit_v3_reproduce.R"
   },
-  "sprint1_schema_version": "3.1.0-rc.1",
+  "sprint1_schema_version": "3.2.0-rc.1",
   "license_partition": {
     "dim_source_count": 49,
     "open_cc_by_count": 140,

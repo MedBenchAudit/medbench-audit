@@ -204,7 +204,7 @@ def test_real_registry_tiers_and_end_to_end_build(tmp_path: Path) -> None:
     assert counts == {"benchmarks": 38, "badges": 38, "scenarios": 80, "sitemap_urls": 50}
     compiled_path = out1 / "src" / "data" / "compiled.json"
     compiled_bytes = compiled_path.read_bytes()
-    assert len(gzip.compress(compiled_bytes)) < 150 * 1024
+    assert len(gzip.compress(compiled_bytes)) < 60 * 1024
     compiled_json = json.loads(compiled_bytes.decode("utf-8"))
     assert compiled_json["meta"]["site_url"] == "https://medbenchaudit.org"
     assert len(compiled_json["benchmarks"]) == 38

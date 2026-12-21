@@ -312,6 +312,10 @@ class ScoreRecordV2(StrictModel):
     harness: ScoreHarness
     evaluated_at: datetime.date
     n_runs: int = Field(default=1, ge=1)
+    n_items: int | None = Field(default=None, ge=1)
+    harness_id: str | None = None
+    reasoning_effort: str | None = None
+    quant_precision: str | None = None
     ci_low: float | None = Field(default=None, ge=0.0, le=100.0)
     ci_high: float | None = Field(default=None, ge=0.0, le=100.0)
     stderr: float | None = Field(default=None, ge=0.0)
