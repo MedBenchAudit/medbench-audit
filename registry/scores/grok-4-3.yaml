@@ -95,3 +95,99 @@ records:
   notes: Stanford ARISE MAST PhysicianBench verified Pass@1 (1.0%).
   evidence_tier: B
   sample_size_n: 100
+- benchmark_slug: chi-bench
+  raw_score: 5.8
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_openai-agents
+  evaluated_at: '2026-05-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: actAVA.ai (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://actava.ai/benchmarks/leaderboards
+  notes: ClinicalBenchmarks rev 9310 mirror (5.8%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: B
+  sample_size_n: null
+- benchmark_slug: chi-bench
+  raw_score: 4.4
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_hermes
+  evaluated_at: '2026-05-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: actAVA.ai (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://actava.ai/benchmarks/leaderboards
+  notes: ClinicalBenchmarks rev 9310 mirror (4.4%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: B
+  sample_size_n: null
+- benchmark_slug: chi-bench
+  raw_score: 2.2
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_deepagents
+  evaluated_at: '2026-05-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: actAVA.ai (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://actava.ai/benchmarks/leaderboards
+  notes: ClinicalBenchmarks rev 9310 mirror (2.2%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: B
+  sample_size_n: null
+- benchmark_slug: chi-bench
+  raw_score: 0.4
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_openclaw
+  evaluated_at: '2026-05-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: actAVA.ai (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://actava.ai/benchmarks/leaderboards
+  notes: ClinicalBenchmarks rev 9310 mirror (0.4%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: B
+  sample_size_n: null

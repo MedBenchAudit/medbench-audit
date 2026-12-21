@@ -21,6 +21,31 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
-  notes: Artificial Analysis MLCR-AA verified Pass Rate (32.2%) for DeepSeek V4.1 Flash 1214 (max).
+  notes: Artificial Analysis MLCR-AA verified Pass Rate (32.2%) for DeepSeek V4.1
+    Flash 1214 (max).
   evidence_tier: A
   sample_size_n: 60
+- benchmark_slug: dayjob-healthcare
+  raw_score: 7.3
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r3243
+  evaluated_at: '2026-12-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Surge AI (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://surgehq.ai/benchmarks/dayjob-healthcare
+  notes: ClinicalBenchmarks rev 9310 mirror (7.3%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: B
+  sample_size_n: null

@@ -72,7 +72,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://inclusionmed.ai/
-  notes: InclusionMed independent CHI-Bench run (Claude Code 2.1.123, effort=high, N=75).
+  notes: InclusionMed independent CHI-Bench run (Claude Code 2.1.123, effort=high,
+    N=75).
   evidence_tier: B
   sample_size_n: 75
   eval_protocol:
@@ -97,7 +98,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://inclusionmed.ai/
-  notes: InclusionMed independent PhysicianBench evaluation (N=100, harness=Official EHR Agent).
+  notes: InclusionMed independent PhysicianBench evaluation (N=100, harness=Official
+    EHR Agent).
   evidence_tier: B
   sample_size_n: 100
   pass_at_1: 33.0
@@ -130,3 +132,27 @@ records:
     reasoning_effort: high
     scaffold_type: single_turn
     judge_model_id: gpt-4.1
+- benchmark_slug: mlcr-aa
+  raw_score: 12.8
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r2629
+  evaluated_at: '2026-11-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Artificial Analysis (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
+  notes: ClinicalBenchmarks rev 9310 mirror (12.8%; reportedBy=third_party; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: A
+  sample_size_n: null

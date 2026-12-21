@@ -22,3 +22,51 @@ records:
   notes: Stanford MedHELM v6.0.0 verified mean win rate (0.660) for Muse Spark 1.3.
   evidence_tier: B
   sample_size_n: 121
+- benchmark_slug: dayjob-healthcare
+  raw_score: 22.0
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r2595
+  evaluated_at: '2026-10-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Fireworks SII (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dayjob-healthcare
+  notes: ClinicalBenchmarks rev 9310 mirror (22; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: B
+  sample_size_n: null
+- benchmark_slug: apex-1-gp
+  raw_score: 74.5
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r2980
+  evaluated_at: '2026-11-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Mercor (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.mercor.com/apex/apex-v1-leaderboard/general-practitioner-md/
+  notes: ClinicalBenchmarks rev 9310 mirror (74.5%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: B
+  sample_size_n: null

@@ -47,7 +47,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
-  notes: Artificial Analysis MLCR-AA verified Pass Rate (41.1%, Accuracy 97.2%) for GPT-6.3 Astra (Max).
+  notes: Artificial Analysis MLCR-AA verified Pass Rate (41.1%, Accuracy 97.2%) for
+    GPT-6.3 Astra (Max).
   evidence_tier: A
   sample_size_n: 60
 - benchmark_slug: healthbench-professional
@@ -73,7 +74,31 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://artificialanalysis.ai/evaluations/healthbench
-  notes: Artificial Analysis HealthBench Professional verified length-adjusted score (62.6%) for GPT-6.3
-    Astra (Max).
+  notes: Artificial Analysis HealthBench Professional verified length-adjusted score
+    (62.6%) for GPT-6.3 Astra (Max).
   evidence_tier: B
   sample_size_n: 525
+- benchmark_slug: dayjob-healthcare
+  raw_score: 43.3
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r3225
+  evaluated_at: '2026-12-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Surge AI (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://surgehq.ai/benchmarks/dayjob-healthcare
+  notes: ClinicalBenchmarks rev 9310 mirror (43.3%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: B
+  sample_size_n: null

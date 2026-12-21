@@ -27,7 +27,7 @@ from scipy.stats import spearmanr
 
 from engine.schemas import Registry
 
-SPRINT1_SCHEMA_VERSION = "3.2.0-rc.1"
+SPRINT1_SCHEMA_VERSION = "3.2.1-rc.1"
 
 RedistributionTier = Literal[
     "OPEN_CC_BY",
@@ -205,6 +205,12 @@ def build_dim_source_and_score_map(
     for model_id, rec in registry.scores:
         url = str(rec.source_url or "").strip()
         cls = classify_source_license(url)
+        inf_prov = str(getattr(rec, "inference_provider", None) or "")
+        same_db_family = (
+            "clinicalbenchmarks_shared_db"
+            if inf_prov == "clinicalbenchmarks_shared_db"
+            else cls["same_db_family_id"]
+        )
         sid = _source_id_for(url, cls["source_doc_type"])
         retrieval = _norm_date(getattr(rec, "evaluated_at", None) or getattr(rec, "date", None))
         raw_val = getattr(rec, "raw_score", None)
@@ -227,7 +233,7 @@ def build_dim_source_and_score_map(
                 "license_data": cls["license_data"],
                 "dua_required": cls["dua_required"],
                 "redistribution_tier": cls["redistribution_tier"],
-                "same_db_family_id": cls["same_db_family_id"],
+                "same_db_family_id": same_db_family,
                 "redistribution_waiver_url": None,
             }
         else:

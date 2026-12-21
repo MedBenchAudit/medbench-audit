@@ -1,29 +1,43 @@
 {
-  "schema_version": "3.2.0-rc.1",
-  "global_archive": {
-    "label": "Global Historical Archive",
-    "n_models": 90,
+  "schema_version": "3.2.1-rc.1",
+  "tracked_active_frame": {
+    "label": "Tracked Active Frame",
+    "n_models": 112,
+    "n_active_benchmarks": 38,
     "n_benchmarks": 35,
-    "observed_pairs": 514,
-    "total_cells": 3150,
-    "density_pct": 16.32,
+    "observed_pairs": 625,
+    "total_cells": 3920,
+    "density_pct": 15.94,
     "imputation_used": false,
+    "scope_note": "All 112 tracked models x 35 scored benchmarks (38 active total; includes unscored & 1-suite models)."
+  },
+  "global_archive": {
+    "label": "Scored-Models View (of 112 tracked)",
+    "n_models": 91,
+    "n_tracked_models": 112,
+    "n_benchmarks": 35,
+    "observed_pairs": 625,
+    "total_cells": 3185,
+    "density_pct": 19.62,
+    "imputation_used": false,
+    "scope_note": "Raw scored-models bipartite graph (includes 1-suite models); distinct from the >=2-suite psychometrics subgraph.",
     "diagnostics": {
       "is_connected": true,
-      "fiedler_lambda2": 0.588982,
+      "fiedler_lambda2": 0.596445,
       "min_vertex_cut": 1,
-      "node_count": 125,
-      "edge_count": 514
+      "node_count": 126,
+      "edge_count": 625
     }
   },
   "frontier_clean_core": {
     "label": "Tier S/A Frontier Clean Core",
     "n_models": 50,
-    "n_benchmarks": 19,
-    "observed_pairs": 326,
-    "total_cells": 950,
-    "density_pct": 34.32,
+    "n_benchmarks": 20,
+    "observed_pairs": 412,
+    "total_cells": 1000,
+    "density_pct": 41.2,
     "imputation_used": false,
+    "scope_note": "2-core pruned Tier S/A Clean Pool subgraph (min_vertex_cut >= 2, Fiedler lambda_2 > 0, zero imputation).",
     "model_ids": [
       "claude-fable-5",
       "claude-fable-5-1",
@@ -37,12 +51,11 @@
       "claude-opus-5",
       "claude-opus-5-5",
       "claude-sonnet-4-5",
+      "claude-sonnet-4-6",
       "claude-sonnet-5",
       "claude-sonnet-5-5",
-      "deepseek-r1",
       "deepseek-v4-1-flash",
       "deepseek-v4-pro",
-      "gemini-2-5-flash",
       "gemini-2-5-pro",
       "gemini-3-1-pro",
       "gemini-3-8-flash",
@@ -66,9 +79,10 @@
       "gpt-6-luna",
       "gpt-6-sol",
       "grok-4-3",
+      "grok-4-6",
       "grok-4-7",
       "inkling-2-small",
-      "kimi-k2-5",
+      "kimi-k2-6",
       "kimi-k3",
       "kimi-k3-1-pro",
       "mimo-v2-6-pro",
@@ -80,6 +94,7 @@
       "apex-1-gp",
       "bedside-bench",
       "chi-bench",
+      "dayjob-healthcare",
       "disease-odyssey",
       "healthadminbench",
       "healthbench",
@@ -99,10 +114,10 @@
     ],
     "diagnostics": {
       "is_connected": true,
-      "fiedler_lambda2": 2.293086,
+      "fiedler_lambda2": 2.644893,
       "min_vertex_cut": 2,
-      "node_count": 69,
-      "edge_count": 326
+      "node_count": 70,
+      "edge_count": 412
     }
   }
 }

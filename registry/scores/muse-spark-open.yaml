@@ -17,8 +17,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthbench-professional
-  notes: Fireworks SII HealthBench Professional score (57.35%) for Muse Spark Open on 1 complete 4,200-response
-    serverless run.
+  notes: Fireworks SII HealthBench Professional score (57.35%) for Muse Spark Open
+    on 1 complete 4,200-response serverless run.
   evaluator_org: Fireworks SII
   latency_sec_median: null
   cost_per_task_usd: 0.0176
@@ -42,8 +42,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthadminbench
-  notes: Kinetic Systems / Fireworks SII HealthAdminBench strict task success rate (16.79%, 95% CI 12.35–21.48%)
-    for Muse Spark Open across 135 tasks × 3 runs.
+  notes: Kinetic Systems / Fireworks SII HealthAdminBench strict task success rate
+    (16.79%, 95% CI 12.35–21.48%) for Muse Spark Open across 135 tasks × 3 runs.
   evaluator_org: Fireworks SII
   latency_sec_median: 808.49
   cost_per_task_usd: 2.0852
@@ -65,8 +65,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench
-  notes: Doximity Bedside Bench macro mean score (94.3%; runs 94.5, 94.1, 94.3) for Muse Spark Open across
-    500 cases × 3 runs on Fireworks SII.
+  notes: Doximity Bedside Bench macro mean score (94.3%; runs 94.5, 94.1, 94.3) for
+    Muse Spark Open across 500 cases × 3 runs on Fireworks SII.
   evaluator_org: Fireworks SII
   latency_sec_median: 78.7
   cost_per_task_usd: 0.0168
@@ -167,3 +167,51 @@ records:
   notes: Stanford MedHELM v6.0.0 verified mean win rate (0.497) for Muse Spark (2026-04-08).
   evidence_tier: B
   sample_size_n: 121
+- benchmark_slug: apex-1-gp
+  raw_score: 75.8
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r2977
+  evaluated_at: '2026-11-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Mercor (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.mercor.com/apex/apex-v1-leaderboard/general-practitioner-md/
+  notes: ClinicalBenchmarks rev 9310 mirror (75.8%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: B
+  sample_size_n: null
+- benchmark_slug: mlcr-aa
+  raw_score: 7.8
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r2633
+  evaluated_at: '2026-11-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Artificial Analysis (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
+  notes: ClinicalBenchmarks rev 9310 mirror (7.8%; reportedBy=third_party; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: A
+  sample_size_n: null

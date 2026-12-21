@@ -72,7 +72,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
-  notes: Fireworks SII RCM-Bench-1 verified score (92.68%) over 97 tasks x 3 runs (AWS Bedrock).
+  notes: Fireworks SII RCM-Bench-1 verified score (92.68%) over 97 tasks x 3 runs
+    (AWS Bedrock).
   evidence_tier: A
   sample_size_n: 97
 - benchmark_slug: realm-pathology
@@ -94,7 +95,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://www.micro1.ai/benchmark/realm-pathology
-  notes: micro1 REALM-Pathology mean reward (75.18% across 50 pathology tasks × 3 rollouts).
+  notes: micro1 REALM-Pathology mean reward (75.18% across 50 pathology tasks × 3
+    rollouts).
   evidence_tier: A
   sample_size_n: 50
 - benchmark_slug: bedside-bench
@@ -138,7 +140,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/healthbench-professional
-  notes: Fireworks SII HealthBench Professional (55.48% length-adjusted across 525 cases × 8 attempts).
+  notes: Fireworks SII HealthBench Professional (55.48% length-adjusted across 525
+    cases × 8 attempts).
   evidence_tier: A
   sample_size_n: 525
   eval_protocol:
@@ -162,7 +165,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner
-  notes: Mercor APEX-1 General Practitioner (72.12%, 100 cases × 4 runs) on Fireworks SII.
+  notes: Mercor APEX-1 General Practitioner (72.12%, 100 cases × 4 runs) on Fireworks
+    SII.
   evidence_tier: A
   sample_size_n: 100
 - benchmark_slug: medagentbench-v2
@@ -207,3 +211,75 @@ records:
   notes: Stanford ARISE MAST PhysicianBench verified Pass@1 (50.0%).
   evidence_tier: B
   sample_size_n: 100
+- benchmark_slug: chi-bench
+  raw_score: 54.7
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r135
+  evaluated_at: '2026-08-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: actAVA.ai (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://actava.ai/benchmarks/leaderboards
+  notes: ClinicalBenchmarks rev 9310 mirror (54.7%; reportedBy=third_party; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: A
+  sample_size_n: null
+- benchmark_slug: chi-bench
+  raw_score: 37.3
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r137
+  evaluated_at: '2026-07-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: actAVA.ai (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://actava.ai/benchmarks/leaderboards
+  notes: ClinicalBenchmarks rev 9310 mirror (37.3%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: B
+  sample_size_n: null
+- benchmark_slug: dayjob-healthcare
+  raw_score: 22.0
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r2594
+  evaluated_at: '2026-10-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Fireworks SII (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dayjob-healthcare
+  notes: ClinicalBenchmarks rev 9310 mirror (22; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: B
+  sample_size_n: null

@@ -13,7 +13,7 @@ from typing import Any
 
 import numpy as np
 
-CLEAN_CORE_SCHEMA_VERSION = "3.2.0-rc.1"
+CLEAN_CORE_SCHEMA_VERSION = "3.2.1-rc.1"
 
 
 def _bfs_connected(adj: dict[str, set[str]], nodes: set[str]) -> bool:
@@ -121,6 +121,12 @@ def build_dual_view_clean_core(
     global_cells = len(all_model_ids) * len(all_bench_slugs)
     global_density = round(len(global_edges) / global_cells * 100.0, 2) if global_cells else 0.0
     global_diag = compute_bipartite_diagnostics(all_model_ids, all_bench_slugs, global_edges)
+    tracked_models = len(models)
+    tracked_benches = len(benchmarks)
+    tracked_scored_cells = tracked_models * len(all_bench_slugs)
+    tracked_scored_density = (
+        round(len(global_edges) / tracked_scored_cells * 100.0, 2) if tracked_scored_cells else 0.0
+    )
 
     # Candidate benchmarks for Frontier Clean Core: Tier S or A, clean pool, >= 2 scores
     bench_deg: dict[str, int] = {}
@@ -185,14 +191,33 @@ def build_dual_view_clean_core(
 
     return {
         "schema_version": CLEAN_CORE_SCHEMA_VERSION,
+        "tracked_active_frame": {
+            "label": "Tracked Active Frame",
+            "n_models": tracked_models,
+            "n_active_benchmarks": tracked_benches,
+            "n_benchmarks": len(all_bench_slugs),
+            "observed_pairs": len(global_edges),
+            "total_cells": tracked_scored_cells,
+            "density_pct": tracked_scored_density,
+            "imputation_used": False,
+            "scope_note": (
+                f"All {tracked_models} tracked models x {len(all_bench_slugs)} scored benchmarks"
+                f" ({tracked_benches} active total; includes unscored & 1-suite models)."
+            ),
+        },
         "global_archive": {
-            "label": "Global Historical Archive",
+            "label": f"Scored-Models View (of {tracked_models} tracked)",
             "n_models": len(all_model_ids),
+            "n_tracked_models": tracked_models,
             "n_benchmarks": len(all_bench_slugs),
             "observed_pairs": len(global_edges),
             "total_cells": global_cells,
             "density_pct": global_density,
             "imputation_used": False,
+            "scope_note": (
+                "Raw scored-models bipartite graph (includes 1-suite models);"
+                " distinct from the >=2-suite psychometrics subgraph."
+            ),
             "diagnostics": global_diag,
         },
         "frontier_clean_core": {
@@ -203,6 +228,10 @@ def build_dual_view_clean_core(
             "total_cells": core_cells,
             "density_pct": core_density,
             "imputation_used": False,
+            "scope_note": (
+                "2-core pruned Tier S/A Clean Pool subgraph (min_vertex_cut >= 2,"
+                " Fiedler lambda_2 > 0, zero imputation)."
+            ),
             "model_ids": selected_models,
             "benchmark_slugs": selected_benches,
             "diagnostics": core_diag,

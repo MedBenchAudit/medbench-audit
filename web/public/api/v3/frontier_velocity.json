@@ -50,8 +50,8 @@
     {
       "benchmark_slug": "apex-1-gp",
       "benchmark_name": "APEX-1 GP",
-      "proprietary_sota_latest": 73.04,
-      "open_weight_sota_latest": 64.35,
+      "proprietary_sota_latest": 76.8,
+      "open_weight_sota_latest": 75.8,
       "proprietary_velocity_pp_per_quarter": null,
       "open_weight_velocity_pp_per_quarter": null,
       "proprietary_envelope": [
@@ -59,6 +59,11 @@
           "date": "2026-10-01",
           "model_id": "claude-opus-5-5",
           "score": 73.04
+        },
+        {
+          "date": "2026-11-01",
+          "model_id": "gemini-4-neon",
+          "score": 76.8
         }
       ],
       "open_weight_envelope": [
@@ -68,9 +73,9 @@
           "score": 56.18
         },
         {
-          "date": "2026-12-01",
-          "model_id": "kimi-k3",
-          "score": 64.35
+          "date": "2026-11-01",
+          "model_id": "muse-spark-open",
+          "score": 75.8
         }
       ]
     },
@@ -82,6 +87,16 @@
       "proprietary_velocity_pp_per_quarter": null,
       "open_weight_velocity_pp_per_quarter": null,
       "proprietary_envelope": [
+        {
+          "date": "2026-10-01",
+          "model_id": "gpt-5-6-sol",
+          "score": 91.1
+        },
+        {
+          "date": "2026-11-01",
+          "model_id": "gpt-6-1-sol",
+          "score": 93.9
+        },
         {
           "date": "2026-11-04",
           "model_id": "claude-opus-5",
@@ -99,18 +114,33 @@
     {
       "benchmark_slug": "chi-bench",
       "benchmark_name": "CHI-Bench",
-      "proprietary_sota_latest": 25.33,
+      "proprietary_sota_latest": 54.7,
       "open_weight_sota_latest": 26.22,
       "proprietary_velocity_pp_per_quarter": null,
       "open_weight_velocity_pp_per_quarter": null,
       "proprietary_envelope": [
         {
-          "date": "2026-12-01",
-          "model_id": "claude-fable-5-1",
-          "score": 25.33
+          "date": "2026-04-01",
+          "model_id": "claude-sonnet-4-6",
+          "score": 26.2
+        },
+        {
+          "date": "2026-05-01",
+          "model_id": "claude-opus-4-6",
+          "score": 28.0
+        },
+        {
+          "date": "2026-08-01",
+          "model_id": "claude-opus-5",
+          "score": 54.7
         }
       ],
       "open_weight_envelope": [
+        {
+          "date": "2026-05-01",
+          "model_id": "kimi-k2-6",
+          "score": 15.6
+        },
         {
           "date": "2026-12-01",
           "model_id": "lingsante-3-1-flash",
@@ -148,18 +178,39 @@
     {
       "benchmark_slug": "dayjob-healthcare",
       "benchmark_name": "DayJob Healthcare",
-      "proprietary_sota_latest": 25.2,
-      "open_weight_sota_latest": null,
+      "proprietary_sota_latest": 48.7,
+      "open_weight_sota_latest": 15.3,
       "proprietary_velocity_pp_per_quarter": null,
       "open_weight_velocity_pp_per_quarter": null,
       "proprietary_envelope": [
         {
           "date": "2026-10-01",
-          "model_id": "claude-opus-5-5",
-          "score": 25.2
+          "model_id": "claude-sonnet-5-5",
+          "score": 34.0
+        },
+        {
+          "date": "2026-11-01",
+          "model_id": "claude-fable-5-2",
+          "score": 45.0
+        },
+        {
+          "date": "2026-12-01",
+          "model_id": "gemini-helium",
+          "score": 48.7
         }
       ],
-      "open_weight_envelope": []
+      "open_weight_envelope": [
+        {
+          "date": "2026-11-01",
+          "model_id": "kimi-k3-1-pro",
+          "score": 8.8
+        },
+        {
+          "date": "2026-12-01",
+          "model_id": "inkling-2-small",
+          "score": 15.3
+        }
+      ]
     },
     {
       "benchmark_slug": "disease-odyssey",
@@ -599,22 +650,27 @@
     {
       "benchmark_slug": "medxpertqa-mm",
       "benchmark_name": "MedXpertQA (MM)",
-      "proprietary_sota_latest": 61.31,
-      "open_weight_sota_latest": 46.04,
+      "proprietary_sota_latest": 86.5,
+      "open_weight_sota_latest": 77.6,
       "proprietary_velocity_pp_per_quarter": null,
       "open_weight_velocity_pp_per_quarter": null,
       "proprietary_envelope": [
         {
-          "date": "2026-11-27",
-          "model_id": "gpt-6-2-sol",
-          "score": 61.31
+          "date": "2026-02-01",
+          "model_id": "claude-opus-4-5",
+          "score": 63.6
+        },
+        {
+          "date": "2026-11-01",
+          "model_id": "gemini-3-8-flash",
+          "score": 86.5
         }
       ],
       "open_weight_envelope": [
         {
-          "date": "2026-11-27",
-          "model_id": "lingsante-3-1-air-vl",
-          "score": 46.04
+          "date": "2026-11-01",
+          "model_id": "kimi-k3-1-pro",
+          "score": 77.6
         }
       ]
     },
@@ -665,12 +721,22 @@
       "open_weight_velocity_pp_per_quarter": null,
       "proprietary_envelope": [
         {
+          "date": "2026-11-01",
+          "model_id": "gpt-6-1-sol",
+          "score": 38.3
+        },
+        {
           "date": "2026-12-02",
           "model_id": "claude-fable-5-2",
           "score": 43.89
         }
       ],
       "open_weight_envelope": [
+        {
+          "date": "2026-11-01",
+          "model_id": "qwen3-8-27b",
+          "score": 22.78
+        },
         {
           "date": "2026-12-02",
           "model_id": "kimi-k3-1-pro",
@@ -821,6 +887,11 @@
       "proprietary_velocity_pp_per_quarter": null,
       "open_weight_velocity_pp_per_quarter": null,
       "proprietary_envelope": [
+        {
+          "date": "2026-10-01",
+          "model_id": "claude-sonnet-4-6",
+          "score": 89.82
+        },
         {
           "date": "2026-10-15",
           "model_id": "claude-fable-5-1",

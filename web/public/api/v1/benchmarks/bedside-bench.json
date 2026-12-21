@@ -211,7 +211,7 @@
     "warning_chips": [],
     "rank": 13,
     "default_pool": "clean",
-    "n_scored": 9
+    "n_scored": 15
   },
   "bibtex": "@misc{bedside_bench_2026,\n  title = {Bedside Bench: Evaluating Clinical Reasoning and Safety Across 500 Physician-Authored Cases},\n  author = {Doximity Clinical AI Team},\n  year = {2026},\n  url = {https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench},\n}"
 }

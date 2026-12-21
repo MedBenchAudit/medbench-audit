@@ -72,7 +72,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/abs/2607.25485
-  notes: PatientAgentBench Table 5 aggregate rubric score (3.78/5.00 = 75.6%, 95% CI 75.2-76.2%, N=1,200).
+  notes: PatientAgentBench Table 5 aggregate rubric score (3.78/5.00 = 75.6%, 95%
+    CI 75.2-76.2%, N=1,200).
   evidence_tier: B
   sample_size_n: 1200
   eval_protocol:
@@ -96,8 +97,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/abs/2606.14697
-  notes: 'ClinHallu Table 14 (arXiv:2606.14697): AVG Acc=80.1%, H^V=25.8% (grounding_fabrication), H^K=4.0%
-    (critical_omission), H^R=2.3%.'
+  notes: 'ClinHallu Table 14 (arXiv:2606.14697): AVG Acc=80.1%, H^V=25.8% (grounding_fabrication),
+    H^K=4.0% (critical_omission), H^R=2.3%.'
   evidence_tier: B
   sample_size_n: 7031
   eval_protocol:
@@ -174,3 +175,51 @@ records:
   notes: Stanford ARISE MAST PhysicianBench verified Pass@1 (4.0%).
   evidence_tier: B
   sample_size_n: 100
+- benchmark_slug: chi-bench
+  raw_score: 12.5
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r2307
+  evaluated_at: '2026-04-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: actAVA.ai (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://actava.ai/benchmarks/leaderboards
+  notes: ClinicalBenchmarks rev 9310 mirror (12.5%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: B
+  sample_size_n: null
+- benchmark_slug: apex-1-gp
+  raw_score: 58.0
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r3026
+  evaluated_at: '2026-11-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Mercor (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.mercor.com/apex/apex-v1-leaderboard/general-practitioner-md/
+  notes: ClinicalBenchmarks rev 9310 mirror (58.0%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: B
+  sample_size_n: null

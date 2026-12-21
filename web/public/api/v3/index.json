@@ -1,5 +1,5 @@
 {
-  "schema_version": "3.2.0-rc.1",
+  "schema_version": "3.2.1-rc.1",
   "engine_version": "3.0.0",
   "live_build_version": "3.0.0",
   "data_as_of": "2026-12-20",
@@ -38,17 +38,17 @@
       }
     ]
   },
-  "registry_tree_sha256": "7a4cfacab2440839c6271353966e4bd7c97f822d6246a1f85dcaf82c27cf093e",
+  "registry_tree_sha256": "2444c7e8dc9f296431163a0cae35cd3cbf23e6cc28a44b2fd361856561803c3a",
   "counts": {
     "dim_models": 112,
     "dim_benchmarks": 38,
-    "fact_scores": 528,
+    "fact_scores": 648,
     "fact_claims_vs_replications": 8,
     "fact_failure_modes": 12,
-    "dim_source": 49,
+    "dim_source": 56,
     "fact_scores_open": 140,
-    "fact_scores_index": 388,
-    "fact_coverage_gap": 3742
+    "fact_scores_index": 508,
+    "fact_coverage_gap": 3631
   },
   "summary_counts": {
     "active_benchmarks_total": 38,
@@ -62,8 +62,8 @@
     "clean_pool_count": 22,
     "graveyard_count": 9,
     "models_total": 112,
-    "scores_total": 528,
-    "canonical_pairs_total": 514
+    "scores_total": 648,
+    "canonical_pairs_total": 625
   },
   "endpoints": {
     "index": "/api/v3/index.json",
@@ -118,32 +118,32 @@
     "notebook_ipynb": "/api/v3/reproducibility/medbench_audit_v3_reproduce.ipynb",
     "r_script": "/api/v3/reproducibility/medbench_audit_v3_reproduce.R"
   },
-  "sprint1_schema_version": "3.2.0-rc.1",
+  "sprint1_schema_version": "3.2.1-rc.1",
   "license_partition": {
-    "dim_source_count": 49,
+    "dim_source_count": 56,
     "open_cc_by_count": 140,
-    "attributed_index_only_count": 388,
+    "attributed_index_only_count": 508,
     "dua_gated_count": 0,
-    "total_scores": 528
+    "total_scores": 648
   },
   "sparsity_summary": {
     "n_models": 112,
     "n_active_benchmarks": 38,
     "n_scored_benchmarks": 35,
-    "canonical_observed_pairs": 514,
+    "canonical_observed_pairs": 625,
     "active_matrix_cells": 4256,
-    "active_gap_cells": 3742,
-    "active_density_pct": 12.08,
-    "active_sparsity_pct": 87.92,
+    "active_gap_cells": 3631,
+    "active_density_pct": 14.69,
+    "active_sparsity_pct": 85.31,
     "scored_matrix_cells": 3920,
-    "scored_gap_cells": 3406,
-    "scored_density_pct": 13.11,
-    "scored_sparsity_pct": 86.89,
+    "scored_gap_cells": 3295,
+    "scored_density_pct": 15.94,
+    "scored_sparsity_pct": 84.06,
     "missing_reason_counts": {
-      "model_deprecated_pre_suite": 34,
-      "model_newer_than_board": 153,
+      "model_deprecated_pre_suite": 33,
+      "model_newer_than_board": 150,
       "not_applicable": 623,
-      "not_run": 1687,
+      "not_run": 1580,
       "private_split": 419,
       "suite_retired": 490,
       "suite_unscored": 336

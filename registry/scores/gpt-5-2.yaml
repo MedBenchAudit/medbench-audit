@@ -118,3 +118,52 @@ records:
   notes: Stanford ARISE MAST PhysicianBench verified Pass@1 (17.0%).
   evidence_tier: B
   sample_size_n: 100
+- benchmark_slug: medxpertqa-mm
+  raw_score: 73.3
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r550
+  evaluated_at: '2026-12-20'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Hugging Face (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://huggingface.co/Qwen/Qwen3.5-397B-A17B
+  notes: ClinicalBenchmarks rev 9310 mirror (73.3; reportedBy=third_party; same_db_family_id=clinicalbenchmarks_shared_db).
+    Upstream measured date undisclosed; evaluated_at pinned to CB rev updated date.
+  evidence_tier: A
+  sample_size_n: null
+- benchmark_slug: apex-1-gp
+  raw_score: 61.9
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r3004
+  evaluated_at: '2026-11-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Mercor (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.mercor.com/apex/apex-v1-leaderboard/general-practitioner-md/
+  notes: ClinicalBenchmarks rev 9310 mirror (61.9%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: B
+  sample_size_n: null

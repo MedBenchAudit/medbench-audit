@@ -72,7 +72,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
-  notes: Fireworks SII RCM-Bench-1 verified score (94.15%) over 97 tasks x 3 runs (Anthropic).
+  notes: Fireworks SII RCM-Bench-1 verified score (94.15%) over 97 tasks x 3 runs
+    (Anthropic).
   evidence_tier: A
   sample_size_n: 97
 - benchmark_slug: realm-pathology
@@ -94,7 +95,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://www.micro1.ai/benchmark/realm-pathology
-  notes: micro1 REALM-Pathology mean reward (78.00% across 50 pathology tasks × 3 rollouts).
+  notes: micro1 REALM-Pathology mean reward (78.00% across 50 pathology tasks × 3
+    rollouts).
   evidence_tier: A
   sample_size_n: 50
 - benchmark_slug: chi-bench
@@ -116,7 +118,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://inclusionmed.ai/
-  notes: InclusionMed independent CHI-Bench run (Claude Code 2.1.123, effort=high, N=75).
+  notes: InclusionMed independent CHI-Bench run (Claude Code 2.1.123, effort=high,
+    N=75).
   evidence_tier: B
   sample_size_n: 75
   eval_protocol:
@@ -141,7 +144,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://inclusionmed.ai/
-  notes: InclusionMed independent PhysicianBench evaluation (N=100, harness=Official EHR Agent).
+  notes: InclusionMed independent PhysicianBench evaluation (N=100, harness=Official
+    EHR Agent).
   evidence_tier: B
   sample_size_n: 100
   pass_at_1: 62.0
@@ -169,6 +173,79 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://artificialanalysis.ai/evaluations/healthbench
-  notes: Artificial Analysis HealthBench Professional run (raw 69.22%, length-adjusted 57.75%).
+  notes: Artificial Analysis HealthBench Professional run (raw 69.22%, length-adjusted
+    57.75%).
   evidence_tier: B
   sample_size_n: 525
+- benchmark_slug: dayjob-healthcare
+  raw_score: 31.2
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r2589
+  evaluated_at: '2026-10-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Fireworks SII (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dayjob-healthcare
+  notes: ClinicalBenchmarks rev 9310 mirror (31.2; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: B
+  sample_size_n: null
+- benchmark_slug: apex-1-gp
+  raw_score: 73.7
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r2983
+  evaluated_at: '2026-11-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Mercor (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.mercor.com/apex/apex-v1-leaderboard/general-practitioner-md/
+  notes: ClinicalBenchmarks rev 9310 mirror (73.7%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: B
+  sample_size_n: null
+- benchmark_slug: mlcr-aa
+  raw_score: 15.6
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r2619
+  evaluated_at: '2026-11-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Artificial Analysis (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
+  notes: ClinicalBenchmarks rev 9310 mirror (15.6%; reportedBy=third_party; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: A
+  sample_size_n: null

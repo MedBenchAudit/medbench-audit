@@ -72,7 +72,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
-  notes: Fireworks SII RCM-Bench-1 verified score (91.24%) over 97 tasks x 3 runs (AWS Bedrock).
+  notes: Fireworks SII RCM-Bench-1 verified score (91.24%) over 97 tasks x 3 runs
+    (AWS Bedrock).
   evidence_tier: A
   sample_size_n: 97
 - benchmark_slug: healthbench-professional
@@ -118,7 +119,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/abs/2607.25485
-  notes: PatientAgentBench Table 5 aggregate rubric score (4.2/5.00 = 84.0%, 95% CI 83.4-84.4%, N=1,200).
+  notes: PatientAgentBench Table 5 aggregate rubric score (4.2/5.00 = 84.0%, 95% CI
+    83.4-84.4%, N=1,200).
   evidence_tier: B
   sample_size_n: 1200
   eval_protocol:
@@ -165,3 +167,75 @@ records:
   notes: Stanford ARISE MAST PhysicianBench verified Pass@1 (24.0%).
   evidence_tier: B
   sample_size_n: 100
+- benchmark_slug: chi-bench
+  raw_score: 20.0
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r327
+  evaluated_at: '2026-07-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: actAVA.ai (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://actava.ai/benchmarks/leaderboards
+  notes: ClinicalBenchmarks rev 9310 mirror (20.0%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: B
+  sample_size_n: null
+- benchmark_slug: dayjob-healthcare
+  raw_score: 2.8
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r2963
+  evaluated_at: '2026-11-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Surge AI (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://surgehq.ai/benchmarks/dayjob-healthcare
+  notes: ClinicalBenchmarks rev 9310 mirror (2.8%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: B
+  sample_size_n: null
+- benchmark_slug: apex-1-gp
+  raw_score: 63.9
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r2996
+  evaluated_at: '2026-11-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Mercor (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.mercor.com/apex/apex-v1-leaderboard/general-practitioner-md/
+  notes: ClinicalBenchmarks rev 9310 mirror (63.9%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: B
+  sample_size_n: null

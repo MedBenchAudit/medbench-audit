@@ -94,8 +94,8 @@
     "tencent-hy4-flash"
   ],
   "models_removed": [],
-  "score_delta": 328,
-  "open_weight_ranked_delta": 10,
+  "score_delta": 448,
+  "open_weight_ranked_delta": 13,
   "claims_vs_replications_added": 8,
   "min_vertex_cut_delta": 0,
   "totals": {
@@ -110,8 +110,8 @@
     "current": {
       "benchmarks": 38,
       "models": 112,
-      "scores": 528,
-      "open_weight_ranked": 17,
+      "scores": 648,
+      "open_weight_ranked": 20,
       "claims_vs_replications": 8,
       "min_vertex_cut": 2
     }

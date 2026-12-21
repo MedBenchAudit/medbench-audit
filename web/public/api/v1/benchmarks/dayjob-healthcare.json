@@ -208,7 +208,7 @@
     "warning_chips": [],
     "rank": 11,
     "default_pool": "clean",
-    "n_scored": 2
+    "n_scored": 36
   },
   "bibtex": "@misc{dayjob_healthcare_2026,\n  title = {DAYJOB: A Benchmark for Long-Horizon Professional Work},\n  author = {Stephanie Finley and Liudas Panavas and Thomas Mikkelson and Cam Hinton and et al.},\n  year = {2026},\n  eprint = {2610.01306},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.01306},\n}"
 }

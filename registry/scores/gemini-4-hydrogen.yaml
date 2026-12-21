@@ -20,7 +20,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
-  notes: Fireworks SII RCM-Bench-1 verified score (92.91%) over 97 tasks x 3 runs (Google Vertex).
+  notes: Fireworks SII RCM-Bench-1 verified score (92.91%) over 97 tasks x 3 runs
+    (Google Vertex).
   evidence_tier: A
   sample_size_n: 97
   inference_provider: fireworks
@@ -43,7 +44,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://www.micro1.ai/benchmark/realm-pathology
-  notes: micro1 REALM-Pathology mean reward (79.16% across 50 pathology tasks × 3 rollouts).
+  notes: micro1 REALM-Pathology mean reward (79.16% across 50 pathology tasks × 3
+    rollouts).
   evidence_tier: A
   sample_size_n: 50
 - benchmark_slug: mlcr-aa
@@ -90,6 +92,55 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://artificialanalysis.ai/evaluations/healthbench
-  notes: Artificial Analysis HealthBench Professional run (raw 71.38%, length-adjusted 60.56%).
+  notes: Artificial Analysis HealthBench Professional run (raw 71.38%, length-adjusted
+    60.56%).
   evidence_tier: B
   sample_size_n: 525
+- benchmark_slug: dayjob-healthcare
+  raw_score: 24.0
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r2764
+  evaluated_at: '2026-11-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Surge AI (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://surgehq.ai/benchmarks/dayjob-healthcare
+  notes: ClinicalBenchmarks rev 9310 mirror (24%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: B
+  sample_size_n: null
+- benchmark_slug: apex-1-gp
+  raw_score: 73.6
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r2984
+  evaluated_at: '2026-11-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Mercor (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.mercor.com/apex/apex-v1-leaderboard/general-practitioner-md/
+  notes: ClinicalBenchmarks rev 9310 mirror (73.6%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: B
+  sample_size_n: null

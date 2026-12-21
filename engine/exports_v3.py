@@ -2491,7 +2491,7 @@ def write_v3_outputs(
     _write_json(v3_dir / "coverage_gaps.json", coverage_gaps)
     _write_json(v3_dir / "frontier_velocity.json", frontier_velocity)
     _write_json(v3_dir / "openapi.json", openapi_spec)
-    index_payload["schema_version"] = "3.2.0-rc.1"
+    index_payload["schema_version"] = "3.2.1-rc.1"
     if (warehouse_dir / "dim_aims_packages.parquet").exists():
         index_payload["warehouse_parquet"]["dim_aims_packages"] = (
             "/api/v3/warehouse/dim_aims_packages.parquet"

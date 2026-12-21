@@ -3,10 +3,10 @@
 > Open-science, third-party sourced medical AI benchmark integrity observatory.
 
 - Release Archive: v3.0.0 (DOI: https://doi.org/10.5281/zenodo.25448287 · Concept DOI: https://doi.org/10.5281/zenodo.25037360)
-- Live Schema Build: 3.2.0-rc.1 | Snapshot: 2026-12-20 | Tree SHA-256: 7a4cfacab2440839c6271353966e4bd7c97f822d6246a1f85dcaf82c27cf093e
-- Coverage: 38 active benchmarks (35 scored), 112 models, 528 score records (514 canonical pairs)
-- Sparsity (Scored Canonical Frame): 514 / 3920 (13.11% dense / 86.89% sparse)
-- License Partition: 140 OPEN_CC_BY (`fact_scores_open.parquet`) + 388 ATTRIBUTED_INDEX_ONLY (`fact_scores_index.parquet`)
+- Live Schema Build: 3.2.1-rc.1 | Snapshot: 2026-12-20 | Tree SHA-256: 2444c7e8dc9f296431163a0cae35cd3cbf23e6cc28a44b2fd361856561803c3a
+- Coverage: 38 active benchmarks (35 scored), 112 models, 648 score records (625 canonical pairs)
+- Sparsity (Scored Canonical Frame): 625 / 3920 (15.94% dense / 84.06% sparse)
+- License Partition: 140 OPEN_CC_BY (`fact_scores_open.parquet`) + 508 ATTRIBUTED_INDEX_ONLY (`fact_scores_index.parquet`)
 
 ## Key Machine-Readable Endpoints
 - API v3 Index: https://medbenchaudit.org/api/v3/index.json

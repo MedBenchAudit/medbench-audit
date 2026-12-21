@@ -74,9 +74,9 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/abs/2605.02240
-  notes: 'PhysicianBench Table 2 (arXiv:2605.02240): Pass@1=27.7% (SE 1.5), Pass^3=13.0%, avg 39.8 turns.
-    Failure modes weighted by Table 4 Action Execution (output gap) and Clinical Reasoning shares * (1
-    - Pass@1).'
+  notes: 'PhysicianBench Table 2 (arXiv:2605.02240): Pass@1=27.7% (SE 1.5), Pass^3=13.0%,
+    avg 39.8 turns. Failure modes weighted by Table 4 Action Execution (output gap)
+    and Clinical Reasoning shares * (1 - Pass@1).'
   evidence_tier: A
   sample_size_n: 100
   pass_at_1: 27.7
@@ -111,7 +111,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/abs/2607.25485
-  notes: PatientAgentBench Table 5 aggregate rubric score (4.16/5.00 = 83.2%, 95% CI 82.8-83.6%, N=1,200).
+  notes: PatientAgentBench Table 5 aggregate rubric score (4.16/5.00 = 83.2%, 95%
+    CI 82.8-83.6%, N=1,200).
   evidence_tier: B
   sample_size_n: 1200
   eval_protocol:
@@ -334,3 +335,51 @@ records:
   notes: Stanford ARISE MAST MedAgentBench v2 verified FHIR task accuracy (64.7%).
   evidence_tier: B
   sample_size_n: 300
+- benchmark_slug: chi-bench
+  raw_score: 16.0
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_codex
+  evaluated_at: '2026-04-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: actAVA.ai (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://actava.ai/benchmarks/leaderboards
+  notes: ClinicalBenchmarks rev 9310 mirror (16.0%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: B
+  sample_size_n: null
+- benchmark_slug: apex-1-gp
+  raw_score: 58.0
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r3025
+  evaluated_at: '2026-11-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Mercor (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.mercor.com/apex/apex-v1-leaderboard/general-practitioner-md/
+  notes: ClinicalBenchmarks rev 9310 mirror (58.0%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: B
+  sample_size_n: null

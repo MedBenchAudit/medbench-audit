@@ -98,7 +98,7 @@ def test_real_registry_tiers_and_end_to_end_build(tmp_path: Path) -> None:
     assert len(reg.benchmarks) == 38
     assert len(reg.backlog_benchmarks) == 26
     assert len(reg.models) == 112
-    assert len(reg.scores) == 528
+    assert len(reg.scores) == 648
     assert len(reg.discrepancies) == 6
     assert len(reg.disputes) == 0
     assert len(reg.claims_vs_replications) == 8

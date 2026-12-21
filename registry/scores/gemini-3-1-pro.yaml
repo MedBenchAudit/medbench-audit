@@ -72,9 +72,9 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/abs/2605.02240
-  notes: 'PhysicianBench Table 2 (arXiv:2605.02240): Pass@1=6.0% (SE 1.0), Pass^3=3.0%, avg 30.4 turns.
-    Failure modes weighted by Table 4 Action Execution (output gap) and Clinical Reasoning shares * (1
-    - Pass@1).'
+  notes: 'PhysicianBench Table 2 (arXiv:2605.02240): Pass@1=6.0% (SE 1.0), Pass^3=3.0%,
+    avg 30.4 turns. Failure modes weighted by Table 4 Action Execution (output gap)
+    and Clinical Reasoning shares * (1 - Pass@1).'
   evidence_tier: A
   sample_size_n: 100
   pass_at_1: 6.0
@@ -109,7 +109,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/abs/2607.25485
-  notes: PatientAgentBench Table 5 aggregate rubric score (3.71/5.00 = 74.2%, 95% CI 73.8-74.6%, N=1,200).
+  notes: PatientAgentBench Table 5 aggregate rubric score (3.71/5.00 = 74.2%, 95%
+    CI 73.8-74.6%, N=1,200).
   evidence_tier: B
   sample_size_n: 1200
   eval_protocol:
@@ -132,7 +133,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://medhelm.org/
-  notes: Stanford MedHELM v6.0.0 verified mean win rate (0.586) for Gemini 3.1 Pro (Preview).
+  notes: Stanford MedHELM v6.0.0 verified mean win rate (0.586) for Gemini 3.1 Pro
+    (Preview).
   evidence_tier: B
   sample_size_n: 121
 - benchmark_slug: medagentbench-v2
@@ -179,3 +181,51 @@ records:
   notes: Vals AI MedQA USMLE verified leaderboard run (96.10%).
   evidence_tier: B
   sample_size_n: 1273
+- benchmark_slug: dayjob-healthcare
+  raw_score: 0.4
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r2972
+  evaluated_at: '2026-11-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Surge AI (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://surgehq.ai/benchmarks/dayjob-healthcare
+  notes: ClinicalBenchmarks rev 9310 mirror (0.4%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: B
+  sample_size_n: null
+- benchmark_slug: apex-1-gp
+  raw_score: 56.6
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r3028
+  evaluated_at: '2026-11-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Mercor (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.mercor.com/apex/apex-v1-leaderboard/general-practitioner-md/
+  notes: ClinicalBenchmarks rev 9310 mirror (56.6%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: B
+  sample_size_n: null

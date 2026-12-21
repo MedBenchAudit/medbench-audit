@@ -216,7 +216,7 @@
     "warning_chips": [],
     "rank": 10,
     "default_pool": "clean",
-    "n_scored": 9
+    "n_scored": 49
   },
   "bibtex": "@misc{apex_1_gp_2026,\n  title = {APEX-1: General Practitioner (MD) Clinical Benchmark},\n  author = {Mercor Research Team},\n  year = {2026},\n  url = {https://www.mercor.com/apex/methodology/},\n}"
 }

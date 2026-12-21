@@ -40,8 +40,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthbench-professional
-  notes: Fireworks SII HealthBench Professional score (57.56%, 95% CI 53.80–61.32%) for Kimi K3.1 Pro
-    across 3 complete 4,200-response runs.
+  notes: Fireworks SII HealthBench Professional score (57.56%, 95% CI 53.80–61.32%)
+    for Kimi K3.1 Pro across 3 complete 4,200-response runs.
   evaluator_org: Fireworks SII
   latency_sec_median: null
   cost_per_task_usd: null
@@ -65,8 +65,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthadminbench
-  notes: Kinetic Systems / Fireworks SII HealthAdminBench strict task success rate (40.25%, 95% CI 33.09–47.41%)
-    for Kimi K3.1 Pro across 135 tasks × 3 runs.
+  notes: Kinetic Systems / Fireworks SII HealthAdminBench strict task success rate
+    (40.25%, 95% CI 33.09–47.41%) for Kimi K3.1 Pro across 135 tasks × 3 runs.
   evaluator_org: Fireworks SII
   latency_sec_median: 742.93
   cost_per_task_usd: 0.7915
@@ -88,8 +88,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://www.micro1.ai/benchmark/realm-pathology
-  notes: micro1 RealmPathology mean reward score (73.3%; Best@3 78.6%) for Kimi K3.1 Pro across 50 pathology
-    tasks × 3 rollouts.
+  notes: micro1 RealmPathology mean reward score (73.3%; Best@3 78.6%) for Kimi K3.1
+    Pro across 50 pathology tasks × 3 rollouts.
   evaluator_org: micro1
   latency_sec_median: null
   cost_per_task_usd: null
@@ -111,8 +111,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/bedside-bench
-  notes: Doximity Bedside Bench macro mean score (91.46%; runs 91.1, 91.2, 92.0) for Kimi K3.1 Pro across
-    500 cases × 3 runs on Fireworks SII.
+  notes: Doximity Bedside Bench macro mean score (91.46%; runs 91.1, 91.2, 92.0) for
+    Kimi K3.1 Pro across 500 cases × 3 runs on Fireworks SII.
   evaluator_org: Fireworks SII
   latency_sec_median: null
   cost_per_task_usd: null
@@ -159,7 +159,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://inclusionmed.ai/
-  notes: InclusionMed independent CHI-Bench run (Claude Code 2.1.123, effort=high, N=75).
+  notes: InclusionMed independent CHI-Bench run (Claude Code 2.1.123, effort=high,
+    N=75).
   evidence_tier: B
   sample_size_n: 75
   eval_protocol:
@@ -184,10 +185,83 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://inclusionmed.ai/
-  notes: InclusionMed independent PhysicianBench evaluation (N=100, harness=Official EHR Agent).
+  notes: InclusionMed independent PhysicianBench evaluation (N=100, harness=Official
+    EHR Agent).
   evidence_tier: B
   sample_size_n: 100
   pass_at_1: 41.0
   eval_protocol:
     reasoning_effort: high
     scaffold_type: fhir_agent
+- benchmark_slug: medxpertqa-mm
+  raw_score: 77.6
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r3110
+  evaluated_at: '2026-11-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Hugging Face (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://huggingface.co/inclusionAI/LingSante-3.1-air-VL
+  notes: ClinicalBenchmarks rev 9310 mirror (77.60; reportedBy=third_party; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: A
+  sample_size_n: null
+- benchmark_slug: dayjob-healthcare
+  raw_score: 8.8
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r2954
+  evaluated_at: '2026-11-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Surge AI (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://surgehq.ai/benchmarks/dayjob-healthcare
+  notes: ClinicalBenchmarks rev 9310 mirror (8.8%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: B
+  sample_size_n: null
+- benchmark_slug: apex-1-gp
+  raw_score: 61.1
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r3011
+  evaluated_at: '2026-11-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Mercor (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.mercor.com/apex/apex-v1-leaderboard/general-practitioner-md/
+  notes: ClinicalBenchmarks rev 9310 mirror (61.1%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: B
+  sample_size_n: null

@@ -498,6 +498,22 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Optional JSON output path for verified ClinicalBenchmarks snapshot",
     )
+    p_cb.add_argument(
+        "--input-json",
+        type=Path,
+        default=None,
+        help="Optional cached ClinicalBenchmarks JSON snapshot (skips network fetch)",
+    )
+    p_cb.add_argument(
+        "--merge",
+        action="store_true",
+        help="Merge verified non-duplicate rows into existing registry/scores/*.yaml files",
+    )
+    p_cb.add_argument(
+        "--write",
+        action="store_true",
+        help="Persist merged YAML changes (default is dry-run when --merge is set)",
+    )
     p_cb.add_argument("--timeout", type=int, default=25)
 
     p_aims = sub.add_parser(
@@ -627,15 +643,37 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 0
     if args.command == "ingest-clinicalbenchmarks":
-        from engine.importers import ingest_clinicalbenchmarks
+        import json as _json
 
-        res = ingest_clinicalbenchmarks(out_json=args.out, timeout=args.timeout)
+        from engine.importers import (
+            ingest_clinicalbenchmarks,
+            merge_clinicalbenchmarks_into_registry,
+        )
+
+        if args.input_json is not None:
+            res = _json.loads(args.input_json.read_text(encoding="utf-8"))
+        else:
+            res = ingest_clinicalbenchmarks(out_json=args.out, timeout=args.timeout)
         print(
             f"CLINICALBENCHMARKS: {res['boards_scanned']} boards | "
             f"{res['kept_rows_total']} kept | {res['stripped_self_reports_total']} stripped | "
             f"open={res['upstream_open_cc_by_rows']} "
             f"index={res['upstream_attributed_index_only_rows']}"
         )
+        if args.merge:
+            mres = merge_clinicalbenchmarks_into_registry(
+                cb_report=res,
+                registry_dir=args.registry,
+                dry_run=not args.write,
+            )
+            mode = "DRY-RUN MERGE" if mres["dry_run"] else "MERGED"
+            print(
+                f"{mode}: +{mres['merged_rows_total']} rows "
+                f"({mres['merged_unique_new_pairs']} unique pairs, "
+                f"open={mres['merged_open_cc_by']}, "
+                f"index={mres['merged_attributed_index_only']}) "
+                f"across {mres['models_affected']} models"
+            )
         return 0
     if args.command == "ingest-aims-parquet":
         from engine.importers import ingest_aims_packages

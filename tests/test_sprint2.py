@@ -175,7 +175,7 @@ def test_scaffold_isolation_gate_and_self_report_filter() -> None:
 
 def test_sprint2_artifacts_present_and_consistent() -> None:
     idx = json.loads((V3_DIR / "index.json").read_text(encoding="utf-8"))
-    assert idx["schema_version"] == "3.2.0-rc.1"
+    assert idx["schema_version"] == "3.2.1-rc.1"
     assert idx["endpoints"]["clean_core"] == "/api/v3/clean_core.json"
 
     cc = json.loads((V3_DIR / "clean_core.json").read_text(encoding="utf-8"))
@@ -192,3 +192,20 @@ def test_sprint2_artifacts_present_and_consistent() -> None:
     aims = pq.read_table(WH_DIR / "dim_aims_packages.parquet").to_pylist()
     assert len(aims) >= 200
     assert any(r["is_clinical_candidate"] for r in aims)
+
+    # Verify CB alias resolver, secondary host blocklist, and same_db_family_id tagging
+    from engine.importers.clinicalbenchmarks import _is_blocked_secondary_host, resolve_model_id
+
+    mids = {"claude-opus-4-6", "tencent-hy4-flash", "qwen3-8-max"}
+    assert resolve_model_id("claude-opus-4.6", mids) == "claude-opus-4-6"
+    assert resolve_model_id("hy4-flash", mids) == "tencent-hy4-flash"
+    assert resolve_model_id("qwen-3.8-max", mids) == "qwen3-8-max"
+    assert resolve_model_id("unknown-model-x", mids) is None
+    assert _is_blocked_secondary_host("https://x.com/foo/status/1") is True
+    assert _is_blocked_secondary_host("https://www.mercor.com/apex") is False
+
+    ds = pq.read_table(WH_DIR / "dim_source.parquet").to_pylist()
+    assert any(r["same_db_family_id"] == "clinicalbenchmarks_shared_db" for r in ds)
+    f_open = pq.read_table(WH_DIR / "fact_scores_open.parquet").to_pylist()
+    assert len(f_open) == 140
+    assert all(r.get("inference_provider") != "clinicalbenchmarks_shared_db" for r in f_open)

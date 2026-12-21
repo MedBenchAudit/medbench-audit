@@ -3,11 +3,13 @@ import { useEffect, useState } from 'react';
 interface ViewStats {
   label: string;
   n_models: number;
+  n_tracked_models?: number;
   n_benchmarks: number;
   observed_pairs: number;
   total_cells: number;
   density_pct: number;
   imputation_used: boolean;
+  scope_note?: string;
   diagnostics: {
     is_connected: boolean;
     fiedler_lambda2: number;
@@ -19,6 +21,15 @@ interface ViewStats {
 
 interface CleanCorePayload {
   schema_version: string;
+  tracked_active_frame?: {
+    label: string;
+    n_models: number;
+    n_active_benchmarks: number;
+    n_benchmarks: number;
+    observed_pairs: number;
+    total_cells: number;
+    density_pct: number;
+  };
   global_archive: ViewStats;
   frontier_clean_core: ViewStats;
 }
@@ -58,6 +69,15 @@ export default function CleanCoreToggle() {
             cut={active.diagnostics.min_vertex_cut} · λ₂={active.diagnostics.fiedler_lambda2.toFixed(4)}
           </span>
         </p>
+        {data.tracked_active_frame && (
+          <p className="tnum text-[11px] text-[#5A6F7B] dark:text-slate-400">
+            Tracked Active Frame: {data.tracked_active_frame.n_models} models ×{' '}
+            {data.tracked_active_frame.n_benchmarks} scored ({data.tracked_active_frame.n_active_benchmarks}{' '}
+            active) · {data.tracked_active_frame.observed_pairs}/{data.tracked_active_frame.total_cells} (
+            {data.tracked_active_frame.density_pct.toFixed(1)}% dense)
+            {active.scope_note ? ` · ${active.scope_note}` : ''}
+          </p>
+        )}
       </div>
       <div className="inline-flex shrink-0 rounded-xl border border-[#DCE5E6] bg-[#F4F8F8] p-1 dark:border-slate-700 dark:bg-[#0B151E]">
         <button

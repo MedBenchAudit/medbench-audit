@@ -74,7 +74,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
-  notes: Fireworks SII RCM-Bench-1 verified score (70.23%) over 97 tasks x 3 runs (AWS Bedrock).
+  notes: Fireworks SII RCM-Bench-1 verified score (70.23%) over 97 tasks x 3 runs
+    (AWS Bedrock).
   evidence_tier: A
   sample_size_n: 97
 - benchmark_slug: patientagentbench
@@ -96,7 +97,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/abs/2607.25485
-  notes: PatientAgentBench Table 5 aggregate rubric score (3.63/5.00 = 72.6%, 95% CI 72.0-73.0%, N=1,200).
+  notes: PatientAgentBench Table 5 aggregate rubric score (3.63/5.00 = 72.6%, 95%
+    CI 72.0-73.0%, N=1,200).
   evidence_tier: B
   sample_size_n: 1200
   eval_protocol:
@@ -143,3 +145,27 @@ records:
   notes: Stanford ARISE MAST PhysicianBench verified Pass@1 (6.0%).
   evidence_tier: B
   sample_size_n: 100
+- benchmark_slug: chi-bench
+  raw_score: 6.2
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r2315
+  evaluated_at: '2026-04-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: actAVA.ai (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://actava.ai/benchmarks/leaderboards
+  notes: ClinicalBenchmarks rev 9310 mirror (6.2%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: B
+  sample_size_n: null

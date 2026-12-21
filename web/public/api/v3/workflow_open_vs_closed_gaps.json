@@ -7,24 +7,24 @@
       "clinical_domain": "clinical_reasoning_diagnosis",
       "n_benchmarks": 12,
       "n_paired_benchmarks": 10,
-      "median_gap_pp": 9.03,
-      "open_weight_parity_count": 2,
+      "median_gap_pp": 7.46,
+      "open_weight_parity_count": 3,
       "benchmarks": [
         {
           "benchmark_slug": "apex-1-gp",
           "benchmark_name": "APEX-1 GP",
           "metric_family": "rubric_score",
           "best_proprietary": {
-            "model_id": "claude-opus-5-5",
-            "model_name": "Claude Opus 5.5",
-            "score": 73.04
+            "model_id": "gemini-4-neon",
+            "model_name": "Gemini 4 Neon",
+            "score": 76.8
           },
           "best_open_weight": {
-            "model_id": "kimi-k3",
-            "model_name": "Kimi K3",
-            "score": 64.35
+            "model_id": "muse-spark-open",
+            "model_name": "Muse Spark Open",
+            "score": 75.8
           },
-          "gap_pp": 8.69,
+          "gap_pp": 1.0,
           "mde_80_pp": null,
           "exceeds_binomial_mde": null
         },
@@ -219,8 +219,8 @@
     {
       "clinical_domain": "documentation_billing_ops",
       "n_benchmarks": 5,
-      "n_paired_benchmarks": 4,
-      "median_gap_pp": 8.71,
+      "n_paired_benchmarks": 5,
+      "median_gap_pp": 12.26,
       "open_weight_parity_count": 1,
       "benchmarks": [
         {
@@ -228,14 +228,18 @@
           "benchmark_name": "DayJob Healthcare",
           "metric_family": "binomial_proportion",
           "best_proprietary": {
-            "model_id": "claude-opus-5-5",
-            "model_name": "Claude Opus 5.5",
-            "score": 25.2
+            "model_id": "gemini-helium",
+            "model_name": "Gemini Helium",
+            "score": 48.7
           },
-          "best_open_weight": null,
-          "gap_pp": null,
+          "best_open_weight": {
+            "model_id": "inkling-2-small",
+            "model_name": "Inkling 2 Small",
+            "score": 15.3
+          },
+          "gap_pp": 33.4,
           "mde_80_pp": 28.0159,
-          "exceeds_binomial_mde": null
+          "exceeds_binomial_mde": true
         },
         {
           "benchmark_slug": "healthadminbench",
@@ -315,8 +319,8 @@
       "clinical_domain": "agentic_ehr_fhir",
       "n_benchmarks": 6,
       "n_paired_benchmarks": 6,
-      "median_gap_pp": 2.33,
-      "open_weight_parity_count": 3,
+      "median_gap_pp": 5.35,
+      "open_weight_parity_count": 2,
       "benchmarks": [
         {
           "benchmark_slug": "agentclinic",
@@ -359,18 +363,18 @@
           "benchmark_name": "CHI-Bench",
           "metric_family": "binomial_proportion",
           "best_proprietary": {
-            "model_id": "claude-fable-5-1",
-            "model_name": "Claude Fable 5.1",
-            "score": 25.33
+            "model_id": "claude-opus-5",
+            "model_name": "Claude Opus 5",
+            "score": 54.7
           },
           "best_open_weight": {
             "model_id": "lingsante-3-1-flash",
             "model_name": "LingSante-3.1-flash",
             "score": 26.22
           },
-          "gap_pp": -0.89,
+          "gap_pp": 28.48,
           "mde_80_pp": 22.8748,
-          "exceeds_binomial_mde": false
+          "exceeds_binomial_mde": true
         },
         {
           "benchmark_slug": "fhir-agentbench",
@@ -509,16 +513,16 @@
           "benchmark_name": "MedXpertQA (MM)",
           "metric_family": "binomial_proportion",
           "best_proprietary": {
-            "model_id": "gpt-6-2-sol",
-            "model_name": "GPT-6.2 Sol",
-            "score": 61.31
+            "model_id": "gemini-3-8-flash",
+            "model_name": "Gemini 3.8 Flash",
+            "score": 86.5
           },
           "best_open_weight": {
-            "model_id": "lingsante-3-1-air-vl",
-            "model_name": "LingSante-3.1-air-VL",
-            "score": 46.04
+            "model_id": "kimi-k3-1-pro",
+            "model_name": "Kimi K3.1 Pro",
+            "score": 77.6
           },
-          "gap_pp": 15.27,
+          "gap_pp": 8.9,
           "mde_80_pp": 4.4297,
           "exceeds_binomial_mde": true
         },

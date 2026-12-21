@@ -205,7 +205,7 @@
     "warning_chips": [],
     "rank": 8,
     "default_pool": "clean",
-    "n_scored": 24
+    "n_scored": 25
   },
   "bibtex": "@misc{commure_rcm_bench_1_2026,\n  title = {RCM-Bench-1: Healthcare Revenue Cycle Management Agent Benchmark},\n  author = {Commure Engineering and Fireworks AI},\n  year = {2026},\n  booktitle = {Fireworks Specialized Intelligence Index},\n  url = {https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1},\n}"
 }

@@ -17,8 +17,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/html/2507.05201v3
-  notes: AgentClinic-MedQA accuracy (65.8%; MIMIC OOD 50.6%) reported in MedGemma Technical Report Table
-    11.
+  notes: AgentClinic-MedQA accuracy (65.8%; MIMIC OOD 50.6%) reported in MedGemma
+    Technical Report Table 11.
   evaluator_org: Google
   latency_sec_median: null
   cost_per_task_usd: null
@@ -40,7 +40,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/abs/2505.08775
-  notes: Full HealthBench score (60%) for OpenAI o3 in original HealthBench paper (arXiv:2505.08775).
+  notes: Full HealthBench score (60%) for OpenAI o3 in original HealthBench paper
+    (arXiv:2505.08775).
   evaluator_org: OpenAI
   latency_sec_median: null
   cost_per_task_usd: null
@@ -64,7 +65,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://cdn.openai.com/gpt-5-system-card.pdf
-  notes: HealthBench Hard score (31.6%) for OpenAI o3 in OpenAI GPT-5 System Card (rounded to 32% in arXiv:2505.08775).
+  notes: HealthBench Hard score (31.6%) for OpenAI o3 in OpenAI GPT-5 System Card
+    (rounded to 32% in arXiv:2505.08775).
   evaluator_org: OpenAI
   latency_sec_median: null
   cost_per_task_usd: null
@@ -88,7 +90,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/html/2507.05201v3
-  notes: MedMCQA accuracy (83.3%) for full o3 reported in MedGemma Technical Report Table 3.
+  notes: MedMCQA accuracy (83.3%) for full o3 reported in MedGemma Technical Report
+    Table 3.
   evaluator_org: Google
   latency_sec_median: null
   cost_per_task_usd: null
@@ -110,7 +113,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/html/2507.05201v3
-  notes: MedQA accuracy (93.3%) for full o3 reported in MedGemma Technical Report Table 3.
+  notes: MedQA accuracy (93.3%) for full o3 reported in MedGemma Technical Report
+    Table 3.
   evaluator_org: Google
   latency_sec_median: null
   cost_per_task_usd: null
@@ -132,8 +136,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/html/2507.05201v3
-  notes: MMLU Professional Medicine accuracy (96.0%) for full o3 reported in MedGemma Technical Report
-    Table 3.
+  notes: MMLU Professional Medicine accuracy (96.0%) for full o3 reported in MedGemma
+    Technical Report Table 3.
   evaluator_org: Google
   latency_sec_median: null
   cost_per_task_usd: null
@@ -155,7 +159,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/html/2507.05201v3
-  notes: PubMedQA accuracy (80.0%) for full o3 reported in MedGemma Technical Report Table 3.
+  notes: PubMedQA accuracy (80.0%) for full o3 reported in MedGemma Technical Report
+    Table 3.
   evaluator_org: Google
   latency_sec_median: null
   cost_per_task_usd: null
@@ -213,3 +218,27 @@ records:
   notes: Vals AI medcode verified leaderboard run (47.29%).
   evidence_tier: B
   sample_size_n: 165
+- benchmark_slug: apex-1-gp
+  raw_score: 59.1
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r3020
+  evaluated_at: '2026-11-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Mercor (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://www.mercor.com/apex/apex-v1-leaderboard/general-practitioner-md/
+  notes: ClinicalBenchmarks rev 9310 mirror (59.1%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: B
+  sample_size_n: null

@@ -17,7 +17,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://arxiv.org/abs/2604.27470
-  notes: HealthBench Professional score (57.7%) — top open-weight model on Fireworks SII (Dec 2026 snapshot).
+  notes: HealthBench Professional score (57.7%) — top open-weight model on Fireworks
+    SII (Dec 2026 snapshot).
   evaluator_org: Fireworks SII
   latency_sec_median: null
   cost_per_task_usd: null
@@ -64,8 +65,9 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dermatology
-  notes: Protege Dermatology headline image-only free-response accuracy (14.22%, 95% CI 11.71–16.73%;
-    39.61% with clinical context) for self-hosted NVFP4 Inkling 2 Small over 504 cases × 3 runs.
+  notes: Protege Dermatology headline image-only free-response accuracy (14.22%, 95%
+    CI 11.71–16.73%; 39.61% with clinical context) for self-hosted NVFP4 Inkling 2
+    Small over 504 cases × 3 runs.
   evaluator_org: Fireworks SII
   latency_sec_median: null
   cost_per_task_usd: null
@@ -142,6 +144,31 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/disease-odyssey
-  notes: Protege Disease Odyssey free-response accuracy (55.60%; MCQ=86.59%) on Fireworks SII.
+  notes: Protege Disease Odyssey free-response accuracy (55.60%; MCQ=86.59%) on Fireworks
+    SII.
   evidence_tier: A
   sample_size_n: 256
+- benchmark_slug: dayjob-healthcare
+  raw_score: 15.3
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r2778
+  evaluated_at: '2026-12-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Surge AI (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://surgehq.ai/benchmarks/dayjob-healthcare
+  notes: ClinicalBenchmarks rev 9310 mirror (15.3%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: B
+  sample_size_n: null

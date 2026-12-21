@@ -94,7 +94,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/disease-odyssey
-  notes: Protege Disease Odyssey free-response accuracy (67.84%; MCQ=92.84%) on Fireworks SII.
+  notes: Protege Disease Odyssey free-response accuracy (67.84%; MCQ=92.84%) on Fireworks
+    SII.
   evidence_tier: A
   sample_size_n: 256
 - benchmark_slug: rcm-bench-1
@@ -116,7 +117,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/healthcare/healthcare-operations/rcm-bench-1
-  notes: Fireworks SII RCM-Bench-1 verified score (88.16%) over 97 tasks x 3 runs (xAI).
+  notes: Fireworks SII RCM-Bench-1 verified score (88.16%) over 97 tasks x 3 runs
+    (xAI).
   evidence_tier: A
   sample_size_n: 97
 - benchmark_slug: realm-pathology
@@ -138,7 +140,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://www.micro1.ai/benchmark/realm-pathology
-  notes: micro1 REALM-Pathology mean reward (73.07% across 50 pathology tasks × 3 rollouts).
+  notes: micro1 REALM-Pathology mean reward (73.07% across 50 pathology tasks × 3
+    rollouts).
   evidence_tier: A
   sample_size_n: 50
 - benchmark_slug: healthadminbench
@@ -182,7 +185,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/apex-1-general-practitioner
-  notes: Mercor APEX-1 General Practitioner (59.16%, 100 cases × 4 runs) on Fireworks SII.
+  notes: Mercor APEX-1 General Practitioner (59.16%, 100 cases × 4 runs) on Fireworks
+    SII.
   evidence_tier: A
   sample_size_n: 100
 - benchmark_slug: protege-dermatology
@@ -226,7 +230,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://inclusionmed.ai/
-  notes: InclusionMed independent CHI-Bench run (Claude Code 2.1.123, effort=high, N=75).
+  notes: InclusionMed independent CHI-Bench run (Claude Code 2.1.123, effort=high,
+    N=75).
   evidence_tier: B
   sample_size_n: 75
   eval_protocol:
@@ -251,7 +256,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://inclusionmed.ai/
-  notes: InclusionMed independent PhysicianBench evaluation (N=100, harness=Official EHR Agent).
+  notes: InclusionMed independent PhysicianBench evaluation (N=100, harness=Official
+    EHR Agent).
   evidence_tier: B
   sample_size_n: 100
   pass_at_1: 47.0
@@ -302,6 +308,31 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://artificialanalysis.ai/evaluations/healthbench
-  notes: Artificial Analysis HealthBench Professional run (raw 57.4%, length-adjusted 55.78%).
+  notes: Artificial Analysis HealthBench Professional run (raw 57.4%, length-adjusted
+    55.78%).
   evidence_tier: B
   sample_size_n: 525
+- benchmark_slug: dayjob-healthcare
+  raw_score: 27.6
+  length_adjusted_score: null
+  harness_range_pp: null
+  metric: Overall Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  harness_id: cb_owner_r2591
+  evaluated_at: '2026-10-01'
+  n_runs: 1
+  ci_low: null
+  ci_high: null
+  stderr: null
+  evaluator_org: Fireworks SII (via ClinicalBenchmarks)
+  inference_provider: clinicalbenchmarks_shared_db
+  latency_sec_median: null
+  cost_per_task_usd: null
+  provenance_sha256: null
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dayjob-healthcare
+  notes: ClinicalBenchmarks rev 9310 mirror (27.6; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  evidence_tier: B
+  sample_size_n: null
