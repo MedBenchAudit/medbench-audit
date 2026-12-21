@@ -287,3 +287,146 @@ def compute_contamination_did(
         "mde_80_pp": round(mde_80, 4),
         "significant_at_05": bool(abs(lift) > 1.96 * se) if se > 0.0 else False,
     }
+
+
+def _cluster_se(residuals: np.ndarray, clusters: list[str]) -> float:
+    """Compute one-way Liang-Zeger-style cluster-robust SE for group mean residual."""
+    n = len(residuals)
+    if n <= 1:
+        return 0.0
+    sums: dict[str, float] = {}
+    for r, c in zip(residuals, clusters, strict=True):
+        sums[c] = sums.get(c, 0.0) + float(r)
+    g = len(sums)
+    if g <= 1:
+        return 0.0
+    var = (g / (g - 1)) * sum(s * s for s in sums.values()) / (n * n)
+    return math.sqrt(max(var, 0.0))
+
+
+def compute_cluster_robust_and_per_benchmark_did(
+    *,
+    records: list[dict[str, Any]],
+    min_arm_n: int = 8,
+) -> dict[str, Any]:
+    """Two-way demeaned cluster-robust DiD plus power-gated per-benchmark DiD."""
+    eligible = [
+        r
+        for r in records
+        if r.get("contamination_window") in ("prospective", "retrospective")
+        and r.get("raw_score") is not None
+    ]
+    prosp = [float(r["raw_score"]) for r in eligible if r["contamination_window"] == "prospective"]
+    retro = [
+        float(r["raw_score"]) for r in eligible if r["contamination_window"] == "retrospective"
+    ]
+
+    # Per-benchmark strict min_arm_n power gate
+    by_bench: dict[str, tuple[list[float], list[float]]] = {}
+    for r in eligible:
+        slug = str(r["benchmark_slug"])
+        p_l, r_l = by_bench.setdefault(slug, ([], []))
+        if r["contamination_window"] == "prospective":
+            p_l.append(float(r["raw_score"]))
+        else:
+            r_l.append(float(r["raw_score"]))
+
+    per_benchmark_did: dict[str, dict[str, Any]] = {}
+    for slug in sorted(by_bench):
+        p_l, r_l = by_bench[slug]
+        per_benchmark_did[slug] = compute_contamination_did(
+            prospective_deltas=p_l,
+            retrospective_deltas=r_l,
+            min_arm_n=min_arm_n,
+        )
+
+    if len(prosp) < min_arm_n or len(retro) < min_arm_n:
+        return {
+            "cluster_robust_did": {
+                "status": "INSUFFICIENT_POWER",
+                "n_prospective": len(prosp),
+                "n_retrospective": len(retro),
+                "min_arm_n": min_arm_n,
+                "lift_pp": None,
+                "se_model_cluster": None,
+                "se_benchmark_cluster": None,
+                "conservative_cluster_se": None,
+                "ci95_low": None,
+                "ci95_high": None,
+                "mde_80_pp": None,
+            },
+            "per_benchmark_did": per_benchmark_did,
+        }
+
+    # Two-way demean (model + benchmark fixed-effect residualization, deterministic 5 iters)
+    y = np.asarray([float(r["raw_score"]) for r in eligible], dtype=np.float64)
+    m_ids = [str(r["model_id"]) for r in eligible]
+    b_ids = [str(r["benchmark_slug"]) for r in eligible]
+    is_retro = np.asarray(
+        [1.0 if r["contamination_window"] == "retrospective" else 0.0 for r in eligible],
+        dtype=np.float64,
+    )
+    resid = y.copy()
+    for _ in range(5):
+        m_sum: dict[str, list[float]] = {}
+        for val, mid in zip(resid, m_ids, strict=True):
+            acc = m_sum.setdefault(mid, [0.0, 0.0])
+            acc[0] += float(val)
+            acc[1] += 1.0
+        resid = np.asarray(
+            [float(v) - m_sum[mid][0] / m_sum[mid][1] for v, mid in zip(resid, m_ids, strict=True)]
+        )
+        b_sum: dict[str, list[float]] = {}
+        for val, bid in zip(resid, b_ids, strict=True):
+            acc = b_sum.setdefault(bid, [0.0, 0.0])
+            acc[0] += float(val)
+            acc[1] += 1.0
+        resid = np.asarray(
+            [float(v) - b_sum[bid][0] / b_sum[bid][1] for v, bid in zip(resid, b_ids, strict=True)]
+        )
+
+    r_vals = resid[is_retro == 1.0]
+    p_vals = resid[is_retro == 0.0]
+    lift = float(np.mean(r_vals) - np.mean(p_vals))
+    se_m = math.sqrt(
+        _cluster_se(
+            r_vals - np.mean(r_vals),
+            [m for m, f in zip(m_ids, is_retro, strict=True) if f == 1.0],
+        )
+        ** 2
+        + _cluster_se(
+            p_vals - np.mean(p_vals),
+            [m for m, f in zip(m_ids, is_retro, strict=True) if f == 0.0],
+        )
+        ** 2
+    )
+    se_b = math.sqrt(
+        _cluster_se(
+            r_vals - np.mean(r_vals),
+            [b for b, f in zip(b_ids, is_retro, strict=True) if f == 1.0],
+        )
+        ** 2
+        + _cluster_se(
+            p_vals - np.mean(p_vals),
+            [b for b, f in zip(b_ids, is_retro, strict=True) if f == 0.0],
+        )
+        ** 2
+    )
+    cons_se = max(se_m, se_b)
+    return {
+        "cluster_robust_did": {
+            "status": "OK",
+            "n_prospective": len(prosp),
+            "n_retrospective": len(retro),
+            "min_arm_n": min_arm_n,
+            "lift_pp": round(lift, 4),
+            "se_model_cluster": round(se_m, 4),
+            "se_benchmark_cluster": round(se_b, 4),
+            "conservative_cluster_se": round(cons_se, 4),
+            "ci95_low": round(lift - 1.96 * cons_se, 4),
+            "ci95_high": round(lift + 1.96 * cons_se, 4),
+            "mde_80_pp": round(2.8016 * cons_se, 4),
+            "significant_at_05": bool(abs(lift) > 1.96 * cons_se) if cons_se > 0.0 else False,
+        },
+        "per_benchmark_did": per_benchmark_did,
+    }

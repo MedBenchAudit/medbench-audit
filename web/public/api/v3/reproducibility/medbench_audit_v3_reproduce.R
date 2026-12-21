@@ -26,6 +26,7 @@ tables <- c(
   "fact_scores_index",
   "fact_coverage_gap",
   "dim_aims_packages",
+  "dim_governance_crosswalk",
   "fact_judge_calibration",
   "fact_item_telemetry",
   "fact_risk_control",

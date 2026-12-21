@@ -75,7 +75,7 @@ def test_fact_scores_strict_sql_grain_and_workbench_queries() -> None:
         encoding="utf-8"
     )
     blocks = re.findall(r"id:\s*'([^']+)'[\s\S]*?sql:\s*`([\s\S]*?)`", queries_ts)
-    assert len(blocks) == 12
+    assert len(blocks) == 13
     for qid, sql in blocks:
         if "FROM fact_scores" in sql:
             assert "is_canonical_run" in sql or "run_id" in sql or "source_id" in sql, (

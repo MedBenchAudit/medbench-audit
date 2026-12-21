@@ -2065,6 +2065,7 @@ def _write_reproducibility_scripts(
             "    'fact_scores_index',",
             "    'fact_coverage_gap',",
             "    'dim_aims_packages',",
+            "    'dim_governance_crosswalk',",
             "    'fact_judge_calibration',",
             "    'fact_item_telemetry',",
             "    'fact_risk_control',",
@@ -2253,6 +2254,7 @@ def _write_reproducibility_scripts(
         '  "fact_scores_index",',
         '  "fact_coverage_gap",',
         '  "dim_aims_packages",',
+        '  "dim_governance_crosswalk",',
         '  "fact_judge_calibration",',
         '  "fact_item_telemetry",',
         '  "fact_risk_control",',
@@ -2541,6 +2543,30 @@ def write_v3_outputs(
             true_index_v2=true_index_v2,
             v3_dir=v3_dir,
             warehouse_dir=warehouse_dir,
+            index_payload=index_payload,
+        )
+        from engine.export_governance import write_governance_artifacts
+        from engine.sprint3_warehouse import write_croissant_v4_and_hf_card
+
+        gov_payload = write_governance_artifacts(
+            v3_dir=v3_dir,
+            warehouse_dir=warehouse_dir,
+            registry_tree_sha256=index_payload["registry_tree_sha256"],
+            data_as_of=index_payload["data_as_of"],
+        )
+        index_payload["warehouse_parquet"]["dim_governance_crosswalk"] = (
+            "/api/v3/warehouse/dim_governance_crosswalk.parquet"
+        )
+        index_payload["warehouse_csv"]["dim_governance_crosswalk"] = (
+            "/api/v3/warehouse/dim_governance_crosswalk.csv"
+        )
+        index_payload["endpoints"]["governance_crosswalk"] = "/api/v3/governance_crosswalk.json"
+        index_payload["schema_version"] = gov_payload["schema_version"]
+        _write_json(v3_dir / "index.json", index_payload)
+        write_croissant_v4_and_hf_card(
+            v3_dir=v3_dir,
+            warehouse_dir=warehouse_dir,
+            repo_root=v3_dir.parent.parent.parent.parent,
             index_payload=index_payload,
         )
     return index_payload

@@ -1159,8 +1159,29 @@ def write_outputs(
         compiled["summary_counts"]["clean_pool_count"] = len(
             true_index_v2.get("clean_pool") or []
         )
+    _SLIM_BENCH_KEYS = (
+        "slug",
+        "name",
+        "full_name",
+        "steward",
+        "computed",
+        "modality",
+        "clinical_task_tier",
+        "access",
+        "specialties",
+        "parent_benchmark",
+        "exclude_from_true_index_pool",
+        "release_year",
+        "license",
+        "status",
+        "saturation",
+        "v3",
+    )
+    slim_benches = [
+        {k: b[k] for k in _SLIM_BENCH_KEYS if k in b} for b in compiled.get("benchmarks", [])
+    ]
     compiled_web = {
-        k: v
+        k: (slim_benches if k == "benchmarks" else v)
         for k, v in compiled.items()
         if k not in ("scores", "true_index_default", "models")
     }

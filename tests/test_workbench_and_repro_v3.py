@@ -20,6 +20,7 @@ EXPECTED_TABLES = (
     "dim_models",
     "dim_benchmarks",
     "dim_source",
+    "dim_governance_crosswalk",
     "fact_scores",
     "fact_scores_open",
     "fact_scores_index",
@@ -56,7 +57,7 @@ def _table_columns() -> dict[str, set[str]]:
 def test_workbench_starter_queries_match_parquet_schemas() -> None:
     """All 9 starter SQL queries reference valid tables and columns in the 5 Parquet schemas."""
     queries = _extract_starter_queries()
-    assert len(queries) == 12
+    assert len(queries) == 13
     table_cols = _table_columns()
     all_valid_cols = set().union(*table_cols.values())
 

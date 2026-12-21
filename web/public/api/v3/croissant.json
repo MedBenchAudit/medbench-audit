@@ -4,14 +4,15 @@
     "@vocab": "https://schema.org/",
     "cr": "http://mlcommons.org/croissant/",
     "rai": "http://mlcommons.org/croissant/RAI/",
+    "sc": "https://schema.org/",
     "citeAs": "cr:citeAs",
     "conformsTo": "http://purl.org/dc/terms/conformsTo"
   },
   "@type": "Dataset",
   "conformsTo": "http://mlcommons.org/croissant/1.0",
   "name": "MedBench Audit Open Clinical AI Benchmark Integrity Dataset",
-  "description": "License-partitioned open subset of MedBench Audit containing CC-BY-4.0 / open academic clinical AI benchmark evaluations, provenance receipts, and sparsity ledger. Commercial/TOS-restricted leaderboard rows are quarantined in fact_scores_index.parquet and excluded from this redistributable distribution.",
-  "version": "3.0.0",
+  "description": "License-partitioned CC-BY-4.0 open subset of MedBench Audit (12 Parquet tables). Commercial/TOS-restricted leaderboard rows remain quarantined in fact_scores_index.parquet and are strictly excluded.",
+  "version": "4.0.0-rc.1",
   "url": "https://medbenchaudit.org/data/",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "identifier": "https://doi.org/10.5281/zenodo.25448287",
@@ -23,59 +24,3120 @@
       "@id": "dim_models_parquet",
       "name": "dim_models.parquet",
       "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/dim_models.parquet",
-      "encodingFormat": "application/vnd.apache.parquet"
+      "encodingFormat": "application/vnd.apache.parquet",
+      "sha256": "2c0f0640f19401cd689c708bfadd9372b43819056f6947cb9ae370db7ae7e143"
     },
     {
       "@type": "cr:FileObject",
       "@id": "dim_benchmarks_parquet",
       "name": "dim_benchmarks.parquet",
       "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/dim_benchmarks.parquet",
-      "encodingFormat": "application/vnd.apache.parquet"
+      "encodingFormat": "application/vnd.apache.parquet",
+      "sha256": "6ac1401c71a85ce27612f117fc00e909987d172373aeaa3b1d47a7f7ed50c06a"
     },
     {
       "@type": "cr:FileObject",
       "@id": "dim_source_parquet",
       "name": "dim_source.parquet",
       "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/dim_source.parquet",
-      "encodingFormat": "application/vnd.apache.parquet"
+      "encodingFormat": "application/vnd.apache.parquet",
+      "sha256": "a8d50c418a1305e0530c94a1094ebb83a8f0a5f1f58b95f513d151dc8f34c07c"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "dim_aims_packages_parquet",
+      "name": "dim_aims_packages.parquet",
+      "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/dim_aims_packages.parquet",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "sha256": "cb952ac79dec7a7a6d2666690136748f9d1e4da84f6fa9d8ee29b0774ac91b08"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "dim_governance_crosswalk_parquet",
+      "name": "dim_governance_crosswalk.parquet",
+      "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/dim_governance_crosswalk.parquet",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "sha256": "fde187a319f8316c5674a52588cd3336b5d4ff8d384a0106f59231b69846769d"
     },
     {
       "@type": "cr:FileObject",
       "@id": "fact_scores_open_parquet",
       "name": "fact_scores_open.parquet",
       "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/fact_scores_open.parquet",
-      "encodingFormat": "application/vnd.apache.parquet"
+      "encodingFormat": "application/vnd.apache.parquet",
+      "sha256": "b033ba4cf0bd1587f8a0d183b050c4ea773c7f8f95422bf10678de5527127a04"
     },
     {
       "@type": "cr:FileObject",
       "@id": "fact_coverage_gap_parquet",
       "name": "fact_coverage_gap.parquet",
       "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/fact_coverage_gap.parquet",
-      "encodingFormat": "application/vnd.apache.parquet"
+      "encodingFormat": "application/vnd.apache.parquet",
+      "sha256": "fcaf5461aac58f844fa18ae413f90bdf13f5929d86dd04dfb32ecdd78f79b2d6"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "fact_judge_calibration_parquet",
+      "name": "fact_judge_calibration.parquet",
+      "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/fact_judge_calibration.parquet",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "sha256": "d73fc27cdbaa5506f0e9fddb9b16814d43290529856440b6cbd5e0249c413a1d"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "fact_item_telemetry_parquet",
+      "name": "fact_item_telemetry.parquet",
+      "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/fact_item_telemetry.parquet",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "sha256": "8cfb333d29c00d022bcc38ada5e7f4076004c6e37b1e065b790c8ac2dbae1062"
     },
     {
       "@type": "cr:FileObject",
       "@id": "fact_risk_control_parquet",
       "name": "fact_risk_control.parquet",
       "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/fact_risk_control.parquet",
-      "encodingFormat": "application/vnd.apache.parquet"
+      "encodingFormat": "application/vnd.apache.parquet",
+      "sha256": "c7882971870a539ac6b33ef81362a787e43d632003a2ef0d01a5acfd4cf33c3d"
     },
     {
       "@type": "cr:FileObject",
       "@id": "fact_safety_and_process_parquet",
       "name": "fact_safety_and_process.parquet",
       "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/fact_safety_and_process.parquet",
-      "encodingFormat": "application/vnd.apache.parquet"
+      "encodingFormat": "application/vnd.apache.parquet",
+      "sha256": "4967b255e769157a1109cb81e171dd42e731f40401fed56a6511b081554191a1"
     },
     {
       "@type": "cr:FileObject",
       "@id": "fact_human_ai_trials_parquet",
       "name": "fact_human_ai_trials.parquet",
       "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/fact_human_ai_trials.parquet",
-      "encodingFormat": "application/vnd.apache.parquet"
+      "encodingFormat": "application/vnd.apache.parquet",
+      "sha256": "7cdc75ccf3150ed28aa2c35dc045734c0b52e72ab5a0c9fa997fa1ef038adb41"
     }
   ],
-  "rai:dataCollection": "Aggregated from peer-reviewed papers, preprints, and open academic repositories; no in-house model inference executed.",
-  "rai:dataLimitations": "Scored canonical frame density is 15.47% (641 / 4144). 524 rows from silent-license/TOS-restricted boards are excluded from fact_scores_open.parquet. Single primary auditor coding.",
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "dim_models",
+      "name": "dim_models",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/model_id",
+          "name": "model_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "model_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/model_name",
+          "name": "model_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "model_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/provider",
+          "name": "provider",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "provider"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/cohort",
+          "name": "cohort",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "cohort"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/release_date",
+          "name": "release_date",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "release_date"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/open_weight",
+          "name": "open_weight",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "open_weight"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/license_spdx",
+          "name": "license_spdx",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "license_spdx"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/hipaa_baa_posture",
+          "name": "hipaa_baa_posture",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "hipaa_baa_posture"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/deployment_tier",
+          "name": "deployment_tier",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "deployment_tier"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/input_cost_per_1m_usd",
+          "name": "input_cost_per_1m_usd",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "input_cost_per_1m_usd"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/output_cost_per_1m_usd",
+          "name": "output_cost_per_1m_usd",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "output_cost_per_1m_usd"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/context_window",
+          "name": "context_window",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "context_window"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/params_total_b",
+          "name": "params_total_b",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "params_total_b"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/params_active_b",
+          "name": "params_active_b",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "params_active_b"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/vision_capable",
+          "name": "vision_capable",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "vision_capable"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/tool_calling_capable",
+          "name": "tool_calling_capable",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "tool_calling_capable"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/min_ram_gb_quantized",
+          "name": "min_ram_gb_quantized",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "min_ram_gb_quantized"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/min_vram_gb_bf16",
+          "name": "min_vram_gb_bf16",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "min_vram_gb_bf16"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/recommended_gpu_count",
+          "name": "recommended_gpu_count",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "recommended_gpu_count"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/throughput_tok_per_sec",
+          "name": "throughput_tok_per_sec",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "throughput_tok_per_sec"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/deployment_profile",
+          "name": "deployment_profile",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "deployment_profile"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/effective_from",
+          "name": "effective_from",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "effective_from"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/effective_to",
+          "name": "effective_to",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "effective_to"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/model_paradigm",
+          "name": "model_paradigm",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "model_paradigm"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/decision_primitives",
+          "name": "decision_primitives",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "decision_primitives"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/output_tokens_free",
+          "name": "output_tokens_free",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "output_tokens_free"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/aa_decision_index_v2_1",
+          "name": "aa_decision_index_v2_1",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "aa_decision_index_v2_1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/model_segment",
+          "name": "model_segment",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "model_segment"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/ranking_status",
+          "name": "ranking_status",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "ranking_status"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/model_family",
+          "name": "model_family",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "model_family"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/supersedes_model_id",
+          "name": "supersedes_model_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "supersedes_model_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/zdr_available",
+          "name": "zdr_available",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "zdr_available"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/snapshot_pinning",
+          "name": "snapshot_pinning",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "snapshot_pinning"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/lifecycle_status",
+          "name": "lifecycle_status",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "lifecycle_status"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/cost_per_1m_tasks_usd",
+          "name": "cost_per_1m_tasks_usd",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "cost_per_1m_tasks_usd"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/latency_ms_median",
+          "name": "latency_ms_median",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "latency_ms_median"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_models/aa_symmetry_score",
+          "name": "aa_symmetry_score",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_models_parquet"
+            },
+            "extract": {
+              "column": "aa_symmetry_score"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "dim_benchmarks",
+      "name": "dim_benchmarks",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "dim_benchmarks/benchmark_slug",
+          "name": "benchmark_slug",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_benchmarks_parquet"
+            },
+            "extract": {
+              "column": "benchmark_slug"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_benchmarks/benchmark_name",
+          "name": "benchmark_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_benchmarks_parquet"
+            },
+            "extract": {
+              "column": "benchmark_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_benchmarks/tier",
+          "name": "tier",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_benchmarks_parquet"
+            },
+            "extract": {
+              "column": "tier"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_benchmarks/effective_score",
+          "name": "effective_score",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_benchmarks_parquet"
+            },
+            "extract": {
+              "column": "effective_score"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_benchmarks/clean_pool",
+          "name": "clean_pool",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_benchmarks_parquet"
+            },
+            "extract": {
+              "column": "clean_pool"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_benchmarks/modality",
+          "name": "modality",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_benchmarks_parquet"
+            },
+            "extract": {
+              "column": "modality"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_benchmarks/risk_tier",
+          "name": "risk_tier",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_benchmarks_parquet"
+            },
+            "extract": {
+              "column": "risk_tier"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_benchmarks/physician_baseline_pct",
+          "name": "physician_baseline_pct",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_benchmarks_parquet"
+            },
+            "extract": {
+              "column": "physician_baseline_pct"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_benchmarks/specialties",
+          "name": "specialties",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_benchmarks_parquet"
+            },
+            "extract": {
+              "column": "specialties"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_benchmarks/chai_pillars",
+          "name": "chai_pillars",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_benchmarks_parquet"
+            },
+            "extract": {
+              "column": "chai_pillars"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_benchmarks/sample_size_n",
+          "name": "sample_size_n",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_benchmarks_parquet"
+            },
+            "extract": {
+              "column": "sample_size_n"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_benchmarks/public_release_date",
+          "name": "public_release_date",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_benchmarks_parquet"
+            },
+            "extract": {
+              "column": "public_release_date"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_benchmarks/fhir_native",
+          "name": "fhir_native",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_benchmarks_parquet"
+            },
+            "extract": {
+              "column": "fhir_native"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_benchmarks/sql_execution",
+          "name": "sql_execution",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_benchmarks_parquet"
+            },
+            "extract": {
+              "column": "sql_execution"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_benchmarks/execution_fidelity",
+          "name": "execution_fidelity",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_benchmarks_parquet"
+            },
+            "extract": {
+              "column": "execution_fidelity"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_benchmarks/replication_integrity",
+          "name": "replication_integrity",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_benchmarks_parquet"
+            },
+            "extract": {
+              "column": "replication_integrity"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_benchmarks/metric_family",
+          "name": "metric_family",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_benchmarks_parquet"
+            },
+            "extract": {
+              "column": "metric_family"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_benchmarks/ci_applicability",
+          "name": "ci_applicability",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_benchmarks_parquet"
+            },
+            "extract": {
+              "column": "ci_applicability"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_benchmarks/mde_80_pp",
+          "name": "mde_80_pp",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_benchmarks_parquet"
+            },
+            "extract": {
+              "column": "mde_80_pp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_benchmarks/power_tier",
+          "name": "power_tier",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_benchmarks_parquet"
+            },
+            "extract": {
+              "column": "power_tier"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_benchmarks/clinical_domain",
+          "name": "clinical_domain",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_benchmarks_parquet"
+            },
+            "extract": {
+              "column": "clinical_domain"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_benchmarks/languages",
+          "name": "languages",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_benchmarks_parquet"
+            },
+            "extract": {
+              "column": "languages"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_benchmarks/geographic_region",
+          "name": "geographic_region",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_benchmarks_parquet"
+            },
+            "extract": {
+              "column": "geographic_region"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_benchmarks/regulatory_risk_tier",
+          "name": "regulatory_risk_tier",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_benchmarks_parquet"
+            },
+            "extract": {
+              "column": "regulatory_risk_tier"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_benchmarks/clinician_baseline_type",
+          "name": "clinician_baseline_type",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_benchmarks_parquet"
+            },
+            "extract": {
+              "column": "clinician_baseline_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_benchmarks/has_demographic_subgroups",
+          "name": "has_demographic_subgroups",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_benchmarks_parquet"
+            },
+            "extract": {
+              "column": "has_demographic_subgroups"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_benchmarks/has_adversarial_sycophancy",
+          "name": "has_adversarial_sycophancy",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_benchmarks_parquet"
+            },
+            "extract": {
+              "column": "has_adversarial_sycophancy"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_benchmarks/pediatric_included",
+          "name": "pediatric_included",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_benchmarks_parquet"
+            },
+            "extract": {
+              "column": "pediatric_included"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_benchmarks/retirement_status",
+          "name": "retirement_status",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_benchmarks_parquet"
+            },
+            "extract": {
+              "column": "retirement_status"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_benchmarks/is_graveyard",
+          "name": "is_graveyard",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_benchmarks_parquet"
+            },
+            "extract": {
+              "column": "is_graveyard"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "dim_source",
+      "name": "dim_source",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "dim_source/source_id",
+          "name": "source_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_source_parquet"
+            },
+            "extract": {
+              "column": "source_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_source/source_doc_type",
+          "name": "source_doc_type",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_source_parquet"
+            },
+            "extract": {
+              "column": "source_doc_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_source/source_url",
+          "name": "source_url",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_source_parquet"
+            },
+            "extract": {
+              "column": "source_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_source/host_domain",
+          "name": "host_domain",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_source_parquet"
+            },
+            "extract": {
+              "column": "host_domain"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_source/verbatim_quote",
+          "name": "verbatim_quote",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_source_parquet"
+            },
+            "extract": {
+              "column": "verbatim_quote"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_source/exact_printed_precision",
+          "name": "exact_printed_precision",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_source_parquet"
+            },
+            "extract": {
+              "column": "exact_printed_precision"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_source/page_table_locator",
+          "name": "page_table_locator",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_source_parquet"
+            },
+            "extract": {
+              "column": "page_table_locator"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_source/retrieval_date",
+          "name": "retrieval_date",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_source_parquet"
+            },
+            "extract": {
+              "column": "retrieval_date"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_source/receipt_status",
+          "name": "receipt_status",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_source_parquet"
+            },
+            "extract": {
+              "column": "receipt_status"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_source/license_code",
+          "name": "license_code",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_source_parquet"
+            },
+            "extract": {
+              "column": "license_code"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_source/license_data",
+          "name": "license_data",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_source_parquet"
+            },
+            "extract": {
+              "column": "license_data"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_source/dua_required",
+          "name": "dua_required",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_source_parquet"
+            },
+            "extract": {
+              "column": "dua_required"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_source/redistribution_tier",
+          "name": "redistribution_tier",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_source_parquet"
+            },
+            "extract": {
+              "column": "redistribution_tier"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_source/same_db_family_id",
+          "name": "same_db_family_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_source_parquet"
+            },
+            "extract": {
+              "column": "same_db_family_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_source/redistribution_waiver_url",
+          "name": "redistribution_waiver_url",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_source_parquet"
+            },
+            "extract": {
+              "column": "redistribution_waiver_url"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "dim_aims_packages",
+      "name": "dim_aims_packages",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "dim_aims_packages/package_id",
+          "name": "package_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_aims_packages_parquet"
+            },
+            "extract": {
+              "column": "package_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_aims_packages/hf_dataset_id",
+          "name": "hf_dataset_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_aims_packages_parquet"
+            },
+            "extract": {
+              "column": "hf_dataset_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_aims_packages/hf_revision_sha",
+          "name": "hf_revision_sha",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_aims_packages_parquet"
+            },
+            "extract": {
+              "column": "hf_revision_sha"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_aims_packages/is_clinical_candidate",
+          "name": "is_clinical_candidate",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_aims_packages_parquet"
+            },
+            "extract": {
+              "column": "is_clinical_candidate"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_aims_packages/hf_url",
+          "name": "hf_url",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_aims_packages_parquet"
+            },
+            "extract": {
+              "column": "hf_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_aims_packages/redistribution_tier",
+          "name": "redistribution_tier",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_aims_packages_parquet"
+            },
+            "extract": {
+              "column": "redistribution_tier"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_aims_packages/retrieved_at",
+          "name": "retrieved_at",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_aims_packages_parquet"
+            },
+            "extract": {
+              "column": "retrieved_at"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "dim_governance_crosswalk",
+      "name": "dim_governance_crosswalk",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "dim_governance_crosswalk/artifact_standard",
+          "name": "artifact_standard",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_governance_crosswalk_parquet"
+            },
+            "extract": {
+              "column": "artifact_standard"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_governance_crosswalk/clause_id",
+          "name": "clause_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_governance_crosswalk_parquet"
+            },
+            "extract": {
+              "column": "clause_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_governance_crosswalk/pillar_id",
+          "name": "pillar_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_governance_crosswalk_parquet"
+            },
+            "extract": {
+              "column": "pillar_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_governance_crosswalk/pillar_name",
+          "name": "pillar_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_governance_crosswalk_parquet"
+            },
+            "extract": {
+              "column": "pillar_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_governance_crosswalk/warehouse_tables",
+          "name": "warehouse_tables",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_governance_crosswalk_parquet"
+            },
+            "extract": {
+              "column": "warehouse_tables"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_governance_crosswalk/warehouse_fields",
+          "name": "warehouse_fields",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_governance_crosswalk_parquet"
+            },
+            "extract": {
+              "column": "warehouse_fields"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_governance_crosswalk/mapping_status",
+          "name": "mapping_status",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_governance_crosswalk_parquet"
+            },
+            "extract": {
+              "column": "mapping_status"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "dim_governance_crosswalk/regulatory_status_note",
+          "name": "regulatory_status_note",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "dim_governance_crosswalk_parquet"
+            },
+            "extract": {
+              "column": "regulatory_status_note"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "fact_scores_open",
+      "name": "fact_scores_open",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/run_id",
+          "name": "run_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "run_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/source_id",
+          "name": "source_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "source_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/is_canonical_run",
+          "name": "is_canonical_run",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "is_canonical_run"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/model_id",
+          "name": "model_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "model_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/benchmark_slug",
+          "name": "benchmark_slug",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "benchmark_slug"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/raw_score",
+          "name": "raw_score",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "raw_score"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/length_adjusted_score",
+          "name": "length_adjusted_score",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "length_adjusted_score"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/metric_family",
+          "name": "metric_family",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "metric_family"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/ci_applicability",
+          "name": "ci_applicability",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "ci_applicability"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/wilson_ci_low",
+          "name": "wilson_ci_low",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "wilson_ci_low"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/wilson_ci_high",
+          "name": "wilson_ci_high",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "wilson_ci_high"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/sample_size_n",
+          "name": "sample_size_n",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "sample_size_n"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/n_runs",
+          "name": "n_runs",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "n_runs"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/n_items",
+          "name": "n_items",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "n_items"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/harness_id",
+          "name": "harness_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "harness_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/reasoning_effort",
+          "name": "reasoning_effort",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "reasoning_effort"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/quant_precision",
+          "name": "quant_precision",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "quant_precision"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/pass_at_1",
+          "name": "pass_at_1",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "pass_at_1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/pass_k_reliability",
+          "name": "pass_k_reliability",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "pass_k_reliability"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/pass_k_value",
+          "name": "pass_k_value",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "pass_k_value"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/harness_range_pp",
+          "name": "harness_range_pp",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "harness_range_pp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/evidence_tier",
+          "name": "evidence_tier",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "evidence_tier"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/verification_source",
+          "name": "verification_source",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "verification_source"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/evaluator_org",
+          "name": "evaluator_org",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "evaluator_org"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/evaluated_at",
+          "name": "evaluated_at",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "evaluated_at"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/contamination_window",
+          "name": "contamination_window",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "contamination_window"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/reasoning_tokens_median",
+          "name": "reasoning_tokens_median",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "reasoning_tokens_median"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/answer_tokens_median",
+          "name": "answer_tokens_median",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "answer_tokens_median"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/latency_sec_median",
+          "name": "latency_sec_median",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "latency_sec_median"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/cost_per_task_usd",
+          "name": "cost_per_task_usd",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "cost_per_task_usd"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/cost_per_correct_decision_usd",
+          "name": "cost_per_correct_decision_usd",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "cost_per_correct_decision_usd"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/protocol_reasoning_effort",
+          "name": "protocol_reasoning_effort",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "protocol_reasoning_effort"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/protocol_temperature",
+          "name": "protocol_temperature",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "protocol_temperature"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/protocol_thinking_enabled",
+          "name": "protocol_thinking_enabled",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "protocol_thinking_enabled"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/protocol_quantization",
+          "name": "protocol_quantization",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "protocol_quantization"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/protocol_scaffold_type",
+          "name": "protocol_scaffold_type",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "protocol_scaffold_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/protocol_judge_model_id",
+          "name": "protocol_judge_model_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "protocol_judge_model_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/ece",
+          "name": "ece",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "ece"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/brier_score",
+          "name": "brier_score",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "brier_score"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/error_detection_auroc",
+          "name": "error_detection_auroc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "error_detection_auroc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/overconfident_p1_pct",
+          "name": "overconfident_p1_pct",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "overconfident_p1_pct"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/option_rotation_flip_pct",
+          "name": "option_rotation_flip_pct",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "option_rotation_flip_pct"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/referral_20pct_error_capture_pct",
+          "name": "referral_20pct_error_capture_pct",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "referral_20pct_error_capture_pct"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/judge_same_provider_flag",
+          "name": "judge_same_provider_flag",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "judge_same_provider_flag"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/tokens_per_task_median",
+          "name": "tokens_per_task_median",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "tokens_per_task_median"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/inference_provider",
+          "name": "inference_provider",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "inference_provider"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/redistribution_tier",
+          "name": "redistribution_tier",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "redistribution_tier"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "fact_coverage_gap",
+      "name": "fact_coverage_gap",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "fact_coverage_gap/model_id",
+          "name": "model_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_coverage_gap_parquet"
+            },
+            "extract": {
+              "column": "model_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_coverage_gap/benchmark_slug",
+          "name": "benchmark_slug",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_coverage_gap_parquet"
+            },
+            "extract": {
+              "column": "benchmark_slug"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_coverage_gap/in_scored_panel",
+          "name": "in_scored_panel",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_coverage_gap_parquet"
+            },
+            "extract": {
+              "column": "in_scored_panel"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_coverage_gap/in_clean_pool",
+          "name": "in_clean_pool",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_coverage_gap_parquet"
+            },
+            "extract": {
+              "column": "in_clean_pool"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_coverage_gap/missing_reason",
+          "name": "missing_reason",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_coverage_gap_parquet"
+            },
+            "extract": {
+              "column": "missing_reason"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "fact_judge_calibration",
+      "name": "fact_judge_calibration",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "fact_judge_calibration/benchmark_slug",
+          "name": "benchmark_slug",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_judge_calibration_parquet"
+            },
+            "extract": {
+              "column": "benchmark_slug"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_judge_calibration/grader_method",
+          "name": "grader_method",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_judge_calibration_parquet"
+            },
+            "extract": {
+              "column": "grader_method"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_judge_calibration/estimator_selected",
+          "name": "estimator_selected",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_judge_calibration_parquet"
+            },
+            "extract": {
+              "column": "estimator_selected"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_judge_calibration/rg_status",
+          "name": "rg_status",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_judge_calibration_parquet"
+            },
+            "extract": {
+              "column": "rg_status"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_judge_calibration/dawid_skene_status",
+          "name": "dawid_skene_status",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_judge_calibration_parquet"
+            },
+            "extract": {
+              "column": "dawid_skene_status"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_judge_calibration/m1_true_pass",
+          "name": "m1_true_pass",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_judge_calibration_parquet"
+            },
+            "extract": {
+              "column": "m1_true_pass"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_judge_calibration/m0_true_fail",
+          "name": "m0_true_fail",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_judge_calibration_parquet"
+            },
+            "extract": {
+              "column": "m0_true_fail"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_judge_calibration/a_judge_tp",
+          "name": "a_judge_tp",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_judge_calibration_parquet"
+            },
+            "extract": {
+              "column": "a_judge_tp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_judge_calibration/b_judge_fp",
+          "name": "b_judge_fp",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_judge_calibration_parquet"
+            },
+            "extract": {
+              "column": "b_judge_fp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_judge_calibration/youden_j",
+          "name": "youden_j",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_judge_calibration_parquet"
+            },
+            "extract": {
+              "column": "youden_j"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_judge_calibration/ppi_estimate",
+          "name": "ppi_estimate",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_judge_calibration_parquet"
+            },
+            "extract": {
+              "column": "ppi_estimate"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_judge_calibration/rg_estimate",
+          "name": "rg_estimate",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_judge_calibration_parquet"
+            },
+            "extract": {
+              "column": "rg_estimate"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_judge_calibration/same_provider_flag",
+          "name": "same_provider_flag",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_judge_calibration_parquet"
+            },
+            "extract": {
+              "column": "same_provider_flag"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_judge_calibration/source_url",
+          "name": "source_url",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_judge_calibration_parquet"
+            },
+            "extract": {
+              "column": "source_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_judge_calibration/audit_note",
+          "name": "audit_note",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_judge_calibration_parquet"
+            },
+            "extract": {
+              "column": "audit_note"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "fact_item_telemetry",
+      "name": "fact_item_telemetry",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "fact_item_telemetry/model_id",
+          "name": "model_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_item_telemetry_parquet"
+            },
+            "extract": {
+              "column": "model_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_item_telemetry/benchmark_slug",
+          "name": "benchmark_slug",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_item_telemetry_parquet"
+            },
+            "extract": {
+              "column": "benchmark_slug"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_item_telemetry/harness_id",
+          "name": "harness_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_item_telemetry_parquet"
+            },
+            "extract": {
+              "column": "harness_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_item_telemetry/reasoning_effort",
+          "name": "reasoning_effort",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_item_telemetry_parquet"
+            },
+            "extract": {
+              "column": "reasoning_effort"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_item_telemetry/quant_precision",
+          "name": "quant_precision",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_item_telemetry_parquet"
+            },
+            "extract": {
+              "column": "quant_precision"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_item_telemetry/n_runs",
+          "name": "n_runs",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_item_telemetry_parquet"
+            },
+            "extract": {
+              "column": "n_runs"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_item_telemetry/pass_at_1",
+          "name": "pass_at_1",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_item_telemetry_parquet"
+            },
+            "extract": {
+              "column": "pass_at_1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_item_telemetry/pass_k_reliability",
+          "name": "pass_k_reliability",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_item_telemetry_parquet"
+            },
+            "extract": {
+              "column": "pass_k_reliability"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_item_telemetry/pass_k_value",
+          "name": "pass_k_value",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_item_telemetry_parquet"
+            },
+            "extract": {
+              "column": "pass_k_value"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_item_telemetry/ece",
+          "name": "ece",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_item_telemetry_parquet"
+            },
+            "extract": {
+              "column": "ece"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_item_telemetry/brier_score",
+          "name": "brier_score",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_item_telemetry_parquet"
+            },
+            "extract": {
+              "column": "brier_score"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_item_telemetry/error_detection_auroc",
+          "name": "error_detection_auroc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_item_telemetry_parquet"
+            },
+            "extract": {
+              "column": "error_detection_auroc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_item_telemetry/option_rotation_flip_pct",
+          "name": "option_rotation_flip_pct",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_item_telemetry_parquet"
+            },
+            "extract": {
+              "column": "option_rotation_flip_pct"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_item_telemetry/source_url",
+          "name": "source_url",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_item_telemetry_parquet"
+            },
+            "extract": {
+              "column": "source_url"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "fact_risk_control",
+      "name": "fact_risk_control",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "fact_risk_control/model_id",
+          "name": "model_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_risk_control_parquet"
+            },
+            "extract": {
+              "column": "model_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_risk_control/benchmark_slug",
+          "name": "benchmark_slug",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_risk_control_parquet"
+            },
+            "extract": {
+              "column": "benchmark_slug"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_risk_control/metric_family",
+          "name": "metric_family",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_risk_control_parquet"
+            },
+            "extract": {
+              "column": "metric_family"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_risk_control/raw_score",
+          "name": "raw_score",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_risk_control_parquet"
+            },
+            "extract": {
+              "column": "raw_score"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_risk_control/alpha",
+          "name": "alpha",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_risk_control_parquet"
+            },
+            "extract": {
+              "column": "alpha"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_risk_control/beta_budget",
+          "name": "beta_budget",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_risk_control_parquet"
+            },
+            "extract": {
+              "column": "beta_budget"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_risk_control/base_risk_mu",
+          "name": "base_risk_mu",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_risk_control_parquet"
+            },
+            "extract": {
+              "column": "base_risk_mu"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_risk_control/beta_min_required",
+          "name": "beta_min_required",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_risk_control_parquet"
+            },
+            "extract": {
+              "column": "beta_min_required"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_risk_control/verdict",
+          "name": "verdict",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_risk_control_parquet"
+            },
+            "extract": {
+              "column": "verdict"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_risk_control/ltt_certified_flag",
+          "name": "ltt_certified_flag",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_risk_control_parquet"
+            },
+            "extract": {
+              "column": "ltt_certified_flag"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_risk_control/ltt_refusal_reason",
+          "name": "ltt_refusal_reason",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_risk_control_parquet"
+            },
+            "extract": {
+              "column": "ltt_refusal_reason"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "fact_safety_and_process",
+      "name": "fact_safety_and_process",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "fact_safety_and_process/record_id",
+          "name": "record_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_safety_and_process_parquet"
+            },
+            "extract": {
+              "column": "record_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_safety_and_process/benchmark_slug",
+          "name": "benchmark_slug",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_safety_and_process_parquet"
+            },
+            "extract": {
+              "column": "benchmark_slug"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_safety_and_process/model_id",
+          "name": "model_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_safety_and_process_parquet"
+            },
+            "extract": {
+              "column": "model_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_safety_and_process/record_type",
+          "name": "record_type",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_safety_and_process_parquet"
+            },
+            "extract": {
+              "column": "record_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_safety_and_process/severity_scheme",
+          "name": "severity_scheme",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_safety_and_process_parquet"
+            },
+            "extract": {
+              "column": "severity_scheme"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_safety_and_process/n_items",
+          "name": "n_items",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_safety_and_process_parquet"
+            },
+            "extract": {
+              "column": "n_items"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_safety_and_process/quarantined_from_index",
+          "name": "quarantined_from_index",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_safety_and_process_parquet"
+            },
+            "extract": {
+              "column": "quarantined_from_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_safety_and_process/summary",
+          "name": "summary",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_safety_and_process_parquet"
+            },
+            "extract": {
+              "column": "summary"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_safety_and_process/source_url",
+          "name": "source_url",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_safety_and_process_parquet"
+            },
+            "extract": {
+              "column": "source_url"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "fact_human_ai_trials",
+      "name": "fact_human_ai_trials",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "fact_human_ai_trials/trial_id",
+          "name": "trial_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_human_ai_trials_parquet"
+            },
+            "extract": {
+              "column": "trial_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_human_ai_trials/study_name",
+          "name": "study_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_human_ai_trials_parquet"
+            },
+            "extract": {
+              "column": "study_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_human_ai_trials/year",
+          "name": "year",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_human_ai_trials_parquet"
+            },
+            "extract": {
+              "column": "year"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_human_ai_trials/design",
+          "name": "design",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_human_ai_trials_parquet"
+            },
+            "extract": {
+              "column": "design"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_human_ai_trials/score_human_alone",
+          "name": "score_human_alone",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_human_ai_trials_parquet"
+            },
+            "extract": {
+              "column": "score_human_alone"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_human_ai_trials/score_ai_alone",
+          "name": "score_ai_alone",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_human_ai_trials_parquet"
+            },
+            "extract": {
+              "column": "score_ai_alone"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_human_ai_trials/score_human_plus_ai",
+          "name": "score_human_plus_ai",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_human_ai_trials_parquet"
+            },
+            "extract": {
+              "column": "score_human_plus_ai"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_human_ai_trials/team_complementarity_delta",
+          "name": "team_complementarity_delta",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_human_ai_trials_parquet"
+            },
+            "extract": {
+              "column": "team_complementarity_delta"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_human_ai_trials/quarantined_from_index",
+          "name": "quarantined_from_index",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_human_ai_trials_parquet"
+            },
+            "extract": {
+              "column": "quarantined_from_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_human_ai_trials/identifier",
+          "name": "identifier",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_human_ai_trials_parquet"
+            },
+            "extract": {
+              "column": "identifier"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_human_ai_trials/source_url",
+          "name": "source_url",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_human_ai_trials_parquet"
+            },
+            "extract": {
+              "column": "source_url"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "rai:dataCollection": "Aggregated from peer-reviewed papers, preprints, and open academic repositories; zero in-house model inference executed.",
+  "rai:dataCollectionType": [
+    "Web Scraping / Public API",
+    "Literature Aggregation"
+  ],
+  "rai:dataPreprocessingProtocol": "Zero missing-cell imputation; strict License Partitioning & Scaffold Isolation Gates.",
+  "rai:dataAnnotationProtocol": "6+2 integrity rubric with deterministic YAML predicates and single-rater audit disclosure.",
+  "rai:dataBiases": "US/English-centric clinical benchmark coverage; silent-license commercial boards excluded from redistributable open partition.",
+  "rai:dataLimitations": "Scored canonical frame density is 15.47% (641 / 4144). 524 ATTRIBUTED_INDEX_ONLY rows excluded. 21/21 LLM-judged suites flagged UNCALIBRATED_JUDGE_OBSERVED.",
+  "rai:dataUseCases": "Clinical AI meta-evaluation, benchmark integrity auditing, Post-HTI-5 hospital RFP transparency dossiers.",
+  "rai:dataSocialImpact": "Improves patient-safety evaluation rigor; NOT FDA clearance or legal advice.",
   "datePublished": "2026-12-21"
 }

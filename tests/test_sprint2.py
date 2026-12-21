@@ -175,7 +175,7 @@ def test_scaffold_isolation_gate_and_self_report_filter() -> None:
 
 def test_sprint2_artifacts_present_and_consistent() -> None:
     idx = json.loads((V3_DIR / "index.json").read_text(encoding="utf-8"))
-    assert idx["schema_version"] == "3.3.0-rc.1"
+    assert idx["schema_version"] == "4.0.0-rc.1"
     assert idx["endpoints"]["clean_core"] == "/api/v3/clean_core.json"
 
     cc = json.loads((V3_DIR / "clean_core.json").read_text(encoding="utf-8"))

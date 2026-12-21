@@ -528,6 +528,13 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_aims.add_argument("--timeout", type=int, default=25)
 
+    p_gov = sub.add_parser(
+        "export-governance",
+        help="Compile CHAI AMC v0.2, TRIPOD-LLM checklist, Post-HTI-5 RFP pack & Markdown dossier",
+    )
+    p_gov.add_argument("--model", required=True, help="Canonical model_id in dim_models.parquet")
+    p_gov.add_argument("--out", type=Path, required=True, help="Output directory for bundle files")
+
     for cmd_name, cmd_help in (
         ("ingest-receipt", "Ingest an evaluation-studio Portable Eval Receipt JSON"),
         ("ingest-medeval", "Ingest a medeval-lab JSON evaluation report"),
@@ -684,6 +691,31 @@ def main(argv: list[str] | None = None) -> int:
             f"{res['clinical_candidate_packages']} clinical candidates | "
             f"sha={res['hf_revision_sha'][:12]}"
         )
+        return 0
+    if args.command == "export-governance":
+        import json as _json
+
+        from engine.export_governance import compile_governance_bundle
+
+        v3_dir = args.web_dir / "public" / "api" / "v3"
+        wh_dir = v3_dir / "warehouse"
+        bundle = compile_governance_bundle(
+            model_id=args.model, warehouse_dir=wh_dir, v3_dir=v3_dir
+        )
+        args.out.mkdir(parents=True, exist_ok=True)
+        (args.out / "chai_amc_v02.json").write_text(
+            _json.dumps(bundle["chai_applied_model_card_v02"], indent=2) + "\n", encoding="utf-8"
+        )
+        (args.out / "tripod_llm_checklist.json").write_text(
+            _json.dumps(bundle["tripod_llm_checklist"], indent=2) + "\n", encoding="utf-8"
+        )
+        (args.out / "post_hti5_rfp_pack.json").write_text(
+            _json.dumps(bundle["post_hti5_rfp_pack"], indent=2) + "\n", encoding="utf-8"
+        )
+        (args.out / "governance_dossier.md").write_text(
+            bundle["markdown_dossier"], encoding="utf-8"
+        )
+        print(f"GOVERNANCE BUNDLE: {args.model} -> {args.out}")
         return 0
     if args.command in ("ingest-receipt", "ingest-medeval", "ingest-inspect"):
         reg_dir = args.registry_dir or args.registry

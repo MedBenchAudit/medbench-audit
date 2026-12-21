@@ -10,7 +10,7 @@ import LandingGateway, {
   type SpotlightItem,
 } from '../components/LandingGateway';
 import { compiled } from '../lib/data';
-import { modelsV2, scoresV2, trueIndexV2 } from '../lib/v2Data';
+import { benchmarksV2, modelsV2, scoresV2, trueIndexV2 } from '../lib/v2Data';
 import trueIndexV1Raw from '../../public/api/v1/true_index.json';
 import type { ScenarioResult } from '../lib/types';
 import {
@@ -25,7 +25,8 @@ import {
   workflowOpenClosedGapsV3,
 } from '../lib/v3Data';
 
-const { stats, benchmarks, graveyard, discrepancies, summary_counts } = compiled;
+const { stats, graveyard, discrepancies, summary_counts } = compiled;
+const benchmarks = benchmarksV2;
 const models = modelsV2;
 const scores = scoresV2;
 const true_index_default = (

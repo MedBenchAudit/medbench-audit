@@ -12,7 +12,7 @@ import { AXIS_META, SHOW_DRAFTS, TIER_STYLES } from '../../lib/config';
 import type { AxisKey, BenchmarkEntry, MetricFamily, RiskLevel } from '../../lib/types';
 
 export function getStaticPaths() {
-  return compiled.benchmarks.map((benchmark) => ({
+  return benchmarksV2.map((benchmark) => ({
     params: { slug: benchmark.slug },
     props: { benchmark },
   }));

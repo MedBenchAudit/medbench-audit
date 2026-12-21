@@ -1,0 +1,73 @@
+{
+  "schema_version": "4.0.0-rc.1",
+  "data_as_of": "2026-12-21",
+  "registry_tree_sha256": "bf6ab67a73a65e177a92ae126067e681700cd842fd66ef32e775a885bd36f498",
+  "summary_counts": {
+    "active_benchmarks_total": 41,
+    "scored_benchmarks_count": 37,
+    "unscored_benchmark_slugs": [
+      "clinicare-bench",
+      "med-halt",
+      "medcalc-bench",
+      "shanghai-medbench-v5"
+    ],
+    "backlog_count": 25,
+    "clean_pool_count": 24,
+    "graveyard_count": 9,
+    "models_total": 112,
+    "scores_total": 664,
+    "canonical_pairs_total": 641
+  },
+  "license_partition": {
+    "dim_source_count": 57,
+    "open_cc_by_count": 140,
+    "attributed_index_only_count": 524,
+    "dua_gated_count": 0,
+    "total_scores": 664
+  },
+  "sparsity_summary": {
+    "n_models": 112,
+    "n_active_benchmarks": 41,
+    "n_scored_benchmarks": 37,
+    "canonical_observed_pairs": 641,
+    "active_matrix_cells": 4592,
+    "active_gap_cells": 3951,
+    "active_density_pct": 13.96,
+    "active_sparsity_pct": 86.04,
+    "scored_matrix_cells": 4144,
+    "scored_gap_cells": 3503,
+    "scored_density_pct": 15.47,
+    "scored_sparsity_pct": 84.53,
+    "missing_reason_counts": {
+      "model_deprecated_pre_suite": 35,
+      "model_newer_than_board": 150,
+      "not_applicable": 671,
+      "not_run": 1660,
+      "private_split": 497,
+      "suite_retired": 490,
+      "suite_unscored": 448
+    }
+  },
+  "irt_spearman_vs_bt_v2": 0.8759,
+  "cluster_robust_did": {
+    "status": "OK",
+    "n_prospective": 296,
+    "n_retrospective": 345,
+    "min_arm_n": 8,
+    "lift_pp": 1.5635,
+    "se_model_cluster": 0.4058,
+    "se_benchmark_cluster": 0.9478,
+    "conservative_cluster_se": 0.9478,
+    "ci95_low": -0.2942,
+    "ci95_high": 3.4211,
+    "mde_80_pp": 2.6553,
+    "significant_at_05": false
+  },
+  "kotte_alpha_0_05": {
+    "ANSWERING_ALL_MEETS_ALPHA": 17,
+    "NEEDS_ITEM_CALIBRATION": 80,
+    "NOT_APPLICABLE_METRIC": 312,
+    "PROVABLY_IMPOSSIBLE": 232
+  },
+  "governance_crosswalk_rows": 32
+}

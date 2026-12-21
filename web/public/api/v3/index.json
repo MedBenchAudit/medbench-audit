@@ -1,5 +1,5 @@
 {
-  "schema_version": "3.3.0-rc.1",
+  "schema_version": "4.0.0-rc.1",
   "engine_version": "3.0.0",
   "live_build_version": "3.0.0",
   "data_as_of": "2026-12-21",
@@ -85,7 +85,8 @@
     "clean_core": "/api/v3/clean_core.json",
     "croissant": "/api/v3/croissant.json",
     "irt_rasch": "/api/v3/irt_rasch.json",
-    "sprint3_telemetry": "/api/v3/sprint3_telemetry.json"
+    "sprint3_telemetry": "/api/v3/sprint3_telemetry.json",
+    "governance_crosswalk": "/api/v3/governance_crosswalk.json"
   },
   "warehouse_parquet": {
     "dim_models": "/api/v3/warehouse/dim_models.parquet",
@@ -102,7 +103,8 @@
     "fact_item_telemetry": "/api/v3/warehouse/fact_item_telemetry.parquet",
     "fact_risk_control": "/api/v3/warehouse/fact_risk_control.parquet",
     "fact_safety_and_process": "/api/v3/warehouse/fact_safety_and_process.parquet",
-    "fact_human_ai_trials": "/api/v3/warehouse/fact_human_ai_trials.parquet"
+    "fact_human_ai_trials": "/api/v3/warehouse/fact_human_ai_trials.parquet",
+    "dim_governance_crosswalk": "/api/v3/warehouse/dim_governance_crosswalk.parquet"
   },
   "warehouse_csv": {
     "dim_models": "/api/v3/warehouse/dim_models.csv",
@@ -119,7 +121,8 @@
     "fact_item_telemetry": "/api/v3/warehouse/fact_item_telemetry.csv",
     "fact_risk_control": "/api/v3/warehouse/fact_risk_control.csv",
     "fact_safety_and_process": "/api/v3/warehouse/fact_safety_and_process.csv",
-    "fact_human_ai_trials": "/api/v3/warehouse/fact_human_ai_trials.csv"
+    "fact_human_ai_trials": "/api/v3/warehouse/fact_human_ai_trials.csv",
+    "dim_governance_crosswalk": "/api/v3/warehouse/dim_governance_crosswalk.csv"
   },
   "manifests": {
     "dbt_sources": "/api/v3/manifests/dbt_sources.yml",
@@ -131,7 +134,7 @@
     "notebook_ipynb": "/api/v3/reproducibility/medbench_audit_v3_reproduce.ipynb",
     "r_script": "/api/v3/reproducibility/medbench_audit_v3_reproduce.R"
   },
-  "sprint1_schema_version": "3.3.0-rc.1",
+  "sprint1_schema_version": "4.0.0-rc.1",
   "license_partition": {
     "dim_source_count": 57,
     "open_cc_by_count": 140,

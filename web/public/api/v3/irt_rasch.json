@@ -1,5 +1,5 @@
 {
-  "schema_version": "3.3.0-rc.1",
+  "schema_version": "4.0.0-rc.1",
   "core_diagnostics": {
     "is_connected": true,
     "fiedler_lambda2": 3.493604,
@@ -1211,5 +1211,327 @@
     "se_pp": 2.0342,
     "mde_80_pp": 5.699,
     "significant_at_05": false
+  },
+  "cluster_robust_did": {
+    "status": "OK",
+    "n_prospective": 296,
+    "n_retrospective": 345,
+    "min_arm_n": 8,
+    "lift_pp": 1.5635,
+    "se_model_cluster": 0.4058,
+    "se_benchmark_cluster": 0.9478,
+    "conservative_cluster_se": 0.9478,
+    "ci95_low": -0.2942,
+    "ci95_high": 3.4211,
+    "mde_80_pp": 2.6553,
+    "significant_at_05": false
+  },
+  "per_benchmark_did": {
+    "agentclinic": {
+      "status": "INSUFFICIENT_POWER",
+      "n_prospective": 0,
+      "n_retrospective": 5,
+      "min_arm_n": 8,
+      "lift_pp": null,
+      "mde_80_pp": null
+    },
+    "agentehr": {
+      "status": "INSUFFICIENT_POWER",
+      "n_prospective": 3,
+      "n_retrospective": 0,
+      "min_arm_n": 8,
+      "lift_pp": null,
+      "mde_80_pp": null
+    },
+    "apex-1-gp": {
+      "status": "OK",
+      "n_prospective": 32,
+      "n_retrospective": 17,
+      "min_arm_n": 8,
+      "lift_pp": 8.7027,
+      "se_pp": 1.932,
+      "mde_80_pp": 5.4127,
+      "significant_at_05": true
+    },
+    "bedside-bench": {
+      "status": "INSUFFICIENT_POWER",
+      "n_prospective": 5,
+      "n_retrospective": 10,
+      "min_arm_n": 8,
+      "lift_pp": null,
+      "mde_80_pp": null
+    },
+    "chi-bench": {
+      "status": "OK",
+      "n_prospective": 10,
+      "n_retrospective": 22,
+      "min_arm_n": 8,
+      "lift_pp": 5.3176,
+      "se_pp": 3.4913,
+      "mde_80_pp": 9.7812,
+      "significant_at_05": false
+    },
+    "clinhallu": {
+      "status": "INSUFFICIENT_POWER",
+      "n_prospective": 5,
+      "n_retrospective": 4,
+      "min_arm_n": 8,
+      "lift_pp": null,
+      "mde_80_pp": null
+    },
+    "dayjob-healthcare": {
+      "status": "OK",
+      "n_prospective": 15,
+      "n_retrospective": 21,
+      "min_arm_n": 8,
+      "lift_pp": 17.9048,
+      "se_pp": 3.631,
+      "mde_80_pp": 10.1725,
+      "significant_at_05": true
+    },
+    "disease-odyssey": {
+      "status": "INSUFFICIENT_POWER",
+      "n_prospective": 6,
+      "n_retrospective": 0,
+      "min_arm_n": 8,
+      "lift_pp": null,
+      "mde_80_pp": null
+    },
+    "fhir-agentbench": {
+      "status": "INSUFFICIENT_POWER",
+      "n_prospective": 4,
+      "n_retrospective": 0,
+      "min_arm_n": 8,
+      "lift_pp": null,
+      "mde_80_pp": null
+    },
+    "first-do-noharm": {
+      "status": "INSUFFICIENT_POWER",
+      "n_prospective": 3,
+      "n_retrospective": 7,
+      "min_arm_n": 8,
+      "lift_pp": null,
+      "mde_80_pp": null
+    },
+    "healthadminbench": {
+      "status": "INSUFFICIENT_POWER",
+      "n_prospective": 0,
+      "n_retrospective": 10,
+      "min_arm_n": 8,
+      "lift_pp": null,
+      "mde_80_pp": null
+    },
+    "healthagentbench": {
+      "status": "INSUFFICIENT_POWER",
+      "n_prospective": 0,
+      "n_retrospective": 6,
+      "min_arm_n": 8,
+      "lift_pp": null,
+      "mde_80_pp": null
+    },
+    "healthbench": {
+      "status": "INSUFFICIENT_POWER",
+      "n_prospective": 4,
+      "n_retrospective": 14,
+      "min_arm_n": 8,
+      "lift_pp": null,
+      "mde_80_pp": null
+    },
+    "healthbench-hard": {
+      "status": "INSUFFICIENT_POWER",
+      "n_prospective": 1,
+      "n_retrospective": 2,
+      "min_arm_n": 8,
+      "lift_pp": null,
+      "mde_80_pp": null
+    },
+    "healthbench-professional": {
+      "status": "INSUFFICIENT_POWER",
+      "n_prospective": 1,
+      "n_retrospective": 33,
+      "min_arm_n": 8,
+      "lift_pp": null,
+      "mde_80_pp": null
+    },
+    "kormedmcqa": {
+      "status": "INSUFFICIENT_POWER",
+      "n_prospective": 0,
+      "n_retrospective": 8,
+      "min_arm_n": 8,
+      "lift_pp": null,
+      "mde_80_pp": null
+    },
+    "medagentbench-v2": {
+      "status": "OK",
+      "n_prospective": 17,
+      "n_retrospective": 12,
+      "min_arm_n": 8,
+      "lift_pp": 9.4049,
+      "se_pp": 7.1042,
+      "mde_80_pp": 19.9031,
+      "significant_at_05": false
+    },
+    "medcode": {
+      "status": "INSUFFICIENT_POWER",
+      "n_prospective": 56,
+      "n_retrospective": 0,
+      "min_arm_n": 8,
+      "lift_pp": null,
+      "mde_80_pp": null
+    },
+    "meddm-bench": {
+      "status": "INSUFFICIENT_POWER",
+      "n_prospective": 6,
+      "n_retrospective": 0,
+      "min_arm_n": 8,
+      "lift_pp": null,
+      "mde_80_pp": null
+    },
+    "medhelm": {
+      "status": "INSUFFICIENT_POWER",
+      "n_prospective": 2,
+      "n_retrospective": 10,
+      "min_arm_n": 8,
+      "lift_pp": null,
+      "mde_80_pp": null
+    },
+    "medmcqa": {
+      "status": "INSUFFICIENT_POWER",
+      "n_prospective": 0,
+      "n_retrospective": 12,
+      "min_arm_n": 8,
+      "lift_pp": null,
+      "mde_80_pp": null
+    },
+    "medqa-usmle": {
+      "status": "INSUFFICIENT_POWER",
+      "n_prospective": 0,
+      "n_retrospective": 31,
+      "min_arm_n": 8,
+      "lift_pp": null,
+      "mde_80_pp": null
+    },
+    "medr-bench": {
+      "status": "INSUFFICIENT_POWER",
+      "n_prospective": 0,
+      "n_retrospective": 5,
+      "min_arm_n": 8,
+      "lift_pp": null,
+      "mde_80_pp": null
+    },
+    "medscribe": {
+      "status": "INSUFFICIENT_POWER",
+      "n_prospective": 57,
+      "n_retrospective": 1,
+      "min_arm_n": 8,
+      "lift_pp": null,
+      "mde_80_pp": null
+    },
+    "medxpertqa-mm": {
+      "status": "INSUFFICIENT_POWER",
+      "n_prospective": 0,
+      "n_retrospective": 14,
+      "min_arm_n": 8,
+      "lift_pp": null,
+      "mde_80_pp": null
+    },
+    "medxpertqa-text": {
+      "status": "INSUFFICIENT_POWER",
+      "n_prospective": 0,
+      "n_retrospective": 7,
+      "min_arm_n": 8,
+      "lift_pp": null,
+      "mde_80_pp": null
+    },
+    "metamedqa": {
+      "status": "INSUFFICIENT_POWER",
+      "n_prospective": 0,
+      "n_retrospective": 2,
+      "min_arm_n": 8,
+      "lift_pp": null,
+      "mde_80_pp": null
+    },
+    "mlcr-aa": {
+      "status": "INSUFFICIENT_POWER",
+      "n_prospective": 0,
+      "n_retrospective": 31,
+      "min_arm_n": 8,
+      "lift_pp": null,
+      "mde_80_pp": null
+    },
+    "mmlu-professional-medicine": {
+      "status": "INSUFFICIENT_POWER",
+      "n_prospective": 0,
+      "n_retrospective": 5,
+      "min_arm_n": 8,
+      "lift_pp": null,
+      "mde_80_pp": null
+    },
+    "patientagentbench": {
+      "status": "INSUFFICIENT_POWER",
+      "n_prospective": 10,
+      "n_retrospective": 0,
+      "min_arm_n": 8,
+      "lift_pp": null,
+      "mde_80_pp": null
+    },
+    "physicianbench": {
+      "status": "OK",
+      "n_prospective": 20,
+      "n_retrospective": 22,
+      "min_arm_n": 8,
+      "lift_pp": 25.65,
+      "se_pp": 3.8932,
+      "mde_80_pp": 10.9071,
+      "significant_at_05": true
+    },
+    "protege-dermatology": {
+      "status": "INSUFFICIENT_POWER",
+      "n_prospective": 5,
+      "n_retrospective": 1,
+      "min_arm_n": 8,
+      "lift_pp": null,
+      "mde_80_pp": null
+    },
+    "pubmedqa": {
+      "status": "INSUFFICIENT_POWER",
+      "n_prospective": 0,
+      "n_retrospective": 14,
+      "min_arm_n": 8,
+      "lift_pp": null,
+      "mde_80_pp": null
+    },
+    "rcm-bench-1": {
+      "status": "INSUFFICIENT_POWER",
+      "n_prospective": 21,
+      "n_retrospective": 4,
+      "min_arm_n": 8,
+      "lift_pp": null,
+      "mde_80_pp": null
+    },
+    "realm-pathology": {
+      "status": "INSUFFICIENT_POWER",
+      "n_prospective": 1,
+      "n_retrospective": 15,
+      "min_arm_n": 8,
+      "lift_pp": null,
+      "mde_80_pp": null
+    },
+    "shanghai-medbench-v4": {
+      "status": "INSUFFICIENT_POWER",
+      "n_prospective": 2,
+      "n_retrospective": 0,
+      "min_arm_n": 8,
+      "lift_pp": null,
+      "mde_80_pp": null
+    },
+    "whbench": {
+      "status": "INSUFFICIENT_POWER",
+      "n_prospective": 10,
+      "n_retrospective": 0,
+      "min_arm_n": 8,
+      "lift_pp": null,
+      "mde_80_pp": null
+    }
   }
 }

@@ -20,16 +20,21 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from engine.irt_rasch import (
+    compute_cluster_robust_and_per_benchmark_did,
     compute_contamination_did,
     compute_mnar_sensitivity_bands,
     fit_1pl_map_irt,
 )
 from engine.judge_debias import check_dawid_skene_eligibility, debias_judge_estimate
-from engine.ltt_certify import audit_kotte_feasibility, certify_ltt_binomial
+from engine.ltt_certify import (
+    audit_kotte_feasibility,
+    build_not_applicable_breakdown,
+    certify_ltt_binomial,
+)
 from engine.reliability import compute_unbiased_pass_metrics
 from engine.schemas import Registry
 
-SPRINT3_SCHEMA_VERSION = "3.3.0-rc.1"
+SPRINT3_SCHEMA_VERSION = "4.0.0-rc.1"
 
 
 def _write_pq_csv(
@@ -193,6 +198,11 @@ def write_sprint3_outputs(
         retrospective_deltas=retro_scores,
         min_arm_n=8,
     )
+    canonical_rows = [r for r in fact_scores_rows if r.get("is_canonical_run")]
+    robust_did = compute_cluster_robust_and_per_benchmark_did(
+        records=canonical_rows,
+        min_arm_n=8,
+    )
 
     irt_payload = {
         "schema_version": SPRINT3_SCHEMA_VERSION,
@@ -201,9 +211,7 @@ def write_sprint3_outputs(
         "mnar_sensitivity_summary": {
             "n_models": len(mnar_bands),
             "median_band_width_pp": round(
-                sorted(b["mnar_upper"] - b["mnar_lower"] for b in mnar_bands)[
-                    len(mnar_bands) // 2
-                ],
+                sorted(b["mnar_upper"] - b["mnar_lower"] for b in mnar_bands)[len(mnar_bands) // 2],
                 2,
             )
             if mnar_bands
@@ -211,6 +219,8 @@ def write_sprint3_outputs(
             "sample_models": mnar_bands[:12],
         },
         "contamination_did": did_res,
+        "cluster_robust_did": robust_did["cluster_robust_did"],
+        "per_benchmark_did": robust_did["per_benchmark_did"],
     }
     (v3_dir / "irt_rasch.json").write_text(
         json.dumps(irt_payload, indent=2, ensure_ascii=False) + "\n",
@@ -448,6 +458,7 @@ def write_sprint3_outputs(
     _write_pq_csv(warehouse_dir, "fact_human_ai_trials", _HUMAN_AI_TRIALS_SCHEMA, trials_rows)
 
     sample_pass = compute_unbiased_pass_metrics(n=5, c=3, k=3)
+    na_breakdown = build_not_applicable_breakdown(canonical_rows)
     telemetry_summary = {
         "schema_version": SPRINT3_SCHEMA_VERSION,
         "table_row_counts": {
@@ -461,6 +472,7 @@ def write_sprint3_outputs(
             sorted(Counter(r["estimator_selected"] for r in judge_rows).items())
         ),
         "kotte_verdicts": verdict_counts,
+        "not_applicable_breakdown": na_breakdown,
         "unbiased_pass_k_reference": sample_pass,
         "human_ai_trials": trials_rows,
         "quarantine_note": (
@@ -472,6 +484,13 @@ def write_sprint3_outputs(
         json.dumps(telemetry_summary, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
+    dq_path = v3_dir / "dq_report.json"
+    if dq_path.exists():
+        dq_obj = json.loads(dq_path.read_text(encoding="utf-8"))
+        dq_obj["not_applicable_breakdown"] = na_breakdown
+        dq_path.write_text(
+            json.dumps(dq_obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
 
     for tname in (
         "fact_judge_calibration",
@@ -490,3 +509,169 @@ def write_sprint3_outputs(
         encoding="utf-8",
     )
     return telemetry_summary
+
+
+CC_BY_CROISSANT_TABLES: tuple[str, ...] = (
+    "dim_models",
+    "dim_benchmarks",
+    "dim_source",
+    "dim_aims_packages",
+    "dim_governance_crosswalk",
+    "fact_scores_open",
+    "fact_coverage_gap",
+    "fact_judge_calibration",
+    "fact_item_telemetry",
+    "fact_risk_control",
+    "fact_safety_and_process",
+    "fact_human_ai_trials",
+)
+
+
+def write_croissant_v4_and_hf_card(
+    *,
+    v3_dir: Path,
+    warehouse_dir: Path,
+    repo_root: Path,
+    index_payload: dict[str, Any],
+) -> dict[str, Any]:
+    """Emit full MLCommons Croissant 1.0 + RAI metadata (12 CC-BY tables) & HF Dataset Card."""
+    import hashlib
+
+    distributions: list[dict[str, Any]] = []
+    record_sets: list[dict[str, Any]] = []
+    for name in CC_BY_CROISSANT_TABLES:
+        pq_path = warehouse_dir / f"{name}.parquet"
+        sha256 = hashlib.sha256(pq_path.read_bytes()).hexdigest() if pq_path.exists() else ""
+        tbl_schema = pq.read_schema(pq_path) if pq_path.exists() else None
+        fid = f"{name}_parquet"
+        distributions.append(
+            {
+                "@type": "cr:FileObject",
+                "@id": fid,
+                "name": f"{name}.parquet",
+                "contentUrl": f"https://medbenchaudit.org/api/v3/warehouse/{name}.parquet",
+                "encodingFormat": "application/vnd.apache.parquet",
+                "sha256": sha256,
+            }
+        )
+        fields = [
+            {
+                "@type": "cr:Field",
+                "@id": f"{name}/{f.name}",
+                "name": f.name,
+                "dataType": "sc:Text",
+                "source": {"fileObject": {"@id": fid}, "extract": {"column": f.name}},
+            }
+            for f in (tbl_schema or [])
+        ]
+        record_sets.append({"@type": "cr:RecordSet", "@id": name, "name": name, "field": fields})
+
+    dq_path = v3_dir / "dq_report.json"
+    dq = json.loads(dq_path.read_text(encoding="utf-8")) if dq_path.exists() else {}
+    sp = dq.get("sparsity_summary", {})
+    lp = dq.get("license_partition", {})
+    manifest = {
+        "@context": {
+            "@language": "en",
+            "@vocab": "https://schema.org/",
+            "cr": "http://mlcommons.org/croissant/",
+            "rai": "http://mlcommons.org/croissant/RAI/",
+            "sc": "https://schema.org/",
+            "citeAs": "cr:citeAs",
+            "conformsTo": "http://purl.org/dc/terms/conformsTo",
+        },
+        "@type": "Dataset",
+        "conformsTo": "http://mlcommons.org/croissant/1.0",
+        "name": "MedBench Audit Open Clinical AI Benchmark Integrity Dataset",
+        "description": (
+            "License-partitioned CC-BY-4.0 open subset of MedBench Audit (12 Parquet tables). "
+            "Commercial/TOS-restricted leaderboard rows remain quarantined in "
+            "fact_scores_index.parquet and are strictly excluded."
+        ),
+        "version": index_payload["schema_version"],
+        "url": "https://medbenchaudit.org/data/",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "identifier": "https://doi.org/10.5281/zenodo.25448287",
+        "sameAs": "https://doi.org/10.5281/zenodo.25037360",
+        "citeAs": (
+            "@software{malhotra2026medbenchaudit, author={Malhotra, Chetanya}, "
+            "title={MedBench Audit}, year={2026}, version={v3.0.0}, "
+            "doi={10.5281/zenodo.25448287}}"
+        ),
+        "distribution": distributions,
+        "recordSet": record_sets,
+        "rai:dataCollection": (
+            "Aggregated from peer-reviewed papers, preprints, and open academic repositories; "
+            "zero in-house model inference executed."
+        ),
+        "rai:dataCollectionType": ["Web Scraping / Public API", "Literature Aggregation"],
+        "rai:dataPreprocessingProtocol": (
+            "Zero missing-cell imputation; strict License Partitioning & Scaffold Isolation Gates."
+        ),
+        "rai:dataAnnotationProtocol": (
+            "6+2 integrity rubric with deterministic YAML predicates and single-rater"
+            " audit disclosure."
+        ),
+        "rai:dataBiases": (
+            "US/English-centric clinical benchmark coverage; silent-license commercial boards "
+            "excluded from redistributable open partition."
+        ),
+        "rai:dataLimitations": (
+            f"Scored canonical frame density is {sp.get('scored_density_pct')}% "
+            f"({sp.get('canonical_observed_pairs')} / {sp.get('scored_matrix_cells')}). "
+            f"{lp.get('attributed_index_only_count')} ATTRIBUTED_INDEX_ONLY rows excluded. "
+            "21/21 LLM-judged suites flagged UNCALIBRATED_JUDGE_OBSERVED."
+        ),
+        "rai:dataUseCases": (
+            "Clinical AI meta-evaluation, benchmark integrity auditing, Post-HTI-5 hospital RFP "
+            "transparency dossiers."
+        ),
+        "rai:dataSocialImpact": (
+            "Improves patient-safety evaluation rigor; NOT FDA clearance or legal advice."
+        ),
+        "datePublished": index_payload["data_as_of"],
+    }
+    (v3_dir / "croissant.json").write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+
+    docs_dir = repo_root / "docs"
+    if docs_dir.exists():
+        card_lines = [
+            "---",
+            "license: cc-by-4.0",
+            "task_categories:",
+            "- other",
+            "tags:",
+            "- medical-ai",
+            "- clinical-benchmarks",
+            "- meta-evaluation",
+            "- healthcare-safety",
+            "- croissant",
+            "pretty_name: MedBench Audit Open Clinical AI Benchmark Integrity Dataset",
+            "---",
+            "",
+            "# MedBench Audit Open Clinical AI Benchmark Integrity Dataset",
+            "",
+            f"- **Live Schema Build:** `{index_payload['schema_version']}`",
+            f"- **Snapshot Date:** `{index_payload['data_as_of']}`",
+            f"- **Registry Tree SHA-256:** `{index_payload['registry_tree_sha256']}`",
+            "- **Archived `v3.0.0` Zenodo Release:** `https://doi.org/10.5281/zenodo.25448287` "
+            "(Concept DOI: `https://doi.org/10.5281/zenodo.25037360`)",
+            "- **License:** CC-BY-4.0 (code: MIT). Commercial/TOS-restricted rows "
+            "(`ATTRIBUTED_INDEX_ONLY`) are strictly excluded.",
+            "",
+            "## Redistributable CC-BY-Clean Parquet Tables (12)",
+            *[
+                f"- `{t}.parquet` — `https://medbenchaudit.org/api/v3/warehouse/{t}.parquet`"
+                for t in CC_BY_CROISSANT_TABLES
+            ],
+            "",
+            "## Scope & Safety Disclaimer",
+            "Independent research & procurement transparency dataset — not FDA clearance, "
+            "clinical validation, or legal advice.",
+            "",
+        ]
+        (docs_dir / "hf_dataset_card.md").write_text("\n".join(card_lines), encoding="utf-8")
+    return manifest

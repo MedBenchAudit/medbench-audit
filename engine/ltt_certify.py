@@ -98,3 +98,34 @@ def compute_team_complementarity_delta(
     return round(
         float(score_human_plus_ai) - max(float(score_human_alone), float(score_ai_alone)), 4
     )
+
+
+def build_not_applicable_breakdown(
+    canonical_rows: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Group NOT_APPLICABLE_METRIC canonical pairs by metric_family and benchmark_slug."""
+    reasons = {
+        "rubric_score": (
+            "Unbounded or continuous weighted clinician rubric scale (not [0,1] error)."
+        ),
+        "pairwise_win_rate": "Cohort-relative pairwise win rate (not standalone [0,1] accuracy).",
+    }
+    by_family: dict[str, int] = {}
+    by_bench: dict[str, int] = {}
+    total = 0
+    for row in canonical_rows:
+        fam = str(row.get("metric_family") or "unknown")
+        if fam in ("binomial_proportion", "composite_or_f1"):
+            continue
+        slug = str(row.get("benchmark_slug") or "unknown")
+        by_family[fam] = by_family.get(fam, 0) + 1
+        by_bench[slug] = by_bench.get(slug, 0) + 1
+        total += 1
+    return {
+        "total_not_applicable_pairs": total,
+        "by_metric_family": dict(sorted(by_family.items())),
+        "by_benchmark_slug": dict(sorted(by_bench.items())),
+        "domain_reasons": {
+            k: reasons.get(k, "Non-[0,1] error-bounded metric.") for k in sorted(by_family)
+        },
+    }

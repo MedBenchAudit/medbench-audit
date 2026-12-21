@@ -241,12 +241,28 @@ ORDER BY 1, pair_count DESC;`,
 FROM fact_judge_calibration
 ORDER BY benchmark_slug;`,
   },
+  {
+    id: 'post-hti5-governance-crosswalk',
+    persona: 'Healthcare Data Analysts',
+    title: 'Post-HTI-5 Governance Crosswalk by Pillar',
+    description:
+      'Summarize CHAI AMC v0.2, TRIPOD-LLM, HTI-1 31-attribute, and state-law clauses mapped across 7 assurance pillars.',
+    sql: `SELECT
+  pillar_id,
+  pillar_name,
+  COUNT(*) AS clause_count
+FROM dim_governance_crosswalk
+GROUP BY 1, 2
+ORDER BY pillar_id;`,
+  },
 ];
 
 export const WAREHOUSE_TABLES = [
   'dim_models',
   'dim_benchmarks',
   'dim_source',
+  'dim_aims_packages',
+  'dim_governance_crosswalk',
   'fact_scores',
   'fact_scores_open',
   'fact_scores_index',
@@ -414,5 +430,12 @@ export const STATIC_TABLE_SCHEMAS: Record<
     { name: 'year', type: 'BIGINT' },
     { name: 'design', type: 'VARCHAR' },
     { name: 'quarantined_from_index', type: 'BOOLEAN' },
+  ],
+  dim_governance_crosswalk: [
+    { name: 'artifact_standard', type: 'VARCHAR' },
+    { name: 'clause_id', type: 'VARCHAR' },
+    { name: 'pillar_id', type: 'BIGINT' },
+    { name: 'pillar_name', type: 'VARCHAR' },
+    { name: 'mapping_status', type: 'VARCHAR' },
   ],
 };

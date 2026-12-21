@@ -920,7 +920,7 @@
       }
     }
   },
-  "schema_version_sprint1": "3.3.0-rc.1",
+  "schema_version_sprint1": "4.0.0-rc.1",
   "license_partition": {
     "dim_source_count": 57,
     "open_cc_by_count": 140,
@@ -1499,5 +1499,30 @@
         }
       }
     ]
+  },
+  "not_applicable_breakdown": {
+    "total_not_applicable_pairs": 312,
+    "by_metric_family": {
+      "pairwise_win_rate": 12,
+      "rubric_score": 300
+    },
+    "by_benchmark_slug": {
+      "apex-1-gp": 49,
+      "bedside-bench": 15,
+      "healthbench": 18,
+      "healthbench-hard": 3,
+      "healthbench-professional": 34,
+      "medcode": 56,
+      "medhelm": 12,
+      "medscribe": 58,
+      "mlcr-aa": 31,
+      "patientagentbench": 10,
+      "realm-pathology": 16,
+      "whbench": 10
+    },
+    "domain_reasons": {
+      "pairwise_win_rate": "Cohort-relative pairwise win rate (not standalone [0,1] accuracy).",
+      "rubric_score": "Unbounded or continuous weighted clinician rubric scale (not [0,1] error)."
+    }
   }
 }

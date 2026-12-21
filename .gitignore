@@ -11,3 +11,6 @@ web/node_modules/
 web/dist/
 web/.astro/
 web/.smoke-shots/
+dist_blind/
+reports/paper_artifacts_v4/*.pdf
+reports/paper_artifacts_v4/*.png
