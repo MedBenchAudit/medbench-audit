@@ -1,0 +1,75 @@
+{
+  "schema_version": "3.1.0-rc.1",
+  "data_as_of": "2026-12-20",
+  "dense_core_pca": {
+    "pca_status": "ok",
+    "n_models": 29,
+    "n_benchmarks": 7,
+    "benchmarks": [
+      "chi-bench",
+      "healthbench-professional",
+      "medagentbench-v2",
+      "medcode",
+      "medqa-usmle",
+      "medscribe",
+      "physicianbench"
+    ],
+    "explained_variance_ratio": [
+      0.3853,
+      0.2493
+    ],
+    "loadings": {
+      "chi-bench": [
+        0.1846,
+        0.0989
+      ],
+      "healthbench-professional": [
+        0.2791,
+        0.3967
+      ],
+      "medagentbench-v2": [
+        0.1052,
+        -0.3708
+      ],
+      "medcode": [
+        0.2757,
+        0.7481
+      ],
+      "medqa-usmle": [
+        0.1097,
+        0.12
+      ],
+      "medscribe": [
+        0.63,
+        -0.253
+      ],
+      "physicianbench": [
+        0.6261,
+        -0.2395
+      ]
+    },
+    "imputed_cell_fraction": 0.2562,
+    "reason": null
+  },
+  "judge_bias_summary": {
+    "total_scores": 528,
+    "llm_judged_count": 66,
+    "same_provider_count": 23,
+    "cross_provider_count": 43,
+    "same_provider_exposure_pct": 34.85
+  },
+  "upgrade_regressions_summary": {
+    "pair_count": 82,
+    "regression_count": 24,
+    "token_bloat_count": 3
+  },
+  "workflow_open_vs_closed_gaps": [],
+  "coverage_gaps_summary": {
+    "has_demographic_subgroups": 4,
+    "has_adversarial_sycophancy": 5,
+    "pediatric_included": 4,
+    "non_english_count": 3,
+    "english_only_count": 35
+  },
+  "frontier_velocity_summary": {}
+}

@@ -2467,4 +2467,16 @@ def write_v3_outputs(
     _write_json(v3_dir / "coverage_gaps.json", coverage_gaps)
     _write_json(v3_dir / "frontier_velocity.json", frontier_velocity)
     _write_json(v3_dir / "openapi.json", openapi_spec)
+    if registry is not None:
+        from engine.sprint1 import write_sprint1_outputs
+
+        write_sprint1_outputs(
+            registry=registry,
+            compiled=compiled,
+            v3_dir=v3_dir,
+            warehouse_dir=warehouse_dir,
+            public_dir=v3_dir.parent.parent,
+            index_payload=index_payload,
+            dq_report=dq_report,
+        )
     return index_payload

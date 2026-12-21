@@ -199,12 +199,30 @@ WHERE fhir_native = TRUE
    OR execution_fidelity >= 7.0
 ORDER BY execution_fidelity DESC NULLS LAST, replication_integrity DESC NULLS LAST;`,
   },
+  {
+    id: 'researcher-coverage-gaps',
+    persona: 'Clinical & Academic Researchers',
+    title: 'Sparsity Accounting & License Partition Audit',
+    description:
+      'Breakdown of all 3,742 unobserved (model, benchmark) matrix cells by closed missing_reason code.',
+    sql: `SELECT
+  missing_reason,
+  SUM(CASE WHEN in_scored_panel THEN 1 ELSE 0 END) AS scored_gap_cells,
+  COUNT(*) AS active_gap_cells
+FROM fact_coverage_gap
+GROUP BY 1
+ORDER BY active_gap_cells DESC;`,
+  },
 ];
 
 export const WAREHOUSE_TABLES = [
   'dim_models',
   'dim_benchmarks',
+  'dim_source',
   'fact_scores',
+  'fact_scores_open',
+  'fact_scores_index',
+  'fact_coverage_gap',
   'fact_claims_vs_replications',
   'fact_failure_modes',
 ] as const;
@@ -290,5 +308,35 @@ export const STATIC_TABLE_SCHEMAS: Record<
     { name: 'rate_pct', type: 'DOUBLE' },
     { name: 'sample_size_n', type: 'BIGINT' },
     { name: 'source_url', type: 'VARCHAR' },
+  ],
+  dim_source: [
+    { name: 'source_id', type: 'VARCHAR' },
+    { name: 'source_doc_type', type: 'VARCHAR' },
+    { name: 'source_url', type: 'VARCHAR' },
+    { name: 'host_domain', type: 'VARCHAR' },
+    { name: 'redistribution_tier', type: 'VARCHAR' },
+    { name: 'license_data', type: 'VARCHAR' },
+    { name: 'receipt_status', type: 'VARCHAR' },
+  ],
+  fact_scores_open: [
+    { name: 'run_id', type: 'VARCHAR' },
+    { name: 'model_id', type: 'VARCHAR' },
+    { name: 'benchmark_slug', type: 'VARCHAR' },
+    { name: 'raw_score', type: 'DOUBLE' },
+    { name: 'redistribution_tier', type: 'VARCHAR' },
+  ],
+  fact_scores_index: [
+    { name: 'run_id', type: 'VARCHAR' },
+    { name: 'model_id', type: 'VARCHAR' },
+    { name: 'benchmark_slug', type: 'VARCHAR' },
+    { name: 'raw_score', type: 'DOUBLE' },
+    { name: 'redistribution_tier', type: 'VARCHAR' },
+  ],
+  fact_coverage_gap: [
+    { name: 'model_id', type: 'VARCHAR' },
+    { name: 'benchmark_slug', type: 'VARCHAR' },
+    { name: 'in_scored_panel', type: 'BOOLEAN' },
+    { name: 'in_clean_pool', type: 'BOOLEAN' },
+    { name: 'missing_reason', type: 'VARCHAR' },
   ],
 };

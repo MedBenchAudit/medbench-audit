@@ -1,0 +1,402 @@
+{
+  "schema_version": "3.1.0-rc.1",
+  "data_as_of": "2026-12-20",
+  "summary_counts": {
+    "active_benchmarks_total": 38,
+    "scored_benchmarks_count": 35,
+    "unscored_benchmark_slugs": [
+      "med-halt",
+      "medcalc-bench",
+      "shanghai-medbench-v5"
+    ],
+    "backlog_count": 26,
+    "clean_pool_count": 22,
+    "graveyard_count": 9,
+    "models_total": 112,
+    "scores_total": 528,
+    "canonical_pairs_total": 514
+  },
+  "benchmarks": [
+    {
+      "slug": "shanghai-medbench-v5",
+      "name": "MedBench v5",
+      "tier": "S",
+      "effective_score": 8.9,
+      "default_pool": "clean",
+      "health_status": "ACTIVE",
+      "modality": "Multimodal",
+      "clinical_task_tier": "Act/Coordinate"
+    },
+    {
+      "slug": "disease-odyssey",
+      "name": "Disease Odyssey",
+      "tier": "S",
+      "effective_score": 8.7,
+      "default_pool": "clean",
+      "health_status": "ACTIVE",
+      "modality": "Text",
+      "clinical_task_tier": "Detect/Interpret"
+    },
+    {
+      "slug": "physicianbench",
+      "name": "PhysicianBench",
+      "tier": "S",
+      "effective_score": 8.7,
+      "default_pool": "clean",
+      "health_status": "ACTIVE",
+      "modality": "Agentic",
+      "clinical_task_tier": "Act/Coordinate"
+    },
+    {
+      "slug": "shanghai-medbench-v4",
+      "name": "MedBench v4",
+      "tier": "S",
+      "effective_score": 8.7,
+      "default_pool": "clean",
+      "health_status": "ACTIVE",
+      "modality": "Text",
+      "clinical_task_tier": "Act/Coordinate"
+    },
+    {
+      "slug": "medagentbench-v2",
+      "name": "MedAgentBench v2",
+      "tier": "S",
+      "effective_score": 8.6,
+      "default_pool": "clean",
+      "health_status": "ACTIVE",
+      "modality": "Agentic",
+      "clinical_task_tier": "Act/Coordinate"
+    },
+    {
+      "slug": "medcode",
+      "name": "MedCode",
+      "tier": "S",
+      "effective_score": 8.6,
+      "default_pool": "clean",
+      "health_status": "ACTIVE",
+      "modality": "Text",
+      "clinical_task_tier": "Act/Coordinate"
+    },
+    {
+      "slug": "chi-bench",
+      "name": "CHI-Bench",
+      "tier": "S",
+      "effective_score": 8.6,
+      "default_pool": "clean",
+      "health_status": "ACTIVE",
+      "modality": "Agentic",
+      "clinical_task_tier": "Act/Coordinate"
+    },
+    {
+      "slug": "rcm-bench-1",
+      "name": "RCM-Bench-1",
+      "tier": "S",
+      "effective_score": 8.5,
+      "default_pool": "clean",
+      "health_status": "ACTIVE",
+      "modality": "Agentic",
+      "clinical_task_tier": "Act/Coordinate"
+    },
+    {
+      "slug": "whbench",
+      "name": "WHBench",
+      "tier": "S",
+      "effective_score": 8.5,
+      "default_pool": "clean",
+      "health_status": "ACTIVE",
+      "modality": "Text",
+      "clinical_task_tier": "Detect/Interpret"
+    },
+    {
+      "slug": "apex-1-gp",
+      "name": "APEX-1 GP",
+      "tier": "S",
+      "effective_score": 8.5,
+      "default_pool": "clean",
+      "health_status": "ACTIVE",
+      "modality": "Text",
+      "clinical_task_tier": "Detect/Interpret"
+    },
+    {
+      "slug": "dayjob-healthcare",
+      "name": "DayJob Healthcare",
+      "tier": "S",
+      "effective_score": 8.5,
+      "default_pool": "clean",
+      "health_status": "ACTIVE",
+      "modality": "Agentic",
+      "clinical_task_tier": "Act/Coordinate"
+    },
+    {
+      "slug": "realm-pathology",
+      "name": "REALM-Pathology",
+      "tier": "S",
+      "effective_score": 8.5,
+      "default_pool": "clean",
+      "health_status": "ACTIVE",
+      "modality": "Agentic",
+      "clinical_task_tier": "Detect/Interpret"
+    },
+    {
+      "slug": "bedside-bench",
+      "name": "Bedside Bench",
+      "tier": "S",
+      "effective_score": 8.5,
+      "default_pool": "clean",
+      "health_status": "ACTIVE",
+      "modality": "Text",
+      "clinical_task_tier": "Document/Communicate"
+    },
+    {
+      "slug": "medscribe",
+      "name": "MedScribe",
+      "tier": "A",
+      "effective_score": 8.4,
+      "default_pool": "clean",
+      "health_status": "ACTIVE",
+      "modality": "Text",
+      "clinical_task_tier": "Document/Communicate"
+    },
+    {
+      "slug": "protege-dermatology",
+      "name": "Protege Dermatology",
+      "tier": "A",
+      "effective_score": 8.4,
+      "default_pool": "clean",
+      "health_status": "ACTIVE",
+      "modality": "Multimodal",
+      "clinical_task_tier": "Detect/Interpret"
+    },
+    {
+      "slug": "agentehr",
+      "name": "AgentEHR",
+      "tier": "A",
+      "effective_score": 8.3,
+      "default_pool": "clean",
+      "health_status": "ACTIVE",
+      "modality": "Agentic",
+      "clinical_task_tier": "Act/Coordinate"
+    },
+    {
+      "slug": "mlcr-aa",
+      "name": "MLCR-AA",
+      "tier": "A",
+      "effective_score": 8.3,
+      "default_pool": "clean",
+      "health_status": "ACTIVE",
+      "modality": "Text",
+      "clinical_task_tier": "Act/Coordinate"
+    },
+    {
+      "slug": "meddm-bench",
+      "name": "MedDM-Bench",
+      "tier": "A",
+      "effective_score": 8.2,
+      "default_pool": "clean",
+      "health_status": "ACTIVE",
+      "modality": "Multimodal",
+      "clinical_task_tier": "Detect/Interpret"
+    },
+    {
+      "slug": "healthadminbench",
+      "name": "HealthAdminBench",
+      "tier": "A",
+      "effective_score": 8.2,
+      "default_pool": "clean",
+      "health_status": "ACTIVE",
+      "modality": "Agentic",
+      "clinical_task_tier": "Act/Coordinate"
+    },
+    {
+      "slug": "patientagentbench",
+      "name": "PatientAgentBench",
+      "tier": "A",
+      "effective_score": 7.6,
+      "default_pool": "clean",
+      "health_status": "ACTIVE",
+      "modality": "Agentic",
+      "clinical_task_tier": "Act/Coordinate"
+    },
+    {
+      "slug": "medhelm",
+      "name": "MedHELM",
+      "tier": "A",
+      "effective_score": 7.6,
+      "default_pool": "clean",
+      "health_status": "ACTIVE",
+      "modality": "Text",
+      "clinical_task_tier": "Document/Communicate"
+    },
+    {
+      "slug": "healthbench-professional",
+      "name": "HealthBench Professional",
+      "tier": "A",
+      "effective_score": 7.4,
+      "default_pool": "clean",
+      "health_status": "ACTIVE",
+      "modality": "Text",
+      "clinical_task_tier": "Document/Communicate"
+    },
+    {
+      "slug": "healthbench",
+      "name": "HealthBench",
+      "tier": "A",
+      "effective_score": 7.2,
+      "default_pool": "clean",
+      "health_status": "ACTIVE",
+      "modality": "Text",
+      "clinical_task_tier": "Document/Communicate"
+    },
+    {
+      "slug": "healthbench-hard",
+      "name": "HealthBench Hard",
+      "tier": "A",
+      "effective_score": 7.1,
+      "default_pool": "none",
+      "health_status": "ACTIVE",
+      "modality": "Text",
+      "clinical_task_tier": "Document/Communicate"
+    },
+    {
+      "slug": "fhir-agentbench",
+      "name": "FHIR-AgentBench",
+      "tier": "B",
+      "effective_score": 6.9,
+      "default_pool": "none",
+      "health_status": "ACTIVE",
+      "modality": "Agentic",
+      "clinical_task_tier": "Act/Coordinate"
+    },
+    {
+      "slug": "clinhallu",
+      "name": "ClinHallu",
+      "tier": "B",
+      "effective_score": 6.6,
+      "default_pool": "none",
+      "health_status": "ACTIVE",
+      "modality": "Multimodal",
+      "clinical_task_tier": "Detect/Interpret"
+    },
+    {
+      "slug": "medr-bench",
+      "name": "MedR-Bench",
+      "tier": "B",
+      "effective_score": 6.2,
+      "default_pool": "none",
+      "health_status": "ACTIVE",
+      "modality": "Text",
+      "clinical_task_tier": "Act/Coordinate"
+    },
+    {
+      "slug": "medxpertqa-mm",
+      "name": "MedXpertQA (MM)",
+      "tier": "B",
+      "effective_score": 5.6,
+      "default_pool": "none",
+      "health_status": "ACTIVE",
+      "modality": "Multimodal",
+      "clinical_task_tier": "Detect/Interpret"
+    },
+    {
+      "slug": "medxpertqa-text",
+      "name": "MedXpertQA (Text)",
+      "tier": "B",
+      "effective_score": 5.5,
+      "default_pool": "none",
+      "health_status": "ACTIVE",
+      "modality": "Text",
+      "clinical_task_tier": "Detect/Interpret"
+    },
+    {
+      "slug": "medcalc-bench",
+      "name": "MedCalc-Bench",
+      "tier": "C",
+      "effective_score": 4.9,
+      "default_pool": "exposed",
+      "health_status": "ACTIVE",
+      "modality": "Text",
+      "clinical_task_tier": "Detect/Interpret"
+    },
+    {
+      "slug": "metamedqa",
+      "name": "MetaMedQA",
+      "tier": "C",
+      "effective_score": 4.9,
+      "default_pool": "exposed",
+      "health_status": "ACTIVE",
+      "modality": "Text",
+      "clinical_task_tier": "Detect/Interpret"
+    },
+    {
+      "slug": "agentclinic",
+      "name": "AgentClinic",
+      "tier": "C",
+      "effective_score": 4.7,
+      "default_pool": "exposed",
+      "health_status": "ACTIVE",
+      "modality": "Agentic",
+      "clinical_task_tier": "Act/Coordinate"
+    },
+    {
+      "slug": "kormedmcqa",
+      "name": "KorMedMCQA",
+      "tier": "C",
+      "effective_score": 3.4,
+      "default_pool": "exposed",
+      "health_status": "SATURATED",
+      "modality": "Text",
+      "clinical_task_tier": "Detect/Interpret"
+    },
+    {
+      "slug": "med-halt",
+      "name": "Med-HALT",
+      "tier": "C",
+      "effective_score": 3.3,
+      "default_pool": "exposed",
+      "health_status": "ACTIVE",
+      "modality": "Text",
+      "clinical_task_tier": "Detect/Interpret"
+    },
+    {
+      "slug": "medqa-usmle",
+      "name": "MedQA (USMLE)",
+      "tier": "D",
+      "effective_score": 2.5,
+      "default_pool": "exposed",
+      "health_status": "SATURATED",
+      "modality": "Text",
+      "clinical_task_tier": "Detect/Interpret"
+    },
+    {
+      "slug": "medmcqa",
+      "name": "MedMCQA",
+      "tier": "D",
+      "effective_score": 2.3,
+      "default_pool": "exposed",
+      "health_status": "SATURATED",
+      "modality": "Text",
+      "clinical_task_tier": "Detect/Interpret"
+    },
+    {
+      "slug": "pubmedqa",
+      "name": "PubMedQA",
+      "tier": "D",
+      "effective_score": 2.2,
+      "default_pool": "exposed",
+      "health_status": "SATURATED",
+      "modality": "Text",
+      "clinical_task_tier": "Detect/Interpret"
+    },
+    {
+      "slug": "mmlu-professional-medicine",
+      "name": "MMLU Professional Medicine",
+      "tier": "D",
+      "effective_score": 1.9,
+      "default_pool": "exposed",
+      "health_status": "SATURATED",
+      "modality": "Text",
+      "clinical_task_tier": "Detect/Interpret"
+    }
+  ],
+  "graveyard_count": 0
+}

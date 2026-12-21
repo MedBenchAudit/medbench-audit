@@ -1,0 +1,25 @@
+name: Challenge Benchmark Rubric / Dispute
+description: Dispute a benchmark's 8-axis score, veto cap, metric_family, or license classification.
+labels: ["rubric-dispute"]
+body:
+  - type: input
+    id: benchmark_slug
+    attributes:
+      label: Benchmark Slug
+      placeholder: e.g. physicianbench
+    validations:
+      required: true
+  - type: input
+    id: axis_or_field
+    attributes:
+      label: Axis or Field Challenged
+      placeholder: e.g. Axis 1 (Privacy), metric_family, redistribution_tier
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Primary-Source Evidence & Rationale
+      description: Link to primary documentation, paper, or license terms supporting the change.
+    validations:
+      required: true

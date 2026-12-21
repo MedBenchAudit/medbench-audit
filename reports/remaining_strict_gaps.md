@@ -1,4 +1,4 @@
-# MedBench Audit — Remaining `validate --strict` Gaps (2026-12-20)
+# MedBench Audit — Remaining `validate --strict` Gaps (2026-12-21)
 
 > Auto-generated from `uv run python -m engine.cli validate --strict`.
 > **Engine Version:** `3.0.0` · **Registry Tree SHA-256:** `7a4cfacab2440839c6271353966e4bd7c97f822d6246a1f85dcaf82c27cf093e`

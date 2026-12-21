@@ -56,8 +56,28 @@ export default function DataHubInteractive({
     },
     {
       name: 'fact_scores',
-      desc: 'Primary-source evaluations with Wilson CIs, tokens/latency/cost & judge flags',
+      desc: 'Primary-source evaluations with Wilson CIs, tokens/latency/cost & redistribution_tier',
       rows: dqReport.table_row_counts.fact_scores ?? 0,
+    },
+    {
+      name: 'dim_source',
+      desc: 'Provenance receipts, source licenses & redistribution tiers',
+      rows: dqReport.table_row_counts.dim_source ?? 0,
+    },
+    {
+      name: 'fact_scores_open',
+      desc: 'OPEN_CC_BY redistributable score subset (CC-BY-4.0 / open academic)',
+      rows: dqReport.table_row_counts.fact_scores_open ?? 0,
+    },
+    {
+      name: 'fact_scores_index',
+      desc: 'ATTRIBUTED_INDEX_ONLY quarantined score rows (silent/restricted TOS)',
+      rows: dqReport.table_row_counts.fact_scores_index ?? 0,
+    },
+    {
+      name: 'fact_coverage_gap',
+      desc: 'Sparsity accounting ledger with closed missing_reason enum',
+      rows: dqReport.table_row_counts.fact_coverage_gap ?? 0,
     },
     {
       name: 'fact_claims_vs_replications',

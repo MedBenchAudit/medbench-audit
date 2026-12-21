@@ -128,6 +128,17 @@ def _cmd_validate(
             if len(unverified) > 50:
                 print(f"  ... and {len(unverified) - 50} more", file=sys.stderr)
             return 1
+        from engine.sprint1 import verify_license_partition
+
+        lic_errors = verify_license_partition(reg)
+        if lic_errors:
+            print(
+                f"STRICT FAILED: {len(lic_errors)} license partition violation(s):",
+                file=sys.stderr,
+            )
+            for err in lic_errors[:50]:
+                print(f"  - {err}", file=sys.stderr)
+            return 1
         print("STRICT OK: 0 unverified or TODO_VERIFY entries, 0 duplicate score records")
     return 0
 

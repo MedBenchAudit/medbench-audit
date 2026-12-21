@@ -1,0 +1,60 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "citeAs": "cr:citeAs",
+    "conformsTo": "http://purl.org/dc/terms/conformsTo"
+  },
+  "@type": "Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "MedBench Audit Open Clinical AI Benchmark Integrity Dataset",
+  "description": "License-partitioned open subset of MedBench Audit containing CC-BY-4.0 / open academic clinical AI benchmark evaluations, provenance receipts, and sparsity ledger. Commercial/TOS-restricted leaderboard rows are quarantined in fact_scores_index.parquet and excluded from this redistributable distribution.",
+  "version": "3.0.0",
+  "url": "https://medbenchaudit.org/data/",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "identifier": "https://doi.org/10.5281/zenodo.25448287",
+  "sameAs": "https://doi.org/10.5281/zenodo.25037360",
+  "citeAs": "@software{malhotra2026medbenchaudit, author={Malhotra, Chetanya}, title={MedBench Audit}, year={2026}, version={v3.0.0}, doi={10.5281/zenodo.25448287}}",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "dim_models_parquet",
+      "name": "dim_models.parquet",
+      "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/dim_models.parquet",
+      "encodingFormat": "application/vnd.apache.parquet"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "dim_benchmarks_parquet",
+      "name": "dim_benchmarks.parquet",
+      "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/dim_benchmarks.parquet",
+      "encodingFormat": "application/vnd.apache.parquet"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "dim_source_parquet",
+      "name": "dim_source.parquet",
+      "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/dim_source.parquet",
+      "encodingFormat": "application/vnd.apache.parquet"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "fact_scores_open_parquet",
+      "name": "fact_scores_open.parquet",
+      "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/fact_scores_open.parquet",
+      "encodingFormat": "application/vnd.apache.parquet"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "fact_coverage_gap_parquet",
+      "name": "fact_coverage_gap.parquet",
+      "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/fact_coverage_gap.parquet",
+      "encodingFormat": "application/vnd.apache.parquet"
+    }
+  ],
+  "rai:dataCollection": "Aggregated from peer-reviewed papers, preprints, and open academic repositories; no in-house model inference executed.",
+  "rai:dataLimitations": "Scored canonical frame density is 13.11% (514 / 3920). 388 rows from silent-license/TOS-restricted boards are excluded from fact_scores_open.parquet. Single primary auditor coding.",
+  "datePublished": "2026-12-20"
+}

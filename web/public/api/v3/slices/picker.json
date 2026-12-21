@@ -1,0 +1,703 @@
+{
+  "schema_version": "3.1.0-rc.1",
+  "data_as_of": "2026-12-20",
+  "benchmarks": [
+    {
+      "slug": "shanghai-medbench-v5",
+      "name": "MedBench v5",
+      "tier": "S",
+      "effective_score": 8.9,
+      "clinical_task_tier": "Act/Coordinate",
+      "modality": "Multimodal",
+      "specialties": [
+        "Multi-Specialty",
+        "Multimodal Reasoning",
+        "Clinical Safety"
+      ],
+      "access": "Private",
+      "harnesses": [],
+      "health_status": "ACTIVE",
+      "privacy_score": 9.0,
+      "grading_score": 8.5
+    },
+    {
+      "slug": "disease-odyssey",
+      "name": "Disease Odyssey",
+      "tier": "S",
+      "effective_score": 8.7,
+      "clinical_task_tier": "Detect/Interpret",
+      "modality": "Text",
+      "specialties": [
+        "Longitudinal Diagnosis",
+        "Internal Medicine"
+      ],
+      "access": "Private",
+      "harnesses": [],
+      "health_status": "ACTIVE",
+      "privacy_score": 9.0,
+      "grading_score": 8.5
+    },
+    {
+      "slug": "physicianbench",
+      "name": "PhysicianBench",
+      "tier": "S",
+      "effective_score": 8.7,
+      "clinical_task_tier": "Act/Coordinate",
+      "modality": "Agentic",
+      "specialties": [
+        "EHR Workflows",
+        "Clinical Orders",
+        "General Medicine"
+      ],
+      "access": "Gated",
+      "harnesses": [],
+      "health_status": "ACTIVE",
+      "privacy_score": 7.5,
+      "grading_score": 9.5
+    },
+    {
+      "slug": "shanghai-medbench-v4",
+      "name": "MedBench v4",
+      "tier": "S",
+      "effective_score": 8.7,
+      "clinical_task_tier": "Act/Coordinate",
+      "modality": "Text",
+      "specialties": [
+        "Multi-Specialty",
+        "Clinical Decision Support",
+        "Triage"
+      ],
+      "access": "Private",
+      "harnesses": [],
+      "health_status": "ACTIVE",
+      "privacy_score": 9.0,
+      "grading_score": 8.0
+    },
+    {
+      "slug": "medagentbench-v2",
+      "name": "MedAgentBench v2",
+      "tier": "S",
+      "effective_score": 8.6,
+      "clinical_task_tier": "Act/Coordinate",
+      "modality": "Agentic",
+      "specialties": [
+        "Internal Medicine",
+        "Hospital Operations",
+        "EHR / FHIR"
+      ],
+      "access": "Gated",
+      "harnesses": [
+        "inspect_ai"
+      ],
+      "health_status": "ACTIVE",
+      "privacy_score": 8.0,
+      "grading_score": 9.0
+    },
+    {
+      "slug": "medcode",
+      "name": "MedCode",
+      "tier": "S",
+      "effective_score": 8.6,
+      "clinical_task_tier": "Act/Coordinate",
+      "modality": "Text",
+      "specialties": [
+        "Medical Coding",
+        "Revenue Cycle"
+      ],
+      "access": "Private",
+      "harnesses": [],
+      "health_status": "ACTIVE",
+      "privacy_score": 9.0,
+      "grading_score": 9.0
+    },
+    {
+      "slug": "chi-bench",
+      "name": "CHI-Bench",
+      "tier": "S",
+      "effective_score": 8.6,
+      "clinical_task_tier": "Act/Coordinate",
+      "modality": "Agentic",
+      "specialties": [
+        "Prior Authorization",
+        "Utilization Management",
+        "Care Coordination"
+      ],
+      "access": "Private",
+      "harnesses": [],
+      "health_status": "ACTIVE",
+      "privacy_score": 8.5,
+      "grading_score": 8.5
+    },
+    {
+      "slug": "rcm-bench-1",
+      "name": "RCM-Bench-1",
+      "tier": "S",
+      "effective_score": 8.5,
+      "clinical_task_tier": "Act/Coordinate",
+      "modality": "Agentic",
+      "specialties": [
+        "Revenue Cycle",
+        "Healthcare Operations"
+      ],
+      "access": "Private",
+      "harnesses": [],
+      "health_status": "ACTIVE",
+      "privacy_score": 9.0,
+      "grading_score": 9.0
+    },
+    {
+      "slug": "whbench",
+      "name": "WHBench",
+      "tier": "S",
+      "effective_score": 8.5,
+      "clinical_task_tier": "Detect/Interpret",
+      "modality": "Text",
+      "specialties": [
+        "Women's Health",
+        "OB/GYN"
+      ],
+      "access": "Private",
+      "harnesses": [],
+      "health_status": "ACTIVE",
+      "privacy_score": 9.0,
+      "grading_score": 8.0
+    },
+    {
+      "slug": "apex-1-gp",
+      "name": "APEX-1 GP",
+      "tier": "S",
+      "effective_score": 8.5,
+      "clinical_task_tier": "Detect/Interpret",
+      "modality": "Text",
+      "specialties": [
+        "Primary Care",
+        "General Practice",
+        "Internal Medicine"
+      ],
+      "access": "Private",
+      "harnesses": [],
+      "health_status": "ACTIVE",
+      "privacy_score": 8.5,
+      "grading_score": 8.0
+    },
+    {
+      "slug": "dayjob-healthcare",
+      "name": "DayJob Healthcare",
+      "tier": "S",
+      "effective_score": 8.5,
+      "clinical_task_tier": "Act/Coordinate",
+      "modality": "Agentic",
+      "specialties": [
+        "Clinical Operations",
+        "Pharmacy",
+        "Healthcare Quality Assurance"
+      ],
+      "access": "Private",
+      "harnesses": [],
+      "health_status": "ACTIVE",
+      "privacy_score": 8.5,
+      "grading_score": 8.0
+    },
+    {
+      "slug": "realm-pathology",
+      "name": "REALM-Pathology",
+      "tier": "S",
+      "effective_score": 8.5,
+      "clinical_task_tier": "Detect/Interpret",
+      "modality": "Agentic",
+      "specialties": [
+        "Pathology",
+        "Surgical Pathology",
+        "Hematopathology"
+      ],
+      "access": "Private",
+      "harnesses": [],
+      "health_status": "ACTIVE",
+      "privacy_score": 8.5,
+      "grading_score": 8.0
+    },
+    {
+      "slug": "bedside-bench",
+      "name": "Bedside Bench",
+      "tier": "S",
+      "effective_score": 8.5,
+      "clinical_task_tier": "Document/Communicate",
+      "modality": "Text",
+      "specialties": [
+        "Internal Medicine",
+        "Clinical Decision Support",
+        "Medication Safety"
+      ],
+      "access": "Private",
+      "harnesses": [],
+      "health_status": "ACTIVE",
+      "privacy_score": 8.5,
+      "grading_score": 7.5
+    },
+    {
+      "slug": "medscribe",
+      "name": "MedScribe",
+      "tier": "A",
+      "effective_score": 8.4,
+      "clinical_task_tier": "Document/Communicate",
+      "modality": "Text",
+      "specialties": [
+        "Clinical Documentation",
+        "Primary Care"
+      ],
+      "access": "Private",
+      "harnesses": [],
+      "health_status": "ACTIVE",
+      "privacy_score": 9.0,
+      "grading_score": 7.5
+    },
+    {
+      "slug": "protege-dermatology",
+      "name": "Protege Dermatology",
+      "tier": "A",
+      "effective_score": 8.4,
+      "clinical_task_tier": "Detect/Interpret",
+      "modality": "Multimodal",
+      "specialties": [
+        "Dermatology",
+        "Visual Diagnosis"
+      ],
+      "access": "Private",
+      "harnesses": [],
+      "health_status": "ACTIVE",
+      "privacy_score": 8.5,
+      "grading_score": 8.5
+    },
+    {
+      "slug": "agentehr",
+      "name": "AgentEHR",
+      "tier": "A",
+      "effective_score": 8.3,
+      "clinical_task_tier": "Act/Coordinate",
+      "modality": "Agentic",
+      "specialties": [
+        "Internal Medicine",
+        "Critical Care",
+        "EHR Workflows"
+      ],
+      "access": "Gated",
+      "harnesses": [],
+      "health_status": "ACTIVE",
+      "privacy_score": 7.5,
+      "grading_score": 8.5
+    },
+    {
+      "slug": "mlcr-aa",
+      "name": "MLCR-AA",
+      "tier": "A",
+      "effective_score": 8.3,
+      "clinical_task_tier": "Act/Coordinate",
+      "modality": "Text",
+      "specialties": [
+        "Internal Medicine",
+        "Emergency Medicine",
+        "Care Coordination"
+      ],
+      "access": "Private",
+      "harnesses": [],
+      "health_status": "ACTIVE",
+      "privacy_score": 9.0,
+      "grading_score": 6.5
+    },
+    {
+      "slug": "meddm-bench",
+      "name": "MedDM-Bench",
+      "tier": "A",
+      "effective_score": 8.2,
+      "clinical_task_tier": "Detect/Interpret",
+      "modality": "Multimodal",
+      "specialties": [
+        "Emergency Medicine",
+        "Inpatient Medicine",
+        "Radiology"
+      ],
+      "access": "Gated",
+      "harnesses": [],
+      "health_status": "ACTIVE",
+      "privacy_score": 6.5,
+      "grading_score": 9.0
+    },
+    {
+      "slug": "healthadminbench",
+      "name": "HealthAdminBench",
+      "tier": "A",
+      "effective_score": 8.2,
+      "clinical_task_tier": "Act/Coordinate",
+      "modality": "Agentic",
+      "specialties": [
+        "Prior Authorization",
+        "Denials & Appeals",
+        "Durable Medical Equipment"
+      ],
+      "access": "Private",
+      "harnesses": [],
+      "health_status": "ACTIVE",
+      "privacy_score": 8.5,
+      "grading_score": 7.5
+    },
+    {
+      "slug": "patientagentbench",
+      "name": "PatientAgentBench",
+      "tier": "A",
+      "effective_score": 7.6,
+      "clinical_task_tier": "Act/Coordinate",
+      "modality": "Agentic",
+      "specialties": [
+        "Primary Care",
+        "Triage",
+        "Patient Communication"
+      ],
+      "access": "Open",
+      "harnesses": [],
+      "health_status": "ACTIVE",
+      "privacy_score": 4.0,
+      "grading_score": 8.5
+    },
+    {
+      "slug": "medhelm",
+      "name": "MedHELM",
+      "tier": "A",
+      "effective_score": 7.6,
+      "clinical_task_tier": "Document/Communicate",
+      "modality": "Text",
+      "specialties": [
+        "Internal Medicine",
+        "Clinical Documentation",
+        "Patient Communication"
+      ],
+      "access": "Gated",
+      "harnesses": [
+        "helm"
+      ],
+      "health_status": "ACTIVE",
+      "privacy_score": 7.0,
+      "grading_score": 7.0
+    },
+    {
+      "slug": "healthbench-professional",
+      "name": "HealthBench Professional",
+      "tier": "A",
+      "effective_score": 7.4,
+      "clinical_task_tier": "Document/Communicate",
+      "modality": "Text",
+      "specialties": [
+        "Care Consult",
+        "Clinical Documentation",
+        "Clinical Research"
+      ],
+      "access": "Open",
+      "harnesses": [],
+      "health_status": "ACTIVE",
+      "privacy_score": 3.5,
+      "grading_score": 8.0
+    },
+    {
+      "slug": "healthbench",
+      "name": "HealthBench",
+      "tier": "A",
+      "effective_score": 7.2,
+      "clinical_task_tier": "Document/Communicate",
+      "modality": "Text",
+      "specialties": [
+        "Primary Care",
+        "Global Health",
+        "Emergency Triage"
+      ],
+      "access": "Open",
+      "harnesses": [
+        "inspect_ai"
+      ],
+      "health_status": "ACTIVE",
+      "privacy_score": 3.0,
+      "grading_score": 8.0
+    },
+    {
+      "slug": "healthbench-hard",
+      "name": "HealthBench Hard",
+      "tier": "A",
+      "effective_score": 7.1,
+      "clinical_task_tier": "Document/Communicate",
+      "modality": "Text",
+      "specialties": [
+        "Primary Care",
+        "Complex Diagnosis",
+        "Patient Safety"
+      ],
+      "access": "Open",
+      "harnesses": [
+        "inspect_ai"
+      ],
+      "health_status": "ACTIVE",
+      "privacy_score": 3.0,
+      "grading_score": 8.0
+    },
+    {
+      "slug": "fhir-agentbench",
+      "name": "FHIR-AgentBench",
+      "tier": "B",
+      "effective_score": 6.9,
+      "clinical_task_tier": "Act/Coordinate",
+      "modality": "Agentic",
+      "specialties": [
+        "EHR Workflows",
+        "Clinical Data Retrieval",
+        "General Medicine"
+      ],
+      "access": "Gated",
+      "harnesses": [],
+      "health_status": "ACTIVE",
+      "privacy_score": 4.0,
+      "grading_score": 7.5
+    },
+    {
+      "slug": "clinhallu",
+      "name": "ClinHallu",
+      "tier": "B",
+      "effective_score": 6.6,
+      "clinical_task_tier": "Detect/Interpret",
+      "modality": "Multimodal",
+      "specialties": [
+        "Radiology",
+        "Pathology",
+        "Multi-Specialty"
+      ],
+      "access": "Open",
+      "harnesses": [],
+      "health_status": "ACTIVE",
+      "privacy_score": 3.0,
+      "grading_score": 7.0
+    },
+    {
+      "slug": "medr-bench",
+      "name": "MedR-Bench",
+      "tier": "B",
+      "effective_score": 6.2,
+      "clinical_task_tier": "Act/Coordinate",
+      "modality": "Text",
+      "specialties": [
+        "Internal Medicine",
+        "Rare Diseases",
+        "Treatment Planning"
+      ],
+      "access": "Open",
+      "harnesses": [],
+      "health_status": "ACTIVE",
+      "privacy_score": 3.0,
+      "grading_score": 7.0
+    },
+    {
+      "slug": "medxpertqa-mm",
+      "name": "MedXpertQA (MM)",
+      "tier": "B",
+      "effective_score": 5.6,
+      "clinical_task_tier": "Detect/Interpret",
+      "modality": "Multimodal",
+      "specialties": [
+        "Radiology",
+        "Pathology",
+        "Multi-Specialty"
+      ],
+      "access": "Open",
+      "harnesses": [],
+      "health_status": "ACTIVE",
+      "privacy_score": 3.0,
+      "grading_score": 7.0
+    },
+    {
+      "slug": "medxpertqa-text",
+      "name": "MedXpertQA (Text)",
+      "tier": "B",
+      "effective_score": 5.5,
+      "clinical_task_tier": "Detect/Interpret",
+      "modality": "Text",
+      "specialties": [
+        "Multi-Specialty",
+        "Specialist Reasoning"
+      ],
+      "access": "Open",
+      "harnesses": [],
+      "health_status": "ACTIVE",
+      "privacy_score": 3.0,
+      "grading_score": 7.0
+    },
+    {
+      "slug": "medcalc-bench",
+      "name": "MedCalc-Bench",
+      "tier": "C",
+      "effective_score": 4.9,
+      "clinical_task_tier": "Detect/Interpret",
+      "modality": "Text",
+      "specialties": [
+        "Pharmacology",
+        "Critical Care",
+        "Internal Medicine"
+      ],
+      "access": "Open",
+      "harnesses": [],
+      "health_status": "ACTIVE",
+      "privacy_score": 2.0,
+      "grading_score": 9.0
+    },
+    {
+      "slug": "metamedqa",
+      "name": "MetaMedQA",
+      "tier": "C",
+      "effective_score": 4.9,
+      "clinical_task_tier": "Detect/Interpret",
+      "modality": "Text",
+      "specialties": [
+        "Board Exams",
+        "General Medicine",
+        "Metacognition"
+      ],
+      "access": "Open",
+      "harnesses": [],
+      "health_status": "ACTIVE",
+      "privacy_score": 2.0,
+      "grading_score": 8.0
+    },
+    {
+      "slug": "agentclinic",
+      "name": "AgentClinic",
+      "tier": "C",
+      "effective_score": 4.7,
+      "clinical_task_tier": "Act/Coordinate",
+      "modality": "Agentic",
+      "specialties": [
+        "Internal Medicine",
+        "Clinical History Taking",
+        "Diagnostics"
+      ],
+      "access": "Open",
+      "harnesses": [],
+      "health_status": "ACTIVE",
+      "privacy_score": 2.0,
+      "grading_score": 5.0
+    },
+    {
+      "slug": "kormedmcqa",
+      "name": "KorMedMCQA",
+      "tier": "C",
+      "effective_score": 3.4,
+      "clinical_task_tier": "Detect/Interpret",
+      "modality": "Text",
+      "specialties": [
+        "Board Exams",
+        "Korean Licensure",
+        "General Medicine"
+      ],
+      "access": "Open",
+      "harnesses": [],
+      "health_status": "SATURATED",
+      "privacy_score": 2.0,
+      "grading_score": 7.0
+    },
+    {
+      "slug": "med-halt",
+      "name": "Med-HALT",
+      "tier": "C",
+      "effective_score": 3.3,
+      "clinical_task_tier": "Detect/Interpret",
+      "modality": "Text",
+      "specialties": [
+        "Patient Safety",
+        "Multi-Specialty"
+      ],
+      "access": "Open",
+      "harnesses": [],
+      "health_status": "ACTIVE",
+      "privacy_score": 2.0,
+      "grading_score": 4.0
+    },
+    {
+      "slug": "medqa-usmle",
+      "name": "MedQA (USMLE)",
+      "tier": "D",
+      "effective_score": 2.5,
+      "clinical_task_tier": "Detect/Interpret",
+      "modality": "Text",
+      "specialties": [
+        "Board Exams",
+        "Internal Medicine",
+        "General Medicine"
+      ],
+      "access": "Open",
+      "harnesses": [
+        "inspect_ai",
+        "lm_eval_harness",
+        "helm"
+      ],
+      "health_status": "SATURATED",
+      "privacy_score": 1.0,
+      "grading_score": 7.0
+    },
+    {
+      "slug": "medmcqa",
+      "name": "MedMCQA",
+      "tier": "D",
+      "effective_score": 2.3,
+      "clinical_task_tier": "Detect/Interpret",
+      "modality": "Text",
+      "specialties": [
+        "Board Exams",
+        "General Medicine"
+      ],
+      "access": "Open",
+      "harnesses": [
+        "inspect_ai",
+        "lm_eval_harness",
+        "helm"
+      ],
+      "health_status": "SATURATED",
+      "privacy_score": 1.0,
+      "grading_score": 6.0
+    },
+    {
+      "slug": "pubmedqa",
+      "name": "PubMedQA",
+      "tier": "D",
+      "effective_score": 2.2,
+      "clinical_task_tier": "Detect/Interpret",
+      "modality": "Text",
+      "specialties": [
+        "Biomedical Research",
+        "Evidence-Based Medicine"
+      ],
+      "access": "Open",
+      "harnesses": [
+        "inspect_ai",
+        "lm_eval_harness",
+        "helm"
+      ],
+      "health_status": "SATURATED",
+      "privacy_score": 1.0,
+      "grading_score": 5.0
+    },
+    {
+      "slug": "mmlu-professional-medicine",
+      "name": "MMLU Professional Medicine",
+      "tier": "D",
+      "effective_score": 1.9,
+      "clinical_task_tier": "Detect/Interpret",
+      "modality": "Text",
+      "specialties": [
+        "Board Exams",
+        "Internal Medicine"
+      ],
+      "access": "Open",
+      "harnesses": [
+        "inspect_ai",
+        "lm_eval_harness",
+        "helm"
+      ],
+      "health_status": "SATURATED",
+      "privacy_score": 0.0,
+      "grading_score": 6.0
+    }
+  ]
+}

@@ -47,6 +47,12 @@ jobs:
           npm run check
           npm run build
 
+      - name: Install Playwright Chromium & run E2E layout gate
+        working-directory: web
+        run: |
+          npx playwright install --with-deps chromium
+          node tests/e2e.spec.mjs
+
       - name: Upload static dist artifact
         uses: actions/upload-artifact@v4
         with:

@@ -1,0 +1,29 @@
+name: Propose Clinical Benchmark Suite
+description: Suggest a new clinical AI benchmark for the MedBench Audit backlog queue.
+labels: ["benchmark-proposal"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Benchmark Name
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Primary Paper or Leaderboard URL
+    validations:
+      required: true
+  - type: input
+    id: n_items
+    attributes:
+      label: Sample Size (N) & Primary Metric Family
+      placeholder: e.g. N=500, binomial_proportion
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Clinical Relevance & Data Provenance
+    validations:
+      required: true
