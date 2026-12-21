@@ -20,7 +20,11 @@ dbExecute(con, "INSTALL httpfs; LOAD httpfs;")
 tables <- c(
   "dim_models",
   "dim_benchmarks",
+  "dim_source",
   "fact_scores",
+  "fact_scores_open",
+  "fact_scores_index",
+  "fact_coverage_gap",
   "fact_claims_vs_replications",
   "fact_failure_modes"
 )
