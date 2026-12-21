@@ -20,7 +20,7 @@ from typing import Any
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-GOVERNANCE_SCHEMA_VERSION = "4.0.0"
+GOVERNANCE_SCHEMA_VERSION = "4.0.1"
 UNKNOWN_UPSTREAM = "Unknown / Not Provided by Upstream"
 SCOPE_DISCLAIMER = (
     "Independent research & procurement transparency dossier — not FDA clearance,"
@@ -381,7 +381,7 @@ def write_governance_artifacts(
     with (warehouse_dir / "dim_governance_crosswalk.csv").open(
         "w", encoding="utf-8", newline=""
     ) as fh:
-        writer = csv.DictWriter(fh, fieldnames=_CROSSWALK_SCHEMA.names)
+        writer = csv.DictWriter(fh, fieldnames=_CROSSWALK_SCHEMA.names, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 

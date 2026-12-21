@@ -1,5 +1,5 @@
 {
-  "schema_version": "4.0.0",
+  "schema_version": "4.0.1",
   "table_row_counts": {
     "fact_judge_calibration": 21,
     "fact_item_telemetry": 41,

@@ -1,4 +1,4 @@
-# MedBench Audit v3.0.0 — Hash-Pinned R Reproducibility Script
+# MedBench Audit v4.0.1 — Hash-Pinned R Reproducibility Script
 # Snapshot Date: 2026-12-21
 # v4.0.0 Version DOI: https://doi.org/10.5281/zenodo.25485733
 # Evergreen Zenodo Concept DOI: https://doi.org/10.5281/zenodo.25037360

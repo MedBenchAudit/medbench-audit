@@ -34,7 +34,7 @@ from engine.ltt_certify import (
 from engine.reliability import compute_unbiased_pass_metrics
 from engine.schemas import Registry
 
-SPRINT3_SCHEMA_VERSION = "4.0.0"
+SPRINT3_SCHEMA_VERSION = "4.0.1"
 
 
 def _write_pq_csv(
@@ -46,7 +46,7 @@ def _write_pq_csv(
     cols = {f.name: [r.get(f.name) for r in rows] for f in schema}
     pq.write_table(pa.table(cols, schema=schema), out_dir / f"{name}.parquet", compression="snappy")
     with (out_dir / f"{name}.csv").open("w", encoding="utf-8", newline="") as fh:
-        writer = csv.DictWriter(fh, fieldnames=schema.names)
+        writer = csv.DictWriter(fh, fieldnames=schema.names, lineterminator="\n")
         writer.writeheader()
         for r in rows:
             writer.writerow({k: ("" if r.get(k) is None else r.get(k)) for k in schema.names})

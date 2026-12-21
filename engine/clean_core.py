@@ -13,7 +13,7 @@ from typing import Any
 
 import numpy as np
 
-CLEAN_CORE_SCHEMA_VERSION = "4.0.0"
+CLEAN_CORE_SCHEMA_VERSION = "4.0.1"
 
 
 def _bfs_connected(adj: dict[str, set[str]], nodes: set[str]) -> bool:
@@ -72,13 +72,20 @@ def compute_bipartite_diagnostics(
             "edge_count": valid_edges,
         }
 
-    # Articulation-point check: if any single node removal disconnects, cut == 1
-    has_cut_vertex = False
-    for u in all_nodes:
-        if not _bfs_connected(adj, node_set - {u}):
-            has_cut_vertex = True
-            break
-    min_cut = 1 if has_cut_vertex else 2
+    # Exact vertex connectivity check (0 / 1 / 2 / 3+ capped safely at 3)
+    has_cut_vertex = any(not _bfs_connected(adj, node_set - {u}) for u in all_nodes)
+    if has_cut_vertex:
+        min_cut = 1
+    else:
+        has_cut_pair = False
+        for idx_a, u in enumerate(all_nodes):
+            for v in all_nodes[idx_a + 1 :]:
+                if not _bfs_connected(adj, node_set - {u, v}):
+                    has_cut_pair = True
+                    break
+            if has_cut_pair:
+                break
+        min_cut = 2 if has_cut_pair else 3
 
     # Unnormalized Laplacian Fiedler eigenvalue (second smallest)
     idx_map = {u: i for i, u in enumerate(all_nodes)}

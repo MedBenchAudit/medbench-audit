@@ -30,8 +30,12 @@ CC_BY_TABLES: tuple[str, ...] = (
 )
 
 FORBIDDEN_PATTERNS: tuple[tuple[str, str], ...] = (
+    (r"malhotra,\s*chetanya", "[ANONYMIZED_FOR_REVIEW]"),
     (r"chetanya\s+malhotra", "[ANONYMIZED_FOR_REVIEW]"),
     (r"chetanyamalhotra", "[ANONYMIZED_FOR_REVIEW]"),
+    (r"malhotra\d{4}[a-z0-9_-]*", "anonymous2026benchmarkaudit"),
+    (r"\bmalhotra\b", "[ANONYMIZED]"),
+    (r"\bchetanya\b", "[ANONYMIZED]"),
     (r"medbenchaudit\.org", "example.invalid"),
     (r"medbenchaudit", "[ANONYMIZED_FOR_REVIEW]"),
     (r"orcid\.org/[^\s\"'<>)]*", "https://example.invalid/anonymized"),
@@ -45,8 +49,8 @@ FORBIDDEN_PATTERNS: tuple[tuple[str, str], ...] = (
 
 _TEXT_EXTS = {".py", ".md", ".json", ".toml", ".yml", ".yaml", ".txt", ".tex", ".csv"}
 FORBIDDEN_CHECK_RE = re.compile(
-    r"(chetanya\s+malhotra|chetanyamalhotra|medbenchaudit|medbenchaudit\.org|"
-    r"orcid\.org|linkedin\.com|25485733|25448287|25037360|jzdvn|@gmail\.com)",
+    r"(malhotra|chetanya|medbenchaudit|medbenchaudit\.org|"
+    r"orcid\.org|linkedin\.com|25485733|25448287|25037360|25146446|25037361|jzdvn|@gmail\.com)",
     re.I,
 )
 
@@ -116,14 +120,24 @@ def export_blind_bundle(*, repo_root: Path, out_dir: Path) -> dict[str, Any]:
             raw = path.read_text(encoding="utf-8", errors="ignore")
             path.write_text(_scrub_text(raw), encoding="utf-8")
 
-    # Clean-room verification scan
+    # Clean-room verification scan (text files + Parquet string columns)
     leaks: list[str] = []
     has_index_parquet = any("fact_scores_index" in p.name for p in out_dir.rglob("*"))
+    import pyarrow.parquet as pq
+
     for path in out_dir.rglob("*"):
-        if path.is_file() and path.suffix.lower() in _TEXT_EXTS:
+        if not path.is_file():
+            continue
+        if path.suffix.lower() in _TEXT_EXTS:
             txt = path.read_text(encoding="utf-8", errors="ignore")
             for m in FORBIDDEN_CHECK_RE.finditer(txt):
                 leaks.append(f"{path.relative_to(out_dir)}: {m.group(0)}")
+        elif path.suffix.lower() == ".parquet":
+            tbl = pq.read_table(path)
+            for col in tbl.column_names:
+                for val in tbl[col].to_pylist():
+                    if isinstance(val, str) and FORBIDDEN_CHECK_RE.search(val):
+                        leaks.append(f"{path.relative_to(out_dir)}[{col}]: {val[:60]}")
 
     return {
         "out_dir": str(out_dir),

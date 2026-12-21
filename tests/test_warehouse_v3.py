@@ -212,3 +212,16 @@ def test_v3_star_schema_warehouse_psychometrics_dq_and_manifests(tmp_path: Path)
     assert (manifests / "dbt_sources.yml").read_bytes() == (
         v3_2 / "manifests" / "dbt_sources.yml"
     ).read_bytes()
+
+    # F-02 hard foreign-key conservation check: fact_scores* -> dim_source.source_id
+    ds_ids = set(pq.read_table(wh / "dim_source.parquet")["source_id"].to_pylist())
+    for tbl_name, expected_n in (
+        ("fact_scores", 664),
+        ("fact_scores_open", 140),
+        ("fact_scores_index", 524),
+    ):
+        tbl = pq.read_table(wh / f"{tbl_name}.parquet")
+        sids = tbl["source_id"].to_pylist()
+        assert len(sids) == expected_n
+        assert all(sid in ds_ids for sid in sids), f"Orphan source_id in {tbl_name}"
+        assert "source_channel" in tbl.column_names

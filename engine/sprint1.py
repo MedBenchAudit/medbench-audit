@@ -27,7 +27,7 @@ from scipy.stats import spearmanr
 
 from engine.schemas import Registry
 
-SPRINT1_SCHEMA_VERSION = "4.0.0"
+SPRINT1_SCHEMA_VERSION = "4.0.1"
 
 RedistributionTier = Literal[
     "OPEN_CC_BY",
@@ -280,11 +280,19 @@ def partition_fact_scores(
             )
         if meta is None:
             meta = score_source_meta.get((row["model_id"], row["benchmark_slug"], ""))
+        source_channel = str(row.get("source_id") or "")
         if meta is None:
             tier = "ATTRIBUTED_INDEX_ONLY"
+            dim_sid = source_channel
         else:
             tier = meta["redistribution_tier"]
-        item = {**row, "redistribution_tier": tier}
+            dim_sid = str(meta["source_id"])
+        item = {
+            **row,
+            "source_id": dim_sid,
+            "source_channel": source_channel,
+            "redistribution_tier": tier,
+        }
         enriched.append(item)
         if tier == "OPEN_CC_BY":
             open_rows.append(item)
@@ -503,7 +511,7 @@ def _write_table_parquet_csv(
     csv_path = out_dir / f"{name}.csv"
     col_names = [col for col, _, _ in fields]
     with csv_path.open("w", encoding="utf-8", newline="") as fh:
-        writer = csv.DictWriter(fh, fieldnames=col_names)
+        writer = csv.DictWriter(fh, fieldnames=col_names, lineterminator="\n")
         writer.writeheader()
         for r in rows:
             writer.writerow({k: ("" if r.get(k) is None else r.get(k)) for k in col_names})
@@ -802,10 +810,14 @@ def write_sprint1_outputs(
     fact_rows = fact_tbl.to_pylist()
     enriched_rows, open_rows, index_rows = partition_fact_scores(fact_rows, score_source_meta)
 
-    extra_field = pa.field("redistribution_tier", pa.string(), nullable=False)
+    extra_fields = [
+        pa.field("redistribution_tier", pa.string(), nullable=False),
+        pa.field("source_channel", pa.string(), nullable=True),
+    ]
     enriched_schema = fact_tbl.schema
-    if "redistribution_tier" not in enriched_schema.names:
-        enriched_schema = enriched_schema.append(extra_field)
+    for ef in extra_fields:
+        if ef.name not in enriched_schema.names:
+            enriched_schema = enriched_schema.append(ef)
 
     def _write_score_subset(name: str, subset: list[dict[str, Any]]) -> None:
         cols = {c: [r.get(c) for r in subset] for c in enriched_schema.names}
@@ -815,7 +827,7 @@ def write_sprint1_outputs(
             compression="snappy",
         )
         with (warehouse_dir / f"{name}.csv").open("w", encoding="utf-8", newline="") as fh:
-            writer = csv.DictWriter(fh, fieldnames=enriched_schema.names)
+            writer = csv.DictWriter(fh, fieldnames=enriched_schema.names, lineterminator="\n")
             writer.writeheader()
             for r in subset:
                 writer.writerow(

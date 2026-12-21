@@ -183,7 +183,32 @@ def test_double_blind_bundle_zero_leaks_and_paper_figures(tmp_path: Path) -> Non
     assert manifest["cc_by_tables_copied"] == len(CC_BY_TABLES) == 12
     blind_croissant = json.loads((blind_dir / "croissant_blind.json").read_text(encoding="utf-8"))
     assert blind_croissant["conformsTo"] == "http://mlcommons.org/croissant/1.0"
-    assert "25485733" not in (blind_dir / "croissant_blind.json").read_text(encoding="utf-8")
+    import re as _re
+
+    _strict_tokens = (
+        "mal" + "hotra",
+        "che" + "tanya",
+        "medbench" + "audit",
+        "2548" + "5733",
+        "2544" + "8287",
+        "2503" + "7360",
+        "jz" + "dvn",
+        "orc" + "id",
+        "linke" + "din",
+    )
+    _strict_re = _re.compile("|".join(_strict_tokens), _re.I)
+    _text_exts = {".py", ".md", ".json", ".toml", ".yml", ".yaml", ".txt", ".tex", ".csv"}
+    for _p in blind_dir.rglob("*"):
+        if _p.is_file() and _p.suffix.lower() in _text_exts:
+            _txt = _p.read_text(encoding="utf-8", errors="ignore")
+            _m = _strict_re.search(_txt)
+            assert _m is None, f"Blind leak in {_p.relative_to(blind_dir)}: {_m.group(0)}"
+        elif _p.is_file() and _p.suffix.lower() == ".parquet":
+            _tbl = pq.read_table(_p)
+            for _col in _tbl.column_names:
+                for _v in _tbl[_col].to_pylist():
+                    if isinstance(_v, str):
+                        assert not _strict_re.search(_v), f"Parquet leak in {_p.name}[{_col}]"
     assert (
         pq.read_table(
             blind_dir / "data" / "warehouse" / "dim_governance_crosswalk.parquet"
@@ -208,4 +233,4 @@ def test_sprint4_size_budgets() -> None:
     gov_gz = len(gzip.compress((V3_DIR / "governance_crosswalk.json").read_bytes()))
     assert gov_gz < 30 * 1024, f"governance_crosswalk.json exceeded 30 KB gz: {gov_gz}"
     idx = json.loads((V3_DIR / "index.json").read_text(encoding="utf-8"))
-    assert idx["schema_version"] == "4.0.0"
+    assert idx["schema_version"] == "4.0.1"

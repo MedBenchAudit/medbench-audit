@@ -92,7 +92,7 @@ export default function Sprint3AtlasLab() {
         <div className="min-w-0 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 dark:border-slate-800 dark:bg-[#0F1D2A]">
           <p className="text-xs font-bold text-[#08131A] dark:text-white">1PL MAP-IRT (Observed Only)</p>
           <p className="tnum mt-2 font-display text-2xl font-extrabold text-[#076E64] dark:text-[#2EE6C5]">
-            ρ = {irt.irt_1pl_map.spearman_vs_bt_v2?.toFixed(3) ?? '—'}
+            ρ = {irt.irt_1pl_map.spearman_vs_bt_v2?.toFixed(4) ?? '—'}
           </p>
           <p className="mt-1 text-xs text-[#475569] dark:text-slate-400">
             vs. Bradley-Terry v2 · {irt.irt_1pl_map.placed_count} placed /{' '}

@@ -891,9 +891,7 @@ export default function DecideWorkbench({ dataAsOf, treeSha256 }: DecideWorkbenc
                             {c?.cost_per_task_median_usd !== null &&
                             c?.cost_per_task_median_usd !== undefined
                               ? `$${c.cost_per_task_median_usd.toFixed(4)}`
-                              : c?.input_cost_per_1m_usd !== null && c?.input_cost_per_1m_usd !== undefined
-                                ? `$${c.input_cost_per_1m_usd}/1M in`
-                                : '—'}
+                              : '—'}
                           </td>
                           <td className="px-3 py-2.5 font-mono text-[11px] text-[#475569] dark:text-slate-300">
                             {c?.deployment_profile ?? 'unknown'}

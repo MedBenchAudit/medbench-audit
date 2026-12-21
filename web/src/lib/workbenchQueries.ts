@@ -320,6 +320,7 @@ export const STATIC_TABLE_SCHEMAS: Record<
   fact_scores: [
     { name: 'run_id', type: 'VARCHAR' },
     { name: 'source_id', type: 'VARCHAR' },
+    { name: 'source_channel', type: 'VARCHAR' },
     { name: 'is_canonical_run', type: 'BOOLEAN' },
     { name: 'model_id', type: 'VARCHAR' },
     { name: 'benchmark_slug', type: 'VARCHAR' },
@@ -361,6 +362,7 @@ export const STATIC_TABLE_SCHEMAS: Record<
   ],
   dim_source: [
     { name: 'source_id', type: 'VARCHAR' },
+    { name: 'source_channel', type: 'VARCHAR' },
     { name: 'source_doc_type', type: 'VARCHAR' },
     { name: 'source_url', type: 'VARCHAR' },
     { name: 'host_domain', type: 'VARCHAR' },

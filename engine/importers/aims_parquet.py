@@ -95,7 +95,7 @@ def ingest_aims_packages(
         compression="snappy",
     )
     with (warehouse_dir / "dim_aims_packages.csv").open("w", encoding="utf-8", newline="") as fh:
-        writer = csv.DictWriter(fh, fieldnames=_DIM_AIMS_SCHEMA.names)
+        writer = csv.DictWriter(fh, fieldnames=_DIM_AIMS_SCHEMA.names, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 

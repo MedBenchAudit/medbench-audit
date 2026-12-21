@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "engine_version": "3.0.0",
+  "engine_version": "4.0.1",
   "data_as_of": "2026-12-21",
   "total_active_benchmarks": 41,
   "domain_by_region": {

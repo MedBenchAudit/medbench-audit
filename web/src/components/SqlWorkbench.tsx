@@ -67,7 +67,9 @@ function formatCell(val: unknown): string {
   if (val === null || val === undefined) return 'null';
   if (typeof val === 'bigint') return val.toString();
   if (typeof val === 'object') return JSON.stringify(val);
-  return String(val);
+  const s = String(val);
+  if (/^"\d+(?:\.\d+)?"$/.test(s)) return s.slice(1, -1);
+  return s;
 }
 
 export default function SqlWorkbench({
@@ -439,7 +441,7 @@ export default function SqlWorkbench({
           {/* 9 Starter Queries by Persona */}
           <div className="glass-card space-y-3 rounded-2xl p-4">
             <div className="text-xs font-bold tracking-wide text-[#076E64] uppercase dark:text-[#2EE6C5]">
-              9 Verified Starter Queries
+              {STARTER_QUERIES.length} Verified Starter Queries
             </div>
             {PERSONAS.map((persona) => (
               <div key={persona} className="space-y-1.5">

@@ -152,8 +152,15 @@ export default function DataHubInteractive({
             <ExternalLink className="h-3.5 w-3.5 shrink-0" />
           </a>
           <div className="break-words text-xs text-[#3D515C] sm:text-[11px] dark:text-slate-400">
-            CC-BY-4.0 · Live v{v3Index.live_build_version ?? v3Index.engine_version} · Archive v{v3Index.latest_zenodo_archive?.version ?? '4.0.0'} ({v3Index.latest_zenodo_archive?.version_doi ?? '10.5281/zenodo.25485733'}) · Tree {v3Index.registry_tree_sha256.slice(0, 12)}
+            CC-BY-4.0 · Live v{v3Index.live_build_version ?? v3Index.engine_version} · Archive v{v3Index.latest_zenodo_archive?.version ?? '4.0.1'} ({v3Index.latest_zenodo_archive?.version_doi ?? '10.5281/zenodo.25485733'}) · Tree {v3Index.registry_tree_sha256.slice(0, 12)}
           </div>
+          <a
+            href="/api/v3/croissant.json"
+            className="mt-2 inline-flex max-w-full items-center gap-1 rounded-lg border border-[#0A8A7E]/30 bg-[#E6F7F5]/60 px-2.5 py-1 text-[11px] font-bold text-[#076E64] no-underline hover:border-[#0A8A7E] dark:border-[#2EE6C5]/35 dark:bg-teal-950/30 dark:text-[#2EE6C5]"
+          >
+            MLCommons Croissant 1.0 + RAI (croissant.json)
+            <ExternalLink className="h-3 w-3 shrink-0" />
+          </a>
         </div>
       </section>
 

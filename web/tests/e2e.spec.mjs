@@ -164,6 +164,13 @@ async function run() {
         const sc = await checkStickyClearance(dPage, '#sql-editor', '#sql-editor');
         if (!sc.ok) failures.push(sc.error);
       }
+
+      if (route === '/data/') {
+        const hasCroissant = await dPage.locator('main a[href="/api/v3/croissant.json"]').count();
+        if (hasCroissant < 1) {
+          failures.push('Desktop /data/: missing visible <a href="/api/v3/croissant.json"> inside <main>');
+        }
+      }
     }
     await dCtx.close();
 

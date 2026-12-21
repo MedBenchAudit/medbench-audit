@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 title: "MedBench Audit: Independent Integrity Auditing & Scale-Invariant Evaluation of Clinical AI Benchmarks"
-message: "If you use MedBench Audit data, Parquet exports, DuckDB-Wasm SQL Workbench, governance compiler, or statistical diagnostics in research or institutional evaluation, please cite v4.0.0 via the evergreen Zenodo Concept DOI (10.5281/zenodo.25037360)."
+message: "If you use MedBench Audit data, Parquet exports, DuckDB-Wasm SQL Workbench, governance compiler, or statistical diagnostics in research or institutional evaluation, please cite v4.0.1 via the evergreen Zenodo Concept DOI (10.5281/zenodo.25037360)."
 type: software
-version: "4.0.0"
+version: "4.0.1"
 date-released: "2026-12-21"
 doi: "10.5281/zenodo.25037360"
 abstract: "Zero-backend open-science clinical AI assurance observatory auditing 41 active clinical benchmarks (37 scored, 25 backlog, 24 Clean Pool, 9 Graveyard), 112 models, and 664 verified score records across 641 canonical pairs (license-partitioned: 140 OPEN_CC_BY vs. 524 ATTRIBUTED_INDEX_ONLY). Ships a 50x20 2-core Frontier Clean Core (41.90% dense, min_vertex_cut=2, lambda_2=3.494, zero imputation), 4 deterministic 100%-covered statistical engines (1PL MAP-IRT rho=0.8759 vs. Bradley-Terry v2, cluster-robust DiD, PPI++/EIF & Rogan-Gladen judge debiasing, Kotte/LTT risk control), Post-HTI-5 CHAI/TRIPOD-LLM/RFP governance compiler, Croissant 1.0 + RAI metadata, clean-room double-blind review bundler, and reproducible paper artifacts."

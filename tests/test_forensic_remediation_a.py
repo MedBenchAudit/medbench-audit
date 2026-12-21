@@ -88,7 +88,7 @@ def test_zenodo_archival_separation_and_dq_report() -> None:
     idx = json.loads((V3_DIR / "index.json").read_text(encoding="utf-8"))
     dq = json.loads((V3_DIR / "dq_report.json").read_text(encoding="utf-8"))
 
-    assert idx["live_build_version"] == "3.0.0"
+    assert idx["live_build_version"] == "4.0.1"
     arch = idx["latest_zenodo_archive"]
     assert arch["version"] == "4.0.0"
     assert arch["version_doi"] == "10.5281/zenodo.25485733"
@@ -110,7 +110,7 @@ def test_remaining_strict_gaps_report_fresh_and_physicianbench_privacy() -> None
     """reports/remaining_strict_gaps.md is current and synthetic FHIR is absent."""
     idx = json.loads((V3_DIR / "index.json").read_text(encoding="utf-8"))
     gaps_md = (REPO_ROOT / "reports" / "remaining_strict_gaps.md").read_text(encoding="utf-8")
-    assert "3.0.0" in gaps_md
+    assert "4.0.1" in gaps_md
     assert idx["registry_tree_sha256"] in gaps_md
     assert "`41` active benchmarks (`25` backlog)" in gaps_md
     assert "`112` models" in gaps_md

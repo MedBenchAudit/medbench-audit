@@ -12,7 +12,7 @@
   "conformsTo": "http://mlcommons.org/croissant/1.0",
   "name": "MedBench Audit Open Clinical AI Benchmark Integrity Dataset",
   "description": "License-partitioned CC-BY-4.0 open subset of MedBench Audit (12 Parquet tables). Commercial/TOS-restricted leaderboard rows remain quarantined in fact_scores_index.parquet and are strictly excluded.",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "url": "https://medbenchaudit.org/data/",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "identifier": "https://doi.org/10.5281/zenodo.25485733",
@@ -65,7 +65,7 @@
       "name": "fact_scores_open.parquet",
       "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/fact_scores_open.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "b033ba4cf0bd1587f8a0d183b050c4ea773c7f8f95422bf10678de5527127a04"
+      "sha256": "6c9790730cf5d535fdbbd78a5347790da8543b5eee02b47bac357b75af254765"
     },
     {
       "@type": "cr:FileObject",
@@ -2170,6 +2170,20 @@
             },
             "extract": {
               "column": "redistribution_tier"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "fact_scores_open/source_channel",
+          "name": "source_channel",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "fact_scores_open_parquet"
+            },
+            "extract": {
+              "column": "source_channel"
             }
           }
         }

@@ -1,5 +1,5 @@
 {
-  "schema_version": "4.0.0",
+  "schema_version": "4.0.1",
   "tracked_active_frame": {
     "label": "Tracked Active Frame",
     "n_models": 112,
@@ -115,7 +115,7 @@
     "diagnostics": {
       "is_connected": true,
       "fiedler_lambda2": 3.493604,
-      "min_vertex_cut": 2,
+      "min_vertex_cut": 3,
       "node_count": 70,
       "edge_count": 419
     }
