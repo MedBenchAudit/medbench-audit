@@ -15,9 +15,9 @@
   "version": "4.0.0",
   "url": "https://medbenchaudit.org/data/",
   "license": "https://creativecommons.org/licenses/by/4.0/",
-  "identifier": "https://doi.org/10.5281/zenodo.25448287",
+  "identifier": "https://doi.org/10.5281/zenodo.25485733",
   "sameAs": "https://doi.org/10.5281/zenodo.25037360",
-  "citeAs": "@software{malhotra2026medbenchaudit, author={Malhotra, Chetanya}, title={MedBench Audit}, year={2026}, version={v3.0.0}, doi={10.5281/zenodo.25448287}}",
+  "citeAs": "@software{malhotra2026medbenchaudit, author={Malhotra, Chetanya}, title={MedBench Audit}, year={2026}, version={v4.0.0}, doi={10.5281/zenodo.25485733}}",
   "distribution": [
     {
       "@type": "cr:FileObject",

@@ -36,8 +36,8 @@ FORBIDDEN_PATTERNS: tuple[tuple[str, str], ...] = (
     (r"medbenchaudit", "[ANONYMIZED_FOR_REVIEW]"),
     (r"orcid\.org/[^\s\"'<>)]*", "https://example.invalid/anonymized"),
     (r"linkedin\.com/[^\s\"'<>)]*", "https://example.invalid/anonymized"),
-    (r"10\.5281/zenodo\.(?:25448287|25037360|25146446|25037361)", "10.0000/anonymized"),
-    (r"25448287|25037360|25146446|25037361", "00000000"),
+    (r"10\.5281/zenodo\.(?:25485733|25448287|25037360|25146446|25037361)", "10.0000/anonymized"),
+    (r"25485733|25448287|25037360|25146446|25037361", "00000000"),
     (r"10\.17605/osf\.io/jzdvn", "10.0000/anonymized"),
     (r"jzdvn", "ANON"),
     (r"[A-Za-z0-9._%+-]+@gmail\.com", "anon@example.invalid"),
@@ -46,7 +46,7 @@ FORBIDDEN_PATTERNS: tuple[tuple[str, str], ...] = (
 _TEXT_EXTS = {".py", ".md", ".json", ".toml", ".yml", ".yaml", ".txt", ".tex", ".csv"}
 FORBIDDEN_CHECK_RE = re.compile(
     r"(chetanya\s+malhotra|chetanyamalhotra|medbenchaudit|medbenchaudit\.org|"
-    r"orcid\.org|linkedin\.com|25448287|25037360|jzdvn|@gmail\.com)",
+    r"orcid\.org|linkedin\.com|25485733|25448287|25037360|jzdvn|@gmail\.com)",
     re.I,
 )
 

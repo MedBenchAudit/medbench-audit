@@ -79,7 +79,7 @@ def test_coverage_gap_ledger_exact_denominators() -> None:
 def test_llms_txt_croissant_and_objective_ablation() -> None:
     llms = (PUBLIC / "llms.txt").read_text(encoding="utf-8")
     llms_full = (PUBLIC / "llms-full.txt").read_text(encoding="utf-8")
-    assert "10.5281/zenodo.25448287" in llms
+    assert "10.5281/zenodo.25485733" in llms
     assert "fact_scores_open.parquet" in llms
     assert "fact_coverage_gap.parquet" in llms_full
 

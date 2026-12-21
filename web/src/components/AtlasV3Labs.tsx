@@ -725,14 +725,14 @@ export default function AtlasV3Labs({ benchmarkNames }: AtlasV3LabsProps) {
             >
               10.5281/zenodo.25037360
             </a>{' '}
-            (v2.1.0:{' '}
+            (v4.0.0:{' '}
             <a
-              href="https://doi.org/10.5281/zenodo.25146446"
+              href="https://doi.org/10.5281/zenodo.25485733"
               target="_blank"
               rel="noopener noreferrer"
               className="font-mono font-semibold text-[#0F766E] hover:underline dark:text-teal-300"
             >
-              10.5281/zenodo.25146446
+              10.5281/zenodo.25485733
             </a>).
           </span>
         </div>

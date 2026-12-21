@@ -968,7 +968,7 @@ function TrueIndexSectionInner({
           `- **Zero Data Retention (ZDR):** ${v3m.zdr_available === true ? 'Available' : v3m.zdr_available === false ? 'Not verified' : 'Unknown'}`,
           `- **Snapshot Pinning:** ${String(v3m.snapshot_pinning ?? 'unknown')}`,
           `- **Lineage Supersedes:** ${String(v3m.supersedes_model_id ?? 'none')}`,
-          `- **Version DOI (v3.0.0):** https://doi.org/10.5281/zenodo.25448287`,
+          `- **Version DOI (v4.0.0):** https://doi.org/10.5281/zenodo.25485733`,
           `- **Concept DOI:** https://doi.org/10.5281/zenodo.25037360 (Software/dataset archive; rubric & inclusion not OSF-preregistered)`,
           `- **Snapshot Date:** ${dataAsOf} · Registry SHA-256: \`${treeSha256.slice(0, 12)}\``,
         ].join('\n');
@@ -983,7 +983,7 @@ function TrueIndexSectionInner({
                   CHAI-Aligned Model Governance Audit Card (v3.0.0) — {rm.name}
                 </h3>
                 <p className="text-xs text-[#5A6F7B] dark:text-slate-400">
-                  v3.0.0 · Snapshot {dataAsOf} · DOI: 10.5281/zenodo.25448287 · Concept DOI: 10.5281/zenodo.25037360 (strictly separated from OSF)
+                  v4.0.0 · Snapshot {dataAsOf} · DOI: 10.5281/zenodo.25485733 · Concept DOI: 10.5281/zenodo.25037360 (strictly separated from OSF)
                 </p>
               </div>
               <div className="flex items-center gap-2">

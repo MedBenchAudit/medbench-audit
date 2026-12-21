@@ -183,6 +183,7 @@ def test_double_blind_bundle_zero_leaks_and_paper_figures(tmp_path: Path) -> Non
     assert manifest["cc_by_tables_copied"] == len(CC_BY_TABLES) == 12
     blind_croissant = json.loads((blind_dir / "croissant_blind.json").read_text(encoding="utf-8"))
     assert blind_croissant["conformsTo"] == "http://mlcommons.org/croissant/1.0"
+    assert "25485733" not in (blind_dir / "croissant_blind.json").read_text(encoding="utf-8")
     assert (
         pq.read_table(
             blind_dir / "data" / "warehouse" / "dim_governance_crosswalk.parquet"

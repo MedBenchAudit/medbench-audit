@@ -84,17 +84,19 @@ def test_fact_scores_strict_sql_grain_and_workbench_queries() -> None:
 
 
 def test_zenodo_archival_separation_and_dq_report() -> None:
-    """api/v3/index.json tracks v3.0.0 with evergreen Concept DOI and previous archives."""
+    """api/v3/index.json tracks v4.0.0 with evergreen Concept DOI and previous archives."""
     idx = json.loads((V3_DIR / "index.json").read_text(encoding="utf-8"))
     dq = json.loads((V3_DIR / "dq_report.json").read_text(encoding="utf-8"))
 
     assert idx["live_build_version"] == "3.0.0"
     arch = idx["latest_zenodo_archive"]
-    assert arch["version"] == "3.0.0"
-    assert arch["version_doi"] == "10.5281/zenodo.25448287"
-    assert arch["record_url"] == "https://zenodo.org/records/25448287"
+    assert arch["version"] == "4.0.0"
+    assert arch["version_doi"] == "10.5281/zenodo.25485733"
+    assert arch["record_url"] == "https://zenodo.org/records/25485733"
     assert arch["concept_doi"] == "10.5281/zenodo.25037360"
-    assert arch["archived_counts"] == {"benchmarks": 38, "models": 112, "scores": 528}
+    assert arch["archived_counts"] == {"benchmarks": 41, "models": 112, "scores": 664}
+    prev_dois = {p["version"]: p["version_doi"] for p in arch["previous_versions"]}
+    assert prev_dois["3.0.0"] == "10.5281/zenodo.25448287"
 
     sc_dist = dq["source_channel_distribution"]
     assert sum(sc_dist.values()) == 664

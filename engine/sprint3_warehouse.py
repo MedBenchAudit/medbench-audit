@@ -591,12 +591,12 @@ def write_croissant_v4_and_hf_card(
         "version": index_payload["schema_version"],
         "url": "https://medbenchaudit.org/data/",
         "license": "https://creativecommons.org/licenses/by/4.0/",
-        "identifier": "https://doi.org/10.5281/zenodo.25448287",
+        "identifier": "https://doi.org/10.5281/zenodo.25485733",
         "sameAs": "https://doi.org/10.5281/zenodo.25037360",
         "citeAs": (
             "@software{malhotra2026medbenchaudit, author={Malhotra, Chetanya}, "
-            "title={MedBench Audit}, year={2026}, version={v3.0.0}, "
-            "doi={10.5281/zenodo.25448287}}"
+            "title={MedBench Audit}, year={2026}, version={v4.0.0}, "
+            "doi={10.5281/zenodo.25485733}}"
         ),
         "distribution": distributions,
         "recordSet": record_sets,
@@ -657,7 +657,7 @@ def write_croissant_v4_and_hf_card(
             f"- **Live Schema Build:** `{index_payload['schema_version']}`",
             f"- **Snapshot Date:** `{index_payload['data_as_of']}`",
             f"- **Registry Tree SHA-256:** `{index_payload['registry_tree_sha256']}`",
-            "- **Archived `v3.0.0` Zenodo Release:** `https://doi.org/10.5281/zenodo.25448287` "
+            "- **Archived `v4.0.0` Zenodo Release:** `https://doi.org/10.5281/zenodo.25485733` "
             "(Concept DOI: `https://doi.org/10.5281/zenodo.25037360`)",
             "- **License:** CC-BY-4.0 (code: MIT). Commercial/TOS-restricted rows "
             "(`ATTRIBUTED_INDEX_ONLY`) are strictly excluded.",

@@ -648,7 +648,7 @@ def build_llms_manifests(
             "> Open-science, third-party sourced medical AI benchmark integrity observatory.",
             "",
             (
-                "- Release Archive: v3.0.0 (DOI: https://doi.org/10.5281/zenodo.25448287"
+                "- Release Archive: v4.0.0 (DOI: https://doi.org/10.5281/zenodo.25485733"
                 " · Concept DOI: https://doi.org/10.5281/zenodo.25037360)"
             ),
             (
@@ -745,15 +745,15 @@ def build_croissant_manifest(
             "Commercial/TOS-restricted leaderboard rows are quarantined in "
             "fact_scores_index.parquet and excluded from this redistributable distribution."
         ),
-        "version": "3.0.0",
+        "version": "4.0.0",
         "url": "https://medbenchaudit.org/data/",
         "license": "https://creativecommons.org/licenses/by/4.0/",
-        "identifier": "https://doi.org/10.5281/zenodo.25448287",
+        "identifier": "https://doi.org/10.5281/zenodo.25485733",
         "sameAs": "https://doi.org/10.5281/zenodo.25037360",
         "citeAs": (
             "@software{malhotra2026medbenchaudit, author={Malhotra, Chetanya}, "
-            "title={MedBench Audit}, year={2026}, version={v3.0.0}, "
-            "doi={10.5281/zenodo.25448287}}"
+            "title={MedBench Audit}, year={2026}, version={v4.0.0}, "
+            "doi={10.5281/zenodo.25485733}}"
         ),
         "distribution": [
             {

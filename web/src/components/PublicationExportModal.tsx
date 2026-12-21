@@ -169,7 +169,7 @@ export default function PublicationExportModal({
     return (
       `Model capabilities and benchmark integrity were evaluated using MedBench Audit ` +
       `(v${dqSummary.liveBuildVersion ?? dqSummary.engineVersion}; ` +
-      `Version DOI: ${dqSummary.latestZenodoArchive?.version_doi ?? '10.5281/zenodo.25448287'}; ` +
+      `Version DOI: ${dqSummary.latestZenodoArchive?.version_doi ?? '10.5281/zenodo.25485733'}; ` +
       `Concept DOI: 10.5281/zenodo.25037360; ` +
       `snapshot ${dataAsOf}; ` +
       `registry tree SHA-256: ${shortSha}), encompassing ${dqSummary.nBenchmarks} audited clinical ` +
@@ -222,7 +222,7 @@ export default function PublicationExportModal({
               Publication &amp; Reproducibility Kit
             </h2>
             <p className="tnum text-xs text-[#5A6F7B] dark:text-slate-400">
-              v{dqSummary.liveBuildVersion ?? dqSummary.engineVersion} · Version DOI: {dqSummary.latestZenodoArchive?.version_doi ?? '10.5281/zenodo.25448287'} · Concept DOI: 10.5281/zenodo.25037360 · Tree SHA-256 <code className="font-mono">{shortSha}</code> · {publicationModels.length} filtered model rows
+              v{dqSummary.liveBuildVersion ?? dqSummary.engineVersion} · Version DOI: {dqSummary.latestZenodoArchive?.version_doi ?? '10.5281/zenodo.25485733'} · Concept DOI: 10.5281/zenodo.25037360 · Tree SHA-256 <code className="font-mono">{shortSha}</code> · {publicationModels.length} filtered model rows
             </p>
           </div>
           <button

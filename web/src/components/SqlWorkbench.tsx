@@ -278,14 +278,14 @@ export default function SqlWorkbench({
             Hash-Pinned Reproducibility Artifacts (v{engineVersion} · {dataAsOf})
           </div>
           <div className="tnum text-[#5A6F7B] dark:text-slate-400">
-            v3.0.0 Version DOI:{' '}
+            v4.0.0 Version DOI:{' '}
             <a
-              href="https://doi.org/10.5281/zenodo.25448287"
+              href="https://doi.org/10.5281/zenodo.25485733"
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-[#076E64] hover:underline dark:text-[#2EE6C5]"
             >
-              10.5281/zenodo.25448287
+              10.5281/zenodo.25485733
             </a>
             {' '}· Concept DOI:{' '}
             <a
@@ -296,14 +296,14 @@ export default function SqlWorkbench({
             >
               10.5281/zenodo.25037360
             </a>
-            {' '}· Previous Archive v2.1.0 (
+            {' '}· Previous Archive v3.0.0 (
             <a
-              href="https://doi.org/10.5281/zenodo.25146446"
+              href="https://doi.org/10.5281/zenodo.25448287"
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-[#076E64] hover:underline dark:text-[#2EE6C5]"
             >
-              10.5281/zenodo.25146446
+              10.5281/zenodo.25448287
             </a>
             ) · Tree SHA-256: <code className="font-mono">{treeSha256.slice(0, 12)}</code> · Canonical SQL grain:{' '}
             <code className="font-mono">is_canonical_run = TRUE</code> (see{' '}

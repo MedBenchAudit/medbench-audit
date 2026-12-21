@@ -38,13 +38,19 @@ from engine.schemas import Registry
 _ZENODO_DOI = "10.5281/zenodo.25037360"
 _ZENODO_CONCEPT_DOI = "10.5281/zenodo.25037360"
 _LATEST_ZENODO_ARCHIVE = {
-    "version": "3.0.0",
-    "version_doi": "10.5281/zenodo.25448287",
-    "record_url": "https://zenodo.org/records/25448287",
+    "version": "4.0.0",
+    "version_doi": "10.5281/zenodo.25485733",
+    "record_url": "https://zenodo.org/records/25485733",
     "concept_doi": "10.5281/zenodo.25037360",
-    "published_date": "2026-12-20",
-    "archived_counts": {"benchmarks": 38, "models": 112, "scores": 528},
+    "published_date": "2026-12-21",
+    "archived_counts": {"benchmarks": 41, "models": 112, "scores": 664},
     "previous_versions": [
+        {
+            "version": "3.0.0",
+            "version_doi": "10.5281/zenodo.25448287",
+            "published_date": "2026-12-20",
+            "archived_counts": {"benchmarks": 38, "models": 112, "scores": 528},
+        },
         {
             "version": "2.1.0",
             "version_doi": "10.5281/zenodo.25146446",
@@ -2023,7 +2029,7 @@ def _write_reproducibility_scripts(
             f"# MedBench Audit v{engine_ver} — Reproducibility Notebook",
             "",
             f"- **Snapshot Date:** `{data_as_of}`",
-            f"- **v3.0.0 Version DOI:** `https://doi.org/{_LATEST_ZENODO_ARCHIVE['version_doi']}`",
+            f"- **v4.0.0 Version DOI:** `https://doi.org/{_LATEST_ZENODO_ARCHIVE['version_doi']}`",
             f"- **Evergreen Zenodo Concept DOI:** `https://doi.org/{_ZENODO_CONCEPT_DOI}`",
             f"- **Pinned Registry Tree SHA-256:** `{tree_sha}`",
             "- **Licenses:** MIT (engine/scripts) · CC-BY-4.0 (registry & Parquet data)",
@@ -2225,7 +2231,7 @@ def _write_reproducibility_scripts(
     r_lines = [
         f"# MedBench Audit v{engine_ver} — Hash-Pinned R Reproducibility Script",
         f"# Snapshot Date: {data_as_of}",
-        f"# v3.0.0 Version DOI: https://doi.org/{_LATEST_ZENODO_ARCHIVE['version_doi']}",
+        f"# v4.0.0 Version DOI: https://doi.org/{_LATEST_ZENODO_ARCHIVE['version_doi']}",
         f"# Evergreen Zenodo Concept DOI: https://doi.org/{_ZENODO_CONCEPT_DOI}",
         f"# Pinned Registry Tree SHA-256: {tree_sha}",
         "# Licenses: MIT (code) / CC-BY-4.0 (data)",
