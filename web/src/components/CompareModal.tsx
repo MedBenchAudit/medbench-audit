@@ -31,21 +31,10 @@ const VETO_LABEL: Record<string, string> = {
   HIGH_HARNESS_VARIANCE: 'HIGH VARIANCE',
 };
 
-function copyToClipboard(text: string): Promise<void> {
-  if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-    return navigator.clipboard.writeText(text);
-  }
-  return new Promise((resolve) => {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    document.body.removeChild(ta);
-    resolve();
-  });
+import { safeCopyText } from '../lib/clipboard';
+
+function copyToClipboard(text: string): Promise<boolean> {
+  return safeCopyText(text);
 }
 
 export default function CompareModal({ benchmarks, onClose }: CompareModalProps) {

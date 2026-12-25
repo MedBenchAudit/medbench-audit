@@ -171,6 +171,28 @@ async function run() {
           failures.push('Desktop /data/: missing visible <a href="/api/v3/croissant.json"> inside <main>');
         }
       }
+
+      if (route === '/observatory/') {
+        const govBtn = dPage.getByRole('button', { name: /Governance Card/i }).first();
+        if ((await govBtn.count()) > 0) {
+          await govBtn.click();
+          await dPage.waitForTimeout(250);
+          const dialog = dPage.locator('[data-testid="governance-audit-card"][role="dialog"]');
+          if ((await dialog.count()) !== 1 || !(await dialog.isVisible())) {
+            failures.push('Desktop /observatory/: Governance Card did not open as a visible modal dialog');
+          } else {
+            const box = await dialog.boundingBox();
+            if (!box || box.height < 120) {
+              failures.push('Desktop /observatory/: Governance Card dialog rendered empty');
+            }
+            await dPage.keyboard.press('Escape');
+            await dPage.waitForTimeout(150);
+            if ((await dialog.count()) > 0) {
+              failures.push('Desktop /observatory/: Governance Card dialog did not close on Escape');
+            }
+          }
+        }
+      }
     }
     await dCtx.close();
 

@@ -1,3 +1,4 @@
+import { safeCopyText } from '../lib/clipboard';
 import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
@@ -551,7 +552,7 @@ export default function DecideWorkbench({ dataAsOf, treeSha256 }: DecideWorkbenc
 
   const handleCopyAdr = async () => {
     const md = buildAdrText();
-    await navigator.clipboard.writeText(md);
+    await safeCopyText(md);
     setCopiedAdr(true);
     setTimeout(() => setCopiedAdr(false), 2000);
   };

@@ -1,3 +1,4 @@
+import { safeCopyText } from '../lib/clipboard';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity,
@@ -433,12 +434,10 @@ export default function LandingGateway({
   };
 
   const handleCopyBib = () => {
-    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(citationBibtex).then(() => {
-        setCopiedBib(true);
-        window.setTimeout(() => setCopiedBib(false), 2000);
-      });
-    }
+    void safeCopyText(citationBibtex).then(() => {
+      setCopiedBib(true);
+      window.setTimeout(() => setCopiedBib(false), 2000);
+    });
   };
 
   return (

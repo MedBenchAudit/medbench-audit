@@ -243,40 +243,40 @@ export default function AnalystActionBar({
             </a>
           </div>
 
-          <div className="space-y-1.5 rounded-xl border border-[#DCE5E6] bg-white p-3 dark:border-white/10 dark:bg-[#0C1620]">
+          <div className="min-w-0 max-w-full space-y-1.5 rounded-xl border border-[#DCE5E6] bg-white p-3 dark:border-white/10 dark:bg-[#0C1620]">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-bold tracking-wide text-[#076E64] uppercase dark:text-[#2EE6C5]">
+              <span className="min-w-0 truncate text-[11px] font-bold tracking-wide text-[#076E64] uppercase dark:text-[#2EE6C5]">
                 DuckDB SQL (Direct Remote Parquet)
               </span>
               <button
                 type="button"
                 onClick={() => void handleCopy('duckdb', duckdbSnippet)}
-                className="inline-flex items-center gap-1 rounded-md border border-[#DCE5E6] px-2 py-0.5 text-[11px] font-medium text-[#3D515C] hover:text-[#08131A] dark:border-white/15 dark:text-slate-300"
+                className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[#DCE5E6] px-2 py-0.5 text-[11px] font-medium text-[#3D515C] hover:text-[#08131A] dark:border-white/15 dark:text-slate-300"
               >
                 {copiedId === 'duckdb' ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
                 {copiedId === 'duckdb' ? 'Copied' : 'Copy'}
               </button>
             </div>
-            <pre className="overflow-x-auto font-mono text-[11px] leading-relaxed text-[#08131A] dark:text-slate-200">
+            <pre className="w-full max-w-full overflow-x-auto font-mono text-[11px] leading-relaxed text-[#08131A] dark:text-slate-200">
               <code>{duckdbSnippet}</code>
             </pre>
           </div>
 
-          <div className="space-y-1.5 rounded-xl border border-[#DCE5E6] bg-white p-3 dark:border-white/10 dark:bg-[#0C1620]">
+          <div className="min-w-0 max-w-full space-y-1.5 rounded-xl border border-[#DCE5E6] bg-white p-3 dark:border-white/10 dark:bg-[#0C1620]">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-bold tracking-wide text-[#076E64] uppercase dark:text-[#2EE6C5]">
+              <span className="min-w-0 truncate text-[11px] font-bold tracking-wide text-[#076E64] uppercase dark:text-[#2EE6C5]">
                 Python / pandas
               </span>
               <button
                 type="button"
                 onClick={() => void handleCopy('pandas', pythonSnippet)}
-                className="inline-flex items-center gap-1 rounded-md border border-[#DCE5E6] px-2 py-0.5 text-[11px] font-medium text-[#3D515C] hover:text-[#08131A] dark:border-white/15 dark:text-slate-300"
+                className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[#DCE5E6] px-2 py-0.5 text-[11px] font-medium text-[#3D515C] hover:text-[#08131A] dark:border-white/15 dark:text-slate-300"
               >
                 {copiedId === 'pandas' ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
                 {copiedId === 'pandas' ? 'Copied' : 'Copy'}
               </button>
             </div>
-            <pre className="overflow-x-auto font-mono text-[11px] leading-relaxed text-[#08131A] dark:text-slate-200">
+            <pre className="w-full max-w-full overflow-x-auto font-mono text-[11px] leading-relaxed text-[#08131A] dark:text-slate-200">
               <code>{pythonSnippet}</code>
             </pre>
           </div>

@@ -43,21 +43,10 @@ interface EndpointDef {
   format: 'json' | 'csv' | 'bib';
 }
 
-function copyText(text: string): Promise<void> {
-  if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-    return navigator.clipboard.writeText(text);
-  }
-  return new Promise((resolve) => {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    document.body.removeChild(ta);
-    resolve();
-  });
+import { safeCopyText } from '../lib/clipboard';
+
+function copyText(text: string): Promise<boolean> {
+  return safeCopyText(text);
 }
 
 export default function ApiExplorer({

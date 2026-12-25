@@ -206,7 +206,7 @@ export default function PublicationExportModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="publication-export-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#08131A]/70 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#08131A]/70 p-4 backdrop-blur-xs"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}

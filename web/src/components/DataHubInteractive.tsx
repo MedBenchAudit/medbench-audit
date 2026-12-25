@@ -1,3 +1,4 @@
+import { safeCopyText } from '../lib/clipboard';
 import { useState } from 'react';
 import { Check, Copy, Database, ExternalLink, FileCode2, ShieldAlert } from 'lucide-react';
 import type {
@@ -92,7 +93,7 @@ export default function DataHubInteractive({
   ];
 
   const handleCopyDuck = () => {
-    navigator.clipboard?.writeText(DUCKDB_SNIPPET);
+    void safeCopyText(DUCKDB_SNIPPET);
     setCopiedDuck(true);
     window.setTimeout(() => setCopiedDuck(false), 2000);
   };

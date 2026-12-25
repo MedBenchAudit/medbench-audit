@@ -1,3 +1,4 @@
+import { safeCopyText } from '../lib/clipboard';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Check,
@@ -232,17 +233,13 @@ export default function SqlWorkbench({
 
   const handleShare = () => {
     writeParams({ sql }, {});
-    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-      void navigator.clipboard.writeText(window.location.href);
-    }
+    void safeCopyText(window.location.href);
     setSharedUrl(true);
     window.setTimeout(() => setSharedUrl(false), 2000);
   };
 
   const handleCopySql = () => {
-    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-      void navigator.clipboard.writeText(sql);
-    }
+    void safeCopyText(sql);
     setCopiedSql(true);
     window.setTimeout(() => setCopiedSql(false), 2000);
   };

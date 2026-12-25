@@ -32,7 +32,15 @@ export default function GovernanceExporter() {
       .then((j) => {
         const list: ModelItem[] = j?.models ?? [];
         setModels(list);
-        if (list.length > 0) setSelectedId(list[0].id);
+        const qp =
+          typeof window !== 'undefined'
+            ? new URLSearchParams(window.location.search).get('model')
+            : null;
+        if (qp && list.some((m) => m.id === qp)) {
+          setSelectedId(qp);
+        } else if (list.length > 0) {
+          setSelectedId(list[0].id);
+        }
       })
       .catch(() => {});
   }, []);

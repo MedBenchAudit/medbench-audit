@@ -9,6 +9,7 @@ import {
   Info,
   ShieldCheck,
 } from 'lucide-react';
+import { safeCopyText } from '../lib/clipboard';
 import { useTheme } from '../lib/theme';
 import { readParams, writeParams } from '../lib/urlState';
 import type {
@@ -245,6 +246,15 @@ function TrueIndexSectionInner({
   const [emergingOpen, setEmergingOpen] = useState(false);
   const [govModelId, setGovModelId] = useState<string | null>(null);
   const [govCopied, setGovCopied] = useState(false);
+
+  useEffect(() => {
+    if (!govModelId) return;
+    const onKey = (ev: KeyboardEvent) => {
+      if (ev.key === 'Escape') setGovModelId(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [govModelId]);
   const [diffDrawerOpen, setDiffDrawerOpen] = useState(false);
   const [hydrated, setHydrated] = useState(false);
 
@@ -952,15 +962,39 @@ function TrueIndexSectionInner({
         }))}
       />
 
-      {/* 1-Click Model Governance Audit Card Drawer */}
+      {/* 1-Click Model Governance Audit Card Modal */}
       {govModelId && (() => {
         const rm = activePoolView.ranked_models.find((x) => x.model_id === govModelId);
         const mv2 = modelV2ById[govModelId] as (ModelV2Entry & { v3?: Record<string, unknown> }) | undefined;
         if (!rm) return null;
         const v3m = (mv2?.v3 ?? {}) as Record<string, unknown>;
+        const govPayload = {
+          schema: 'medbench-audit-governance-card-v1',
+          version: '4.0.1',
+          scope_disclaimer:
+            'Independent research & procurement transparency dossier — not FDA clearance, clinical validation, or legal advice.',
+          model_id: rm.model_id,
+          model_name: rm.name,
+          bt_rank: rm.bt_rank,
+          bt_index: rm.bt_index,
+          ci_95: [rm.ci_low, rm.ci_high],
+          k_clean: rm.k_clean,
+          independent_clean_count: rm.independent_clean_count,
+          lobo_rank_range: [rm.lobo_best_rank, rm.lobo_worst_rank],
+          most_influential_benchmark: rm.most_influential_benchmark ?? null,
+          hipaa_baa_posture: mv2?.hipaa_baa_posture ?? 'unknown',
+          zdr_available: v3m.zdr_available ?? null,
+          snapshot_pinning: v3m.snapshot_pinning ?? 'unknown',
+          supersedes_model_id: v3m.supersedes_model_id ?? null,
+          data_as_of: dataAsOf,
+          registry_tree_sha256: treeSha256,
+          zenodo_concept_doi: '10.5281/zenodo.25037360',
+          zenodo_v4_0_0_doi: '10.5281/zenodo.25485733',
+          osf_separation_note: 'Software/dataset archive; rubric & inclusion not OSF-preregistered.',
+        };
         const govMarkdown = [
-          `# MedBench Audit v3.0.0 — Model Governance Card: ${rm.name} (\`${rm.model_id}\`)`,
-          `- **Version:** v3.0.0`,
+          `# MedBench Audit v4.0.1 — Model Governance Card: ${rm.name} (\`${rm.model_id}\`)`,
+          `- **Scope Disclaimer:** ${govPayload.scope_disclaimer}`,
           `- **Clinical True Index v2:** ${rm.bt_index.toFixed(2)} (95% CI [${rm.ci_low.toFixed(1)}, ${rm.ci_high.toFixed(1)}], rank #${rm.bt_rank})`,
           `- **Clean Pool Coverage:** ${rm.k_clean} suites (${rm.independent_clean_count} independent Tier A/B)`,
           `- **LOBO Rank Range:** #${rm.lobo_best_rank}–#${rm.lobo_worst_rank} (top driver: ${rm.most_influential_benchmark ?? 'none'})`,
@@ -968,47 +1002,104 @@ function TrueIndexSectionInner({
           `- **Zero Data Retention (ZDR):** ${v3m.zdr_available === true ? 'Available' : v3m.zdr_available === false ? 'Not verified' : 'Unknown'}`,
           `- **Snapshot Pinning:** ${String(v3m.snapshot_pinning ?? 'unknown')}`,
           `- **Lineage Supersedes:** ${String(v3m.supersedes_model_id ?? 'none')}`,
-          `- **Version DOI (v4.0.0):** https://doi.org/10.5281/zenodo.25485733`,
-          `- **Concept DOI:** https://doi.org/10.5281/zenodo.25037360 (Software/dataset archive; rubric & inclusion not OSF-preregistered)`,
+          `- **Concept DOI:** https://doi.org/10.5281/zenodo.25037360 (${govPayload.osf_separation_note})`,
           `- **Snapshot Date:** ${dataAsOf} · Registry SHA-256: \`${treeSha256.slice(0, 12)}\``,
         ].join('\n');
+        const downloadText = (filename: string, content: string, mime: string) => {
+          const blob = new Blob([content], { type: mime });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        };
         return (
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="governance-card-title"
             data-testid="governance-audit-card"
-            className="glass-card space-y-3 rounded-2xl border-[#0A8A7E]/40 p-5"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setGovModelId(null);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') setGovModelId(null);
+            }}
+            tabIndex={-1}
+            className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#08131A]/75 p-4 backdrop-blur-xs"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h3 className="text-sm font-bold text-[#08131A] dark:text-white">
-                  CHAI-Aligned Model Governance Audit Card (v3.0.0) — {rm.name}
-                </h3>
-                <p className="text-xs text-[#5A6F7B] dark:text-slate-400">
-                  v4.0.0 · Snapshot {dataAsOf} · DOI: 10.5281/zenodo.25485733 · Concept DOI: 10.5281/zenodo.25037360 (strictly separated from OSF)
-                </p>
-              </div>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    navigator.clipboard?.writeText(govMarkdown);
-                    setGovCopied(true);
-                  }}
-                  className="rounded-lg bg-[#0A8A7E] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#076E64] dark:bg-[#2EE6C5] dark:text-[#061319]"
-                >
-                  {govCopied ? 'Copied Markdown!' : 'Copy Governance Card (MD)'}
-                </button>
+            <div className="glass-card max-h-[88vh] w-full max-w-2xl space-y-4 overflow-y-auto rounded-2xl border border-[#0A8A7E]/40 bg-white p-5 shadow-2xl dark:bg-[#0B121B]">
+              <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[#DCE5E6] pb-3 dark:border-white/10">
+                <div className="min-w-0">
+                  <h3 id="governance-card-title" className="text-base font-bold text-[#08131A] dark:text-white">
+                    CHAI-Aligned Model Governance Card — {rm.name}
+                  </h3>
+                  <p className="mt-0.5 text-xs text-[#5A6F7B] dark:text-slate-400">
+                    v4.0.1 · Snapshot {dataAsOf} · Concept DOI: 10.5281/zenodo.25037360 (strictly separated from OSF)
+                  </p>
+                </div>
                 <button
                   type="button"
                   onClick={() => setGovModelId(null)}
-                  className="rounded-lg border border-[#DCE5E6] px-2.5 py-1.5 text-xs font-semibold text-[#3D515C] dark:border-white/15 dark:text-slate-300"
+                  aria-label="Close governance card"
+                  className="rounded-lg border border-[#DCE5E6] px-2.5 py-1.5 text-xs font-semibold text-[#3D515C] hover:border-[#0A8A7E] dark:border-white/15 dark:text-slate-300"
                 >
                   Close
                 </button>
               </div>
+              <p className="rounded-lg border border-amber-500/30 bg-amber-50/70 px-3 py-2 text-[11px] text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
+                {govPayload.scope_disclaimer}
+              </p>
+              <pre className="w-full max-w-full overflow-x-auto rounded-xl bg-[#0B1218] p-3 text-[11px] leading-relaxed text-slate-200">
+                {govMarkdown}
+              </pre>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    void safeCopyText(govMarkdown).then(() => setGovCopied(true));
+                  }}
+                  className="rounded-lg bg-[#0A8A7E] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#076E64] dark:bg-[#2EE6C5] dark:text-[#061319]"
+                >
+                  {govCopied ? 'Copied Markdown!' : 'Copy Markdown'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    downloadText(
+                      `governance-card-${rm.model_id}.json`,
+                      JSON.stringify(govPayload, null, 2) + '\n',
+                      'application/json;charset=utf-8',
+                    )
+                  }
+                  className="rounded-lg border border-[#DCE5E6] px-3 py-1.5 text-xs font-semibold text-[#08131A] hover:border-[#0A8A7E] dark:border-white/15 dark:text-slate-200"
+                >
+                  Download JSON
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    downloadText(
+                      `governance-card-${rm.model_id}.md`,
+                      govMarkdown + '\n',
+                      'text/markdown;charset=utf-8',
+                    )
+                  }
+                  className="rounded-lg border border-[#DCE5E6] px-3 py-1.5 text-xs font-semibold text-[#08131A] hover:border-[#0A8A7E] dark:border-white/15 dark:text-slate-200"
+                >
+                  Download MD
+                </button>
+                <a
+                  href={`/decide/?model=${encodeURIComponent(rm.model_id)}`}
+                  className="ml-auto rounded-lg border border-[#0A8A7E]/40 px-3 py-1.5 text-xs font-bold text-[#076E64] no-underline hover:bg-[#E6F7F5] dark:border-[#2EE6C5]/40 dark:text-[#2EE6C5] dark:hover:bg-teal-950/40"
+                >
+                  Open in /decide/ →
+                </a>
+              </div>
             </div>
-            <pre className="overflow-x-auto rounded-xl bg-[#0B1218] p-3 text-[11px] leading-relaxed text-slate-200">
-              {govMarkdown}
-            </pre>
           </div>
         );
       })()}
@@ -1018,6 +1109,7 @@ function TrueIndexSectionInner({
         <div data-testid="emerging-coverage-shelf" className="glass-card rounded-2xl p-4 sm:p-5">
           <button
             type="button"
+            aria-expanded={emergingOpen}
             onClick={() => setEmergingOpen((prev) => !prev)}
             className="flex w-full flex-wrap items-center justify-between gap-2 text-left"
           >
