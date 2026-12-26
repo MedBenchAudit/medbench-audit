@@ -10,5 +10,5 @@ scaffold_notes: Stanford MedHELM v1 paper (May 2025 cohort, arXiv:2505.23802) re
 vendor_source_url: https://arxiv.org/abs/2505.23802
 independent_source_url: https://crfm.stanford.edu/helm/medhelm/latest/
 date: '2025-08-07'
-verification_status: verified
+verification_status: quarantined
 variance_class: cohort_pool_shift

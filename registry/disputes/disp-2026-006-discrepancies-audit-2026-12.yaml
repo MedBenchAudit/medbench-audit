@@ -1,0 +1,15 @@
+schema_version: 2
+dispute_id: disp-2026-006-discrepancies-audit-2026-12
+target_slug: healthbench
+raised_by: Maintainer (AI-Assisted Self-Audit, 2026-12-26)
+raised_date: '2026-12-26'
+claim: Full audit of the remaining 5 registry/discrepancies/*.yaml files found 0 / 5 verified vendor-self-report vs. independent-reproduction pairs; 4 compare non-vendor papers/cohorts/single-paper runs under vendor_score/independent_score, and healthbench__o3 cites arXiv:2511.16139 as an independent simple-evals reproduction despite zero reproduction/harness evidence.
+primary_evidence_urls:
+- https://arxiv.org/abs/2505.08775
+- https://arxiv.org/abs/2511.16139
+- https://arxiv.org/abs/2505.23802
+- https://arxiv.org/html/2503.07459v3
+- https://arxiv.org/html/2507.05201v3
+verdict: accepted_updated
+resolution_summary: 'Quarantined all 5 remaining discrepancies (active discrepancies = 0). Four non-vendor pairs were quarantined: medhelm__deepseek-r1 (paper vs. later leaderboard cohort shift), medqa-usmle__deepseek-r1 (two third-party papers), medqa-usmle__medgemma-27b (two runs inside one paper), and medmcqa__deepseek-r1 (two third-party papers). healthbench__o3 was also quarantined after primary-source inspection: OpenAI arXiv:2505.08775 Table 7 reports o3 mean=0.5990 (min 0.5951, max 0.6014, std 0.0016; rounded 60% / 0.60 in prose, not literal 60.0), while arXiv:2511.16139v3 (Shanzhi-M1) contains 0 hits for simple-evals, reproduction, or grader and only lists "O3 (59.8)" in Section 4.3 prose / Figure 4 without independent run metadata.'
+verification_status: verified

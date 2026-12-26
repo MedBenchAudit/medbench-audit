@@ -385,6 +385,8 @@ def _select_v2_scores(
     for rec in view.scores:
         if rec.model_id not in view.models or rec.benchmark_slug not in clean_slugs:
             continue
+        if rec.verification_status == "quarantined":
+            continue
         if independent_only and rec.verification_source != "independent_replication":
             continue
         pair = (rec.model_id, rec.benchmark_slug)

@@ -14,8 +14,8 @@
     "clean_pool_count": 24,
     "graveyard_count": 9,
     "models_total": 112,
-    "scores_total": 664,
-    "canonical_pairs_total": 641
+    "scores_total": 661,
+    "canonical_pairs_total": 639
   },
   "benchmarks": [
     {

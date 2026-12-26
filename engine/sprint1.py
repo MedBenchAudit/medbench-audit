@@ -203,6 +203,8 @@ def build_dim_source_and_score_map(
     score_source_meta: dict[tuple[str, str, str], dict[str, Any]] = {}
 
     for model_id, rec in registry.scores:
+        if getattr(rec, "verification_status", "verified") == "quarantined":
+            continue
         url = str(rec.source_url or "").strip()
         cls = classify_source_license(url)
         inf_prov = str(getattr(rec, "inference_provider", None) or "")
@@ -333,7 +335,12 @@ def verify_license_partition(registry: Registry) -> list[str]:
 
     open_count = 0
     index_count = 0
-    for model_id, rec in registry.scores:
+    active_scores = [
+        (mid, rec)
+        for mid, rec in registry.scores
+        if getattr(rec, "verification_status", "verified") != "quarantined"
+    ]
+    for model_id, rec in active_scores:
         url = str(rec.source_url or "").strip()
         meta = score_meta.get((model_id, rec.benchmark_slug, url))
         if meta is None or meta["source_id"] not in source_by_id:
@@ -353,9 +360,15 @@ def verify_license_partition(registry: Registry) -> list[str]:
         else:
             index_count += 1
 
-    if open_count + index_count != len(registry.scores):
+    quarantined_count = sum(
+        1
+        for _, r in registry.scores
+        if getattr(r, "verification_status", "verified") == "quarantined"
+    )
+    if open_count + index_count != len(registry.scores) - quarantined_count:
         errors.append(
-            f"Partition count mismatch: {open_count} + {index_count} != {len(registry.scores)}"
+            f"Partition count mismatch: {open_count} + {index_count} != "
+            f"{len(registry.scores) - quarantined_count}"
         )
     return errors
 
@@ -365,9 +378,14 @@ def build_fact_coverage_gap_rows(
     compiled: dict[str, Any],
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Emit one row per unobserved ``(model_id, benchmark_slug)`` pair in active matrix."""
-    observed_pairs = {(mid, rec.benchmark_slug) for mid, rec in registry.scores}
+    active_scores = [
+        (mid, rec)
+        for mid, rec in registry.scores
+        if getattr(rec, "verification_status", "verified") != "quarantined"
+    ]
+    observed_pairs = {(mid, rec.benchmark_slug) for mid, rec in active_scores}
     bench_by_slug = {b["slug"]: b for b in compiled["benchmarks"]}
-    scored_slugs = {rec.benchmark_slug for _, rec in registry.scores}
+    scored_slugs = {rec.benchmark_slug for _, rec in active_scores}
 
     rows: list[dict[str, Any]] = []
     reason_counts: Counter[str] = Counter()
@@ -453,6 +471,8 @@ def compute_objective_rubric_ablation(
     """Compute objective-only Boolean predicate score vs. full 6+2 integrity rubric."""
     scores_by_slug: dict[str, list[Any]] = {s: [] for s in registry.benchmarks}
     for _, rec in registry.scores:
+        if getattr(rec, "verification_status", "verified") == "quarantined":
+            continue
         scores_by_slug[rec.benchmark_slug].append(rec)
 
     bench_rows: list[dict[str, Any]] = []

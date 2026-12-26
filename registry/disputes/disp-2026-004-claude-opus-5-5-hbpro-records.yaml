@@ -1,0 +1,14 @@
+schema_version: 2
+dispute_id: disp-2026-004-claude-opus-5-5-hbpro-records
+target_slug: claude-opus-5-5
+raised_by: Maintainer (AI-Assisted Self-Audit, 2026-12-26)
+raised_date: '2026-12-26'
+claim: Both discrepancies/healthbench-professional__claude-opus-5-5.yaml and claims_vs_replications/healthbench-professional__claude-opus-5-5.yaml cited April arXiv:2604.27470 (0 hits for Claude Opus 5.5, 71.4, 59.9, or 60.72), and neither represents an Anthropic vendor self-report vs. independent replication.
+primary_evidence_urls:
+- https://arxiv.org/abs/2604.27470
+- https://artificialanalysis.ai/evaluations/healthbench
+- https://artificialanalysis.ai/api/evaluations/healthbench-professional/models
+- https://inclusionmed.ai/#/benchmarks/professional
+verdict: accepted_updated
+resolution_summary: 'Quarantined BOTH the discrepancy record and the claims_vs_replications record. Although Artificial Analysis HealthBench Pro confirms exact raw 71.42% (rawScore=0.714173) vs length-adjusted 59.88% (score=0.598808; -11.54 pp), it is a single-run verbosity adjustment rather than a vendor-vs-independent discrepancy and must not inflate High Variance vendor-gap counts. Note also InclusionMed #/benchmarks/professional verifies Claude Opus 5.5 = 60.72 and AA lists releaseDate=2026-09-22 vs YAML 2026-10.'
+verification_status: verified

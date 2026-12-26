@@ -148,9 +148,22 @@ def _cmd_validate(
             for err in scaffold_errors[:50]:
                 print(f"  - {err}", file=sys.stderr)
             return 1
+        q_scores = sum(
+            1 for _, r in reg.scores if r.verification_status == "quarantined"
+        )
+        q_discs = sum(
+            1 for d in reg.discrepancies if d.verification_status == "quarantined"
+        )
+        q_claims = sum(
+            1
+            for c in reg.claims_vs_replications
+            if getattr(c, "verification_status", "verified") == "quarantined"
+        )
+        q_total = q_scores + q_discs + q_claims
         print(
             "STRICT OK: 0 unverified or TODO_VERIFY entries, 0 duplicate score records,"
-            " License & Scaffold Gates PASS"
+            f" License & Scaffold Gates PASS (quarantined_count={q_total}:"
+            f" scores={q_scores}, discrepancies={q_discs}, claims={q_claims})"
         )
     return 0
 

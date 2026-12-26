@@ -1,1 +1,105 @@
-[]
+[
+  {
+    "schema_version": 2,
+    "dispute_id": "disp-2026-001-gpt-6-2-astra-hbpro",
+    "target_slug": "gpt-6-2-astra",
+    "raised_by": "Maintainer (AI-Assisted Self-Audit, 2026-12-26)",
+    "raised_date": "2026-12-26",
+    "claim": "Score record gpt-6-2-astra / healthbench-professional (67.1%) cites April OpenAI preprint arXiv:2604.27470 (2026-04-30), which has 0 hits for GPT-6.2 Astra, Fireworks, or 67.1, and sets evaluator_org=OpenAI despite verification_source=independent_replication.",
+    "primary_evidence_urls": [
+      "https://arxiv.org/abs/2604.27470",
+      "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthbench-professional",
+      "https://artificialanalysis.ai/api/evaluations/healthbench-professional/models"
+    ],
+    "verdict": "under_review",
+    "resolution_summary": "Quarantined pending human sign-off to repoint to Fireworks SII HealthBench Professional (verified verbatim as \"1 GPT-6.2 Astra 67.08% +/-3.6 $0.2167\") and update evaluator_org to Fireworks SII. AA API also confirms GPT-6.2 Astra (Max) releaseDate=2026-11-17 (raw=66.15%, adj=66.33%).",
+    "commit_sha": null,
+    "verification_status": "verified"
+  },
+  {
+    "schema_version": 2,
+    "dispute_id": "disp-2026-002-inkling-2-small-hbpro",
+    "target_slug": "inkling-2-small",
+    "raised_by": "Maintainer (AI-Assisted Self-Audit, 2026-12-26)",
+    "raised_date": "2026-12-26",
+    "claim": "Score record inkling-2-small / healthbench-professional (57.7%) cites April preprint arXiv:2604.27470 (2026-04-30), which has 0 hits for Inkling or Fireworks; the sole 57.7% hit in that PDF is dataset specialty distribution share, not a model score.",
+    "primary_evidence_urls": [
+      "https://arxiv.org/abs/2604.27470",
+      "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthbench-professional"
+    ],
+    "verdict": "under_review",
+    "resolution_summary": "Quarantined pending human sign-off to repoint to Fireworks SII HealthBench Professional (verified verbatim as \"11 Inkling 2 Small 57.67% +/-3.7 $0.0027\"). Model is not listed on the Artificial Analysis HealthBench Professional API (0 matches).",
+    "commit_sha": null,
+    "verification_status": "verified"
+  },
+  {
+    "schema_version": 2,
+    "dispute_id": "disp-2026-003-gemini-4-neon-healthbench",
+    "target_slug": "gemini-4-neon",
+    "raised_by": "Maintainer (AI-Assisted Self-Audit, 2026-12-26)",
+    "raised_date": "2026-12-26",
+    "claim": "Score record gemini-4-neon / healthbench (63.3% raw / 53.0% adj) cites artificialanalysis.ai/evaluations/mlcr-aa, which is the MLCR-AA page where 63.3% belongs to Claude Opus 5.5 and Gemini 4 Neon scores 31.67%.",
+    "primary_evidence_urls": [
+      "https://artificialanalysis.ai/evaluations/mlcr-aa",
+      "https://artificialanalysis.ai/api/evaluations/healthbench/models"
+    ],
+    "verdict": "under_review",
+    "resolution_summary": "Quarantined pending human sign-off to repoint to the real Artificial Analysis full HealthBench API (verified verbatim: rawScore=0.632976, score=0.529799, responseChars=3726.74) and reconcile model release_date (YAML 2026-10 vs AA releaseDate=2026-11-18).",
+    "commit_sha": null,
+    "verification_status": "verified"
+  },
+  {
+    "schema_version": 2,
+    "dispute_id": "disp-2026-004-claude-opus-5-5-hbpro-records",
+    "target_slug": "claude-opus-5-5",
+    "raised_by": "Maintainer (AI-Assisted Self-Audit, 2026-12-26)",
+    "raised_date": "2026-12-26",
+    "claim": "Both discrepancies/healthbench-professional__claude-opus-5-5.yaml and claims_vs_replications/healthbench-professional__claude-opus-5-5.yaml cited April arXiv:2604.27470 (0 hits for Claude Opus 5.5, 71.4, 59.9, or 60.72), and neither represents an Anthropic vendor self-report vs. independent replication.",
+    "primary_evidence_urls": [
+      "https://arxiv.org/abs/2604.27470",
+      "https://artificialanalysis.ai/evaluations/healthbench",
+      "https://artificialanalysis.ai/api/evaluations/healthbench-professional/models",
+      "https://inclusionmed.ai/#/benchmarks/professional"
+    ],
+    "verdict": "accepted_updated",
+    "resolution_summary": "Quarantined BOTH the discrepancy record and the claims_vs_replications record. Although Artificial Analysis HealthBench Pro confirms exact raw 71.42% (rawScore=0.714173) vs length-adjusted 59.88% (score=0.598808; -11.54 pp), it is a single-run verbosity adjustment rather than a vendor-vs-independent discrepancy and must not inflate High Variance vendor-gap counts. Note also InclusionMed #/benchmarks/professional verifies Claude Opus 5.5 = 60.72 and AA lists releaseDate=2026-09-22 vs YAML 2026-10.",
+    "commit_sha": null,
+    "verification_status": "verified"
+  },
+  {
+    "schema_version": 2,
+    "dispute_id": "disp-2026-005-claims-audit-2026-12",
+    "target_slug": "healthbench-professional",
+    "raised_by": "Maintainer (AI-Assisted Self-Audit, 2026-12-26)",
+    "raised_date": "2026-12-26",
+    "claim": "Full audit of all 8 registry/claims_vs_replications/*.yaml files found 0 / 8 pure vendor-self-report vs. independent-replication pairs; entries mix third-party boards, cohort shifts, same-paper test-time compute deltas, or raw-vs-adjusted comparisons (with 3 also carrying wrong arXiv:2604.27470 or mlcr-aa URLs).",
+    "primary_evidence_urls": [
+      "https://artificialanalysis.ai/api/evaluations/healthbench-professional/models",
+      "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthbench-professional",
+      "https://arxiv.org/abs/2604.27470"
+    ],
+    "verdict": "accepted_updated",
+    "resolution_summary": "Quarantined all 8 / 8 claims_vs_replications records (claude-opus-5-5, gemini-4-neon, gpt-6-2-astra, claude-fable-5-1, gpt-6-luna, medhelm/deepseek-r1, medqa-usmle/deepseek-r1, medqa-usmle/medgemma-27b). Active fact_claims_vs_replications count is now 0 and severe vendor divergences = 0 pending a future dedicated cross-source comparisons schema.",
+    "commit_sha": null,
+    "verification_status": "verified"
+  },
+  {
+    "schema_version": 2,
+    "dispute_id": "disp-2026-006-discrepancies-audit-2026-12",
+    "target_slug": "healthbench",
+    "raised_by": "Maintainer (AI-Assisted Self-Audit, 2026-12-26)",
+    "raised_date": "2026-12-26",
+    "claim": "Full audit of the remaining 5 registry/discrepancies/*.yaml files found 0 / 5 verified vendor-self-report vs. independent-reproduction pairs; 4 compare non-vendor papers/cohorts/single-paper runs under vendor_score/independent_score, and healthbench__o3 cites arXiv:2511.16139 as an independent simple-evals reproduction despite zero reproduction/harness evidence.",
+    "primary_evidence_urls": [
+      "https://arxiv.org/abs/2505.08775",
+      "https://arxiv.org/abs/2511.16139",
+      "https://arxiv.org/abs/2505.23802",
+      "https://arxiv.org/html/2503.07459v3",
+      "https://arxiv.org/html/2507.05201v3"
+    ],
+    "verdict": "accepted_updated",
+    "resolution_summary": "Quarantined all 5 remaining discrepancies (active discrepancies = 0). Four non-vendor pairs were quarantined: medhelm__deepseek-r1 (paper vs. later leaderboard cohort shift), medqa-usmle__deepseek-r1 (two third-party papers), medqa-usmle__medgemma-27b (two runs inside one paper), and medmcqa__deepseek-r1 (two third-party papers). healthbench__o3 was also quarantined after primary-source inspection: OpenAI arXiv:2505.08775 Table 7 reports o3 mean=0.5990 (min 0.5951, max 0.6014, std 0.0016; rounded 60% / 0.60 in prose, not literal 60.0), while arXiv:2511.16139v3 (Shanzhi-M1) contains 0 hits for simple-evals, reproduction, or grader and only lists \"O3 (59.8)\" in Section 4.3 prose / Figure 4 without independent run metadata.",
+    "commit_sha": null,
+    "verification_status": "verified"
+  }
+]

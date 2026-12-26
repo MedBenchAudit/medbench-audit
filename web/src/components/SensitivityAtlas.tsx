@@ -417,6 +417,26 @@ function SensitivityAtlasInner({
       </div>
 
       {/* Visual Swing Cards */}
+      {visibleRecords.length === 0 ? (
+        <div
+          data-testid="atlas-empty-axis"
+          className="glass-card rounded-2xl p-6 text-center text-sm text-[#475569] dark:text-slate-300"
+        >
+          <p className="font-semibold text-[#0F172A] dark:text-white">
+            0 active verified records in this axis
+          </p>
+          <p className="mt-1 text-xs text-[#64748B] dark:text-slate-400">
+            No active verified discrepancy records currently match this axis. Review audit history
+            and quarantined entries in the{' '}
+            <a
+              href="/disputes/"
+              className="font-semibold text-[#0F766E] underline hover:no-underline dark:text-teal-300"
+            >
+              public Dispute Ledger →
+            </a>
+          </p>
+        </div>
+      ) : (
       <div className="grid gap-4 md:grid-cols-2">
         {visibleRecords.map((rec) => {
           const meta = axisMetaMap[rec.axis];
@@ -536,6 +556,7 @@ function SensitivityAtlasInner({
           );
         })}
       </div>
+      )}
 
       {/* v3.0 Psychometrics, System One Calibration & Failure/Variance Labs */}
       <AtlasV3Labs benchmarkNames={benchmarkNames} />

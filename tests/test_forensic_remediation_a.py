@@ -56,7 +56,7 @@ def test_fact_scores_strict_sql_grain_and_workbench_queries() -> None:
     """fact_scores.parquet enforces unique run_id, source_id, and single is_canonical_run."""
     fs = pq.read_table(V3_DIR / "warehouse" / "fact_scores.parquet").to_pydict()
     n_rows = len(fs["run_id"])
-    assert n_rows == 664
+    assert n_rows == 661
     assert all(isinstance(x, str) and x for x in fs["run_id"])
     assert len(set(fs["run_id"])) == n_rows
     assert all(isinstance(x, str) and x for x in fs["source_id"])
@@ -68,7 +68,7 @@ def test_fact_scores_strict_sql_grain_and_workbench_queries() -> None:
             canonical_by_pair.get(pair, 0) + int(bool(fs["is_canonical_run"][i]))
         )
 
-    assert len(canonical_by_pair) == 641
+    assert len(canonical_by_pair) == 639
     assert all(cnt == 1 for cnt in canonical_by_pair.values())
 
     queries_ts = (REPO_ROOT / "web" / "src" / "lib" / "workbenchQueries.ts").read_text(
@@ -99,7 +99,7 @@ def test_zenodo_archival_separation_and_dq_report() -> None:
     assert prev_dois["3.0.0"] == "10.5281/zenodo.25448287"
 
     sc_dist = dq["source_channel_distribution"]
-    assert sum(sc_dist.values()) == 664
+    assert sum(sc_dist.values()) == 661
     assert "column_completeness" in dq
     assert dq["column_completeness"]["fact_scores"]["raw_score"]["fill_pct"] == 100.0
     rot_col = dq["column_completeness"]["fact_scores"]["option_rotation_flip_pct"]
@@ -114,7 +114,7 @@ def test_remaining_strict_gaps_report_fresh_and_physicianbench_privacy() -> None
     assert idx["registry_tree_sha256"] in gaps_md
     assert "`41` active benchmarks (`25` backlog)" in gaps_md
     assert "`112` models" in gaps_md
-    assert "`664` score records (`641` canonical pairs)" in gaps_md
+    assert "`661` score records (`639` canonical pairs, `3` quarantined excluded)" in gaps_md
     assert "`0` duplicate score rows" in gaps_md
 
     pb_text = (REGISTRY_DIR / "benchmarks" / "physicianbench.yaml").read_text(encoding="utf-8")
@@ -149,7 +149,7 @@ def test_cross_page_count_parity_and_html_page_weight() -> None:
     assert sc["scored_benchmarks_count"] == 37
     assert sc["backlog_count"] == 25
     assert sc["models_total"] == 112
-    assert sc["scores_total"] == 664
+    assert sc["scores_total"] == 661
 
     idx_html = (WEB_DIST / "index.html").read_text(encoding="utf-8")
     obs_html = (WEB_DIST / "observatory" / "index.html").read_text(encoding="utf-8")

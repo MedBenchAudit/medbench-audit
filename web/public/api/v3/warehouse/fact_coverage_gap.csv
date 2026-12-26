@@ -1227,6 +1227,7 @@ gemini-4-neon,fhir-agentbench,True,False,private_split
 gemini-4-neon,first-do-noharm,True,True,private_split
 gemini-4-neon,healthadminbench,True,True,not_run
 gemini-4-neon,healthagentbench,True,True,not_run
+gemini-4-neon,healthbench,True,True,not_run
 gemini-4-neon,healthbench-hard,True,False,not_run
 gemini-4-neon,kormedmcqa,True,False,suite_retired
 gemini-4-neon,med-halt,False,False,suite_unscored
@@ -2163,6 +2164,7 @@ inkling-2-small,healthadminbench,True,True,not_run
 inkling-2-small,healthagentbench,True,True,not_run
 inkling-2-small,healthbench,True,True,not_run
 inkling-2-small,healthbench-hard,True,False,not_run
+inkling-2-small,healthbench-professional,True,True,not_run
 inkling-2-small,kormedmcqa,True,False,suite_retired
 inkling-2-small,med-halt,False,False,suite_unscored
 inkling-2-small,medagentbench-v2,True,True,private_split

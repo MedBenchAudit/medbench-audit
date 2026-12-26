@@ -5,9 +5,9 @@
     "n_models": 112,
     "n_active_benchmarks": 41,
     "n_benchmarks": 37,
-    "observed_pairs": 641,
+    "observed_pairs": 639,
     "total_cells": 4144,
-    "density_pct": 15.47,
+    "density_pct": 15.42,
     "imputation_used": false,
     "scope_note": "All 112 tracked models x 37 scored benchmarks (41 active total; includes unscored & 1-suite models)."
   },
@@ -16,26 +16,26 @@
     "n_models": 91,
     "n_tracked_models": 112,
     "n_benchmarks": 37,
-    "observed_pairs": 641,
+    "observed_pairs": 639,
     "total_cells": 3367,
-    "density_pct": 19.04,
+    "density_pct": 18.98,
     "imputation_used": false,
     "scope_note": "Raw scored-models bipartite graph (includes 1-suite models); distinct from the >=2-suite psychometrics subgraph.",
     "diagnostics": {
       "is_connected": true,
-      "fiedler_lambda2": 0.596387,
+      "fiedler_lambda2": 0.596359,
       "min_vertex_cut": 1,
       "node_count": 128,
-      "edge_count": 641
+      "edge_count": 639
     }
   },
   "frontier_clean_core": {
     "label": "Tier S/A Frontier Clean Core",
     "n_models": 50,
     "n_benchmarks": 20,
-    "observed_pairs": 419,
+    "observed_pairs": 417,
     "total_cells": 1000,
-    "density_pct": 41.9,
+    "density_pct": 41.7,
     "imputation_used": false,
     "scope_note": "2-core pruned Tier S/A Clean Pool subgraph (min_vertex_cut >= 2, Fiedler lambda_2 > 0, zero imputation).",
     "model_ids": [
@@ -114,10 +114,10 @@
     ],
     "diagnostics": {
       "is_connected": true,
-      "fiedler_lambda2": 3.493604,
+      "fiedler_lambda2": 3.424769,
       "min_vertex_cut": 3,
       "node_count": 70,
-      "edge_count": 419
+      "edge_count": 417
     }
   }
 }

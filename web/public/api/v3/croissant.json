@@ -25,7 +25,7 @@
       "name": "dim_models.parquet",
       "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/dim_models.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "2c0f0640f19401cd689c708bfadd9372b43819056f6947cb9ae370db7ae7e143"
+      "sha256": "cc0c00118a60fed9a94fef3226ceda8f4a0df1f6714e512f526df58d967c5bfe"
     },
     {
       "@type": "cr:FileObject",
@@ -41,7 +41,7 @@
       "name": "dim_source.parquet",
       "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/dim_source.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "a8d50c418a1305e0530c94a1094ebb83a8f0a5f1f58b95f513d151dc8f34c07c"
+      "sha256": "8105e6f8585faf986da6606d9360b8757e950395df84df08b947738d7a5e8b37"
     },
     {
       "@type": "cr:FileObject",
@@ -65,7 +65,7 @@
       "name": "fact_scores_open.parquet",
       "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/fact_scores_open.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "dbacd6da424f02ae3f1afc2dc2007a59b3fb888d00124cda65a94dbe1cbda79d"
+      "sha256": "6ee946b5364d1b437f991d5eaa8f532c9806820d44d485d13d73e90876823bc5"
     },
     {
       "@type": "cr:FileObject",
@@ -73,7 +73,7 @@
       "name": "fact_coverage_gap.parquet",
       "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/fact_coverage_gap.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "fcaf5461aac58f844fa18ae413f90bdf13f5929d86dd04dfb32ecdd78f79b2d6"
+      "sha256": "a0a60171b75938a74f8b3ce7c3ddd68af690db22b34ed7d0ebcdce1228dd0042"
     },
     {
       "@type": "cr:FileObject",
@@ -97,7 +97,7 @@
       "name": "fact_risk_control.parquet",
       "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/fact_risk_control.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "c7882971870a539ac6b33ef81362a787e43d632003a2ef0d01a5acfd4cf33c3d"
+      "sha256": "c8878a57788760f4bc6102ae94b823e41805d48161e2383b7ad604a43c5a5643"
     },
     {
       "@type": "cr:FileObject",
@@ -3150,7 +3150,7 @@
   "rai:dataPreprocessingProtocol": "Zero missing-cell imputation; strict License Partitioning & Scaffold Isolation Gates.",
   "rai:dataAnnotationProtocol": "6+2 integrity rubric with deterministic YAML predicates and single-rater audit disclosure.",
   "rai:dataBiases": "US/English-centric clinical benchmark coverage; silent-license commercial boards excluded from redistributable open partition.",
-  "rai:dataLimitations": "Scored canonical frame density is 15.47% (641 / 4144). 524 ATTRIBUTED_INDEX_ONLY rows excluded. 21/21 LLM-judged suites flagged UNCALIBRATED_JUDGE_OBSERVED.",
+  "rai:dataLimitations": "Scored canonical frame density is 15.42% (639 / 4144). 523 ATTRIBUTED_INDEX_ONLY rows excluded. 21/21 LLM-judged suites flagged UNCALIBRATED_JUDGE_OBSERVED.",
   "rai:dataUseCases": "Clinical AI meta-evaluation, benchmark integrity auditing, Post-HTI-5 hospital RFP transparency dossiers.",
   "rai:dataSocialImpact": "Improves patient-safety evaluation rigor; NOT FDA clearance or legal advice.",
   "datePublished": "2026-12-21"

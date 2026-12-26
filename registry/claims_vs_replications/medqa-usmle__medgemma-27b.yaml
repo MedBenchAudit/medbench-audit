@@ -9,3 +9,5 @@ self_report_protocol:
 independent_protocol:
   scaffold_type: single_turn
 variance_class: test_time_compute_delta
+verification_status: quarantined
+notes: Quarantined — compares two runs inside the same MedGemma paper (arXiv:2507.05201, test-time compute delta), not a vendor claim vs. independent replication. Pending cross-source comparisons schema. See disp-2026-005-claims-audit-2026-12.

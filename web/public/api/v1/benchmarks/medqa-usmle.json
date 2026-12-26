@@ -300,7 +300,7 @@
     "latest_sota": 96.9,
     "saturation_threshold": null,
     "saturated_date": "2026-10-30",
-    "max_harness_discrepancy_pp": 2.1,
+    "max_harness_discrepancy_pp": null,
     "warning_chips": [
       "Vetoed",
       "Saturated"

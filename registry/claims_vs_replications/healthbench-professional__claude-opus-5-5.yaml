@@ -10,3 +10,5 @@ independent_protocol:
   reasoning_effort: high
   scaffold_type: single_turn
 variance_class: metric_verbosity_adjustment
+verification_status: quarantined
+notes: Quarantined — not a vendor claim vs. replication; compares AA raw (71.42%, mis-cited to arXiv:2604.27470) against InclusionMed (60.72%, bare homepage). See disp-2026-004-claude-opus-5-5-hbpro-records.

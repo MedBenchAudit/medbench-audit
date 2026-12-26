@@ -11,3 +11,5 @@ independent_protocol:
   reasoning_effort: high
   scaffold_type: single_turn
 variance_class: third_party_cross_paper_delta
+verification_status: quarantined
+notes: Quarantined — compares two third-party boards (healthbenchprofessional.com vs. inclusionmed.ai/), not an OpenAI vendor self-report vs. independent replication. Pending cross-source comparisons schema. See disp-2026-005-claims-audit-2026-12.

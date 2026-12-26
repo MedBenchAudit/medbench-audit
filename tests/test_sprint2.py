@@ -207,5 +207,5 @@ def test_sprint2_artifacts_present_and_consistent() -> None:
     ds = pq.read_table(WH_DIR / "dim_source.parquet").to_pylist()
     assert any(r["same_db_family_id"] == "clinicalbenchmarks_shared_db" for r in ds)
     f_open = pq.read_table(WH_DIR / "fact_scores_open.parquet").to_pylist()
-    assert len(f_open) == 140
+    assert len(f_open) == 138
     assert all(r.get("inference_provider") != "clinicalbenchmarks_shared_db" for r in f_open)

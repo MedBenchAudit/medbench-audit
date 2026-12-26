@@ -9,5 +9,5 @@ scaffold_notes: MedGemma Technical Report (arXiv:2507.05201) reports 89.8% with 
 vendor_source_url: https://arxiv.org/abs/2507.05201
 independent_source_url: https://arxiv.org/abs/2507.05201
 date: '2025-07-08'
-verification_status: verified
+verification_status: quarantined
 variance_class: test_time_compute_delta

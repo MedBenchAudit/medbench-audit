@@ -1,0 +1,13 @@
+schema_version: 2
+dispute_id: disp-2026-005-claims-audit-2026-12
+target_slug: healthbench-professional
+raised_by: Maintainer (AI-Assisted Self-Audit, 2026-12-26)
+raised_date: '2026-12-26'
+claim: Full audit of all 8 registry/claims_vs_replications/*.yaml files found 0 / 8 pure vendor-self-report vs. independent-replication pairs; entries mix third-party boards, cohort shifts, same-paper test-time compute deltas, or raw-vs-adjusted comparisons (with 3 also carrying wrong arXiv:2604.27470 or mlcr-aa URLs).
+primary_evidence_urls:
+- https://artificialanalysis.ai/api/evaluations/healthbench-professional/models
+- https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthbench-professional
+- https://arxiv.org/abs/2604.27470
+verdict: accepted_updated
+resolution_summary: 'Quarantined all 8 / 8 claims_vs_replications records (claude-opus-5-5, gemini-4-neon, gpt-6-2-astra, claude-fable-5-1, gpt-6-luna, medhelm/deepseek-r1, medqa-usmle/deepseek-r1, medqa-usmle/medgemma-27b). Active fact_claims_vs_replications count is now 0 and severe vendor divergences = 0 pending a future dedicated cross-source comparisons schema.'
+verification_status: verified

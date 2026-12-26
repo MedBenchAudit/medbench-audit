@@ -632,6 +632,26 @@ export default function AtlasV3Labs({ benchmarkNames }: AtlasV3LabsProps) {
       {/* TAB 3: FAILURE MODES & HARDENED VARIANCE */}
       {tab === 'failures' && (
         <div className="space-y-6">
+          {claims.records.length === 0 ? (
+            <div
+              data-testid="atlas-claims-empty"
+              className="glass-card rounded-2xl p-5 text-xs text-[#475569] dark:text-slate-300"
+            >
+              <p className="font-semibold text-[#0F172A] dark:text-white">
+                0 active vendor-vs-independent claim-vs-replication pairs
+              </p>
+              <p className="mt-1 text-[#64748B] dark:text-slate-400">
+                No active verified vendor-vs-independent claim-vs-replication pairs are currently
+                published; historical audit entries can be reviewed in{' '}
+                <a
+                  href="/disputes/"
+                  className="font-semibold text-[#0F766E] underline hover:no-underline dark:text-teal-300"
+                >
+                  Disputes →
+                </a>
+              </p>
+            </div>
+          ) : (
           <div className="grid gap-4 md:grid-cols-2">
             {claims.records.map((cl) => (
               <div key={cl.record_id} className="glass-card rounded-2xl p-4 text-xs">
@@ -668,6 +688,7 @@ export default function AtlasV3Labs({ benchmarkNames }: AtlasV3LabsProps) {
               </div>
             ))}
           </div>
+          )}
 
           <div className="glass-card rounded-2xl p-5 text-xs">
             <h3 className="mb-3 flex items-center gap-1.5 text-sm font-bold text-[#0F172A] dark:text-white">

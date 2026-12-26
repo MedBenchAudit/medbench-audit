@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from engine._v3_types import ClaimVsReplicationRecord
     from engine.schemas_v2 import BenchmarkV2, DisputeRecord, ModelV2, ScoreRecordV2
 
-VerificationStatus = Literal["verified", "needs_verification"]
+VerificationStatus = Literal["verified", "needs_verification", "quarantined"]
 RiskLevel = Literal["low", "moderate", "high"]
 TaskTier = Literal["Document/Communicate", "Detect/Interpret", "Act/Coordinate"]
 Modality = Literal["Text", "Multimodal", "Agentic"]

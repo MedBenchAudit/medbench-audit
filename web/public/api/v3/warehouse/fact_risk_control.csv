@@ -187,7 +187,6 @@ claude-opus-5,healthagentbench,binomial_proportion,32.0,0.05,0.2,0.68,0.663158,P
 gpt-5,healthbench,rubric_score,67.2,0.05,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
 claude-sonnet-5-5,healthbench,rubric_score,65.9,0.05,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
 claude-opus-5-5,healthbench,rubric_score,64.3,0.05,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
-gemini-4-neon,healthbench,rubric_score,63.3,0.05,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
 o3,healthbench,rubric_score,60.0,0.05,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
 claude-fable-5-2,healthbench,rubric_score,58.8,0.05,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
 gpt-oss-120b,healthbench,rubric_score,57.6,0.05,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
@@ -213,7 +212,7 @@ claude-sonnet-5-5,healthbench-professional,rubric_score,70.8,0.05,0.2,,,NOT_APPL
 gpt-6-astra,healthbench-professional,rubric_score,69.67,0.05,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
 claude-fable-5-1,healthbench-professional,rubric_score,69.22,0.05,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
 gpt-6-1-sol,healthbench-professional,rubric_score,68.34,0.05,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
-gpt-6-2-astra,healthbench-professional,rubric_score,67.1,0.05,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
+gpt-6-2-astra,healthbench-professional,rubric_score,66.15,0.05,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
 lingsante-3-1-flash,healthbench-professional,rubric_score,65.72,0.05,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
 gpt-6-2-sol,healthbench-professional,rubric_score,65.35,0.05,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
 claude-haiku-5-5,healthbench-professional,rubric_score,64.77,0.05,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
@@ -226,7 +225,6 @@ gemini-3-8-flash,healthbench-professional,rubric_score,59.01,0.05,0.2,,,NOT_APPL
 gpt-5-6-sol,healthbench-professional,rubric_score,58.83,0.05,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
 glm-5-3,healthbench-professional,rubric_score,57.93,0.05,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
 claude-sonnet-5,healthbench-professional,rubric_score,57.8,0.05,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
-inkling-2-small,healthbench-professional,rubric_score,57.7,0.05,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
 kimi-k3-1-pro,healthbench-professional,rubric_score,57.56,0.05,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
 grok-4-7,healthbench-professional,rubric_score,57.4,0.05,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
 muse-spark-open,healthbench-professional,rubric_score,57.35,0.05,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
@@ -828,7 +826,6 @@ claude-opus-5,healthagentbench,binomial_proportion,32.0,0.1,0.2,0.68,0.644444,PR
 gpt-5,healthbench,rubric_score,67.2,0.1,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
 claude-sonnet-5-5,healthbench,rubric_score,65.9,0.1,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
 claude-opus-5-5,healthbench,rubric_score,64.3,0.1,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
-gemini-4-neon,healthbench,rubric_score,63.3,0.1,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
 o3,healthbench,rubric_score,60.0,0.1,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
 claude-fable-5-2,healthbench,rubric_score,58.8,0.1,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
 gpt-oss-120b,healthbench,rubric_score,57.6,0.1,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
@@ -854,7 +851,7 @@ claude-sonnet-5-5,healthbench-professional,rubric_score,70.8,0.1,0.2,,,NOT_APPLI
 gpt-6-astra,healthbench-professional,rubric_score,69.67,0.1,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
 claude-fable-5-1,healthbench-professional,rubric_score,69.22,0.1,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
 gpt-6-1-sol,healthbench-professional,rubric_score,68.34,0.1,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
-gpt-6-2-astra,healthbench-professional,rubric_score,67.1,0.1,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
+gpt-6-2-astra,healthbench-professional,rubric_score,66.15,0.1,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
 lingsante-3-1-flash,healthbench-professional,rubric_score,65.72,0.1,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
 gpt-6-2-sol,healthbench-professional,rubric_score,65.35,0.1,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
 claude-haiku-5-5,healthbench-professional,rubric_score,64.77,0.1,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
@@ -867,7 +864,6 @@ gemini-3-8-flash,healthbench-professional,rubric_score,59.01,0.1,0.2,,,NOT_APPLI
 gpt-5-6-sol,healthbench-professional,rubric_score,58.83,0.1,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
 glm-5-3,healthbench-professional,rubric_score,57.93,0.1,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
 claude-sonnet-5,healthbench-professional,rubric_score,57.8,0.1,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
-inkling-2-small,healthbench-professional,rubric_score,57.7,0.1,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
 kimi-k3-1-pro,healthbench-professional,rubric_score,57.56,0.1,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
 grok-4-7,healthbench-professional,rubric_score,57.4,0.1,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED
 muse-spark-open,healthbench-professional,rubric_score,57.35,0.1,0.2,,,NOT_APPLICABLE_METRIC,False,NON_PROSPECTIVE_SPLIT_REFUSED

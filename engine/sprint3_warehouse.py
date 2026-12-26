@@ -280,6 +280,8 @@ def write_sprint3_outputs(
     # 3. fact_item_telemetry (strictly verified non-null telemetry fields from registry)
     telem_rows: list[dict[str, Any]] = []
     for mid, rec in registry.scores:
+        if getattr(rec, "verification_status", "verified") == "quarantined":
+            continue
         p1 = getattr(rec, "pass_at_1", None)
         pk = getattr(rec, "pass_k_reliability", None)
         ece = getattr(rec, "ece", None)
@@ -394,6 +396,8 @@ def write_sprint3_outputs(
         },
     ]
     for mid, rec in registry.scores:
+        if getattr(rec, "verification_status", "verified") == "quarantined":
+            continue
         fm = getattr(rec, "failure_modes", None)
         if fm is not None:
             safety_rows.append(

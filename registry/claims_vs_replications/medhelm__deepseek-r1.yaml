@@ -9,3 +9,5 @@ self_report_protocol:
 independent_protocol:
   scaffold_type: single_turn
 variance_class: cohort_pool_shift
+verification_status: quarantined
+notes: Quarantined — compares MedHELM's earlier paper (arXiv:2505.23802) vs. live MedHELM leaderboard (cohort shift, not a DeepSeek vendor self-report). Pending cross-source comparisons schema. See disp-2026-005-claims-audit-2026-12.

@@ -68,13 +68,71 @@ def test_v3_claims_vs_replications_json() -> None:
     payload = json.loads((V3_DIR / "claims_vs_replications.json").read_text(encoding="utf-8"))
     assert payload["schema_version"] == 3
     records = payload["records"]
-    assert payload["count"] == len(records) == 8
+    assert payload["count"] == len(records) == 0
+    assert payload["severe_divergence_count"] == 0
 
+
+def test_claims_and_discrepancies_non_empty_fixture_sorting_and_schema() -> None:
+    """Non-empty synthetic fixture verifies sorting, severe flags, URLs, and quarantine filter."""
+    from types import SimpleNamespace
+
+    from engine._v3_types import ClaimVsReplicationRecord
+    from engine.exports import build_compiled
+    from engine.exports_v3 import _build_claims_vs_replications_payload, _build_fact_claims
+    from engine.schemas import Discrepancy, load_registry
+
+    c_small = ClaimVsReplicationRecord(
+        model_id="m-alpha",
+        benchmark_slug="b-one",
+        self_reported_score=70.0,
+        independent_score=67.5,
+        self_report_url="https://example.org/vendor-small",
+        independent_url="https://example.org/indep-small",
+        variance_class="harness_prompt_delta",
+        verification_status="verified",
+    )
+    c_severe = ClaimVsReplicationRecord(
+        model_id="m-beta",
+        benchmark_slug="b-one",
+        self_reported_score=80.0,
+        independent_score=68.0,
+        self_report_url="https://example.org/vendor-severe",
+        independent_url="https://example.org/indep-severe",
+        variance_class="vendor_vs_independent_audit",
+        verification_status="verified",
+    )
+    c_quarantined = ClaimVsReplicationRecord(
+        model_id="m-gamma",
+        benchmark_slug="b-one",
+        self_reported_score=95.0,
+        independent_score=60.0,
+        self_report_url="https://example.org/vendor-q",
+        independent_url="https://example.org/indep-q",
+        variance_class="metric_verbosity_adjustment",
+        verification_status="quarantined",
+    )
+    fake_reg = SimpleNamespace(claims_vs_replications=[c_small, c_severe, c_quarantined])
+    fact_rows = _build_fact_claims(fake_reg)  # type: ignore[arg-type]
+    assert len(fact_rows) == 2
+
+    payload = _build_claims_vs_replications_payload(
+        registry=fake_reg,  # type: ignore[arg-type]
+        fact_claims_rows=fact_rows,
+        model_rows=[
+            {"model_id": "m-alpha", "model_name": "Model Alpha"},
+            {"model_id": "m-beta", "model_name": "Model Beta"},
+        ],
+        bench_rows=[{"benchmark_slug": "b-one", "benchmark_name": "Bench One"}],
+        data_as_of="2026-12-26",
+        engine_ver="4.0.1",
+    )
+    records = payload["records"]
+    assert payload["count"] == len(records) == 2
+    assert payload["severe_divergence_count"] == 1
+    assert [r["model_id"] for r in records] == ["m-beta", "m-alpha"]
     abs_gaps = [abs(float(r["replication_gap_pp"])) for r in records]
+    assert abs_gaps == [12.0, 2.5]
     assert abs_gaps == sorted(abs_gaps, reverse=True)
-    severe_count = sum(1 for r in records if r["severe_divergence_flag"])
-    assert payload["severe_divergence_count"] == severe_count >= 1
-
     for rec in records:
         assert rec["self_report_url"].startswith("https://")
         assert rec["independent_url"].startswith("https://")
@@ -87,6 +145,41 @@ def test_v3_claims_vs_replications_json() -> None:
             "test_time_compute_delta",
             "third_party_cross_paper_delta",
         }
+
+    # Discrepancy fixture: verified record flows through while quarantined is excluded
+    reg = load_registry(REPO_ROOT / "registry")
+    d_verified = Discrepancy(
+        id="healthbench__synthetic-verified",
+        benchmark_slug="healthbench",
+        model_id="o3",
+        vendor_score=65.0,
+        independent_score=61.0,
+        independent_harness="other",
+        scaffold_notes="Synthetic verified discrepancy fixture for non-empty regression coverage.",
+        vendor_source_url="https://example.org/vendor-disc",
+        independent_source_url="https://example.org/indep-disc",
+        date="2026-12-26",
+        verification_status="verified",
+        variance_class="vendor_vs_independent_audit",
+    )
+    d_quarantined = d_verified.model_copy(
+        update={
+            "id": "healthbench__synthetic-quarantined",
+            "vendor_score": 90.0,
+            "independent_score": 50.0,
+            "verification_status": "quarantined",
+        }
+    )
+    reg_syn = SimpleNamespace(
+        **{
+            **vars(reg),
+            "discrepancies": [d_verified, d_quarantined],
+        }
+    )
+    compiled_syn = build_compiled(reg_syn, site_url="https://medbenchaudit.org")[0]  # type: ignore[arg-type]
+    assert [d["id"] for d in compiled_syn["discrepancies"]] == ["healthbench__synthetic-verified"]
+    hb = next(b for b in compiled_syn["benchmarks"] if b["slug"] == "healthbench")
+    assert hb["computed"]["max_harness_discrepancy_pp"] == 4.0
 
 
 def test_v3_bibtex_catalog_json() -> None:
@@ -150,7 +243,7 @@ def test_built_dist_zero_legacy_strings_and_zenodo_doi() -> None:
         assert not pat.findall(idx_html), f"Legacy string {pat.pattern!r} in dist/index.html"
     assert re.search(r'data-testid="hero-kpi-benchmarks"[^>]*>41<', idx_html)
     assert re.search(r'data-testid="hero-kpi-models"[^>]*>112<', idx_html)
-    assert re.search(r'data-testid="hero-kpi-scores"[^>]*>664<', idx_html)
+    assert re.search(r'data-testid="hero-kpi-scores"[^>]*>661<', idx_html)
 
     for route in (
         "index.html",
@@ -223,7 +316,7 @@ def test_v3_warehouse_canonical_sort_and_governance_coverage() -> None:
     assert all(dm["ranking_status"])
 
     fs = pq.read_table(wh / "fact_scores.parquet").to_pydict()
-    assert len(fs["model_id"]) == 664
+    assert len(fs["model_id"]) == 661
     ev_ord = {"A": 0, "B": 1, "C": 2, "D": 3}
     s_keys = [
         (

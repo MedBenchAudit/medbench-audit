@@ -240,18 +240,14 @@
     "effective_score": 7.6,
     "tier": "A",
     "base_tier": "A",
-    "veto_flags": [
-      "HIGH_HARNESS_VARIANCE"
-    ],
+    "veto_flags": [],
     "health_status": "ACTIVE",
     "contaminated": false,
     "latest_sota": 70.3,
     "saturation_threshold": null,
     "saturated_date": null,
-    "max_harness_discrepancy_pp": 9.5,
-    "warning_chips": [
-      "High Variance"
-    ],
+    "max_harness_discrepancy_pp": null,
+    "warning_chips": [],
     "rank": 24,
     "default_pool": "clean",
     "n_scored": 12

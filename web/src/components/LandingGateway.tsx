@@ -1090,7 +1090,7 @@ export default function LandingGateway({
                 Same Model ({trueIndexSample.name}). Opposite Conclusions.
               </h2>
               <p className="mt-1 max-w-3xl text-sm text-[#3D515C] dark:text-slate-400">
-                Flip between vendor-headline memorized exams and leak-resistant clinical workflows — zero synthetic numbers, 100% primary-sourced measurements.
+                Flip between headline exam benchmarks and leak-resistant clinical workflows using indexed evaluation scores.
               </p>
             </div>
 
@@ -1341,6 +1341,7 @@ export default function LandingGateway({
         </section>
 
         {/* 5. Verified Audit Spotlight Cards */}
+        {spotlights.length > 0 && (
         <section data-testid="audit-spotlights" className="scroll-reveal space-y-6">
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#D97706] uppercase dark:text-amber-400">
@@ -1389,6 +1390,7 @@ export default function LandingGateway({
             ))}
           </div>
         </section>
+        )}
 
         {/* 6. Closing Launch Banner + One-Click BibTeX Citation */}
         <section className="glass-card rounded-3xl border-[#0A8A7E]/30 p-6 sm:p-9 dark:border-[#2EE6C5]/30">

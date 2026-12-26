@@ -9,5 +9,5 @@ scaffold_notes: OpenAI HealthBench paper (arXiv:2505.08775) reported 60.0% for o
 vendor_source_url: https://arxiv.org/abs/2505.08775
 independent_source_url: https://arxiv.org/abs/2511.16139
 date: '2025-11-20'
-verification_status: verified
+verification_status: quarantined
 variance_class: vendor_vs_independent_audit
