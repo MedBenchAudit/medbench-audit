@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
+const COMPILED_JSON = path.resolve(process.cwd(), 'src', 'data', 'compiled.json');
 const CORE_ROUTES = [
   '/',
   '/observatory/',
@@ -121,6 +122,9 @@ async function run() {
   const failures = [];
   let svgSummary = [];
   let duckdbPostQueryChecked = false;
+  const compiledData = JSON.parse(fs.readFileSync(COMPILED_JSON, 'utf-8'));
+  const benchmarkSlugs = (compiledData.benchmarks || []).map((b) => b.slug).filter(Boolean);
+  const activeDiscrepancyCount = (compiledData.discrepancies || []).length;
 
   try {
     // 1. Desktop 1440x900: console errors + SVG geometry + sticky-header clearance
@@ -137,6 +141,23 @@ async function run() {
       await dPage.goto(`${base}${route}`, { waitUntil: 'domcontentloaded' });
       await dPage.waitForTimeout(350);
       if (errors.length > 0) failures.push(`Desktop ${route}: ${errors.join('; ')}`);
+
+      if (route === '/') {
+        if (activeDiscrepancyCount === 0) {
+          const spotlightCount = await dPage.locator('[data-testid="audit-spotlights"]').count();
+          if (spotlightCount !== 0) {
+            failures.push(
+              `Desktop /: expected 0 [data-testid="audit-spotlights"] when discrepancies is empty, found ${spotlightCount}`,
+            );
+          }
+        }
+        const hasLegacyPrimary = await dPage.evaluate(() =>
+          (document.body.innerText || '').includes('100% primary-sourced'),
+        );
+        if (hasLegacyPrimary) {
+          failures.push('Desktop /: found disallowed literal "100% primary-sourced"');
+        }
+      }
 
       if (route === '/compare/') {
         const res = await auditSvgLabels(
@@ -275,6 +296,39 @@ async function run() {
       }
     }
     await rCtx.close();
+
+    // 4. All active benchmark dossiers at 390x844 mobile viewport
+    const dossCtx = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      isMobile: true,
+      hasTouch: true,
+    });
+    const dossPage = await dossCtx.newPage();
+    for (const slug of benchmarkSlugs) {
+      const errors = [];
+      dossPage.removeAllListeners('console');
+      dossPage.removeAllListeners('pageerror');
+      dossPage.on('console', (msg) => {
+        if (msg.type() === 'error') errors.push(`console.error: ${msg.text()}`);
+      });
+      dossPage.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
+      const resp = await dossPage.goto(`${base}/benchmarks/${slug}/`, { waitUntil: 'domcontentloaded' });
+      const status = resp ? resp.status() : 0;
+      if (status !== 200) {
+        failures.push(`Mobile 390px /benchmarks/${slug}/: expected HTTP 200, got ${status}`);
+      }
+      await dossPage.waitForTimeout(150);
+      if (errors.length > 0) {
+        failures.push(`Mobile 390px /benchmarks/${slug}/: ${errors.join('; ')}`);
+      }
+      const overflow = await dossPage.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      if (overflow > 1) {
+        failures.push(`Mobile 390px overflow on /benchmarks/${slug}/: +${overflow}px`);
+      }
+    }
+    await dossCtx.close();
   } finally {
     await browser.close();
     server.close();
@@ -285,7 +339,7 @@ async function run() {
     process.exit(1);
   }
   console.log(
-    `PLAYWRIGHT E2E PASS: ${CORE_ROUTES.length} routes x (1440, 390) + ${REFLOW_320_ROUTES.length} x 320 | SVG(${svgSummary.join(',')}) | DuckDBPostQuery=${duckdbPostQueryChecked}`,
+    `PLAYWRIGHT E2E PASS: ${CORE_ROUTES.length} routes x (1440, 390) + ${REFLOW_320_ROUTES.length} x 320 + ${benchmarkSlugs.length}/${benchmarkSlugs.length} dossiers @390px | SVG(${svgSummary.join(',')}) | DuckDBPostQuery=${duckdbPostQueryChecked}`,
   );
 }
 

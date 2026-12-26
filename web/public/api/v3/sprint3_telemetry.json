@@ -3,7 +3,7 @@
   "table_row_counts": {
     "fact_judge_calibration": 21,
     "fact_item_telemetry": 41,
-    "fact_risk_control": 1282,
+    "fact_risk_control": 1278,
     "fact_safety_and_process": 9,
     "fact_human_ai_trials": 3
   },
@@ -14,28 +14,28 @@
     "alpha_0.05": {
       "ANSWERING_ALL_MEETS_ALPHA": 17,
       "NEEDS_ITEM_CALIBRATION": 80,
-      "NOT_APPLICABLE_METRIC": 312,
+      "NOT_APPLICABLE_METRIC": 310,
       "PROVABLY_IMPOSSIBLE": 232
     },
     "alpha_0.10": {
       "ANSWERING_ALL_MEETS_ALPHA": 47,
       "NEEDS_ITEM_CALIBRATION": 72,
-      "NOT_APPLICABLE_METRIC": 312,
+      "NOT_APPLICABLE_METRIC": 310,
       "PROVABLY_IMPOSSIBLE": 210
     }
   },
   "not_applicable_breakdown": {
-    "total_not_applicable_pairs": 312,
+    "total_not_applicable_pairs": 310,
     "by_metric_family": {
       "pairwise_win_rate": 12,
-      "rubric_score": 300
+      "rubric_score": 298
     },
     "by_benchmark_slug": {
       "apex-1-gp": 49,
       "bedside-bench": 15,
-      "healthbench": 18,
+      "healthbench": 17,
       "healthbench-hard": 3,
-      "healthbench-professional": 34,
+      "healthbench-professional": 33,
       "medcode": 56,
       "medhelm": 12,
       "medscribe": 58,

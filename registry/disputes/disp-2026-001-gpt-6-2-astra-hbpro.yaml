@@ -1,0 +1,13 @@
+schema_version: 2
+dispute_id: disp-2026-001-gpt-6-2-astra-hbpro
+target_slug: gpt-6-2-astra
+raised_by: Maintainer (AI-Assisted Self-Audit, 2026-12-26)
+raised_date: '2026-12-26'
+claim: Score record gpt-6-2-astra / healthbench-professional (67.1%) cites April OpenAI preprint arXiv:2604.27470 (2026-04-30), which has 0 hits for GPT-6.2 Astra, Fireworks, or 67.1, and sets evaluator_org=OpenAI despite verification_source=independent_replication.
+primary_evidence_urls:
+- https://arxiv.org/abs/2604.27470
+- https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthbench-professional
+- https://artificialanalysis.ai/api/evaluations/healthbench-professional/models
+verdict: under_review
+resolution_summary: Quarantined pending human sign-off to repoint to Fireworks SII HealthBench Professional (verified verbatim as "1 GPT-6.2 Astra 67.08% +/-3.6 $0.2167") and update evaluator_org to Fireworks SII. AA API also confirms GPT-6.2 Astra (Max) releaseDate=2026-11-17 (raw=66.15%, adj=66.33%).
+verification_status: verified

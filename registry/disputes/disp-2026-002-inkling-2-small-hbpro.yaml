@@ -1,0 +1,12 @@
+schema_version: 2
+dispute_id: disp-2026-002-inkling-2-small-hbpro
+target_slug: inkling-2-small
+raised_by: Maintainer (AI-Assisted Self-Audit, 2026-12-26)
+raised_date: '2026-12-26'
+claim: Score record inkling-2-small / healthbench-professional (57.7%) cites April preprint arXiv:2604.27470 (2026-04-30), which has 0 hits for Inkling or Fireworks; the sole 57.7% hit in that PDF is dataset specialty distribution share, not a model score.
+primary_evidence_urls:
+- https://arxiv.org/abs/2604.27470
+- https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthbench-professional
+verdict: under_review
+resolution_summary: Quarantined pending human sign-off to repoint to Fireworks SII HealthBench Professional (verified verbatim as "11 Inkling 2 Small 57.67% +/-3.7 $0.0027"). Model is not listed on the Artificial Analysis HealthBench Professional API (0 matches).
+verification_status: verified

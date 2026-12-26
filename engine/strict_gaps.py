@@ -82,10 +82,16 @@ def generate_strict_gaps_report(registry_dir: Path, out_path: Path) -> dict[str,
     tree_sha = hashlib.sha256(manifest_text.encode("utf-8")).hexdigest()
 
     n_dups = len(find_duplicate_scores(reg))
+    active_scores = [
+        (mid, rec)
+        for mid, rec in reg.scores
+        if getattr(rec, "verification_status", "verified") != "quarantined"
+    ]
+    n_q_scores = len(reg.scores) - len(active_scores)
     canonical_pairs = len(
         {
             (mid, str(getattr(rec, "benchmark_slug", None) or getattr(rec, "benchmark", "")))
-            for mid, rec in reg.scores
+            for mid, rec in active_scores
         }
     )
     n_axes = len(reg.benchmarks) * 6
@@ -107,7 +113,9 @@ def generate_strict_gaps_report(registry_dir: Path, out_path: Path) -> dict[str,
         f"> **Engine Version:** `{engine_ver}` · **Registry Tree SHA-256:** `{tree_sha}`",
         f"> **Registry Counts:** `{len(reg.benchmarks)}` active benchmarks "
         f"(`{len(reg.backlog_benchmarks)}` backlog) · `{len(reg.models)}` models · "
-        f"`{len(reg.scores)}` score records (`{canonical_pairs}` canonical pairs) · "
+        f"`{len(active_scores)}` score records (`{canonical_pairs}` canonical pairs"
+        + (f", `{n_q_scores}` quarantined excluded" if n_q_scores else "")
+        + ") · "
         f"`{n_dups}` duplicate score rows.",
         f"> **Total remaining strict gaps:** `{n_total}` "
         f"(`{n_needs}` `needs_verification` · `{n_todo}` `TODO_VERIFY`).",

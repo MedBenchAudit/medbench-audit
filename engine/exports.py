@@ -104,6 +104,8 @@ def build_compiled(
 
     max_disc_by_bench: dict[str, float] = {}
     for disc in registry.discrepancies:
+        if disc.verification_status == "quarantined":
+            continue
         val = abs(disc.delta_pp)
         prev = max_disc_by_bench.get(disc.benchmark_slug)
         if prev is None or val > prev:
@@ -171,7 +173,7 @@ def build_compiled(
             verification_status=rec.verification_status,
         )
         for mid, rec in registry.scores
-        if rec.score is not None
+        if rec.score is not None and rec.verification_status != "quarantined"
     ]
     view = RegistryView(benchmarks=bench_views, models=model_views, scores=score_views)
 
@@ -189,6 +191,8 @@ def build_compiled(
     graveyard_out: list[dict[str, Any]] = []
     data_as_of_dates = [b.last_audited for b in registry.benchmarks.values()]
     for _mid, s in registry.scores:
+        if s.verification_status == "quarantined":
+            continue
         ev = str(getattr(s, "evaluated_at", None) or getattr(s, "date", None) or "").strip()
         if ev:
             data_as_of_dates.append(f"{ev}-01" if len(ev) == 7 else ev[:10])
@@ -249,7 +253,7 @@ def build_compiled(
 
     scores_out: list[dict[str, Any]] = []
     for mid, rec in registry.scores:
-        if rec.score is None:
+        if rec.score is None or rec.verification_status == "quarantined":
             continue
         r_dump = rec.model_dump(mode="json")
         r_dump.setdefault("score", rec.score)
@@ -258,6 +262,7 @@ def build_compiled(
     discrepancies_out = [
         {**disc.model_dump(mode="json"), "delta_pp": round(disc.delta_pp, 2)}
         for disc in registry.discrepancies
+        if disc.verification_status != "quarantined"
     ]
     disputes_out = [disp.model_dump(mode="json") for disp in registry.disputes]
 
@@ -275,6 +280,18 @@ def build_compiled(
     score_unverified = sum(
         1 for _, r in registry.scores if r.verification_status == "needs_verification"
     )
+    scores_quarantined = sum(
+        1 for _, r in registry.scores if r.verification_status == "quarantined"
+    )
+    discrepancies_quarantined = sum(
+        1 for d in registry.discrepancies if d.verification_status == "quarantined"
+    )
+    claims_quarantined = sum(
+        1
+        for c in registry.claims_vs_replications
+        if getattr(c, "verification_status", "verified") == "quarantined"
+    )
+    quarantined_count = scores_quarantined + discrepancies_quarantined + claims_quarantined
     data_status = "draft" if unverified_paths else "verified"
 
     backlog_out: list[dict[str, Any]] = []
@@ -364,6 +381,10 @@ def build_compiled(
             "models_unverified": model_unverified,
             "scores_unverified": score_unverified,
             "todo_verify_fields": todo_count,
+            "quarantined_count": quarantined_count,
+            "scores_quarantined": scores_quarantined,
+            "discrepancies_quarantined": discrepancies_quarantined,
+            "claims_quarantined": claims_quarantined,
         },
         "disambiguation": DISAMBIGUATION_TEXT,
         "site_url": resolved_site,

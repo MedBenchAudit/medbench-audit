@@ -10,3 +10,5 @@ self_report_protocol:
 independent_protocol:
   scaffold_type: single_turn
 variance_class: harness_prompt_delta
+verification_status: quarantined
+notes: Quarantined — cites April arXiv:2604.27470 (0 hits for GPT-6.2 Astra or 67.1) instead of Fireworks SII (67.08%); healthbenchprofessional.com is a third-party tracker. See disp-2026-005-claims-audit-2026-12.

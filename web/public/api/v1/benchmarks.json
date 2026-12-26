@@ -5301,18 +5301,14 @@
       "effective_score": 7.6,
       "tier": "A",
       "base_tier": "A",
-      "veto_flags": [
-        "HIGH_HARNESS_VARIANCE"
-      ],
+      "veto_flags": [],
       "health_status": "ACTIVE",
       "contaminated": false,
       "latest_sota": 70.3,
       "saturation_threshold": null,
       "saturated_date": null,
-      "max_harness_discrepancy_pp": 9.5,
-      "warning_chips": [
-        "High Variance"
-      ],
+      "max_harness_discrepancy_pp": null,
+      "warning_chips": [],
       "rank": 24,
       "default_pool": "clean",
       "n_scored": 12
@@ -5528,21 +5524,17 @@
       "effective_score": 7.4,
       "tier": "A",
       "base_tier": "A",
-      "veto_flags": [
-        "HIGH_HARNESS_VARIANCE"
-      ],
+      "veto_flags": [],
       "health_status": "ACTIVE",
       "contaminated": false,
       "latest_sota": 68.1,
       "saturation_threshold": null,
       "saturated_date": null,
-      "max_harness_discrepancy_pp": 11.5,
-      "warning_chips": [
-        "High Variance"
-      ],
+      "max_harness_discrepancy_pp": null,
+      "warning_chips": [],
       "rank": 25,
       "default_pool": "clean",
-      "n_scored": 34
+      "n_scored": 33
     },
     "bibtex": "@misc{healthbench_professional_2026,\n  title = {HealthBench Professional: Evaluating Large Language Models on Real Clinician Chats},\n  author = {Rebecca Soskin Hicks and Mikhail Trofimov and Dominick Lim and Rahul K. Arora and et al.},\n  year = {2026},\n  eprint = {2604.27470},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2604.27470},\n}"
   },
@@ -5787,11 +5779,11 @@
       "latest_sota": 67.2,
       "saturation_threshold": null,
       "saturated_date": null,
-      "max_harness_discrepancy_pp": 0.2,
+      "max_harness_discrepancy_pp": null,
       "warning_chips": [],
       "rank": 26,
       "default_pool": "clean",
-      "n_scored": 18
+      "n_scored": 17
     },
     "bibtex": "@misc{healthbench_2025,\n  title = {HealthBench: Evaluating Large Language Models Towards Improved Human Health},\n  author = {Rahul K. Arora and Jason Wei and Rebecca Soskin Hicks and Preston Bowman and Joaquin Quiñonero-Candela and et al.},\n  year = {2025},\n  eprint = {2505.08775},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2505.08775},\n}"
   },
@@ -8619,7 +8611,7 @@
       "latest_sota": 96.9,
       "saturation_threshold": null,
       "saturated_date": "2026-10-30",
-      "max_harness_discrepancy_pp": 2.1,
+      "max_harness_discrepancy_pp": null,
       "warning_chips": [
         "Vetoed",
         "Saturated"
@@ -8908,7 +8900,7 @@
       "latest_sota": 83.3,
       "saturation_threshold": null,
       "saturated_date": "2026-10-30",
-      "max_harness_discrepancy_pp": 3.4,
+      "max_harness_discrepancy_pp": null,
       "warning_chips": [
         "Vetoed",
         "Saturated"

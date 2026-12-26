@@ -100,7 +100,7 @@ def test_real_registry_tiers_and_end_to_end_build(tmp_path: Path) -> None:
     assert len(reg.models) == 112
     assert len(reg.scores) == 664
     assert len(reg.discrepancies) == 6
-    assert len(reg.disputes) == 0
+    assert len(reg.disputes) == 6
     assert len(reg.claims_vs_replications) == 8
     assert find_v2_schema_gaps(reg) == []
     assert all(isinstance(b, BenchmarkV2) for b in reg.benchmarks.values())
@@ -163,7 +163,7 @@ def test_real_registry_tiers_and_end_to_end_build(tmp_path: Path) -> None:
     assert by_slug["healthbench"]["axes"]["grading"]["risk_level"] == "moderate"
     assert by_slug["healthbench-hard"]["axes"]["grading"]["risk_level"] == "moderate"
     assert by_slug["shanghai-medbench-v4"]["axes"]["grading"]["risk_level"] == "moderate"
-    assert by_slug["healthbench-professional"]["computed"]["max_harness_discrepancy_pp"] == 11.5
+    assert by_slug["healthbench-professional"]["computed"]["max_harness_discrepancy_pp"] is None
 
     default_sc = compiled["true_index_default"]
     assert "healthbench" in default_sc["clean_pool"]

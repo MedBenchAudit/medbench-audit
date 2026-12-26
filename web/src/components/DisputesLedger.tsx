@@ -20,12 +20,12 @@ const VERDICT_META: Record<
     label: 'Partially Accepted',
     cls: 'border-[#99F6E4] bg-[#F0FDFA] text-[#0F766E] dark:border-teal-500/35 dark:bg-teal-950/60 dark:text-teal-300',
   },
-  rejected_with_rationale: {
-    label: 'Rejected with Rationale',
+  rejected_with_evidence: {
+    label: 'Rejected with Evidence',
     cls: 'border-[#FECACA] bg-[#FEF2F2] text-[#DC2626] dark:border-rose-500/35 dark:bg-rose-950/60 dark:text-rose-300',
   },
-  pending_review: {
-    label: 'Pending Review',
+  under_review: {
+    label: 'Under Review',
     cls: 'border-[#FDE68A] bg-[#FFFBEB] text-[#D97706] dark:border-amber-500/35 dark:bg-amber-950/60 dark:text-amber-300',
   },
 };
@@ -93,8 +93,8 @@ export default function DisputesLedger({ disputes, benchmarkNames }: DisputesLed
                 'all',
                 'accepted_updated',
                 'partially_accepted',
-                'rejected_with_rationale',
-                'pending_review',
+                'rejected_with_evidence',
+                'under_review',
               ] as const
             ).map((v) => (
               <button

@@ -781,6 +781,8 @@ def _build_fact_claims(registry: Registry | None) -> list[dict[str, Any]]:
         key=lambda c: (c.benchmark_slug, c.model_id),
     )
     for cl in ordered:
+        if getattr(cl, "verification_status", "verified") == "quarantined":
+            continue
         sr_proto = (
             json.dumps(
                 cl.self_report_protocol.model_dump(mode="json", exclude_none=True),
@@ -2524,7 +2526,11 @@ def write_v3_outputs(
         from engine.clean_core import build_dual_view_clean_core
         from engine.sprint1 import write_sprint1_outputs
 
-        observed_pairs = {(mid, rec.benchmark_slug) for mid, rec in registry.scores}
+        observed_pairs = {
+            (mid, rec.benchmark_slug)
+            for mid, rec in registry.scores
+            if rec.verification_status != "quarantined"
+        }
         clean_core_payload = build_dual_view_clean_core(
             benchmarks=compiled["benchmarks"],
             models=compiled["models"],

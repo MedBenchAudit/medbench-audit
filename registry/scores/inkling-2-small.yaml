@@ -15,7 +15,7 @@ records:
   ci_high: null
   stderr: null
   provenance_sha256: null
-  verification_status: verified
+  verification_status: quarantined
   source_url: https://arxiv.org/abs/2604.27470
   notes: HealthBench Professional score (57.7%) — top open-weight model on Fireworks
     SII (Dec 2026 snapshot).

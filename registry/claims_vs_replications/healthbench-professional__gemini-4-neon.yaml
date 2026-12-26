@@ -11,3 +11,5 @@ independent_protocol:
   reasoning_effort: high
   scaffold_type: single_turn
 variance_class: metric_verbosity_adjustment
+verification_status: quarantined
+notes: Quarantined — compares AA HealthBench Pro raw (75.09%) vs. length-adjusted (64.07%) from the same run (not a vendor claim) and mis-cites mlcr-aa. See disp-2026-005-claims-audit-2026-12.

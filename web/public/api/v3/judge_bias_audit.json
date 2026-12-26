@@ -3,11 +3,11 @@
   "engine_version": "4.0.1",
   "data_as_of": "2026-12-21",
   "global_summary": {
-    "total_scores": 664,
-    "llm_judged_count": 66,
-    "same_provider_count": 23,
-    "cross_provider_count": 43,
-    "same_provider_exposure_pct": 34.85
+    "total_scores": 661,
+    "llm_judged_count": 63,
+    "same_provider_count": 22,
+    "cross_provider_count": 41,
+    "same_provider_exposure_pct": 34.92
   },
   "by_benchmark": [
     {
@@ -16,13 +16,13 @@
       "judge_providers": [
         "OpenAI"
       ],
-      "llm_judged_count": 18,
+      "llm_judged_count": 17,
       "same_provider_count": 6,
-      "cross_provider_count": 12,
-      "same_provider_exposure_pct": 33.33,
+      "cross_provider_count": 11,
+      "same_provider_exposure_pct": 35.29,
       "same_provider_mean": 55.36,
-      "cross_provider_mean": 50.31,
-      "mean_delta_pp": 5.05
+      "cross_provider_mean": 49.13,
+      "mean_delta_pp": 6.23
     },
     {
       "benchmark_slug": "healthbench-hard",
@@ -44,13 +44,13 @@
       "judge_providers": [
         "OpenAI"
       ],
-      "llm_judged_count": 45,
-      "same_provider_count": 14,
-      "cross_provider_count": 31,
-      "same_provider_exposure_pct": 31.11,
-      "same_provider_mean": 64.02,
-      "cross_provider_mean": 56.47,
-      "mean_delta_pp": 7.55
+      "llm_judged_count": 43,
+      "same_provider_count": 13,
+      "cross_provider_count": 30,
+      "same_provider_exposure_pct": 30.23,
+      "same_provider_mean": 63.78,
+      "cross_provider_mean": 56.43,
+      "mean_delta_pp": 7.35
     }
   ]
 }

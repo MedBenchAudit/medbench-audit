@@ -239,11 +239,11 @@
     "latest_sota": 67.2,
     "saturation_threshold": null,
     "saturated_date": null,
-    "max_harness_discrepancy_pp": 0.2,
+    "max_harness_discrepancy_pp": null,
     "warning_chips": [],
     "rank": 26,
     "default_pool": "clean",
-    "n_scored": 18
+    "n_scored": 17
   },
   "bibtex": "@misc{healthbench_2025,\n  title = {HealthBench: Evaluating Large Language Models Towards Improved Human Health},\n  author = {Rahul K. Arora and Jason Wei and Rebecca Soskin Hicks and Preston Bowman and Joaquin Quiñonero-Candela and et al.},\n  year = {2025},\n  eprint = {2505.08775},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2505.08775},\n}"
 }

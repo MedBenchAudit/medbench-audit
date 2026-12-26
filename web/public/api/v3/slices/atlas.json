@@ -52,11 +52,11 @@
     "reason": null
   },
   "judge_bias_summary": {
-    "total_scores": 664,
-    "llm_judged_count": 66,
-    "same_provider_count": 23,
-    "cross_provider_count": 43,
-    "same_provider_exposure_pct": 34.85
+    "total_scores": 661,
+    "llm_judged_count": 63,
+    "same_provider_count": 22,
+    "cross_provider_count": 41,
+    "same_provider_exposure_pct": 34.92
   },
   "upgrade_regressions_summary": {
     "pair_count": 115,

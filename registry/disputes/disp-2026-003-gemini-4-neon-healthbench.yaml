@@ -1,0 +1,12 @@
+schema_version: 2
+dispute_id: disp-2026-003-gemini-4-neon-healthbench
+target_slug: gemini-4-neon
+raised_by: Maintainer (AI-Assisted Self-Audit, 2026-12-26)
+raised_date: '2026-12-26'
+claim: Score record gemini-4-neon / healthbench (63.3% raw / 53.0% adj) cites artificialanalysis.ai/evaluations/mlcr-aa, which is the MLCR-AA page where 63.3% belongs to Claude Opus 5.5 and Gemini 4 Neon scores 31.67%.
+primary_evidence_urls:
+- https://artificialanalysis.ai/evaluations/mlcr-aa
+- https://artificialanalysis.ai/api/evaluations/healthbench/models
+verdict: under_review
+resolution_summary: 'Quarantined pending human sign-off to repoint to the real Artificial Analysis full HealthBench API (verified verbatim: rawScore=0.632976, score=0.529799, responseChars=3726.74) and reconcile model release_date (YAML 2026-10 vs AA releaseDate=2026-11-18).'
+verification_status: verified

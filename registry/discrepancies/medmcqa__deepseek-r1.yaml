@@ -9,5 +9,5 @@ scaffold_notes: MedAgentsBench (arXiv:2503.07459v3, 3-run mean) reported 82.2% v
 vendor_source_url: https://arxiv.org/html/2503.07459v3
 independent_source_url: https://arxiv.org/html/2507.05201v3
 date: '2025-07-08'
-verification_status: verified
+verification_status: quarantined
 variance_class: third_party_cross_paper_delta

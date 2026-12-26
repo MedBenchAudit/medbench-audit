@@ -323,6 +323,8 @@ def select_scores(
             continue
         if scenario.independent_only and rec.run_type != "independent":
             continue
+        if rec.verification_status == "quarantined":
+            continue
         if not scenario.include_unverified:
             if (
                 rec.verification_status == "needs_verification"

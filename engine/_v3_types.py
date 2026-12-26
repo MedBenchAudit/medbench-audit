@@ -13,6 +13,7 @@ from engine.schemas import (
     MetricFamily,
     StrictModel,
     VarianceClass,
+    VerificationStatus,
     _coerce_date,
     _validate_date_str,
     _validate_url_or_todo,
@@ -162,6 +163,8 @@ class ClaimVsReplicationRecord(StrictModel):
     self_report_protocol: EvalProtocol | None = None
     independent_protocol: EvalProtocol | None = None
     variance_class: VarianceClass | None = None
+    verification_status: VerificationStatus = "verified"
+    notes: str | None = None
 
     @field_validator("model_id", "benchmark_slug")
     @classmethod

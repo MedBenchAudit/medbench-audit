@@ -399,7 +399,8 @@
         "verification_status": {
           "enum": [
             "verified",
-            "needs_verification"
+            "needs_verification",
+            "quarantined"
           ],
           "title": "Verification Status",
           "type": "string"

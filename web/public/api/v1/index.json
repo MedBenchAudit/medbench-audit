@@ -8,16 +8,20 @@
       "benchmarks": 41,
       "backlog_benchmarks": 25,
       "models": 112,
-      "score_records": 664,
-      "discrepancies": 6,
-      "disputes": 0
+      "score_records": 661,
+      "discrepancies": 0,
+      "disputes": 6
     },
     "verification": {
       "unverified_count": 0,
       "benchmarks_unverified": 0,
       "models_unverified": 0,
       "scores_unverified": 0,
-      "todo_verify_fields": 0
+      "todo_verify_fields": 0,
+      "quarantined_count": 17,
+      "scores_quarantined": 3,
+      "discrepancies_quarantined": 6,
+      "claims_quarantined": 8
     },
     "disambiguation": "MedBench Audit is an independent open-science meta-evaluation observatory auditing clinical AI benchmarks worldwide. It is not affiliated with Shanghai AI Lab's MedBench benchmark suite, Microsoft's healthcare-ai-model-evaluator, or any AI model developer.",
     "site_url": "https://medbenchaudit.org"

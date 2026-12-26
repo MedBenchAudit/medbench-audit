@@ -38,7 +38,7 @@ records:
   ci_high: null
   stderr: null
   provenance_sha256: null
-  verification_status: verified
+  verification_status: quarantined
   source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
   notes: Full HealthBench rubric score (63.3% raw; 53.0% length-adjusted, mean 3,727
     chars) for Gemini 4 Neon (Xhigh) from Artificial Analysis independent run.

@@ -7,9 +7,9 @@
     "benchmarks": 41,
     "backlog_benchmarks": 25,
     "models": 112,
-    "score_records": 664,
-    "discrepancies": 6,
-    "disputes": 0
+    "score_records": 661,
+    "discrepancies": 0,
+    "disputes": 6
   },
   "endpoints": {
     "benchmarks": "/api/v2/benchmarks.json",

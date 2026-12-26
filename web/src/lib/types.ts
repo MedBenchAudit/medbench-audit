@@ -597,8 +597,8 @@ export interface ModelV2Entry {
 export type DisputeVerdict =
   | 'accepted_updated'
   | 'partially_accepted'
-  | 'rejected_with_rationale'
-  | 'pending_review';
+  | 'rejected_with_evidence'
+  | 'under_review';
 
 export interface DisputeRecordEntry {
   schema_version: number;

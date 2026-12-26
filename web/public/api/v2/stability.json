@@ -365,9 +365,7 @@
           "effective_score": 7.6,
           "tier": "A",
           "veto_capped": false,
-          "veto_flags": [
-            "HIGH_HARNESS_VARIANCE"
-          ],
+          "veto_flags": [],
           "health_status": "ACTIVE",
           "contaminated": false,
           "in_clean_pool": true,
@@ -380,9 +378,7 @@
           "effective_score": 7.4,
           "tier": "A",
           "veto_capped": false,
-          "veto_flags": [
-            "HIGH_HARNESS_VARIANCE"
-          ],
+          "veto_flags": [],
           "health_status": "ACTIVE",
           "contaminated": false,
           "in_clean_pool": true,
@@ -954,9 +950,7 @@
           "effective_score": 7.5,
           "tier": "A",
           "veto_capped": false,
-          "veto_flags": [
-            "HIGH_HARNESS_VARIANCE"
-          ],
+          "veto_flags": [],
           "health_status": "ACTIVE",
           "contaminated": false,
           "in_clean_pool": true,
@@ -982,9 +976,7 @@
           "effective_score": 7.2,
           "tier": "A",
           "veto_capped": false,
-          "veto_flags": [
-            "HIGH_HARNESS_VARIANCE"
-          ],
+          "veto_flags": [],
           "health_status": "ACTIVE",
           "contaminated": false,
           "in_clean_pool": true,
@@ -1571,9 +1563,7 @@
           "effective_score": 7.7,
           "tier": "A",
           "veto_capped": false,
-          "veto_flags": [
-            "HIGH_HARNESS_VARIANCE"
-          ],
+          "veto_flags": [],
           "health_status": "ACTIVE",
           "contaminated": false,
           "in_clean_pool": true,
@@ -1586,9 +1576,7 @@
           "effective_score": 7.7,
           "tier": "A",
           "veto_capped": false,
-          "veto_flags": [
-            "HIGH_HARNESS_VARIANCE"
-          ],
+          "veto_flags": [],
           "health_status": "ACTIVE",
           "contaminated": false,
           "in_clean_pool": true,
