@@ -129,20 +129,53 @@ def test_sprint1_unit_branches_100pct(tmp_path: Path) -> None:
     )
     mock_reg = SimpleNamespace(scores=[("m1", mock_rec)])
     _, smeta = build_dim_source_and_score_map(mock_reg)  # type: ignore[arg-type]
+    import pytest
+
+    # Secondary raw_score lookup succeeds when URL is omitted & unambiguous
     enriched, op, idx = partition_fact_scores(
         [
             {
                 "model_id": "m1",
                 "benchmark_slug": "b1",
-                "source_url": "https://other",
+                "source_url": None,
                 "raw_score": 77.5,
             },
-            {"model_id": "m1", "benchmark_slug": "b1", "source_url": None, "raw_score": None},
-            {"model_id": "mx", "benchmark_slug": "bx", "source_url": None, "raw_score": None},
         ],
         smeta,
     )
-    assert len(enriched) == 3 and len(op) == 0 and len(idx) == 3
+    assert len(enriched) == 1 and len(op) == 0 and len(idx) == 1
+
+    # Fail loudly on missing source record
+    with pytest.raises(ValueError, match="Unmapped source record"):
+        partition_fact_scores(
+            [{"model_id": "mx", "benchmark_slug": "bx", "source_url": None, "raw_score": None}],
+            smeta,
+        )
+
+    # Fail loudly on ambiguous multi-record collision (same raw_score, different source_url/tier)
+    amb_rec_a = SimpleNamespace(
+        benchmark_slug="b_amb",
+        source_url="https://arxiv.org/abs/1",
+        evaluated_at=None,
+        date="2026-03",
+        raw_score=50.0,
+        score=50.0,
+    )
+    amb_rec_b = SimpleNamespace(
+        benchmark_slug="b_amb",
+        source_url="https://www.vals.ai/benchmarks/x",
+        evaluated_at=None,
+        date="2026-03",
+        raw_score=50.0,
+        score=50.0,
+    )
+    amb_reg = SimpleNamespace(scores=[("m1", amb_rec_a), ("m1", amb_rec_b)])
+    _, amb_meta = build_dim_source_and_score_map(amb_reg)  # type: ignore[arg-type]
+    with pytest.raises(ValueError, match="Ambiguous source mapping"):
+        partition_fact_scores(
+            [{"model_id": "m1", "benchmark_slug": "b_amb", "source_url": None, "raw_score": 50.0}],
+            amb_meta,
+        )
 
     # Also cover OPEN_CC_BY branch in partition_fact_scores
     enriched2, op2, idx2 = partition_fact_scores(

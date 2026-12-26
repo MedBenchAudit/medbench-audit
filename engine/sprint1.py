@@ -243,19 +243,21 @@ def build_dim_source_and_score_map(
                 existing["retrieval_date"] = retrieval
 
         key = (model_id, rec.benchmark_slug, url)
-        score_source_meta[key] = {
+        entry = {
             "source_id": sid,
             "redistribution_tier": cls["redistribution_tier"],
         }
-        # Secondary lookup by (model_id, benchmark_slug, raw_score) when fact_scores omits URL
-        score_source_meta[(model_id, rec.benchmark_slug, f"{float(raw_val):.6f}")] = {
-            "source_id": sid,
-            "redistribution_tier": cls["redistribution_tier"],
-        }
-        score_source_meta.setdefault(
-            (model_id, rec.benchmark_slug, ""),
-            {"source_id": sid, "redistribution_tier": cls["redistribution_tier"]},
-        )
+        score_source_meta[key] = entry
+        # Raw-score secondary key only used when caller omits source_url; detect collisions loudly.
+        raw_key = (model_id, rec.benchmark_slug, f"raw:{float(raw_val):.6f}")
+        prev_raw = score_source_meta.get(raw_key)
+        if prev_raw is None:
+            score_source_meta[raw_key] = entry
+        elif prev_raw.get("ambiguous") or (
+            prev_raw["source_id"] != sid
+            or prev_raw["redistribution_tier"] != cls["redistribution_tier"]
+        ):
+            score_source_meta[raw_key] = {"ambiguous": True}
 
     rows = sorted(sources_by_id.values(), key=lambda r: r["source_id"])
     return rows, score_source_meta
@@ -264,29 +266,50 @@ def build_dim_source_and_score_map(
 def partition_fact_scores(
     fact_scores_rows: list[dict[str, Any]],
     score_source_meta: dict[tuple[str, str, str], dict[str, Any]],
+    *,
+    run_source_urls: dict[str, str] | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
-    """Attach ``redistribution_tier`` and split scores into open vs index partitions."""
+    """Attach ``redistribution_tier`` and split scores into open vs index partitions.
+
+    Matches every warehouse row to its exact originating YAML record's ``source_url``
+    (via ``run_source_urls[run_id]`` or ``row['source_url']``). Fails loudly with
+    ``ValueError`` if any row matches 0 or >1 distinct ``(source_id, redistribution_tier)``
+    mappings.
+    """
     enriched: list[dict[str, Any]] = []
     open_rows: list[dict[str, Any]] = []
     index_rows: list[dict[str, Any]] = []
 
     for row in fact_scores_rows:
-        meta = score_source_meta.get(
-            (row["model_id"], row["benchmark_slug"], str(row.get("source_url") or "")),
-        )
-        if meta is None and row.get("raw_score") is not None:
-            meta = score_source_meta.get(
-                (row["model_id"], row["benchmark_slug"], f"{float(row['raw_score']):.6f}")
+        mid = row["model_id"]
+        slug = row["benchmark_slug"]
+        run_id = str(row.get("run_id") or "")
+        exact_url = ""
+        if run_source_urls is not None and run_id in run_source_urls:
+            exact_url = str(run_source_urls[run_id]).strip()
+        elif row.get("source_url"):
+            exact_url = str(row.get("source_url")).strip()
+
+        meta: dict[str, Any] | None = None
+        if exact_url:
+            meta = score_source_meta.get((mid, slug, exact_url))
+        elif row.get("raw_score") is not None:
+            meta = score_source_meta.get((mid, slug, f"raw:{float(row['raw_score']):.6f}"))
+
+        if meta is None:
+            raise ValueError(
+                f"Unmapped source record in partition_fact_scores: "
+                f"run_id={run_id!r} ({mid}, {slug}, url={exact_url!r})"
             )
-        if meta is None:
-            meta = score_source_meta.get((row["model_id"], row["benchmark_slug"], ""))
+        if meta.get("ambiguous"):
+            raise ValueError(
+                f"Ambiguous source mapping in partition_fact_scores: "
+                f"run_id={run_id!r} ({mid}, {slug}, url={exact_url!r})"
+            )
+
         source_channel = str(row.get("source_id") or "")
-        if meta is None:
-            tier = "ATTRIBUTED_INDEX_ONLY"
-            dim_sid = source_channel
-        else:
-            tier = meta["redistribution_tier"]
-            dim_sid = str(meta["source_id"])
+        tier = str(meta["redistribution_tier"])
+        dim_sid = str(meta["source_id"])
         item = {
             **row,
             "source_id": dim_sid,
@@ -801,6 +824,7 @@ def write_sprint1_outputs(
     public_dir: Path,
     index_payload: dict[str, Any],
     dq_report: dict[str, Any],
+    run_source_urls: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """Emit all Sprint 1 Parquet tables, slices, DQ metadata, llms.txt, and Croissant."""
     dim_source_rows, score_source_meta = build_dim_source_and_score_map(registry)
@@ -808,7 +832,9 @@ def write_sprint1_outputs(
 
     fact_tbl = pq.read_table(warehouse_dir / "fact_scores.parquet")
     fact_rows = fact_tbl.to_pylist()
-    enriched_rows, open_rows, index_rows = partition_fact_scores(fact_rows, score_source_meta)
+    enriched_rows, open_rows, index_rows = partition_fact_scores(
+        fact_rows, score_source_meta, run_source_urls=run_source_urls
+    )
 
     extra_fields = [
         pa.field("redistribution_tier", pa.string(), nullable=False),
