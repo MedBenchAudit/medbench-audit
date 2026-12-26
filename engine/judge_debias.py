@@ -106,15 +106,19 @@ def debias_judge_estimate(
         )
 
     n_cal = len(y_arr)
+    n_u = max(int(n_unlabeled), 1)
     var_yh = float(np.var(yh_arr, ddof=1))
     cov_yyh = float(np.cov(y_arr, yh_arr, ddof=1)[0, 1])
-    lam = min(max(cov_yyh / var_yh, 0.0), 1.0) if var_yh > 0.0 else 0.0
+    lam = (
+        min(max(cov_yyh / ((1.0 + float(n_cal) / float(n_u)) * var_yh), 0.0), 1.0)
+        if var_yh > 0.0
+        else 0.0
+    )
     y_bar = float(np.mean(y_arr))
     yh_bar = float(np.mean(yh_arr))
     ppi_raw = y_bar + lam * (p_hat - yh_bar)
     ppi_est = min(max(ppi_raw, 0.0), 1.0)
     resid = y_arr - lam * yh_arr
-    n_u = max(int(n_unlabeled), 1)
     se_ppi = math.sqrt(
         max(float(np.var(resid, ddof=1)) / float(n_cal), 0.0)
         + (lam**2) * p_hat * (1.0 - p_hat) / float(n_u)

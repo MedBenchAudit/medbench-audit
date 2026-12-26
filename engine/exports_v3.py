@@ -729,6 +729,7 @@ def _build_fact_scores_and_failures(
                 "tokens_per_task_median": s.get("tokens_per_task_median"),
                 "inference_provider": s.get("inference_provider"),
                 "_run_type": s.get("run_type"),
+                "_source_url": str(s.get("source_url") or "").strip(),
             }
         )
 
@@ -2353,8 +2354,10 @@ def write_v3_outputs(
         models_by_id, fact_scores_rows, benchmarks_by_slug
     )
 
+    run_source_urls: dict[str, str] = {}
     for row in fact_scores_rows:
         row.pop("_run_type", None)
+        run_source_urls[str(row["run_id"])] = str(row.pop("_source_url", "")).strip()
 
     table_specs: list[
         tuple[str, list[tuple[str, pa.DataType, bool, str]], list[dict[str, Any]]]
@@ -2538,6 +2541,7 @@ def write_v3_outputs(
             public_dir=v3_dir.parent.parent,
             index_payload=index_payload,
             dq_report=dq_report,
+            run_source_urls=run_source_urls,
         )
         from engine.sprint3_warehouse import write_sprint3_outputs
 
