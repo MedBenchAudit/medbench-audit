@@ -17,7 +17,7 @@
     "n_observed_cells": 419,
     "placed_count": 50,
     "unplaced_count": 62,
-    "spearman_vs_bt_v2": 0.8759,
+    "spearman_vs_bt_v2": 0.8721,
     "median_theta_se": 0.132833,
     "models": [
       {
@@ -1207,9 +1207,9 @@
     "n_prospective": 296,
     "n_retrospective": 345,
     "min_arm_n": 8,
-    "lift_pp": 1.1482,
-    "se_pp": 2.0342,
-    "mde_80_pp": 5.699,
+    "lift_pp": 1.1755,
+    "se_pp": 2.0346,
+    "mde_80_pp": 5.7002,
     "significant_at_05": false
   },
   "cluster_robust_did": {
@@ -1217,13 +1217,13 @@
     "n_prospective": 296,
     "n_retrospective": 345,
     "min_arm_n": 8,
-    "lift_pp": 1.5635,
+    "lift_pp": 1.5464,
     "se_model_cluster": 0.4058,
-    "se_benchmark_cluster": 0.9478,
-    "conservative_cluster_se": 0.9478,
-    "ci95_low": -0.2942,
-    "ci95_high": 3.4212,
-    "mde_80_pp": 2.6553,
+    "se_benchmark_cluster": 0.9484,
+    "conservative_cluster_se": 0.9484,
+    "ci95_low": -0.3125,
+    "ci95_high": 3.4053,
+    "mde_80_pp": 2.6571,
     "significant_at_05": false
   },
   "per_benchmark_did": {

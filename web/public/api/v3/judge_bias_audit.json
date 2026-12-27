@@ -48,9 +48,9 @@
       "same_provider_count": 14,
       "cross_provider_count": 31,
       "same_provider_exposure_pct": 31.11,
-      "same_provider_mean": 64.02,
+      "same_provider_mean": 64.69,
       "cross_provider_mean": 56.47,
-      "mean_delta_pp": 7.55
+      "mean_delta_pp": 8.22
     }
   ]
 }

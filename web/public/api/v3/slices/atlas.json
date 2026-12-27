@@ -60,7 +60,7 @@
   },
   "upgrade_regressions_summary": {
     "pair_count": 115,
-    "regression_count": 35,
+    "regression_count": 34,
     "token_bloat_count": 3
   },
   "workflow_open_vs_closed_gaps": [],

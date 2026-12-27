@@ -4,27 +4,26 @@ name: MedGemma 2 26B MoE
 developer: Google Research
 open_weight: true
 license: Google Health AI Developer Foundations Terms (Gated)
-parameter_count_b: 25.8
+parameter_count_b: 25.2
 vram_gb: 80.0
-vram_basis: 25.8B total MoE safetensors weights fit within 80 GB BF16 deployment
+vram_basis: 25.2B total MoE parameters (3.8B active; 8 active/128 total + 1 shared expert) per Google HAI-DEF model card; fits within 80 GB BF16 deployment
 input_modalities:
 - text
 - image
-release_date: '2026-12-01'
-homepage_url: https://huggingface.co/google/medgemma-2-26B-A4B-it
+release_date: '2026-12-03'
+homepage_url: https://developers.google.com/health-ai-developer-foundations/medgemma/model-card
 cohort: 2026-frontier
 verification_status: verified
-source_url: https://huggingface.co/collections/google/medgemma-2
-notes: Google Research MedGemma 2 26B-A4B MoE verified via Hugging Face model repository (HTTP 200; raw
-  README gated HTTP 401 under Health AI Developer Foundations terms) and official Google MedGemma 2 collection.
+source_url: https://developers.google.com/health-ai-developer-foundations/medgemma/model-card
+notes: Google Research MedGemma 2 26B-A4B MoE (released 2026-12-03 per HAI-DEF model card; 25.2B total / 3.8B active, 8/128 + 1 shared expert, 128K validated ctx, ~550M vision encoder, no audio; raw HF README gated HTTP 401 under HAI-DEF terms).
 input_cost_per_1m_usd: null
 output_cost_per_1m_usd: null
 hipaa_baa_posture: self_host_only
 deployment_tier: open_weights_single_gpu
 license_spdx: HAI-DEF-Terms
 v3:
-  params_total_b: 25.8
-  params_active_b: 4.0
+  params_total_b: 25.2
+  params_active_b: 3.8
   min_ram_gb_quantized: 24.0
   min_vram_gb_bf16: 80.0
   recommended_gpu_count: 1
@@ -32,7 +31,7 @@ v3:
   tool_calling_capable: true
   deployment_profile: single_gpu_hospital
   throughput_tok_per_sec: null
-  effective_from: '2026-12-01'
+  effective_from: '2026-12-03'
   effective_to: null
   model_family: medgemma
   supersedes_model_id: medgemma-27b

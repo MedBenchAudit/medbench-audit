@@ -639,7 +639,7 @@
           "medscribe",
           "mlcr-aa"
         ],
-        "raw_unfiltered_mean": 58.89,
+        "raw_unfiltered_mean": 58.88,
         "adjusted_index": 67.25,
         "adjusted_ci": [
           59.5,
@@ -3639,7 +3639,7 @@
           "medscribe"
         ],
         "raw_unfiltered_mean": 62.21,
-        "adjusted_index": 40.73,
+        "adjusted_index": 40.72,
         "adjusted_ci": null,
         "raw_clean_mean": 51.47,
         "raw_clean_ci": null,
@@ -8831,15 +8831,15 @@
       "developer": "Google Research",
       "open_weight": true,
       "license": "Google Health AI Developer Foundations Terms (Gated)",
-      "parameter_count_b": 25.8,
+      "parameter_count_b": 25.2,
       "vram_gb": 80.0,
-      "vram_basis": "25.8B total MoE safetensors weights fit within 80 GB BF16 deployment",
+      "vram_basis": "25.2B total MoE parameters (3.8B active; 8 active/128 total + 1 shared expert) per Google HAI-DEF model card; fits within 80 GB BF16 deployment",
       "input_modalities": [
         "text",
         "image"
       ],
-      "release_date": "2026-12-01",
-      "homepage_url": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+      "release_date": "2026-12-03",
+      "homepage_url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card",
       "cohort": "2026-frontier",
       "input_cost_per_1m_usd": null,
       "output_cost_per_1m_usd": null,
@@ -8847,11 +8847,11 @@
       "deployment_tier": "open_weights_single_gpu",
       "license_spdx": "HAI-DEF-Terms",
       "verification_status": "verified",
-      "source_url": "https://huggingface.co/collections/google/medgemma-2",
-      "notes": "Google Research MedGemma 2 26B-A4B MoE verified via Hugging Face model repository (HTTP 200; raw README gated HTTP 401 under Health AI Developer Foundations terms) and official Google MedGemma 2 collection.",
+      "source_url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card",
+      "notes": "Google Research MedGemma 2 26B-A4B MoE (released 2026-12-03 per HAI-DEF model card; 25.2B total / 3.8B active, 8/128 + 1 shared expert, 128K validated ctx, ~550M vision encoder, no audio; raw HF README gated HTTP 401 under HAI-DEF terms).",
       "v3": {
-        "params_total_b": 25.8,
-        "params_active_b": 4.0,
+        "params_total_b": 25.2,
+        "params_active_b": 3.8,
         "min_ram_gb_quantized": 24.0,
         "min_vram_gb_bf16": 80.0,
         "recommended_gpu_count": 1,
@@ -8859,7 +8859,7 @@
         "vision_capable": true,
         "tool_calling_capable": true,
         "deployment_profile": "single_gpu_hospital",
-        "effective_from": "2026-12-01",
+        "effective_from": "2026-12-03",
         "effective_to": null,
         "model_paradigm": "generative_llm",
         "decision_primitives": null,
@@ -8874,7 +8874,7 @@
         "latency_ms_median": null,
         "aa_symmetry_score": null
       },
-      "params_b": 25.8,
+      "params_b": 25.2,
       "min_vram_gb": 80
     },
     {
@@ -8884,15 +8884,15 @@
       "developer": "Google Research",
       "open_weight": true,
       "license": "Google Health AI Developer Foundations Terms (Gated)",
-      "parameter_count_b": 4.0,
+      "parameter_count_b": 4.5,
       "vram_gb": 4.0,
-      "vram_basis": "Compact ~8.0B total safetensors / E4B effective weights fit edge 4 GB VRAM deployment",
+      "vram_basis": "Compact ~8B total parameters including per-layer embeddings (4.5B effective) per Google HAI-DEF model card; fits edge 4 GB quantized VRAM deployment",
       "input_modalities": [
         "text",
         "image"
       ],
-      "release_date": "2026-12-01",
-      "homepage_url": "https://huggingface.co/google/medgemma-2-E4B-it",
+      "release_date": "2026-12-03",
+      "homepage_url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card",
       "cohort": "2026-frontier",
       "input_cost_per_1m_usd": null,
       "output_cost_per_1m_usd": null,
@@ -8900,11 +8900,11 @@
       "deployment_tier": "open_weights_single_gpu",
       "license_spdx": "HAI-DEF-Terms",
       "verification_status": "verified",
-      "source_url": "https://huggingface.co/collections/google/medgemma-2",
-      "notes": "Google Research compact multimodal MedGemma 2 E4B verified via Hugging Face repository and official Google MedGemma 2 collection.",
+      "source_url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card",
+      "notes": "Google Research compact multimodal MedGemma 2 E4B (released 2026-12-03 per HAI-DEF model card; ~8B total incl. PLE, 4.5B effective, 128K validated ctx). Supports text, vision (~150M encoder; images/volumes/video), and audio (~300M encoder; schema input_modalities tracks text/image only).",
       "v3": {
-        "params_total_b": 4.0,
-        "params_active_b": 4.0,
+        "params_total_b": 8.0,
+        "params_active_b": 4.5,
         "min_ram_gb_quantized": 4.0,
         "min_vram_gb_bf16": 16.0,
         "recommended_gpu_count": 1,
@@ -8912,7 +8912,7 @@
         "vision_capable": true,
         "tool_calling_capable": true,
         "deployment_profile": "edge_local",
-        "effective_from": "2026-12-01",
+        "effective_from": "2026-12-03",
         "effective_to": null,
         "model_paradigm": "generative_llm",
         "decision_primitives": null,
@@ -8927,7 +8927,7 @@
         "latency_ms_median": null,
         "aa_symmetry_score": null
       },
-      "params_b": 4.0,
+      "params_b": 4.5,
       "min_vram_gb": 4
     },
     {

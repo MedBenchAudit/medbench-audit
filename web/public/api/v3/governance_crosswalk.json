@@ -1,7 +1,7 @@
 {
   "schema_version": "4.0.1",
   "data_as_of": "2026-12-21",
-  "registry_tree_sha256": "5eb7af51695133309bc82f0d6badfec30709be12b1933e9235170beea8853d31",
+  "registry_tree_sha256": "ed74cba19fff0f51180eb36a15d2913fbef9342e4a677323bd0d65c0c6935ea9",
   "scope_disclaimer": "Independent research & procurement transparency dossier — not FDA clearance, clinical validation, or legal advice.",
   "hti5_regulatory_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding.",
   "row_count": 32,

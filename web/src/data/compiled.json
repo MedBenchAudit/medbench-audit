@@ -425,7 +425,7 @@
         "rubric_v3": {
           "execution_fidelity": 9.5,
           "replication_integrity": 9.0,
-          "execution_rationale": "100 long-horizon consultation tasks executed against a live HAPI HL7 FHIR R4 server with Pass^3 deterministic state verification.",
+          "execution_rationale": "100 long-horizon consultation tasks executed against a live HAPI HL7 FHIR R4 server with Pass^3 hybrid checkpoint verification (deterministic FHIR order validation, LLM-judge clinician rubrics, and trajectory analysis).",
           "replication_rationale": "Stanford HealthRex primary paper and independent InclusionMed EHR agent runs publish transparent Pass@1 and Pass^3 results."
         },
         "clinical_domain": "clinical_reasoning_diagnosis",

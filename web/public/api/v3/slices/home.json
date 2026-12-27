@@ -41,7 +41,7 @@
     }
   },
   "license_partition": {
-    "dim_source_count": 56,
+    "dim_source_count": 57,
     "open_cc_by_count": 138,
     "attributed_index_only_count": 526,
     "dua_gated_count": 0,
@@ -99,7 +99,7 @@
         "medscribe",
         "mlcr-aa"
       ],
-      "raw_unfiltered_mean": 58.89,
+      "raw_unfiltered_mean": 58.88,
       "adjusted_index": 67.25,
       "adjusted_ci": [
         59.5,

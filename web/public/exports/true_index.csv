@@ -1,6 +1,6 @@
 model_id,name,open_weight,min_vram_gb,eligible,k_clean,k_exposed,adjusted_rank,adjusted_index,raw_clean_mean,raw_unfiltered_mean,raw_rank,rank_shift_adjusted,exam_maxxing_boost_pp,cohort_relative_boost_pp,exam_signal
 lingsante-3-1-flash,LingSante-3.1-flash,True,,True,3,0,1,68.73,49.65,49.65,55,54,,,
-gpt-6-3-astra,GPT-6.3 Astra,False,,True,4,0,2,67.25,58.88,58.89,27,25,,,
+gpt-6-3-astra,GPT-6.3 Astra,False,,True,4,0,2,67.25,58.88,58.88,27,25,,,
 claude-fable-5-2,Claude Fable 5.2,False,,True,5,0,3,66.84,58.39,58.39,31,28,,,
 muse-spark-1-3,Muse Spark 1.3,False,,True,3,0,4,62.73,54.17,54.17,45,41,,,
 claude-opus-5-5,Claude Opus 5.5,False,,True,17,2,5,62.23,58.47,63.77,12,7,40.06,2.64,normal
@@ -74,7 +74,7 @@ inkling-2-mini,Inkling 2 Mini,False,,False,2,0,,43.89,56.04,56.04,,,,,
 ling-3-0-flash-sante,Ling-3.0-flash-Sante,True,,False,2,0,,45.11,56.59,56.59,,,,,
 medgemma-27b,MedGemma 27B,True,24,False,2,5,,22.12,25.78,54.37,,,51.88,14.46,high
 mimo-v2-6-flash,MiMo V2.6 Flash,True,80,False,2,0,,51.94,63.17,63.17,,,,,
-o4-mini,o4-mini,False,,False,2,1,,40.73,51.47,62.21,,,,,
+o4-mini,o4-mini,False,,False,2,1,,40.72,51.47,62.21,,,,,
 qwen3-next-80b,Qwen3-Next-80B-A3B,True,80,False,2,0,,46.82,43.12,43.12,,,,,
 gemini-helium,Gemini Helium,False,,False,1,0,,84.99,48.7,48.7,,,,,
 jev-1-13,Jev 1.13.0,False,,False,1,4,,54.09,72.63,80.09,,,,,

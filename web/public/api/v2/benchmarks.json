@@ -874,7 +874,7 @@
       "en"
     ],
     "n_items": 100,
-    "grading_method": "Deterministic post-execution FHIR-compliant EHR database state verification",
+    "grading_method": "Hybrid checkpoint grading combining deterministic FHIR order validation, LLM-judge clinician-authored rubric scoring for reasoning/documentation, and trajectory analysis for data retrieval",
     "harnesses": [],
     "reproduce": [
       {
@@ -922,7 +922,7 @@
       "grading": {
         "score": 9.5,
         "risk_level": "low",
-        "rationale": "Grades task success via deterministic post-execution verification of resulting FHIR EHR server database state, avoiding LLM-judge subjectivity.",
+        "rationale": "Uses hybrid checkpoint-level grading across 5–9 checkpoints per task combining deterministic FHIR validation for orders, LLM-judge grading against clinician-written rubrics for reasoning/documentation, and trajectory analysis for data retrieval (note Anthropic Dec 21 2026 System Card p. 252 graded its in-house run with Claude Opus 5).",
         "evidence_urls": [
           "https://healthrex.github.io/PhysicianBench/",
           "https://arxiv.org/abs/2605.02240"
@@ -991,7 +991,7 @@
       "url": "https://arxiv.org/abs/2605.02240",
       "verification_status": "verified"
     },
-    "graveyard_note": "Deterministic FHIR EHR execution-grounded clinical agent benchmark avoiding judge circularity (46.3% GPT-5.5 pass@1 vs <=19% open-source in arXiv:2605.02240).",
+    "graveyard_note": "Hybrid FHIR EHR execution-grounded clinical agent benchmark combining deterministic order validation, LLM-judge clinician rubrics, and trajectory analysis (46.3% GPT-5.5 pass@1 vs <=19% open-source in arXiv:2605.02240).",
     "verification_status": "verified",
     "source_url": "https://arxiv.org/abs/2605.02240",
     "last_audited": "2026-12-07",
@@ -1009,8 +1009,8 @@
       ]
     },
     "clinical_rubric_profile": {
-      "rubric_type": "deterministic_ehr_state",
-      "grader_method": "deterministic_programmatic",
+      "rubric_type": "mixed",
+      "grader_method": "hybrid",
       "physician_baseline_pct": null,
       "inter_rater_agreement": null,
       "specialties": [
@@ -1041,7 +1041,7 @@
       "rubric_v3": {
         "execution_fidelity": 9.5,
         "replication_integrity": 9.0,
-        "execution_rationale": "100 long-horizon consultation tasks executed against a live HAPI HL7 FHIR R4 server with Pass^3 deterministic state verification.",
+        "execution_rationale": "100 long-horizon consultation tasks executed against a live HAPI HL7 FHIR R4 server with Pass^3 hybrid checkpoint verification (deterministic FHIR order validation, LLM-judge clinician rubrics, and trajectory analysis).",
         "replication_rationale": "Stanford HealthRex primary paper and independent InclusionMed EHR agent runs publish transparent Pass@1 and Pass^3 results."
       },
       "clinical_domain": "clinical_reasoning_diagnosis",

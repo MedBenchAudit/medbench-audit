@@ -52,30 +52,31 @@ records:
   evidence_tier: A
   sample_size_n: 60
 - benchmark_slug: healthbench-professional
-  raw_score: 62.6
-  length_adjusted_score: 62.6
+  raw_score: 72.0
+  length_adjusted_score: 62.57
   harness_range_pp: null
   metric: Length-Adjusted Score (%)
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
   evaluated_at: '2026-12-20'
-  n_runs: 1
+  n_runs: 4
   ci_low: null
   ci_high: null
   stderr: null
   evaluator_org: Artificial Analysis
   inference_provider: artificial_analysis
   eval_protocol:
-    judge_model_id: gpt-4.1
+    judge_model_id: gpt-5.4-low
     scaffold_type: single_turn
   latency_sec_median: null
   cost_per_task_usd: null
   provenance_sha256: null
   verification_status: verified
-  source_url: https://artificialanalysis.ai/evaluations/healthbench
-  notes: Artificial Analysis HealthBench Professional verified length-adjusted score
-    (62.6%) for GPT-6.3 Astra (Max).
+  source_url: https://artificialanalysis.ai/evaluations/healthbench-professional
+  notes: Artificial Analysis HealthBench Professional verified score (72.00% raw [71.9983%],
+    62.57% length-adjusted [62.5706%], mean 5,206.68 chars) for GPT-6.3 Astra (Max);
+    judge=GPT-5.4 (Low), n_runs=4 per Anthropic System Card pp. 252, 254.
   evidence_tier: B
   sample_size_n: 525
 - benchmark_slug: dayjob-healthcare
