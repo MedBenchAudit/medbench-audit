@@ -68,8 +68,10 @@ def test_v3_claims_vs_replications_json() -> None:
     payload = json.loads((V3_DIR / "claims_vs_replications.json").read_text(encoding="utf-8"))
     assert payload["schema_version"] == 3
     records = payload["records"]
-    assert payload["count"] == len(records) == 0
+    assert payload["count"] == len(records) == 1
     assert payload["severe_divergence_count"] == 0
+    assert records[0]["model_id"] == "gpt-6-3-astra"
+    assert records[0]["benchmark_slug"] == "healthbench-professional"
 
 
 def test_claims_and_discrepancies_non_empty_fixture_sorting_and_schema() -> None:
@@ -242,8 +244,8 @@ def test_built_dist_zero_legacy_strings_and_zenodo_doi() -> None:
     for pat in _LEGACY_MODEL_PATTERNS:
         assert not pat.findall(idx_html), f"Legacy string {pat.pattern!r} in dist/index.html"
     assert re.search(r'data-testid="hero-kpi-benchmarks"[^>]*>41<', idx_html)
-    assert re.search(r'data-testid="hero-kpi-models"[^>]*>112<', idx_html)
-    assert re.search(r'data-testid="hero-kpi-scores"[^>]*>664<', idx_html)
+    assert re.search(r'data-testid="hero-kpi-models"[^>]*>114<', idx_html)
+    assert re.search(r'data-testid="hero-kpi-scores"[^>]*>684<', idx_html)
 
     for route in (
         "index.html",
@@ -311,12 +313,12 @@ def test_v3_warehouse_canonical_sort_and_governance_coverage() -> None:
     assert b_keys == sorted(b_keys)
 
     dm = pq.read_table(wh / "dim_models.parquet").to_pydict()
-    assert len(dm["model_id"]) == 112
+    assert len(dm["model_id"]) == 114
     assert all(dm["model_segment"])
     assert all(dm["ranking_status"])
 
     fs = pq.read_table(wh / "fact_scores.parquet").to_pydict()
-    assert len(fs["model_id"]) == 664
+    assert len(fs["model_id"]) == 684
     ev_ord = {"A": 0, "B": 1, "C": 2, "D": 3}
     s_keys = [
         (

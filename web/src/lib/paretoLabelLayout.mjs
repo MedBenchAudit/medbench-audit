@@ -60,12 +60,14 @@ export function solveParetoLabelLayout(points, bounds, allDots = [], obstacles =
       String(a.id).localeCompare(String(b.id)),
   );
 
-  const dyOffsets = [0, -14, 14, -26, 26, -38, 38, -52, 52, -66, 66, -80, 80, -96, 96];
-  const dxOffsets = [9, 18, 32, 48];
+  const dyOffsets = [
+    0, -15, 15, -30, 30, -45, 45, -60, 60, -75, 75, -90, 90, -110, 110, -130, 130,
+  ];
+  const dxOffsets = [9, 18, 32, 48, 72, 96, 124, 156];
 
   for (const pt of sorted) {
     const label = String(pt.label);
-    const width = Math.max(30, Math.ceil(label.length * 6.2 + 8));
+    const width = Math.max(30, Math.ceil(label.length * 6.5 + 8));
     const height = 14;
 
     let best = null;

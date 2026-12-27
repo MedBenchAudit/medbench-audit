@@ -27,3 +27,53 @@ records:
     snapshot date 2026-12-20.]'
   evidence_tier: B
   sample_size_n: null
+- benchmark_slug: mlcr-aa
+  raw_score: 35.5556
+  length_adjusted_score: null
+  metric: Pass Rate (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-26'
+  n_runs: 3
+  reasoning_effort: xhigh
+  evaluator_org: Artificial Analysis
+  inference_provider: artificial_analysis
+  latency_sec_median: 77.13
+  verification_status: verified
+  source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
+  evidence_tier: A
+  sample_size_n: 60
+  notes: AA API (https://artificialanalysis.ai/api/evaluations/mlcr-aa/models)
+    slug=gemini-helium (Xhigh). Accuracy=51.40%, Completeness=64.80%.
+- benchmark_slug: healthbench-hard
+  raw_score: 44.5
+  length_adjusted_score: null
+  metric: Rubric Score (%)
+  run_type: vendor_self_report
+  verification_source: primary_paper_author
+  harness: vendor_reported
+  evaluated_at: '2026-12-18'
+  n_runs: 1
+  evaluator_org: Google DeepMind
+  verification_status: verified
+  source_url: https://deepmind.google/models/model-cards/gemini-helium/
+  evidence_tier: C
+  notes: Gemini Helium Safety & Security Report PDF p.50 (printed p.49), Table 5.1.
+    Autorater updated relative to Hydrogen/Neon reports.
+- benchmark_slug: healthbench-professional
+  raw_score: 77.6
+  length_adjusted_score: 63.5
+  metric: Length-Adjusted Rubric Score (%)
+  run_type: vendor_self_report
+  verification_source: primary_paper_author
+  harness: vendor_reported
+  evaluated_at: '2026-12-18'
+  n_runs: 1
+  evaluator_org: Google DeepMind
+  verification_status: verified
+  source_url: https://deepmind.google/models/model-cards/gemini-helium/
+  evidence_tier: C
+  notes: 'Gemini Helium Safety & Security Report PDF p.50 (printed p.49), Table 5.1:
+    without Search grounding (raw 77.6, len-adj 63.5). Separate Search-grounded run
+    (80.9 raw / 62.1 len-adj) intentionally excluded as non-comparable tool condition.'

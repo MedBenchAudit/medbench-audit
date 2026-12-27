@@ -83,7 +83,7 @@ def test_quarantine_zero_leakage_across_all_outputs() -> None:
         assert not _has_quarantined_score(rows), f"Stale mis-cited score in {tname}.parquet"
 
     fs_rows = pq.read_table(WH_DIR / "fact_scores.parquet").to_pylist()
-    assert len(fs_rows) == 664
+    assert len(fs_rows) == 684
     ds_by_id = {r["source_id"]: r for r in pq.read_table(WH_DIR / "dim_source.parquet").to_pylist()}
     for mid, slug, raw_expected, adj_expected, url_expected in (
         (
@@ -120,7 +120,9 @@ def test_quarantine_zero_leakage_across_all_outputs() -> None:
         assert ds_by_id[matches[0]["source_id"]]["source_url"] == url_expected
 
     f_claims_pq = pq.read_table(WH_DIR / "fact_claims_vs_replications.parquet").to_pylist()
-    assert len(f_claims_pq) == 0
+    assert [
+        (r["model_id"], r["benchmark_slug"]) for r in f_claims_pq
+    ] == [("gpt-6-3-astra", "healthbench-professional")]
 
     # 2. Warehouse CSV + v2 CSV exports
     for csv_path, skey in (
@@ -135,7 +137,10 @@ def test_quarantine_zero_leakage_across_all_outputs() -> None:
         assert not _has_quarantined_score(rows, skey), f"Leak in {csv_path.name}"
 
     with (WH_DIR / "fact_claims_vs_replications.csv").open(encoding="utf-8") as fh:
-        assert list(csv.DictReader(fh)) == []
+        f_claims_csv = list(csv.DictReader(fh))
+        assert [
+            (r["model_id"], r["benchmark_slug"]) for r in f_claims_csv
+        ] == [("gpt-6-3-astra", "healthbench-professional")]
 
     # 3. API v1, v2, v3 JSON outputs & compiled.json (excluding disputes ledger)
     v1_scores = json.loads((V1_DIR / "scores.json").read_text(encoding="utf-8"))
@@ -169,9 +174,11 @@ def test_quarantine_zero_leakage_across_all_outputs() -> None:
         assert did not in {d["id"] for d in v2_discs}
 
     v3_claims = json.loads((V3_DIR / "claims_vs_replications.json").read_text(encoding="utf-8"))
-    assert v3_claims["count"] == 0
+    assert v3_claims["count"] == 1
     assert v3_claims["severe_divergence_count"] == 0
-    assert v3_claims["records"] == []
+    assert [
+        (r["model_id"], r["benchmark_slug"]) for r in v3_claims["records"]
+    ] == [("gpt-6-3-astra", "healthbench-professional")]
 
     # compiled.json: route-sharded (no raw scores); disputes ledger is the ONLY audit home
     compiled = json.loads(COMPILED_PATH.read_text(encoding="utf-8"))
@@ -197,9 +204,9 @@ def test_quarantine_zero_leakage_across_all_outputs() -> None:
     assert ver["unverified_count"] == 0
     assert compiled["meta"]["data_status"] == "verified"
 
-    # Disputes ledger holds all 6 audit records; 001-003 closed as accepted_updated
+    # Disputes ledger holds all 8 audit records; 001-008 closed as accepted_updated
     disputes_v2 = json.loads((V2_DIR / "disputes.json").read_text(encoding="utf-8"))
-    assert len(compiled["disputes"]) == len(disputes_v2) == 7
+    assert len(compiled["disputes"]) == len(disputes_v2) == 8
     d_by_id = {d["dispute_id"]: d for d in disputes_v2}
     for closed_id in (
         "disp-2026-001-gpt-6-2-astra-hbpro",
@@ -219,7 +226,7 @@ def test_quarantine_zero_leakage_across_all_outputs() -> None:
     sp3 = json.loads((V3_DIR / "sprint3_telemetry.json").read_text(encoding="utf-8"))
     assert cc["frontier_clean_core"]["observed_pairs"] == 419
     assert irt["irt_1pl_map"]["spearman_vs_bt_v2"] is not None
-    assert sp3["kotte_verdicts"]["alpha_0.05"]["PROVABLY_IMPOSSIBLE"] == 232
+    assert sp3["kotte_verdicts"]["alpha_0.05"]["PROVABLY_IMPOSSIBLE"] == 237
 
     # Direct v1/v2 scoring selector checks with synthetic quarantined score records
     reg = load_registry(REPO_ROOT / "registry")

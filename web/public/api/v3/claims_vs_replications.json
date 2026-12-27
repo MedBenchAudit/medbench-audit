@@ -2,8 +2,33 @@
   "schema_version": 3,
   "engine_version": "4.0.1",
   "data_as_of": "2026-12-27",
-  "count": 0,
+  "count": 1,
   "severe_divergence_count": 0,
-  "vendor_audit_count": 0,
-  "records": []
+  "vendor_audit_count": 1,
+  "records": [
+    {
+      "record_id": "healthbench-professional__gpt-6-3-astra",
+      "model_id": "gpt-6-3-astra",
+      "model_name": "GPT-6.3 Astra",
+      "benchmark_slug": "healthbench-professional",
+      "benchmark_name": "HealthBench Professional",
+      "self_reported_score": 65.3,
+      "independent_score": 62.57,
+      "replication_gap_pp": -2.73,
+      "severe_divergence_flag": false,
+      "variance_class": "vendor_vs_independent_audit",
+      "self_report_url": "https://deploymentsafety.openai.com/gpt-6-3-astra",
+      "independent_url": "https://artificialanalysis.ai/evaluations/healthbench-professional",
+      "self_report_protocol": {
+        "reasoning_effort": "max",
+        "scaffold_type": "single_turn"
+      },
+      "independent_protocol": {
+        "judge_model_id": "gpt-5.4-low",
+        "reasoning_effort": "max",
+        "scaffold_type": "single_turn"
+      },
+      "notes": "Independent vs claimed delta: -2.73 pp"
+    }
+  ]
 }

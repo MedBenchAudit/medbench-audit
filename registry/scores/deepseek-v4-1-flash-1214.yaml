@@ -2,27 +2,29 @@ schema_version: 2
 model_id: deepseek-v4-1-flash-1214
 records:
 - benchmark_slug: mlcr-aa
-  raw_score: 32.2
+  raw_score: 32.2222
   length_adjusted_score: null
   harness_range_pp: null
   metric: Pass Rate (%)
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
-  evaluated_at: '2026-12-20'
+  evaluated_at: '2026-12-26'
   n_runs: 3
+  reasoning_effort: max
   ci_low: null
   ci_high: null
   stderr: null
   evaluator_org: Artificial Analysis
   inference_provider: artificial_analysis
-  latency_sec_median: null
+  latency_sec_median: 13.7
   cost_per_task_usd: null
   provenance_sha256: null
   verification_status: verified
   source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
-  notes: Artificial Analysis MLCR-AA verified Pass Rate (32.2%) for DeepSeek V4.1
-    Flash 1214 (max).
+  notes: AA API (https://artificialanalysis.ai/api/evaluations/mlcr-aa/models) MLCR-AA
+    verified Pass Rate (32.2222%, Accuracy 68.89%, Completeness 38.33%) for DeepSeek
+    V4.1 Flash 1214 (Max). Checkpoint 1214 only (0909/0910/1017 excluded).
   evidence_tier: A
   sample_size_n: 60
 - benchmark_slug: dayjob-healthcare
@@ -51,3 +53,21 @@ records:
     snapshot date 2026-12-20.]'
   evidence_tier: B
   sample_size_n: null
+- benchmark_slug: healthbench-professional
+  raw_score: 53.3394
+  length_adjusted_score: 53.3394
+  metric: Length-Adjusted Rubric Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-16'
+  n_runs: 8
+  evaluator_org: Fireworks AI
+  inference_provider: fireworks_sii
+  cost_per_task_usd: 0.003317
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthbench-professional
+  evidence_tier: A
+  sample_size_n: 525
+  notes: Fireworks SII HealthBench Professional (avg@8, n=525, updated 2026-12-16).
+    Explicitly checkpoint deepseek-v4.1-flash-1214 (0909/0910/1017 excluded). Cost=$0.003317/task.

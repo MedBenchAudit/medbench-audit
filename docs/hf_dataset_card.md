@@ -15,7 +15,7 @@ pretty_name: MedBench Audit Open Clinical AI Benchmark Integrity Dataset
 
 - **Live Schema Build:** `4.0.1`
 - **Snapshot Date:** `2026-12-27`
-- **Registry Tree SHA-256:** `5f21600ff7b09e0ec1c8d0bd2f0c464da5cef59fd7d653ba18e51471827c7b85`
+- **Registry Tree SHA-256:** `998fd72384ccf28f95393236b84cd4b684d56c4e3cd1c63e32585f9ecc53e302`
 - **Archived `v4.0.0` Zenodo Release:** `https://doi.org/10.5281/zenodo.25485733` (Concept DOI: `https://doi.org/10.5281/zenodo.25037360`)
 - **License:** CC-BY-4.0 (code: MIT). Commercial/TOS-restricted rows (`ATTRIBUTED_INDEX_ONLY`) are strictly excluded.
 

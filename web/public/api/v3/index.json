@@ -48,17 +48,17 @@
       }
     ]
   },
-  "registry_tree_sha256": "5f21600ff7b09e0ec1c8d0bd2f0c464da5cef59fd7d653ba18e51471827c7b85",
+  "registry_tree_sha256": "998fd72384ccf28f95393236b84cd4b684d56c4e3cd1c63e32585f9ecc53e302",
   "counts": {
-    "dim_models": 112,
+    "dim_models": 114,
     "dim_benchmarks": 41,
-    "fact_scores": 664,
-    "fact_claims_vs_replications": 0,
+    "fact_scores": 684,
+    "fact_claims_vs_replications": 1,
     "fact_failure_modes": 12,
-    "dim_source": 60,
+    "dim_source": 64,
     "fact_scores_open": 137,
-    "fact_scores_index": 527,
-    "fact_coverage_gap": 3951
+    "fact_scores_index": 547,
+    "fact_coverage_gap": 4015
   },
   "summary_counts": {
     "active_benchmarks_total": 41,
@@ -72,9 +72,9 @@
     "backlog_count": 25,
     "clean_pool_count": 24,
     "graveyard_count": 9,
-    "models_total": 112,
-    "scores_total": 664,
-    "canonical_pairs_total": 641
+    "models_total": 114,
+    "scores_total": 684,
+    "canonical_pairs_total": 659
   },
   "endpoints": {
     "index": "/api/v3/index.json",
@@ -146,33 +146,33 @@
   },
   "sprint1_schema_version": "4.0.1",
   "license_partition": {
-    "dim_source_count": 60,
+    "dim_source_count": 64,
     "open_cc_by_count": 137,
-    "attributed_index_only_count": 527,
+    "attributed_index_only_count": 547,
     "dua_gated_count": 0,
-    "total_scores": 664
+    "total_scores": 684
   },
   "sparsity_summary": {
-    "n_models": 112,
+    "n_models": 114,
     "n_active_benchmarks": 41,
     "n_scored_benchmarks": 37,
-    "canonical_observed_pairs": 641,
-    "active_matrix_cells": 4592,
-    "active_gap_cells": 3951,
-    "active_density_pct": 13.96,
-    "active_sparsity_pct": 86.04,
-    "scored_matrix_cells": 4144,
-    "scored_gap_cells": 3503,
-    "scored_density_pct": 15.47,
-    "scored_sparsity_pct": 84.53,
+    "canonical_observed_pairs": 659,
+    "active_matrix_cells": 4674,
+    "active_gap_cells": 4015,
+    "active_density_pct": 14.1,
+    "active_sparsity_pct": 85.9,
+    "scored_matrix_cells": 4218,
+    "scored_gap_cells": 3559,
+    "scored_density_pct": 15.62,
+    "scored_sparsity_pct": 84.38,
     "missing_reason_counts": {
       "model_deprecated_pre_suite": 35,
-      "model_newer_than_board": 150,
+      "model_newer_than_board": 197,
       "not_applicable": 671,
-      "not_run": 1660,
+      "not_run": 1662,
       "private_split": 497,
-      "suite_retired": 490,
-      "suite_unscored": 448
+      "suite_retired": 497,
+      "suite_unscored": 456
     }
   }
 }

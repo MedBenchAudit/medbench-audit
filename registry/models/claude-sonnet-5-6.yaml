@@ -1,0 +1,41 @@
+schema_version: 2
+id: claude-sonnet-5-6
+name: Claude Sonnet 5.6
+developer: Anthropic
+open_weight: false
+license: Proprietary API
+parameter_count_b: null
+vram_gb: null
+vram_basis: null
+input_modalities:
+- text
+- image
+release_date: '2026-12-21'
+homepage_url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+cohort: 2026-frontier
+input_cost_per_1m_usd: 2.0
+output_cost_per_1m_usd: 10.0
+hipaa_baa_posture: enterprise_api
+deployment_tier: api_only
+license_spdx: Proprietary
+verification_status: verified
+source_url: https://docs.anthropic.com/en/docs/about-claude/pricing
+notes: Released 2026-12-21; knowledge cutoff October 2026 (System Card p.11). Standard
+  API pricing $2/$10 per MTok (Batch $1/$5; Cache hit $0.10). Text output only.
+v3:
+  params_total_b: null
+  params_active_b: null
+  min_ram_gb_quantized: null
+  min_vram_gb_bf16: null
+  recommended_gpu_count: null
+  throughput_tok_per_sec: null
+  vision_capable: true
+  tool_calling_capable: true
+  deployment_profile: api_baa
+  effective_from: '2026-12-21'
+  effective_to: null
+  model_family: claude-sonnet
+  supersedes_model_id: claude-sonnet-5-5
+  zdr_available: true
+  snapshot_pinning: pinned_api_snapshot
+  lifecycle_status: active

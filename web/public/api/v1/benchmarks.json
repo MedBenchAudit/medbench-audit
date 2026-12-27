@@ -1070,7 +1070,7 @@
       "warning_chips": [],
       "rank": 5,
       "default_pool": "clean",
-      "n_scored": 42
+      "n_scored": 44
     },
     "bibtex": "@misc{physicianbench_2026,\n  title = {PhysicianBench: Evaluating LLM Agents in Real-World EHR Environments},\n  author = {Ruoqi Liu and Imran Q. Mohiuddin and Austin J. Schoeffler and Kavita Renduchintala and et al.},\n  year = {2026},\n  eprint = {2605.02240},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2605.02240},\n}"
   },
@@ -4157,7 +4157,7 @@
       "warning_chips": [],
       "rank": 19,
       "default_pool": "clean",
-      "n_scored": 3
+      "n_scored": 5
     },
     "bibtex": "@misc{agentehr_2026,\n  title = {AgentEHR: Advancing Autonomous Clinical Decision-Making via Retrospective Summarization},\n  author = {Shanghai AI Lab / SJTU},\n  year = {2026},\n  booktitle = {arXiv:2601.13918},\n  eprint = {2601.13918},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2601.13918},\n}"
   },
@@ -4375,7 +4375,7 @@
       "warning_chips": [],
       "rank": 20,
       "default_pool": "clean",
-      "n_scored": 31
+      "n_scored": 34
     },
     "bibtex": "@misc{mlcr_aa_2026,\n  title = {Medical Long Context Reasoning (MLCR-AA) — v1.1 Judge Calibration},\n  author = {Wisedocs Research and Artificial Analysis},\n  year = {2026},\n  url = {https://www.wisedocs.ai/blogs/mlcr-v1-1-calibrating-llm-judges-for-long-context-medical-reasoning},\n}"
   },
@@ -5534,7 +5534,7 @@
       "warning_chips": [],
       "rank": 25,
       "default_pool": "clean",
-      "n_scored": 34
+      "n_scored": 38
     },
     "bibtex": "@misc{healthbench_professional_2026,\n  title = {HealthBench Professional: Evaluating Large Language Models on Real Clinician Chats},\n  author = {Rebecca Soskin Hicks and Mikhail Trofimov and Dominick Lim and Rahul K. Arora and et al.},\n  year = {2026},\n  eprint = {2604.27470},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2604.27470},\n}"
   },
@@ -5783,7 +5783,7 @@
       "warning_chips": [],
       "rank": 26,
       "default_pool": "clean",
-      "n_scored": 18
+      "n_scored": 21
     },
     "bibtex": "@misc{healthbench_2025,\n  title = {HealthBench: Evaluating Large Language Models Towards Improved Human Health},\n  author = {Rahul K. Arora and Jason Wei and Rebecca Soskin Hicks and Preston Bowman and Joaquin Quiñonero-Candela and et al.},\n  year = {2025},\n  eprint = {2505.08775},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2505.08775},\n}"
   },
@@ -6024,7 +6024,7 @@
       "warning_chips": [],
       "rank": 27,
       "default_pool": "none",
-      "n_scored": 3
+      "n_scored": 4
     },
     "bibtex": "@misc{healthbench_hard_2025,\n  title = {HealthBench: Evaluating Large Language Models Towards Improved Human Health},\n  author = {Rahul K. Arora and Jason Wei and Rebecca Soskin Hicks and Preston Bowman and Joaquin Quiñonero-Candela and et al.},\n  year = {2025},\n  eprint = {2505.08775},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2505.08775},\n}"
   },
@@ -8618,7 +8618,7 @@
       ],
       "rank": 38,
       "default_pool": "exposed",
-      "n_scored": 31
+      "n_scored": 32
     },
     "bibtex": "@misc{medqa_usmle_2020,\n  title = {What Disease does this Patient Have? A Large-scale Open Domain Question Answering Dataset from Medical Exams},\n  author = {Di Jin and Eileen Pan and Nassim Oufattole and Wei-Hung Weng and Hanyi Fang and Peter Szolovits},\n  year = {2020},\n  eprint = {2009.13081},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2009.13081},\n}"
   },
@@ -8907,7 +8907,7 @@
       ],
       "rank": 39,
       "default_pool": "exposed",
-      "n_scored": 12
+      "n_scored": 13
     },
     "bibtex": "@misc{medmcqa_2022,\n  title = {MedMCQA : A Large-scale Multi-Subject Multi-Choice Dataset for Medical domain Question Answering},\n  author = {Ankit Pal and Logesh Kumar Umapathi and Malaikannan Sankarasubbu},\n  year = {2022},\n  eprint = {2203.14371},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2203.14371},\n}"
   },
@@ -9191,7 +9191,7 @@
       ],
       "rank": 40,
       "default_pool": "exposed",
-      "n_scored": 14
+      "n_scored": 15
     },
     "bibtex": "@misc{pubmedqa_2019,\n  title = {PubMedQA: A Dataset for Biomedical Research Question Answering},\n  author = {Qiao Jin and Bhuwan Dhingra and Zhengping Liu and William W. Cohen and Xinghua Lu},\n  year = {2019},\n  eprint = {1909.06146},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/1909.06146},\n}"
   },

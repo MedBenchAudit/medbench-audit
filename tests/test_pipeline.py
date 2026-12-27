@@ -97,11 +97,11 @@ def test_real_registry_tiers_and_end_to_end_build(tmp_path: Path) -> None:
     reg = load_registry(REGISTRY_DIR)
     assert len(reg.benchmarks) == 41
     assert len(reg.backlog_benchmarks) == 25
-    assert len(reg.models) == 112
-    assert len(reg.scores) == 664
+    assert len(reg.models) == 114
+    assert len(reg.scores) == 684
     assert len(reg.discrepancies) == 6
-    assert len(reg.disputes) == 7
-    assert len(reg.claims_vs_replications) == 8
+    assert len(reg.disputes) == 8
+    assert len(reg.claims_vs_replications) == 9
     assert find_v2_schema_gaps(reg) == []
     assert all(isinstance(b, BenchmarkV2) for b in reg.benchmarks.values())
     assert all(isinstance(m, ModelV2) for m in reg.models.values())
@@ -417,7 +417,7 @@ def test_verify_citations_and_signoff_mock_transport_read_only(tmp_path: Path) -
     assert "`PUBLIC_LEAK_CAP`" in sig_text
     assert "Noise Ceiling:" in sig_text
     assert "| Axis | Weight | Score | Risk | Evidence URLs | Rationale |" in sig_text
-    assert "## Flagship Model Metadata Sign-Off (112 Active Models)" in sig_text
+    assert "## Flagship Model Metadata Sign-Off (114 Active Models)" in sig_text
     assert sig["strict_breakdown"]["benchmarks"] == 0
     assert sig["strict_breakdown"]["models"] == 0
 

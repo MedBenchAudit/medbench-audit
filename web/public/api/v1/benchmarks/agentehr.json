@@ -217,7 +217,7 @@
     "warning_chips": [],
     "rank": 19,
     "default_pool": "clean",
-    "n_scored": 3
+    "n_scored": 5
   },
   "bibtex": "@misc{agentehr_2026,\n  title = {AgentEHR: Advancing Autonomous Clinical Decision-Making via Retrospective Summarization},\n  author = {Shanghai AI Lab / SJTU},\n  year = {2026},\n  booktitle = {arXiv:2601.13918},\n  eprint = {2601.13918},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2601.13918},\n}"
 }
