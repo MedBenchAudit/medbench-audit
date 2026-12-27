@@ -33,7 +33,7 @@ def test_v3_star_schema_warehouse_psychometrics_dq_and_manifests(tmp_path: Path)
     expected_counts = {
         "dim_benchmarks": 41,
         "dim_models": 112,
-        "fact_scores": 661,
+        "fact_scores": 664,
         "fact_claims_vs_replications": 0,
     }
     tables_csv: dict[str, list[dict[str, str]]] = {}
@@ -144,13 +144,13 @@ def test_v3_star_schema_warehouse_psychometrics_dq_and_manifests(tmp_path: Path)
     assert all(
         chk["passed"] and chk["violations"] == 0 for chk in dq["foreign_key_checks"].values()
     )
-    assert sum(dq["evidence_tier_distribution"].values()) == 661
+    assert sum(dq["evidence_tier_distribution"].values()) == 664
 
     sdiff = json.loads((v3 / "snapshot_diff.json").read_text(encoding="utf-8"))
     assert sdiff["baseline_version"] == "2.0.1"
     assert len(sdiff["benchmarks_added"]) == 15
     assert len(sdiff["models_added"]) == 73
-    assert sdiff["score_delta"] == 461
+    assert sdiff["score_delta"] == 464
     assert sdiff["open_weight_ranked_delta"] >= 5
     assert sdiff["claims_vs_replications_added"] == 0
 
@@ -216,9 +216,9 @@ def test_v3_star_schema_warehouse_psychometrics_dq_and_manifests(tmp_path: Path)
     # F-02 hard foreign-key conservation check: fact_scores* -> dim_source.source_id
     ds_ids = set(pq.read_table(wh / "dim_source.parquet")["source_id"].to_pylist())
     for tbl_name, expected_n in (
-        ("fact_scores", 661),
+        ("fact_scores", 664),
         ("fact_scores_open", 138),
-        ("fact_scores_index", 523),
+        ("fact_scores_index", 526),
     ):
         tbl = pq.read_table(wh / f"{tbl_name}.parquet")
         sids = tbl["source_id"].to_pylist()

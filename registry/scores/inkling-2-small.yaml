@@ -2,8 +2,8 @@ schema_version: 2
 model_id: inkling-2-small
 records:
 - benchmark_slug: healthbench-professional
-  raw_score: 57.7
-  length_adjusted_score: 57.7
+  raw_score: 57.67
+  length_adjusted_score: 57.67
   harness_range_pp: null
   metric: Length-Adjusted Score (%)
   run_type: independent
@@ -15,10 +15,10 @@ records:
   ci_high: null
   stderr: null
   provenance_sha256: null
-  verification_status: quarantined
-  source_url: https://arxiv.org/abs/2604.27470
-  notes: HealthBench Professional score (57.7%) — top open-weight model on Fireworks
-    SII (Dec 2026 snapshot).
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthbench-professional
+  notes: HealthBench Professional score 57.67% (+/-3.7, $0.0027) on Fireworks SII
+    (archived snapshot 2026-12-26).
   evaluator_org: Fireworks SII
   latency_sec_median: null
   cost_per_task_usd: null

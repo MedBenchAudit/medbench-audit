@@ -207,8 +207,8 @@ export default function DisputesLedger({ disputes, benchmarkNames }: DisputesLed
                   </span>
                 </div>
 
-                <p className="text-sm font-medium text-[#08131A] dark:text-slate-100">{d.claim}</p>
-                <p className="text-xs text-[#3D515C] dark:text-slate-300">
+                <p className="break-words [overflow-wrap:anywhere] text-sm font-medium text-[#08131A] dark:text-slate-100">{d.claim}</p>
+                <p className="break-words [overflow-wrap:anywhere] text-xs text-[#3D515C] dark:text-slate-300">
                   <strong>Resolution:</strong> {d.resolution_summary}
                 </p>
 

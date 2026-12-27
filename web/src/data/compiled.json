@@ -8,7 +8,7 @@
       "benchmarks": 41,
       "backlog_benchmarks": 25,
       "models": 112,
-      "score_records": 661,
+      "score_records": 664,
       "discrepancies": 0,
       "disputes": 6
     },
@@ -18,8 +18,8 @@
       "models_unverified": 0,
       "scores_unverified": 0,
       "todo_verify_fields": 0,
-      "quarantined_count": 17,
-      "scores_quarantined": 3,
+      "quarantined_count": 14,
+      "scores_quarantined": 0,
       "discrepancies_quarantined": 6,
       "claims_quarantined": 8
     },
@@ -1952,7 +1952,7 @@
         "warning_chips": [],
         "rank": 25,
         "default_pool": "clean",
-        "n_scored": 33
+        "n_scored": 34
       },
       "modality": "Text",
       "clinical_task_tier": "Document/Communicate",
@@ -2030,7 +2030,7 @@
         "warning_chips": [],
         "rank": 26,
         "default_pool": "clean",
-        "n_scored": 17
+        "n_scored": 18
       },
       "modality": "Text",
       "clinical_task_tier": "Document/Communicate",
@@ -7581,8 +7581,8 @@
         "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthbench-professional",
         "https://artificialanalysis.ai/api/evaluations/healthbench-professional/models"
       ],
-      "verdict": "under_review",
-      "resolution_summary": "Quarantined pending human sign-off to repoint to Fireworks SII HealthBench Professional (verified verbatim as \"1 GPT-6.2 Astra 67.08% +/-3.6 $0.2167\") and update evaluator_org to Fireworks SII. AA API also confirms GPT-6.2 Astra (Max) releaseDate=2026-11-17 (raw=66.15%, adj=66.33%).",
+      "verdict": "accepted_updated",
+      "resolution_summary": "Repointed to Fireworks SII HealthBench Professional (67.08% +/-3.6, $0.2167), updated evaluator_org to Fireworks SII, and restored verification_status to verified. Archive SHA-256 (HTML): bd77605745761df038d5bb6a6d7b88fa7ed367a2f0406e6cf6e3c4edf6d03feb; Wayback: https://web.archive.org/web/20261226131019/https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthbench-professional.",
       "commit_sha": null,
       "verification_status": "verified"
     },
@@ -7597,8 +7597,8 @@
         "https://arxiv.org/abs/2604.27470",
         "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthbench-professional"
       ],
-      "verdict": "under_review",
-      "resolution_summary": "Quarantined pending human sign-off to repoint to Fireworks SII HealthBench Professional (verified verbatim as \"11 Inkling 2 Small 57.67% +/-3.7 $0.0027\"). Model is not listed on the Artificial Analysis HealthBench Professional API (0 matches).",
+      "verdict": "accepted_updated",
+      "resolution_summary": "Repointed to Fireworks SII HealthBench Professional (57.67% +/-3.7, $0.0027) and restored verification_status to verified. Archive SHA-256 (HTML): bd77605745761df038d5bb6a6d7b88fa7ed367a2f0406e6cf6e3c4edf6d03feb; Wayback: https://web.archive.org/web/20261226131019/https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthbench-professional.",
       "commit_sha": null,
       "verification_status": "verified"
     },
@@ -7613,8 +7613,8 @@
         "https://artificialanalysis.ai/evaluations/mlcr-aa",
         "https://artificialanalysis.ai/api/evaluations/healthbench/models"
       ],
-      "verdict": "under_review",
-      "resolution_summary": "Quarantined pending human sign-off to repoint to the real Artificial Analysis full HealthBench API (verified verbatim: rawScore=0.632976, score=0.529799, responseChars=3726.74) and reconcile model release_date (YAML 2026-10 vs AA releaseDate=2026-11-18).",
+      "verdict": "accepted_updated",
+      "resolution_summary": "Repointed to Artificial Analysis HealthBench (63.30% raw / 52.98% length-adjusted, 3,727 chars; API rawScore=0.632976, score=0.529799), restored verification_status to verified, and updated registry/models/gemini-4-neon.yaml release_date to 2026-11-18. Archive SHA-256 (JSON): 5ca836c45a4c06909a192479c5bcaa927d62fc82e3e133ef52fc4a1fbd1c333f; Wayback save timed out.",
       "commit_sha": null,
       "verification_status": "verified"
     },
@@ -7701,8 +7701,8 @@
     "clean_pool_count": 24,
     "graveyard_count": 9,
     "models_total": 112,
-    "scores_total": 661,
-    "canonical_pairs_total": 639
+    "scores_total": 664,
+    "canonical_pairs_total": 641
   },
   "graveyard": [
     {

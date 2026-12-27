@@ -27,8 +27,8 @@ records:
   eval_protocol:
     judge_model_id: gpt-4.1
 - benchmark_slug: healthbench-professional
-  raw_score: 67.1
-  length_adjusted_score: 67.1
+  raw_score: 67.08
+  length_adjusted_score: 67.08
   harness_range_pp: null
   metric: Length-Adjusted Score (%)
   run_type: independent
@@ -40,11 +40,11 @@ records:
   ci_high: null
   stderr: null
   provenance_sha256: null
-  verification_status: quarantined
-  source_url: https://arxiv.org/abs/2604.27470
-  notes: HealthBench Professional score (67.1%) on Fireworks Specialized Intelligence
-    Index (Dec 2026 snapshot).
-  evaluator_org: OpenAI
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthbench-professional
+  notes: HealthBench Professional score 67.08% (+/-3.6, $0.2167) on Fireworks SII
+    (archived snapshot 2026-12-26).
+  evaluator_org: Fireworks SII
   latency_sec_median: null
   cost_per_task_usd: null
   evidence_tier: B

@@ -37,7 +37,6 @@ COMPILED_PATH = REPO_ROOT / "web" / "src" / "data" / "compiled.json"
 QUARANTINED_SCORES = [
     ("gpt-6-2-astra", "healthbench-professional", 67.1),
     ("inkling-2-small", "healthbench-professional", 57.7),
-    ("gemini-4-neon", "healthbench", 63.3),
 ]
 QUARANTINED_DISCREPANCY_IDS = {
     "healthbench-professional__claude-opus-5-5",
@@ -78,10 +77,47 @@ def test_quarantine_zero_leakage_across_all_outputs() -> None:
     rc = _cmd_validate(REPO_ROOT / "registry", strict=True, require_v2=True, require_v3=True)
     assert rc == 0
 
-    # 1. Warehouse Parquet tables
+    # 1. Warehouse Parquet tables: old wrong scores absent, repointed verified scores present
     for tname in ("fact_scores", "fact_scores_open", "fact_scores_index"):
         rows = pq.read_table(WH_DIR / f"{tname}.parquet").to_pylist()
-        assert not _has_quarantined_score(rows), f"Leak in {tname}.parquet"
+        assert not _has_quarantined_score(rows), f"Stale mis-cited score in {tname}.parquet"
+
+    fs_rows = pq.read_table(WH_DIR / "fact_scores.parquet").to_pylist()
+    assert len(fs_rows) == 664
+    ds_by_id = {r["source_id"]: r for r in pq.read_table(WH_DIR / "dim_source.parquet").to_pylist()}
+    for mid, slug, raw_expected, adj_expected, url_expected in (
+        (
+            "gpt-6-2-astra",
+            "healthbench-professional",
+            67.08,
+            67.08,
+            "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthbench-professional",
+        ),
+        (
+            "inkling-2-small",
+            "healthbench-professional",
+            57.67,
+            57.67,
+            "https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthbench-professional",
+        ),
+        (
+            "gemini-4-neon",
+            "healthbench",
+            63.3,
+            52.98,
+            "https://artificialanalysis.ai/evaluations/healthbench",
+        ),
+    ):
+        matches = [
+            r
+            for r in fs_rows
+            if r["model_id"] == mid
+            and r["benchmark_slug"] == slug
+            and abs(float(r["raw_score"]) - raw_expected) < 1e-6
+        ]
+        assert len(matches) == 1, f"Repointed row missing/ambiguous: {mid} / {slug}"
+        assert abs(float(matches[0]["length_adjusted_score"]) - adj_expected) < 1e-6
+        assert ds_by_id[matches[0]["source_id"]]["source_url"] == url_expected
 
     f_claims_pq = pq.read_table(WH_DIR / "fact_claims_vs_replications.parquet").to_pylist()
     assert len(f_claims_pq) == 0
@@ -114,8 +150,13 @@ def test_quarantine_zero_leakage_across_all_outputs() -> None:
 
     v2_ti = json.loads((V2_DIR / "true_index.json").read_text(encoding="utf-8"))
     v2_by_id = {m["model_id"]: m for m in v2_ti["ranked_models"]}
-    assert "healthbench-professional" not in v2_by_id["inkling-2-small"]["clean_benchmarks"]
-    assert "healthbench" not in v2_by_id["gemini-4-neon"]["clean_benchmarks"]
+    assert "healthbench-professional" in v2_by_id["inkling-2-small"]["clean_benchmarks"]
+    assert "healthbench" in v2_by_id["gemini-4-neon"]["clean_benchmarks"]
+
+    # Confirm Gemini 4 Neon release_date is updated to 2026-11-18
+    v2_models = json.loads((V2_DIR / "models.json").read_text(encoding="utf-8"))
+    neon = next(m for m in v2_models if m["id"] == "gemini-4-neon")
+    assert neon["release_date"] == "2026-11-18"
 
     # Confirm quarantined score URL arXiv:2604.27470 is absent from dim_source
     dim_src = pq.read_table(WH_DIR / "dim_source.parquet").to_pylist()
@@ -147,36 +188,42 @@ def test_quarantine_zero_leakage_across_all_outputs() -> None:
     for cid in QUARANTINED_CLAIM_IDS:
         assert cid not in claims_json
 
-    # Verification counters truthful & data_status verified
+    # Verification counters truthful & data_status verified (0 scores, 6 discs, 8 claims)
     ver = compiled["meta"]["verification"]
-    assert ver["quarantined_count"] == 17
-    assert ver["scores_quarantined"] == 3
+    assert ver["quarantined_count"] == 14
+    assert ver["scores_quarantined"] == 0
     assert ver["discrepancies_quarantined"] == 6
     assert ver["claims_quarantined"] == 8
     assert ver["unverified_count"] == 0
     assert compiled["meta"]["data_status"] == "verified"
 
-    # Disputes ledger holds all 6 audit records with transparent AI-assisted self-audit wording
+    # Disputes ledger holds all 6 audit records; 001-003 closed as accepted_updated
     disputes_v2 = json.loads((V2_DIR / "disputes.json").read_text(encoding="utf-8"))
     assert len(compiled["disputes"]) == len(disputes_v2) == 6
-    d_ids = {d["dispute_id"] for d in disputes_v2}
-    assert "disp-2026-001-gpt-6-2-astra-hbpro" in d_ids
-    assert "disp-2026-004-claude-opus-5-5-hbpro-records" in d_ids
-    assert "disp-2026-005-claims-audit-2026-12" in d_ids
-    assert "disp-2026-006-discrepancies-audit-2026-12" in d_ids
+    d_by_id = {d["dispute_id"]: d for d in disputes_v2}
+    for closed_id in (
+        "disp-2026-001-gpt-6-2-astra-hbpro",
+        "disp-2026-002-inkling-2-small-hbpro",
+        "disp-2026-003-gemini-4-neon-healthbench",
+        "disp-2026-004-claude-opus-5-5-hbpro-records",
+        "disp-2026-005-claims-audit-2026-12",
+        "disp-2026-006-discrepancies-audit-2026-12",
+    ):
+        assert closed_id in d_by_id
+        assert d_by_id[closed_id]["verdict"] == "accepted_updated"
     assert all("AI-Assisted Self-Audit" in d["raised_by"] for d in disputes_v2)
 
-    # Clean Core, IRT, Kotte artifacts exist and match active 661-score dataset
+    # Clean Core, IRT, Kotte artifacts exist and match active 664-score dataset
     cc = json.loads((V3_DIR / "clean_core.json").read_text(encoding="utf-8"))
     irt = json.loads((V3_DIR / "irt_rasch.json").read_text(encoding="utf-8"))
     sp3 = json.loads((V3_DIR / "sprint3_telemetry.json").read_text(encoding="utf-8"))
-    assert cc["frontier_clean_core"]["observed_pairs"] == 417
+    assert cc["frontier_clean_core"]["observed_pairs"] == 419
     assert irt["irt_1pl_map"]["spearman_vs_bt_v2"] is not None
     assert sp3["kotte_verdicts"]["alpha_0.05"]["PROVABLY_IMPOSSIBLE"] == 232
 
-    # Direct v1/v2 scoring selector checks with quarantined records
+    # Direct v1/v2 scoring selector checks with synthetic quarantined score records
     reg = load_registry(REPO_ROOT / "registry")
-    assert sum(1 for _, r in reg.scores if r.verification_status == "quarantined") == 3
+    assert sum(1 for _, r in reg.scores if r.verification_status == "quarantined") == 0
     b_v1 = BenchmarkView(
         slug="b1",
         tier="S",
@@ -226,3 +273,28 @@ def test_quarantine_zero_leakage_across_all_outputs() -> None:
         independent_only=False,
     )
     assert sel2 == {}
+
+    # Synthetic quarantined score exclusion check in engine.sprint1 helpers
+    from types import SimpleNamespace
+
+    from engine.sprint1 import build_dim_source_and_score_map, compute_objective_rubric_ablation
+
+    first_mid, first_rec = reg.scores[0]
+    q_rec = first_rec.model_copy(
+        update={
+            "verification_status": "quarantined",
+            "source_url": "https://example.invalid/quarantined-score",
+        }
+    )
+    reg_syn = SimpleNamespace(
+        **{
+            **vars(reg),
+            "scores": [*reg.scores, (first_mid, q_rec)],
+        }
+    )
+    syn_sources, syn_map = build_dim_source_and_score_map(reg_syn)  # type: ignore[arg-type]
+    assert not any("quarantined-score" in str(s.get("source_url") or "") for s in syn_sources)
+    assert (first_mid, q_rec.benchmark_slug, str(q_rec.source_url)) not in syn_map
+    ab_real = compute_objective_rubric_ablation(reg, compiled)
+    ab_syn = compute_objective_rubric_ablation(reg_syn, compiled)  # type: ignore[arg-type]
+    assert ab_syn == ab_real

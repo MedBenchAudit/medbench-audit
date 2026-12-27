@@ -455,7 +455,7 @@ function SensitivityAtlasInner({
               key={rec.id}
               data-testid="atlas-swing-card"
               data-axis={rec.axis}
-              className="glass-card flex flex-col justify-between gap-4 rounded-2xl p-5"
+              className="glass-card flex min-w-0 flex-col justify-between gap-4 rounded-2xl p-5"
             >
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -522,7 +522,7 @@ function SensitivityAtlasInner({
                   </div>
                 </div>
 
-                <p className="text-xs leading-relaxed text-[#3D515C] dark:text-slate-300">
+                <p className="break-words [overflow-wrap:anywhere] text-xs leading-relaxed text-[#3D515C] dark:text-slate-300">
                   {rec.summary}
                 </p>
               </div>
