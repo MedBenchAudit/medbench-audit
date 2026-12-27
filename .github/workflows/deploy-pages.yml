@@ -107,4 +107,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy web/dist --project-name=medbench-audit
+          command: pages deploy web/dist --project-name=medbench-audit --branch=${{ github.event.workflow_run.head_branch || github.ref_name || 'main' }}
