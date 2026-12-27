@@ -14,6 +14,9 @@ jobs:
   dispatch-gate:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    env:
+      PUBLIC_SITE_URL: https://medbenchaudit.org
+      PUBLIC_REPO_URL: https://github.com/MedBenchAudit/medbench-audit
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,6 +29,18 @@ jobs:
       - name: Install Python engine & dev tools
         run: pip install -e ".[dev]"
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: "web/package-lock.json"
+
+      - name: Install & build static site
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+
       - name: Enforce strict validation & full unit test gate
         run: |
           python -m engine.cli validate --strict --require-v2 --require-v3
@@ -35,7 +50,7 @@ jobs:
     needs: [dispatch-gate]
     if: >-
       always() && (
-        (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') ||
+        (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success') ||
         (github.event_name == 'workflow_dispatch' && needs.dispatch-gate.result == 'success')
       )
     runs-on: ubuntu-latest

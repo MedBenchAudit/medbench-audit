@@ -13,3 +13,5 @@ web/public/_headers text eol=lf
 reports/**/*.md text eol=lf
 reports/**/*.json text eol=lf
 reports/**/*.svg text eol=lf
+*.tex text eol=lf
+*.bib text eol=lf

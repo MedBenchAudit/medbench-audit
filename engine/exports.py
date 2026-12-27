@@ -1379,7 +1379,8 @@ def write_outputs(
     (exports_dir / "medbench_audit.bib").write_text(
         "\n\n".join(bib_entries) + ("\n" if bib_entries else ""),
         encoding="utf-8",
-     newline="\n")
+        newline="\n",
+    )
 
     headers_lines = ["/*"]
     if compiled["meta"]["verification"]["unverified_count"] > 0:
@@ -1410,8 +1411,10 @@ def write_outputs(
         ]
     )
     (web_dir / "public" / "_headers").write_text(
-        "\n".join(headers_lines) + "\n", encoding="utf-8"
-    , newline="\n")
+        "\n".join(headers_lines) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
 
     site_origin = compiled["meta"]["site_url"].rstrip("/")
     lastmod = compiled["meta"]["data_as_of"]
