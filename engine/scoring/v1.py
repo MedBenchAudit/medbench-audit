@@ -251,6 +251,7 @@ class ScoreView:
     date: str
     n_runs: int
     verification_status: str
+    verification_source: str | None = None
 
 
 @dataclass(frozen=True)
@@ -298,9 +299,16 @@ def _model_matches_scenario(model: ModelView, scenario: Scenario) -> bool:
     return model.min_vram_gb is not None and model.min_vram_gb <= scenario.open_weight
 
 
-def _record_priority(rec: ScoreView) -> tuple[int, int, str, int, float]:
+def _record_priority(rec: ScoreView) -> tuple[int, int, int, str, int, float]:
+    if rec.verification_source == "independent_replication":
+        src_rank = 2
+    elif rec.verification_source in (None, "benchmark_owner_reported"):
+        src_rank = 1
+    else:
+        src_rank = 0
     return (
         1 if rec.run_type == "independent" else 0,
+        src_rank,
         1 if rec.verification_status == "verified" else 0,
         rec.date,
         rec.n_runs,
@@ -321,7 +329,10 @@ def select_scores(
             continue
         if not _model_matches_scenario(model, scenario):
             continue
-        if scenario.independent_only and rec.run_type != "independent":
+        if scenario.independent_only and (
+            rec.run_type != "independent"
+            or rec.verification_source not in (None, "independent_replication")
+        ):
             continue
         if rec.verification_status == "quarantined":
             continue

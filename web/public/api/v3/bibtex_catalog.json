@@ -48,7 +48,7 @@
       }
     ]
   },
-  "registry_tree_sha256": "3e5dfe51d13366ff59380b8192c826d3221e8a9e0dd7d354bc74aaf4e35126f7",
+  "registry_tree_sha256": "da2ae858c92c8fbcc4c2fc4d842d6da829848fe71c90c8aab05465ba2d9f3f38",
   "medbench_audit": {
     "cite_key": "malhotra2026medbenchaudit",
     "title": "MedBench Audit: Independent Integrity Auditing & Scale-Invariant Evaluation of Clinical AI Benchmarks",
@@ -57,8 +57,8 @@
     "concept_doi": "10.5281/zenodo.25037360",
     "url": "https://medbenchaudit.org",
     "version": "v4.0.1",
-    "registry_tree_sha256": "3e5dfe51d13366ff59380b8192c826d3221e8a9e0dd7d354bc74aaf4e35126f7",
-    "bibtex": "@software{malhotra2026medbenchaudit,\n  author       = {Malhotra, Chetanya},\n  title        = {MedBench Audit: Independent Integrity Auditing \\& Scale-Invariant Evaluation of Clinical AI Benchmarks},\n  year         = {2026},\n  version      = {v4.0.1},\n  publisher    = {Zenodo},\n  doi          = {10.5281/zenodo.25037360},\n  url          = {https://medbenchaudit.org},\n  note         = {Evergreen Concept DOI resolving to latest version; Registry Tree SHA-256: 3e5dfe51d133}\n}"
+    "registry_tree_sha256": "da2ae858c92c8fbcc4c2fc4d842d6da829848fe71c90c8aab05465ba2d9f3f38",
+    "bibtex": "@software{malhotra2026medbenchaudit,\n  author       = {Malhotra, Chetanya},\n  title        = {MedBench Audit: Independent Integrity Auditing \\& Scale-Invariant Evaluation of Clinical AI Benchmarks},\n  year         = {2026},\n  version      = {v4.0.1},\n  publisher    = {Zenodo},\n  doi          = {10.5281/zenodo.25037360},\n  url          = {https://medbenchaudit.org},\n  note         = {Evergreen Concept DOI resolving to latest version; Registry Tree SHA-256: da2ae858c92c}\n}"
   },
   "benchmarks": {
     "agentclinic": {

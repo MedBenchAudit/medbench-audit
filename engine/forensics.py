@@ -200,7 +200,9 @@ def select_canonical_scores(
         slug = str(row["benchmark_slug"])
         raw = float(row["raw_score"])
         prio = (
-            1 if row.get("verification_source") == "independent_replication" else 0,
+            2
+            if row.get("verification_source") == "independent_replication"
+            else (1 if row.get("verification_source") == "benchmark_owner_reported" else 0),
             1 if row.get("run_type") == "independent" else 0,
             str(row.get("evaluated_at") or ""),
             int(row.get("n_runs") or 1),

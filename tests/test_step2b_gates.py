@@ -63,3 +63,57 @@ def test_leaderboard_medhelm_preserves_open_cc_by() -> None:
     lic = classify_source_license("https://leaderboard.medhelm.org/#/leaderboard")
     assert lic["redistribution_tier"] == "OPEN_CC_BY"
     assert lic["source_doc_type"] == "official_leaderboard"
+
+
+def test_benchmark_owner_reported_priority_and_io1_exclusion() -> None:
+    from engine.scoring.v1 import (
+        BenchmarkView,
+        ModelView,
+        RegistryView,
+        Scenario,
+        ScoreView,
+        select_scores,
+    )
+
+    view = RegistryView(
+        benchmarks={
+            "b1": BenchmarkView(
+                slug="b1",
+                tier="A",
+                privacy=8.0,
+                health_status="ACTIVE",
+                contaminated=False,
+                verification_status="verified",
+            )
+        },
+        models={"m1": ModelView(id="m1", name="M1", open_weight=False, min_vram_gb=None)},
+        scores=[
+            ScoreView(
+                model_id="m1",
+                benchmark_slug="b1",
+                score=50.0,
+                run_type="independent",
+                date="2026-12-01",
+                n_runs=1,
+                verification_status="verified",
+                verification_source="benchmark_owner_reported",
+            ),
+            ScoreView(
+                model_id="m1",
+                benchmark_slug="b1",
+                score=48.0,
+                run_type="vendor_self_report",
+                date="2026-12-01",
+                n_runs=1,
+                verification_status="verified",
+                verification_source="primary_paper_author",
+            ),
+        ],
+    )
+    # Default keeps benchmark_owner_reported (and ranks it above vendor self-report)
+    default_scores, _ = select_scores(view, Scenario(independent_only=False))
+    assert default_scores[("m1", "b1")] == 50.0
+    # Strict independent_only (io1) excludes benchmark_owner_reported
+    io1_scores, _ = select_scores(view, Scenario(independent_only=True))
+    assert ("m1", "b1") not in io1_scores
+

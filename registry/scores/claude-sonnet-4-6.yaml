@@ -72,7 +72,7 @@ records:
   harness_range_pp: null
   metric: Overall Score (%)
   run_type: independent
-  verification_source: independent_replication
+  verification_source: benchmark_owner_reported
   harness: official_leaderboard
   harness_id: cb_owner_r140
   evaluated_at: '2026-04-01'
@@ -96,7 +96,7 @@ records:
   harness_range_pp: null
   metric: Overall Score (%)
   run_type: independent
-  verification_source: independent_replication
+  verification_source: benchmark_owner_reported
   harness: official_leaderboard
   harness_id: cb_owner_r2573
   evaluated_at: '2026-10-01'
@@ -120,7 +120,7 @@ records:
   harness_range_pp: null
   metric: Overall Score (%)
   run_type: independent
-  verification_source: independent_replication
+  verification_source: benchmark_owner_reported
   harness: official_leaderboard
   harness_id: cb_owner_r2998
   evaluated_at: '2026-11-01'

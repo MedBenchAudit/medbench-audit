@@ -341,7 +341,7 @@ records:
   harness_range_pp: null
   metric: Overall Score (%)
   run_type: independent
-  verification_source: independent_replication
+  verification_source: benchmark_owner_reported
   harness: official_leaderboard
   harness_id: cb_codex
   evaluated_at: '2026-04-01'
@@ -365,7 +365,7 @@ records:
   harness_range_pp: null
   metric: Overall Score (%)
   run_type: independent
-  verification_source: independent_replication
+  verification_source: benchmark_owner_reported
   harness: official_leaderboard
   harness_id: cb_owner_r3025
   evaluated_at: '2026-11-01'

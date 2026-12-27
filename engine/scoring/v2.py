@@ -391,7 +391,9 @@ def _select_v2_scores(
             continue
         pair = (rec.model_id, rec.benchmark_slug)
         prio = (
-            1 if rec.verification_source == "independent_replication" else 0,
+            2
+            if rec.verification_source == "independent_replication"
+            else (1 if rec.verification_source == "benchmark_owner_reported" else 0),
             1 if rec.run_type == "independent" else 0,
             1 if rec.verification_status == "verified" else 0,
             rec.evaluated_at,
@@ -400,7 +402,9 @@ def _select_v2_scores(
         )
         prev = best.get(pair)
         if prev is None or prio > (
-            1 if prev.verification_source == "independent_replication" else 0,
+            2
+            if prev.verification_source == "independent_replication"
+            else (1 if prev.verification_source == "benchmark_owner_reported" else 0),
             1 if prev.run_type == "independent" else 0,
             1 if prev.verification_status == "verified" else 0,
             prev.evaluated_at,

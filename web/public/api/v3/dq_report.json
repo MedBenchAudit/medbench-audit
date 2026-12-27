@@ -2,7 +2,7 @@
   "schema_version": 3,
   "engine_version": "4.0.1",
   "generated_at": "2026-12-21",
-  "registry_tree_sha256": "3e5dfe51d13366ff59380b8192c826d3221e8a9e0dd7d354bc74aaf4e35126f7",
+  "registry_tree_sha256": "da2ae858c92c8fbcc4c2fc4d842d6da829848fe71c90c8aab05465ba2d9f3f38",
   "dq_passed": true,
   "table_row_counts": {
     "dim_models": 112,
@@ -960,10 +960,10 @@
       "has_multi_run_variance",
       "has_non_vendor_primary_source"
     ],
-    "spearman_rho": 0.3886,
-    "clean_pool_jaccard": 0.75,
+    "spearman_rho": 0.3301,
+    "clean_pool_jaccard": 0.7188,
     "full_clean_pool_count": 24,
-    "objective_clean_pool_count": 32,
+    "objective_clean_pool_count": 31,
     "benchmarks": [
       {
         "benchmark_slug": "shanghai-medbench-v5",
@@ -981,14 +981,14 @@
       {
         "benchmark_slug": "first-do-noharm",
         "effective_score": 8.8,
-        "objective_score_10": 5.0,
+        "objective_score_10": 3.33,
         "predicates": {
           "has_public_code": false,
           "has_deterministic_or_clinician_verifier": true,
           "has_deidentified_real_ehr": false,
           "is_prospective_or_heldout": true,
           "has_multi_run_variance": false,
-          "has_non_vendor_primary_source": true
+          "has_non_vendor_primary_source": false
         }
       },
       {
@@ -1163,14 +1163,14 @@
       {
         "benchmark_slug": "healthagentbench",
         "effective_score": 8.5,
-        "objective_score_10": 6.67,
+        "objective_score_10": 5.0,
         "predicates": {
           "has_public_code": true,
           "has_deterministic_or_clinician_verifier": true,
           "has_deidentified_real_ehr": false,
           "is_prospective_or_heldout": true,
           "has_multi_run_variance": false,
-          "has_non_vendor_primary_source": true
+          "has_non_vendor_primary_source": false
         }
       },
       {
