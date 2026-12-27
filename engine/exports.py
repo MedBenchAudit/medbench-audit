@@ -444,7 +444,7 @@ def is_graveyard_benchmark(tier: str, health_status: str) -> bool:
 def _write_json(path: Path, payload: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
-    path.write_text(text, encoding="utf-8")
+    path.write_text(text, encoding="utf-8", newline="\n")
 
 
 def _engine_version() -> str:
@@ -484,7 +484,12 @@ def build_audit_lockfile(
     registry: Registry | None,
     compiled: dict[str, Any],
 ) -> dict[str, Any]:
-    """Build deterministic audit-snapshot.lock.json payload across registry YAML files."""
+    """Build deterministic audit-snapshot.lock.json payload across registry YAML files.
+
+    ``registry_tree_sha256`` and ``files`` normalize CRLF to LF and are identical
+    whether ``.git`` is present or absent; ``git_commit`` records ``HEAD`` when
+    inside a Git checkout and ``"unknown"`` otherwise.
+    """
     files: dict[str, str] = {}
     subdirs = (
         "benchmarks",
@@ -1263,7 +1268,7 @@ def write_outputs(
             tier=bench["computed"]["tier"],
             flags=bench["computed"]["veto_flags"],
         )
-        (badges_dir / f"{slug}.svg").write_text(svg, encoding="utf-8")
+        (badges_dir / f"{slug}.svg").write_text(svg, encoding="utf-8", newline="\n")
 
     exports_dir = web_dir / "public" / "exports"
     exports_dir.mkdir(parents=True, exist_ok=True)
@@ -1374,7 +1379,7 @@ def write_outputs(
     (exports_dir / "medbench_audit.bib").write_text(
         "\n\n".join(bib_entries) + ("\n" if bib_entries else ""),
         encoding="utf-8",
-    )
+     newline="\n")
 
     headers_lines = ["/*"]
     if compiled["meta"]["verification"]["unverified_count"] > 0:
@@ -1406,7 +1411,7 @@ def write_outputs(
     )
     (web_dir / "public" / "_headers").write_text(
         "\n".join(headers_lines) + "\n", encoding="utf-8"
-    )
+    , newline="\n")
 
     site_origin = compiled["meta"]["site_url"].rstrip("/")
     lastmod = compiled["meta"]["data_as_of"]
@@ -1439,7 +1444,7 @@ def write_outputs(
         + "\n".join(sitemap_entries)
         + "\n</urlset>\n"
     )
-    (web_dir / "public" / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
+    (web_dir / "public" / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8", newline="\n")
 
     return {
         "benchmarks": len(compiled["benchmarks"]),

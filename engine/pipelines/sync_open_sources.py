@@ -100,7 +100,7 @@ def sync_sources(registry_dir: Path, dry_run: bool = False, timeout: float = 15.
     out_path.write_text(
         yaml.safe_dump(payload, sort_keys=False, allow_unicode=True, width=100),
         encoding="utf-8",
-    )
+     newline="\n")
     print(f"WROTE {len(collected)} draft entries -> {out_path}")
     return 0
 

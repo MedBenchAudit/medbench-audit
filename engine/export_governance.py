@@ -416,7 +416,7 @@ def write_governance_artifacts(
     (v3_dir / "governance_crosswalk.json").write_text(
         json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
-    )
+     newline="\n")
     return payload
 
 

@@ -225,7 +225,7 @@ def write_sprint3_outputs(
     (v3_dir / "irt_rasch.json").write_text(
         json.dumps(irt_payload, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
-    )
+     newline="\n")
 
     # 2. fact_judge_calibration
     judge_rows: list[dict[str, Any]] = []
@@ -487,14 +487,14 @@ def write_sprint3_outputs(
     (v3_dir / "sprint3_telemetry.json").write_text(
         json.dumps(telemetry_summary, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
-    )
+     newline="\n")
     dq_path = v3_dir / "dq_report.json"
     if dq_path.exists():
         dq_obj = json.loads(dq_path.read_text(encoding="utf-8"))
         dq_obj["not_applicable_breakdown"] = na_breakdown
         dq_path.write_text(
             json.dumps(dq_obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-        )
+        , newline="\n")
 
     for tname in (
         "fact_judge_calibration",
@@ -511,7 +511,7 @@ def write_sprint3_outputs(
     (v3_dir / "index.json").write_text(
         json.dumps(index_payload, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
-    )
+     newline="\n")
     return telemetry_summary
 
 
@@ -638,7 +638,7 @@ def write_croissant_v4_and_hf_card(
     (v3_dir / "croissant.json").write_text(
         json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
-    )
+     newline="\n")
 
     docs_dir = repo_root / "docs"
     if docs_dir.exists():
@@ -677,5 +677,7 @@ def write_croissant_v4_and_hf_card(
             "clinical validation, or legal advice.",
             "",
         ]
-        (docs_dir / "hf_dataset_card.md").write_text("\n".join(card_lines), encoding="utf-8")
+        (docs_dir / "hf_dataset_card.md").write_text(
+            "\n".join(card_lines), encoding="utf-8", newline="\n"
+        )
     return manifest

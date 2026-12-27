@@ -1,0 +1,15 @@
+# Enforce LF line endings for deterministic generated outputs across Windows and Linux.
+web/public/**/*.csv text eol=lf
+web/public/**/*.json text eol=lf
+web/public/**/*.svg text eol=lf
+web/public/**/*.md text eol=lf
+web/public/**/*.txt text eol=lf
+web/public/**/*.xml text eol=lf
+web/public/**/*.sql text eol=lf
+web/public/**/*.yml text eol=lf
+web/public/**/*.ipynb text eol=lf
+web/public/**/*.R text eol=lf
+web/public/_headers text eol=lf
+reports/**/*.md text eol=lf
+reports/**/*.json text eol=lf
+reports/**/*.svg text eol=lf
