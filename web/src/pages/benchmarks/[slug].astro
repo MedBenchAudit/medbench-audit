@@ -895,7 +895,15 @@ for (const fm of failureModes) {
                       </span>
                     </div>
                     <div class="text-xs text-[#64748B] dark:text-slate-400">
-                      {r.evaluator_org ?? r.verification_source} · {r.evaluated_at}
+                      {r.evaluator_org ??
+                        ({
+                          independent_replication: 'Independent',
+                          benchmark_owner_reported: 'Benchmark Owner',
+                          primary_paper_author: 'Primary Paper Author',
+                          self_reported_blog: 'Self-Reported',
+                        }[r.verification_source] ??
+                          r.verification_source)}{' '}
+                      · {r.evaluated_at}
                     </div>
                   </td>
                   <td class="tnum px-3 py-2.5 text-right font-bold text-[#0F172A] dark:text-white">

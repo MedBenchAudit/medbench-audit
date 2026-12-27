@@ -10,7 +10,7 @@ deepseek-v4-pro,physicianbench,official_leaderboard,,,1,27.0,,,,,,,https://inclu
 deepseek-v4-pro,physicianbench,other,,,3,18.7,6.0,3,,,,,https://arxiv.org/abs/2605.02240
 gemini-3-1-pro,physicianbench,other,,,3,6.0,3.0,3,,,,,https://arxiv.org/abs/2605.02240
 gemini-3-8-flash,physicianbench,official_leaderboard,,,1,38.0,,,,,,,https://inclusionmed.ai/#/benchmarks/physician
-gemini-4-argon,physicianbench,official_leaderboard,,,1,59.0,,,,,,,https://inclusionmed.ai/#/benchmarks/physician
+gemini-4-argon,physicianbench,official_leaderboard,,,1,59.0,,,,,,,https://web.archive.org/web/20261126004401/https://inclusionmed.ai/#/benchmarks/physician
 glm-5-3-flash,physicianbench,official_leaderboard,,,1,28.0,,,,,,,https://inclusionmed.ai/#/benchmarks/physician
 glm-5-3-flash,meddm-bench,other,,,1,,,,,0.316,,,https://arxiv.org/abs/2612.05872
 glm-5-3,physicianbench,official_leaderboard,,,1,32.0,,,,,,,https://inclusionmed.ai/#/benchmarks/physician

@@ -1,0 +1,13 @@
+schema_version: 2
+dispute_id: disp-2026-007-gemini-4-neon-dayjob
+target_slug: gemini-4-neon
+raised_by: Maintainer (AI-Assisted Self-Audit, 2026-12-27)
+raised_date: '2026-12-27'
+claim: Score record gemini-4-neon / dayjob-healthcare (21.6%) cited arXiv:2610.01306v1 (published 2026-10-01), which predates Gemini 4 Neon's 2026-11-18 release and contains 0 hits for Gemini 4 Neon or 21.6; on live Surge AI DAYJOB, 21.6 is a different model on DAYJOB Accounting.
+primary_evidence_urls:
+- https://arxiv.org/abs/2610.01306
+- https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dayjob-healthcare
+- https://surgehq.ai/benchmarks/dayjob-healthcare
+verdict: accepted_updated
+resolution_summary: Updated gemini-4-neon / dayjob-healthcare from erroneous 21.6 (arXiv:2610.01306v1, OPEN_CC_BY) to verified 47.2% (pass@1 at 95%, $3.1696/task) from Fireworks SII (updated 2026-12-03) and Surge AI live DAYJOB Healthcare board (data-board="healthcare"), reclassified as benchmark_owner_reported under ATTRIBUTED_INDEX_ONLY. Also noted during audit that claude-opus-5-5 / dayjob-healthcare cites arXiv:2610.01306v1 with 25.2 while Table 3 prints 24.7 (queued for follow-up PR).
+verification_status: verified

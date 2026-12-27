@@ -64,13 +64,16 @@ def test_all_active_warehouse_rows_match_exact_yaml_source_and_license() -> None
         for r in f_open
     )
 
-    # Bare-homepage URLs replaced with verified deep routes (0 bare, 43 InclusionMed, 10 MedHELM)
+    # Bare homepages replaced with deep routes (0 bare, 42 live + 1 Wayback InclMed, 10 MedHELM)
     bare_inc = sum(1 for r in fs if ds[r["source_id"]]["source_url"] == "https://inclusionmed.ai/")
     bare_med = sum(1 for r in fs if ds[r["source_id"]]["source_url"] == "https://medhelm.org/")
     deep_inc = sum(
         1
         for r in fs
         if ds[r["source_id"]]["source_url"].startswith("https://inclusionmed.ai/#/benchmarks/")
+        or ds[r["source_id"]]["source_url"].startswith(
+            "https://web.archive.org/web/20261126004401/https://inclusionmed.ai/#/benchmarks/"
+        )
     )
     deep_med = sum(
         1

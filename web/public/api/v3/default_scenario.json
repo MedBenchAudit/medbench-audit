@@ -91,8 +91,8 @@
         "normalized": true
       },
       "dayjob-healthcare": {
-        "mu": 17.78,
-        "sigma": 13.67,
+        "mu": 18.49,
+        "sigma": 14.49,
         "n": 36,
         "normalized": true
       },
@@ -277,9 +277,9 @@
         "normalized": true
       }
     },
-    "mu_clean_bar": 54.07,
+    "mu_clean_bar": 54.1,
     "median_boost_pp": 37.42,
-    "spearman_raw_vs_adjusted": 0.3909,
+    "spearman_raw_vs_adjusted": 0.4124,
     "graph_connected": true,
     "disconnected_components": [],
     "partial_coverage_models": [
@@ -602,7 +602,7 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 49.65,
-        "adjusted_index": 68.73,
+        "adjusted_index": 68.76,
         "adjusted_ci": [
           59.9,
           81.8
@@ -640,20 +640,20 @@
           "mlcr-aa"
         ],
         "raw_unfiltered_mean": 58.88,
-        "adjusted_index": 67.25,
+        "adjusted_index": 67.07,
         "adjusted_ci": [
           59.5,
-          75.5
+          75.0
         ],
         "raw_clean_mean": 58.88,
         "raw_clean_ci": [
           41.6,
           76.7
         ],
-        "raw_rank": 27,
+        "raw_rank": 28,
         "adjusted_rank": 2,
-        "raw_clean_rank": 13,
-        "rank_shift_adjusted": 25,
+        "raw_clean_rank": 14,
+        "rank_shift_adjusted": 26,
         "rank_shift_raw_clean": 14,
         "exposed_mean": null,
         "clean_mean": 58.88,
@@ -679,23 +679,63 @@
           "realm-pathology"
         ],
         "raw_unfiltered_mean": 58.39,
-        "adjusted_index": 66.84,
+        "adjusted_index": 66.71,
         "adjusted_ci": [
           59.1,
-          75.0
+          74.5
         ],
         "raw_clean_mean": 58.39,
         "raw_clean_ci": [
           47.3,
           69.5
         ],
-        "raw_rank": 31,
+        "raw_rank": 32,
         "adjusted_rank": 3,
-        "raw_clean_rank": 18,
-        "rank_shift_adjusted": 28,
+        "raw_clean_rank": 19,
+        "rank_shift_adjusted": 29,
         "rank_shift_raw_clean": 13,
         "exposed_mean": null,
         "clean_mean": 58.39,
+        "exam_maxxing_boost_pp": null,
+        "cohort_relative_boost_pp": null,
+        "exam_signal": null,
+        "pairwise_win_rate_scores": {},
+        "includes_unverified": false
+      },
+      {
+        "model_id": "gemini-4-neon",
+        "name": "Gemini 4 Neon",
+        "open_weight": false,
+        "min_vram_gb": null,
+        "k_clean": 6,
+        "k_exposed": 0,
+        "eligible": true,
+        "clean_benchmarks": [
+          "apex-1-gp",
+          "dayjob-healthcare",
+          "healthbench",
+          "healthbench-professional",
+          "mlcr-aa",
+          "realm-pathology"
+        ],
+        "raw_unfiltered_mean": 60.36,
+        "adjusted_index": 66.1,
+        "adjusted_ci": [
+          59.8,
+          74.0
+        ],
+        "raw_clean_mean": 60.36,
+        "raw_clean_ci": [
+          47.2,
+          73.2
+        ],
+        "raw_rank": 20,
+        "adjusted_rank": 4,
+        "raw_clean_rank": 11,
+        "rank_shift_adjusted": 16,
+        "rank_shift_raw_clean": 9,
+        "exposed_mean": null,
+        "clean_mean": 60.36,
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
@@ -716,10 +756,10 @@
           "medhelm"
         ],
         "raw_unfiltered_mean": 54.17,
-        "adjusted_index": 62.73,
+        "adjusted_index": 62.51,
         "adjusted_ci": [
-          58.3,
-          65.4
+          57.6,
+          65.5
         ],
         "raw_clean_mean": 54.17,
         "raw_clean_ci": [
@@ -727,9 +767,9 @@
           74.5
         ],
         "raw_rank": 45,
-        "adjusted_rank": 4,
+        "adjusted_rank": 5,
         "raw_clean_rank": 36,
-        "rank_shift_adjusted": 41,
+        "rank_shift_adjusted": 40,
         "rank_shift_raw_clean": 9,
         "exposed_mean": null,
         "clean_mean": 48.25,
@@ -769,7 +809,7 @@
           "whbench"
         ],
         "raw_unfiltered_mean": 63.77,
-        "adjusted_index": 62.23,
+        "adjusted_index": 62.21,
         "adjusted_ci": [
           58.8,
           66.2
@@ -780,10 +820,10 @@
           69.6
         ],
         "raw_rank": 12,
-        "adjusted_rank": 5,
-        "raw_clean_rank": 17,
-        "rank_shift_adjusted": 7,
-        "rank_shift_raw_clean": -5,
+        "adjusted_rank": 6,
+        "raw_clean_rank": 18,
+        "rank_shift_adjusted": 6,
+        "rank_shift_raw_clean": -6,
         "exposed_mean": 97.75,
         "clean_mean": 57.69,
         "exam_maxxing_boost_pp": 40.06,
@@ -815,19 +855,19 @@
           "realm-pathology"
         ],
         "raw_unfiltered_mean": 58.25,
-        "adjusted_index": 62.19,
+        "adjusted_index": 62.15,
         "adjusted_ci": [
           55.8,
-          68.9
+          68.8
         ],
         "raw_clean_mean": 58.25,
         "raw_clean_ci": [
           41.6,
           74.3
         ],
-        "raw_rank": 32,
-        "adjusted_rank": 6,
-        "raw_clean_rank": 19,
+        "raw_rank": 33,
+        "adjusted_rank": 7,
+        "raw_clean_rank": 20,
         "rank_shift_adjusted": 26,
         "rank_shift_raw_clean": 13,
         "exposed_mean": null,
@@ -859,10 +899,10 @@
           "realm-pathology"
         ],
         "raw_unfiltered_mean": 68.77,
-        "adjusted_index": 62.12,
+        "adjusted_index": 62.08,
         "adjusted_ci": [
           59.6,
-          65.0
+          64.9
         ],
         "raw_clean_mean": 63.6,
         "raw_clean_ci": [
@@ -870,9 +910,9 @@
           74.3
         ],
         "raw_rank": 2,
-        "adjusted_rank": 7,
+        "adjusted_rank": 8,
         "raw_clean_rank": 5,
-        "rank_shift_adjusted": -5,
+        "rank_shift_adjusted": -6,
         "rank_shift_raw_clean": -3,
         "exposed_mean": 94.6,
         "clean_mean": 63.6,
@@ -904,7 +944,7 @@
           "realm-pathology"
         ],
         "raw_unfiltered_mean": 62.45,
-        "adjusted_index": 61.74,
+        "adjusted_index": 61.7,
         "adjusted_ci": [
           57.3,
           67.3
@@ -915,9 +955,9 @@
           75.8
         ],
         "raw_rank": 15,
-        "adjusted_rank": 8,
+        "adjusted_rank": 9,
         "raw_clean_rank": 7,
-        "rank_shift_adjusted": 7,
+        "rank_shift_adjusted": 6,
         "rank_shift_raw_clean": 8,
         "exposed_mean": null,
         "clean_mean": 62.45,
@@ -951,7 +991,7 @@
           "realm-pathology"
         ],
         "raw_unfiltered_mean": 64.22,
-        "adjusted_index": 61.64,
+        "adjusted_index": 61.62,
         "adjusted_ci": [
           56.1,
           67.6
@@ -962,52 +1002,12 @@
           75.1
         ],
         "raw_rank": 8,
-        "adjusted_rank": 9,
+        "adjusted_rank": 10,
         "raw_clean_rank": 3,
-        "rank_shift_adjusted": -1,
+        "rank_shift_adjusted": -2,
         "rank_shift_raw_clean": 5,
         "exposed_mean": null,
         "clean_mean": 64.22,
-        "exam_maxxing_boost_pp": null,
-        "cohort_relative_boost_pp": null,
-        "exam_signal": null,
-        "pairwise_win_rate_scores": {},
-        "includes_unverified": false
-      },
-      {
-        "model_id": "gemini-4-neon",
-        "name": "Gemini 4 Neon",
-        "open_weight": false,
-        "min_vram_gb": null,
-        "k_clean": 6,
-        "k_exposed": 0,
-        "eligible": true,
-        "clean_benchmarks": [
-          "apex-1-gp",
-          "dayjob-healthcare",
-          "healthbench",
-          "healthbench-professional",
-          "mlcr-aa",
-          "realm-pathology"
-        ],
-        "raw_unfiltered_mean": 56.09,
-        "adjusted_index": 61.46,
-        "adjusted_ci": [
-          58.6,
-          65.1
-        ],
-        "raw_clean_mean": 56.09,
-        "raw_clean_ci": [
-          38.8,
-          73.2
-        ],
-        "raw_rank": 38,
-        "adjusted_rank": 10,
-        "raw_clean_rank": 28,
-        "rank_shift_adjusted": 28,
-        "rank_shift_raw_clean": 10,
-        "exposed_mean": null,
-        "clean_mean": 56.09,
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
@@ -1033,9 +1033,9 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 61.47,
-        "adjusted_index": 60.05,
+        "adjusted_index": 60.08,
         "adjusted_ci": [
-          56.1,
+          56.2,
           64.3
         ],
         "raw_clean_mean": 61.47,
@@ -1075,7 +1075,7 @@
           "rcm-bench-1"
         ],
         "raw_unfiltered_mean": 64.83,
-        "adjusted_index": 58.55,
+        "adjusted_index": 58.58,
         "adjusted_ci": [
           55.2,
           62.2
@@ -1087,9 +1087,9 @@
         ],
         "raw_rank": 7,
         "adjusted_rank": 12,
-        "raw_clean_rank": 11,
+        "raw_clean_rank": 12,
         "rank_shift_adjusted": -5,
-        "rank_shift_raw_clean": -4,
+        "rank_shift_raw_clean": -5,
         "exposed_mean": 81.2,
         "clean_mean": 59.35,
         "exam_maxxing_boost_pp": 21.84,
@@ -1117,7 +1117,7 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 58.63,
-        "adjusted_index": 58.5,
+        "adjusted_index": 58.53,
         "adjusted_ci": [
           54.2,
           62.9
@@ -1127,10 +1127,10 @@
           44.6,
           72.0
         ],
-        "raw_rank": 28,
+        "raw_rank": 29,
         "adjusted_rank": 13,
-        "raw_clean_rank": 14,
-        "rank_shift_adjusted": 15,
+        "raw_clean_rank": 15,
+        "rank_shift_adjusted": 16,
         "rank_shift_raw_clean": 14,
         "exposed_mean": null,
         "clean_mean": 58.63,
@@ -1157,9 +1157,9 @@
           "realm-pathology"
         ],
         "raw_unfiltered_mean": 58.56,
-        "adjusted_index": 58.46,
+        "adjusted_index": 58.36,
         "adjusted_ci": [
-          54.4,
+          54.5,
           61.7
         ],
         "raw_clean_mean": 58.56,
@@ -1167,10 +1167,10 @@
           36.4,
           78.8
         ],
-        "raw_rank": 30,
+        "raw_rank": 31,
         "adjusted_rank": 14,
-        "raw_clean_rank": 15,
-        "rank_shift_adjusted": 16,
+        "raw_clean_rank": 16,
+        "rank_shift_adjusted": 17,
         "rank_shift_raw_clean": 15,
         "exposed_mean": null,
         "clean_mean": 58.56,
@@ -1207,7 +1207,7 @@
           "whbench"
         ],
         "raw_unfiltered_mean": 62.84,
-        "adjusted_index": 58.03,
+        "adjusted_index": 58.01,
         "adjusted_ci": [
           55.0,
           61.2
@@ -1219,9 +1219,9 @@
         ],
         "raw_rank": 14,
         "adjusted_rank": 15,
-        "raw_clean_rank": 25,
+        "raw_clean_rank": 26,
         "rank_shift_adjusted": -1,
-        "rank_shift_raw_clean": -11,
+        "rank_shift_raw_clean": -12,
         "exposed_mean": 97.7,
         "clean_mean": 56.05,
         "exam_maxxing_boost_pp": 41.65,
@@ -1246,20 +1246,20 @@
           "mlcr-aa"
         ],
         "raw_unfiltered_mean": 56.41,
-        "adjusted_index": 57.66,
+        "adjusted_index": 57.69,
         "adjusted_ci": [
-          54.8,
-          60.1
+          54.9,
+          60.2
         ],
         "raw_clean_mean": 56.41,
         "raw_clean_ci": [
           33.9,
           88.7
         ],
-        "raw_rank": 36,
+        "raw_rank": 37,
         "adjusted_rank": 16,
-        "raw_clean_rank": 26,
-        "rank_shift_adjusted": 20,
+        "raw_clean_rank": 27,
+        "rank_shift_adjusted": 21,
         "rank_shift_raw_clean": 10,
         "exposed_mean": null,
         "clean_mean": 56.41,
@@ -1296,10 +1296,10 @@
           "whbench"
         ],
         "raw_unfiltered_mean": 55.92,
-        "adjusted_index": 57.45,
+        "adjusted_index": 57.43,
         "adjusted_ci": [
           53.5,
-          61.5
+          61.4
         ],
         "raw_clean_mean": 55.92,
         "raw_clean_ci": [
@@ -1320,37 +1320,38 @@
         "includes_unverified": false
       },
       {
-        "model_id": "muse-spark-1-2",
-        "name": "Muse Spark 1.2",
+        "model_id": "claude-sonnet-4-6",
+        "name": "Claude Sonnet 4.6",
         "open_weight": false,
         "min_vram_gb": null,
-        "k_clean": 4,
-        "k_exposed": 0,
+        "k_clean": 5,
+        "k_exposed": 1,
         "eligible": true,
         "clean_benchmarks": [
           "apex-1-gp",
-          "dayjob-healthcare",
-          "medcode",
-          "medscribe"
+          "chi-bench",
+          "medagentbench-v2",
+          "physicianbench",
+          "rcm-bench-1"
         ],
-        "raw_unfiltered_mean": 56.1,
-        "adjusted_index": 57.32,
+        "raw_unfiltered_mean": 61.24,
+        "adjusted_index": 57.33,
         "adjusted_ci": [
-          48.3,
-          65.7
+          51.6,
+          62.9
         ],
-        "raw_clean_mean": 56.1,
+        "raw_clean_mean": 55.1,
         "raw_clean_ci": [
-          25.6,
-          83.1
+          32.4,
+          77.1
         ],
-        "raw_rank": 37,
+        "raw_rank": 17,
         "adjusted_rank": 18,
-        "raw_clean_rank": 27,
-        "rank_shift_adjusted": 19,
-        "rank_shift_raw_clean": 10,
-        "exposed_mean": null,
-        "clean_mean": 56.1,
+        "raw_clean_rank": 33,
+        "rank_shift_adjusted": -1,
+        "rank_shift_raw_clean": -16,
+        "exposed_mean": 91.9,
+        "clean_mean": 55.1,
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
@@ -1375,20 +1376,20 @@
           "realm-pathology"
         ],
         "raw_unfiltered_mean": 57.67,
-        "adjusted_index": 57.31,
+        "adjusted_index": 57.23,
         "adjusted_ci": [
           52.0,
-          64.6
+          64.3
         ],
         "raw_clean_mean": 57.67,
         "raw_clean_ci": [
           45.7,
           69.8
         ],
-        "raw_rank": 35,
+        "raw_rank": 36,
         "adjusted_rank": 19,
-        "raw_clean_rank": 24,
-        "rank_shift_adjusted": 16,
+        "raw_clean_rank": 25,
+        "rank_shift_adjusted": 17,
         "rank_shift_raw_clean": 11,
         "exposed_mean": null,
         "clean_mean": 57.67,
@@ -1399,47 +1400,8 @@
         "includes_unverified": false
       },
       {
-        "model_id": "claude-sonnet-4-6",
-        "name": "Claude Sonnet 4.6",
-        "open_weight": false,
-        "min_vram_gb": null,
-        "k_clean": 5,
-        "k_exposed": 1,
-        "eligible": true,
-        "clean_benchmarks": [
-          "apex-1-gp",
-          "chi-bench",
-          "medagentbench-v2",
-          "physicianbench",
-          "rcm-bench-1"
-        ],
-        "raw_unfiltered_mean": 61.24,
-        "adjusted_index": 57.3,
-        "adjusted_ci": [
-          51.6,
-          62.9
-        ],
-        "raw_clean_mean": 55.1,
-        "raw_clean_ci": [
-          32.4,
-          77.1
-        ],
-        "raw_rank": 17,
-        "adjusted_rank": 20,
-        "raw_clean_rank": 33,
-        "rank_shift_adjusted": -3,
-        "rank_shift_raw_clean": -16,
-        "exposed_mean": 91.9,
-        "clean_mean": 55.1,
-        "exam_maxxing_boost_pp": null,
-        "cohort_relative_boost_pp": null,
-        "exam_signal": null,
-        "pairwise_win_rate_scores": {},
-        "includes_unverified": false
-      },
-      {
-        "model_id": "qwen4-max",
-        "name": "Qwen4 Max",
+        "model_id": "muse-spark-1-2",
+        "name": "Muse Spark 1.2",
         "open_weight": false,
         "min_vram_gb": null,
         "k_clean": 4,
@@ -1448,27 +1410,27 @@
         "clean_benchmarks": [
           "apex-1-gp",
           "dayjob-healthcare",
-          "healthbench-professional",
-          "mlcr-aa"
+          "medcode",
+          "medscribe"
         ],
-        "raw_unfiltered_mean": 43.76,
-        "adjusted_index": 57.11,
+        "raw_unfiltered_mean": 56.1,
+        "adjusted_index": 57.17,
         "adjusted_ci": [
-          50.1,
-          61.4
+          47.7,
+          65.7
         ],
-        "raw_clean_mean": 43.76,
+        "raw_clean_mean": 56.1,
         "raw_clean_ci": [
-          23.2,
-          65.6
+          25.6,
+          83.1
         ],
-        "raw_rank": 61,
-        "adjusted_rank": 21,
-        "raw_clean_rank": 59,
-        "rank_shift_adjusted": 40,
-        "rank_shift_raw_clean": 2,
+        "raw_rank": 38,
+        "adjusted_rank": 20,
+        "raw_clean_rank": 28,
+        "rank_shift_adjusted": 18,
+        "rank_shift_raw_clean": 10,
         "exposed_mean": null,
-        "clean_mean": 43.76,
+        "clean_mean": 56.1,
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
@@ -1492,9 +1454,9 @@
           "rcm-bench-1"
         ],
         "raw_unfiltered_mean": 63.82,
-        "adjusted_index": 56.95,
+        "adjusted_index": 56.98,
         "adjusted_ci": [
-          54.0,
+          54.1,
           59.6
         ],
         "raw_clean_mean": 63.82,
@@ -1503,12 +1465,50 @@
           79.0
         ],
         "raw_rank": 11,
-        "adjusted_rank": 22,
+        "adjusted_rank": 21,
         "raw_clean_rank": 4,
-        "rank_shift_adjusted": -11,
+        "rank_shift_adjusted": -10,
         "rank_shift_raw_clean": 7,
         "exposed_mean": null,
         "clean_mean": 63.82,
+        "exam_maxxing_boost_pp": null,
+        "cohort_relative_boost_pp": null,
+        "exam_signal": null,
+        "pairwise_win_rate_scores": {},
+        "includes_unverified": false
+      },
+      {
+        "model_id": "qwen4-max",
+        "name": "Qwen4 Max",
+        "open_weight": false,
+        "min_vram_gb": null,
+        "k_clean": 4,
+        "k_exposed": 0,
+        "eligible": true,
+        "clean_benchmarks": [
+          "apex-1-gp",
+          "dayjob-healthcare",
+          "healthbench-professional",
+          "mlcr-aa"
+        ],
+        "raw_unfiltered_mean": 43.76,
+        "adjusted_index": 56.94,
+        "adjusted_ci": [
+          49.9,
+          61.2
+        ],
+        "raw_clean_mean": 43.76,
+        "raw_clean_ci": [
+          23.2,
+          65.6
+        ],
+        "raw_rank": 61,
+        "adjusted_rank": 22,
+        "raw_clean_rank": 59,
+        "rank_shift_adjusted": 39,
+        "rank_shift_raw_clean": 2,
+        "exposed_mean": null,
+        "clean_mean": 43.76,
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
@@ -1529,7 +1529,7 @@
           "whbench"
         ],
         "raw_unfiltered_mean": 65.98,
-        "adjusted_index": 56.79,
+        "adjusted_index": 56.81,
         "adjusted_ci": [
           53.8,
           60.5
@@ -1569,7 +1569,7 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 52.9,
-        "adjusted_index": 56.75,
+        "adjusted_index": 56.78,
         "adjusted_ci": [
           52.9,
           60.8
@@ -1611,9 +1611,9 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 50.61,
-        "adjusted_index": 56.37,
+        "adjusted_index": 56.31,
         "adjusted_ci": [
-          52.7,
+          52.6,
           60.5
         ],
         "raw_clean_mean": 50.61,
@@ -1653,9 +1653,9 @@
           "shanghai-medbench-v4"
         ],
         "raw_unfiltered_mean": 61.05,
-        "adjusted_index": 56.26,
+        "adjusted_index": 56.29,
         "adjusted_ci": [
-          51.3,
+          51.4,
           62.3
         ],
         "raw_clean_mean": 58.53,
@@ -1665,9 +1665,9 @@
         ],
         "raw_rank": 18,
         "adjusted_rank": 26,
-        "raw_clean_rank": 16,
+        "raw_clean_rank": 17,
         "rank_shift_adjusted": -8,
-        "rank_shift_raw_clean": 2,
+        "rank_shift_raw_clean": 1,
         "exposed_mean": 96.05,
         "clean_mean": 56.85,
         "exam_maxxing_boost_pp": null,
@@ -1697,10 +1697,10 @@
           "whbench"
         ],
         "raw_unfiltered_mean": 55.92,
-        "adjusted_index": 56.15,
+        "adjusted_index": 56.08,
         "adjusted_ci": [
-          48.3,
-          63.4
+          48.2,
+          63.2
         ],
         "raw_clean_mean": 55.92,
         "raw_clean_ci": [
@@ -1736,7 +1736,7 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 64.2,
-        "adjusted_index": 55.81,
+        "adjusted_index": 55.84,
         "adjusted_ci": [
           50.0,
           62.1
@@ -1748,9 +1748,9 @@
         ],
         "raw_rank": 9,
         "adjusted_rank": 28,
-        "raw_clean_rank": 21,
+        "raw_clean_rank": 22,
         "rank_shift_adjusted": -19,
-        "rank_shift_raw_clean": -12,
+        "rank_shift_raw_clean": -13,
         "exposed_mean": 95.55,
         "clean_mean": 58.06,
         "exam_maxxing_boost_pp": null,
@@ -1780,9 +1780,9 @@
           "whbench"
         ],
         "raw_unfiltered_mean": 53.6,
-        "adjusted_index": 55.61,
+        "adjusted_index": 55.57,
         "adjusted_ci": [
-          52.2,
+          52.1,
           59.2
         ],
         "raw_clean_mean": 51.2,
@@ -1817,10 +1817,10 @@
           "medscribe"
         ],
         "raw_unfiltered_mean": 64.95,
-        "adjusted_index": 54.48,
+        "adjusted_index": 54.51,
         "adjusted_ci": [
-          52.2,
-          57.3
+          52.3,
+          57.4
         ],
         "raw_clean_mean": 64.95,
         "raw_clean_ci": [
@@ -1834,50 +1834,6 @@
         "rank_shift_raw_clean": 4,
         "exposed_mean": null,
         "clean_mean": 64.95,
-        "exam_maxxing_boost_pp": null,
-        "cohort_relative_boost_pp": null,
-        "exam_signal": null,
-        "pairwise_win_rate_scores": {},
-        "includes_unverified": false
-      },
-      {
-        "model_id": "kimi-k3",
-        "name": "Kimi K3",
-        "open_weight": true,
-        "min_vram_gb": null,
-        "k_clean": 10,
-        "k_exposed": 0,
-        "eligible": true,
-        "clean_benchmarks": [
-          "apex-1-gp",
-          "bedside-bench",
-          "chi-bench",
-          "dayjob-healthcare",
-          "first-do-noharm",
-          "healthbench-professional",
-          "medagentbench-v2",
-          "medcode",
-          "medscribe",
-          "physicianbench"
-        ],
-        "raw_unfiltered_mean": 53.54,
-        "adjusted_index": 54.44,
-        "adjusted_ci": [
-          50.9,
-          57.5
-        ],
-        "raw_clean_mean": 53.54,
-        "raw_clean_ci": [
-          36.6,
-          68.6
-        ],
-        "raw_rank": 47,
-        "adjusted_rank": 31,
-        "raw_clean_rank": 37,
-        "rank_shift_adjusted": 16,
-        "rank_shift_raw_clean": 10,
-        "exposed_mean": null,
-        "clean_mean": 53.54,
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
@@ -1908,9 +1864,9 @@
           "whbench"
         ],
         "raw_unfiltered_mean": 59.1,
-        "adjusted_index": 54.39,
+        "adjusted_index": 54.42,
         "adjusted_ci": [
-          50.8,
+          50.9,
           59.4
         ],
         "raw_clean_mean": 59.1,
@@ -1918,13 +1874,57 @@
           47.0,
           71.4
         ],
-        "raw_rank": 25,
-        "adjusted_rank": 32,
-        "raw_clean_rank": 12,
-        "rank_shift_adjusted": -7,
+        "raw_rank": 26,
+        "adjusted_rank": 31,
+        "raw_clean_rank": 13,
+        "rank_shift_adjusted": -5,
         "rank_shift_raw_clean": 13,
         "exposed_mean": null,
         "clean_mean": 59.1,
+        "exam_maxxing_boost_pp": null,
+        "cohort_relative_boost_pp": null,
+        "exam_signal": null,
+        "pairwise_win_rate_scores": {},
+        "includes_unverified": false
+      },
+      {
+        "model_id": "kimi-k3",
+        "name": "Kimi K3",
+        "open_weight": true,
+        "min_vram_gb": null,
+        "k_clean": 10,
+        "k_exposed": 0,
+        "eligible": true,
+        "clean_benchmarks": [
+          "apex-1-gp",
+          "bedside-bench",
+          "chi-bench",
+          "dayjob-healthcare",
+          "first-do-noharm",
+          "healthbench-professional",
+          "medagentbench-v2",
+          "medcode",
+          "medscribe",
+          "physicianbench"
+        ],
+        "raw_unfiltered_mean": 53.54,
+        "adjusted_index": 54.4,
+        "adjusted_ci": [
+          50.7,
+          57.5
+        ],
+        "raw_clean_mean": 53.54,
+        "raw_clean_ci": [
+          36.6,
+          68.6
+        ],
+        "raw_rank": 47,
+        "adjusted_rank": 32,
+        "raw_clean_rank": 37,
+        "rank_shift_adjusted": 15,
+        "rank_shift_raw_clean": 10,
+        "exposed_mean": null,
+        "clean_mean": 53.54,
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
@@ -1954,9 +1954,9 @@
           "rcm-bench-1"
         ],
         "raw_unfiltered_mean": 55.61,
-        "adjusted_index": 54.36,
+        "adjusted_index": 54.32,
         "adjusted_ci": [
-          50.3,
+          50.1,
           57.7
         ],
         "raw_clean_mean": 55.61,
@@ -2002,7 +2002,7 @@
           "whbench"
         ],
         "raw_unfiltered_mean": 49.68,
-        "adjusted_index": 53.93,
+        "adjusted_index": 53.9,
         "adjusted_ci": [
           47.9,
           58.8
@@ -2041,9 +2041,9 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 63.94,
-        "adjusted_index": 53.78,
+        "adjusted_index": 53.81,
         "adjusted_ci": [
-          48.0,
+          48.1,
           59.4
         ],
         "raw_clean_mean": 56.07,
@@ -2079,10 +2079,10 @@
           "medscribe"
         ],
         "raw_unfiltered_mean": 69.3,
-        "adjusted_index": 53.48,
+        "adjusted_index": 53.51,
         "adjusted_ci": [
           48.6,
-          58.5
+          58.6
         ],
         "raw_clean_mean": 60.76,
         "raw_clean_ci": [
@@ -2122,7 +2122,7 @@
           "whbench"
         ],
         "raw_unfiltered_mean": 58.2,
-        "adjusted_index": 53.47,
+        "adjusted_index": 53.5,
         "adjusted_ci": [
           45.5,
           59.9
@@ -2132,10 +2132,10 @@
           38.2,
           77.1
         ],
-        "raw_rank": 33,
+        "raw_rank": 34,
         "adjusted_rank": 37,
-        "raw_clean_rank": 20,
-        "rank_shift_adjusted": -4,
+        "raw_clean_rank": 21,
+        "rank_shift_adjusted": -3,
         "rank_shift_raw_clean": 13,
         "exposed_mean": null,
         "clean_mean": 59.26,
@@ -2162,7 +2162,7 @@
           "medscribe"
         ],
         "raw_unfiltered_mean": 68.21,
-        "adjusted_index": 53.4,
+        "adjusted_index": 53.43,
         "adjusted_ci": [
           47.1,
           62.8
@@ -2206,10 +2206,10 @@
           "rcm-bench-1"
         ],
         "raw_unfiltered_mean": 53.13,
-        "adjusted_index": 53.2,
+        "adjusted_index": 53.15,
         "adjusted_ci": [
-          48.8,
-          56.7
+          48.6,
+          56.8
         ],
         "raw_clean_mean": 53.13,
         "raw_clean_ci": [
@@ -2251,9 +2251,9 @@
           "rcm-bench-1"
         ],
         "raw_unfiltered_mean": 60.1,
-        "adjusted_index": 52.64,
+        "adjusted_index": 52.6,
         "adjusted_ci": [
-          47.2,
+          47.0,
           57.1
         ],
         "raw_clean_mean": 50.88,
@@ -2261,11 +2261,11 @@
           33.6,
           68.0
         ],
-        "raw_rank": 21,
+        "raw_rank": 22,
         "adjusted_rank": 40,
         "raw_clean_rank": 45,
-        "rank_shift_adjusted": -19,
-        "rank_shift_raw_clean": -24,
+        "rank_shift_adjusted": -18,
+        "rank_shift_raw_clean": -23,
         "exposed_mean": 97.65,
         "clean_mean": 49.38,
         "exam_maxxing_boost_pp": 48.27,
@@ -2291,10 +2291,10 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 53.07,
-        "adjusted_index": 52.4,
+        "adjusted_index": 52.43,
         "adjusted_ci": [
           42.1,
-          63.1
+          63.2
         ],
         "raw_clean_mean": 53.07,
         "raw_clean_ci": [
@@ -2308,6 +2308,43 @@
         "rank_shift_raw_clean": 10,
         "exposed_mean": null,
         "clean_mean": 53.07,
+        "exam_maxxing_boost_pp": null,
+        "cohort_relative_boost_pp": null,
+        "exam_signal": null,
+        "pairwise_win_rate_scores": {},
+        "includes_unverified": false
+      },
+      {
+        "model_id": "qwen3-235b-a22b",
+        "name": "Qwen3-235B-A22B",
+        "open_weight": true,
+        "min_vram_gb": null,
+        "k_clean": 3,
+        "k_exposed": 0,
+        "eligible": true,
+        "clean_benchmarks": [
+          "agentehr",
+          "healthbench",
+          "patientagentbench"
+        ],
+        "raw_unfiltered_mean": 49.12,
+        "adjusted_index": 52.3,
+        "adjusted_ci": [
+          46.3,
+          57.0
+        ],
+        "raw_clean_mean": 49.12,
+        "raw_clean_ci": [
+          24.5,
+          68.0
+        ],
+        "raw_rank": 56,
+        "adjusted_rank": 42,
+        "raw_clean_rank": 50,
+        "rank_shift_adjusted": 14,
+        "rank_shift_raw_clean": 6,
+        "exposed_mean": null,
+        "clean_mean": 49.12,
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
@@ -2337,9 +2374,9 @@
           "whbench"
         ],
         "raw_unfiltered_mean": 54.43,
-        "adjusted_index": 52.32,
+        "adjusted_index": 52.29,
         "adjusted_ci": [
-          48.9,
+          48.8,
           54.9
         ],
         "raw_clean_mean": 54.43,
@@ -2348,49 +2385,12 @@
           70.2
         ],
         "raw_rank": 44,
-        "adjusted_rank": 42,
+        "adjusted_rank": 43,
         "raw_clean_rank": 35,
-        "rank_shift_adjusted": 2,
+        "rank_shift_adjusted": 1,
         "rank_shift_raw_clean": 9,
         "exposed_mean": null,
         "clean_mean": 54.43,
-        "exam_maxxing_boost_pp": null,
-        "cohort_relative_boost_pp": null,
-        "exam_signal": null,
-        "pairwise_win_rate_scores": {},
-        "includes_unverified": false
-      },
-      {
-        "model_id": "qwen3-235b-a22b",
-        "name": "Qwen3-235B-A22B",
-        "open_weight": true,
-        "min_vram_gb": null,
-        "k_clean": 3,
-        "k_exposed": 0,
-        "eligible": true,
-        "clean_benchmarks": [
-          "agentehr",
-          "healthbench",
-          "patientagentbench"
-        ],
-        "raw_unfiltered_mean": 49.12,
-        "adjusted_index": 52.27,
-        "adjusted_ci": [
-          46.3,
-          57.0
-        ],
-        "raw_clean_mean": 49.12,
-        "raw_clean_ci": [
-          24.5,
-          68.0
-        ],
-        "raw_rank": 56,
-        "adjusted_rank": 43,
-        "raw_clean_rank": 50,
-        "rank_shift_adjusted": 13,
-        "rank_shift_raw_clean": 6,
-        "exposed_mean": null,
-        "clean_mean": 49.12,
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
@@ -2411,9 +2411,9 @@
           "medscribe"
         ],
         "raw_unfiltered_mean": 62.86,
-        "adjusted_index": 52.26,
+        "adjusted_index": 52.29,
         "adjusted_ci": [
-          49.3,
+          49.4,
           57.0
         ],
         "raw_clean_mean": 62.86,
@@ -2431,46 +2431,6 @@
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
-        "pairwise_win_rate_scores": {},
-        "includes_unverified": false
-      },
-      {
-        "model_id": "gpt-6-2-sol",
-        "name": "GPT-6.2 Sol",
-        "open_weight": false,
-        "min_vram_gb": null,
-        "k_clean": 6,
-        "k_exposed": 3,
-        "eligible": true,
-        "clean_benchmarks": [
-          "apex-1-gp",
-          "dayjob-healthcare",
-          "healthbench",
-          "healthbench-professional",
-          "mlcr-aa",
-          "rcm-bench-1"
-        ],
-        "raw_unfiltered_mean": 65.6,
-        "adjusted_index": 52.13,
-        "adjusted_ci": [
-          46.6,
-          58.5
-        ],
-        "raw_clean_mean": 49.3,
-        "raw_clean_ci": [
-          33.7,
-          64.5
-        ],
-        "raw_rank": 5,
-        "adjusted_rank": 45,
-        "raw_clean_rank": 49,
-        "rank_shift_adjusted": -40,
-        "rank_shift_raw_clean": -44,
-        "exposed_mean": 90.09,
-        "clean_mean": 49.3,
-        "exam_maxxing_boost_pp": 40.79,
-        "cohort_relative_boost_pp": 3.37,
-        "exam_signal": "normal",
         "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
@@ -2494,7 +2454,7 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 60.12,
-        "adjusted_index": 52.11,
+        "adjusted_index": 52.14,
         "adjusted_ci": [
           48.7,
           55.8
@@ -2504,11 +2464,11 @@
           38.6,
           65.0
         ],
-        "raw_rank": 20,
-        "adjusted_rank": 46,
+        "raw_rank": 21,
+        "adjusted_rank": 45,
         "raw_clean_rank": 42,
-        "rank_shift_adjusted": -26,
-        "rank_shift_raw_clean": -22,
+        "rank_shift_adjusted": -24,
+        "rank_shift_raw_clean": -21,
         "exposed_mean": 85.99,
         "clean_mean": 53.02,
         "exam_maxxing_boost_pp": 32.98,
@@ -2517,6 +2477,46 @@
         "pairwise_win_rate_scores": {
           "medhelm": 43.4
         },
+        "includes_unverified": false
+      },
+      {
+        "model_id": "gpt-6-2-sol",
+        "name": "GPT-6.2 Sol",
+        "open_weight": false,
+        "min_vram_gb": null,
+        "k_clean": 6,
+        "k_exposed": 3,
+        "eligible": true,
+        "clean_benchmarks": [
+          "apex-1-gp",
+          "dayjob-healthcare",
+          "healthbench",
+          "healthbench-professional",
+          "mlcr-aa",
+          "rcm-bench-1"
+        ],
+        "raw_unfiltered_mean": 65.6,
+        "adjusted_index": 52.03,
+        "adjusted_ci": [
+          46.5,
+          58.4
+        ],
+        "raw_clean_mean": 49.3,
+        "raw_clean_ci": [
+          33.7,
+          64.5
+        ],
+        "raw_rank": 5,
+        "adjusted_rank": 46,
+        "raw_clean_rank": 49,
+        "rank_shift_adjusted": -41,
+        "rank_shift_raw_clean": -44,
+        "exposed_mean": 90.09,
+        "clean_mean": 49.3,
+        "exam_maxxing_boost_pp": 40.79,
+        "cohort_relative_boost_pp": 3.37,
+        "exam_signal": "normal",
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -2537,10 +2537,10 @@
           "protege-dermatology"
         ],
         "raw_unfiltered_mean": 42.51,
-        "adjusted_index": 51.67,
+        "adjusted_index": 51.58,
         "adjusted_ci": [
-          48.8,
-          55.0
+          48.9,
+          54.9
         ],
         "raw_clean_mean": 42.51,
         "raw_clean_ci": [
@@ -2576,7 +2576,7 @@
           "medscribe"
         ],
         "raw_unfiltered_mean": 57.75,
-        "adjusted_index": 51.59,
+        "adjusted_index": 51.47,
         "adjusted_ci": [
           49.5,
           54.2
@@ -2586,10 +2586,10 @@
           32.7,
           79.8
         ],
-        "raw_rank": 34,
+        "raw_rank": 35,
         "adjusted_rank": 48,
-        "raw_clean_rank": 23,
-        "rank_shift_adjusted": -14,
+        "raw_clean_rank": 24,
+        "rank_shift_adjusted": -13,
         "rank_shift_raw_clean": 11,
         "exposed_mean": null,
         "clean_mean": 57.75,
@@ -2619,9 +2619,9 @@
           "rcm-bench-1"
         ],
         "raw_unfiltered_mean": 59.68,
-        "adjusted_index": 51.4,
+        "adjusted_index": 51.35,
         "adjusted_ci": [
-          47.7,
+          47.5,
           54.8
         ],
         "raw_clean_mean": 55.06,
@@ -2629,54 +2629,16 @@
           40.3,
           70.5
         ],
-        "raw_rank": 22,
+        "raw_rank": 23,
         "adjusted_rank": 49,
         "raw_clean_rank": 34,
-        "rank_shift_adjusted": -27,
-        "rank_shift_raw_clean": -12,
+        "rank_shift_adjusted": -26,
+        "rank_shift_raw_clean": -11,
         "exposed_mean": 80.45,
         "clean_mean": 55.06,
         "exam_maxxing_boost_pp": 25.39,
         "cohort_relative_boost_pp": -12.03,
         "exam_signal": "strong_generalization",
-        "pairwise_win_rate_scores": {},
-        "includes_unverified": false
-      },
-      {
-        "model_id": "tencent-hy4",
-        "name": "Tencent Hy4",
-        "open_weight": true,
-        "min_vram_gb": null,
-        "k_clean": 4,
-        "k_exposed": 0,
-        "eligible": true,
-        "clean_benchmarks": [
-          "dayjob-healthcare",
-          "medcode",
-          "medscribe",
-          "mlcr-aa"
-        ],
-        "raw_unfiltered_mean": 41.71,
-        "adjusted_index": 51.4,
-        "adjusted_ci": [
-          45.6,
-          57.7
-        ],
-        "raw_clean_mean": 41.71,
-        "raw_clean_ci": [
-          16.2,
-          70.9
-        ],
-        "raw_rank": 64,
-        "adjusted_rank": 50,
-        "raw_clean_rank": 61,
-        "rank_shift_adjusted": 14,
-        "rank_shift_raw_clean": 3,
-        "exposed_mean": null,
-        "clean_mean": 41.71,
-        "exam_maxxing_boost_pp": null,
-        "cohort_relative_boost_pp": null,
-        "exam_signal": null,
         "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
@@ -2697,7 +2659,7 @@
           "rcm-bench-1"
         ],
         "raw_unfiltered_mean": 58.59,
-        "adjusted_index": 51.3,
+        "adjusted_index": 51.33,
         "adjusted_ci": [
           43.5,
           58.6
@@ -2707,11 +2669,11 @@
           30.8,
           72.7
         ],
-        "raw_rank": 29,
-        "adjusted_rank": 51,
+        "raw_rank": 30,
+        "adjusted_rank": 50,
         "raw_clean_rank": 41,
-        "rank_shift_adjusted": -22,
-        "rank_shift_raw_clean": -12,
+        "rank_shift_adjusted": -20,
+        "rank_shift_raw_clean": -11,
         "exposed_mean": 95.4,
         "clean_mean": 52.46,
         "exam_maxxing_boost_pp": null,
@@ -2721,41 +2683,37 @@
         "includes_unverified": false
       },
       {
-        "model_id": "glm-5-3-flash",
-        "name": "GLM 5.3 Flash",
+        "model_id": "tencent-hy4",
+        "name": "Tencent Hy4",
         "open_weight": true,
         "min_vram_gb": null,
-        "k_clean": 8,
+        "k_clean": 4,
         "k_exposed": 0,
         "eligible": true,
         "clean_benchmarks": [
-          "apex-1-gp",
-          "chi-bench",
           "dayjob-healthcare",
-          "healthadminbench",
-          "healthbench-professional",
-          "meddm-bench",
+          "medcode",
           "medscribe",
-          "physicianbench"
+          "mlcr-aa"
         ],
-        "raw_unfiltered_mean": 44.16,
-        "adjusted_index": 50.38,
+        "raw_unfiltered_mean": 41.71,
+        "adjusted_index": 51.23,
         "adjusted_ci": [
-          45.7,
-          55.0
+          45.1,
+          57.7
         ],
-        "raw_clean_mean": 44.16,
+        "raw_clean_mean": 41.71,
         "raw_clean_ci": [
-          25.6,
-          63.4
+          16.2,
+          70.9
         ],
-        "raw_rank": 60,
-        "adjusted_rank": 52,
-        "raw_clean_rank": 58,
-        "rank_shift_adjusted": 8,
-        "rank_shift_raw_clean": 2,
+        "raw_rank": 64,
+        "adjusted_rank": 51,
+        "raw_clean_rank": 61,
+        "rank_shift_adjusted": 13,
+        "rank_shift_raw_clean": 3,
         "exposed_mean": null,
-        "clean_mean": 44.16,
+        "clean_mean": 41.71,
         "exam_maxxing_boost_pp": null,
         "cohort_relative_boost_pp": null,
         "exam_signal": null,
@@ -2782,10 +2740,10 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 56.04,
-        "adjusted_index": 50.37,
+        "adjusted_index": 50.31,
         "adjusted_ci": [
-          42.4,
-          58.3
+          42.3,
+          58.4
         ],
         "raw_clean_mean": 51.59,
         "raw_clean_ci": [
@@ -2793,9 +2751,9 @@
           67.4
         ],
         "raw_rank": 39,
-        "adjusted_rank": 53,
+        "adjusted_rank": 52,
         "raw_clean_rank": 43,
-        "rank_shift_adjusted": -14,
+        "rank_shift_adjusted": -13,
         "rank_shift_raw_clean": -4,
         "exposed_mean": 96.1,
         "clean_mean": 50.71,
@@ -2805,6 +2763,48 @@
         "pairwise_win_rate_scores": {
           "medhelm": 58.6
         },
+        "includes_unverified": false
+      },
+      {
+        "model_id": "glm-5-3-flash",
+        "name": "GLM 5.3 Flash",
+        "open_weight": true,
+        "min_vram_gb": null,
+        "k_clean": 8,
+        "k_exposed": 0,
+        "eligible": true,
+        "clean_benchmarks": [
+          "apex-1-gp",
+          "chi-bench",
+          "dayjob-healthcare",
+          "healthadminbench",
+          "healthbench-professional",
+          "meddm-bench",
+          "medscribe",
+          "physicianbench"
+        ],
+        "raw_unfiltered_mean": 44.16,
+        "adjusted_index": 50.31,
+        "adjusted_ci": [
+          45.4,
+          55.0
+        ],
+        "raw_clean_mean": 44.16,
+        "raw_clean_ci": [
+          25.6,
+          63.4
+        ],
+        "raw_rank": 60,
+        "adjusted_rank": 53,
+        "raw_clean_rank": 58,
+        "rank_shift_adjusted": 7,
+        "rank_shift_raw_clean": 2,
+        "exposed_mean": null,
+        "clean_mean": 44.16,
+        "exam_maxxing_boost_pp": null,
+        "cohort_relative_boost_pp": null,
+        "exam_signal": null,
+        "pairwise_win_rate_scores": {},
         "includes_unverified": false
       },
       {
@@ -2827,9 +2827,9 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 40.34,
-        "adjusted_index": 50.35,
+        "adjusted_index": 50.3,
         "adjusted_ci": [
-          43.7,
+          43.6,
           58.9
         ],
         "raw_clean_mean": 40.34,
@@ -2872,9 +2872,9 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 46.92,
-        "adjusted_index": 49.66,
+        "adjusted_index": 49.6,
         "adjusted_ci": [
-          43.1,
+          43.0,
           57.9
         ],
         "raw_clean_mean": 46.92,
@@ -2912,10 +2912,10 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 38.33,
-        "adjusted_index": 49.02,
+        "adjusted_index": 49.05,
         "adjusted_ci": [
           41.2,
-          55.4
+          55.5
         ],
         "raw_clean_mean": 38.33,
         "raw_clean_ci": [
@@ -2956,9 +2956,9 @@
           "rcm-bench-1"
         ],
         "raw_unfiltered_mean": 54.57,
-        "adjusted_index": 48.81,
+        "adjusted_index": 48.76,
         "adjusted_ci": [
-          44.6,
+          44.5,
           52.8
         ],
         "raw_clean_mean": 47.24,
@@ -2994,9 +2994,9 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 59.22,
-        "adjusted_index": 48.4,
+        "adjusted_index": 48.43,
         "adjusted_ci": [
-          34.9,
+          35.0,
           63.2
         ],
         "raw_clean_mean": 48.87,
@@ -3004,11 +3004,11 @@
           22.7,
           75.1
         ],
-        "raw_rank": 23,
+        "raw_rank": 24,
         "adjusted_rank": 58,
         "raw_clean_rank": 51,
-        "rank_shift_adjusted": -35,
-        "rank_shift_raw_clean": -28,
+        "rank_shift_adjusted": -34,
+        "rank_shift_raw_clean": -27,
         "exposed_mean": 94.55,
         "clean_mean": 48.87,
         "exam_maxxing_boost_pp": null,
@@ -3034,10 +3034,10 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 44.88,
-        "adjusted_index": 48.1,
+        "adjusted_index": 48.13,
         "adjusted_ci": [
-          45.2,
-          51.1
+          45.3,
+          51.2
         ],
         "raw_clean_mean": 44.88,
         "raw_clean_ci": [
@@ -3071,9 +3071,9 @@
           "patientagentbench"
         ],
         "raw_unfiltered_mean": 50.95,
-        "adjusted_index": 47.57,
+        "adjusted_index": 47.6,
         "adjusted_ci": [
-          38.1,
+          38.2,
           59.7
         ],
         "raw_clean_mean": 57.93,
@@ -3083,9 +3083,9 @@
         ],
         "raw_rank": 51,
         "adjusted_rank": 60,
-        "raw_clean_rank": 22,
+        "raw_clean_rank": 23,
         "rank_shift_adjusted": -9,
-        "rank_shift_raw_clean": 29,
+        "rank_shift_raw_clean": 28,
         "exposed_mean": null,
         "clean_mean": 57.93,
         "exam_maxxing_boost_pp": null,
@@ -3112,7 +3112,7 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 42.45,
-        "adjusted_index": 45.5,
+        "adjusted_index": 45.53,
         "adjusted_ci": [
           38.5,
           51.2
@@ -3153,10 +3153,10 @@
           "rcm-bench-1"
         ],
         "raw_unfiltered_mean": 48.26,
-        "adjusted_index": 44.42,
+        "adjusted_index": 44.45,
         "adjusted_ci": [
           37.4,
-          52.3
+          52.4
         ],
         "raw_clean_mean": 48.26,
         "raw_clean_ci": [
@@ -3192,7 +3192,7 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 37.39,
-        "adjusted_index": 43.64,
+        "adjusted_index": 43.67,
         "adjusted_ci": [
           33.2,
           54.7
@@ -3234,7 +3234,7 @@
           "shanghai-medbench-v4"
         ],
         "raw_unfiltered_mean": 58.99,
-        "adjusted_index": 43.44,
+        "adjusted_index": 43.47,
         "adjusted_ci": [
           34.6,
           51.9
@@ -3244,11 +3244,11 @@
           30.3,
           58.2
         ],
-        "raw_rank": 26,
+        "raw_rank": 27,
         "adjusted_rank": 64,
         "raw_clean_rank": 56,
-        "rank_shift_adjusted": -38,
-        "rank_shift_raw_clean": -30,
+        "rank_shift_adjusted": -37,
+        "rank_shift_raw_clean": -29,
         "exposed_mean": 80.82,
         "clean_mean": 45.42,
         "exam_maxxing_boost_pp": 35.4,
@@ -3275,9 +3275,9 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 60.45,
-        "adjusted_index": 42.05,
+        "adjusted_index": 42.08,
         "adjusted_ci": [
-          32.3,
+          32.4,
           50.7
         ],
         "raw_clean_mean": 40.93,
@@ -3315,9 +3315,9 @@
           "medscribe"
         ],
         "raw_unfiltered_mean": 59.11,
-        "adjusted_index": 41.02,
+        "adjusted_index": 41.05,
         "adjusted_ci": [
-          27.4,
+          27.5,
           51.1
         ],
         "raw_clean_mean": 48.16,
@@ -3325,11 +3325,11 @@
           31.0,
           71.8
         ],
-        "raw_rank": 24,
+        "raw_rank": 25,
         "adjusted_rank": 66,
         "raw_clean_rank": 53,
-        "rank_shift_adjusted": -42,
-        "rank_shift_raw_clean": -29,
+        "rank_shift_adjusted": -41,
+        "rank_shift_raw_clean": -28,
         "exposed_mean": 83.42,
         "clean_mean": 48.16,
         "exam_maxxing_boost_pp": 35.26,
@@ -3352,7 +3352,7 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 37.23,
-        "adjusted_index": 40.73,
+        "adjusted_index": 40.76,
         "adjusted_ci": [
           31.8,
           53.8
@@ -3393,10 +3393,10 @@
           "physicianbench"
         ],
         "raw_unfiltered_mean": 50.44,
-        "adjusted_index": 39.85,
+        "adjusted_index": 39.88,
         "adjusted_ci": [
           24.8,
-          53.4
+          53.5
         ],
         "raw_clean_mean": 39.75,
         "raw_clean_ci": [
@@ -3429,7 +3429,7 @@
           "medscribe"
         ],
         "raw_unfiltered_mean": 60.56,
-        "adjusted_index": 50.31,
+        "adjusted_index": 50.34,
         "adjusted_ci": null,
         "raw_clean_mean": 60.56,
         "raw_clean_ci": null,
@@ -3459,7 +3459,7 @@
           "mlcr-aa"
         ],
         "raw_unfiltered_mean": 19.75,
-        "adjusted_index": 50.19,
+        "adjusted_index": 49.82,
         "adjusted_ci": null,
         "raw_clean_mean": 19.75,
         "raw_clean_ci": null,
@@ -3489,7 +3489,7 @@
           "medscribe"
         ],
         "raw_unfiltered_mean": 79.04,
-        "adjusted_index": 59.67,
+        "adjusted_index": 59.7,
         "adjusted_ci": null,
         "raw_clean_mean": 70.41,
         "raw_clean_ci": null,
@@ -3519,7 +3519,7 @@
           "medscribe"
         ],
         "raw_unfiltered_mean": 56.04,
-        "adjusted_index": 43.89,
+        "adjusted_index": 43.92,
         "adjusted_ci": null,
         "raw_clean_mean": 56.04,
         "raw_clean_ci": null,
@@ -3549,7 +3549,7 @@
           "medscribe"
         ],
         "raw_unfiltered_mean": 56.59,
-        "adjusted_index": 45.11,
+        "adjusted_index": 45.14,
         "adjusted_ci": null,
         "raw_clean_mean": 56.59,
         "raw_clean_ci": null,
@@ -3579,7 +3579,7 @@
           "medagentbench-v2"
         ],
         "raw_unfiltered_mean": 54.37,
-        "adjusted_index": 22.12,
+        "adjusted_index": 22.15,
         "adjusted_ci": null,
         "raw_clean_mean": 25.78,
         "raw_clean_ci": null,
@@ -3609,7 +3609,7 @@
           "medscribe"
         ],
         "raw_unfiltered_mean": 63.17,
-        "adjusted_index": 51.94,
+        "adjusted_index": 51.97,
         "adjusted_ci": null,
         "raw_clean_mean": 63.17,
         "raw_clean_ci": null,
@@ -3639,7 +3639,7 @@
           "medscribe"
         ],
         "raw_unfiltered_mean": 62.21,
-        "adjusted_index": 40.72,
+        "adjusted_index": 40.75,
         "adjusted_ci": null,
         "raw_clean_mean": 51.47,
         "raw_clean_ci": null,
@@ -3669,7 +3669,7 @@
           "patientagentbench"
         ],
         "raw_unfiltered_mean": 43.12,
-        "adjusted_index": 46.82,
+        "adjusted_index": 46.85,
         "adjusted_ci": null,
         "raw_clean_mean": 43.12,
         "raw_clean_ci": null,
@@ -3698,7 +3698,7 @@
           "dayjob-healthcare"
         ],
         "raw_unfiltered_mean": 48.7,
-        "adjusted_index": 84.99,
+        "adjusted_index": 84.31,
         "adjusted_ci": null,
         "raw_clean_mean": 48.7,
         "raw_clean_ci": null,
@@ -3727,7 +3727,7 @@
           "meddm-bench"
         ],
         "raw_unfiltered_mean": 80.09,
-        "adjusted_index": 54.09,
+        "adjusted_index": 54.12,
         "adjusted_ci": null,
         "raw_clean_mean": 72.63,
         "raw_clean_ci": null,
@@ -3756,7 +3756,7 @@
           "meddm-bench"
         ],
         "raw_unfiltered_mean": 72.98,
-        "adjusted_index": 54.44,
+        "adjusted_index": 54.47,
         "adjusted_ci": null,
         "raw_clean_mean": 72.98,
         "raw_clean_ci": null,
@@ -3785,7 +3785,7 @@
           "healthbench"
         ],
         "raw_unfiltered_mean": 68.88,
-        "adjusted_index": 41.99,
+        "adjusted_index": 42.01,
         "adjusted_ci": null,
         "raw_clean_mean": 39.91,
         "raw_clean_ci": null,
@@ -3814,7 +3814,7 @@
           "medhelm"
         ],
         "raw_unfiltered_mean": 60.44,
-        "adjusted_index": 28.9,
+        "adjusted_index": 28.93,
         "adjusted_ci": null,
         "raw_clean_mean": 30.0,
         "raw_clean_ci": null,
@@ -3845,7 +3845,7 @@
           "meddm-bench"
         ],
         "raw_unfiltered_mean": 69.7,
-        "adjusted_index": 51.16,
+        "adjusted_index": 51.19,
         "adjusted_ci": null,
         "raw_clean_mean": 69.7,
         "raw_clean_ci": null,
@@ -3874,7 +3874,7 @@
           "mlcr-aa"
         ],
         "raw_unfiltered_mean": 30.6,
-        "adjusted_index": 56.83,
+        "adjusted_index": 56.86,
         "adjusted_ci": null,
         "raw_clean_mean": 30.6,
         "raw_clean_ci": null,
@@ -3903,7 +3903,7 @@
           "mlcr-aa"
         ],
         "raw_unfiltered_mean": 23.3,
-        "adjusted_index": 49.53,
+        "adjusted_index": 49.56,
         "adjusted_ci": null,
         "raw_clean_mean": 23.3,
         "raw_clean_ci": null,
@@ -3932,7 +3932,7 @@
           "healthbench"
         ],
         "raw_unfiltered_mean": 62.96,
-        "adjusted_index": 21.8,
+        "adjusted_index": 21.82,
         "adjusted_ci": null,
         "raw_clean_mean": 19.72,
         "raw_clean_ci": null,
@@ -3961,7 +3961,7 @@
           "rcm-bench-1"
         ],
         "raw_unfiltered_mean": 85.96,
-        "adjusted_index": 52.82,
+        "adjusted_index": 52.85,
         "adjusted_ci": null,
         "raw_clean_mean": 85.96,
         "raw_clean_ci": null,

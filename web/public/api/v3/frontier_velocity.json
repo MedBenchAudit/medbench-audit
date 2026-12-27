@@ -195,7 +195,7 @@
       "benchmark_name": "DayJob Healthcare",
       "proprietary_sota_latest": 48.7,
       "open_weight_sota_latest": 15.3,
-      "proprietary_velocity_pp_per_quarter": null,
+      "proprietary_velocity_pp_per_quarter": 15.927,
       "open_weight_velocity_pp_per_quarter": null,
       "proprietary_envelope": [
         {
@@ -207,6 +207,11 @@
           "date": "2026-11-01",
           "model_id": "claude-fable-5-2",
           "score": 45.0
+        },
+        {
+          "date": "2026-12-03",
+          "model_id": "gemini-4-neon",
+          "score": 47.2
         },
         {
           "date": "2026-12-20",
@@ -846,7 +851,7 @@
       "benchmark_name": "PhysicianBench",
       "proprietary_sota_latest": 62.0,
       "open_weight_sota_latest": 57.0,
-      "proprietary_velocity_pp_per_quarter": null,
+      "proprietary_velocity_pp_per_quarter": 6.434,
       "open_weight_velocity_pp_per_quarter": null,
       "proprietary_envelope": [
         {
@@ -858,6 +863,11 @@
           "date": "2026-09-01",
           "model_id": "claude-opus-5",
           "score": 50.0
+        },
+        {
+          "date": "2026-11-26",
+          "model_id": "gemini-4-argon",
+          "score": 59.0
         },
         {
           "date": "2026-12-01",

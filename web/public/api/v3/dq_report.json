@@ -2,7 +2,7 @@
   "schema_version": 3,
   "engine_version": "4.0.1",
   "generated_at": "2026-12-27",
-  "registry_tree_sha256": "169c6c54fa910c57dac2973c6959aeef82a4f0036114892f0ae84183a16d9af8",
+  "registry_tree_sha256": "5f21600ff7b09e0ec1c8d0bd2f0c464da5cef59fd7d653ba18e51471827c7b85",
   "dq_passed": true,
   "table_row_counts": {
     "dim_models": 112,
@@ -10,9 +10,9 @@
     "fact_scores": 664,
     "fact_claims_vs_replications": 0,
     "fact_failure_modes": 12,
-    "dim_source": 59,
-    "fact_scores_open": 138,
-    "fact_scores_index": 526,
+    "dim_source": 60,
+    "fact_scores_open": 137,
+    "fact_scores_index": 527,
     "fact_coverage_gap": 3951
   },
   "foreign_key_checks": {
@@ -54,8 +54,8 @@
     "D": 2
   },
   "source_channel_distribution": {
-    "third_party_leaderboard": 536,
-    "peer_reviewed_or_preprint": 126,
+    "third_party_leaderboard": 537,
+    "peer_reviewed_or_preprint": 125,
     "vendor_self_report": 2
   },
   "contamination_window_distribution": {
@@ -206,8 +206,8 @@
       "reasoning_tokens_median": 6.93,
       "answer_tokens_median": 9.94,
       "latency_sec_median": 24.85,
-      "cost_per_task_usd": 26.36,
-      "cost_per_correct_decision_usd": 26.36,
+      "cost_per_task_usd": 26.51,
+      "cost_per_correct_decision_usd": 26.51,
       "protocol_reasoning_effort": 7.53,
       "protocol_temperature": 7.83,
       "protocol_thinking_enabled": 0.0,
@@ -222,7 +222,7 @@
       "referral_20pct_error_capture_pct": 1.2,
       "judge_same_provider_flag": 9.94,
       "tokens_per_task_median": 7.23,
-      "inference_provider": 57.53
+      "inference_provider": 57.68
     },
     "fact_claims_vs_replications": {
       "record_id": 0.0,
@@ -735,14 +735,14 @@
         "fill_pct": 24.85
       },
       "cost_per_task_usd": {
-        "non_null_count": 175,
+        "non_null_count": 176,
         "total_rows": 664,
-        "fill_pct": 26.36
+        "fill_pct": 26.51
       },
       "cost_per_correct_decision_usd": {
-        "non_null_count": 175,
+        "non_null_count": 176,
         "total_rows": 664,
-        "fill_pct": 26.36
+        "fill_pct": 26.51
       },
       "protocol_reasoning_effort": {
         "non_null_count": 50,
@@ -815,9 +815,9 @@
         "fill_pct": 7.23
       },
       "inference_provider": {
-        "non_null_count": 382,
+        "non_null_count": 383,
         "total_rows": 664,
-        "fill_pct": 57.53
+        "fill_pct": 57.68
       }
     },
     "fact_claims_vs_replications": {
@@ -922,9 +922,9 @@
   },
   "schema_version_sprint1": "4.0.1",
   "license_partition": {
-    "dim_source_count": 59,
-    "open_cc_by_count": 138,
-    "attributed_index_only_count": 526,
+    "dim_source_count": 60,
+    "open_cc_by_count": 137,
+    "attributed_index_only_count": 527,
     "dua_gated_count": 0,
     "total_scores": 664
   },

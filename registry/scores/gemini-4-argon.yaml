@@ -202,7 +202,7 @@ records:
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
-  evaluated_at: '2026-12-01'
+  evaluated_at: '2026-11-26'
   n_runs: 1
   ci_low: null
   ci_high: null
@@ -210,9 +210,9 @@ records:
   evaluator_org: InclusionMed
   latency_sec_median: null
   cost_per_task_usd: null
-  provenance_sha256: null
+  provenance_sha256: fd9e0783f3b844965c3749817cb67c6f8726f5a27c2cf2a00b6d3e66baf40154
   verification_status: verified
-  source_url: https://inclusionmed.ai/#/benchmarks/physician
+  source_url: https://web.archive.org/web/20261126004401/https://inclusionmed.ai/#/benchmarks/physician
   notes: 'InclusionMed independent PhysicianBench evaluation (N=100, harness=Official
     EHR Agent). [Audit 2026-12-27: model absent from live InclusionMed 32-model PhysicianBench
     bundle; verify archived snapshot.]'

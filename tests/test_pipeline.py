@@ -100,7 +100,7 @@ def test_real_registry_tiers_and_end_to_end_build(tmp_path: Path) -> None:
     assert len(reg.models) == 112
     assert len(reg.scores) == 664
     assert len(reg.discrepancies) == 6
-    assert len(reg.disputes) == 6
+    assert len(reg.disputes) == 7
     assert len(reg.claims_vs_replications) == 8
     assert find_v2_schema_gaps(reg) == []
     assert all(isinstance(b, BenchmarkV2) for b in reg.benchmarks.values())
