@@ -19,9 +19,9 @@ records:
   cost_per_task_usd: null
   provenance_sha256: null
   verification_status: verified
-  source_url: https://inclusionmed.ai/
-  notes: InclusionMed independent CHI-Bench run (CLI, effort=None, N=75). (developer-affiliated InclusionMed
-    portal for inclusionAI)
+  source_url: https://inclusionmed.ai/#/benchmarks/chi
+  notes: InclusionMed independent CHI-Bench run (CLI, effort=None, N=75). (developer-affiliated
+    InclusionMed portal for inclusionAI)
   evidence_tier: C
   sample_size_n: 75
   eval_protocol:
@@ -44,9 +44,9 @@ records:
   cost_per_task_usd: null
   provenance_sha256: null
   verification_status: verified
-  source_url: https://inclusionmed.ai/
-  notes: InclusionMed independent PhysicianBench evaluation (N=100, harness=Official EHR Agent). (developer-affiliated
-    InclusionMed portal for inclusionAI)
+  source_url: https://inclusionmed.ai/#/benchmarks/physician
+  notes: InclusionMed independent PhysicianBench evaluation (N=100, harness=Official
+    EHR Agent). (developer-affiliated InclusionMed portal for inclusionAI)
   evidence_tier: C
   sample_size_n: 100
   pass_at_1: 57.0
@@ -70,7 +70,7 @@ records:
   cost_per_task_usd: null
   provenance_sha256: null
   verification_status: verified
-  source_url: https://inclusionmed.ai/
+  source_url: https://inclusionmed.ai/#/benchmarks/professional
   notes: InclusionMed independent HealthBench Professional run (65.72%, N=525). (developer-affiliated
     InclusionMed portal for inclusionAI)
   evidence_tier: C

@@ -302,7 +302,7 @@ records:
   cost_per_task_usd: null
   provenance_sha256: null
   verification_status: verified
-  source_url: https://inclusionmed.ai/
+  source_url: https://inclusionmed.ai/#/benchmarks/chi
   notes: InclusionMed independent CHI-Bench run (Claude Code 2.1.123, effort=high,
     N=75).
   evidence_tier: B
@@ -328,7 +328,7 @@ records:
   cost_per_task_usd: null
   provenance_sha256: null
   verification_status: verified
-  source_url: https://inclusionmed.ai/
+  source_url: https://inclusionmed.ai/#/benchmarks/physician
   notes: InclusionMed independent PhysicianBench evaluation (N=100, harness=Official
     EHR Agent).
   evidence_tier: B
@@ -428,7 +428,7 @@ records:
   inference_provider: medhelm_stanford
   provenance_sha256: null
   verification_status: verified
-  source_url: https://medhelm.org/
+  source_url: https://leaderboard.medhelm.org/#/leaderboard
   notes: Stanford MedHELM v6.0.0 verified mean win rate (0.710) for Claude Opus 5.5.
   evidence_tier: B
   sample_size_n: 121

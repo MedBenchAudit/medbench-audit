@@ -148,6 +148,15 @@ def _cmd_validate(
             for err in scaffold_errors[:50]:
                 print(f"  - {err}", file=sys.stderr)
             return 1
+        bare_errors = verify_no_bare_homepages(reg)
+        if bare_errors:
+            print(
+                f"STRICT FAILED: {len(bare_errors)} bare homepage URL violation(s):",
+                file=sys.stderr,
+            )
+            for err in bare_errors[:50]:
+                print(f"  - {err}", file=sys.stderr)
+            return 1
         q_scores = sum(
             1 for _, r in reg.scores if r.verification_status == "quarantined"
         )
@@ -166,6 +175,24 @@ def _cmd_validate(
             f" scores={q_scores}, discrepancies={q_discs}, claims={q_claims})"
         )
     return 0
+
+
+def verify_no_bare_homepages(reg: Any) -> list[str]:
+    """Fail strict validation if any non-quarantined score cites a bare-root homepage URL."""
+    import urllib.parse
+
+    errors: list[str] = []
+    for model_id, rec in reg.scores:
+        if getattr(rec, "verification_status", "verified") == "quarantined":
+            continue
+        url = str(getattr(rec, "source_url", "") or "").strip()
+        if not url:
+            continue
+        parsed = urllib.parse.urlparse(url)
+        if parsed.path in ("", "/") and not parsed.fragment and not parsed.query:
+            slug = getattr(rec, "benchmark_slug", "?")
+            errors.append(f"{model_id} / {slug}: bare homepage source_url '{url}'")
+    return errors
 
 
 def verify_scaffold_isolation(reg: Any) -> list[str]:

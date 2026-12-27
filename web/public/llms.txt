@@ -3,7 +3,7 @@
 > Open-science, third-party sourced medical AI benchmark integrity observatory.
 
 - Release Archive: v4.0.0 (DOI: https://doi.org/10.5281/zenodo.25485733 · Concept DOI: https://doi.org/10.5281/zenodo.25037360)
-- Live Schema Build: 4.0.1 | Snapshot: 2026-12-21 | Tree SHA-256: ed74cba19fff0f51180eb36a15d2913fbef9342e4a677323bd0d65c0c6935ea9
+- Live Schema Build: 4.0.1 | Snapshot: 2026-12-21 | Tree SHA-256: 3e5dfe51d13366ff59380b8192c826d3221e8a9e0dd7d354bc74aaf4e35126f7
 - Coverage: 41 active benchmarks (37 scored), 112 models, 664 score records (641 canonical pairs)
 - Sparsity (Scored Canonical Frame): 641 / 4144 (15.47% dense / 84.53% sparse)
 - License Partition: 138 OPEN_CC_BY (`fact_scores_open.parquet`) + 526 ATTRIBUTED_INDEX_ONLY (`fact_scores_index.parquet`)

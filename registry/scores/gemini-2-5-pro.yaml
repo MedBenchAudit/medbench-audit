@@ -257,7 +257,7 @@ records:
   inference_provider: medhelm_stanford_v6
   provenance_sha256: null
   verification_status: verified
-  source_url: https://medhelm.org/
+  source_url: https://leaderboard.medhelm.org/#/leaderboard
   notes: Stanford MedHELM v6.0.0 verified mean win rate (0.448) for Gemini 2.5 Pro
     (05-06 preview).
   evidence_tier: B

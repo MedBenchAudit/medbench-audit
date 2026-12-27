@@ -75,6 +75,7 @@ OPEN_ACADEMIC_HOSTS: frozenset[str] = frozenset(
         "medrxiv.org",
         "github.com",
         "medhelm.org",
+        "leaderboard.medhelm.org",
         "crfm.stanford.edu",
     }
 )
@@ -146,7 +147,7 @@ def classify_source_license(url: str, waiver_url: str | None = None) -> dict[str
         license_data = "MIT / Apache-2.0 / open_repo"
         dua_required = False
         tier = "OPEN_CC_BY"
-    elif host in ("medhelm.org", "crfm.stanford.edu"):
+    elif host in ("medhelm.org", "leaderboard.medhelm.org", "crfm.stanford.edu"):
         doc_type = "official_leaderboard"
         license_code = "Apache-2.0"
         license_data = "CC-BY-4.0"

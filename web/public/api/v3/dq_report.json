@@ -2,7 +2,7 @@
   "schema_version": 3,
   "engine_version": "4.0.1",
   "generated_at": "2026-12-21",
-  "registry_tree_sha256": "ed74cba19fff0f51180eb36a15d2913fbef9342e4a677323bd0d65c0c6935ea9",
+  "registry_tree_sha256": "3e5dfe51d13366ff59380b8192c826d3221e8a9e0dd7d354bc74aaf4e35126f7",
   "dq_passed": true,
   "table_row_counts": {
     "dim_models": 112,
@@ -10,7 +10,7 @@
     "fact_scores": 664,
     "fact_claims_vs_replications": 0,
     "fact_failure_modes": 12,
-    "dim_source": 57,
+    "dim_source": 59,
     "fact_scores_open": 138,
     "fact_scores_index": 526,
     "fact_coverage_gap": 3951
@@ -922,7 +922,7 @@
   },
   "schema_version_sprint1": "4.0.1",
   "license_partition": {
-    "dim_source_count": 57,
+    "dim_source_count": 59,
     "open_cc_by_count": 138,
     "attributed_index_only_count": 526,
     "dua_gated_count": 0,

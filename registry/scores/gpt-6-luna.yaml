@@ -94,7 +94,7 @@ records:
   cost_per_task_usd: null
   provenance_sha256: null
   verification_status: verified
-  source_url: https://inclusionmed.ai/
+  source_url: https://inclusionmed.ai/#/benchmarks/chi
   notes: InclusionMed independent CHI-Bench run (Codex CLI 0.128.0, effort=high, N=75).
   evidence_tier: B
   sample_size_n: 75
@@ -119,7 +119,7 @@ records:
   cost_per_task_usd: null
   provenance_sha256: null
   verification_status: verified
-  source_url: https://inclusionmed.ai/
+  source_url: https://inclusionmed.ai/#/benchmarks/physician
   notes: InclusionMed independent PhysicianBench evaluation (N=100, harness=Official
     EHR Agent).
   evidence_tier: B
@@ -146,7 +146,7 @@ records:
   cost_per_task_usd: null
   provenance_sha256: null
   verification_status: verified
-  source_url: https://inclusionmed.ai/
+  source_url: https://inclusionmed.ai/#/benchmarks/professional
   notes: InclusionMed independent HealthBench Professional run (59.75%, N=525).
   evidence_tier: B
   sample_size_n: 525

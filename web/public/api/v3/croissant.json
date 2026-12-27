@@ -41,7 +41,7 @@
       "name": "dim_source.parquet",
       "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/dim_source.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "405b18252622f5e071b20cdd0757ff8e22bf1635dbb8f1019b47dce2c041b07d"
+      "sha256": "1f7dff2c4c1208863c82a1ed86f637caf68fe2ca9bbfe07dbba6b66a417cadb5"
     },
     {
       "@type": "cr:FileObject",
@@ -65,7 +65,7 @@
       "name": "fact_scores_open.parquet",
       "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/fact_scores_open.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "6ee946b5364d1b437f991d5eaa8f532c9806820d44d485d13d73e90876823bc5"
+      "sha256": "0c03476ba7957e49f9662468187989d85e2018c97c28cde84a8bf84cee1cf427"
     },
     {
       "@type": "cr:FileObject",
@@ -89,7 +89,7 @@
       "name": "fact_item_telemetry.parquet",
       "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/fact_item_telemetry.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "8cfb333d29c00d022bcc38ada5e7f4076004c6e37b1e065b790c8ac2dbae1062"
+      "sha256": "2c22ce5c06d9fb275c25b40c3d8ff0c99df4c0867a87c0208951a42f06da750e"
     },
     {
       "@type": "cr:FileObject",

@@ -119,7 +119,7 @@ records:
   cost_per_task_usd: null
   provenance_sha256: null
   verification_status: verified
-  source_url: https://inclusionmed.ai/
+  source_url: https://inclusionmed.ai/#/benchmarks/chi
   notes: InclusionMed independent CHI-Bench run (Gemini CLI 0.67.0, effort=high, N=75).
   evidence_tier: B
   sample_size_n: 75
@@ -144,7 +144,7 @@ records:
   cost_per_task_usd: null
   provenance_sha256: null
   verification_status: verified
-  source_url: https://inclusionmed.ai/
+  source_url: https://inclusionmed.ai/#/benchmarks/physician
   notes: InclusionMed independent PhysicianBench evaluation (N=100, harness=Official
     EHR Agent).
   evidence_tier: B
@@ -244,7 +244,7 @@ records:
   inference_provider: medhelm_stanford
   provenance_sha256: null
   verification_status: verified
-  source_url: https://medhelm.org/
+  source_url: https://leaderboard.medhelm.org/#/leaderboard
   notes: Stanford MedHELM v6.0.0 verified mean win rate (0.658) for Gemini 3.8 Flash.
   evidence_tier: B
   sample_size_n: 121

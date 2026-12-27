@@ -187,7 +187,7 @@ records:
   cost_per_task_usd: null
   provenance_sha256: null
   verification_status: verified
-  source_url: https://inclusionmed.ai/
+  source_url: https://inclusionmed.ai/#/benchmarks/chi
   notes: InclusionMed independent CHI-Bench run (Gemini CLI 0.67.0, effort=high, N=75).
   evidence_tier: B
   sample_size_n: 75
@@ -212,9 +212,10 @@ records:
   cost_per_task_usd: null
   provenance_sha256: null
   verification_status: verified
-  source_url: https://inclusionmed.ai/
-  notes: InclusionMed independent PhysicianBench evaluation (N=100, harness=Official
-    EHR Agent).
+  source_url: https://inclusionmed.ai/#/benchmarks/physician
+  notes: 'InclusionMed independent PhysicianBench evaluation (N=100, harness=Official
+    EHR Agent). [Audit 2026-12-27: model absent from live InclusionMed 32-model PhysicianBench
+    bundle; verify archived snapshot.]'
   evidence_tier: B
   sample_size_n: 100
   pass_at_1: 59.0
