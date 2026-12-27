@@ -379,7 +379,7 @@ def import_scores_csv(
             allow_unicode=True,
             width=100,
         )
-        score_path.write_text(header + body, encoding="utf-8")
+        score_path.write_text(header + body, encoding="utf-8", newline="\n")
 
     sota_updated = 0
     if sync_sota:
@@ -408,7 +408,7 @@ def import_scores_csv(
                     allow_unicode=True,
                     width=100,
                 )
-                bench_path.write_text(header + body, encoding="utf-8")
+                bench_path.write_text(header + body, encoding="utf-8", newline="\n")
                 sota_updated += 1
 
     load_registry(registry_dir)

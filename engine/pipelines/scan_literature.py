@@ -175,7 +175,7 @@ def scan_literature(
     digest = render_digest(results)
     if out_path is not None:
         out_path.parent.mkdir(parents=True, exist_ok=True)
-        out_path.write_text(digest, encoding="utf-8")
+        out_path.write_text(digest, encoding="utf-8", newline="\n")
         print(f"WROTE digest -> {out_path}")
     else:
         print(digest)

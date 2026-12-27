@@ -205,7 +205,7 @@ def ingest_clinicalbenchmarks(
         out_json.write_text(
             json.dumps(report, indent=2, ensure_ascii=False) + "\n",
             encoding="utf-8",
-        )
+         newline="\n")
     return report
 
 
@@ -311,7 +311,7 @@ def merge_clinicalbenchmarks_into_registry(
             path.write_text(
                 yaml.safe_dump(data, sort_keys=False, allow_unicode=True),
                 encoding="utf-8",
-            )
+             newline="\n")
             models_updated += 1
 
     unmatched_ge2 = sum(1 for _, c in skipped_unmatched_model.items() if c >= 2)

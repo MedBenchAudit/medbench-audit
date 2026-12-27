@@ -507,7 +507,7 @@ def verify_citations(
         lines.append("")
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
+    out_path.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8", newline="\n")
 
     return {
         "benchmarks": len(entries),

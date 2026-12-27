@@ -1,13 +1,36 @@
-Creative Commons Attribution 4.0 International (CC-BY-4.0)
+Creative Commons Attribution 4.0 International (CC-BY-4.0) — Open Partition Only
 
 Copyright (c) 2026 MedBench Audit contributors
 
-All registry audit records, metadata tables, compiled JSON/CSV datasets, and
-BibTeX bibliographies in this repository (`registry/`, `web/public/api/`,
-`web/public/exports/`, and `web/public/badges/`) are licensed under the
-Creative Commons Attribution 4.0 International License (CC-BY-4.0).
+Software source code in this repository is licensed separately under the MIT
+License (see `LICENSE`). This `LICENSE-DATA` notice governs data artifacts and
+deliberately partitions openly redistributable audit data (`OPEN_CC_BY`) from
+attributed metadata indices referencing third-party / commercial sources
+(`ATTRIBUTED_INDEX_ONLY`).
 
-You are free to:
+1. Scope of CC-BY-4.0 (`OPEN_CC_BY` Partition)
+----------------------------------------------
+The following original MedBench Audit artifacts and openly redistributable
+warehouse tables (matching `web/public/api/v3/croissant.json`) are licensed
+under Creative Commons Attribution 4.0 International (CC-BY-4.0):
+- `web/public/api/v3/warehouse/fact_scores_open.{parquet,csv}`
+- `web/public/api/v3/warehouse/dim_benchmarks.{parquet,csv}`
+- `web/public/api/v3/warehouse/dim_models.{parquet,csv}`
+- `web/public/api/v3/warehouse/dim_source.{parquet,csv}`
+- `web/public/api/v3/warehouse/dim_aims_packages.{parquet,csv}`
+- `web/public/api/v3/warehouse/dim_governance_crosswalk.{parquet,csv}`
+- `web/public/api/v3/warehouse/fact_coverage_gap.{parquet,csv}`
+- `web/public/api/v3/warehouse/fact_judge_calibration.{parquet,csv}`
+- `web/public/api/v3/warehouse/fact_item_telemetry.{parquet,csv}`
+- `web/public/api/v3/warehouse/fact_risk_control.{parquet,csv}`
+- `web/public/api/v3/warehouse/fact_safety_and_process.{parquet,csv}`
+- `web/public/api/v3/warehouse/fact_human_ai_trials.{parquet,csv}`
+- `web/public/api/v3/croissant.json`
+- Original benchmark audit rubrics, rationales, construct metadata, SVG badges
+  (`web/public/badges/`), BibTeX bibliographies, and original documentation
+  authored by MedBench Audit contributors.
+
+For the `OPEN_CC_BY` materials listed above, you are free to:
 - Share — copy and redistribute the material in any medium or format for any
   purpose, even commercially.
 - Adapt — remix, transform, and build upon the material for any purpose, even
@@ -20,3 +43,21 @@ Under the following terms:
   measures that legally restrict others from doing anything the license permits.
 
 Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+2. Explicit Exclusions from CC-BY-4.0 (`ATTRIBUTED_INDEX_ONLY` Partition)
+-------------------------------------------------------------------------
+The following files and records are **NOT** licensed under CC-BY-4.0 and are
+strictly excluded from `web/public/api/v3/croissant.json`:
+- `web/public/api/v3/warehouse/fact_scores_index.{parquet,csv}`
+- Combined `web/public/api/v3/warehouse/fact_scores.{parquet,csv}`
+- Any JSON, CSV, or Parquet file/slice under `web/public/api/v1/`,
+  `web/public/api/v2/`, `web/public/api/v3/`, or `web/public/exports/` (and
+  corresponding source rows under `registry/scores/`) that includes
+  `ATTRIBUTED_INDEX_ONLY` score records.
+
+These excluded rows are provided solely as attributed metadata indices pointing
+to their upstream primary sources (leaderboards, provider cards, or commercial
+evaluation sites). Upstream reported numbers remain subject to the respective
+copyright, license, and terms of service of their originating publishers.
+Downstream redistributors seeking purely CC-BY-4.0 tabular data must consume
+only the 12 `OPEN_CC_BY` tables listed in Section 1.

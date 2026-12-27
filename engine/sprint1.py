@@ -677,7 +677,7 @@ def build_route_slices(
     for fname, payload in slices.items():
         text = json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
         out_path = slices_dir / fname
-        out_path.write_text(text, encoding="utf-8")
+        out_path.write_text(text, encoding="utf-8", newline="\n")
         gz_sizes[fname] = len(gzip.compress(text.encode("utf-8")))
     return gz_sizes
 
@@ -757,8 +757,8 @@ def build_llms_manifests(
             "",
         ]
     )
-    (public_dir / "llms.txt").write_text(llms_short, encoding="utf-8")
-    (public_dir / "llms-full.txt").write_text(llms_full, encoding="utf-8")
+    (public_dir / "llms.txt").write_text(llms_short, encoding="utf-8", newline="\n")
+    (public_dir / "llms-full.txt").write_text(llms_full, encoding="utf-8", newline="\n")
 
 
 def build_croissant_manifest(
@@ -832,7 +832,7 @@ def build_croissant_manifest(
     (v3_dir / "croissant.json").write_text(
         json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
-    )
+     newline="\n")
     return manifest
 
 
@@ -914,7 +914,7 @@ def write_sprint1_outputs(
     (v3_dir / "dq_report.json").write_text(
         json.dumps(dq_report, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
-    )
+     newline="\n")
 
     for tname in ("dim_source", "fact_scores_open", "fact_scores_index", "fact_coverage_gap"):
         index_payload["warehouse_parquet"][tname] = f"/api/v3/warehouse/{tname}.parquet"
@@ -927,7 +927,7 @@ def write_sprint1_outputs(
     (v3_dir / "index.json").write_text(
         json.dumps(index_payload, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
-    )
+     newline="\n")
 
     slice_gz = build_route_slices(compiled, v3_dir, v3_dir / "slices")
     build_llms_manifests(public_dir, index_payload, dq_report)

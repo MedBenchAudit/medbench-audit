@@ -317,7 +317,7 @@ def _engine_version() -> str:
 def _write_json(path: Path, payload: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
-    path.write_text(text, encoding="utf-8")
+    path.write_text(text, encoding="utf-8", newline="\n")
 
 
 def _parse_iso_date(value: Any) -> datetime.date | None:
@@ -1967,7 +1967,7 @@ def _write_manifests(
     (manifests_dir / "dbt_sources.yml").write_text(
         yaml.safe_dump(dbt_doc, sort_keys=False, allow_unicode=True, width=100),
         encoding="utf-8",
-    )
+     newline="\n")
 
     # 2. duckdb_init.sql
     duck_lines = ["-- MedBench Audit v3.0 DuckDB Remote Parquet Views + Starter Queries", ""]
@@ -2001,7 +2001,9 @@ def _write_manifests(
             "ORDER BY s.cost_per_correct_decision_usd ASC, s.raw_score DESC LIMIT 25;",
         ]
     )
-    (manifests_dir / "duckdb_init.sql").write_text("\n".join(duck_lines) + "\n", encoding="utf-8")
+    (manifests_dir / "duckdb_init.sql").write_text(
+        "\n".join(duck_lines) + "\n", encoding="utf-8", newline="\n"
+    )
 
     # 3. snowflake_ddl.sql & bigquery_ddl.sql
     sf_lines = ["-- MedBench Audit v3.0 Snowflake Table DDL (load from Parquet stage)", ""]
@@ -2012,8 +2014,12 @@ def _write_manifests(
 
         bq_cols = ",\n  ".join(f"{c} {_arrow_to_sql(t, 'bigquery')}" for c, t, _, _ in fields)
         bq_lines.append(f"CREATE OR REPLACE TABLE `medbench_audit_v3.{tname}` (\n  {bq_cols}\n);\n")
-    (manifests_dir / "snowflake_ddl.sql").write_text("\n".join(sf_lines), encoding="utf-8")
-    (manifests_dir / "bigquery_ddl.sql").write_text("\n".join(bq_lines), encoding="utf-8")
+    (manifests_dir / "snowflake_ddl.sql").write_text(
+        "\n".join(sf_lines), encoding="utf-8", newline="\n"
+    )
+    (manifests_dir / "bigquery_ddl.sql").write_text(
+        "\n".join(bq_lines), encoding="utf-8", newline="\n"
+    )
 
 
 def _write_reproducibility_scripts(
@@ -2296,7 +2302,7 @@ def _write_reproducibility_scripts(
     ]
     (repro_dir / "medbench_audit_v3_reproduce.R").write_text(
         "\n".join(r_lines) + "\n", encoding="utf-8"
-    )
+    , newline="\n")
 
 
 def write_v3_outputs(

@@ -386,7 +386,7 @@ def _cmd_new_audit(registry_dir: Path, slug: str, name: str, backlog: bool = Fal
     target.parent.mkdir(parents=True, exist_ok=True)
     header = "# MedBench Audit audit record — editorial draft pending human clinical sign-off\n"
     body = yaml.safe_dump(doc, sort_keys=False, allow_unicode=True, width=100)
-    target.write_text(header + body, encoding="utf-8")
+    target.write_text(header + body, encoding="utf-8", newline="\n")
     print(f"CREATED: {target}")
     return 0
 
@@ -780,16 +780,16 @@ def main(argv: list[str] | None = None) -> int:
         args.out.mkdir(parents=True, exist_ok=True)
         (args.out / "chai_amc_v02.json").write_text(
             _json.dumps(bundle["chai_applied_model_card_v02"], indent=2) + "\n", encoding="utf-8"
-        )
+        , newline="\n")
         (args.out / "tripod_llm_checklist.json").write_text(
             _json.dumps(bundle["tripod_llm_checklist"], indent=2) + "\n", encoding="utf-8"
-        )
+        , newline="\n")
         (args.out / "post_hti5_rfp_pack.json").write_text(
             _json.dumps(bundle["post_hti5_rfp_pack"], indent=2) + "\n", encoding="utf-8"
-        )
+        , newline="\n")
         (args.out / "governance_dossier.md").write_text(
             bundle["markdown_dossier"], encoding="utf-8"
-        )
+        , newline="\n")
         print(f"GOVERNANCE BUNDLE: {args.model} -> {args.out}")
         return 0
     if args.command in ("ingest-receipt", "ingest-medeval", "ingest-inspect"):
