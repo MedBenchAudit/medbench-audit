@@ -1,14 +1,14 @@
 {
   "schema_version": "4.0.1",
   "table_row_counts": {
-    "fact_judge_calibration": 21,
+    "fact_judge_calibration": 22,
     "fact_item_telemetry": 41,
     "fact_risk_control": 1282,
     "fact_safety_and_process": 9,
     "fact_human_ai_trials": 3
   },
   "judge_calibration_status_counts": {
-    "UNCALIBRATED_JUDGE_OBSERVED": 21
+    "UNCALIBRATED_JUDGE_OBSERVED": 22
   },
   "kotte_verdicts": {
     "alpha_0.05": {

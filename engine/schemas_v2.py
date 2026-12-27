@@ -61,6 +61,7 @@ EvidenceType = Literal[
 
 VerificationSource = Literal[
     "independent_replication",
+    "benchmark_owner_reported",
     "primary_paper_author",
     "self_reported_blog",
 ]

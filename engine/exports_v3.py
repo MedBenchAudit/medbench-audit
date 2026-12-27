@@ -382,7 +382,9 @@ def _select_canonical_matrix(
         mid = str(row["model_id"])
         raw = float(row["raw_score"])
         prio = (
-            1 if row["verification_source"] == "independent_replication" else 0,
+            2
+            if row["verification_source"] == "independent_replication"
+            else (1 if row["verification_source"] == "benchmark_owner_reported" else 0),
             1 if row.get("_run_type") == "independent" else 0,
             str(row["evaluated_at"]),
             int(row["n_runs"]),

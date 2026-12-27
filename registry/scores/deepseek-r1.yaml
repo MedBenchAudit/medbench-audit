@@ -181,7 +181,7 @@ records:
   inference_provider: medhelm_stanford_v6
   provenance_sha256: null
   verification_status: verified
-  source_url: https://medhelm.org/
+  source_url: https://leaderboard.medhelm.org/#/leaderboard
   notes: Stanford MedHELM v6.0.0 verified mean win rate (0.426) for DeepSeek R1.
   evidence_tier: B
   sample_size_n: 121
@@ -233,7 +233,7 @@ records:
   harness_range_pp: null
   metric: Overall Score (%)
   run_type: independent
-  verification_source: independent_replication
+  verification_source: benchmark_owner_reported
   harness: official_leaderboard
   harness_id: cb_owner_r293
   evaluated_at: '2026-08-01'

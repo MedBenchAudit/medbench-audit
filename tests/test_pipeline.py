@@ -100,7 +100,7 @@ def test_real_registry_tiers_and_end_to_end_build(tmp_path: Path) -> None:
     assert len(reg.models) == 112
     assert len(reg.scores) == 664
     assert len(reg.discrepancies) == 6
-    assert len(reg.disputes) == 6
+    assert len(reg.disputes) == 7
     assert len(reg.claims_vs_replications) == 8
     assert find_v2_schema_gaps(reg) == []
     assert all(isinstance(b, BenchmarkV2) for b in reg.benchmarks.values())
@@ -831,8 +831,10 @@ def test_import_scores_rebuilds_monotonic_sota_trajectory_and_passes_strict(
         ("m3", "Model Three"),
         ("m4", "Model Four"),
     ]:
+        model_data = _model_dict(model_id=mid, name=mname)
+        model_data["release_date"] = "2025-01"
         (tmp_path / "models" / f"{mid}.yaml").write_text(
-            yaml.safe_dump(_model_dict(model_id=mid, name=mname), sort_keys=False),
+            yaml.safe_dump(model_data, sort_keys=False),
             encoding="utf-8",
         )
 

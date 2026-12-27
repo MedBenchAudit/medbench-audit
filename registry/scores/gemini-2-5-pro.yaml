@@ -66,7 +66,7 @@ records:
   verification_status: verified
   source_url: https://crfm.stanford.edu/helm/medhelm/latest/
   notes: Mean win rate (0.519) for Gemini 2.5 Pro (05-06 preview) on Stanford CRFM
-    MedHELM latest leaderboard.
+    MedHELM latest leaderboard. [verified pre-release preview]
   evaluator_org: Stanford HAI
   latency_sec_median: null
   cost_per_task_usd: null
@@ -257,7 +257,7 @@ records:
   inference_provider: medhelm_stanford_v6
   provenance_sha256: null
   verification_status: verified
-  source_url: https://medhelm.org/
+  source_url: https://leaderboard.medhelm.org/#/leaderboard
   notes: Stanford MedHELM v6.0.0 verified mean win rate (0.448) for Gemini 2.5 Pro
     (05-06 preview).
   evidence_tier: B
@@ -310,7 +310,7 @@ records:
   harness_range_pp: null
   metric: Overall Score (%)
   run_type: independent
-  verification_source: independent_replication
+  verification_source: benchmark_owner_reported
   harness: official_leaderboard
   harness_id: cb_owner_r290
   evaluated_at: '2026-08-01'

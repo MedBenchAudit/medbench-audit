@@ -54,10 +54,10 @@ records:
   harness_range_pp: null
   metric: Overall Score (%)
   run_type: independent
-  verification_source: independent_replication
+  verification_source: benchmark_owner_reported
   harness: official_leaderboard
   harness_id: cb_owner_r2749
-  evaluated_at: '2026-11-01'
+  evaluated_at: '2026-12-20'
   n_runs: 1
   ci_low: null
   ci_high: null
@@ -69,7 +69,9 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://surgehq.ai/benchmarks/dayjob-healthcare
-  notes: ClinicalBenchmarks rev 9310 mirror (24.4%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  notes: 'ClinicalBenchmarks rev 9310 mirror (24.4%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+    [Date reconciled 2026-12-27: placeholder 2026-11-01 replaced with CB rev 9310
+    snapshot date 2026-12-20.]'
   evidence_tier: B
   sample_size_n: null
 - benchmark_slug: apex-1-gp
@@ -78,10 +80,10 @@ records:
   harness_range_pp: null
   metric: Overall Score (%)
   run_type: independent
-  verification_source: independent_replication
+  verification_source: benchmark_owner_reported
   harness: official_leaderboard
   harness_id: cb_owner_r2987
-  evaluated_at: '2026-11-01'
+  evaluated_at: '2026-12-20'
   n_runs: 1
   ci_low: null
   ci_high: null
@@ -93,6 +95,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://www.mercor.com/apex/apex-v1-leaderboard/general-practitioner-md/
-  notes: ClinicalBenchmarks rev 9310 mirror (71.2%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  notes: 'ClinicalBenchmarks rev 9310 mirror (71.2%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+    [Date reconciled 2026-12-27: placeholder 2026-11-01 replaced with CB rev 9310
+    snapshot date 2026-12-20.]'
   evidence_tier: B
   sample_size_n: null

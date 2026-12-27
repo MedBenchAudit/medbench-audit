@@ -144,7 +144,7 @@ def test_v2_api_schemas_parquet_csv_and_deterministic_lockfile(tmp_path: Path) -
     assert lock["schema_version"] == 2
     assert len(lock["registry_tree_sha256"]) == 64
     # benchmarks + models + scores + discrepancies + disputes + claims_vs_replications
-    assert len(lock["files"]) == 41 + 112 + 109 + 6 + 6 + 8
+    assert len(lock["files"]) == 41 + 112 + 109 + 6 + 7 + 8
 
     # Clinical True Index v2, v1_vs_v2_diff & Stability exports registered and deterministic
     assert {"true_index", "v1_vs_v2_diff", "stability", "data_dictionary"} <= set(

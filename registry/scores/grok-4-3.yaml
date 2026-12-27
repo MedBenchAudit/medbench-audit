@@ -61,7 +61,7 @@ records:
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
-  evaluated_at: '2026-04-22'
+  evaluated_at: '2026-12-27'
   n_runs: 1
   ci_low: null
   ci_high: null
@@ -71,7 +71,9 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://arise-ai.org/mast/technical
-  notes: Stanford ARISE MAST MedAgentBench v2 verified accuracy (67.7%).
+  notes: 'Stanford ARISE MAST MedAgentBench v2 verified accuracy (67.7%). [Date reconciled
+    2026-12-27: batch ingest date 2026-04-22 predated verified release_date 2026-04-30
+    (AA API & ARISE MAST); recorded live verification date 2026-12-27.]'
   evidence_tier: B
   sample_size_n: 300
 - benchmark_slug: physicianbench
@@ -101,7 +103,7 @@ records:
   harness_range_pp: null
   metric: Overall Score (%)
   run_type: independent
-  verification_source: independent_replication
+  verification_source: benchmark_owner_reported
   harness: official_leaderboard
   harness_id: cb_openai-agents
   evaluated_at: '2026-05-01'
@@ -125,7 +127,7 @@ records:
   harness_range_pp: null
   metric: Overall Score (%)
   run_type: independent
-  verification_source: independent_replication
+  verification_source: benchmark_owner_reported
   harness: official_leaderboard
   harness_id: cb_hermes
   evaluated_at: '2026-05-01'
@@ -149,7 +151,7 @@ records:
   harness_range_pp: null
   metric: Overall Score (%)
   run_type: independent
-  verification_source: independent_replication
+  verification_source: benchmark_owner_reported
   harness: official_leaderboard
   harness_id: cb_deepagents
   evaluated_at: '2026-05-01'
@@ -173,7 +175,7 @@ records:
   harness_range_pp: null
   metric: Overall Score (%)
   run_type: independent
-  verification_source: independent_replication
+  verification_source: benchmark_owner_reported
   harness: official_leaderboard
   harness_id: cb_openclaw
   evaluated_at: '2026-05-01'

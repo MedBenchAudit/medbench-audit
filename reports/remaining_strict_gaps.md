@@ -1,7 +1,7 @@
 # MedBench Audit — Remaining `validate --strict` Gaps (2026-12-27)
 
 > Auto-generated from `uv run python -m engine.cli validate --strict`.
-> **Engine Version:** `4.0.1` · **Registry Tree SHA-256:** `5eb7af51695133309bc82f0d6badfec30709be12b1933e9235170beea8853d31`
+> **Engine Version:** `4.0.1` · **Registry Tree SHA-256:** `5f21600ff7b09e0ec1c8d0bd2f0c464da5cef59fd7d653ba18e51471827c7b85`
 > **Registry Counts:** `41` active benchmarks (`25` backlog) · `112` models · `664` score records (`641` canonical pairs) · `0` duplicate score rows.
 > **Total remaining strict gaps:** `0` (`0` `needs_verification` · `0` `TODO_VERIFY`).
 

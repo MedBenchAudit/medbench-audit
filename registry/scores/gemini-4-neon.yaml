@@ -2,26 +2,29 @@ schema_version: 2
 model_id: gemini-4-neon
 records:
 - benchmark_slug: dayjob-healthcare
-  raw_score: 21.6
+  raw_score: 47.2
   length_adjusted_score: null
   harness_range_pp: null
-  metric: All-Pass Rate (%)
+  metric: Overall Score (%)
   run_type: independent
-  verification_source: independent_replication
+  verification_source: benchmark_owner_reported
   harness: official_leaderboard
-  evaluated_at: '2026-10-01'
+  evaluated_at: '2026-12-03'
   n_runs: 1
   ci_low: null
   ci_high: null
   stderr: null
   provenance_sha256: null
   verification_status: verified
-  source_url: https://arxiv.org/abs/2610.01306
-  notes: 'DAYJOB: Healthcare all-pass rate (21.6%) across 50 long-horizon clinical/pharmacy/payer
-    assignments.'
-  evaluator_org: Surge AI
+  source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/dayjob-healthcare
+  notes: 'DAYJOB: Healthcare pass@1 at 95% (47.2%, $3.1696/task) for Gemini 4 Neon (High)
+    per Fireworks SII (updated 2026-12-03) and Surge AI DAYJOB Healthcare live board
+    (data-board="healthcare"). Replaces erroneous 21.6 / arXiv:2610.01306v1 entry
+    (see disp-2026-007).'
+  evaluator_org: Fireworks SII
+  inference_provider: fireworks_sii
   latency_sec_median: null
-  cost_per_task_usd: null
+  cost_per_task_usd: 3.1696
   evidence_tier: B
   sample_size_n: 50
 - benchmark_slug: healthbench
@@ -126,10 +129,10 @@ records:
   harness_range_pp: null
   metric: Overall Score (%)
   run_type: independent
-  verification_source: independent_replication
+  verification_source: benchmark_owner_reported
   harness: official_leaderboard
   harness_id: cb_owner_r2975
-  evaluated_at: '2026-11-01'
+  evaluated_at: '2026-12-20'
   n_runs: 1
   ci_low: null
   ci_high: null
@@ -141,6 +144,8 @@ records:
   provenance_sha256: null
   verification_status: verified
   source_url: https://www.mercor.com/apex/apex-v1-leaderboard/general-practitioner-md/
-  notes: ClinicalBenchmarks rev 9310 mirror (76.8%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+  notes: 'ClinicalBenchmarks rev 9310 mirror (76.8%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).
+    [Date reconciled 2026-12-27: placeholder 2026-11-01 replaced with CB rev 9310
+    snapshot date 2026-12-20.]'
   evidence_tier: B
   sample_size_n: null

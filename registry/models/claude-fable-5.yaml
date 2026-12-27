@@ -10,7 +10,7 @@ vram_basis: null
 input_modalities:
 - text
 - image
-release_date: '2026-09-01'
+release_date: '2026-06-09'
 homepage_url: https://www.vals.ai/models/anthropic_claude-fable-5
 cohort: 2026-frontier
 input_cost_per_1m_usd: 10.0
@@ -20,12 +20,13 @@ deployment_tier: api_only
 license_spdx: Proprietary
 verification_status: verified
 source_url: https://www.vals.ai/models/anthropic_claude-fable-5
-notes: Claude Fable 5 (Anthropic) verified across Vals AI and/or Stanford ARISE MAST clinical leaderboards.
+notes: Claude Fable 5 (Anthropic) verified across Vals AI and/or Stanford ARISE MAST
+  clinical leaderboards.
 v3:
   vision_capable: true
   tool_calling_capable: true
   deployment_profile: api_baa
-  effective_from: '2026-09-01'
+  effective_from: '2026-06-09'
   effective_to: null
   model_family: claude-fable
   supersedes_model_id: null

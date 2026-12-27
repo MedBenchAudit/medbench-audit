@@ -64,8 +64,23 @@ def test_all_active_warehouse_rows_match_exact_yaml_source_and_license() -> None
         for r in f_open
     )
 
-    # Bare-homepage warehouse parity matches registry/scores/*.yaml exactly (43 + 10 = 53)
-    inc = sum(1 for r in fs if ds[r["source_id"]]["source_url"] == "https://inclusionmed.ai/")
-    med = sum(1 for r in fs if ds[r["source_id"]]["source_url"] == "https://medhelm.org/")
-    assert inc == 43
-    assert med == 10
+    # Bare homepages replaced with deep routes (0 bare, 42 live + 1 Wayback InclMed, 10 MedHELM)
+    bare_inc = sum(1 for r in fs if ds[r["source_id"]]["source_url"] == "https://inclusionmed.ai/")
+    bare_med = sum(1 for r in fs if ds[r["source_id"]]["source_url"] == "https://medhelm.org/")
+    deep_inc = sum(
+        1
+        for r in fs
+        if ds[r["source_id"]]["source_url"].startswith("https://inclusionmed.ai/#/benchmarks/")
+        or ds[r["source_id"]]["source_url"].startswith(
+            "https://web.archive.org/web/20261126004401/https://inclusionmed.ai/#/benchmarks/"
+        )
+    )
+    deep_med = sum(
+        1
+        for r in fs
+        if ds[r["source_id"]]["source_url"] == "https://leaderboard.medhelm.org/#/leaderboard"
+    )
+    assert bare_inc == 0
+    assert bare_med == 0
+    assert deep_inc == 43
+    assert deep_med == 10

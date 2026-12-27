@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "engine_version": "4.0.1",
-  "data_as_of": "2026-12-21",
+  "data_as_of": "2026-12-27",
   "global_summary": {
     "total_scores": 664,
     "llm_judged_count": 66,
@@ -48,9 +48,9 @@
       "same_provider_count": 14,
       "cross_provider_count": 31,
       "same_provider_exposure_pct": 31.11,
-      "same_provider_mean": 64.02,
+      "same_provider_mean": 64.69,
       "cross_provider_mean": 56.47,
-      "mean_delta_pp": 7.55
+      "mean_delta_pp": 8.22
     }
   ]
 }

@@ -163,7 +163,7 @@ records:
   inference_provider: medhelm_stanford
   provenance_sha256: null
   verification_status: verified
-  source_url: https://medhelm.org/
+  source_url: https://leaderboard.medhelm.org/#/leaderboard
   notes: Stanford MedHELM v6.0.0 verified mean win rate (0.497) for Muse Spark (2026-04-08).
   evidence_tier: B
   sample_size_n: 121
@@ -173,7 +173,7 @@ records:
   harness_range_pp: null
   metric: Overall Score (%)
   run_type: independent
-  verification_source: independent_replication
+  verification_source: benchmark_owner_reported
   harness: official_leaderboard
   harness_id: cb_owner_r2977
   evaluated_at: '2026-11-01'
