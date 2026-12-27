@@ -197,9 +197,9 @@ def test_quarantine_zero_leakage_across_all_outputs() -> None:
     assert ver["unverified_count"] == 0
     assert compiled["meta"]["data_status"] == "verified"
 
-    # Disputes ledger holds all 6 audit records; 001-003 closed as accepted_updated
+    # Disputes ledger holds all 8 audit records; 001-008 closed as accepted_updated
     disputes_v2 = json.loads((V2_DIR / "disputes.json").read_text(encoding="utf-8"))
-    assert len(compiled["disputes"]) == len(disputes_v2) == 7
+    assert len(compiled["disputes"]) == len(disputes_v2) == 8
     d_by_id = {d["dispute_id"]: d for d in disputes_v2}
     for closed_id in (
         "disp-2026-001-gpt-6-2-astra-hbpro",

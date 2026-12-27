@@ -2,7 +2,7 @@
   "schema_version": 3,
   "engine_version": "4.0.1",
   "generated_at": "2026-12-27",
-  "registry_tree_sha256": "5f21600ff7b09e0ec1c8d0bd2f0c464da5cef59fd7d653ba18e51471827c7b85",
+  "registry_tree_sha256": "39224f2d590634d1a81577719beb7f4ecebbbcb1e52eb3648028c6edf9cd0f84",
   "dq_passed": true,
   "table_row_counts": {
     "dim_models": 112,
@@ -960,7 +960,7 @@
       "has_multi_run_variance",
       "has_non_vendor_primary_source"
     ],
-    "spearman_rho": 0.3301,
+    "spearman_rho": 0.3492,
     "clean_pool_jaccard": 0.7188,
     "full_clean_pool_count": 24,
     "objective_clean_pool_count": 31,
@@ -1124,13 +1124,13 @@
       {
         "benchmark_slug": "dayjob-healthcare",
         "effective_score": 8.5,
-        "objective_score_10": 5.0,
+        "objective_score_10": 6.67,
         "predicates": {
           "has_public_code": false,
           "has_deterministic_or_clinician_verifier": true,
           "has_deidentified_real_ehr": false,
           "is_prospective_or_heldout": true,
-          "has_multi_run_variance": false,
+          "has_multi_run_variance": true,
           "has_non_vendor_primary_source": true
         }
       },

@@ -10,7 +10,7 @@
       "models": 112,
       "score_records": 664,
       "discrepancies": 0,
-      "disputes": 7
+      "disputes": 8
     },
     "verification": {
       "unverified_count": 0,
@@ -7686,6 +7686,22 @@
       ],
       "verdict": "accepted_updated",
       "resolution_summary": "Updated gemini-4-neon / dayjob-healthcare from erroneous 21.6 (arXiv:2610.01306v1, OPEN_CC_BY) to verified 47.2% (pass@1 at 95%, $3.1696/task) from Fireworks SII (updated 2026-12-03) and Surge AI live DAYJOB Healthcare board (data-board=\"healthcare\"), reclassified as benchmark_owner_reported under ATTRIBUTED_INDEX_ONLY. Also noted during audit that claude-opus-5-5 / dayjob-healthcare cites arXiv:2610.01306v1 with 25.2 while Table 3 prints 24.7 (queued for follow-up PR).",
+      "commit_sha": null,
+      "verification_status": "verified"
+    },
+    {
+      "schema_version": 2,
+      "dispute_id": "disp-2026-008-claude-opus-5-5-dayjob",
+      "target_slug": "claude-opus-5-5",
+      "raised_by": "Maintainer (AI-Assisted Self-Audit, 2026-12-27)",
+      "raised_date": "2026-12-27",
+      "claim": "Score record claude-opus-5-5 / dayjob-healthcare listed raw_score 25.2% (n_runs=1) and notes stating rubric score 48.3% while citing arXiv:2610.01306v1, whereas Table 3 (PDF p. 6) and the abstract of arXiv:2610.01306v1 print 24.7% strict pass@1 (5 attempts per task) and do not contain 25.2% or 48.3% for Claude Opus 5.5.",
+      "primary_evidence_urls": [
+        "https://arxiv.org/abs/2610.01306",
+        "https://surgehq.ai/benchmarks/dayjob-healthcare"
+      ],
+      "verdict": "accepted_updated",
+      "resolution_summary": "Updated claude-opus-5-5 / dayjob-healthcare raw_score from 25.2 to 24.7 and n_runs from 1 to 5 to match arXiv:2610.01306v1 Table 3 verbatim (\"Claude Opus 5.5 (adaptive/max) Anthropic 24.7 1 23.9 1\", 50 healthcare tasks x 5 attempts, rewardkit 0.1.7 / Claude Opus 4.8 judge). Clarified in notes that 48.3% is Surge AI's separate live pass@1 at 95% leaderboard metric, not in arXiv:2610.01306v1.",
       "commit_sha": null,
       "verification_status": "verified"
     }

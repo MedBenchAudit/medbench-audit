@@ -139,10 +139,10 @@
         "realm-pathology"
       ],
       "raw_unfiltered_mean": 58.39,
-      "adjusted_index": 66.71,
+      "adjusted_index": 66.72,
       "adjusted_ci": [
         59.1,
-        74.5
+        74.6
       ],
       "raw_clean_mean": 58.39,
       "raw_clean_ci": [
@@ -268,15 +268,15 @@
         "realm-pathology",
         "whbench"
       ],
-      "raw_unfiltered_mean": 63.77,
-      "adjusted_index": 62.21,
+      "raw_unfiltered_mean": 63.75,
+      "adjusted_index": 62.18,
       "adjusted_ci": [
         58.8,
         66.2
       ],
-      "raw_clean_mean": 58.47,
+      "raw_clean_mean": 58.44,
       "raw_clean_ci": [
-        47.5,
+        47.4,
         69.6
       ],
       "raw_rank": 12,
@@ -285,9 +285,9 @@
       "rank_shift_adjusted": 6,
       "rank_shift_raw_clean": -6,
       "exposed_mean": 97.75,
-      "clean_mean": 57.69,
-      "exam_maxxing_boost_pp": 40.06,
-      "cohort_relative_boost_pp": 2.64,
+      "clean_mean": 57.66,
+      "exam_maxxing_boost_pp": 40.09,
+      "cohort_relative_boost_pp": 2.67,
       "exam_signal": "normal",
       "pairwise_win_rate_scores": {
         "medhelm": 71.0

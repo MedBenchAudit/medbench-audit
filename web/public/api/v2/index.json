@@ -9,7 +9,7 @@
     "models": 112,
     "score_records": 664,
     "discrepancies": 0,
-    "disputes": 7
+    "disputes": 8
   },
   "endpoints": {
     "benchmarks": "/api/v2/benchmarks.json",

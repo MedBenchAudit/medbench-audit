@@ -122,8 +122,8 @@ claude-sonnet-5-5,dayjob-healthcare,binomial_proportion,34.0,0.05,0.2,0.66,0.642
 claude-fable-5-1,dayjob-healthcare,binomial_proportion,31.2,0.05,0.2,0.688,0.671579,PROVABLY_IMPOSSIBLE,False,NON_PROSPECTIVE_SPLIT_REFUSED
 gpt-6-astra,dayjob-healthcare,binomial_proportion,28.4,0.05,0.2,0.716,0.701053,PROVABLY_IMPOSSIBLE,False,NON_PROSPECTIVE_SPLIT_REFUSED
 grok-4-7,dayjob-healthcare,binomial_proportion,27.6,0.05,0.2,0.724,0.709474,PROVABLY_IMPOSSIBLE,False,NON_PROSPECTIVE_SPLIT_REFUSED
-claude-opus-5-5,dayjob-healthcare,binomial_proportion,25.2,0.05,0.2,0.748,0.734737,PROVABLY_IMPOSSIBLE,False,NON_PROSPECTIVE_SPLIT_REFUSED
 gpt-6-1-sol,dayjob-healthcare,binomial_proportion,25.2,0.05,0.2,0.748,0.734737,PROVABLY_IMPOSSIBLE,False,NON_PROSPECTIVE_SPLIT_REFUSED
+claude-opus-5-5,dayjob-healthcare,binomial_proportion,24.7,0.05,0.2,0.753,0.74,PROVABLY_IMPOSSIBLE,False,NON_PROSPECTIVE_SPLIT_REFUSED
 qwen4-max,dayjob-healthcare,binomial_proportion,24.4,0.05,0.2,0.756,0.743158,PROVABLY_IMPOSSIBLE,False,NON_PROSPECTIVE_SPLIT_REFUSED
 gemini-4-hydrogen,dayjob-healthcare,binomial_proportion,24.0,0.05,0.2,0.76,0.747368,PROVABLY_IMPOSSIBLE,False,NON_PROSPECTIVE_SPLIT_REFUSED
 gemini-4-argon,dayjob-healthcare,binomial_proportion,23.6,0.05,0.2,0.764,0.751579,PROVABLY_IMPOSSIBLE,False,NON_PROSPECTIVE_SPLIT_REFUSED
@@ -763,8 +763,8 @@ claude-sonnet-5-5,dayjob-healthcare,binomial_proportion,34.0,0.1,0.2,0.66,0.6222
 claude-fable-5-1,dayjob-healthcare,binomial_proportion,31.2,0.1,0.2,0.688,0.653333,PROVABLY_IMPOSSIBLE,False,NON_PROSPECTIVE_SPLIT_REFUSED
 gpt-6-astra,dayjob-healthcare,binomial_proportion,28.4,0.1,0.2,0.716,0.684444,PROVABLY_IMPOSSIBLE,False,NON_PROSPECTIVE_SPLIT_REFUSED
 grok-4-7,dayjob-healthcare,binomial_proportion,27.6,0.1,0.2,0.724,0.693333,PROVABLY_IMPOSSIBLE,False,NON_PROSPECTIVE_SPLIT_REFUSED
-claude-opus-5-5,dayjob-healthcare,binomial_proportion,25.2,0.1,0.2,0.748,0.72,PROVABLY_IMPOSSIBLE,False,NON_PROSPECTIVE_SPLIT_REFUSED
 gpt-6-1-sol,dayjob-healthcare,binomial_proportion,25.2,0.1,0.2,0.748,0.72,PROVABLY_IMPOSSIBLE,False,NON_PROSPECTIVE_SPLIT_REFUSED
+claude-opus-5-5,dayjob-healthcare,binomial_proportion,24.7,0.1,0.2,0.753,0.725556,PROVABLY_IMPOSSIBLE,False,NON_PROSPECTIVE_SPLIT_REFUSED
 qwen4-max,dayjob-healthcare,binomial_proportion,24.4,0.1,0.2,0.756,0.728889,PROVABLY_IMPOSSIBLE,False,NON_PROSPECTIVE_SPLIT_REFUSED
 gemini-4-hydrogen,dayjob-healthcare,binomial_proportion,24.0,0.1,0.2,0.76,0.733333,PROVABLY_IMPOSSIBLE,False,NON_PROSPECTIVE_SPLIT_REFUSED
 gemini-4-argon,dayjob-healthcare,binomial_proportion,23.6,0.1,0.2,0.764,0.737778,PROVABLY_IMPOSSIBLE,False,NON_PROSPECTIVE_SPLIT_REFUSED
