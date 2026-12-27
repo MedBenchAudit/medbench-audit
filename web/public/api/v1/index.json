@@ -8,7 +8,7 @@
       "benchmarks": 41,
       "backlog_benchmarks": 25,
       "models": 112,
-      "score_records": 661,
+      "score_records": 664,
       "discrepancies": 0,
       "disputes": 6
     },
@@ -18,8 +18,8 @@
       "models_unverified": 0,
       "scores_unverified": 0,
       "todo_verify_fields": 0,
-      "quarantined_count": 17,
-      "scores_quarantined": 3,
+      "quarantined_count": 14,
+      "scores_quarantined": 0,
       "discrepancies_quarantined": 6,
       "claims_quarantined": 8
     },

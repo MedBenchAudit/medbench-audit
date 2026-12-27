@@ -10,7 +10,7 @@ vram_basis: null
 input_modalities:
 - text
 - image
-release_date: 2026-10
+release_date: '2026-11-18'
 homepage_url: https://deepmind.google/models/model-cards/gemini-4-neon/
 cohort: 2026-frontier
 verification_status: verified
@@ -32,7 +32,7 @@ v3:
   vision_capable: true
   tool_calling_capable: true
   deployment_profile: api_baa
-  effective_from: '2026-10-01'
+  effective_from: '2026-11-18'
   effective_to: null
   model_family: gemini-4
   zdr_available: true

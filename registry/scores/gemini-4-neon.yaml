@@ -26,7 +26,7 @@ records:
   sample_size_n: 50
 - benchmark_slug: healthbench
   raw_score: 63.3
-  length_adjusted_score: 53.0
+  length_adjusted_score: 52.98
   harness_range_pp: null
   metric: Score (%)
   run_type: independent
@@ -38,10 +38,10 @@ records:
   ci_high: null
   stderr: null
   provenance_sha256: null
-  verification_status: quarantined
-  source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
-  notes: Full HealthBench rubric score (63.3% raw; 53.0% length-adjusted, mean 3,727
-    chars) for Gemini 4 Neon (Xhigh) from Artificial Analysis independent run.
+  verification_status: verified
+  source_url: https://artificialanalysis.ai/evaluations/healthbench
+  notes: Full HealthBench rubric score 63.30% raw / 52.98% length-adjusted (mean 3,727
+    chars) from Artificial Analysis HealthBench API (https://artificialanalysis.ai/api/evaluations/healthbench/models).
   evaluator_org: Artificial Analysis
   latency_sec_median: null
   cost_per_task_usd: null

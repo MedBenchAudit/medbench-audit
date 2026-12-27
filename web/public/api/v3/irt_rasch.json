@@ -2,10 +2,10 @@
   "schema_version": "4.0.1",
   "core_diagnostics": {
     "is_connected": true,
-    "fiedler_lambda2": 3.424769,
+    "fiedler_lambda2": 3.493604,
     "min_vertex_cut": 3,
     "node_count": 70,
-    "edge_count": 417
+    "edge_count": 419
   },
   "irt_1pl_map": {
     "status": "OK",
@@ -14,411 +14,411 @@
     "lambda_theta": 1.0,
     "lambda_b": 1.0,
     "converged": true,
-    "n_observed_cells": 417,
+    "n_observed_cells": 419,
     "placed_count": 50,
     "unplaced_count": 62,
-    "spearman_vs_bt_v2": 0.8679,
-    "median_theta_se": 0.132868,
+    "spearman_vs_bt_v2": 0.8759,
+    "median_theta_se": 0.132833,
     "models": [
       {
         "model_id": "claude-fable-5",
         "status": "PLACED",
-        "theta": 0.048315,
-        "se": 0.133643,
-        "ci_low": -0.213626,
-        "ci_high": 0.310255
+        "theta": 0.050241,
+        "se": 0.133631,
+        "ci_low": -0.211675,
+        "ci_high": 0.312157
       },
       {
         "model_id": "claude-fable-5-1",
         "status": "PLACED",
-        "theta": 0.577799,
-        "se": 0.134508,
-        "ci_low": 0.314163,
-        "ci_high": 0.841434
+        "theta": 0.573617,
+        "se": 0.1345,
+        "ci_low": 0.309996,
+        "ci_high": 0.837237
       },
       {
         "model_id": "claude-fable-5-2",
         "status": "PLACED",
-        "theta": 0.584419,
-        "se": 0.135238,
-        "ci_low": 0.319353,
-        "ci_high": 0.849485
+        "theta": 0.590911,
+        "se": 0.135177,
+        "ci_low": 0.325964,
+        "ci_high": 0.855858
       },
       {
         "model_id": "claude-haiku-4-5",
         "status": "PLACED",
-        "theta": -0.446209,
-        "se": 0.135723,
-        "ci_low": -0.712226,
-        "ci_high": -0.180192
+        "theta": -0.444503,
+        "se": 0.135715,
+        "ci_low": -0.710504,
+        "ci_high": -0.178502
       },
       {
         "model_id": "claude-haiku-5-5",
         "status": "PLACED",
-        "theta": 0.35439,
-        "se": 0.137442,
-        "ci_low": 0.085003,
-        "ci_high": 0.623777
+        "theta": 0.349487,
+        "se": 0.137425,
+        "ci_low": 0.080134,
+        "ci_high": 0.61884
       },
       {
         "model_id": "claude-opus-4-5",
         "status": "PLACED",
-        "theta": 0.174258,
-        "se": 0.143019,
-        "ci_low": -0.106059,
-        "ci_high": 0.454574
+        "theta": 0.175511,
+        "se": 0.143013,
+        "ci_low": -0.104794,
+        "ci_high": 0.455816
       },
       {
         "model_id": "claude-opus-4-6",
         "status": "PLACED",
-        "theta": 0.123667,
-        "se": 0.132797,
-        "ci_low": -0.136615,
-        "ci_high": 0.38395
+        "theta": 0.134225,
+        "se": 0.132722,
+        "ci_low": -0.125909,
+        "ci_high": 0.394359
       },
       {
         "model_id": "claude-opus-4-7",
         "status": "PLACED",
-        "theta": 0.204705,
-        "se": 0.141499,
-        "ci_low": -0.072633,
-        "ci_high": 0.482043
+        "theta": 0.205806,
+        "se": 0.141491,
+        "ci_low": -0.071517,
+        "ci_high": 0.483129
       },
       {
         "model_id": "claude-opus-4-8",
         "status": "PLACED",
-        "theta": 0.128866,
-        "se": 0.130767,
-        "ci_low": -0.127438,
-        "ci_high": 0.38517
+        "theta": 0.126781,
+        "se": 0.130752,
+        "ci_low": -0.129493,
+        "ci_high": 0.383056
       },
       {
         "model_id": "claude-opus-5",
         "status": "PLACED",
-        "theta": 0.34345,
-        "se": 0.128256,
-        "ci_low": 0.092069,
-        "ci_high": 0.594831
+        "theta": 0.34198,
+        "se": 0.128244,
+        "ci_low": 0.090621,
+        "ci_high": 0.593339
       },
       {
         "model_id": "claude-opus-5-5",
         "status": "PLACED",
-        "theta": 0.595173,
-        "se": 0.127773,
-        "ci_low": 0.344739,
-        "ci_high": 0.845607
+        "theta": 0.599969,
+        "se": 0.127755,
+        "ci_low": 0.349568,
+        "ci_high": 0.850369
       },
       {
         "model_id": "claude-sonnet-4-6",
         "status": "PLACED",
-        "theta": 0.280861,
-        "se": 0.147644,
-        "ci_low": -0.00852,
-        "ci_high": 0.570243
+        "theta": 0.28164,
+        "se": 0.147632,
+        "ci_low": -0.007718,
+        "ci_high": 0.570999
       },
       {
         "model_id": "claude-sonnet-5",
         "status": "PLACED",
-        "theta": 0.059851,
-        "se": 0.130103,
-        "ci_low": -0.19515,
-        "ci_high": 0.314853
+        "theta": 0.057843,
+        "se": 0.130088,
+        "ci_low": -0.197129,
+        "ci_high": 0.312816
       },
       {
         "model_id": "claude-sonnet-5-5",
         "status": "PLACED",
-        "theta": 0.612545,
-        "se": 0.13126,
-        "ci_low": 0.355276,
-        "ci_high": 0.869813
+        "theta": 0.617451,
+        "se": 0.131224,
+        "ci_low": 0.360252,
+        "ci_high": 0.874651
       },
       {
         "model_id": "deepseek-r1",
         "status": "PLACED",
-        "theta": -0.317225,
-        "se": 0.131706,
-        "ci_low": -0.575369,
-        "ci_high": -0.059081
+        "theta": -0.306784,
+        "se": 0.131629,
+        "ci_low": -0.564777,
+        "ci_high": -0.048791
       },
       {
         "model_id": "deepseek-v4-1-flash",
         "status": "PLACED",
-        "theta": 0.043251,
-        "se": 0.130715,
-        "ci_low": -0.212949,
-        "ci_high": 0.299452
+        "theta": 0.039347,
+        "se": 0.130703,
+        "ci_low": -0.216831,
+        "ci_high": 0.295525
       },
       {
         "model_id": "deepseek-v4-pro",
         "status": "PLACED",
-        "theta": -0.216607,
-        "se": 0.130424,
-        "ci_low": -0.472238,
-        "ci_high": 0.039023
+        "theta": -0.219527,
+        "se": 0.13041,
+        "ci_low": -0.47513,
+        "ci_high": 0.036077
       },
       {
         "model_id": "gemini-2-5-pro",
         "status": "PLACED",
-        "theta": -0.428453,
-        "se": 0.130123,
-        "ci_low": -0.683495,
-        "ci_high": -0.173411
+        "theta": -0.419195,
+        "se": 0.130063,
+        "ci_low": -0.674118,
+        "ci_high": -0.164272
       },
       {
         "model_id": "gemini-3-1-pro",
         "status": "PLACED",
-        "theta": -0.141983,
-        "se": 0.130553,
-        "ci_low": -0.397866,
-        "ci_high": 0.1139
+        "theta": -0.139885,
+        "se": 0.130541,
+        "ci_low": -0.395746,
+        "ci_high": 0.115976
       },
       {
         "model_id": "gemini-3-8-flash",
         "status": "PLACED",
-        "theta": 0.085254,
-        "se": 0.1313,
-        "ci_low": -0.172093,
-        "ci_high": 0.342601
+        "theta": 0.081723,
+        "se": 0.131288,
+        "ci_low": -0.175601,
+        "ci_high": 0.339047
       },
       {
         "model_id": "gemini-3-flash",
         "status": "PLACED",
-        "theta": -0.911954,
-        "se": 0.135327,
-        "ci_low": -1.177195,
-        "ci_high": -0.646714
+        "theta": -0.910507,
+        "se": 0.135318,
+        "ci_low": -1.17573,
+        "ci_high": -0.645283
       },
       {
         "model_id": "gemini-4-argon",
         "status": "PLACED",
-        "theta": 0.552483,
-        "se": 0.132512,
-        "ci_low": 0.292759,
-        "ci_high": 0.812206
+        "theta": 0.548632,
+        "se": 0.132502,
+        "ci_low": 0.288928,
+        "ci_high": 0.808336
       },
       {
         "model_id": "gemini-4-carbon",
         "status": "PLACED",
-        "theta": 0.003826,
-        "se": 0.147953,
-        "ci_low": -0.286162,
-        "ci_high": 0.293815
+        "theta": 0.008067,
+        "se": 0.147854,
+        "ci_low": -0.281727,
+        "ci_high": 0.297862
       },
       {
         "model_id": "gemini-4-hydrogen",
         "status": "PLACED",
-        "theta": 0.618146,
-        "se": 0.141594,
-        "ci_low": 0.340621,
-        "ci_high": 0.895671
+        "theta": 0.611504,
+        "se": 0.141572,
+        "ci_low": 0.334024,
+        "ci_high": 0.888985
       },
       {
         "model_id": "gemini-4-neon",
         "status": "PLACED",
-        "theta": 0.79785,
-        "se": 0.143642,
-        "ci_low": 0.516312,
-        "ci_high": 1.079389
+        "theta": 0.673921,
+        "se": 0.134404,
+        "ci_low": 0.41049,
+        "ci_high": 0.937352
       },
       {
         "model_id": "glm-5-3",
         "status": "PLACED",
-        "theta": 0.056705,
-        "se": 0.131388,
-        "ci_low": -0.200815,
-        "ci_high": 0.314226
+        "theta": 0.052656,
+        "se": 0.131375,
+        "ci_low": -0.204839,
+        "ci_high": 0.310152
       },
       {
         "model_id": "glm-5-3-flash",
         "status": "PLACED",
-        "theta": -0.168075,
-        "se": 0.137208,
-        "ci_low": -0.437002,
-        "ci_high": 0.100852
+        "theta": -0.173552,
+        "se": 0.137188,
+        "ci_low": -0.442441,
+        "ci_high": 0.095336
       },
       {
         "model_id": "gpt-5",
         "status": "PLACED",
-        "theta": 0.176937,
-        "se": 0.130573,
-        "ci_low": -0.078986,
-        "ci_high": 0.43286
+        "theta": 0.186628,
+        "se": 0.130507,
+        "ci_low": -0.069165,
+        "ci_high": 0.442421
       },
       {
         "model_id": "gpt-5-2",
         "status": "PLACED",
-        "theta": 0.056953,
-        "se": 0.142657,
-        "ci_low": -0.222655,
-        "ci_high": 0.336561
+        "theta": 0.058215,
+        "se": 0.142652,
+        "ci_low": -0.221383,
+        "ci_high": 0.337812
       },
       {
         "model_id": "gpt-5-4",
         "status": "PLACED",
-        "theta": -0.007957,
-        "se": 0.130228,
-        "ci_low": -0.263204,
-        "ci_high": 0.247289
+        "theta": 0.000867,
+        "se": 0.130174,
+        "ci_low": -0.254273,
+        "ci_high": 0.256007
       },
       {
         "model_id": "gpt-5-5",
         "status": "PLACED",
-        "theta": 0.233877,
-        "se": 0.132074,
-        "ci_low": -0.024988,
-        "ci_high": 0.492743
+        "theta": 0.23583,
+        "se": 0.132063,
+        "ci_low": -0.023013,
+        "ci_high": 0.494673
       },
       {
         "model_id": "gpt-5-6-sol",
         "status": "PLACED",
-        "theta": 0.128952,
-        "se": 0.128001,
-        "ci_low": -0.121931,
-        "ci_high": 0.379834
+        "theta": 0.127619,
+        "se": 0.127989,
+        "ci_low": -0.123239,
+        "ci_high": 0.378477
       },
       {
         "model_id": "gpt-5-mini",
         "status": "PLACED",
-        "theta": -0.033419,
-        "se": 0.143996,
-        "ci_low": -0.315652,
-        "ci_high": 0.248814
+        "theta": -0.03162,
+        "se": 0.14399,
+        "ci_low": -0.31384,
+        "ci_high": 0.250599
       },
       {
         "model_id": "gpt-6-1-sol",
         "status": "PLACED",
-        "theta": 0.496863,
+        "theta": 0.495804,
         "se": 0.129568,
-        "ci_low": 0.242909,
-        "ci_high": 0.750816
+        "ci_low": 0.241852,
+        "ci_high": 0.749757
       },
       {
         "model_id": "gpt-6-2-astra",
         "status": "PLACED",
-        "theta": 0.219407,
-        "se": 0.132765,
-        "ci_low": -0.040812,
-        "ci_high": 0.479627
+        "theta": 0.239954,
+        "se": 0.132742,
+        "ci_low": -0.02022,
+        "ci_high": 0.500128
       },
       {
         "model_id": "gpt-6-2-sol",
         "status": "PLACED",
-        "theta": 0.057692,
-        "se": 0.133001,
-        "ci_low": -0.20299,
-        "ci_high": 0.318374
+        "theta": 0.063782,
+        "se": 0.132944,
+        "ci_low": -0.196788,
+        "ci_high": 0.324353
       },
       {
         "model_id": "gpt-6-astra",
         "status": "PLACED",
-        "theta": 0.51686,
+        "theta": 0.515525,
         "se": 0.129495,
-        "ci_low": 0.26305,
-        "ci_high": 0.770669
+        "ci_low": 0.261715,
+        "ci_high": 0.769335
       },
       {
         "model_id": "gpt-6-luna",
         "status": "PLACED",
-        "theta": 0.032372,
-        "se": 0.132065,
-        "ci_low": -0.226476,
-        "ci_high": 0.29122
+        "theta": 0.028319,
+        "se": 0.132052,
+        "ci_low": -0.230503,
+        "ci_high": 0.28714
       },
       {
         "model_id": "gpt-6-sol",
         "status": "PLACED",
-        "theta": 0.118157,
-        "se": 0.132939,
-        "ci_low": -0.142404,
-        "ci_high": 0.378718
+        "theta": 0.113916,
+        "se": 0.132924,
+        "ci_low": -0.146615,
+        "ci_high": 0.374447
       },
       {
         "model_id": "grok-4-3",
         "status": "PLACED",
-        "theta": -0.282481,
-        "se": 0.14432,
-        "ci_low": -0.565348,
-        "ci_high": 0.000385
+        "theta": -0.280693,
+        "se": 0.144309,
+        "ci_low": -0.563539,
+        "ci_high": 0.002153
       },
       {
         "model_id": "grok-4-6",
         "status": "PLACED",
-        "theta": -0.172923,
-        "se": 0.146361,
-        "ci_low": -0.45979,
-        "ci_high": 0.113944
+        "theta": -0.174102,
+        "se": 0.146369,
+        "ci_low": -0.460985,
+        "ci_high": 0.11278
       },
       {
         "model_id": "grok-4-7",
         "status": "PLACED",
-        "theta": 0.13297,
-        "se": 0.130468,
-        "ci_low": -0.122747,
-        "ci_high": 0.388687
+        "theta": 0.131765,
+        "se": 0.130465,
+        "ci_low": -0.123946,
+        "ci_high": 0.387476
       },
       {
         "model_id": "inkling-2-small",
         "status": "PLACED",
-        "theta": -0.016241,
-        "se": 0.148648,
-        "ci_low": -0.30759,
-        "ci_high": 0.275108
+        "theta": 0.053959,
+        "se": 0.135201,
+        "ci_low": -0.211036,
+        "ci_high": 0.318954
       },
       {
         "model_id": "kimi-k2-6",
         "status": "PLACED",
-        "theta": -0.283964,
-        "se": 0.134828,
-        "ci_low": -0.548226,
-        "ci_high": -0.019701
+        "theta": -0.281406,
+        "se": 0.134814,
+        "ci_low": -0.54564,
+        "ci_high": -0.017171
       },
       {
         "model_id": "kimi-k3",
         "status": "PLACED",
-        "theta": 0.120981,
-        "se": 0.128523,
-        "ci_low": -0.130923,
-        "ci_high": 0.372885
+        "theta": 0.119543,
+        "se": 0.12851,
+        "ci_low": -0.132336,
+        "ci_high": 0.371422
       },
       {
         "model_id": "kimi-k3-1-pro",
         "status": "PLACED",
-        "theta": 0.266264,
-        "se": 0.133093,
-        "ci_low": 0.005402,
-        "ci_high": 0.527126
+        "theta": 0.261295,
+        "se": 0.133079,
+        "ci_low": 0.00046,
+        "ci_high": 0.522131
       },
       {
         "model_id": "mimo-v2-6-pro",
         "status": "PLACED",
-        "theta": -0.485313,
-        "se": 0.137933,
-        "ci_low": -0.755662,
-        "ci_high": -0.214965
+        "theta": -0.49019,
+        "se": 0.137918,
+        "ci_low": -0.760509,
+        "ci_high": -0.219871
       },
       {
         "model_id": "muse-spark-open",
         "status": "PLACED",
-        "theta": 0.114467,
-        "se": 0.131936,
-        "ci_low": -0.144128,
-        "ci_high": 0.373061
+        "theta": 0.110628,
+        "se": 0.131923,
+        "ci_low": -0.147941,
+        "ci_high": 0.369197
       },
       {
         "model_id": "qwen3-8-27b",
         "status": "PLACED",
-        "theta": -0.667528,
-        "se": 0.136762,
-        "ci_low": -0.935581,
-        "ci_high": -0.399475
+        "theta": -0.672182,
+        "se": 0.136745,
+        "ci_low": -0.940203,
+        "ci_high": -0.404161
       },
       {
         "model_id": "qwen3-8-max",
         "status": "PLACED",
-        "theta": -0.294942,
-        "se": 0.134012,
-        "ci_low": -0.557605,
-        "ci_high": -0.032279
+        "theta": -0.298819,
+        "se": 0.133999,
+        "ci_low": -0.561458,
+        "ci_high": -0.036181
       },
       {
         "model_id": "celeris-1-1-decision",
@@ -920,181 +920,181 @@
     "benchmarks": [
       {
         "benchmark_slug": "apex-1-gp",
-        "difficulty_b": -0.425117,
-        "se": 0.124076,
-        "ci_low": -0.668307,
-        "ci_high": -0.181928,
+        "difficulty_b": -0.427763,
+        "se": 0.124067,
+        "ci_low": -0.670934,
+        "ci_high": -0.184592,
         "n_eff": 100,
         "n_source": "verified"
       },
       {
         "benchmark_slug": "bedside-bench",
-        "difficulty_b": -1.971823,
-        "se": 0.125939,
-        "ci_low": -2.218663,
-        "ci_high": -1.724982,
+        "difficulty_b": -1.974728,
+        "se": 0.12593,
+        "ci_low": -2.221551,
+        "ci_high": -1.727905,
         "n_eff": 500,
         "n_source": "verified"
       },
       {
         "benchmark_slug": "chi-bench",
-        "difficulty_b": 1.445937,
-        "se": 0.130285,
-        "ci_low": 1.190579,
-        "ci_high": 1.701295,
+        "difficulty_b": 1.445175,
+        "se": 0.130279,
+        "ci_low": 1.189829,
+        "ci_high": 1.700521,
         "n_eff": 75,
         "n_source": "verified"
       },
       {
         "benchmark_slug": "dayjob-healthcare",
-        "difficulty_b": 1.849289,
-        "se": 0.138721,
-        "ci_low": 1.577395,
-        "ci_high": 2.121183,
+        "difficulty_b": 1.845462,
+        "se": 0.138687,
+        "ci_low": 1.573636,
+        "ci_high": 2.117289,
         "n_eff": 50,
         "n_source": "verified"
       },
       {
         "benchmark_slug": "disease-odyssey",
-        "difficulty_b": -0.246928,
-        "se": 0.133641,
-        "ci_low": -0.508864,
-        "ci_high": 0.015009,
+        "difficulty_b": -0.233567,
+        "se": 0.133072,
+        "ci_low": -0.494388,
+        "ci_high": 0.027254,
         "n_eff": 256,
         "n_source": "verified"
       },
       {
         "benchmark_slug": "first-do-noharm",
-        "difficulty_b": -0.69189,
-        "se": 0.124667,
-        "ci_low": -0.936237,
-        "ci_high": -0.447544,
+        "difficulty_b": -0.688337,
+        "se": 0.124644,
+        "ci_low": -0.93264,
+        "ci_high": -0.444034,
         "n_eff": 500,
         "n_source": "verified_capped"
       },
       {
         "benchmark_slug": "healthadminbench",
-        "difficulty_b": 0.838611,
-        "se": 0.134555,
-        "ci_low": 0.574883,
-        "ci_high": 1.102339,
+        "difficulty_b": 0.83643,
+        "se": 0.134554,
+        "ci_low": 0.572704,
+        "ci_high": 1.100156,
         "n_eff": 135,
         "n_source": "verified"
       },
       {
         "benchmark_slug": "healthagentbench",
-        "difficulty_b": 0.605774,
-        "se": 0.153072,
-        "ci_low": 0.305753,
-        "ci_high": 0.905796,
+        "difficulty_b": 0.606059,
+        "se": 0.153074,
+        "ci_low": 0.306033,
+        "ci_high": 0.906085,
         "n_eff": 75,
         "n_source": "verified"
       },
       {
         "benchmark_slug": "healthbench",
-        "difficulty_b": -0.063278,
-        "se": 0.124347,
-        "ci_low": -0.306999,
-        "ci_high": 0.180442,
+        "difficulty_b": -0.038275,
+        "se": 0.12393,
+        "ci_low": -0.281178,
+        "ci_high": 0.204627,
         "n_eff": 500,
         "n_source": "verified_capped"
       },
       {
         "benchmark_slug": "healthbench-professional",
-        "difficulty_b": -0.173694,
-        "se": 0.12103,
-        "ci_low": -0.410914,
-        "ci_high": 0.063525,
+        "difficulty_b": -0.182474,
+        "se": 0.120964,
+        "ci_low": -0.419563,
+        "ci_high": 0.054616,
         "n_eff": 500,
         "n_source": "verified_capped"
       },
       {
         "benchmark_slug": "medagentbench-v2",
-        "difficulty_b": -0.501043,
-        "se": 0.122776,
-        "ci_low": -0.741683,
-        "ci_high": -0.260403,
+        "difficulty_b": -0.49851,
+        "se": 0.122761,
+        "ci_low": -0.739121,
+        "ci_high": -0.257899,
         "n_eff": 300,
         "n_source": "verified"
       },
       {
         "benchmark_slug": "medcode",
-        "difficulty_b": 0.139104,
-        "se": 0.122194,
-        "ci_low": -0.100396,
-        "ci_high": 0.378604,
+        "difficulty_b": 0.140927,
+        "se": 0.122191,
+        "ci_low": -0.098567,
+        "ci_high": 0.380421,
         "n_eff": 165,
         "n_source": "verified"
       },
       {
         "benchmark_slug": "medhelm",
-        "difficulty_b": -0.244384,
-        "se": 0.136357,
-        "ci_low": -0.511644,
-        "ci_high": 0.022876,
+        "difficulty_b": -0.241087,
+        "se": 0.136338,
+        "ci_low": -0.508309,
+        "ci_high": 0.026135,
         "n_eff": 100,
         "n_source": "fallback_default"
       },
       {
         "benchmark_slug": "medscribe",
-        "difficulty_b": -1.690319,
-        "se": 0.1289,
-        "ci_low": -1.942963,
-        "ci_high": -1.437675,
+        "difficulty_b": -1.688723,
+        "se": 0.128899,
+        "ci_low": -1.941364,
+        "ci_high": -1.436082,
         "n_eff": 80,
         "n_source": "verified"
       },
       {
         "benchmark_slug": "mlcr-aa",
-        "difficulty_b": 1.218799,
-        "se": 0.128523,
-        "ci_low": 0.966895,
-        "ci_high": 1.470704,
+        "difficulty_b": 1.214831,
+        "se": 0.128485,
+        "ci_low": 0.963001,
+        "ci_high": 1.466661,
         "n_eff": 100,
         "n_source": "fallback_default"
       },
       {
         "benchmark_slug": "patientagentbench",
-        "difficulty_b": -1.569957,
-        "se": 0.129114,
-        "ci_low": -1.823021,
-        "ci_high": -1.316894,
+        "difficulty_b": -1.568213,
+        "se": 0.129103,
+        "ci_low": -1.821255,
+        "ci_high": -1.315171,
         "n_eff": 500,
         "n_source": "verified_capped"
       },
       {
         "benchmark_slug": "physicianbench",
-        "difficulty_b": 0.881487,
-        "se": 0.124793,
-        "ci_low": 0.636893,
-        "ci_high": 1.126081,
+        "difficulty_b": 0.88173,
+        "se": 0.124785,
+        "ci_low": 0.637152,
+        "ci_high": 1.126309,
         "n_eff": 100,
         "n_source": "verified"
       },
       {
         "benchmark_slug": "rcm-bench-1",
-        "difficulty_b": -1.712393,
-        "se": 0.134686,
-        "ci_low": -1.976377,
-        "ci_high": -1.44841,
+        "difficulty_b": -1.711964,
+        "se": 0.13468,
+        "ci_low": -1.975937,
+        "ci_high": -1.447991,
         "n_eff": 97,
         "n_source": "verified"
       },
       {
         "benchmark_slug": "realm-pathology",
-        "difficulty_b": -0.708163,
-        "se": 0.146323,
-        "ci_low": -0.994956,
-        "ci_high": -0.42137,
+        "difficulty_b": -0.714299,
+        "se": 0.146279,
+        "ci_low": -1.001006,
+        "ci_high": -0.427592,
         "n_eff": 50,
         "n_source": "verified"
       },
       {
         "benchmark_slug": "whbench",
-        "difficulty_b": -1.023304,
-        "se": 0.16709,
-        "ci_low": -1.350801,
-        "ci_high": -0.695808,
+        "difficulty_b": -1.024674,
+        "se": 0.167091,
+        "ci_low": -1.352172,
+        "ci_high": -0.697176,
         "n_eff": 47,
         "n_source": "verified"
       }
@@ -1205,25 +1205,25 @@
   "contamination_did": {
     "status": "OK",
     "n_prospective": 296,
-    "n_retrospective": 343,
+    "n_retrospective": 345,
     "min_arm_n": 8,
-    "lift_pp": 1.1322,
-    "se_pp": 2.04,
-    "mde_80_pp": 5.7153,
+    "lift_pp": 1.1482,
+    "se_pp": 2.0342,
+    "mde_80_pp": 5.699,
     "significant_at_05": false
   },
   "cluster_robust_did": {
     "status": "OK",
     "n_prospective": 296,
-    "n_retrospective": 343,
+    "n_retrospective": 345,
     "min_arm_n": 8,
-    "lift_pp": 1.5736,
-    "se_model_cluster": 0.4076,
-    "se_benchmark_cluster": 0.9492,
-    "conservative_cluster_se": 0.9492,
-    "ci95_low": -0.2868,
-    "ci95_high": 3.434,
-    "mde_80_pp": 2.6592,
+    "lift_pp": 1.5635,
+    "se_model_cluster": 0.4058,
+    "se_benchmark_cluster": 0.9478,
+    "conservative_cluster_se": 0.9478,
+    "ci95_low": -0.2942,
+    "ci95_high": 3.4212,
+    "mde_80_pp": 2.6553,
     "significant_at_05": false
   },
   "per_benchmark_did": {
@@ -1332,7 +1332,7 @@
     "healthbench": {
       "status": "INSUFFICIENT_POWER",
       "n_prospective": 4,
-      "n_retrospective": 13,
+      "n_retrospective": 14,
       "min_arm_n": 8,
       "lift_pp": null,
       "mde_80_pp": null
@@ -1348,7 +1348,7 @@
     "healthbench-professional": {
       "status": "INSUFFICIENT_POWER",
       "n_prospective": 1,
-      "n_retrospective": 32,
+      "n_retrospective": 33,
       "min_arm_n": 8,
       "lift_pp": null,
       "mde_80_pp": null

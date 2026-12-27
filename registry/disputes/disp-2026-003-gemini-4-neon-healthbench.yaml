@@ -7,6 +7,6 @@ claim: Score record gemini-4-neon / healthbench (63.3% raw / 53.0% adj) cites ar
 primary_evidence_urls:
 - https://artificialanalysis.ai/evaluations/mlcr-aa
 - https://artificialanalysis.ai/api/evaluations/healthbench/models
-verdict: under_review
-resolution_summary: 'Quarantined pending human sign-off to repoint to the real Artificial Analysis full HealthBench API (verified verbatim: rawScore=0.632976, score=0.529799, responseChars=3726.74) and reconcile model release_date (YAML 2026-10 vs AA releaseDate=2026-11-18).'
+verdict: accepted_updated
+resolution_summary: 'Repointed to Artificial Analysis HealthBench (63.30% raw / 52.98% length-adjusted, 3,727 chars; API rawScore=0.632976, score=0.529799), restored verification_status to verified, and updated registry/models/gemini-4-neon.yaml release_date to 2026-11-18. Archive SHA-256 (JSON): 5ca836c45a4c06909a192479c5bcaa927d62fc82e3e133ef52fc4a1fbd1c333f; Wayback save timed out.'
 verification_status: verified
