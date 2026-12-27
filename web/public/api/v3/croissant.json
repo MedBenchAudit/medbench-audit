@@ -25,7 +25,7 @@
       "name": "dim_models.parquet",
       "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/dim_models.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "180c7c20286cba0c3853c78df00f82f5993059c4775e02b8e7e836b509fc9a9f"
+      "sha256": "51feda2231252d182aca2132b40ac4ff2adf0fccc54a8cb072031bdd0d545c35"
     },
     {
       "@type": "cr:FileObject",
@@ -41,7 +41,7 @@
       "name": "dim_source.parquet",
       "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/dim_source.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "1f7dff2c4c1208863c82a1ed86f637caf68fe2ca9bbfe07dbba6b66a417cadb5"
+      "sha256": "6e6f9d74cc0070d8c9b891762bfa7383723f9e14ca8a7578dcc64347bd8cca28"
     },
     {
       "@type": "cr:FileObject",
@@ -65,7 +65,7 @@
       "name": "fact_scores_open.parquet",
       "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/fact_scores_open.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "0c03476ba7957e49f9662468187989d85e2018c97c28cde84a8bf84cee1cf427"
+      "sha256": "e1fa2123c54dceb8549ddd81aa3f05f7c625243e5be2c812d0ddf65cce2526c1"
     },
     {
       "@type": "cr:FileObject",
@@ -3153,5 +3153,5 @@
   "rai:dataLimitations": "Scored canonical frame density is 15.47% (641 / 4144). 526 ATTRIBUTED_INDEX_ONLY rows excluded. 21/21 LLM-judged suites flagged UNCALIBRATED_JUDGE_OBSERVED.",
   "rai:dataUseCases": "Clinical AI meta-evaluation, benchmark integrity auditing, Post-HTI-5 hospital RFP transparency dossiers.",
   "rai:dataSocialImpact": "Improves patient-safety evaluation rigor; NOT FDA clearance or legal advice.",
-  "datePublished": "2026-12-21"
+  "datePublished": "2026-12-27"
 }

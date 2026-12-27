@@ -2,7 +2,7 @@
   "schema_version": 3,
   "engine_version": "4.0.1",
   "live_build_version": "4.0.1",
-  "data_as_of": "2026-12-21",
+  "data_as_of": "2026-12-27",
   "zenodo_doi": "10.5281/zenodo.25037360",
   "latest_zenodo_archive": {
     "version": "4.0.0",
@@ -48,7 +48,7 @@
       }
     ]
   },
-  "registry_tree_sha256": "da2ae858c92c8fbcc4c2fc4d842d6da829848fe71c90c8aab05465ba2d9f3f38",
+  "registry_tree_sha256": "169c6c54fa910c57dac2973c6959aeef82a4f0036114892f0ae84183a16d9af8",
   "medbench_audit": {
     "cite_key": "malhotra2026medbenchaudit",
     "title": "MedBench Audit: Independent Integrity Auditing & Scale-Invariant Evaluation of Clinical AI Benchmarks",
@@ -57,8 +57,8 @@
     "concept_doi": "10.5281/zenodo.25037360",
     "url": "https://medbenchaudit.org",
     "version": "v4.0.1",
-    "registry_tree_sha256": "da2ae858c92c8fbcc4c2fc4d842d6da829848fe71c90c8aab05465ba2d9f3f38",
-    "bibtex": "@software{malhotra2026medbenchaudit,\n  author       = {Malhotra, Chetanya},\n  title        = {MedBench Audit: Independent Integrity Auditing \\& Scale-Invariant Evaluation of Clinical AI Benchmarks},\n  year         = {2026},\n  version      = {v4.0.1},\n  publisher    = {Zenodo},\n  doi          = {10.5281/zenodo.25037360},\n  url          = {https://medbenchaudit.org},\n  note         = {Evergreen Concept DOI resolving to latest version; Registry Tree SHA-256: da2ae858c92c}\n}"
+    "registry_tree_sha256": "169c6c54fa910c57dac2973c6959aeef82a4f0036114892f0ae84183a16d9af8",
+    "bibtex": "@software{malhotra2026medbenchaudit,\n  author       = {Malhotra, Chetanya},\n  title        = {MedBench Audit: Independent Integrity Auditing \\& Scale-Invariant Evaluation of Clinical AI Benchmarks},\n  year         = {2026},\n  version      = {v4.0.1},\n  publisher    = {Zenodo},\n  doi          = {10.5281/zenodo.25037360},\n  url          = {https://medbenchaudit.org},\n  note         = {Evergreen Concept DOI resolving to latest version; Registry Tree SHA-256: 169c6c54fa91}\n}"
   },
   "benchmarks": {
     "agentclinic": {

@@ -1,17 +1,17 @@
 {
   "schema_version": 3,
   "engine_version": "4.0.1",
-  "data_as_of": "2026-12-21",
+  "data_as_of": "2026-12-27",
   "contamination_split": {
     "total_scores": 664,
     "counts": {
-      "prospective": 305,
-      "retrospective": 359,
+      "prospective": 313,
+      "retrospective": 351,
       "unknown": 0
     },
     "percentages": {
-      "prospective": 45.93,
-      "retrospective": 54.07,
+      "prospective": 47.14,
+      "retrospective": 52.86,
       "unknown": 0.0
     }
   },
@@ -198,8 +198,8 @@
       "top_k_iqr": 3.7255,
       "ceiling_headroom_pp": 5.4,
       "saturation_velocity_pp_per_quarter": null,
-      "prospective_score_count": 5,
-      "retrospective_score_count": 10,
+      "prospective_score_count": 6,
+      "retrospective_score_count": 9,
       "unknown_window_score_count": 0,
       "evidence_tier_counts": {
         "A": 9,
@@ -222,8 +222,8 @@
       "top_k_iqr": 2.1,
       "ceiling_headroom_pp": 23.2,
       "saturation_velocity_pp_per_quarter": null,
-      "prospective_score_count": 32,
-      "retrospective_score_count": 17,
+      "prospective_score_count": 35,
+      "retrospective_score_count": 14,
       "unknown_window_score_count": 0,
       "evidence_tier_counts": {
         "A": 9,
@@ -294,8 +294,8 @@
       "top_k_iqr": 12.175,
       "ceiling_headroom_pp": 51.3,
       "saturation_velocity_pp_per_quarter": null,
-      "prospective_score_count": 15,
-      "retrospective_score_count": 21,
+      "prospective_score_count": 18,
+      "retrospective_score_count": 18,
       "unknown_window_score_count": 0,
       "evidence_tier_counts": {
         "A": 0,
@@ -318,8 +318,8 @@
       "top_k_iqr": 2.35,
       "ceiling_headroom_pp": 20.84,
       "saturation_velocity_pp_per_quarter": 1.9909,
-      "prospective_score_count": 1,
-      "retrospective_score_count": 15,
+      "prospective_score_count": 2,
+      "retrospective_score_count": 14,
       "unknown_window_score_count": 0,
       "evidence_tier_counts": {
         "A": 16,

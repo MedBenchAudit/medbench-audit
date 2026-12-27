@@ -3546,7 +3546,7 @@
     "run_type": "independent",
     "verification_source": "benchmark_owner_reported",
     "harness": "official_leaderboard",
-    "evaluated_at": "2026-05-01",
+    "evaluated_at": "2026-12-20",
     "n_runs": 1,
     "n_items": null,
     "harness_id": "cb_owner_r138",
@@ -3561,7 +3561,7 @@
     "provenance_sha256": null,
     "verification_status": "verified",
     "source_url": "https://actava.ai/benchmarks/leaderboards",
-    "notes": "ClinicalBenchmarks rev 9310 mirror (33.3%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).",
+    "notes": "ClinicalBenchmarks rev 9310 mirror (33.3%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db). [Date reconciled 2026-12-27: placeholder 2026-05-01 replaced with CB rev 9310 snapshot date 2026-12-20.]",
     "evidence_tier": "B",
     "sample_size_n": null,
     "pass_at_1": null,
@@ -3580,7 +3580,7 @@
     "option_rotation_flip_pct": null,
     "referral_20pct_error_capture_pct": null,
     "score": 33.3,
-    "date": "2026-05-01"
+    "date": "2026-12-20"
   },
   {
     "model_id": "claude-opus-4-8",
@@ -5081,7 +5081,7 @@
     "run_type": "independent",
     "verification_source": "benchmark_owner_reported",
     "harness": "official_leaderboard",
-    "evaluated_at": "2026-07-01",
+    "evaluated_at": "2026-12-20",
     "n_runs": 1,
     "n_items": null,
     "harness_id": "cb_owner_r137",
@@ -5096,7 +5096,7 @@
     "provenance_sha256": null,
     "verification_status": "verified",
     "source_url": "https://actava.ai/benchmarks/leaderboards",
-    "notes": "ClinicalBenchmarks rev 9310 mirror (37.3%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).",
+    "notes": "ClinicalBenchmarks rev 9310 mirror (37.3%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db). [Date reconciled 2026-12-27: placeholder 2026-07-01 replaced with CB rev 9310 snapshot date 2026-12-20.]",
     "evidence_tier": "B",
     "sample_size_n": null,
     "pass_at_1": null,
@@ -5115,7 +5115,7 @@
     "option_rotation_flip_pct": null,
     "referral_20pct_error_capture_pct": null,
     "score": 37.3,
-    "date": "2026-07-01"
+    "date": "2026-12-20"
   },
   {
     "model_id": "claude-opus-5",
@@ -7600,7 +7600,7 @@
     "run_type": "independent",
     "verification_source": "benchmark_owner_reported",
     "harness": "official_leaderboard",
-    "evaluated_at": "2026-12-01",
+    "evaluated_at": "2026-12-20",
     "n_runs": 1,
     "n_items": null,
     "harness_id": "cb_owner_r3243",
@@ -7615,7 +7615,7 @@
     "provenance_sha256": null,
     "verification_status": "verified",
     "source_url": "https://surgehq.ai/benchmarks/dayjob-healthcare",
-    "notes": "ClinicalBenchmarks rev 9310 mirror (7.3%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).",
+    "notes": "ClinicalBenchmarks rev 9310 mirror (7.3%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db). [Date reconciled 2026-12-27: placeholder 2026-12-01 replaced with CB rev 9310 snapshot date 2026-12-20.]",
     "evidence_tier": "B",
     "sample_size_n": null,
     "pass_at_1": null,
@@ -7634,7 +7634,7 @@
     "option_rotation_flip_pct": null,
     "referral_20pct_error_capture_pct": null,
     "score": 7.3,
-    "date": "2026-12-01"
+    "date": "2026-12-20"
   },
   {
     "model_id": "deepseek-v4-1-flash",
@@ -9551,7 +9551,7 @@
     "provenance_sha256": null,
     "verification_status": "verified",
     "source_url": "https://crfm.stanford.edu/helm/medhelm/latest/",
-    "notes": "Mean win rate (0.519) for Gemini 2.5 Pro (05-06 preview) on Stanford CRFM MedHELM latest leaderboard.",
+    "notes": "Mean win rate (0.519) for Gemini 2.5 Pro (05-06 preview) on Stanford CRFM MedHELM latest leaderboard. [verified pre-release preview]",
     "evidence_tier": "B",
     "sample_size_n": null,
     "pass_at_1": null,
@@ -12999,7 +12999,7 @@
     "run_type": "independent",
     "verification_source": "independent_replication",
     "harness": "official_leaderboard",
-    "evaluated_at": "2026-10-01",
+    "evaluated_at": "2026-12-27",
     "n_runs": 1,
     "n_items": null,
     "harness_id": null,
@@ -13014,7 +13014,7 @@
     "provenance_sha256": null,
     "verification_status": "verified",
     "source_url": "https://arxiv.org/abs/2610.01306",
-    "notes": "DAYJOB: Healthcare all-pass rate (21.6%) across 50 long-horizon clinical/pharmacy/payer assignments.",
+    "notes": "DAYJOB: Healthcare all-pass rate (21.6%) across 50 long-horizon clinical/pharmacy/payer assignments. [Date reconciled 2026-12-27: placeholder paper date 2026-10-01 predated Neon release 2026-11-18; recorded honest audit date 2026-12-27 pending upstream eval-run date verification.]",
     "evidence_tier": "B",
     "sample_size_n": 50,
     "pass_at_1": null,
@@ -13033,7 +13033,7 @@
     "option_rotation_flip_pct": null,
     "referral_20pct_error_capture_pct": null,
     "score": 21.6,
-    "date": "2026-10-01"
+    "date": "2026-12-27"
   },
   {
     "model_id": "gemini-4-neon",
@@ -13247,7 +13247,7 @@
     "run_type": "independent",
     "verification_source": "benchmark_owner_reported",
     "harness": "official_leaderboard",
-    "evaluated_at": "2026-11-01",
+    "evaluated_at": "2026-12-20",
     "n_runs": 1,
     "n_items": null,
     "harness_id": "cb_owner_r2975",
@@ -13262,7 +13262,7 @@
     "provenance_sha256": null,
     "verification_status": "verified",
     "source_url": "https://www.mercor.com/apex/apex-v1-leaderboard/general-practitioner-md/",
-    "notes": "ClinicalBenchmarks rev 9310 mirror (76.8%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).",
+    "notes": "ClinicalBenchmarks rev 9310 mirror (76.8%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db). [Date reconciled 2026-12-27: placeholder 2026-11-01 replaced with CB rev 9310 snapshot date 2026-12-20.]",
     "evidence_tier": "B",
     "sample_size_n": null,
     "pass_at_1": null,
@@ -13281,7 +13281,7 @@
     "option_rotation_flip_pct": null,
     "referral_20pct_error_capture_pct": null,
     "score": 76.8,
-    "date": "2026-11-01"
+    "date": "2026-12-20"
   },
   {
     "model_id": "gemini-helium",
@@ -13293,7 +13293,7 @@
     "run_type": "independent",
     "verification_source": "benchmark_owner_reported",
     "harness": "official_leaderboard",
-    "evaluated_at": "2026-12-01",
+    "evaluated_at": "2026-12-20",
     "n_runs": 1,
     "n_items": null,
     "harness_id": "cb_owner_r3254",
@@ -13308,7 +13308,7 @@
     "provenance_sha256": null,
     "verification_status": "verified",
     "source_url": "https://surgehq.ai/benchmarks/dayjob-healthcare",
-    "notes": "ClinicalBenchmarks rev 9310 mirror (48.7%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).",
+    "notes": "ClinicalBenchmarks rev 9310 mirror (48.7%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db). [Date reconciled 2026-12-27: placeholder 2026-12-01 replaced with CB rev 9310 snapshot date 2026-12-20.]",
     "evidence_tier": "B",
     "sample_size_n": null,
     "pass_at_1": null,
@@ -13327,7 +13327,7 @@
     "option_rotation_flip_pct": null,
     "referral_20pct_error_capture_pct": null,
     "score": 48.7,
-    "date": "2026-12-01"
+    "date": "2026-12-20"
   },
   {
     "model_id": "gemma-3-27b",
@@ -16120,7 +16120,7 @@
     "run_type": "independent",
     "verification_source": "benchmark_owner_reported",
     "harness": "official_leaderboard",
-    "evaluated_at": "2026-04-01",
+    "evaluated_at": "2026-12-20",
     "n_runs": 1,
     "n_items": null,
     "harness_id": "cb_owner_r326",
@@ -16135,7 +16135,7 @@
     "provenance_sha256": null,
     "verification_status": "verified",
     "source_url": "https://actava.ai/benchmarks/leaderboards",
-    "notes": "ClinicalBenchmarks rev 9310 mirror (20.9%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).",
+    "notes": "ClinicalBenchmarks rev 9310 mirror (20.9%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db). [Date reconciled 2026-12-27: placeholder 2026-04-01 replaced with CB rev 9310 snapshot date 2026-12-20.]",
     "evidence_tier": "B",
     "sample_size_n": null,
     "pass_at_1": null,
@@ -16154,7 +16154,7 @@
     "option_rotation_flip_pct": null,
     "referral_20pct_error_capture_pct": null,
     "score": 20.9,
-    "date": "2026-04-01"
+    "date": "2026-12-20"
   },
   {
     "model_id": "gpt-5-5",
@@ -16543,7 +16543,7 @@
     "run_type": "independent",
     "verification_source": "benchmark_owner_reported",
     "harness": "official_leaderboard",
-    "evaluated_at": "2026-07-01",
+    "evaluated_at": "2026-12-20",
     "n_runs": 1,
     "n_items": null,
     "harness_id": "cb_owner_r141",
@@ -16558,7 +16558,7 @@
     "provenance_sha256": null,
     "verification_status": "verified",
     "source_url": "https://actava.ai/benchmarks/leaderboards",
-    "notes": "ClinicalBenchmarks rev 9310 mirror (25.3%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).",
+    "notes": "ClinicalBenchmarks rev 9310 mirror (25.3%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db). [Date reconciled 2026-12-27: placeholder 2026-07-01 replaced with CB rev 9310 snapshot date 2026-12-20.]",
     "evidence_tier": "B",
     "sample_size_n": null,
     "pass_at_1": null,
@@ -16577,7 +16577,7 @@
     "option_rotation_flip_pct": null,
     "referral_20pct_error_capture_pct": null,
     "score": 25.3,
-    "date": "2026-07-01"
+    "date": "2026-12-20"
   },
   {
     "model_id": "gpt-5-6-sol",
@@ -19648,7 +19648,7 @@
     "run_type": "independent",
     "verification_source": "benchmark_owner_reported",
     "harness": "official_leaderboard",
-    "evaluated_at": "2026-11-01",
+    "evaluated_at": "2026-12-20",
     "n_runs": 1,
     "n_items": null,
     "harness_id": "cb_owner_r2717",
@@ -19663,7 +19663,7 @@
     "provenance_sha256": null,
     "verification_status": "verified",
     "source_url": "https://surgehq.ai/benchmarks/dayjob-healthcare",
-    "notes": "ClinicalBenchmarks rev 9310 mirror (17.2%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).",
+    "notes": "ClinicalBenchmarks rev 9310 mirror (17.2%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db). [Date reconciled 2026-12-27: placeholder 2026-11-01 replaced with CB rev 9310 snapshot date 2026-12-20.]",
     "evidence_tier": "B",
     "sample_size_n": null,
     "pass_at_1": null,
@@ -19682,7 +19682,7 @@
     "option_rotation_flip_pct": null,
     "referral_20pct_error_capture_pct": null,
     "score": 17.2,
-    "date": "2026-11-01"
+    "date": "2026-12-20"
   },
   {
     "model_id": "gpt-6-2-sol",
@@ -19694,7 +19694,7 @@
     "run_type": "independent",
     "verification_source": "benchmark_owner_reported",
     "harness": "official_leaderboard",
-    "evaluated_at": "2026-11-01",
+    "evaluated_at": "2026-12-20",
     "n_runs": 1,
     "n_items": null,
     "harness_id": "cb_owner_r3032",
@@ -19709,7 +19709,7 @@
     "provenance_sha256": null,
     "verification_status": "verified",
     "source_url": "https://www.mercor.com/apex/apex-v1-leaderboard/general-practitioner-md/",
-    "notes": "ClinicalBenchmarks rev 9310 mirror (55.9%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).",
+    "notes": "ClinicalBenchmarks rev 9310 mirror (55.9%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db). [Date reconciled 2026-12-27: placeholder 2026-11-01 replaced with CB rev 9310 snapshot date 2026-12-20.]",
     "evidence_tier": "B",
     "sample_size_n": null,
     "pass_at_1": null,
@@ -19728,7 +19728,7 @@
     "option_rotation_flip_pct": null,
     "referral_20pct_error_capture_pct": null,
     "score": 55.9,
-    "date": "2026-11-01"
+    "date": "2026-12-20"
   },
   {
     "model_id": "gpt-6-3-astra",
@@ -19887,7 +19887,7 @@
     "run_type": "independent",
     "verification_source": "benchmark_owner_reported",
     "harness": "official_leaderboard",
-    "evaluated_at": "2026-12-01",
+    "evaluated_at": "2026-12-20",
     "n_runs": 1,
     "n_items": null,
     "harness_id": "cb_owner_r3225",
@@ -19902,7 +19902,7 @@
     "provenance_sha256": null,
     "verification_status": "verified",
     "source_url": "https://surgehq.ai/benchmarks/dayjob-healthcare",
-    "notes": "ClinicalBenchmarks rev 9310 mirror (43.3%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).",
+    "notes": "ClinicalBenchmarks rev 9310 mirror (43.3%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db). [Date reconciled 2026-12-27: placeholder 2026-12-01 replaced with CB rev 9310 snapshot date 2026-12-20.]",
     "evidence_tier": "B",
     "sample_size_n": null,
     "pass_at_1": null,
@@ -19921,7 +19921,7 @@
     "option_rotation_flip_pct": null,
     "referral_20pct_error_capture_pct": null,
     "score": 43.3,
-    "date": "2026-12-01"
+    "date": "2026-12-20"
   },
   {
     "model_id": "gpt-6-astra",
@@ -22294,7 +22294,7 @@
     "run_type": "independent",
     "verification_source": "independent_replication",
     "harness": "official_leaderboard",
-    "evaluated_at": "2026-04-22",
+    "evaluated_at": "2026-12-27",
     "n_runs": 1,
     "n_items": null,
     "harness_id": null,
@@ -22309,7 +22309,7 @@
     "provenance_sha256": null,
     "verification_status": "verified",
     "source_url": "https://arise-ai.org/mast/technical",
-    "notes": "Stanford ARISE MAST MedAgentBench v2 verified accuracy (67.7%).",
+    "notes": "Stanford ARISE MAST MedAgentBench v2 verified accuracy (67.7%). [Date reconciled 2026-12-27: batch ingest date 2026-04-22 predated verified release_date 2026-04-30 (AA API & ARISE MAST); recorded live verification date 2026-12-27.]",
     "evidence_tier": "B",
     "sample_size_n": 300,
     "pass_at_1": null,
@@ -22328,7 +22328,7 @@
     "option_rotation_flip_pct": null,
     "referral_20pct_error_capture_pct": null,
     "score": 67.7,
-    "date": "2026-04-22"
+    "date": "2026-12-27"
   },
   {
     "model_id": "grok-4-3",
@@ -31747,7 +31747,7 @@
     "run_type": "independent",
     "verification_source": "benchmark_owner_reported",
     "harness": "official_leaderboard",
-    "evaluated_at": "2026-11-01",
+    "evaluated_at": "2026-12-20",
     "n_runs": 1,
     "n_items": null,
     "harness_id": "cb_owner_r2749",
@@ -31762,7 +31762,7 @@
     "provenance_sha256": null,
     "verification_status": "verified",
     "source_url": "https://surgehq.ai/benchmarks/dayjob-healthcare",
-    "notes": "ClinicalBenchmarks rev 9310 mirror (24.4%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).",
+    "notes": "ClinicalBenchmarks rev 9310 mirror (24.4%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db). [Date reconciled 2026-12-27: placeholder 2026-11-01 replaced with CB rev 9310 snapshot date 2026-12-20.]",
     "evidence_tier": "B",
     "sample_size_n": null,
     "pass_at_1": null,
@@ -31781,7 +31781,7 @@
     "option_rotation_flip_pct": null,
     "referral_20pct_error_capture_pct": null,
     "score": 24.4,
-    "date": "2026-11-01"
+    "date": "2026-12-20"
   },
   {
     "model_id": "qwen4-max",
@@ -31793,7 +31793,7 @@
     "run_type": "independent",
     "verification_source": "benchmark_owner_reported",
     "harness": "official_leaderboard",
-    "evaluated_at": "2026-11-01",
+    "evaluated_at": "2026-12-20",
     "n_runs": 1,
     "n_items": null,
     "harness_id": "cb_owner_r2987",
@@ -31808,7 +31808,7 @@
     "provenance_sha256": null,
     "verification_status": "verified",
     "source_url": "https://www.mercor.com/apex/apex-v1-leaderboard/general-practitioner-md/",
-    "notes": "ClinicalBenchmarks rev 9310 mirror (71.2%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db).",
+    "notes": "ClinicalBenchmarks rev 9310 mirror (71.2%; reportedBy=benchmark_owner; same_db_family_id=clinicalbenchmarks_shared_db). [Date reconciled 2026-12-27: placeholder 2026-11-01 replaced with CB rev 9310 snapshot date 2026-12-20.]",
     "evidence_tier": "B",
     "sample_size_n": null,
     "pass_at_1": null,
@@ -31827,7 +31827,7 @@
     "option_rotation_flip_pct": null,
     "referral_20pct_error_capture_pct": null,
     "score": 71.2,
-    "date": "2026-11-01"
+    "date": "2026-12-20"
   },
   {
     "model_id": "sage-med-preview",

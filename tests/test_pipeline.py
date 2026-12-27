@@ -831,8 +831,10 @@ def test_import_scores_rebuilds_monotonic_sota_trajectory_and_passes_strict(
         ("m3", "Model Three"),
         ("m4", "Model Four"),
     ]:
+        model_data = _model_dict(model_id=mid, name=mname)
+        model_data["release_date"] = "2025-01"
         (tmp_path / "models" / f"{mid}.yaml").write_text(
-            yaml.safe_dump(_model_dict(model_id=mid, name=mname), sort_keys=False),
+            yaml.safe_dump(model_data, sort_keys=False),
             encoding="utf-8",
         )
 

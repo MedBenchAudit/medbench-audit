@@ -1,8 +1,8 @@
 {
   "schema_version": 3,
   "engine_version": "4.0.1",
-  "generated_at": "2026-12-21",
-  "registry_tree_sha256": "da2ae858c92c8fbcc4c2fc4d842d6da829848fe71c90c8aab05465ba2d9f3f38",
+  "generated_at": "2026-12-27",
+  "registry_tree_sha256": "169c6c54fa910c57dac2973c6959aeef82a4f0036114892f0ae84183a16d9af8",
   "dq_passed": true,
   "table_row_counts": {
     "dim_models": 112,
@@ -59,8 +59,8 @@
     "vendor_self_report": 2
   },
   "contamination_window_distribution": {
-    "prospective": 305,
-    "retrospective": 359,
+    "prospective": 313,
+    "retrospective": 351,
     "unknown": 0
   },
   "language_distribution": {

@@ -171,7 +171,7 @@ def build_compiled(
             date=rec.date,
             n_runs=rec.n_runs,
             verification_status=rec.verification_status,
-            verification_source=rec.verification_source,
+            verification_source=getattr(rec, "verification_source", None),
         )
         for mid, rec in registry.scores
         if rec.score is not None and rec.verification_status != "quarantined"

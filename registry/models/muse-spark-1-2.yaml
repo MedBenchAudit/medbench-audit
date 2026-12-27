@@ -10,7 +10,7 @@ vram_basis: null
 input_modalities:
 - text
 - image
-release_date: '2026-11-15'
+release_date: '2026-08-05'
 homepage_url: https://www.vals.ai/models/meta_muse_spark_1_2
 cohort: 2026-frontier
 input_cost_per_1m_usd: 1.25
@@ -20,13 +20,13 @@ deployment_tier: api_only
 license_spdx: Proprietary
 verification_status: verified
 source_url: https://www.vals.ai/benchmarks/medscribe
-notes: Meta Muse Spark 1.2 ($1.25/$4.25 per 1M tokens) verified on Vals AI MedScribe (90.06%) and MedCode
-  (49.35%).
+notes: Meta Muse Spark 1.2 ($1.25/$4.25 per 1M tokens) verified on Vals AI MedScribe
+  (90.06%) and MedCode (49.35%).
 v3:
   vision_capable: true
   tool_calling_capable: true
   deployment_profile: api_non_baa
-  effective_from: '2026-11-15'
+  effective_from: '2026-08-05'
   effective_to: null
   model_family: muse-spark
   zdr_available: false

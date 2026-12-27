@@ -157,6 +157,15 @@ def _cmd_validate(
             for err in bare_errors[:50]:
                 print(f"  - {err}", file=sys.stderr)
             return 1
+        date_errors = verify_eval_after_release(reg)
+        if date_errors:
+            print(
+                f"STRICT FAILED: {len(date_errors)} pre-release evaluated_at violation(s):",
+                file=sys.stderr,
+            )
+            for err in date_errors[:50]:
+                print(f"  - {err}", file=sys.stderr)
+            return 1
         q_scores = sum(
             1 for _, r in reg.scores if r.verification_status == "quarantined"
         )
@@ -175,6 +184,32 @@ def _cmd_validate(
             f" scores={q_scores}, discrepancies={q_discs}, claims={q_claims})"
         )
     return 0
+
+
+def verify_eval_after_release(reg: Any) -> list[str]:
+    """Fail strict validation if non-quarantined score evaluated_at predates model release_date."""
+    errors: list[str] = []
+    for model_id, rec in reg.scores:
+        if getattr(rec, "verification_status", "verified") == "quarantined":
+            continue
+        notes = str(getattr(rec, "notes", "") or "")
+        if "[verified pre-release preview]" in notes.lower():
+            continue
+        model = reg.models.get(model_id)
+        if model is None:
+            continue
+        rel = str(getattr(model, "release_date", "") or "")
+        ev = str(getattr(rec, "evaluated_at", None) or getattr(rec, "date", "") or "")
+        if not rel or not ev:
+            continue
+        rel_cmp = f"{rel}-01" if len(rel) == 7 else rel
+        ev_cmp = f"{ev}-01" if len(ev) == 7 else ev
+        if ev_cmp < rel_cmp:
+            slug = getattr(rec, "benchmark_slug", "?")
+            errors.append(
+                f"{model_id} / {slug}: evaluated_at '{ev}' < release_date '{rel}'"
+            )
+    return errors
 
 
 def verify_no_bare_homepages(reg: Any) -> list[str]:

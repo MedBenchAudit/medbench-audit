@@ -117,3 +117,53 @@ def test_benchmark_owner_reported_priority_and_io1_exclusion() -> None:
     io1_scores, _ = select_scores(view, Scenario(independent_only=True))
     assert ("m1", "b1") not in io1_scores
 
+
+def test_verify_eval_after_release_gate() -> None:
+    from engine.cli import verify_eval_after_release
+
+    reg = SimpleNamespace(
+        models={"m1": SimpleNamespace(release_date="2026-11-18")},
+        scores=[
+            (
+                "m1",
+                SimpleNamespace(
+                    benchmark_slug="ok-after",
+                    evaluated_at="2026-12-01",
+                    verification_status="verified",
+                    notes="",
+                ),
+            ),
+            (
+                "m1",
+                SimpleNamespace(
+                    benchmark_slug="ok-preview",
+                    evaluated_at="2026-11-01",
+                    verification_status="verified",
+                    notes="Preview checkpoint [verified pre-release preview]",
+                ),
+            ),
+            (
+                "m1",
+                SimpleNamespace(
+                    benchmark_slug="ok-quarantined",
+                    evaluated_at="2026-09-01",
+                    verification_status="quarantined",
+                    notes="",
+                ),
+            ),
+            (
+                "m1",
+                SimpleNamespace(
+                    benchmark_slug="bad-before",
+                    evaluated_at="2026-10-01",
+                    verification_status="verified",
+                    notes="",
+                ),
+            ),
+        ],
+    )
+    errs = verify_eval_after_release(reg)
+    assert len(errs) == 1
+    assert "bad-before" in errs[0]
+
+
