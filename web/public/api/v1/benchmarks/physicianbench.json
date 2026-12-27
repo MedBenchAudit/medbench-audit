@@ -220,7 +220,7 @@
     "warning_chips": [],
     "rank": 5,
     "default_pool": "clean",
-    "n_scored": 42
+    "n_scored": 44
   },
   "bibtex": "@misc{physicianbench_2026,\n  title = {PhysicianBench: Evaluating LLM Agents in Real-World EHR Environments},\n  author = {Ruoqi Liu and Imran Q. Mohiuddin and Austin J. Schoeffler and Kavita Renduchintala and et al.},\n  year = {2026},\n  eprint = {2605.02240},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2605.02240},\n}"
 }

@@ -32,9 +32,9 @@ def test_v3_star_schema_warehouse_psychometrics_dq_and_manifests(tmp_path: Path)
 
     expected_counts = {
         "dim_benchmarks": 41,
-        "dim_models": 112,
-        "fact_scores": 664,
-        "fact_claims_vs_replications": 0,
+        "dim_models": 114,
+        "fact_scores": 684,
+        "fact_claims_vs_replications": 1,
     }
     tables_csv: dict[str, list[dict[str, str]]] = {}
     tables_pq = {}
@@ -65,7 +65,7 @@ def test_v3_star_schema_warehouse_psychometrics_dq_and_manifests(tmp_path: Path)
     # Strict referential integrity across foreign keys
     valid_models = {r["model_id"] for r in tables_csv["dim_models"]}
     valid_benches = {r["benchmark_slug"] for r in tables_csv["dim_benchmarks"]}
-    assert len(valid_models) == 112
+    assert len(valid_models) == 114
     assert len(valid_benches) == 41
 
     for tname in ("fact_scores", "fact_claims_vs_replications", "fact_failure_modes"):
@@ -130,7 +130,7 @@ def test_v3_star_schema_warehouse_psychometrics_dq_and_manifests(tmp_path: Path)
 
     # Decision inputs integrity: decision_inputs.json
     dec = json.loads((v3 / "decision_inputs.json").read_text(encoding="utf-8"))
-    assert len(dec["candidates"]) == 112
+    assert len(dec["candidates"]) == 114
     assert len(dec["fixed_ideal_defaults"]) == 5
     for win_map in dec["bootstrap_win_probabilities"].values():
         assert len(win_map) >= 40
@@ -144,15 +144,15 @@ def test_v3_star_schema_warehouse_psychometrics_dq_and_manifests(tmp_path: Path)
     assert all(
         chk["passed"] and chk["violations"] == 0 for chk in dq["foreign_key_checks"].values()
     )
-    assert sum(dq["evidence_tier_distribution"].values()) == 664
+    assert sum(dq["evidence_tier_distribution"].values()) == 684
 
     sdiff = json.loads((v3 / "snapshot_diff.json").read_text(encoding="utf-8"))
     assert sdiff["baseline_version"] == "2.0.1"
     assert len(sdiff["benchmarks_added"]) == 15
-    assert len(sdiff["models_added"]) == 73
-    assert sdiff["score_delta"] == 464
+    assert len(sdiff["models_added"]) == 75
+    assert sdiff["score_delta"] == 484
     assert sdiff["open_weight_ranked_delta"] >= 5
-    assert sdiff["claims_vs_replications_added"] == 0
+    assert sdiff["claims_vs_replications_added"] == 1
 
     openapi = json.loads((v3 / "openapi.json").read_text(encoding="utf-8"))
     assert openapi["openapi"] == "3.1.0"
@@ -216,9 +216,9 @@ def test_v3_star_schema_warehouse_psychometrics_dq_and_manifests(tmp_path: Path)
     # F-02 hard foreign-key conservation check: fact_scores* -> dim_source.source_id
     ds_ids = set(pq.read_table(wh / "dim_source.parquet")["source_id"].to_pylist())
     for tbl_name, expected_n in (
-        ("fact_scores", 664),
+        ("fact_scores", 684),
         ("fact_scores_open", 137),
-        ("fact_scores_index", 527),
+        ("fact_scores_index", 547),
     ):
         tbl = pq.read_table(wh / f"{tbl_name}.parquet")
         sids = tbl["source_id"].to_pylist()

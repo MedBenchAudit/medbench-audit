@@ -1,0 +1,16 @@
+model_id: gpt-6-3-astra
+benchmark_slug: healthbench-professional
+self_reported_score: 65.3
+independent_score: 62.57
+self_report_url: https://deploymentsafety.openai.com/gpt-6-3-astra
+independent_url: https://artificialanalysis.ai/evaluations/healthbench-professional
+self_report_protocol:
+  reasoning_effort: max
+  scaffold_type: single_turn
+independent_protocol:
+  reasoning_effort: max
+  judge_model_id: gpt-5.4-low
+  scaffold_type: single_turn
+variance_class: vendor_vs_independent_audit
+verification_status: verified
+notes: 'Verified 3-way HealthBench Professional comparison (N=525). Length-adjusted: OpenAI System Card Table 22 (2026-12-11, max effort, mean 2,981 visible chars) reports 65.3% vs Artificial Analysis independent API run (62.57% [62.5706%], max effort, GPT-5.4 Low judge, n=4, mean 5,207 chars; delta = +2.73 pp vendor - indep, severe_divergence_flag = false), corroborated by Fireworks SII (62.88% [62.8786%], avg@8, 2026-12-16). Unadjusted raw score flips direction: OpenAI raw 68.2% vs AA raw 72.00% (-3.80 pp), consistent with AA generating +2,226 more characters per response.'

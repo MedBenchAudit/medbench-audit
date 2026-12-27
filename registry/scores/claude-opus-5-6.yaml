@@ -1,0 +1,92 @@
+schema_version: 2
+model_id: claude-opus-5-6
+records:
+- benchmark_slug: healthbench
+  raw_score: 63.9872
+  length_adjusted_score: 64.1278
+  metric: Length-Adjusted Rubric Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-26'
+  n_runs: 1
+  reasoning_effort: max
+  evaluator_org: Artificial Analysis
+  inference_provider: artificial_analysis
+  eval_protocol:
+    judge_model_id: gpt-4.1
+    scaffold_type: multi_turn
+  latency_sec_median: 14.91
+  verification_status: verified
+  source_url: https://artificialanalysis.ai/evaluations/healthbench
+  evidence_tier: A
+  sample_size_n: 5000
+  notes: AA API (https://artificialanalysis.ai/api/evaluations/healthbench/models)
+    slug=claude-opus-5-6 (Max, Default Fallback); raw 0.639872, len-adj 0.641278,
+    mean 1,976 chars. Corroborated by Anthropic System Card pp.252-253 (64.0% raw /
+    64.1% adjusted, GPT-4.1 judge, 1 run/question, ~0.1% fallback).
+- benchmark_slug: healthbench-professional
+  raw_score: 76.6698
+  length_adjusted_score: 73.8716
+  metric: Length-Adjusted Rubric Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-26'
+  n_runs: 4
+  reasoning_effort: max
+  evaluator_org: Artificial Analysis
+  inference_provider: artificial_analysis
+  eval_protocol:
+    judge_model_id: gpt-5.4-low
+    scaffold_type: single_turn
+  latency_sec_median: 45.92
+  verification_status: verified
+  source_url: https://artificialanalysis.ai/evaluations/healthbench-professional
+  evidence_tier: A
+  sample_size_n: 525
+  notes: AA API (https://artificialanalysis.ai/api/evaluations/healthbench-professional/models)
+    slug=claude-opus-5-6 (Max, Default Fallback); raw 0.766698, len-adj 0.738716,
+    mean 2,952 chars. Corroborated by Anthropic System Card pp.252 & 254 (76.7% raw /
+    73.9% adjusted, GPT-5.4 Low judge, 4 runs/question, ~1% fallback).
+- benchmark_slug: mlcr-aa
+  raw_score: 58.8889
+  length_adjusted_score: null
+  metric: Pass Rate (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-26'
+  n_runs: 3
+  reasoning_effort: max
+  evaluator_org: Artificial Analysis
+  inference_provider: artificial_analysis
+  latency_sec_median: 119.03
+  verification_status: verified
+  source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
+  evidence_tier: A
+  sample_size_n: 60
+  notes: AA API (https://artificialanalysis.ai/api/evaluations/mlcr-aa/models)
+    slug=claude-opus-5-6 (Max). Accuracy=95.56%, Completeness=60.00%.
+- benchmark_slug: physicianbench
+  raw_score: 57.8
+  length_adjusted_score: null
+  metric: Pass Rate (%)
+  run_type: vendor_self_report
+  verification_source: primary_paper_author
+  harness: vendor_reported
+  evaluated_at: '2026-12-21'
+  n_runs: 5
+  n_items: 100
+  reasoning_effort: max
+  evaluator_org: Anthropic
+  eval_protocol:
+    judge_model_id: claude-opus-5
+    scaffold_type: fhir_agent
+  verification_status: verified
+  source_url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  evidence_tier: C
+  sample_size_n: 100
+  notes: Anthropic System Card Sec. 8.15.3 PDF p.255 (also p.252). 100 tasks x 5 attempts,
+    fallback <=1.2%, graded with Claude Opus 5. 11.0 pp below Opus 5.5, 7.6 pp below
+    Fable 5.2 (95% CI excludes 0).

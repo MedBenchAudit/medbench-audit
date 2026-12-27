@@ -1,4 +1,76 @@
-# MedBench Audit — Clean verified score template for medgemma-2-e4b
 schema_version: 2
 model_id: medgemma-2-e4b
-records: []
+records:
+- benchmark_slug: medqa-usmle
+  raw_score: 82.3
+  metric: Accuracy (%)
+  run_type: vendor_self_report
+  verification_source: primary_paper_author
+  harness: vendor_reported
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  evaluator_org: Google Research / HAI-DEF
+  eval_protocol:
+    temperature: 1.0
+    top_p: 0.95
+    scaffold_type: single_turn
+  verification_status: verified
+  source_url: https://developers.google.com/health-ai-developer-foundations/medgemma/model-card
+  evidence_tier: C
+  notes: HAI-DEF MedGemma 2 Model Card Table 2 (MedQA 4-op, temp=1.0, top_p=0.95,
+    top_k=64). MMLU Med (81.6% macro accuracy) intentionally held out pending single-subset
+    disaggregation from mmlu-professional-medicine.
+- benchmark_slug: medmcqa
+  raw_score: 63.8
+  metric: Accuracy (%)
+  run_type: vendor_self_report
+  verification_source: primary_paper_author
+  harness: vendor_reported
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  evaluator_org: Google Research / HAI-DEF
+  eval_protocol:
+    temperature: 1.0
+    top_p: 0.95
+    scaffold_type: single_turn
+  verification_status: verified
+  source_url: https://developers.google.com/health-ai-developer-foundations/medgemma/model-card
+  evidence_tier: C
+  notes: HAI-DEF MedGemma 2 Model Card Table 2 (temp=1.0, top_p=0.95, top_k=64).
+- benchmark_slug: pubmedqa
+  raw_score: 78.6
+  metric: Accuracy (%)
+  run_type: vendor_self_report
+  verification_source: primary_paper_author
+  harness: vendor_reported
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  evaluator_org: Google Research / HAI-DEF
+  eval_protocol:
+    temperature: 1.0
+    top_p: 0.95
+    scaffold_type: single_turn
+  verification_status: verified
+  source_url: https://developers.google.com/health-ai-developer-foundations/medgemma/model-card
+  evidence_tier: C
+  notes: HAI-DEF MedGemma 2 Model Card Table 2 (temp=1.0, top_p=0.95, top_k=64).
+- benchmark_slug: agentehr
+  raw_score: 27.7
+  metric: F1 (%)
+  run_type: vendor_self_report
+  verification_source: primary_paper_author
+  harness: vendor_reported
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  evaluator_org: Google Research / HAI-DEF
+  eval_protocol:
+    temperature: 1.0
+    top_p: 0.95
+    scaffold_type: fhir_agent
+  verification_status: verified
+  source_url: https://developers.google.com/health-ai-developer-foundations/medgemma/model-card
+  evidence_tier: C
+  sample_size_n: 3248
+  notes: 'HAI-DEF MedGemma 2 Model Card Table 3: AgentEHR (common) F1=27.7% (MIMIC-IV
+    Common split, N=3,248). AgentEHR (rare) split (23.3%), unversioned MedAgentBench
+    (53.3%), and MedCalc-Bench Verified (59.1%) intentionally held out.'

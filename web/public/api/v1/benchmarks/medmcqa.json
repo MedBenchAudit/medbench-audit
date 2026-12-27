@@ -283,7 +283,7 @@
     ],
     "rank": 39,
     "default_pool": "exposed",
-    "n_scored": 12
+    "n_scored": 13
   },
   "bibtex": "@misc{medmcqa_2022,\n  title = {MedMCQA : A Large-scale Multi-Subject Multi-Choice Dataset for Medical domain Question Answering},\n  author = {Ankit Pal and Logesh Kumar Umapathi and Malaikannan Sankarasubbu},\n  year = {2022},\n  eprint = {2203.14371},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2203.14371},\n}"
 }

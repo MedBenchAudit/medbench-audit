@@ -29,8 +29,10 @@
     "claude-opus-4-6",
     "claude-opus-4-7",
     "claude-opus-4-8",
+    "claude-opus-5-6",
     "claude-sonnet-4-6",
     "claude-sonnet-5",
+    "claude-sonnet-5-6",
     "cloudflare-clef-27b",
     "cloudflare-clef-flash-9b",
     "convai-laya",
@@ -97,9 +99,9 @@
     "tencent-hy4-flash"
   ],
   "models_removed": [],
-  "score_delta": 464,
-  "open_weight_ranked_delta": 13,
-  "claims_vs_replications_added": 0,
+  "score_delta": 484,
+  "open_weight_ranked_delta": 14,
+  "claims_vs_replications_added": 1,
   "min_vertex_cut_delta": 0,
   "totals": {
     "baseline": {
@@ -112,10 +114,10 @@
     },
     "current": {
       "benchmarks": 41,
-      "models": 112,
-      "scores": 664,
-      "open_weight_ranked": 20,
-      "claims_vs_replications": 0,
+      "models": 114,
+      "scores": 684,
+      "open_weight_ranked": 21,
+      "claims_vs_replications": 1,
       "min_vertex_cut": 2
     }
   }

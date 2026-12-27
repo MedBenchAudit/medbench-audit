@@ -1,4 +1,23 @@
-# MedBench Audit — Clean verified score template for medgemma-2-26b-moe
 schema_version: 2
 model_id: medgemma-2-26b-moe
-records: []
+records:
+- benchmark_slug: agentehr
+  raw_score: 30.7
+  metric: F1 (%)
+  run_type: vendor_self_report
+  verification_source: primary_paper_author
+  harness: vendor_reported
+  evaluated_at: '2026-12-03'
+  n_runs: 1
+  evaluator_org: Google Research / HAI-DEF
+  eval_protocol:
+    temperature: 1.0
+    top_p: 0.95
+    scaffold_type: fhir_agent
+  verification_status: verified
+  source_url: https://developers.google.com/health-ai-developer-foundations/medgemma/model-card
+  evidence_tier: C
+  sample_size_n: 3248
+  notes: 'HAI-DEF MedGemma 2 Model Card Table 3: AgentEHR (common) F1=30.7% (MIMIC-IV
+    Common split, N=3,248). AgentEHR (rare) split (26.5%), unversioned MedAgentBench
+    (86.3%), and MedCalc-Bench Verified (72.8%) intentionally held out.'

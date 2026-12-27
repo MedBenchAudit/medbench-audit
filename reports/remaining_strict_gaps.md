@@ -1,8 +1,8 @@
 # MedBench Audit — Remaining `validate --strict` Gaps (2026-12-27)
 
 > Auto-generated from `uv run python -m engine.cli validate --strict`.
-> **Engine Version:** `4.0.1` · **Registry Tree SHA-256:** `39224f2d590634d1a81577719beb7f4ecebbbcb1e52eb3648028c6edf9cd0f84`
-> **Registry Counts:** `41` active benchmarks (`25` backlog) · `112` models · `664` score records (`641` canonical pairs) · `0` duplicate score rows.
+> **Engine Version:** `4.0.1` · **Registry Tree SHA-256:** `998fd72384ccf28f95393236b84cd4b684d56c4e3cd1c63e32585f9ecc53e302`
+> **Registry Counts:** `41` active benchmarks (`25` backlog) · `114` models · `684` score records (`659` canonical pairs) · `0` duplicate score rows.
 > **Total remaining strict gaps:** `0` (`0` `needs_verification` · `0` `TODO_VERIFY`).
 
 ## Summary by Group
@@ -10,7 +10,7 @@
 | Group | Remaining Paths | Status |
 |---|---:|---|
 | `benchmarks` (non-saturation metadata, axes, citations, timeline) | **0** | Verified (0 gaps) |
-| `models` (112 active models) | **0** | Verified (0 gaps) |
+| `models` (114 active models) | **0** | Verified (0 gaps) |
 | `saturation` (`saturation.*` status & SOTA trajectory points) | **0** | Verified (0 gaps) |
 | `scores` / `discrepancies` | **0** | Verified (0 gaps) |
 | **Total** | **0** | `VERIFIED` (`validate --strict` passes) |
@@ -20,7 +20,7 @@
 - [x] All 41 active benchmark metadata, 246 axis rubrics, 41 citations, and timelines verified (0 remaining paths).
 ## 2. `models` (and `scores` / `discrepancies`) — 0 Paths
 
-- [x] All 112 active flagship models in `registry/models/*.yaml` are verified (**0** remaining paths).
+- [x] All 114 active flagship models in `registry/models/*.yaml` are verified (**0** remaining paths).
 - [x] `registry/scores/*.yaml` and `registry/discrepancies/*.yaml` have **0** remaining strict gaps.
 
 ## 3. `saturation` (`saturation.*`) — 0 Paths

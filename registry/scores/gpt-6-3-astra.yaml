@@ -28,27 +28,29 @@ records:
   evidence_tier: B
   sample_size_n: 80
 - benchmark_slug: mlcr-aa
-  raw_score: 41.1
+  raw_score: 41.1111
   length_adjusted_score: null
   harness_range_pp: null
   metric: Pass Rate (%)
   run_type: independent
   verification_source: independent_replication
   harness: official_leaderboard
-  evaluated_at: '2026-12-20'
+  evaluated_at: '2026-12-26'
   n_runs: 3
+  reasoning_effort: max
   ci_low: null
   ci_high: null
   stderr: null
   evaluator_org: Artificial Analysis
   inference_provider: artificial_analysis
-  latency_sec_median: null
+  latency_sec_median: 40.49
   cost_per_task_usd: null
   provenance_sha256: null
   verification_status: verified
   source_url: https://artificialanalysis.ai/evaluations/mlcr-aa
-  notes: Artificial Analysis MLCR-AA verified Pass Rate (41.1%, Accuracy 97.2%) for
-    GPT-6.3 Astra (Max).
+  notes: AA API (https://artificialanalysis.ai/api/evaluations/mlcr-aa/models) MLCR-AA
+    verified Pass Rate (41.1111%, Accuracy 97.22%, Completeness 42.22%) for GPT-6.3
+    Astra (Max).
   evidence_tier: A
   sample_size_n: 60
 - benchmark_slug: healthbench-professional
@@ -105,3 +107,64 @@ records:
     snapshot date 2026-12-20.]'
   evidence_tier: B
   sample_size_n: null
+- benchmark_slug: healthbench
+  raw_score: 55.7206
+  length_adjusted_score: 53.4692
+  metric: Length-Adjusted Rubric Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-26'
+  n_runs: 1
+  reasoning_effort: max
+  evaluator_org: Artificial Analysis
+  inference_provider: artificial_analysis
+  eval_protocol:
+    judge_model_id: gpt-4.1
+    scaffold_type: multi_turn
+  latency_sec_median: 57.59
+  verification_status: verified
+  source_url: https://artificialanalysis.ai/evaluations/healthbench
+  evidence_tier: A
+  sample_size_n: 5000
+  notes: AA API (https://artificialanalysis.ai/api/evaluations/healthbench/models)
+    slug=gpt-6-3-astra (Max); raw 0.557206, len-adj 0.534692, mean 2,376 chars.
+- benchmark_slug: healthbench-professional
+  raw_score: 62.8786
+  length_adjusted_score: 62.8786
+  metric: Length-Adjusted Rubric Score (%)
+  run_type: independent
+  verification_source: independent_replication
+  harness: official_leaderboard
+  evaluated_at: '2026-12-16'
+  n_runs: 8
+  evaluator_org: Fireworks AI
+  inference_provider: fireworks_sii
+  cost_per_task_usd: 0.278858
+  verification_status: verified
+  source_url: https://fireworks.ai/specialized-intelligence-index/benchmarks/healthcare/healthbench-professional
+  evidence_tier: A
+  sample_size_n: 525
+  notes: Fireworks SII HealthBench Professional (avg@8, n=525, updated 2026-12-16).
+    Cost=$0.278858/task.
+- benchmark_slug: healthbench-professional
+  raw_score: 68.2
+  length_adjusted_score: 65.3
+  metric: Length-Adjusted Rubric Score (%)
+  run_type: vendor_self_report
+  verification_source: primary_paper_author
+  harness: vendor_reported
+  evaluated_at: '2026-12-11'
+  n_runs: 1
+  reasoning_effort: max
+  evaluator_org: OpenAI
+  eval_protocol:
+    scaffold_type: single_turn
+  verification_status: verified
+  source_url: https://deploymentsafety.openai.com/gpt-6-3-astra
+  evidence_tier: C
+  sample_size_n: 525
+  notes: 'OpenAI GPT-6.3 Astra System Card Table 22 (published 2026-12-11). Length-adjusted
+    65.3, unadjusted 68.2, mean visible chars 2,981. Vendor-vs-independent delta:
+    +2.73 pp vs AA len-adj (62.57), +2.42 pp vs Fireworks (62.88); raw delta -3.80 pp
+    vs AA raw (72.00).'

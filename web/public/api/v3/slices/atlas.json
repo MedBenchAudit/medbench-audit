@@ -52,15 +52,15 @@
     "reason": null
   },
   "judge_bias_summary": {
-    "total_scores": 664,
-    "llm_judged_count": 66,
-    "same_provider_count": 23,
-    "cross_provider_count": 43,
-    "same_provider_exposure_pct": 34.85
+    "total_scores": 684,
+    "llm_judged_count": 73,
+    "same_provider_count": 26,
+    "cross_provider_count": 47,
+    "same_provider_exposure_pct": 35.62
   },
   "upgrade_regressions_summary": {
-    "pair_count": 115,
-    "regression_count": 34,
+    "pair_count": 126,
+    "regression_count": 36,
     "token_bloat_count": 3
   },
   "workflow_open_vs_closed_gaps": [],

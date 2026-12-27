@@ -7,8 +7,8 @@
     "counts": {
       "benchmarks": 41,
       "backlog_benchmarks": 25,
-      "models": 112,
-      "score_records": 664,
+      "models": 114,
+      "score_records": 684,
       "discrepancies": 0,
       "disputes": 8
     },
@@ -382,7 +382,7 @@
         "warning_chips": [],
         "rank": 5,
         "default_pool": "clean",
-        "n_scored": 42
+        "n_scored": 44
       },
       "modality": "Agentic",
       "clinical_task_tier": "Act/Coordinate",
@@ -1477,7 +1477,7 @@
         "warning_chips": [],
         "rank": 19,
         "default_pool": "clean",
-        "n_scored": 3
+        "n_scored": 5
       },
       "modality": "Agentic",
       "clinical_task_tier": "Act/Coordinate",
@@ -1555,7 +1555,7 @@
         "warning_chips": [],
         "rank": 20,
         "default_pool": "clean",
-        "n_scored": 31
+        "n_scored": 34
       },
       "modality": "Text",
       "clinical_task_tier": "Act/Coordinate",
@@ -1952,7 +1952,7 @@
         "warning_chips": [],
         "rank": 25,
         "default_pool": "clean",
-        "n_scored": 34
+        "n_scored": 38
       },
       "modality": "Text",
       "clinical_task_tier": "Document/Communicate",
@@ -2030,7 +2030,7 @@
         "warning_chips": [],
         "rank": 26,
         "default_pool": "clean",
-        "n_scored": 18
+        "n_scored": 21
       },
       "modality": "Text",
       "clinical_task_tier": "Document/Communicate",
@@ -2115,7 +2115,7 @@
         "warning_chips": [],
         "rank": 27,
         "default_pool": "none",
-        "n_scored": 3
+        "n_scored": 4
       },
       "modality": "Text",
       "clinical_task_tier": "Document/Communicate",
@@ -3006,7 +3006,7 @@
         ],
         "rank": 38,
         "default_pool": "exposed",
-        "n_scored": 31
+        "n_scored": 32
       },
       "modality": "Text",
       "clinical_task_tier": "Detect/Interpret",
@@ -3104,7 +3104,7 @@
         ],
         "rank": 39,
         "default_pool": "exposed",
-        "n_scored": 12
+        "n_scored": 13
       },
       "modality": "Text",
       "clinical_task_tier": "Detect/Interpret",
@@ -3194,7 +3194,7 @@
         ],
         "rank": 40,
         "default_pool": "exposed",
-        "n_scored": 14
+        "n_scored": 15
       },
       "modality": "Text",
       "clinical_task_tier": "Detect/Interpret",
@@ -7708,7 +7708,7 @@
   ],
   "stats": {
     "n_benchmarks": 41,
-    "n_models": 112,
+    "n_models": 114,
     "n_open_weight": 43,
     "tier_counts": {
       "S": 16,
@@ -7733,9 +7733,9 @@
     "backlog_count": 25,
     "clean_pool_count": 24,
     "graveyard_count": 9,
-    "models_total": 112,
-    "scores_total": 664,
-    "canonical_pairs_total": 641
+    "models_total": 114,
+    "scores_total": 684,
+    "canonical_pairs_total": 659
   },
   "graveyard": [
     {

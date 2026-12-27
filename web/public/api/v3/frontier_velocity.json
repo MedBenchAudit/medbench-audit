@@ -29,7 +29,7 @@
       "benchmark_slug": "agentehr",
       "benchmark_name": "AgentEHR",
       "proprietary_sota_latest": 26.13,
-      "open_weight_sota_latest": 24.48,
+      "open_weight_sota_latest": 30.7,
       "proprietary_velocity_pp_per_quarter": null,
       "open_weight_velocity_pp_per_quarter": null,
       "proprietary_envelope": [
@@ -44,6 +44,11 @@
           "date": "2026-01-20",
           "model_id": "qwen3-235b-a22b",
           "score": 24.48
+        },
+        {
+          "date": "2026-12-03",
+          "model_id": "medgemma-2-26b-moe",
+          "score": 30.7
         }
       ]
     },
@@ -393,9 +398,9 @@
     {
       "benchmark_slug": "healthbench-professional",
       "benchmark_name": "HealthBench Professional",
-      "proprietary_sota_latest": 75.09,
+      "proprietary_sota_latest": 77.6,
       "open_weight_sota_latest": 65.72,
-      "proprietary_velocity_pp_per_quarter": null,
+      "proprietary_velocity_pp_per_quarter": 35.859,
       "open_weight_velocity_pp_per_quarter": null,
       "proprietary_envelope": [
         {
@@ -412,6 +417,11 @@
           "date": "2026-12-05",
           "model_id": "gemini-4-neon",
           "score": 75.09
+        },
+        {
+          "date": "2026-12-18",
+          "model_id": "gemini-helium",
+          "score": 77.6
         }
       ],
       "open_weight_envelope": [
@@ -773,7 +783,7 @@
     {
       "benchmark_slug": "mlcr-aa",
       "benchmark_name": "MLCR-AA",
-      "proprietary_sota_latest": 43.89,
+      "proprietary_sota_latest": 58.89,
       "open_weight_sota_latest": 38.33,
       "proprietary_velocity_pp_per_quarter": null,
       "open_weight_velocity_pp_per_quarter": null,
@@ -787,6 +797,11 @@
           "date": "2026-12-02",
           "model_id": "claude-fable-5-2",
           "score": 43.89
+        },
+        {
+          "date": "2026-12-26",
+          "model_id": "claude-opus-5-6",
+          "score": 58.89
         }
       ],
       "open_weight_envelope": [

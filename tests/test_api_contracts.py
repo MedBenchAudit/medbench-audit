@@ -35,21 +35,21 @@ def test_frozen_v1_api_contracts(tmp_path: Path) -> None:
 
     idx = json.loads((v1 / "index.json").read_text(encoding="utf-8"))
     assert idx["meta"]["counts"]["benchmarks"] == 41
-    assert idx["meta"]["counts"]["models"] == 112
-    assert idx["meta"]["counts"]["score_records"] == 664
+    assert idx["meta"]["counts"]["models"] == 114
+    assert idx["meta"]["counts"]["score_records"] == 684
     assert {"benchmarks", "models", "scores", "stats", "true_index", "true_index_scenarios"} <= set(
         idx["endpoints"].keys()
     )
 
     models_v1 = json.loads((v1 / "models.json").read_text(encoding="utf-8"))
-    assert len(models_v1) == 112
+    assert len(models_v1) == 114
     for m in models_v1:
         assert {"id", "name", "developer", "open_weight", "params_b", "min_vram_gb"} <= set(
             m.keys()
         )
 
     scores_v1 = json.loads((v1 / "scores.json").read_text(encoding="utf-8"))
-    assert len(scores_v1) == 664
+    assert len(scores_v1) == 684
     for s in scores_v1:
         assert {"model_id", "benchmark_slug", "score", "date", "run_type", "harness"} <= set(
             s.keys()
@@ -77,7 +77,7 @@ def test_v2_api_schemas_parquet_csv_and_deterministic_lockfile(tmp_path: Path) -
     idx = json.loads((v2 / "index.json").read_text(encoding="utf-8"))
     assert idx["schema_version"] == 2
     assert idx["counts"]["benchmarks"] == 41
-    assert idx["counts"]["score_records"] == 664
+    assert idx["counts"]["score_records"] == 684
 
     # Validate v2 endpoints strictly against schema_version 2 Pydantic models
     benchmarks_v2 = json.loads((v2 / "benchmarks.json").read_text(encoding="utf-8"))
@@ -87,12 +87,12 @@ def test_v2_api_schemas_parquet_csv_and_deterministic_lockfile(tmp_path: Path) -
         BenchmarkV2.model_validate(stripped)
 
     models_v2 = json.loads((v2 / "models.json").read_text(encoding="utf-8"))
-    assert len(models_v2) == 112
+    assert len(models_v2) == 114
     for m in models_v2:
         ModelV2.model_validate(m)
 
     scores_v2 = json.loads((v2 / "scores.json").read_text(encoding="utf-8"))
-    assert len(scores_v2) == 664
+    assert len(scores_v2) == 684
     for s in scores_v2:
         stripped = {k: v for k, v in s.items() if k != "model_id"}
         ScoreRecordV2.model_validate(stripped)
@@ -125,10 +125,10 @@ def test_v2_api_schemas_parquet_csv_and_deterministic_lockfile(tmp_path: Path) -
 
     with (v2 / "exports" / "medbench-audit-v2-scores.csv").open(encoding="utf-8") as fh:
         s_rows = list(csv.DictReader(fh))
-    assert len(s_rows) == 664
+    assert len(s_rows) == 684
 
     pq_table = pq.read_table(v2 / "exports" / "medbench-audit-v2-scores.parquet")
-    assert pq_table.num_rows == 664
+    assert pq_table.num_rows == 684
     assert "raw_score" in pq_table.column_names
     assert "verification_source" in pq_table.column_names
     assert {"evaluator_org", "latency_sec_median", "cost_per_task_usd"} <= set(
@@ -144,7 +144,7 @@ def test_v2_api_schemas_parquet_csv_and_deterministic_lockfile(tmp_path: Path) -
     assert lock["schema_version"] == 2
     assert len(lock["registry_tree_sha256"]) == 64
     # benchmarks + models + scores + discrepancies + disputes + claims_vs_replications
-    assert len(lock["files"]) == 41 + 112 + 109 + 6 + 8 + 8
+    assert len(lock["files"]) == 41 + 114 + 111 + 6 + 8 + 9
 
     # Clinical True Index v2, v1_vs_v2_diff & Stability exports registered and deterministic
     assert {"true_index", "v1_vs_v2_diff", "stability", "data_dictionary"} <= set(
@@ -160,10 +160,10 @@ def test_v2_api_schemas_parquet_csv_and_deterministic_lockfile(tmp_path: Path) -
     # Pre-joined analytical CSV & Parquet checks
     with (v2 / "exports" / "medbench-audit-v2-analytical.csv").open(encoding="utf-8") as fh:
         an_rows = list(csv.DictReader(fh))
-    assert len(an_rows) == 664
+    assert len(an_rows) == 684
     assert len(an_rows[0]) == 27
     an_pq = pq.read_table(v2 / "exports" / "medbench-audit-v2-analytical.parquet")
-    assert an_pq.num_rows == 664
+    assert an_pq.num_rows == 684
     assert len(an_pq.column_names) == 27
     assert {
         "model_id",
@@ -179,10 +179,10 @@ def test_v2_api_schemas_parquet_csv_and_deterministic_lockfile(tmp_path: Path) -
     # Wide-pivot matrix CSV & Parquet checks
     with (v2 / "exports" / "medbench-audit-v2-matrix.csv").open(encoding="utf-8") as fh:
         mat_rows = list(csv.DictReader(fh))
-    assert len(mat_rows) == 112
+    assert len(mat_rows) == 114
     assert len(mat_rows[0]) == 3 + 41
     mat_pq = pq.read_table(v2 / "exports" / "medbench-audit-v2-matrix.parquet")
-    assert mat_pq.num_rows == 112
+    assert mat_pq.num_rows == 114
     assert len(mat_pq.column_names) == 3 + 41
 
     # Machine-readable data dictionary matches exported column names

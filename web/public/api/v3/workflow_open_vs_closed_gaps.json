@@ -7,7 +7,7 @@
       "clinical_domain": "clinical_reasoning_diagnosis",
       "n_benchmarks": 12,
       "n_paired_benchmarks": 10,
-      "median_gap_pp": 7.46,
+      "median_gap_pp": 10.74,
       "open_weight_parity_count": 3,
       "benchmarks": [
         {
@@ -105,16 +105,16 @@
           "benchmark_name": "HealthBench Professional",
           "metric_family": "rubric_score",
           "best_proprietary": {
-            "model_id": "gemini-4-neon",
-            "model_name": "Gemini 4 Neon",
-            "score": 75.09
+            "model_id": "gemini-helium",
+            "model_name": "Gemini Helium",
+            "score": 77.6
           },
           "best_open_weight": {
             "model_id": "lingsante-3-1-flash",
             "model_name": "LingSante-3.1-flash",
             "score": 65.72
           },
-          "gap_pp": 9.37,
+          "gap_pp": 11.88,
           "mde_80_pp": null,
           "exceeds_binomial_mde": null
         },
@@ -169,16 +169,16 @@
           "benchmark_name": "MLCR-AA",
           "metric_family": "rubric_score",
           "best_proprietary": {
-            "model_id": "claude-fable-5-2",
-            "model_name": "Claude Fable 5.2",
-            "score": 43.89
+            "model_id": "claude-opus-5-6",
+            "model_name": "Claude Opus 5.6",
+            "score": 58.89
           },
           "best_open_weight": {
             "model_id": "kimi-k3-1-pro",
             "model_name": "Kimi K3.1 Pro",
             "score": 38.33
           },
-          "gap_pp": 5.56,
+          "gap_pp": 20.56,
           "mde_80_pp": null,
           "exceeds_binomial_mde": null
         },
@@ -350,11 +350,11 @@
             "score": 26.13
           },
           "best_open_weight": {
-            "model_id": "qwen3-235b-a22b",
-            "model_name": "Qwen3-235B-A22B",
-            "score": 24.48
+            "model_id": "medgemma-2-26b-moe",
+            "model_name": "MedGemma 2 26B MoE",
+            "score": 30.7
           },
-          "gap_pp": 1.65,
+          "gap_pp": -4.57,
           "mde_80_pp": null,
           "exceeds_binomial_mde": null
         },
