@@ -737,7 +737,7 @@ export default function AtlasV3Labs({ benchmarkNames }: AtlasV3LabsProps) {
         <div className="flex items-center gap-2">
           <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
           <span>
-            Archive Citation: Zenodo Concept DOI{' '}
+            Archive Citation: Evergreen Zenodo Concept DOI{' '}
             <a
               href="https://doi.org/10.5281/zenodo.25037360"
               target="_blank"
@@ -746,15 +746,7 @@ export default function AtlasV3Labs({ benchmarkNames }: AtlasV3LabsProps) {
             >
               10.5281/zenodo.25037360
             </a>{' '}
-            (v4.0.0:{' '}
-            <a
-              href="https://doi.org/10.5281/zenodo.25485733"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono font-semibold text-[#0F766E] hover:underline dark:text-teal-300"
-            >
-              10.5281/zenodo.25485733
-            </a>).
+            (historical v4.0.0 superseded; see CHANGELOG.md).
           </span>
         </div>
       </div>

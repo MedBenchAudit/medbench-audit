@@ -1,0 +1,34 @@
+# Changelog
+
+All notable changes to **MedBench Audit** are documented in this file. The project follows Semantic Versioning; cite releases via the evergreen Zenodo Concept DOI [`10.5281/zenodo.25037360`](https://doi.org/10.5281/zenodo.25037360).
+
+## [4.1.0] — 2026-12-27
+
+### License Partition & Provenance Corrections (Supersedes `v4.0.1` / `10.5281/zenodo.25492189` and `v4.0.0` / `10.5281/zenodo.25485733`)
+- **Fixed `engine/sprint1.py` `source_id` join bug (14 rows misjoined):** Prior `v4.0.0` and `v4.0.1` exports used mismatched `source_id` strings instead of hashed `src_*` keys when joining `fact_scores` to `dim_source`, causing `14` rows to misjoin and leaking **1 Artificial Analysis row (`gpt-6-2-astra` × `healthbench-professional`, `66.15` raw)** into the `OPEN_CC_BY` partition (`fact_scores_open.{csv,parquet}`).
+- **Zenodo `v4.0.0` (`10.5281/zenodo.25485733`) confirmed affected:** Direct download audit of `MedBenchAudit/medbench-audit-v4.0.0.zip` verified that `fact_scores_open.{csv,parquet}` (`140` rows) contains `gpt-6-2-astra` `66.15` (Artificial Analysis, leaked as `OPEN_CC_BY`), `gemini-4-neon` `21.6` (mis-cited `arXiv:2610.01306`), `gpt-6-2-astra` `67.1` (misjoined `fireworks_sii`), and `inkling-2-small` `57.7` (mis-cited `arXiv:2604.27470`). Both `v4.0.0` (`25485733`) and `v4.0.1` (`25492189`) files should be restricted on Zenodo in favor of `v4.1.0` via Concept DOI `10.5281/zenodo.25037360`.
+- **Repointed mis-cited score records to verified primary sources (`ATTRIBUTED_INDEX_ONLY`):**
+  - `gemini-4-neon` × `dayjob-healthcare`: moved off `arXiv:2610.01306` (`21.6`, where Neon does not appear) to verified Surge AI live `data-board="healthcare"` score **`47.2%`** (`pass@1 at 95%`, `$3.1696/task`, mirrored on Fireworks SII, `evaluator_org: Surge AI`, `verification_source: benchmark_owner_reported`; `disp-2026-007`).
+  - `gpt-6-2-astra` (`67.08`) and `inkling-2-small` (`57.67`) × `healthbench-professional`: moved off `arXiv:2604.27470` to Fireworks SII (`disp-2026-001`, `disp-2026-002`).
+  - `claude-opus-5-5` × `dayjob-healthcare`: corrected `25.2%` (`n_runs: 1`) to **`24.7%`** (`n_runs: 5`) per `arXiv:2610.01306v1` Table 3 (`disp-2026-008`).
+- **Scoped `LICENSE-DATA` strictly to `OPEN_CC_BY`:** Rewrote `LICENSE-DATA` to enumerate the exact 12 CC-BY-4.0 tables matching `web/public/api/v3/croissant.json` (`137` open score rows across `21` open sources) and explicitly carve out `fact_scores_index.{parquet,csv}`, combined `fact_scores.{parquet,csv}`, and all `547` `ATTRIBUTED_INDEX_ONLY` rows (`43` sources).
+
+### Quarantine Infrastructure & Audit Governance
+- **True `verification_status: quarantined` exclusion:** Quarantined records remain in YAML for audit traceability but are strictly excluded across `engine/scoring/`, `engine/sprint1.py`, `engine/exports*.py`, Parquet/CSV warehouse tables, `dim_source`, and UI surfaces (`14` total: `0` scores, `6` mislabeled historical discrepancies, `8` mislabeled historical claims).
+- **Public dispute ledger (`registry/disputes/disp-2026-001`–`008`):** Logged all remediation decisions with primary-source URLs and explicit disclosure `Maintainer (AI-Assisted Self-Audit)`.
+- **URL, date & evaluator gates:** Replaced **`53` bare homepage URLs** with live-verified deep routes (`verify_no_bare_homepages` strict gate); reclassified **`118` `benchmark_owner_reported` rows** separate from `independent_replication` (`io1` strictly excludes owner-reported runs); reconciled **`25` pre-release `evaluated_at` date conflicts** (`verify_eval_after_release` strict gate); and updated `physicianbench` grading metadata to hybrid FHIR + LLM-judge (`fact_judge_calibration`: `21 → 22`, `22/22` flagged `UNCALIBRATED_JUDGE_OBSERVED`).
+
+### December 2026 Frontier Wave & Verified 3-Way Comparison
+- **Net-new models (`112 → 114`):** Added `claude-opus-5-6` and `claude-sonnet-5-6` (`2026-12-21`).
+- **20 verified December 2026 score rows (`664 → 684`; `659` canonical pairs; `137` open / `547` index):** Added primary-source runs across `claude-opus-5-6`, `claude-sonnet-5-6`, `gpt-6-3-astra`, `gemini-helium` (ungrounded HB-Pro + HB-Hard + AA MLCR-AA), `deepseek-v4-1-flash-1214` (strictly `1214` checkpoint only), `medgemma-2-e4b`, and `medgemma-2-26b-moe`. Held out MedGemma 2 `MMLU Med` (`81.6%` macro average), `AgentEHR (rare)`, unversioned `MedAgentBench`, `MedCalc-Bench Verified`, Search-grounded Gemini Helium HB-Pro, and non-`1214` DeepSeek checkpoints. Updated `gpt-6-3-astra` & `deepseek-v4-1-flash-1214` `mlcr-aa` rows in place without duplicates.
+- **Verified 3-way claim record (`fact_claims_vs_replications`: `0 → 1`, `severe = 0`):** Added `healthbench-professional__gpt-6-3-astra.yaml` comparing OpenAI System Card Table 22 (`65.3%` len-adj, `2,981` chars) vs. Artificial Analysis API (`62.57%` len-adj, `5,207` chars; `vendor - indep = +2.73 pp`, raw inversion `68.2%` vs. `72.00%` = `-3.80 pp`), corroborated by Fireworks SII (`62.88%`).
+
+### Statistical, Security & Engineering Hardening
+- **Finite-sample `(1 + n/N)` PPI++ tuning weight** in `engine/judge_debias.py`, documented alongside `METHODOLOGY.md` Kotte denominators (all-`[0,1]`: `237/336` at `α=0.05`, `215/336` at `α=0.10`; strictly-binomial: `205/299` at `α=0.05`, `189/299` at `α=0.10`) and `12/20` non-binomial Clean Core IRT disclosure.
+- **CI-gated Cloudflare Pages production deploy:** Switched `deploy-pages.yml` to `workflow_run` (guarded to `push` on `main`) + `dispatch-gate` with full web build, explicit minimal `permissions:` blocks on all workflows, and explicit `--branch=` flag fixing detached-`HEAD` Wrangler preview deployments.
+- **Cross-OS LF determinism:** Enforced `newline="\n"` across all 14 `engine/` writers, added `.gitattributes` (including `*.tex` / `*.bib`), normalized outputs to `0` CRLF, and added `tests/test_lf_determinism.py`.
+- **UI & Blind-Bundle Hardening:** Fixed `41/41` mobile dossier overflow (`390px`) locked in Playwright E2E, widened `paretoLabelLayout.mjs` offsets to eliminate the `Qwen3-235B-A22B` ↔ `DeepSeek-R1` collision, fixed HTI-5 `91 FR 67916` wording in `engine/export_governance.py`, dynamically computed `22/22` in `croissant.json`, added `25492189` to `scripts/export_blind_bundle.py` scrub/check patterns, updated stale UI version badges, and added errata banners to historical preprints/RFCs.
+
+### Verification Snapshot (`v4.1.0`)
+- `41` active benchmarks (`37` scored, `4` unscored, `25` backlog, `24` Clean Pool, `9` Graveyard) · `114` models (`24` System One classifiers) · `684` scores (`659` canonical pairs; `137` open / `547` index) · Clean Core `50×20` (`419/1000` = `41.9%`, `min_vertex_cut = 3`, `λ₂ = 3.473916`) · 1PL MAP-IRT `ρ = 0.8826` vs. BT v2.
+- `100.00%` line coverage across all 12 core Python engine packages · `validate --strict --require-v2 --require-v3` (`0` gaps) · `ruff` clean · `astro check` (`0` errors, `0` warnings) · Playwright E2E (`41/41` dossiers @390px).

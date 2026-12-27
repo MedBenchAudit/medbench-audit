@@ -12,12 +12,12 @@
   "conformsTo": "http://mlcommons.org/croissant/1.0",
   "name": "MedBench Audit Open Clinical AI Benchmark Integrity Dataset",
   "description": "License-partitioned CC-BY-4.0 open subset of MedBench Audit (12 Parquet tables). Commercial/TOS-restricted leaderboard rows remain quarantined in fact_scores_index.parquet and are strictly excluded.",
-  "version": "4.0.1",
+  "version": "4.1.0",
   "url": "https://medbenchaudit.org/data/",
   "license": "https://creativecommons.org/licenses/by/4.0/",
-  "identifier": "https://doi.org/10.5281/zenodo.25485733",
+  "identifier": "https://doi.org/10.5281/zenodo.25037360",
   "sameAs": "https://doi.org/10.5281/zenodo.25037360",
-  "citeAs": "@software{malhotra2026medbenchaudit, author={Malhotra, Chetanya}, title={MedBench Audit}, year={2026}, version={v4.0.0}, doi={10.5281/zenodo.25485733}}",
+  "citeAs": "@software{malhotra2026medbenchaudit, author={Malhotra, Chetanya}, title={MedBench Audit}, year={2026}, version={v4.1.0}, doi={10.5281/zenodo.25037360}}",
   "distribution": [
     {
       "@type": "cr:FileObject",
@@ -57,7 +57,7 @@
       "name": "dim_governance_crosswalk.parquet",
       "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/dim_governance_crosswalk.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "fde187a319f8316c5674a52588cd3336b5d4ff8d384a0106f59231b69846769d"
+      "sha256": "b443128dcbb3cb25293af8a069332e7f798390ae9a9f67a359102cc5b5047763"
     },
     {
       "@type": "cr:FileObject",
@@ -3150,7 +3150,7 @@
   "rai:dataPreprocessingProtocol": "Zero missing-cell imputation; strict License Partitioning & Scaffold Isolation Gates.",
   "rai:dataAnnotationProtocol": "6+2 integrity rubric with deterministic YAML predicates and single-rater audit disclosure.",
   "rai:dataBiases": "US/English-centric clinical benchmark coverage; silent-license commercial boards excluded from redistributable open partition.",
-  "rai:dataLimitations": "Scored canonical frame density is 15.62% (659 / 4218). 547 ATTRIBUTED_INDEX_ONLY rows excluded. 21/21 LLM-judged suites flagged UNCALIBRATED_JUDGE_OBSERVED.",
+  "rai:dataLimitations": "Scored canonical frame density is 15.62% (659 / 4218). 547 ATTRIBUTED_INDEX_ONLY rows excluded. 22/22 LLM-judged suites flagged UNCALIBRATED_JUDGE_OBSERVED.",
   "rai:dataUseCases": "Clinical AI meta-evaluation, benchmark integrity auditing, Post-HTI-5 hospital RFP transparency dossiers.",
   "rai:dataSocialImpact": "Improves patient-safety evaluation rigor; NOT FDA clearance or legal advice.",
   "datePublished": "2026-12-27"

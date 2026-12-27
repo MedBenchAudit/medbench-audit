@@ -1,5 +1,7 @@
 # MedBench Audit v2.0: A Zero-Backend, Scale-Invariant Framework for Clinical AI Benchmark Auditing, Bridge Diagnostics, and Enterprise Governance
 
+> **Historical Snapshot Errata (Updated for v4.1.0):** This preprint records the frozen `v2.0/v2.1.0` snapshot (`2026-12-13`). References below to the `-11.5 pp` `claude-opus-5-5` `HealthBench Professional` discrepancy were quarantined in `v4.1.0` as a single-run verbosity adjustment rather than a vendor-vs-independent discrepancy (`disp-2026-004`, `disp-2026-006`). For current verified counts (`114` models, `684` scores: `137` open / `547` index, `min_vertex_cut = 3`, `1` verified claim with `0` severe divergences), see [`METHODOLOGY.md`](../METHODOLOGY.md) and [`CHANGELOG.md`](../CHANGELOG.md).
+
 **Release:** `v2.1.0` (`schema_version: 2/3`, Snapshot Date `2026-12-13`)  
 **Concept DOI (All Versions):** [https://doi.org/10.5281/zenodo.25037360](https://doi.org/10.5281/zenodo.25037360) · **Prior `v2.0.1` Archive:** [https://doi.org/10.5281/zenodo.25037361](https://doi.org/10.5281/zenodo.25037361)  
 **Repository:** [https://github.com/MedBenchAudit/medbench-audit](https://github.com/MedBenchAudit/medbench-audit)  

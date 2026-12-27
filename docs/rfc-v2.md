@@ -1,5 +1,7 @@
 # MedBench Audit v2.0 Technical & Statistical RFC
 
+> **Historical Snapshot Errata (Updated for v4.1.0):** This RFC preserves the frozen `v2.0` design specification. Illustrative `-11.5 pp` `HealthBench Professional` discrepancy examples below reflect a single-run verbosity adjustment that was subsequently quarantined from active discrepancy/claim counts in `v4.1.0` (`disp-2026-004`, `disp-2026-006`). See [`METHODOLOGY.md`](../METHODOLOGY.md) and [`CHANGELOG.md`](../CHANGELOG.md) for current `v4.1.0` governance rules and `min_vertex_cut = 3` diagnostics.
+
 - **Status:** Frozen Specification (`main`)
 - **Baseline Release:** `v1.0.0` (`17` audited clinical suites, `28` backlog suites, `22` models, `64` verified score records, `6` cross-harness discrepancies, `0` strict gaps)
 - **Live Observatory:** [https://medbenchaudit.org](https://medbenchaudit.org) · [https://medbenchaudit.org/observatory/](https://medbenchaudit.org/observatory/)

@@ -1,9 +1,9 @@
 {
-  "schema_version": "4.0.1",
+  "schema_version": "4.1.0",
   "data_as_of": "2026-12-27",
   "registry_tree_sha256": "998fd72384ccf28f95393236b84cd4b684d56c4e3cd1c63e32585f9ecc53e302",
   "scope_disclaimer": "Independent research & procurement transparency dossier — not FDA clearance, clinical validation, or legal advice.",
-  "hti5_regulatory_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding.",
+  "hti5_regulatory_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying health systems to obtain transparency documentation contractually; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding.",
   "row_count": 32,
   "counts_by_pillar": {
     "P1: Model, Harness & Version Provenance": 4,
@@ -23,7 +23,7 @@
       "warehouse_tables": "dim_models,fact_scores,dim_source",
       "warehouse_fields": "model_id,harness_id,reasoning_effort,quant_precision,source_id",
       "mapping_status": "MAPPED_AUDITED",
-      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
+      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying health systems to obtain transparency documentation contractually; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
     },
     {
       "artifact_standard": "TRIPOD_LLM",
@@ -33,7 +33,7 @@
       "warehouse_tables": "dim_models,fact_scores,dim_source",
       "warehouse_fields": "model_name,provider,release_date,redistribution_tier",
       "mapping_status": "MAPPED_AUDITED",
-      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
+      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying health systems to obtain transparency documentation contractually; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
     },
     {
       "artifact_standard": "HTI1_31_ATTR",
@@ -43,7 +43,7 @@
       "warehouse_tables": "dim_models,fact_scores,dim_source",
       "warehouse_fields": "license_spdx,open_weight,harness_id,same_db_family_id",
       "mapping_status": "CONTRACTUAL_RFP_ONLY",
-      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
+      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying health systems to obtain transparency documentation contractually; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
     },
     {
       "artifact_standard": "STATE_TX_CO_CA",
@@ -53,7 +53,7 @@
       "warehouse_tables": "dim_models,fact_scores",
       "warehouse_fields": "model_id,quant_precision,evaluated_at",
       "mapping_status": "BINDING_STATE_LAW",
-      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
+      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying health systems to obtain transparency documentation contractually; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
     },
     {
       "artifact_standard": "CHAI_TE",
@@ -63,7 +63,7 @@
       "warehouse_tables": "dim_benchmarks,fact_scores,irt_rasch",
       "warehouse_fields": "effective_score,clean_pool,raw_score,theta,se",
       "mapping_status": "MAPPED_AUDITED",
-      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
+      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying health systems to obtain transparency documentation contractually; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
     },
     {
       "artifact_standard": "CHAI_AMC_V02",
@@ -73,7 +73,7 @@
       "warehouse_tables": "dim_benchmarks,fact_scores",
       "warehouse_fields": "modality,risk_tier,physician_baseline_pct",
       "mapping_status": "MAPPED_AUDITED",
-      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
+      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying health systems to obtain transparency documentation contractually; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
     },
     {
       "artifact_standard": "TRIPOD_LLM",
@@ -83,7 +83,7 @@
       "warehouse_tables": "dim_benchmarks,fact_scores",
       "warehouse_fields": "clinical_domain,sample_size_n,metric_family",
       "mapping_status": "MAPPED_AUDITED",
-      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
+      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying health systems to obtain transparency documentation contractually; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
     },
     {
       "artifact_standard": "HTI1_31_ATTR",
@@ -93,7 +93,7 @@
       "warehouse_tables": "dim_benchmarks,irt_rasch",
       "warehouse_fields": "clean_pool,contamination_window,mde_80_pp",
       "mapping_status": "CONTRACTUAL_RFP_ONLY",
-      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
+      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying health systems to obtain transparency documentation contractually; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
     },
     {
       "artifact_standard": "STATE_TX_CO_CA",
@@ -103,7 +103,7 @@
       "warehouse_tables": "dim_benchmarks,dim_models",
       "warehouse_fields": "jurisdiction,clinical_task_tier,hipaa_baa_posture",
       "mapping_status": "BINDING_STATE_LAW",
-      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
+      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying health systems to obtain transparency documentation contractually; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
     },
     {
       "artifact_standard": "CHAI_TE",
@@ -113,7 +113,7 @@
       "warehouse_tables": "fact_failure_modes,fact_safety_and_process",
       "warehouse_fields": "severity_scheme,quarantined_from_index,failure_class",
       "mapping_status": "MAPPED_QUARANTINED",
-      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
+      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying health systems to obtain transparency documentation contractually; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
     },
     {
       "artifact_standard": "CHAI_AMC_V02",
@@ -123,7 +123,7 @@
       "warehouse_tables": "fact_failure_modes,fact_safety_and_process",
       "warehouse_fields": "record_type,severity_scheme,summary",
       "mapping_status": "MAPPED_QUARANTINED",
-      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
+      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying health systems to obtain transparency documentation contractually; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
     },
     {
       "artifact_standard": "TRIPOD_LLM",
@@ -133,7 +133,7 @@
       "warehouse_tables": "fact_failure_modes,fact_safety_and_process",
       "warehouse_fields": "failure_class,failure_rate,sample_size_n",
       "mapping_status": "MAPPED_QUARANTINED",
-      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
+      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying health systems to obtain transparency documentation contractually; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
     },
     {
       "artifact_standard": "HTI1_31_ATTR",
@@ -143,7 +143,7 @@
       "warehouse_tables": "fact_safety_and_process",
       "warehouse_fields": "record_id,severity_scheme,source_url",
       "mapping_status": "CONTRACTUAL_RFP_ONLY",
-      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
+      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying health systems to obtain transparency documentation contractually; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
     },
     {
       "artifact_standard": "STATE_TX_CO_CA",
@@ -153,7 +153,7 @@
       "warehouse_tables": "fact_safety_and_process",
       "warehouse_fields": "quarantined_from_index,summary",
       "mapping_status": "BINDING_STATE_LAW",
-      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
+      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying health systems to obtain transparency documentation contractually; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
     },
     {
       "artifact_standard": "CHAI_TE",
@@ -163,7 +163,7 @@
       "warehouse_tables": "fact_item_telemetry,fact_risk_control",
       "warehouse_fields": "ece,brier_score,error_detection_auroc,option_rotation_flip_pct",
       "mapping_status": "MAPPED_AUDITED",
-      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
+      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying health systems to obtain transparency documentation contractually; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
     },
     {
       "artifact_standard": "CHAI_AMC_V02",
@@ -173,7 +173,7 @@
       "warehouse_tables": "fact_risk_control,fact_item_telemetry",
       "warehouse_fields": "base_risk_mu,beta_min_required,verdict,ltt_certified_flag",
       "mapping_status": "MAPPED_AUDITED",
-      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
+      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying health systems to obtain transparency documentation contractually; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
     },
     {
       "artifact_standard": "TRIPOD_LLM",
@@ -183,7 +183,7 @@
       "warehouse_tables": "fact_item_telemetry,fact_risk_control",
       "warehouse_fields": "ece,brier_score,alpha,beta_budget",
       "mapping_status": "MAPPED_AUDITED",
-      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
+      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying health systems to obtain transparency documentation contractually; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
     },
     {
       "artifact_standard": "HTI1_31_ATTR",
@@ -193,7 +193,7 @@
       "warehouse_tables": "fact_risk_control",
       "warehouse_fields": "verdict,ltt_certified_flag,ltt_refusal_reason",
       "mapping_status": "CONTRACTUAL_RFP_ONLY",
-      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
+      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying health systems to obtain transparency documentation contractually; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
     },
     {
       "artifact_standard": "STATE_TX_CO_CA",
@@ -203,7 +203,7 @@
       "warehouse_tables": "fact_risk_control,dim_source",
       "warehouse_fields": "verdict,ltt_refusal_reason,retrieval_date",
       "mapping_status": "BINDING_STATE_LAW",
-      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
+      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying health systems to obtain transparency documentation contractually; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
     },
     {
       "artifact_standard": "CHAI_TE",
@@ -213,7 +213,7 @@
       "warehouse_tables": "fact_judge_calibration",
       "warehouse_fields": "m1_true_pass,m0_true_fail,a_judge_tp,b_judge_fp,youden_j",
       "mapping_status": "PARTIAL_UPSTREAM_UNCALIBRATED",
-      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
+      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying health systems to obtain transparency documentation contractually; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
     },
     {
       "artifact_standard": "CHAI_AMC_V02",
@@ -223,7 +223,7 @@
       "warehouse_tables": "fact_judge_calibration",
       "warehouse_fields": "estimator_selected,rg_status,same_provider_flag",
       "mapping_status": "PARTIAL_UPSTREAM_UNCALIBRATED",
-      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
+      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying health systems to obtain transparency documentation contractually; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
     },
     {
       "artifact_standard": "TRIPOD_LLM",
@@ -233,7 +233,7 @@
       "warehouse_tables": "fact_judge_calibration",
       "warehouse_fields": "grader_method,dawid_skene_status,ppi_estimate",
       "mapping_status": "PARTIAL_UPSTREAM_UNCALIBRATED",
-      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
+      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying health systems to obtain transparency documentation contractually; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
     },
     {
       "artifact_standard": "HTI1_31_ATTR",
@@ -243,7 +243,7 @@
       "warehouse_tables": "fact_judge_calibration",
       "warehouse_fields": "estimator_selected,audit_note",
       "mapping_status": "CONTRACTUAL_RFP_ONLY",
-      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
+      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying health systems to obtain transparency documentation contractually; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
     },
     {
       "artifact_standard": "CHAI_TE",
@@ -253,7 +253,7 @@
       "warehouse_tables": "fact_coverage_gap,dim_benchmarks",
       "warehouse_fields": "missing_reason,has_demographic_subgroups,geographic_region",
       "mapping_status": "PARTIAL_UPSTREAM",
-      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
+      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying health systems to obtain transparency documentation contractually; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
     },
     {
       "artifact_standard": "CHAI_AMC_V02",
@@ -263,7 +263,7 @@
       "warehouse_tables": "fact_coverage_gap,dim_benchmarks",
       "warehouse_fields": "in_clean_pool,has_demographic_subgroups",
       "mapping_status": "PARTIAL_UPSTREAM",
-      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
+      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying health systems to obtain transparency documentation contractually; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
     },
     {
       "artifact_standard": "TRIPOD_LLM",
@@ -273,7 +273,7 @@
       "warehouse_tables": "fact_coverage_gap,dim_benchmarks",
       "warehouse_fields": "languages,geographic_region,missing_reason",
       "mapping_status": "PARTIAL_UPSTREAM",
-      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
+      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying health systems to obtain transparency documentation contractually; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
     },
     {
       "artifact_standard": "POST_HTI5_LEGAL",
@@ -283,7 +283,7 @@
       "warehouse_tables": "dim_benchmarks,fact_risk_control",
       "warehouse_fields": "has_demographic_subgroups,verdict",
       "mapping_status": "BINDING_FEDERAL_LAW_NOT_REPEALED",
-      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
+      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying health systems to obtain transparency documentation contractually; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
     },
     {
       "artifact_standard": "CHAI_TE",
@@ -293,7 +293,7 @@
       "warehouse_tables": "fact_human_ai_trials,fact_scores",
       "warehouse_fields": "team_complementarity_delta,cost_per_correct_decision_usd,latency_sec_median",
       "mapping_status": "MAPPED_QUARANTINED",
-      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
+      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying health systems to obtain transparency documentation contractually; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
     },
     {
       "artifact_standard": "CHAI_AMC_V02",
@@ -303,7 +303,7 @@
       "warehouse_tables": "fact_human_ai_trials,dim_models",
       "warehouse_fields": "score_human_alone,score_ai_alone,score_human_plus_ai",
       "mapping_status": "MAPPED_QUARANTINED",
-      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
+      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying health systems to obtain transparency documentation contractually; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
     },
     {
       "artifact_standard": "TRIPOD_LLM",
@@ -313,7 +313,7 @@
       "warehouse_tables": "fact_human_ai_trials,fact_scores",
       "warehouse_fields": "design,identifier,cost_per_task_usd",
       "mapping_status": "MAPPED_QUARANTINED",
-      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
+      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying health systems to obtain transparency documentation contractually; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
     },
     {
       "artifact_standard": "HTI1_31_ATTR",
@@ -323,7 +323,7 @@
       "warehouse_tables": "fact_human_ai_trials",
       "warehouse_fields": "team_complementarity_delta,quarantined_from_index",
       "mapping_status": "CONTRACTUAL_RFP_ONLY",
-      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
+      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying health systems to obtain transparency documentation contractually; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
     },
     {
       "artifact_standard": "STATE_TX_CO_CA",
@@ -333,7 +333,7 @@
       "warehouse_tables": "fact_human_ai_trials,dim_models",
       "warehouse_fields": "hipaa_baa_posture,deployment_tier,quarantined_from_index",
       "mapping_status": "BINDING_STATE_AND_CMS_RULE",
-      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
+      "regulatory_status_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying health systems to obtain transparency documentation contractually; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
     }
   ],
   "block_b10_monitoring_template": {

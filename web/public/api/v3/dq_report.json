@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "engine_version": "4.0.1",
+  "engine_version": "4.1.0",
   "generated_at": "2026-12-27",
   "registry_tree_sha256": "998fd72384ccf28f95393236b84cd4b684d56c4e3cd1c63e32585f9ecc53e302",
   "dq_passed": true,
@@ -920,7 +920,7 @@
       }
     }
   },
-  "schema_version_sprint1": "4.0.1",
+  "schema_version_sprint1": "4.1.0",
   "license_partition": {
     "dim_source_count": 64,
     "open_cc_by_count": 137,
