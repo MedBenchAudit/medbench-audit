@@ -153,7 +153,7 @@ export default function DataHubInteractive({
             <ExternalLink className="h-3.5 w-3.5 shrink-0" />
           </a>
           <div className="break-words text-xs text-[#3D515C] sm:text-[11px] dark:text-slate-400">
-            CC-BY-4.0 · Live v{v3Index.live_build_version ?? v3Index.engine_version} · Archive v{v3Index.latest_zenodo_archive?.version ?? '4.0.1'} ({v3Index.latest_zenodo_archive?.version_doi ?? '10.5281/zenodo.25485733'}) · Tree {v3Index.registry_tree_sha256.slice(0, 12)}
+            CC-BY-4.0 (open partition) · Live v{v3Index.live_build_version ?? v3Index.engine_version} · Concept DOI 10.5281/zenodo.25037360 · Tree {v3Index.registry_tree_sha256.slice(0, 12)}
           </div>
           <a
             href="/api/v3/croissant.json"

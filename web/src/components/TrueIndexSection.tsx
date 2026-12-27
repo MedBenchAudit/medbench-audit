@@ -970,7 +970,7 @@ function TrueIndexSectionInner({
         const v3m = (mv2?.v3 ?? {}) as Record<string, unknown>;
         const govPayload = {
           schema: 'medbench-audit-governance-card-v1',
-          version: '4.0.1',
+          version: '4.1.0',
           scope_disclaimer:
             'Independent research & procurement transparency dossier — not FDA clearance, clinical validation, or legal advice.',
           model_id: rm.model_id,
@@ -993,7 +993,7 @@ function TrueIndexSectionInner({
           osf_separation_note: 'Software/dataset archive; rubric & inclusion not OSF-preregistered.',
         };
         const govMarkdown = [
-          `# MedBench Audit v4.0.1 — Model Governance Card: ${rm.name} (\`${rm.model_id}\`)`,
+          `# MedBench Audit v4.1.0 — Model Governance Card: ${rm.name} (\`${rm.model_id}\`)`,
           `- **Scope Disclaimer:** ${govPayload.scope_disclaimer}`,
           `- **Clinical True Index v2:** ${rm.bt_index.toFixed(2)} (95% CI [${rm.ci_low.toFixed(1)}, ${rm.ci_high.toFixed(1)}], rank #${rm.bt_rank})`,
           `- **Clean Pool Coverage:** ${rm.k_clean} suites (${rm.independent_clean_count} independent Tier A/B)`,
@@ -1038,7 +1038,7 @@ function TrueIndexSectionInner({
                     CHAI-Aligned Model Governance Card — {rm.name}
                   </h3>
                   <p className="mt-0.5 text-xs text-[#5A6F7B] dark:text-slate-400">
-                    v4.0.1 · Snapshot {dataAsOf} · Concept DOI: 10.5281/zenodo.25037360 (strictly separated from OSF)
+                    v4.1.0 · Snapshot {dataAsOf} · Concept DOI: 10.5281/zenodo.25037360 (strictly separated from OSF)
                   </p>
                 </div>
                 <button

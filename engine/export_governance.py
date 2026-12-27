@@ -20,17 +20,18 @@ from typing import Any
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-GOVERNANCE_SCHEMA_VERSION = "4.0.1"
+GOVERNANCE_SCHEMA_VERSION = "4.1.0"
 UNKNOWN_UPSTREAM = "Unknown / Not Provided by Upstream"
 SCOPE_DISCLAIMER = (
     "Independent research & procurement transparency dossier — not FDA clearance,"
     " clinical validation, or legal advice."
 )
 HTI5_REGULATORY_NOTE = (
-    "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) repealed federal EHR vendor"
-    " source-attribute mandates under 45 CFR 170.315(b)(11)(iv)-(vi), transferring disclosure"
-    " diligence to deploying health systems; ACA Section 1557 (45 CFR 92.210) and state laws"
-    " (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding."
+    "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor"
+    " certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying"
+    " health systems to obtain transparency documentation contractually; ACA Section 1557"
+    " (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120)"
+    " remain binding."
 )
 
 _CROSSWALK_SCHEMA = pa.schema(

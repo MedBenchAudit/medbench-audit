@@ -126,7 +126,7 @@ def test_claims_and_discrepancies_non_empty_fixture_sorting_and_schema() -> None
         ],
         bench_rows=[{"benchmark_slug": "b-one", "benchmark_name": "Bench One"}],
         data_as_of="2026-12-26",
-        engine_ver="4.0.1",
+        engine_ver="4.1.0",
     )
     records = payload["records"]
     assert payload["count"] == len(records) == 2

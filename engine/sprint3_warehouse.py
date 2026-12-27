@@ -34,7 +34,7 @@ from engine.ltt_certify import (
 from engine.reliability import compute_unbiased_pass_metrics
 from engine.schemas import Registry
 
-SPRINT3_SCHEMA_VERSION = "4.0.1"
+SPRINT3_SCHEMA_VERSION = "4.1.0"
 
 
 def _write_pq_csv(
@@ -574,6 +574,16 @@ def write_croissant_v4_and_hf_card(
     dq = json.loads(dq_path.read_text(encoding="utf-8")) if dq_path.exists() else {}
     sp = dq.get("sparsity_summary", {})
     lp = dq.get("license_partition", {})
+    st3_path = v3_dir / "sprint3_telemetry.json"
+    st3 = json.loads(st3_path.read_text(encoding="utf-8")) if st3_path.exists() else {}
+    jc_counts = st3.get("judge_calibration_status_counts", {})
+    jc_uncal = int(jc_counts.get("UNCALIBRATED_JUDGE_OBSERVED", 0))
+    jc_total = sum(int(v) for v in jc_counts.values()) if jc_counts else 0
+    jc_note = (
+        f"{jc_uncal}/{jc_total} LLM-judged suites flagged UNCALIBRATED_JUDGE_OBSERVED."
+        if jc_total > 0
+        else "LLM-judged suites audited for judge calibration status."
+    )
     manifest = {
         "@context": {
             "@language": "en",
@@ -595,12 +605,13 @@ def write_croissant_v4_and_hf_card(
         "version": index_payload["schema_version"],
         "url": "https://medbenchaudit.org/data/",
         "license": "https://creativecommons.org/licenses/by/4.0/",
-        "identifier": "https://doi.org/10.5281/zenodo.25485733",
+        "identifier": "https://doi.org/10.5281/zenodo.25037360",
         "sameAs": "https://doi.org/10.5281/zenodo.25037360",
         "citeAs": (
             "@software{malhotra2026medbenchaudit, author={Malhotra, Chetanya}, "
-            "title={MedBench Audit}, year={2026}, version={v4.0.0}, "
-            "doi={10.5281/zenodo.25485733}}"
+            "title={MedBench Audit}, year={2026}, "
+            f"version={{v{index_payload['schema_version']}}}, "
+            "doi={10.5281/zenodo.25037360}}"
         ),
         "distribution": distributions,
         "recordSet": record_sets,
@@ -624,7 +635,7 @@ def write_croissant_v4_and_hf_card(
             f"Scored canonical frame density is {sp.get('scored_density_pct')}% "
             f"({sp.get('canonical_observed_pairs')} / {sp.get('scored_matrix_cells')}). "
             f"{lp.get('attributed_index_only_count')} ATTRIBUTED_INDEX_ONLY rows excluded. "
-            "21/21 LLM-judged suites flagged UNCALIBRATED_JUDGE_OBSERVED."
+            f"{jc_note}"
         ),
         "rai:dataUseCases": (
             "Clinical AI meta-evaluation, benchmark integrity auditing, Post-HTI-5 hospital RFP "
@@ -638,7 +649,8 @@ def write_croissant_v4_and_hf_card(
     (v3_dir / "croissant.json").write_text(
         json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
-     newline="\n")
+        newline="\n",
+    )
 
     docs_dir = repo_root / "docs"
     if docs_dir.exists():
@@ -661,10 +673,11 @@ def write_croissant_v4_and_hf_card(
             f"- **Live Schema Build:** `{index_payload['schema_version']}`",
             f"- **Snapshot Date:** `{index_payload['data_as_of']}`",
             f"- **Registry Tree SHA-256:** `{index_payload['registry_tree_sha256']}`",
-            "- **Archived `v4.0.0` Zenodo Release:** `https://doi.org/10.5281/zenodo.25485733` "
-            "(Concept DOI: `https://doi.org/10.5281/zenodo.25037360`)",
-            "- **License:** CC-BY-4.0 (code: MIT). Commercial/TOS-restricted rows "
-            "(`ATTRIBUTED_INDEX_ONLY`) are strictly excluded.",
+            "- **Canonical Zenodo Concept DOI:** `https://doi.org/10.5281/zenodo.25037360` "
+            "(supersedes `v4.0.1` `25492189` and `v4.0.0` `25485733`; see `CHANGELOG.md`)",
+            "- **License:** CC-BY-4.0 for the 12 `OPEN_CC_BY` tables listed below (code: MIT). "
+            "Commercial/TOS-restricted rows (`ATTRIBUTED_INDEX_ONLY`) and combined "
+            "`fact_scores.{parquet,csv}` are strictly excluded.",
             "",
             "## Redistributable CC-BY-Clean Parquet Tables (12)",
             *[

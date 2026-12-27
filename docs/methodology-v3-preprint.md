@@ -1,5 +1,7 @@
 # MedBench Audit v3.0: A Static Clinical AI Evaluation Data Warehouse, Scale-Invariant Psychometric Engine, and Multi-Criteria Decision Framework
 
+> **Historical Snapshot Errata (Updated for v4.1.0):** This preprint records the frozen `v3.0.0` snapshot (`2026-12-20`, `112` models, `528` scores, `min_vertex_cut = 2`). Its `8` `fact_claims_vs_replications` entries (including `2` severe divergences) were quarantined in `v4.1.0` after forensic self-audit revealed mislabeled cross-board/single-run comparisons (`disp-2026-004`, `disp-2026-005`). `v4.1.0` supersedes these figures with `114` models, `684` scores (`137` `OPEN_CC_BY` / `547` `ATTRIBUTED_INDEX_ONLY`), `min_vertex_cut = 3`, and `1` verified vendor-vs-independent claim (`gpt-6-3-astra` × `healthbench-professional`, `0` severe divergences). See [`METHODOLOGY.md`](../METHODOLOGY.md) and [`CHANGELOG.md`](../CHANGELOG.md).
+
 **Version:** `v3.0.0` (`2026-12-20`) · Previous Zenodo Archives: `v2.1.0` (`10.5281/zenodo.25146446`, `34 / 66 / 373`), `v2.0.1` (`10.5281/zenodo.25037361`, `26 / 39 / 200`)  
 **Data Snapshot As Of:** `2026-12-20` (`registry_tree_sha256: 7a4cfacab2440839c6271353966e4bd7c97f822d6246a1f85dcaf82c27cf093e`)  
 **Archive DOIs:** `v3.0.0` Version DOI https://doi.org/10.5281/zenodo.25448287 · Concept DOI https://doi.org/10.5281/zenodo.25037360  
