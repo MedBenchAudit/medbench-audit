@@ -48,7 +48,7 @@
       }
     ]
   },
-  "registry_tree_sha256": "998fd72384ccf28f95393236b84cd4b684d56c4e3cd1c63e32585f9ecc53e302",
+  "registry_tree_sha256": "8d19bffacba9239c42ab8db990379c6d29457b13514e12cf778a7892ac9ef2b2",
   "counts": {
     "dim_models": 114,
     "dim_benchmarks": 41,

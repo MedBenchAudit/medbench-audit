@@ -65,7 +65,7 @@
       "name": "fact_scores_open.parquet",
       "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/fact_scores_open.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "3f352e08907b6b0aa9d2b16691f2a5c936428e365288d6ee83426465e4fd4377"
+      "sha256": "873b3bb1798970ce15b40f486a3d64296016d9c82273ca281dc329766a1722fe"
     },
     {
       "@type": "cr:FileObject",

@@ -1,7 +1,7 @@
 {
   "schema_version": "4.1.0",
   "data_as_of": "2026-12-27",
-  "registry_tree_sha256": "998fd72384ccf28f95393236b84cd4b684d56c4e3cd1c63e32585f9ecc53e302",
+  "registry_tree_sha256": "8d19bffacba9239c42ab8db990379c6d29457b13514e12cf778a7892ac9ef2b2",
   "scope_disclaimer": "Independent research & procurement transparency dossier — not FDA clearance, clinical validation, or legal advice.",
   "hti5_regulatory_note": "Dec 28, 2026 HHS/ASTP/ONC HTI-5 Final Rule (91 FR 67916) removes federal ONC EHR-vendor certification disclosure mandates under 45 CFR 170.315(b)(11)(iv)-(vi), leaving deploying health systems to obtain transparency documentation contractually; ACA Section 1557 (45 CFR 92.210) and state laws (TX SB 1188/TRAIGA, CO SB 26-189, CA AB 316/SB 1120) remain binding.",
   "row_count": 32,
