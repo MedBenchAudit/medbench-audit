@@ -429,7 +429,7 @@
       "lobo_max_rank_shift": 2,
       "most_influential_benchmark": "medcode",
       "k_clean": 17,
-      "independent_clean_count": 16,
+      "independent_clean_count": 15,
       "max_harness_range_pp": null,
       "length_penalty_observed_pp": 11.54,
       "clean_benchmarks": [
@@ -2598,14 +2598,13 @@
         "lobo_worst_rank": 12,
         "lobo_max_rank_shift": 5,
         "most_influential_benchmark": "medcode",
-        "k_clean": 16,
-        "independent_clean_count": 16,
+        "k_clean": 15,
+        "independent_clean_count": 15,
         "max_harness_range_pp": null,
         "length_penalty_observed_pp": 11.54,
         "clean_benchmarks": [
           "apex-1-gp",
           "chi-bench",
-          "dayjob-healthcare",
           "disease-odyssey",
           "healthadminbench",
           "healthbench",
@@ -4262,18 +4261,16 @@
     ],
     "bridge_diagnostics": {
       "n_models": 59,
-      "n_benchmarks": 22,
-      "n_edges": 369,
+      "n_benchmarks": 21,
+      "n_edges": 368,
       "connected_components": 1,
       "graph_connected": true,
-      "fiedler_value": 0.314533,
-      "min_vertex_cut": 1,
-      "bridge_models": [
-        "claude-opus-5-5"
-      ],
+      "fiedler_value": 0.315295,
+      "min_vertex_cut": 2,
+      "bridge_models": [],
       "bridge_benchmarks": [],
-      "weak_bridge_warning": true,
-      "diagnostic_note": "Single-vertex articulation bridge detected (min_vertex_cut = 1): claude-opus-5-5. Removing any bridge disconnects the Clean Pool graph."
+      "weak_bridge_warning": false,
+      "diagnostic_note": "Clean Pool bipartite graph is 2-vertex-connected (lambda_2 = 0.3153) with zero articulation points."
     }
   }
 }

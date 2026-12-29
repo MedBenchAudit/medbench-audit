@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "engine_version": "4.1.0",
-  "git_commit": "9141a41f3f0730246606755bf8ef70f7dd512097",
+  "git_commit": "e49bc408352ed85b8da3026349ff8c4db21dd35a",
   "counts": {
     "benchmarks": 41,
     "backlog_benchmarks": 25,
@@ -10,7 +10,7 @@
     "discrepancies": 0,
     "disputes": 8
   },
-  "registry_tree_sha256": "998fd72384ccf28f95393236b84cd4b684d56c4e3cd1c63e32585f9ecc53e302",
+  "registry_tree_sha256": "8d19bffacba9239c42ab8db990379c6d29457b13514e12cf778a7892ac9ef2b2",
   "files": {
     "benchmarks/agentclinic.yaml": "22977732452c4ba6ed6d74dc20fa3f0f91014846137b2cfb4d8e3b6d371dfd36",
     "benchmarks/agentehr.yaml": "ab88aba01100f849f05a2d3cecf1a0c795da59460d049417dbe3c75e663eb59e",
@@ -201,7 +201,7 @@
     "scores/claude-opus-4-6.yaml": "26536b8e9c11ed725f49e60e2e1c6e8fca3298b5899cb559ac5e5887679e12a6",
     "scores/claude-opus-4-7.yaml": "cad16dc70679049b5129ffed3b685615ea9e21108b3d46582bf9ce9b98c2edbf",
     "scores/claude-opus-4-8.yaml": "f196522fd9ed3b7188199b9933b38e5035fdf70dbe550fa606f38c82bc4162c8",
-    "scores/claude-opus-5-5.yaml": "b583ce77085d659f59157185e48aa57b0885caa9eacc195a8aa6ec3f3ded6f73",
+    "scores/claude-opus-5-5.yaml": "1d8b0a7041ac9fb6526b0665b217aa0eb2e92be7d116b0c3d59dbfaa51b8cdfa",
     "scores/claude-opus-5-6.yaml": "b7186c273bd94de248498aa65b4b03ae998933e72333199a2c934901cb79227a",
     "scores/claude-opus-5.yaml": "04321ef15f4f00ed8cdcd8610749c16db615069dfb59252bcba61bfd8b808980",
     "scores/claude-sonnet-4-5.yaml": "7419b009e70b823d9ccac949dbfd098c5465b28883ae27336052ce2b6aaf2fe1",
