@@ -10,7 +10,7 @@
       "models": 114,
       "score_records": 684,
       "discrepancies": 0,
-      "disputes": 8
+      "disputes": 9
     },
     "verification": {
       "unverified_count": 0,
@@ -2066,7 +2066,7 @@
             "sota": 67.2,
             "model": "GPT-5",
             "verification_status": "verified",
-            "source_url": "https://www.medrxiv.org/content/10.1101/2025.08.20.25333981v1.full-text"
+            "source_url": "https://cdn.openai.com/gpt-5-system-card.pdf"
           }
         ],
         "verification_status": "verified"
@@ -7702,6 +7702,23 @@
       ],
       "verdict": "accepted_updated",
       "resolution_summary": "Updated claude-opus-5-5 / dayjob-healthcare raw_score from 25.2 to 24.7 and n_runs from 1 to 5 to match arXiv:2610.01306v1 Table 3 verbatim (\"Claude Opus 5.5 (adaptive/max) Anthropic 24.7 1 23.9 1\", 50 healthcare tasks x 5 attempts, rewardkit 0.1.7 / Claude Opus 4.8 judge). Clarified in notes that 48.3% is Surge AI's separate live pass@1 at 95% leaderboard metric, not in arXiv:2610.01306v1.",
+      "commit_sha": null,
+      "verification_status": "verified"
+    },
+    {
+      "schema_version": 2,
+      "dispute_id": "disp-2026-009-gpt-5-healthbench-citation",
+      "target_slug": "gpt-5",
+      "raised_by": "Maintainer (AI-Assisted Self-Audit, 2026-12-29)",
+      "raised_date": "2026-12-29",
+      "claim": "Score record gpt-5 / healthbench (67.2%) and healthbench.yaml saturation trajectory/history cited https://www.medrxiv.org/content/10.1101/2025.08.20.25333981v1.full-text, which resolves via api.medrxiv.org to an unrelated preprint (\"Benchmarking GPT-5 Performance and Repeatability on the Japanese National Examination for Radiological Technologists over the Past Decade (2016-2025)\"). Because medrxiv.org classified as OPEN_CC_BY, this mis-citation also placed gpt-5 / healthbench (67.2%) inside fact_scores_open.csv on main and Zenodo v4.1.0 (10.5281/zenodo.25690437).",
+      "primary_evidence_urls": [
+        "https://cdn.openai.com/gpt-5-system-card.pdf",
+        "https://openai.com/index/introducing-gpt-5/",
+        "https://api.medrxiv.org/details/medrxiv/10.1101/2025.08.20.25333981"
+      ],
+      "verdict": "accepted_updated",
+      "resolution_summary": "Verified verbatim 67.2% for gpt-5-thinking on full HealthBench in OpenAI GPT-5 System Card (PDF p. 18 / printed p. 17, Figure 6, \"Realistic health conversations HealthBench\") and OpenAI Introducing GPT-5 announcement chart (\"With thinking\" 67.2%, \"Without thinking\" 54.3%). Repointed registry/scores/gpt-5.yaml and registry/benchmarks/healthbench.yaml (saturation trajectory & history) from the erroneous medRxiv URL to https://cdn.openai.com/gpt-5-system-card.pdf, updated verification_source from primary_paper_author to self_reported_blog, evaluator_org to OpenAI, and evidence_tier from C to D (matching sibling gpt-5 / healthbench-hard), moving the row from OPEN_CC_BY (137 -> 136) to ATTRIBUTED_INDEX_ONLY (547 -> 548).",
       "commit_sha": null,
       "verification_status": "verified"
     }

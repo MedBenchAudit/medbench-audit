@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "engine_version": "4.1.0",
+  "engine_version": "4.1.1",
   "data_as_of": "2026-12-27",
   "contamination_split": {
     "total_scores": 684,
@@ -588,8 +588,8 @@
       "evidence_tier_counts": {
         "A": 3,
         "B": 14,
-        "C": 4,
-        "D": 0
+        "C": 3,
+        "D": 1
       }
     },
     {

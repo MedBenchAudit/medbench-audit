@@ -2,6 +2,14 @@
 
 All notable changes to **MedBench Audit** are documented in this file. The project follows Semantic Versioning; cite releases via the evergreen Zenodo Concept DOI [`10.5281/zenodo.25037360`](https://doi.org/10.5281/zenodo.25037360).
 
+## [4.1.1] — 2026-12-29
+
+### Provenance Fix & Complete `OPEN_CC_BY` Source Audit (Supersedes `v4.1.0` / `10.5281/zenodo.25690437`)
+- **Repointed `gpt-5` × `healthbench` (`67.2%`) (`disp-2026-009-gpt-5-healthbench-citation`):** Previously cited `https://www.medrxiv.org/content/10.1101/2025.08.20.25333981v1.full-text`, which resolves via `api.medrxiv.org` to an unrelated preprint (*"Benchmarking GPT-5 Performance and Repeatability on the Japanese National Examination for Radiological Technologists over the Past Decade (2016-2025)"*). Verified `67.2%` verbatim in OpenAI's GPT-5 System Card (`https://cdn.openai.com/gpt-5-system-card.pdf`, PDF p. 18 / printed p. 17, Figure 6) and `https://openai.com/index/introducing-gpt-5/` (`"With thinking": 67.2%`). Repointed `registry/scores/gpt-5.yaml` and `registry/benchmarks/healthbench.yaml` (saturation trajectory & history) to the System Card, updating `verification_source` (`primary_paper_author → self_reported_blog`), `evaluator_org` (`OpenAI`), and `evidence_tier` (`C → D`, matching sibling `gpt-5` × `healthbench-hard`). Moves the row from **`OPEN_CC_BY` (`137 → 136`)** to **`ATTRIBUTED_INDEX_ONLY` (`547 → 548`)**; `dim_source`: `64 → 63` (`20` open / `43` index); `disputes`: `8 → 9`.
+- **Exhaustive `20/20` `OPEN_CC_BY` source audit:** Every remaining open-partition `source_url` (`20` URLs covering all `136` rows in `fact_scores_open.csv`) was verified against its authoritative API (arXiv Atom API, direct HTML, GitHub `README.md` table check for `AQ-MedAI/MedEQBench`) — `20/20` match their cited benchmark and models (`0` mis-citations).
+- **PR #16 (`a9af9f2`) — `claude-opus-5-5` × `dayjob-healthcare` ownership alignment:** Reclassified `arXiv:2610.01306` (`Surge AI`'s own benchmark paper) from `independent_replication` to `benchmark_owner_reported` (`119 → 120`, `independent_replication`: `525 → 524`), aligning all `36/36` `dayjob-healthcare` rows and organically restoring `min_vertex_cut_indep = 2` (`Weekly Health Watchdog` green, `bridge_models = []`, `fiedler_value = 0.315295`).
+- **Hygiene:** Added `"medrxiv.org"` to `DEFAULT_BOT_ALLOWLIST` in `scripts/integrity_patrol.py`, added `25690437` (`v4.1.0` Zenodo Version DOI) to `FORBIDDEN_PATTERNS` / `FORBIDDEN_CHECK_RE` in `scripts/export_blind_bundle.py`, and synced `README.md`, `METHODOLOGY.md`, `CITATION.cff`, `.zenodo.json`, `docs/hf_dataset_card.md`, and UI badges to `v4.1.1` (`136/548`).
+
 ## [4.1.0] — 2026-12-27
 
 ### License Partition & Provenance Corrections (Supersedes `v4.0.1` / `10.5281/zenodo.25492189` and `v4.0.0` / `10.5281/zenodo.25485733`)

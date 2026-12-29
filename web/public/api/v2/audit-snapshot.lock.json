@@ -1,16 +1,16 @@
 {
   "schema_version": 2,
-  "engine_version": "4.1.0",
-  "git_commit": "e49bc408352ed85b8da3026349ff8c4db21dd35a",
+  "engine_version": "4.1.1",
+  "git_commit": "53353078401e2534558c22d862545c0df2c0cbcc",
   "counts": {
     "benchmarks": 41,
     "backlog_benchmarks": 25,
     "models": 114,
     "score_records": 684,
     "discrepancies": 0,
-    "disputes": 8
+    "disputes": 9
   },
-  "registry_tree_sha256": "8d19bffacba9239c42ab8db990379c6d29457b13514e12cf778a7892ac9ef2b2",
+  "registry_tree_sha256": "be21608645a74f1632b8aae3202e031dc7e0bac45c0cad27d66b83ed537cdbf6",
   "files": {
     "benchmarks/agentclinic.yaml": "22977732452c4ba6ed6d74dc20fa3f0f91014846137b2cfb4d8e3b6d371dfd36",
     "benchmarks/agentehr.yaml": "ab88aba01100f849f05a2d3cecf1a0c795da59460d049417dbe3c75e663eb59e",
@@ -27,7 +27,7 @@
     "benchmarks/healthagentbench.yaml": "0206195567018f46d79bb370503f8361f8e8b571394da6cb972ae0b26b4685d8",
     "benchmarks/healthbench-hard.yaml": "b3765ed09634f04c781355d04ab49839319553f55878b095985e2bad985be4ba",
     "benchmarks/healthbench-professional.yaml": "110a12fc833e682dbc8e36a1b7c13d5a6f12830c2925f0aa559db8071a5b0c93",
-    "benchmarks/healthbench.yaml": "a111540c7a6887fb15046964856f17ab22700ea7c1db1d44c596ce6f654ffa06",
+    "benchmarks/healthbench.yaml": "12b6a564c573793448774afd3fa64917a008b323f7e854b2c6fff449937849c9",
     "benchmarks/kormedmcqa.yaml": "9e22ebb8d93a108ee3254f24d1d6fc200ed5730349abebe5295bc7b1e47364ea",
     "benchmarks/med-halt.yaml": "b72f15a66024bc1b8705b63ac05b0b5efd9751a547c17df80219e0397d76c57c",
     "benchmarks/medagentbench-v2.yaml": "0276714a318fc821fd8220f9cf64038e59fbe7310e23574d05ee7bce6c655b11",
@@ -76,6 +76,7 @@
     "disputes/disp-2026-006-discrepancies-audit-2026-12.yaml": "830c92b5f86cd142d000c7f9f91afbb53f6d8e75f668b1d5180d9bebb088999e",
     "disputes/disp-2026-007-gemini-4-neon-dayjob.yaml": "4f150a639e180169198583749c2c6972a5de4e4413f74f4d433a45a3e4118b94",
     "disputes/disp-2026-008-claude-opus-5-5-dayjob.yaml": "1a2c8a0c8e46891726cbf347e312390f12df93ba6833b01d192cab640f7ea735",
+    "disputes/disp-2026-009-gpt-5-healthbench-citation.yaml": "02caa5a5ce959e991762c4a028d2e5fa3b433375b993b890395f9c0b2064f7a1",
     "models/celeris-1-1-decision.yaml": "70b2657b4fb32baec04d93831a0a131f3640c83fda74364511e25f5c8ec5b65a",
     "models/claude-fable-5-1.yaml": "33c70767653e09d8c9369eba5b102eeba57e2f89ed36625fd0987befdce794d8",
     "models/claude-fable-5-2.yaml": "eaae2b5880bc7d42afaac66b2aee92d03f870d4a7f8954236e7bd1b512062dda",
@@ -240,7 +241,7 @@
     "scores/gpt-5-5.yaml": "18478b5dff4417fd82b52ab216c8925156b1cd16f572ee499f0268adfb4f9abd",
     "scores/gpt-5-6-sol.yaml": "96e59de0d95e715a25a6aea8286542dfa97219c27275bbfa35a4c1761fae4d5e",
     "scores/gpt-5-mini.yaml": "db26491973a7407f8f9922c15dbced735b635589ddea26a1c854691ee2dbe91d",
-    "scores/gpt-5.yaml": "6ee0a81307a11f93bc701483ae17b31d6ed1d6fb2e895aee4ba1759ee9358156",
+    "scores/gpt-5.yaml": "336ea573a0cd572264c197938eddb831b28f4211356b1159187e77bb6ef0530f",
     "scores/gpt-6-1-sol.yaml": "bd93bfcfbfe941f51fd45c06973e5cc726db9fa74b56729dc83bcd73d9253020",
     "scores/gpt-6-2-astra.yaml": "6ca0674a94f948c51a8c06eb232dc1a2b0c4883b41b6e1f2a34124305061cdf3",
     "scores/gpt-6-2-sol.yaml": "f2962043f3c18954b3ad2170c6893b3f04642cf22ea74aedaaeac15ab683e584",

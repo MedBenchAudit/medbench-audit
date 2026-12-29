@@ -1,8 +1,8 @@
 {
   "schema_version": 3,
-  "engine_version": "4.1.0",
+  "engine_version": "4.1.1",
   "generated_at": "2026-12-27",
-  "registry_tree_sha256": "8d19bffacba9239c42ab8db990379c6d29457b13514e12cf778a7892ac9ef2b2",
+  "registry_tree_sha256": "be21608645a74f1632b8aae3202e031dc7e0bac45c0cad27d66b83ed537cdbf6",
   "dq_passed": true,
   "table_row_counts": {
     "dim_models": 114,
@@ -10,9 +10,9 @@
     "fact_scores": 684,
     "fact_claims_vs_replications": 1,
     "fact_failure_modes": 12,
-    "dim_source": 64,
-    "fact_scores_open": 137,
-    "fact_scores_index": 547,
+    "dim_source": 63,
+    "fact_scores_open": 136,
+    "fact_scores_index": 548,
     "fact_coverage_gap": 4015
   },
   "foreign_key_checks": {
@@ -50,13 +50,13 @@
   "evidence_tier_distribution": {
     "A": 136,
     "B": 508,
-    "C": 38,
-    "D": 2
+    "C": 37,
+    "D": 3
   },
   "source_channel_distribution": {
     "third_party_leaderboard": 547,
-    "peer_reviewed_or_preprint": 135,
-    "vendor_self_report": 2
+    "peer_reviewed_or_preprint": 134,
+    "vendor_self_report": 3
   },
   "contamination_window_distribution": {
     "prospective": 313,
@@ -200,7 +200,7 @@
       "harness_range_pp": 2.49,
       "evidence_tier": 100.0,
       "verification_source": 100.0,
-      "evaluator_org": 99.42,
+      "evaluator_org": 99.56,
       "evaluated_at": 100.0,
       "contamination_window": 100.0,
       "reasoning_tokens_median": 6.73,
@@ -705,9 +705,9 @@
         "fill_pct": 100.0
       },
       "evaluator_org": {
-        "non_null_count": 680,
+        "non_null_count": 681,
         "total_rows": 684,
-        "fill_pct": 99.42
+        "fill_pct": 99.56
       },
       "evaluated_at": {
         "non_null_count": 684,
@@ -920,11 +920,11 @@
       }
     }
   },
-  "schema_version_sprint1": "4.1.0",
+  "schema_version_sprint1": "4.1.1",
   "license_partition": {
-    "dim_source_count": 64,
-    "open_cc_by_count": 137,
-    "attributed_index_only_count": 547,
+    "dim_source_count": 63,
+    "open_cc_by_count": 136,
+    "attributed_index_only_count": 548,
     "dua_gated_count": 0,
     "total_scores": 684
   },

@@ -13,10 +13,10 @@ pretty_name: MedBench Audit Open Clinical AI Benchmark Integrity Dataset
 
 # MedBench Audit Open Clinical AI Benchmark Integrity Dataset
 
-- **Live Schema Build:** `4.1.0`
+- **Live Schema Build:** `4.1.1`
 - **Snapshot Date:** `2026-12-27`
-- **Registry Tree SHA-256:** `8d19bffacba9239c42ab8db990379c6d29457b13514e12cf778a7892ac9ef2b2`
-- **Canonical Zenodo Concept DOI:** `https://doi.org/10.5281/zenodo.25037360` (supersedes `v4.0.1` `25492189` and `v4.0.0` `25485733`; see `CHANGELOG.md`)
+- **Registry Tree SHA-256:** `be21608645a74f1632b8aae3202e031dc7e0bac45c0cad27d66b83ed537cdbf6`
+- **Canonical Zenodo Concept DOI:** `https://doi.org/10.5281/zenodo.25037360` (supersedes `v4.1.0` `25690437`, `v4.0.1` `25492189`, and `v4.0.0` `25485733`; see `CHANGELOG.md`)
 - **License:** CC-BY-4.0 for the 12 `OPEN_CC_BY` tables listed below (code: MIT). Commercial/TOS-restricted rows (`ATTRIBUTED_INDEX_ONLY`) and combined `fact_scores.{parquet,csv}` are strictly excluded.
 
 ## Redistributable CC-BY-Clean Parquet Tables (12)

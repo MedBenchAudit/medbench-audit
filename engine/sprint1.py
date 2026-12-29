@@ -27,7 +27,7 @@ from scipy.stats import spearmanr
 
 from engine.schemas import Registry
 
-SPRINT1_SCHEMA_VERSION = "4.1.0"
+SPRINT1_SCHEMA_VERSION = "4.1.1"
 
 RedistributionTier = Literal[
     "OPEN_CC_BY",

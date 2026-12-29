@@ -1,5 +1,5 @@
 {
-  "schema_version": "4.1.0",
+  "schema_version": "4.1.1",
   "data_as_of": "2026-12-27",
   "summary_counts": {
     "active_benchmarks_total": 41,
@@ -41,9 +41,9 @@
     }
   },
   "license_partition": {
-    "dim_source_count": 64,
-    "open_cc_by_count": 137,
-    "attributed_index_only_count": 547,
+    "dim_source_count": 63,
+    "open_cc_by_count": 136,
+    "attributed_index_only_count": 548,
     "dua_gated_count": 0,
     "total_scores": 684
   },

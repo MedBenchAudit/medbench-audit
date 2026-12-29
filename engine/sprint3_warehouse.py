@@ -34,7 +34,7 @@ from engine.ltt_certify import (
 from engine.reliability import compute_unbiased_pass_metrics
 from engine.schemas import Registry
 
-SPRINT3_SCHEMA_VERSION = "4.1.0"
+SPRINT3_SCHEMA_VERSION = "4.1.1"
 
 
 def _write_pq_csv(
@@ -674,7 +674,8 @@ def write_croissant_v4_and_hf_card(
             f"- **Snapshot Date:** `{index_payload['data_as_of']}`",
             f"- **Registry Tree SHA-256:** `{index_payload['registry_tree_sha256']}`",
             "- **Canonical Zenodo Concept DOI:** `https://doi.org/10.5281/zenodo.25037360` "
-            "(supersedes `v4.0.1` `25492189` and `v4.0.0` `25485733`; see `CHANGELOG.md`)",
+            "(supersedes `v4.1.0` `25690437`, `v4.0.1` `25492189`, and `v4.0.0` `25485733`; "
+            "see `CHANGELOG.md`)",
             "- **License:** CC-BY-4.0 for the 12 `OPEN_CC_BY` tables listed below (code: MIT). "
             "Commercial/TOS-restricted rows (`ATTRIBUTED_INDEX_ONLY`) and combined "
             "`fact_scores.{parquet,csv}` are strictly excluded.",

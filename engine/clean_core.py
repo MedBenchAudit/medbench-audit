@@ -13,7 +13,7 @@ from typing import Any
 
 import numpy as np
 
-CLEAN_CORE_SCHEMA_VERSION = "4.1.0"
+CLEAN_CORE_SCHEMA_VERSION = "4.1.1"
 
 
 def _bfs_connected(adj: dict[str, set[str]], nodes: set[str]) -> bool:
