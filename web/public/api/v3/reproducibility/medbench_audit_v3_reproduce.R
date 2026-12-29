@@ -2,14 +2,14 @@
 # Snapshot Date: 2026-12-27
 # v4.0.0 Version DOI: https://doi.org/10.5281/zenodo.25485733
 # Evergreen Zenodo Concept DOI: https://doi.org/10.5281/zenodo.25037360
-# Pinned Registry Tree SHA-256: 8d19bffacba9239c42ab8db990379c6d29457b13514e12cf778a7892ac9ef2b2
+# Pinned Registry Tree SHA-256: be21608645a74f1632b8aae3202e031dc7e0bac45c0cad27d66b83ed537cdbf6
 # Licenses: MIT (code) / CC-BY-4.0 (data)
 
 library(DBI)
 library(duckdb)
 library(jsonlite)
 
-pinned_sha <- "8d19bffacba9239c42ab8db990379c6d29457b13514e12cf778a7892ac9ef2b2"
+pinned_sha <- "be21608645a74f1632b8aae3202e031dc7e0bac45c0cad27d66b83ed537cdbf6"
 idx <- fromJSON("https://medbenchaudit.org/api/v3/index.json")
 stopifnot(identical(idx$registry_tree_sha256, pinned_sha))
 cat(sprintf("Verified MedBench Audit v%s (%s) tree=%s\n", idx$engine_version, idx$data_as_of, pinned_sha))

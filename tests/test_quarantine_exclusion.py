@@ -204,9 +204,9 @@ def test_quarantine_zero_leakage_across_all_outputs() -> None:
     assert ver["unverified_count"] == 0
     assert compiled["meta"]["data_status"] == "verified"
 
-    # Disputes ledger holds all 8 audit records; 001-008 closed as accepted_updated
+    # Disputes ledger holds all 9 audit records; 001-009 closed as accepted_updated
     disputes_v2 = json.loads((V2_DIR / "disputes.json").read_text(encoding="utf-8"))
-    assert len(compiled["disputes"]) == len(disputes_v2) == 8
+    assert len(compiled["disputes"]) == len(disputes_v2) == 9
     d_by_id = {d["dispute_id"]: d for d in disputes_v2}
     for closed_id in (
         "disp-2026-001-gpt-6-2-astra-hbpro",
@@ -215,6 +215,7 @@ def test_quarantine_zero_leakage_across_all_outputs() -> None:
         "disp-2026-004-claude-opus-5-5-hbpro-records",
         "disp-2026-005-claims-audit-2026-12",
         "disp-2026-006-discrepancies-audit-2026-12",
+        "disp-2026-009-gpt-5-healthbench-citation",
     ):
         assert closed_id in d_by_id
         assert d_by_id[closed_id]["verdict"] == "accepted_updated"

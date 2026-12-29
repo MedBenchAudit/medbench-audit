@@ -28,6 +28,7 @@ DEFAULT_BOT_ALLOWLIST: frozenset[str] = frozenset(
         "thelancet.com",
         "sciencedirect.com",
         "kaggle.com",
+        "medrxiv.org",
     }
 )
 _USER_AGENT = "MedBenchAudit-IntegrityPatrol/2.0 (+https://medbenchaudit.org)"

@@ -117,7 +117,7 @@
         "sota": 67.2,
         "model": "GPT-5",
         "verification_status": "verified",
-        "source_url": "https://www.medrxiv.org/content/10.1101/2025.08.20.25333981v1.full-text"
+        "source_url": "https://cdn.openai.com/gpt-5-system-card.pdf"
       }
     ],
     "verification_status": "verified"
@@ -202,7 +202,7 @@
       "date": "2025-08-07",
       "model_id": "gpt-5",
       "score_pct": 67.2,
-      "source_url": "https://www.medrxiv.org/content/10.1101/2025.08.20.25333981v1.full-text"
+      "source_url": "https://cdn.openai.com/gpt-5-system-card.pdf"
     }
   ],
   "v3": {

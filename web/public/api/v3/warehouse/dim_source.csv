@@ -35,7 +35,6 @@ src_7fb0d1aeed77,official_leaderboard,https://leaderboard.medhelm.org/#/leaderbo
 src_84c2779d54dd,official_leaderboard,https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/whbench,fireworks.ai,,2,,2026-12-05,url_verified_quote_pending,not_stated,not_stated,False,ATTRIBUTED_INDEX_ONLY,,
 src_85b933c28ac8,peer_reviewed_paper,https://doi.org/10.12701/jyms.2026.43.80,doi.org,,1,,2026-11-29,url_verified_quote_pending,not_stated,publisher_copyright_or_unverified_oa,False,ATTRIBUTED_INDEX_ONLY,,
 src_93c101c21987,benchmark_repo,https://github.com/AQ-MedAI/MedEQBench,github.com,,2,,2025-09-01,url_verified_quote_pending,open_repo,MIT / Apache-2.0 / open_repo,False,OPEN_CC_BY,,
-src_983e7a747979,preprint,https://www.medrxiv.org/content/10.1101/2025.08.20.25333981v1.full-text,medrxiv.org,,1,,2025-08-07,url_verified_quote_pending,not_stated,CC-BY-4.0 / arXiv-open-preprint,False,OPEN_CC_BY,,
 src_98a5e6343730,official_leaderboard,https://healthbenchprofessional.com/models/claude-opus-4.8,healthbenchprofessional.com,,1,,2026-12-01,url_verified_quote_pending,not_stated,not_stated,False,ATTRIBUTED_INDEX_ONLY,,
 src_998b28ca2a34,preprint,https://arxiv.org/abs/2508.10925,arxiv.org,,1,,2025-08-05,url_verified_quote_pending,not_stated,CC-BY-4.0 / arXiv-open-preprint,False,OPEN_CC_BY,,
 src_99e77f37cbc9,official_leaderboard,https://fireworks.ai/specialized-intelligence-index/healthcare/clinical-care/healthbench-professional,fireworks.ai,,2,,2026-11-04,url_verified_quote_pending,not_stated,not_stated,False,ATTRIBUTED_INDEX_ONLY,,

@@ -7,7 +7,7 @@ records:
   harness_range_pp: null
   metric: Score (%)
   run_type: vendor_self_report
-  verification_source: primary_paper_author
+  verification_source: self_reported_blog
   harness: vendor_reported
   evaluated_at: '2025-08-07'
   n_runs: 1
@@ -16,13 +16,17 @@ records:
   stderr: null
   provenance_sha256: null
   verification_status: verified
-  source_url: https://www.medrxiv.org/content/10.1101/2025.08.20.25333981v1.full-text
-  notes: Full HealthBench score (67.2%) reported for GPT-5 thinking citing OpenAI
-    GPT-5 release.
-  evaluator_org: null
+  source_url: https://cdn.openai.com/gpt-5-system-card.pdf
+  notes: 'Full HealthBench score (67.2%) for gpt-5-thinking in OpenAI GPT-5 System
+    Card (PDF p. 18 / printed p. 17, Figure 6, "Realistic health conversations HealthBench"),
+    corroborated by https://openai.com/index/introducing-gpt-5/ ("With thinking": 67.2%).
+    Repointed from erroneous medRxiv 10.1101/2025.08.20.25333981v1 citation (see
+    disp-2026-009-gpt-5-healthbench-citation); reclassified to self_reported_blog /
+    evidence_tier D / ATTRIBUTED_INDEX_ONLY to match sibling gpt-5 / healthbench-hard.'
+  evaluator_org: OpenAI
   latency_sec_median: null
   cost_per_task_usd: null
-  evidence_tier: C
+  evidence_tier: D
   sample_size_n: 5000
   eval_protocol:
     judge_model_id: gpt-4.1

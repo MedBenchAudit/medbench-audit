@@ -41,7 +41,7 @@
       "name": "dim_source.parquet",
       "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/dim_source.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "2fe6236410238cb8c270baacbfd958527c894df6b98b12ef27dced4e73d3c6c9"
+      "sha256": "baf0bff2878fd82931cea63f71c898c74cb58c9e57c94091c6b879ca5944612e"
     },
     {
       "@type": "cr:FileObject",
@@ -65,7 +65,7 @@
       "name": "fact_scores_open.parquet",
       "contentUrl": "https://medbenchaudit.org/api/v3/warehouse/fact_scores_open.parquet",
       "encodingFormat": "application/vnd.apache.parquet",
-      "sha256": "873b3bb1798970ce15b40f486a3d64296016d9c82273ca281dc329766a1722fe"
+      "sha256": "ea7663cfcc09de6d225b77966ed3b338cdfce16870507072985014eb849875a1"
     },
     {
       "@type": "cr:FileObject",
@@ -3150,7 +3150,7 @@
   "rai:dataPreprocessingProtocol": "Zero missing-cell imputation; strict License Partitioning & Scaffold Isolation Gates.",
   "rai:dataAnnotationProtocol": "6+2 integrity rubric with deterministic YAML predicates and single-rater audit disclosure.",
   "rai:dataBiases": "US/English-centric clinical benchmark coverage; silent-license commercial boards excluded from redistributable open partition.",
-  "rai:dataLimitations": "Scored canonical frame density is 15.62% (659 / 4218). 547 ATTRIBUTED_INDEX_ONLY rows excluded. 22/22 LLM-judged suites flagged UNCALIBRATED_JUDGE_OBSERVED.",
+  "rai:dataLimitations": "Scored canonical frame density is 15.62% (659 / 4218). 548 ATTRIBUTED_INDEX_ONLY rows excluded. 22/22 LLM-judged suites flagged UNCALIBRATED_JUDGE_OBSERVED.",
   "rai:dataUseCases": "Clinical AI meta-evaluation, benchmark integrity auditing, Post-HTI-5 hospital RFP transparency dossiers.",
   "rai:dataSocialImpact": "Improves patient-safety evaluation rigor; NOT FDA clearance or legal advice.",
   "datePublished": "2026-12-27"

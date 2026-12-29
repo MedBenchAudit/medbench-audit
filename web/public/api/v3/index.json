@@ -48,16 +48,16 @@
       }
     ]
   },
-  "registry_tree_sha256": "8d19bffacba9239c42ab8db990379c6d29457b13514e12cf778a7892ac9ef2b2",
+  "registry_tree_sha256": "be21608645a74f1632b8aae3202e031dc7e0bac45c0cad27d66b83ed537cdbf6",
   "counts": {
     "dim_models": 114,
     "dim_benchmarks": 41,
     "fact_scores": 684,
     "fact_claims_vs_replications": 1,
     "fact_failure_modes": 12,
-    "dim_source": 64,
-    "fact_scores_open": 137,
-    "fact_scores_index": 547,
+    "dim_source": 63,
+    "fact_scores_open": 136,
+    "fact_scores_index": 548,
     "fact_coverage_gap": 4015
   },
   "summary_counts": {
@@ -146,9 +146,9 @@
   },
   "sprint1_schema_version": "4.1.0",
   "license_partition": {
-    "dim_source_count": 64,
-    "open_cc_by_count": 137,
-    "attributed_index_only_count": 547,
+    "dim_source_count": 63,
+    "open_cc_by_count": 136,
+    "attributed_index_only_count": 548,
     "dua_gated_count": 0,
     "total_scores": 684
   },

@@ -217,8 +217,8 @@ def test_v3_star_schema_warehouse_psychometrics_dq_and_manifests(tmp_path: Path)
     ds_ids = set(pq.read_table(wh / "dim_source.parquet")["source_id"].to_pylist())
     for tbl_name, expected_n in (
         ("fact_scores", 684),
-        ("fact_scores_open", 137),
-        ("fact_scores_index", 547),
+        ("fact_scores_open", 136),
+        ("fact_scores_index", 548),
     ):
         tbl = pq.read_table(wh / f"{tbl_name}.parquet")
         sids = tbl["source_id"].to_pylist()
