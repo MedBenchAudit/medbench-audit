@@ -12,12 +12,12 @@
   "conformsTo": "http://mlcommons.org/croissant/1.0",
   "name": "MedBench Audit Open Clinical AI Benchmark Integrity Dataset",
   "description": "License-partitioned CC-BY-4.0 open subset of MedBench Audit (12 Parquet tables). Commercial/TOS-restricted leaderboard rows remain quarantined in fact_scores_index.parquet and are strictly excluded.",
-  "version": "4.1.0",
+  "version": "4.1.1",
   "url": "https://medbenchaudit.org/data/",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "identifier": "https://doi.org/10.5281/zenodo.25037360",
   "sameAs": "https://doi.org/10.5281/zenodo.25037360",
-  "citeAs": "@software{malhotra2026medbenchaudit, author={Malhotra, Chetanya}, title={MedBench Audit}, year={2026}, version={v4.1.0}, doi={10.5281/zenodo.25037360}}",
+  "citeAs": "@software{malhotra2026medbenchaudit, author={Malhotra, Chetanya}, title={MedBench Audit}, year={2026}, version={v4.1.1}, doi={10.5281/zenodo.25037360}}",
   "distribution": [
     {
       "@type": "cr:FileObject",

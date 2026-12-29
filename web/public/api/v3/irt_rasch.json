@@ -1,5 +1,5 @@
 {
-  "schema_version": "4.1.0",
+  "schema_version": "4.1.1",
   "core_diagnostics": {
     "is_connected": true,
     "fiedler_lambda2": 3.473916,
